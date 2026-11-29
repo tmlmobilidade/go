@@ -76,12 +76,12 @@
 		}
 	},
 	"LandingOverview": {
-		"description": "O GO é uma plataforma que responde às necessidades das autoridades e dos operadores de transporte, de forma ágil e intuitiva.",
-		"title": "Uma nova forma de trabalhar transportes públicos em Portugal."
+		"description": "O GO é uma plataforma aberta que coloca os dados e a tecnologia ao serviço das autoridades de transporte, permitindo gerir as redes de forma mais informada, melhorar a qualidade do serviço e disponibilizar ao público informação atualizada e em tempo real.",
+		"title": "Transportes públicos mais eficientes, transparentes e acessíveis."
 	},
 	"LandingOverviewLinks": {
 		"developers": {
-			"label": "Para programadores",
+			"label": "Programadores e Academia",
 			"links": {
 				"open_data": {
 					"description": "Posições dos veículos em tempo real, dados da rede e previsões de chegada, para usar nas tuas apps.",
@@ -92,21 +92,21 @@
 					"title": "Serviços Abertos"
 				}
 			},
-			"title": "Constrói com os dados abertos do GO"
+			"title": "Informação atualizada e em tempo real disponível para todos."
 		},
 		"operators": {
-			"label": "Para operadores e autoridades",
+			"label": "Autoridades de Transporte",
 			"links": {
 				"apex": {
-					"description": "Os dados de bilhética e validações registados nos veículos, prontos a analisar.",
+					"description": "O sistema de bilhética utilizado na maioria das regiões em Portugal. Moderno, flexível e interoperável.",
 					"title": "Sistema APEX"
 				},
 				"gtfs": {
-					"description": "O formato aberto de horários e rede que apps como o Google Maps leem.",
+					"description": "Descobre como utilizar este formato para publicar a tua oferta no Google Maps e outras apps.",
 					"title": "Standard GTFS"
 				}
 			},
-			"title": "Gere a tua rede com o GO"
+			"title": "Recursos essenciais para uma operação de transporte público."
 		}
 	},
 	"LandingStats": {
