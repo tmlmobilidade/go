@@ -84,11 +84,11 @@
 			"label": "Programadores e Academia",
 			"links": {
 				"open_data": {
-					"description": "Posições dos veículos em tempo real, dados da rede e previsões de chegada, para usar nas tuas apps.",
+					"description": "Rede e horários, posições de veículos e previsões de chegada em tempo real, sem limites de utilização.",
 					"title": "API Dados Abertos"
 				},
 				"open_services": {
-					"description": "Planeamento de viagens, alertas e tempos de chegada prontos a integrar nos teus produtos.",
+					"description": "Infraestrutura de mapas, motores de roteamento e planeamento de viagens abertos e gratuitos.",
 					"title": "Serviços Abertos"
 				}
 			},
