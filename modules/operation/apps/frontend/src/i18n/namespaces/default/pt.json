@@ -119,7 +119,7 @@
 			},
 			"PlansListHeaderMenu": {
 				"extract": "Exportar",
-				"extractPDFs": "Exportar horários PDFs"
+				"extractPDFs": "Exportar horários PDF"
 			}
 		}
 	},
