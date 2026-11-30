@@ -23,13 +23,13 @@ export function ZonesExtractHeader() {
 	return (
 		<Toolbar>
 			<CloseButton onClick={closeZonesExtractGeopackageModal} type="close" />
-			<Label size="lg" caps singleLine>{t('zones:list.ZonesListExport.title')}</Label>
+			<Label size="lg" caps singleLine>{t('zones:list.ZonesListExtract.title')}</Label>
 			<Spacer />
 			<Button
 				disabled={!capabilities?.createEnabled}
-				label={t('zones:list.ZonesListExport.submit')}
+				label={t('zones:list.ZonesListExtract.submit')}
 				loading={status.isCreating}
-				onClick={actions.exportGeopackage}
+				onClick={actions.extractGeopackage}
 			/>
 		</Toolbar>
 	);

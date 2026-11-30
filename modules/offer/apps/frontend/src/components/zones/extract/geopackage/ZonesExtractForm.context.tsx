@@ -6,14 +6,14 @@ import { type Extraction, type OfferZonesGeopackageV1ExtractionCreate, type Offe
 import { fetchApiData, openExtractionsListModal, type SelectDataItem, type StandardFormContextValue, useExtractionsListData, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useCallback, useContext, useEffect, useMemo } from 'react';
 
-import { getZonesExportOptions } from './get-zones-extract-options';
+import { getZonesExtractOptions } from './get-zones-extract-options';
 import { closeZonesExtractGeopackageModal } from './ZonesExtract.modal';
 
 /* * */
 
 interface ZonesExtractFormContextValue extends Omit<StandardFormContextValue<OfferZonesGeopackageV1ExtractionProperties>, 'actions'> {
 	actions: {
-		exportGeopackage: () => void
+		extractGeopackage: () => void
 	}
 	error: null | string
 	options: SelectDataItem[]
@@ -40,7 +40,7 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 	const { mutate } = useExtractionsListData();
 	const error = zonesError || permissionsError;
 	const isLoading = zonesLoading || permissionsLoading;
-	const options = useMemo(() => getZonesExportOptions(zones, permissions), [permissions, zones]);
+	const options = useMemo(() => getZonesExtractOptions(zones, permissions), [permissions, zones]);
 
 	//
 	// B. Setup form
@@ -81,7 +81,7 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 		form: { isDirty, isValid },
 		loading: { isLoading },
 	});
-	const handleExportGeopackage = useCallback(async () => {
+	const handleExtractGeopackage = useCallback(async () => {
 		if (capabilities.createEnabled) await form.handleSubmit(action)();
 	}, [action, capabilities.createEnabled, form]);
 
@@ -90,7 +90,7 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 
 	const state = useMemo<ZonesExtractFormContextValue>(() => ({
 		actions: {
-			exportGeopackage: handleExportGeopackage,
+			extractGeopackage: handleExtractGeopackage,
 		},
 		capabilities,
 		error,
@@ -100,7 +100,7 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 		options,
 		status: { isCreating },
 		unblock,
-	}), [capabilities, error, form, handleExportGeopackage, isCreating, isDirty, isValid, options, unblock]);
+	}), [capabilities, error, form, handleExtractGeopackage, isCreating, isDirty, isValid, options, unblock]);
 
 	return (
 		<ZonesExtractFormContext.Provider value={state}>

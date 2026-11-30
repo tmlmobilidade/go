@@ -3,14 +3,14 @@ import { type Permission, PermissionCatalog } from '@tmlmobilidade/go-types-perm
 
 /* * */
 
-export function getZonesExportOptions(zones: Pick<Zone, '_id' | 'agency_ids' | 'name'>[], permissions: Permission[]) {
+export function getZonesExtractOptions(zones: Pick<Zone, '_id' | 'agency_ids' | 'name'>[], permissions: Permission[]) {
 	//
 
 	//
 	// A. Filter zones by agency access
 
 	const { allowAll, values } = PermissionCatalog.getPermissionResourceAccess({
-		checks: [{ action: 'export-geopackage', scope: 'zones' }],
+		checks: [{ action: 'extract-geopackage', scope: 'zones' }],
 		permissions,
 		resource_key: 'agency_ids',
 	});

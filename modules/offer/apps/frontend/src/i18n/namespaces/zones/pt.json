@@ -1,17 +1,17 @@
 {
 	"list": {
-		"ZonesListExport": {
+		"ZonesListExtract": {
 			"no_matches": "Nenhuma zona encontrada",
 			"placeholder": "Pesquisar zonas…",
 			"select_all": "Selecionar todas",
 			"select_label": "Selecione as zonas",
-			"submit": "Exportar",
-			"title": "Exportar GeoPackage",
+			"submit": "Extrair",
+			"title": "Extrair GeoPackage",
 			"zones": "Zonas",
 			"zones_description": "Selecione uma ou mais zonas para incluir no ficheiro GeoPackage."
 		},
 		"ZonesListHeaderMenu": {
-			"export_geopackage": "Exportar GeoPackage"
+			"extract_geopackage": "Extrair GeoPackage"
 		}
 	}
 }

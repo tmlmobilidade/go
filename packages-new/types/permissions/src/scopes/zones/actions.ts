@@ -10,7 +10,7 @@ const ZonesPermissionActionsValues = [
 	'lock',
 	'nav',
 	'update',
-	'export-geopackage',
+	'extract-geopackage',
 ] as const;
 
 export const ZonesPermissionActionsSchema = z.enum(ZonesPermissionActionsValues);

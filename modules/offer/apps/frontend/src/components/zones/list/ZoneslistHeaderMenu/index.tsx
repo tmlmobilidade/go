@@ -7,7 +7,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { openCreateZoneModal } from '../../create/ZoneCreate.modal';
-import { openZonesExportGeopackageModal } from '../../extract/geopackage/ZonesExtract.modal';
+import { openZonesExtractGeopackageModal } from '../../extract/geopackage/ZonesExtract.modal';
 
 /* * */
 
@@ -32,11 +32,11 @@ export function ZonesListHeaderMenu() {
 				onClick: openCreateZoneModal,
 			});
 		}
-		if (hasPermission(mePermissions, { action: 'export-geopackage', scope: 'zones' })) {
+		if (hasPermission(mePermissions, { action: 'extract-geopackage', scope: 'zones' })) {
 			actions.push({
 				icon: <IconMapDown />,
-				label: t('zones:list.ZonesListHeaderMenu.export_geopackage'),
-				onClick: openZonesExportGeopackageModal,
+				label: t('zones:list.ZonesListHeaderMenu.extract_geopackage'),
+				onClick: openZonesExtractGeopackageModal,
 			});
 		}
 		return actions;
