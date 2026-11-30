@@ -128,8 +128,6 @@
 	},
 	"posterExport": {
 		"PlanPostersExtractBody": {
-			"activeDatesDescription": "Seleccione la fecha a partir de la cual los horarios son válidos.",
-			"activeDatesLabel": "Fecha de inicio de validez",
 			"canvasProfileAutomatic": "Automático",
 			"canvasProfileDescription": "Elija Automático para seleccionar el modelo por parada, o aplique un modelo fijo a los PDFs exportados.",
 			"canvasProfileLabel": "Modelo del PDF",
@@ -144,6 +142,8 @@
 			"contentModeStops": "Paradas",
 			"filterModeExclude": "Todas excepto seleccionadas",
 			"filterModeInclude": "Solo las seleccionadas",
+			"startDateDescription": "Seleccione la fecha a partir de la cual los horarios son válidos.",
+			"startDateLabel": "Fecha de inicio de validez",
 			"stop_filter_label": "Filtro de paradas"
 		},
 		"PlanPostersExtractHeader": {

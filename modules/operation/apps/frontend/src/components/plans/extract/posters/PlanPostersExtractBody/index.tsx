@@ -94,8 +94,8 @@ export function PlanPostersExtractBody() {
 				<>
 					<Section gap="md">
 						<DateInput
-							description={t('default:posterExport.PlanPostersExtractBody.activeDatesDescription')}
-							label={t('default:posterExport.PlanPostersExtractBody.activeDatesLabel')}
+							description={t('default:posterExport.PlanPostersExtractBody.startDateDescription')}
+							label={t('default:posterExport.PlanPostersExtractBody.startDateLabel')}
 							onChange={context.actions.setStartDate}
 							value={pickerDate}
 							w="100%"
