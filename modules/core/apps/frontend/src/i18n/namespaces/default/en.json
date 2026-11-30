@@ -844,6 +844,16 @@
 			}
 		},
 		"detail": {
+			"Analytics": {
+				"description": "Platform usage data collection options for this user.",
+				"fields": {
+					"session_replay_enabled": {
+						"description": "Records this user's sessions on the platform for usage analysis.",
+						"label": "Session recording"
+					}
+				},
+				"title": "Usage Analytics"
+			},
 			"BasicInfo": {
 				"description": "Basic user information",
 				"fields": {

@@ -1,6 +1,7 @@
 'use client';
 
 import { PermissionSection } from '@/components/permissions/PermissionSection';
+import { UsersDetailAnalytics } from '@/components/users/detail/UsersDetailAnalytics';
 import { UsersDetailBasicInfo } from '@/components/users/detail/UsersDetailBasicInfo';
 import { UsersDetailHeader } from '@/components/users/detail/UsersDetailHeader';
 import { UsersDetailOrganizationAndRoles } from '@/components/users/detail/UsersDetailOrganizationAndRoles';
@@ -76,7 +77,7 @@ export function UsersDetail() {
 		<Pane header={[<UsersDetailHeader key="header" />]} isLoading={isLoading}>
 			<UsersDetailBasicInfo />
 			<UsersDetailOrganizationAndRoles />
-			{/* Render UsersDetailAnalytics here once the Session Replay toggle is implemented. */}
+			<UsersDetailAnalytics />
 			{permissionsConfig.map(item => (
 				<PermissionSection
 					key={item.scope}

@@ -1,6 +1,43 @@
-// A. Read analytics.session_replay_enabled from the selected user's detail form.
-//
+'use client';
 
-// B. Allow changes to the toggle when capabilities.editEnabled is true.
+import { Collapsible, Section, StandardFormController, Switch } from '@tmlmobilidade/ui';
+import { useTranslation } from 'react-i18next';
 
-// C. Update the form field and let the existing Save action persist the change.
+import { useUsersDetailFormContext } from '../UsersDetailForm.context';
+
+/* * */
+
+export function UsersDetailAnalytics() {
+	//
+
+	//
+	// A. Setup variables
+
+	const { t } = useTranslation();
+
+	const { capabilities, form } = useUsersDetailFormContext();
+
+	//
+	// B. Render components
+
+	return (
+		<Collapsible description={t('default:users.detail.Analytics.description')} title={t('default:users.detail.Analytics.title')}>
+			<Section>
+				<StandardFormController
+					control={form.control}
+					name="analytics.session_replay_enabled"
+					render={({ field, fieldState }) => (
+						<Switch
+							checked={field.value ?? false}
+							description={t('default:users.detail.Analytics.fields.session_replay_enabled.description')}
+							disabled={!capabilities.editEnabled}
+							error={fieldState.error?.message}
+							label={t('default:users.detail.Analytics.fields.session_replay_enabled.label')}
+							onChange={field.onChange}
+						/>
+					)}
+				/>
+			</Section>
+		</Collapsible>
+	);
+}
