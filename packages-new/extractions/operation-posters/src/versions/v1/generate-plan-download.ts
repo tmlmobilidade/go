@@ -20,26 +20,26 @@ export async function generatePlanDownload(plans: Plan[], exportId: string, opti
 	//
 
 	//
-	// A. setup variables
+	// Setup export configuration and PDF status
 
 	let exportConfig: ExportHitouchConfig | undefined;
 	let pdfStatus: PDFStatus | undefined;
 
 	//
-	// B. import plans to sqlite
+	// Import plans to sqlite
 
 	try {
 		//
 
 		//
-		// 1. Prepare the combined GTFS files
+		// Prepare the combined GTFS files
 
 		Logger.info({ message: `Preparing combined GTFS files for poster export ${exportId} (${plans.length} plans).` });
 
 		exportConfig = await importPlans(plans, { ...options, workdir: `/tmp/hitouch/export-${exportId}` });
 
 		//
-		// 2. Preserve the HiTouch request ZIP file
+		// Preserve the HiTouch request ZIP file
 
 		const requestZipPath = path.resolve(exportConfig.workdir, exportConfig.output);
 		const preservedRequestZipPath = `/tmp/hitouch/export-${exportId}-request.zip`;
@@ -48,19 +48,19 @@ export async function generatePlanDownload(plans: Plan[], exportId: string, opti
 		Logger.info({ message: `Preserved HiTouch request ZIP at ${preservedRequestZipPath}.` });
 
 		//
-		// 3. Generate a new access token
+		// Generate a new access token
 
 		await generateToken();
 
 		//
-		// 4. Prepare the parameters for this upload
+		// Prepare the parameters for this upload
 
 		const parameters = generateParametersJson(options?.start_date);
 
 		Logger.info({ message: `ZPHERES parameters.json: ${parameters}` });
 
 		//
-		// 5. Submit the poster GTFS to ZPHERES
+		// Submit the poster GTFS to ZPHERES
 
 		Logger.info({ message: `Submitting poster GTFS for export ${exportId} to ZPHERES.` });
 		const pdfId = await generatePDF(exportConfig, parameters);
@@ -68,7 +68,7 @@ export async function generatePlanDownload(plans: Plan[], exportId: string, opti
 		Logger.info({ message: `Created ZPHERES PDF job ${pdfId} for poster export ${exportId}.` });
 
 		//
-		// 6. Wait for the PDF status
+		// Wait for the PDF status
 
 		pdfStatus = await getPDFStatus(pdfId);
 
@@ -83,7 +83,7 @@ export async function generatePlanDownload(plans: Plan[], exportId: string, opti
 		}
 
 		//
-		// 7. Return the download URL
+		// Return the download URL
 
 		if (!pdfStatus.downloadLink) {
 			throw new Error(`PDF job ${pdfId} completed without a download URL.`);
