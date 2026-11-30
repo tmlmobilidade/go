@@ -56,6 +56,7 @@ export function useSessionReplay({ enabled, userId }: UseSessionReplayArgs) {
 				// groups this user's replays in Amplitude
 				deviceId: userId,
 				sampleRate: 1,
+				serverZone: 'EU',
 				sessionId: Date.now(),
 			}).promise;
 		});
