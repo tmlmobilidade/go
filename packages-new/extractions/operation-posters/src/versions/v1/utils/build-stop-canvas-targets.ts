@@ -14,7 +14,7 @@ export function buildStopCanvasTargets(rows: StopRouteDirection[], config: Pick<
 	//
 
 	//
-	// A. Collect each stop's directions and distinct routes across those directions
+	// Collect each stop's directions and distinct routes across those directions
 
 	const stops = new Map<string, StopCanvasGroup>();
 	for (const row of rows) {
@@ -30,7 +30,7 @@ export function buildStopCanvasTargets(rows: StopRouteDirection[], config: Pick<
 	}
 
 	//
-	// B. Write the same profile for every direction serving the stop
+	// Write the same profile for every direction serving the stop
 
 	const targets: StopToCanvasExt[] = [];
 	for (const [stopId, stop] of stops) {
@@ -42,6 +42,9 @@ export function buildStopCanvasTargets(rows: StopRouteDirection[], config: Pick<
 			targets.push({ canvas_profile: canvasProfile, direction_id: directionId, stop_id: stopId });
 		}
 	}
+
+	//
+	// Return the stop canvas targets
 
 	return targets;
 }

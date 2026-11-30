@@ -17,13 +17,13 @@ export async function createHitouchZip(exportConfig: ExportHitouchConfig): Promi
 	//
 
 	//
-	// A. Prepare the final and temporary archive paths
+	// Prepare the final and temporary archive paths
 
 	const outputPath = path.resolve(exportConfig.workdir, exportConfig.output);
 	const temporaryOutputPath = `${outputPath}.tmp`;
 
 	//
-	// B. Collect supported TXT files and reject missing or empty input
+	// Collect supported TXT files and reject missing or empty input
 
 	const textFiles = fs.readdirSync(exportConfig.workdir, { withFileTypes: true })
 		.filter((entry) => {
@@ -38,7 +38,7 @@ export async function createHitouchZip(exportConfig: ExportHitouchConfig): Promi
 	}
 
 	//
-	// C. Reject empty TXT files
+	// Reject empty TXT files
 
 	const emptyTextFiles = textFiles.filter(fileName => fs.statSync(path.join(exportConfig.workdir, fileName)).size === 0);
 
@@ -47,7 +47,7 @@ export async function createHitouchZip(exportConfig: ExportHitouchConfig): Promi
 	}
 
 	//
-	// D. Prepare the archive with TXT files at its root
+	// Prepare the archive with TXT files at its root
 
 	Logger.info({ message: `Zipping ${textFiles.length} HiTouch files from ${exportConfig.workdir}...` });
 
@@ -62,7 +62,7 @@ export async function createHitouchZip(exportConfig: ExportHitouchConfig): Promi
 	}
 
 	//
-	// E. Stream the archive to disk with timeout and error handling
+	// Stream the archive to disk with timeout and error handling
 
 	await new Promise<void>((resolve, reject) => {
 		//
@@ -106,7 +106,7 @@ export async function createHitouchZip(exportConfig: ExportHitouchConfig): Promi
 	});
 
 	//
-	// F. Validate the completed archive and move it to the final path
+	// Validate the completed archive and move it to the final path
 
 	const zipSize = fs.statSync(temporaryOutputPath).size;
 
@@ -118,7 +118,7 @@ export async function createHitouchZip(exportConfig: ExportHitouchConfig): Promi
 	fs.renameSync(temporaryOutputPath, outputPath);
 
 	//
-	// G. Return the output path
+	// Return the output path
 
 	return outputPath;
 }

@@ -13,7 +13,7 @@ export function createTripReplacer(tables: OperationPostersV1Tables, services: M
 	//
 
 	//
-	// A. Prepare indexed deletions once for the complete rebuild
+	// Prepare indexed deletions once for the complete rebuild
 
 	const database = tables._db.databaseInstance;
 	// The shape/trip index cannot serve deletions by trip_id alone.
@@ -22,7 +22,7 @@ export function createTripReplacer(tables: OperationPostersV1Tables, services: M
 	const deleteStopTimes = database.prepare('DELETE FROM stop_times WHERE trip_id = ?');
 
 	//
-	// B. Delete source trips and commit all replacements in the same transaction
+	// Delete source trips and commit all replacements in the same transaction
 
 	return database.transaction((group: TripGroup, calendar: GtfsCalendar, dateGroups: DateGroup[]) => {
 		for (const tripId of group.tripIds) {
@@ -45,6 +45,10 @@ export function createTripReplacer(tables: OperationPostersV1Tables, services: M
 			tables.trips.write({ ...group.trip, service_id: service._id, trip_id: tripId });
 			for (const stopTime of group.stopTimes) tables.stop_times.write({ ...stopTime, trip_id: tripId });
 		}
+
+		//
+		// Flush the trips and stop times
+
 		tables.trips.flush();
 		tables.stop_times.flush();
 	});

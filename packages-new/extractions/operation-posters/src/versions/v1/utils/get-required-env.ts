@@ -7,7 +7,7 @@ export function getRequiredEnv(name: string): string {
 	//
 
 	//
-	// A. Get the value of the environment variable
+	// Get the value of the environment variable
 
 	const value = process.env[name];
 
@@ -16,7 +16,7 @@ export function getRequiredEnv(name: string): string {
 	}
 
 	//
-	// B. Return the value of the environment variable
+	// Return the value of the environment variable
 
 	return value;
 }

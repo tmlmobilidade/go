@@ -16,13 +16,22 @@ export async function exportCalendarFile(context: OperationPostersV1Context, ser
 	//
 
 	//
-	// A. Write each rebuilt service's date range
+	// Write each rebuilt service's date range
 	// Dates are activated explicitly in calendar_dates.txt, so all weekdays stay off.
 
 	let exportedRows = 0;
 
+	//
+	// Export the calendars
+
 	if (exportConfig.source_has_calendar) {
+		//
+		// Export the calendars
+
 		for (const service of services) {
+			//
+			// Validate the calendar data
+
 			const calendar: Calendars = {
 				service_id: service._id,
 				start_date: OperationalDateIntSchema.parse(service.dates.at(0) ?? exportConfig.date_range.start),
@@ -35,13 +44,17 @@ export async function exportCalendarFile(context: OperationPostersV1Context, ser
 				saturday: '0',
 				sunday: '0',
 			};
+
+			//
+			// Write the calendar data
+
 			await context.writers.calendars.write(calendar);
 			await yieldToEventLoop(++exportedRows);
 		}
 	}
 
 	//
-	// B. Flush calendar.txt
+	// Flush calendar.txt
 
 	await context.writers.calendars.flush();
 

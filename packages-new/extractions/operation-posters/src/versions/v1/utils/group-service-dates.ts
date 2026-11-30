@@ -12,12 +12,12 @@ export function groupServiceDates(tables: OperationPostersV1Tables, serviceIds: 
 	//
 
 	//
-	// A. Prepare date groups for each day type
+	// Prepare date groups for each day type
 
 	const groups = new Map<GtfsDate['day_type'], DateGroup>();
 
 	//
-	// B. Classify each source service once per plan calendar, then reuse its date groups
+	// Classify each source service once per plan calendar, then reuse its date groups
 
 	for (const serviceId of serviceIds) {
 		let serviceGroups = datesByService.get(serviceId);
@@ -47,5 +47,9 @@ export function groupServiceDates(tables: OperationPostersV1Tables, serviceIds: 
 			for (const date of serviceGroup.dates) group.dates.add(date);
 		}
 	}
+
+	//
+	// Return the date groups
+
 	return [...groups.values()];
 }

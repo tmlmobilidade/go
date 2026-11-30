@@ -14,9 +14,12 @@ export async function exportCalendarDatesFile(context: OperationPostersV1Context
 	//
 
 	//
-	// A. Activate each rebuilt service's operating dates
+	// Activate each rebuilt service's operating dates
 
 	let exportedDates = 0;
+
+	//
+	// Export the calendar dates
 
 	for (const service of services) {
 		for (const date of service.dates) {
@@ -31,7 +34,7 @@ export async function exportCalendarDatesFile(context: OperationPostersV1Context
 	}
 
 	//
-	// B. Flush calendar_dates.txt
+	// Flush calendar_dates.txt
 
 	await context.writers.calendar_dates.flush();
 
