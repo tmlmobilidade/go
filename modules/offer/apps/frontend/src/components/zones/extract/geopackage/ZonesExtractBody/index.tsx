@@ -1,7 +1,7 @@
 'use client';
 
 import { SelectAllButton } from '@/components/common/SelectAllButton';
-import { ErrorDisplay, Flex, Group, MultiSelect, Section, StandardFormController, Text } from '@tmlmobilidade/ui';
+import { Flex, Group, MultiSelect, Section, StandardFormController, Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useZonesExtractFormContext } from '../ZonesExtractForm.context';
@@ -15,12 +15,10 @@ export function ZonesExtractBody() {
 	// A. Setup variables
 
 	const { t } = useTranslation();
-	const { error, form, options } = useZonesExtractFormContext();
+	const { form, options } = useZonesExtractFormContext();
 
 	//
 	// B. Render components
-
-	if (error) return <ErrorDisplay message={error} />;
 
 	return (
 		<StandardFormController
