@@ -8,10 +8,10 @@ import path from 'node:path';
 import { generatePDF } from './controller/generate-pdf.js';
 import { generateToken } from './controller/generate-token.js';
 import { getPDFStatus } from './controller/get-pdf-status.js';
+import { generateParametersJson } from './generate-parameters-json.js';
 import { importPlans } from './import-plans.js';
 import { type ExportHitouchConfig, type ExportHitouchOptions } from './types/export-hitouch-config.js';
 import { type PDFStatus } from './types/interfaces.js';
-import { generateParametersJson } from './generate-parameters-json.js';
 import { waitCheckStatus } from './utils/wait-check-status.js';
 
 /* * */
@@ -55,7 +55,7 @@ export async function generatePlanDownload(plans: Plan[], exportId: string, opti
 		//
 		// 4. Prepare the parameters for this upload
 
-		const parameters = generateParametersJson(options?.active_dates);
+		const parameters = generateParametersJson(options?.start_date);
 
 		Logger.info({ message: `ZPHERES parameters.json: ${parameters}` });
 

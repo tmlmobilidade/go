@@ -49,7 +49,7 @@ export function PlansList() {
 			width: 200,
 		},
 		{
-			accessor: 'active_dates',
+			accessor: 'start_date',
 			render: item => (
 				<PlansListCellFeedDates
 					activeFrom={item.active_from}

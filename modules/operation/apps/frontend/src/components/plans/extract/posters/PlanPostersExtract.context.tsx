@@ -26,7 +26,6 @@ interface PlanPostersExtractFormContextState {
 		setStopIds: (value: string[]) => void
 	}
 	data: {
-		activeDates: string
 		agencyIds: string[]
 		agencyOptions: SelectDataItem[]
 		canvasProfile: OperationPostersV1ExtractionProperties['canvas_profile']
@@ -35,6 +34,7 @@ interface PlanPostersExtractFormContextState {
 		form: UseFormReturnType<OperationPostersV1ExtractionProperties>
 		planIds: string[]
 		plans: PlansListItem[]
+		startDate: string
 		stopIds: string[]
 	}
 	flags: {
@@ -68,22 +68,22 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 
 	const form = useForm<OperationPostersV1ExtractionProperties>({
 		initialValues: {
-			active_dates: '',
 			agency_ids: [],
 			canvas_profile: 'auto',
 			content: 'all',
 			plan_ids: [],
+			start_date: '',
 		},
 		mode: 'controlled',
 	});
 	const { setFieldValue, setValues } = form;
 	const {
-		active_dates: activeDates,
 		agency_ids: agencyIds,
 		canvas_profile: canvasProfile,
 		content: contentMode,
 		filter_mode: filterMode = 'include',
-		plan_ids: planIds, stop_ids: stopIds = [],
+		plan_ids: planIds,
+		start_date: startDate, stop_ids: stopIds = [],
 	} = form.values;
 
 	//
@@ -97,7 +97,7 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 
 	const setActiveDates = useCallback((value: null | OperationalDateInt) => {
 		const date = value === null ? '' : Dates.fromOperationalDateInt(value, 'Europe/Lisbon').toFormat('dd.MM.yyyy');
-		setFieldValue('active_dates', date);
+		setFieldValue('start_date', date);
 	}, [setFieldValue]);
 
 	const setAgencyIds = useCallback((value: string[]) => {
@@ -222,7 +222,6 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 			setStopIds,
 		},
 		data: {
-			activeDates,
 			agencyIds,
 			agencyOptions,
 			canvasProfile,
@@ -231,10 +230,11 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 			form,
 			planIds,
 			plans: plansData.data,
+			startDate,
 			stopIds,
 		},
 		flags: { canSave, has_error: !!plansData.error, loading },
-	}), [activeDates, agencyIds, agencyOptions, canSave, canvasProfile, contentMode, exportPosters, filterMode, form, loading, planIds, plansData.data, plansData.error, setAgencyIds, setCanvasProfile, setContent, setFilterMode, setPlanId, setActiveDates, setStopIds, stopIds]);
+	}), [startDate, agencyIds, agencyOptions, canSave, canvasProfile, contentMode, exportPosters, filterMode, form, loading, planIds, plansData.data, plansData.error, setAgencyIds, setCanvasProfile, setContent, setFilterMode, setPlanId, setActiveDates, setStopIds, stopIds]);
 
 	//
 	// G. Render components
