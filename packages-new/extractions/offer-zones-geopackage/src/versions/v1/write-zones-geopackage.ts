@@ -38,11 +38,12 @@ export async function writeZonesGeoPackage(outputPath: string, zones: Pick<Zone,
 	const inputPath = path.resolve(outputPath, 'zones.geojson');
 	await writeFile(inputPath, JSON.stringify({ features, type: 'FeatureCollection' }));
 
+	Logger.info({ message: `Wrote ${features.length} features to zones.geojson. Starting GDAL validation and conversion.` });
+
 	//
 	// C. Convert the GeoJSON to the GeoPackage
 
 	try {
-		Logger.info({ message: `Wrote ${features.length} features to zones.geojson. Starting GDAL validation and conversion.` });
 		const conversionTimer = new Timer();
 		await convertGeoPackage(inputPath);
 		Logger.success(`Created zones.gpkg in ${conversionTimer.get()}.`);
