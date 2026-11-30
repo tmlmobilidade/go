@@ -1,6 +1,5 @@
 'use client';
 
-import { OperationalDateIntSchema } from '@tmlmobilidade/go-types-shared';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { DateInput, Divider, MultiSelect, Section, SegmentedControl, Select, TagsInput } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
@@ -21,10 +20,6 @@ export function PlanPostersExtractBody() {
 
 	//
 	// B. Transform data
-
-	const pickerDate = context.data.startDate
-		? OperationalDateIntSchema.parse(context.data.startDate.split('.').reverse().join('-'))
-		: null;
 
 	const availableCanvasProfiles = [
 		{ label: t('default:posterExport.PlanPostersExtractBody.canvasProfileAutomatic'), value: 'auto' },
@@ -97,7 +92,7 @@ export function PlanPostersExtractBody() {
 							description={t('default:posterExport.PlanPostersExtractBody.startDateDescription')}
 							label={t('default:posterExport.PlanPostersExtractBody.startDateLabel')}
 							onChange={context.actions.setStartDate}
-							value={pickerDate}
+							value={context.data.startDate}
 							w="100%"
 							clearable
 						/>

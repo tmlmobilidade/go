@@ -6,7 +6,6 @@ import { API_ROUTES } from '@tmlmobilidade/consts';
 import { type PlansListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type Extraction, type OperationPostersV1ExtractionCreate, type OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
-import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { fetchApiData, openExtractionsListModal, type SelectDataItem, useForm, type UseFormReturnType, useToast } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
@@ -34,7 +33,7 @@ interface PlanPostersExtractFormContextState {
 		form: UseFormReturnType<OperationPostersV1ExtractionProperties>
 		planIds: string[]
 		plans: PlansListItem[]
-		startDate: string
+		startDate: OperationalDateInt
 		stopIds: string[]
 	}
 	flags: {
@@ -72,7 +71,7 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 			canvas_profile: 'auto',
 			content: 'all',
 			plan_ids: [],
-			start_date: '',
+			start_date: null,
 		},
 		mode: 'controlled',
 	});
@@ -96,8 +95,7 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 	// C. Handle selections
 
 	const setStartDate = useCallback((value: null | OperationalDateInt) => {
-		const date = value === null ? '' : Dates.fromOperationalDateInt(value, 'Europe/Lisbon').toFormat('dd.MM.yyyy');
-		setFieldValue('start_date', date);
+		setFieldValue('start_date', value);
 	}, [setFieldValue]);
 
 	const setAgencyIds = useCallback((value: string[]) => {

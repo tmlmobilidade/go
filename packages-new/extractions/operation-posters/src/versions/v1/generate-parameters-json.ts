@@ -1,26 +1,19 @@
 /* * */
 
-import { Dates } from '@tmlmobilidade/go-utils-dates';
+import { OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 
 /**
  * Generate the ZPHERES parameters file for one poster export.
  * @param activeDate - The active date to use for the parameters.
  * @returns The parameters JSON.
  */
-export function generateParametersJson(activeDate?: string): string {
+export function generateParametersJson(startDate?: OperationalDateInt): string {
 	//
 
 	//
 	// Check if the active date is provided.
 
-	if (!activeDate) throw new Error('Missing active date.');
-
-	//
-	// Transform the active date to a date object.
-
-	const date = activeDate.includes('.')
-		? Dates.fromFormat(activeDate, 'dd.MM.yyyy', 'Europe/Lisbon')
-		: Dates.fromOperationalDateInt(activeDate, 'Europe/Lisbon');
+	if (!startDate) throw new Error('Missing start date.');
 
 	//
 	// Generate the parameters JSON.
@@ -31,7 +24,7 @@ export function generateParametersJson(activeDate?: string): string {
 		textParameters: [
 			{
 				id: 'Text.Validity.Date',
-				value: date.toFormat('dd.MM.yyyy'),
+				value: startDate.toString(),
 			},
 		],
 	};
