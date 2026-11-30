@@ -14,7 +14,7 @@ interface UseSessionReplayArgs {
 
 /* * */
 
-// The browser SDK uses the GO project's ingestion key.
+// Idk if this is correct............................
 const AMPLITUDE_API_KEY = '4d70f96e98b5b24d4e3898dcb50f2ec7';
 
 // The SDK is a single instance per page, so every init and shutdown runs in

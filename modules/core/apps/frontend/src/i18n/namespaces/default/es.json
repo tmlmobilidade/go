@@ -885,7 +885,11 @@
 						"label": "Grabación de sesiones"
 					}
 				},
-				"title": "Análisis de uso"
+				"notifications": {
+					"session_replay_disabled": "Grabación de sesiones desactivada",
+					"session_replay_enabled": "Grabación de sesiones activada"
+				},
+				"title": "Permisos de analítica"
 			},
 			"BasicInfo": {
 				"description": "Información básica del usuario",

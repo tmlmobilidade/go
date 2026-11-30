@@ -852,7 +852,11 @@
 						"label": "Session recording"
 					}
 				},
-				"title": "Usage Analytics"
+				"notifications": {
+					"session_replay_disabled": "Session recording disabled",
+					"session_replay_enabled": "Session recording enabled"
+				},
+				"title": "Analytics Permissions"
 			},
 			"BasicInfo": {
 				"description": "Basic user information",
