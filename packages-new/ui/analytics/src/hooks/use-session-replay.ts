@@ -14,7 +14,7 @@ interface UseSessionReplayArgs {
 
 /* * */
 
-const AMPLITUDE_API_KEY = process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY;
+const AMPLITUDE_API_KEY = process.env.GO_AMPLITUDE_API_KEY;
 
 // The SDK is a single instance per page, so every init and shutdown runs in
 // this queue. A shutdown therefore waits for the init it belongs to and can
