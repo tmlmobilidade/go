@@ -22,8 +22,8 @@ export function PlanPostersExtractBody() {
 	//
 	// B. Transform data
 
-	const pickerDate = context.data.activeDates
-		? OperationalDateIntSchema.parse(context.data.activeDates.split('.').reverse().join('-'))
+	const pickerDate = context.data.startDate
+		? OperationalDateIntSchema.parse(context.data.startDate.split('.').reverse().join('-'))
 		: null;
 
 	const availableCanvasProfiles = [
@@ -96,7 +96,7 @@ export function PlanPostersExtractBody() {
 						<DateInput
 							description={t('default:posterExport.PlanPostersExtractBody.activeDatesDescription')}
 							label={t('default:posterExport.PlanPostersExtractBody.activeDatesLabel')}
-							onChange={context.actions.setActiveDates}
+							onChange={context.actions.setStartDate}
 							value={pickerDate}
 							w="100%"
 							clearable
@@ -106,7 +106,7 @@ export function PlanPostersExtractBody() {
 				</>
 			)}
 
-			{context.data.activeDates && (
+			{context.data.startDate && (
 				<Section gap="md">
 					<SegmentedControl
 						fullWidth={true}
