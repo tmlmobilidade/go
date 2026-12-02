@@ -267,9 +267,9 @@ func TestRequestedRulesThroughGraph(t *testing.T) {
 		{name: "shape sequence column missing", rule: "shapes_shape_pt_sequence_strictly_increasing", setup: "CREATE TABLE shapes (shape_id TEXT); INSERT INTO shapes VALUES ('a'), ('a')"},
 		{name: "shapes table missing for sequence", rule: "shapes_shape_pt_sequence_strictly_increasing", setup: "CREATE TABLE trips (trip_id TEXT)"},
 		{name: "shapes table missing for distance", rule: "shapes_shape_dist_traveled_strictly_increasing", setup: "CREATE TABLE trips (trip_id TEXT)"},
-		{name: "required bicycle capacity", rule: "vehicles_vehicle_bicycle_capacity_exists", setup: "CREATE TABLE vehicles (bicycles_capacity TEXT); INSERT INTO vehicles VALUES ('0'), (NULL)", file: "vehicles", field: "bicycles_capacity", rows: [][]int{{1}}},
-		{name: "integer bicycle capacity", rule: "vehicles_vehicle_bicycle_capacity_valid", setup: "CREATE TABLE vehicles (bicycles_capacity TEXT); INSERT INTO vehicles VALUES ('0'), ('5'), ('-1'), ('1.5'), ('1e1'), (NULL)", file: "vehicles", field: "bicycles_capacity", rows: [][]int{{2}, {3}, {4}}},
-		{name: "vehicle emissions", rule: "vehicles_vehicle_emission_valid", setup: "CREATE TABLE vehicles (emission TEXT); INSERT INTO vehicles VALUES ('Euro VI'), ('N/A'), ('8'), ('Euro VIII')", file: "vehicles", field: "emission", rows: [][]int{{2}, {3}}},
+		{name: "required bicycle capacity", rule: "vehicles_bicycle_capacity_exists", setup: "CREATE TABLE vehicles (bicycles_capacity TEXT); INSERT INTO vehicles VALUES ('0'), (NULL)", file: "vehicles", field: "bicycles_capacity", rows: [][]int{{1}}},
+		{name: "integer bicycle capacity", rule: "vehicles_bicycle_capacity_valid", setup: "CREATE TABLE vehicles (bicycles_capacity TEXT); INSERT INTO vehicles VALUES ('0'), ('5'), ('-1'), ('1.5'), ('1e1'), (NULL)", file: "vehicles", field: "bicycles_capacity", rows: [][]int{{2}, {3}, {4}}},
+		{name: "vehicle emissions", rule: "vehicles_emission_valid", setup: "CREATE TABLE vehicles (emission TEXT); INSERT INTO vehicles VALUES ('Euro VI'), ('N/A'), ('8'), ('Euro VIII')", file: "vehicles", field: "emission", rows: [][]int{{2}, {3}}},
 		{name: "pattern distances", rule: "pattern_same_stop_dist_traveled", setup: `CREATE TABLE trips (trip_id TEXT, route_id TEXT, direction_id TEXT);
 			INSERT INTO trips VALUES ('a', 'r', '0'), ('b', 'r', '0');
 			CREATE TABLE stop_times (trip_id TEXT, stop_sequence TEXT, shape_dist_traveled TEXT);
@@ -379,7 +379,7 @@ func TestRequestedRulesWithFeedArchive(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	const capacityRule = "vehicles_vehicle_bicycle_capacity_valid"
+	const capacityRule = "vehicles_bicycle_capacity_valid"
 	const zoneRule = "stops_zone_id_foreign_key_exists"
 	configs := []types.Rule{
 		{RuleID: "vehicles_file_exists", Severity: types.SEVERITY_IGNORE},

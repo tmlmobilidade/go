@@ -12,21 +12,21 @@ import (
 # Attributes
 
   - File: [vehicles.txt]
-  - Field: wheelchair_accessible
+  - Field: propulsion
   - Presence: Required
   - Type: Enum
 
 # Description
 
-Accepted values include 0, 1, 2.
+Accepted values include 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 101, 102, 103, 104, 105, 106.
 Configured options may narrow that list. all_options bypasses the configured list.
 Missing or blank values are handled by the presence rule. Forbidden severity rejects supplied values.
 
 [vehicles.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/vehicles
 */
-func (VehiclesChecks) VehiclesVehicleWheelchairAccessibleValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
+func (VehiclesChecks) VehiclesPropulsionValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
 	//
 	// 1. Check the enum and configured options
-	return fields.CheckEnum(ctx, db, config, "vehicles", "wheelchair_accessible", "0", "1", "2")
+	return fields.CheckEnum(ctx, db, config, "vehicles", "propulsion", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "101", "102", "103", "104", "105", "106")
 }

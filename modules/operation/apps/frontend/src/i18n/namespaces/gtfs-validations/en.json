@@ -228,19 +228,19 @@
 				"trips_shape_no_reuse_per_route_direction": {
 					"default": "A shape must not be reused across route and direction pairs."
 				},
-				"vehicles_vehicle_bicycle_capacity_valid": {
+				"vehicles_bicycle_capacity_valid": {
 					"default": "The bicycles_capacity field must be a non-negative base-ten integer."
 				},
-				"vehicles_vehicle_car_capacity_valid": {
+				"vehicles_car_capacity_valid": {
 					"default": "The car_capacity field must be a non-negative base-ten integer."
 				},
-				"vehicles_vehicle_registration_date_valid": {
+				"vehicles_registration_date_valid": {
 					"default": "The registration_date field must be a real calendar date in YYYYMMDD format."
 				},
-				"vehicles_vehicle_seating_capacity_valid": {
+				"vehicles_seating_capacity_valid": {
 					"default": "The seating_capacity field must be a non-negative base-ten integer."
 				},
-				"vehicles_vehicle_standing_capacity_valid": {
+				"vehicles_standing_capacity_valid": {
 					"default": "The standing_capacity field must be a non-negative base-ten integer."
 				}
 			},

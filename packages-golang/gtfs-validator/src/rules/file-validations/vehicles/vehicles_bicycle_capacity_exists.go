@@ -12,25 +12,25 @@ import (
 # Attributes
 
   - File: [vehicles.txt]
-  - Field: wheelchair_accessible
+  - Field: bicycles_capacity
   - Presence: Required
-  - Type: Enum
+  - Type: Non-negative integer
 
 # Description
 
-Requires the wheelchair_accessible column and a nonblank value on each row.
+Requires the bicycles_capacity column and a nonblank value on each row.
 A missing table is handled by the file presence rule. Forbidden severity rejects supplied values.
 
 [vehicles.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/vehicles
 */
-func (VehiclesChecks) VehiclesVehicleWheelchairAccessibleExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
+func (VehiclesChecks) VehiclesBicycleCapacityExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
 	//
 	// 1. Reject supplied values when the field is forbidden
 	if config.Severity == types.SEVERITY_FORBIDDEN {
-		return fields.CheckForbiddenValues(ctx, db, config, "vehicles", "wheelchair_accessible")
+		return fields.CheckForbiddenValues(ctx, db, config, "vehicles", "bicycles_capacity")
 	}
 
 	// 2. Check column and value presence
-	return fields.CheckPresence(ctx, db, config, "vehicles", "wheelchair_accessible", true)
+	return fields.CheckPresence(ctx, db, config, "vehicles", "bicycles_capacity", true)
 }

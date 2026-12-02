@@ -12,25 +12,25 @@ import (
 # Attributes
 
   - File: [vehicles.txt]
-  - Field: make
-  - Presence: Required
-  - Type: Text
+  - Field: car_capacity
+  - Presence: Optional
+  - Type: Non-negative integer
 
 # Description
 
-Requires the make column and a nonblank value on each row.
+Requires the car_capacity column and a nonblank value on each row at error severity.
 A missing table is handled by the file presence rule. Forbidden severity rejects supplied values.
 
 [vehicles.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/vehicles
 */
-func (VehiclesChecks) VehiclesVehicleMakeExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
+func (VehiclesChecks) VehiclesCarCapacityExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
 	//
 	// 1. Reject supplied values when the field is forbidden
 	if config.Severity == types.SEVERITY_FORBIDDEN {
-		return fields.CheckForbiddenValues(ctx, db, config, "vehicles", "make")
+		return fields.CheckForbiddenValues(ctx, db, config, "vehicles", "car_capacity")
 	}
 
 	// 2. Check column and value presence
-	return fields.CheckPresence(ctx, db, config, "vehicles", "make", true)
+	return fields.CheckPresence(ctx, db, config, "vehicles", "car_capacity", false)
 }

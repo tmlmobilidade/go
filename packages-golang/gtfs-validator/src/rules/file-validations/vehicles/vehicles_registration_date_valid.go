@@ -13,25 +13,25 @@ import (
 # Attributes
 
   - File: [vehicles.txt]
-  - Field: bicycles_capacity
+  - Field: registration_date
   - Presence: Required
-  - Type: Non-negative integer
+  - Type: Date
 
 # Description
 
-Checks that each supplied bicycles_capacity is a non-negative base-ten integer.
+Checks that each supplied registration_date is a real calendar date in YYYYMMDD format.
 Missing or blank values are handled by the presence rule. Forbidden severity rejects supplied values.
 
 [vehicles.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/vehicles
 */
-func (VehiclesChecks) VehiclesVehicleBicycleCapacityValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
+func (VehiclesChecks) VehiclesRegistrationDateValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
 	//
 	// 1. Reject supplied values when the field is forbidden
 	if config.Severity == types.SEVERITY_FORBIDDEN {
-		return fields.CheckForbiddenValues(ctx, db, config, "vehicles", "bicycles_capacity")
+		return fields.CheckForbiddenValues(ctx, db, config, "vehicles", "registration_date")
 	}
 
 	// 2. Check the format of supplied values
-	return fields.CheckValues(ctx, db, config, "vehicles", "bicycles_capacity", "The bicycles_capacity field must be a non-negative base-ten integer.", validators.ValidateInteger)
+	return fields.CheckValues(ctx, db, config, "vehicles", "registration_date", "The registration_date field must be a real calendar date in YYYYMMDD format.", validators.ValidateDate)
 }

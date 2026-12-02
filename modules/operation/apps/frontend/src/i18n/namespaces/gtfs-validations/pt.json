@@ -228,19 +228,19 @@
 				"trips_shape_no_reuse_per_route_direction": {
 					"default": "Um traçado só pode ser usado para um par de linha e sentido."
 				},
-				"vehicles_vehicle_bicycle_capacity_valid": {
+				"vehicles_bicycle_capacity_valid": {
 					"default": "O campo bicycles_capacity tem de conter um número inteiro não negativo em base 10."
 				},
-				"vehicles_vehicle_car_capacity_valid": {
+				"vehicles_car_capacity_valid": {
 					"default": "O campo car_capacity tem de conter um número inteiro não negativo em base 10."
 				},
-				"vehicles_vehicle_registration_date_valid": {
+				"vehicles_registration_date_valid": {
 					"default": "O campo registration_date tem de conter uma data válida no formato YYYYMMDD."
 				},
-				"vehicles_vehicle_seating_capacity_valid": {
+				"vehicles_seating_capacity_valid": {
 					"default": "O campo seating_capacity tem de conter um número inteiro não negativo em base 10."
 				},
-				"vehicles_vehicle_standing_capacity_valid": {
+				"vehicles_standing_capacity_valid": {
 					"default": "O campo standing_capacity tem de conter um número inteiro não negativo em base 10."
 				}
 			},
