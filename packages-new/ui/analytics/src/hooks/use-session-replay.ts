@@ -52,7 +52,7 @@ export function useSessionReplay({ enabled, userId }: UseSessionReplayArgs) {
 		if (!isCurrentCapture) return;
 		// Each capture has its own instance, so a new user never reuses the previous identity
 		const amplitudeClient = createInstance();
-		// Skip a start that was cancelled while the SDK was loading
+		// Skip plugin setup if this capture is no longer current
 		if (!isCurrentCapture) return;
 		const replayPlugin = sessionReplayPlugin({ sampleRate: 1 });
 		stopCapture = async () => await amplitudeClient.remove(replayPlugin.name).promise;
