@@ -10,11 +10,26 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { type OperationPostersV1Tables } from '../types/context.js';
 import { type GtfsDate, type PosterYearPeriod } from '../types/interfaces.js';
 
-/* * */
-
-/** Classify the active dates of one plan using its agency's period and holiday calendars. */
+/**
+ * Classify the active dates of one plan using its agency's period and holiday calendars.
+ *
+ * @param serviceDates - The service dates to classify.
+ * @param plan - The plan to use for error messages.
+ * @param periods - The periods to use for classification. Must be sorted by date.
+ * @param holidays - The holidays to use for classification. Must be sorted by date.
+ * @returns A map of active dates by service ID, grouped by the plan's period code and the agency's day type.
+ */
 export function buildDatesMap(serviceDates: OperationPostersV1Tables['calendar_dates'], plan: Pick<Plan, '_id' | 'agency_id'>, periods: Pick<YearPeriod, '_id' | 'dates' | 'name'>[], holidays: Pick<Holiday, 'dates'>[]): Map<OperationalDateInt, GtfsDate> {
+	//
+
+	//
+	// Prepare periods by date
+
 	const periodsByDate = new Map<OperationalDateInt, PosterYearPeriod[]>();
+
+	//
+	// Build periods by date
+
 	for (const period of periods) {
 		const yearPeriod = { _id: period._id, name: period.name };
 		for (const date of new Set(period.dates)) {
@@ -24,7 +39,14 @@ export function buildDatesMap(serviceDates: OperationPostersV1Tables['calendar_d
 		}
 	}
 
+	//
+	// Prepare holiday dates
+
 	const holidayDates = new Set(holidays.flatMap(holiday => holiday.dates));
+
+	//
+	// Build dates map
+
 	const dates = new Map<OperationalDateInt, GtfsDate>();
 	for (const [serviceId, activeDates] of Object.entries(serviceDates)) {
 		for (const date of activeDates) {
