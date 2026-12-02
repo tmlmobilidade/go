@@ -15,11 +15,19 @@ export async function prepareCalendarServices(sqlTables: OperationPostersV1Table
 	//
 
 	//
-	// Get holidays and periods
+	// Get query and period codes
 
 	const query = { agency_ids: { $in: [plan.agency_id] } };
+	const periodCodes = sqlTables._db.databaseInstance
+		.prepare<[], string>('SELECT DISTINCT TRIM(period) FROM calendar_dates')
+		.pluck()
+		.all();
+
+	//
+	// Get holidays and periods
+
 	const holidays = await goDb.dates.holidays.findMany(query);
-	const periods = await goDb.offer.yearPeriods.findMany(query);
+	const periods = await goDb.offer.yearPeriods.findMany({ ...query, code: { $in: periodCodes } });
 
 	//
 	// Build dates map
