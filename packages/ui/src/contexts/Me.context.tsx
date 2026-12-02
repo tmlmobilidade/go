@@ -166,7 +166,7 @@ export const MeContextProvider = ({ children }: PropsWithChildren) => {
 
 	return (
 		<MeContext.Provider value={contextValue}>
-			<AnalyticsContextProvider analytics={meUser.analytics} userId={meUser._id}>
+			<AnalyticsContextProvider user={meUser}>
 				{children}
 			</AnalyticsContextProvider>
 		</MeContext.Provider>

@@ -2,15 +2,15 @@
 
 /* * */
 
-import { createInstance } from '@amplitude/analytics-browser';
+import { createInstance, Identify } from '@amplitude/analytics-browser';
 import { sessionReplayPlugin } from '@amplitude/plugin-session-replay-browser';
-import { type UserAnalytics } from '@tmlmobilidade/go-types-core';
+import { type MeUser, type UserAnalytics } from '@tmlmobilidade/go-types-core';
 
 /* * */
 
 interface UseSessionReplayArgs {
 	enabled: UserAnalytics['session_replay_enabled']
-	userId: string
+	user: Pick<MeUser, '_id' | 'email' | 'first_name' | 'last_name'>
 }
 
 /* * */
@@ -33,13 +33,13 @@ function enqueueSessionReplayTask(task: () => Promise<void> | void) {
  * It starts a capture when enabled and stops it when disabled, on logout, on user change or on unmount.
  * The capture is associated with the user id, so it can be used to group replays in Amplitude.
  */
-export function useSessionReplay({ enabled, userId }: UseSessionReplayArgs) {
+export function useSessionReplay({ enabled, user }: UseSessionReplayArgs) {
 	//
 
 	//
 	// A. Skip when the user has not opted in
 
-	if (!enabled || !userId || !AMPLITUDE_API_KEY) return;
+	if (!enabled || !user._id || !AMPLITUDE_API_KEY) return;
 
 	let isCurrentCapture = true;
 	let stopCapture: (() => Promise<void>) | undefined;
@@ -61,11 +61,17 @@ export function useSessionReplay({ enabled, userId }: UseSessionReplayArgs) {
 		await amplitudeClient.init(AMPLITUDE_API_KEY, {
 			autocapture: false,
 			// The GO user id groups this user's replays in Amplitude
-			deviceId: userId,
+			deviceId: user._id,
 			instanceName: 'go',
 			serverZone: 'EU',
 			sessionId: Date.now(),
+			userId: user._id,
 		}).promise;
+		await amplitudeClient.identify(
+			new Identify()
+				.set('email', user.email)
+				.set('name', `${user.first_name} ${user.last_name}`),
+		).promise;
 	});
 
 	//

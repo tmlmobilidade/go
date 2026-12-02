@@ -2,7 +2,7 @@
 
 /* * */
 
-import { type UserAnalytics } from '@tmlmobilidade/go-types-core';
+import { type MeUser } from '@tmlmobilidade/go-types-core';
 import { createContext, type PropsWithChildren, useContext } from 'react';
 
 import { useSessionReplay } from '../hooks/use-session-replay.js';
@@ -16,8 +16,7 @@ interface AnalyticsContextState {
 }
 
 interface AnalyticsContextProviderProps extends PropsWithChildren {
-	analytics?: null | UserAnalytics
-	userId: string
+	user: MeUser
 }
 
 /* * */
@@ -32,7 +31,7 @@ export const useAnalyticsContext = () => {
 
 /* * */
 
-export const AnalyticsContextProvider = ({ analytics, children, userId }: AnalyticsContextProviderProps) => {
+export const AnalyticsContextProvider = ({ children, user }: AnalyticsContextProviderProps) => {
 	//
 
 	//
@@ -41,14 +40,14 @@ export const AnalyticsContextProvider = ({ analytics, children, userId }: Analyt
 	// Users without stored analytics settings have not opted in to session replay
 	const contextValue: AnalyticsContextState = {
 		flags: {
-			sessionReplayEnabled: analytics?.session_replay_enabled ?? false,
+			sessionReplayEnabled: user.analytics?.session_replay_enabled ?? false,
 		},
 	};
 
 	//
 	// B. Handle actions
 
-	useSessionReplay({ enabled: contextValue.flags.sessionReplayEnabled, userId });
+	useSessionReplay({ enabled: contextValue.flags.sessionReplayEnabled, user });
 
 	//
 	// C. Render components
