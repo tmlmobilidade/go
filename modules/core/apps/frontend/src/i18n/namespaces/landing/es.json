@@ -26,6 +26,13 @@
 		}
 	},
 	"LandingModules": {
+		"hub": {
+			"open_data": {
+				"description": "O Hub é o ponto de entrada para todas as funcionalidades do GO. Aqui podes encontrar todos os recursos essenciais para a gestão de transportes públicos.",
+				"subtitle": "O Hub é o ponto de entrada para todas as funcionalidades do GO.",
+				"title": "Hub"
+			}
+		},
 		"infrastructure": {
 			"stops": {
 				"description": "Con un módulo dedicado a la gestión de la infraestructura, GO simplifica la mantenimiento de la base de paradas organizada y siempre actualizada.",

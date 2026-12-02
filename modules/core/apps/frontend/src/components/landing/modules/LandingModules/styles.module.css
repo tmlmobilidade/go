@@ -46,12 +46,6 @@
 		padding: 0;
 	}
 
-	.intro .introVideo {
-		width: 100%;
-		height: auto;
-		aspect-ratio: 16 / 9;
-	}
-
 	.connector {
 		height: 56px;
 		margin-left: 33px;

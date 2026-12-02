@@ -8,7 +8,6 @@ import styles from './styles.module.css';
 import { LandingSection } from '../../shared/LandingContainer';
 import { LandingInfoBlock } from '../../shared/LandingInfoBlock';
 import { LandingModuleBlock } from '../LandingModuleBlock';
-import { LandingVideoModalButton } from '../LandingVideoModalButton';
 
 /* * */
 
@@ -31,13 +30,7 @@ export function LandingModules() {
 					<LandingInfoBlock
 						description={t('landing:LandingModules.intro.description')}
 						title={t('landing:LandingModules.intro.title')}
-					>
-						<LandingVideoModalButton
-							className={styles.introVideo}
-							thumbnailSrc="/core/assets/landing/modules/hub-video-thumbnail.jpg"
-							videoSrc="https://storage.carrismetropolitana.pt/static/go/hub.mp4"
-						/>
-					</LandingInfoBlock>
+					/>
 				</Section>
 			</div>
 
@@ -104,6 +97,19 @@ export function LandingModules() {
 						subtitle: t('landing:LandingModules.performance.performance.subtitle'),
 						thumbnailSrc: '/core/assets/landing/modules/performance-video-thumbnail.jpg',
 						videoSrc: 'https://storage.carrismetropolitana.pt/static/go/performance.mp4',
+					}]}
+				/>
+
+				<div className={styles.connector} />
+
+				<LandingModuleBlock
+					index={5}
+					title={t('landing:LandingModules.hub.open_data.title')}
+					content={[{
+						description: t('landing:LandingModules.hub.open_data.description'),
+						subtitle: t('landing:LandingModules.hub.open_data.subtitle'),
+						thumbnailSrc: '/core/assets/landing/modules/hub-video-thumbnail.jpg',
+						videoSrc: 'https://storage.carrismetropolitana.pt/static/go/hub.mp4',
 					}]}
 				/>
 

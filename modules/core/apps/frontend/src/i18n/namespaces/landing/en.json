@@ -26,6 +26,13 @@
 		}
 	},
 	"LandingModules": {
+		"hub": {
+			"open_data": {
+				"description": "The Hub is the entry point to all GO's functionalities. Here you can find all the essential resources for managing public transport.",
+				"subtitle": "The Hub is the entry point to all GO's functionalities.",
+				"title": "Hub"
+			}
+		},
 		"infrastructure": {
 			"stops": {
 				"description": "With a dedicated module for infrastructure management, the GO makes it simple to keep stop information organized and always up to date.",
