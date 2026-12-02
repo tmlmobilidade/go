@@ -15,7 +15,7 @@ interface UseSessionReplayArgs {
 
 /* * */
 
-// Idk if this is correct............................
+// Amplitude API key for initializing the analytics instance
 const AMPLITUDE_API_KEY = '4d70f96e98b5b24d4e3898dcb50f2ec7';
 
 // Every start and cleanup runs in this queue. A cleanup therefore waits for the
