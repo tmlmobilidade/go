@@ -58,6 +58,4 @@ export const AnalyticsContextProvider = ({ analytics, children, userId }: Analyt
 			{children}
 		</AnalyticsContext.Provider>
 	);
-
-	//
 };

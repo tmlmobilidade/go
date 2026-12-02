@@ -23,7 +23,7 @@ export type UserPreferenceValue = z.infer<typeof UserPreferenceValueSchema>;
 /* * */
 
 export const UserSchema = BaseDocumentSchema.extend({
-	analytics: UserAnalyticsSchema.nullish(),
+	analytics: UserAnalyticsSchema.nullable().default(null),
 	dismissed_banners: z.array(UserBannerDismissalSchema).default([]),
 	email: z.email(),
 	email_verified: UnixMillisecondsSchema.nullable().default(null),

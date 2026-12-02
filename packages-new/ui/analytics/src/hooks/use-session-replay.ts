@@ -2,10 +2,9 @@
 
 /* * */
 
+import { createInstance } from '@amplitude/analytics-browser';
+import { sessionReplayPlugin } from '@amplitude/plugin-session-replay-browser';
 import { type UserAnalytics } from '@tmlmobilidade/go-types-core';
-import { useEffect } from 'react';
-
-import { createAmplitudeClient } from '../client.js';
 
 /* * */
 
@@ -29,53 +28,52 @@ function enqueueSessionReplayTask(task: () => Promise<void> | void) {
 		.catch(error => console.error('[analytics] Session replay failed:', error));
 }
 
-/* * */
-
+/**
+ * Hooks into the session replay feature of Amplitude.
+ * It starts a capture when enabled and stops it when disabled, on logout, on user change or on unmount.
+ * The capture is associated with the user id, so it can be used to group replays in Amplitude.
+ */
 export function useSessionReplay({ enabled, userId }: UseSessionReplayArgs) {
-	useEffect(() => {
-		//
+	//
 
-		//
-		// A. Skip when the user has not opted in
+	//
+	// A. Skip when the user has not opted in
 
-		if (!enabled || !userId || !AMPLITUDE_API_KEY) return;
+	if (!enabled || !userId || !AMPLITUDE_API_KEY) return;
 
-		let isCurrentCapture = true;
-		let stopCapture: (() => Promise<void>) | undefined;
+	let isCurrentCapture = true;
+	let stopCapture: (() => Promise<void>) | undefined;
 
-		//
-		// B. Start one capture for this user and page session
+	//
+	// B. Start one capture for this user and page session
 
-		enqueueSessionReplayTask(async () => {
-			// Skip a start that was cancelled before its turn in the queue
-			if (!isCurrentCapture) return;
-			// Each capture has its own instance, so a new user never reuses the previous identity
-			const { amplitude, sessionReplayPlugin } = await createAmplitudeClient();
-			// Skip a start that was cancelled while the SDK was loading
-			if (!isCurrentCapture) return;
-			const replayPlugin = sessionReplayPlugin({ sampleRate: 1 });
-			stopCapture = async () => await amplitude.remove(replayPlugin.name).promise;
-			// The SDK queues add() until init() finishes, so only init() is awaited
-			amplitude.add(replayPlugin);
-			await amplitude.init(AMPLITUDE_API_KEY, {
-				autocapture: false,
-				// The GO user id groups this user's replays in Amplitude
-				deviceId: userId,
-				instanceName: 'go',
-				serverZone: 'EU',
-				sessionId: Date.now(),
-			}).promise;
-		});
+	enqueueSessionReplayTask(async () => {
+		// Skip a start that was cancelled before its turn in the queue
+		if (!isCurrentCapture) return;
+		// Each capture has its own instance, so a new user never reuses the previous identity
+		const amplitudeClient = createInstance();
+		// Skip a start that was cancelled while the SDK was loading
+		if (!isCurrentCapture) return;
+		const replayPlugin = sessionReplayPlugin({ sampleRate: 1 });
+		stopCapture = async () => await amplitudeClient.remove(replayPlugin.name).promise;
+		// The SDK queues add() until init() finishes, so only init() is awaited
+		amplitudeClient.add(replayPlugin);
+		await amplitudeClient.init(AMPLITUDE_API_KEY, {
+			autocapture: false,
+			// The GO user id groups this user's replays in Amplitude
+			deviceId: userId,
+			instanceName: 'go',
+			serverZone: 'EU',
+			sessionId: Date.now(),
+		}).promise;
+	});
 
-		//
-		// C. Stop the capture when disabled, on logout, on user change or on unmount
+	//
+	// C. Stop the capture when disabled, on logout, on user change or on unmount
 
-		return () => {
-			isCurrentCapture = false;
-			// Removing the plugin shuts down the replay and sends the last batch
-			enqueueSessionReplayTask(async () => await stopCapture?.());
-		};
-
-		//
-	}, [enabled, userId]);
+	return () => {
+		isCurrentCapture = false;
+		// Removing the plugin shuts down the replay and sends the last batch
+		enqueueSessionReplayTask(async () => await stopCapture?.());
+	};
 }
