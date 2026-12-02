@@ -26,7 +26,7 @@ Missing shape IDs and missing or invalid direction IDs are handled by their fiel
 
 [trips.txt]: https://gtfs.org/schedule/reference/#tripstxt
 */
-func (TripsChecks) TripShapeIDUsesDirectionID(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
+func (TripsChecks) TripsShapeIDUsesDirectionID(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
 	//
 	// 1. Check if the trips table exists

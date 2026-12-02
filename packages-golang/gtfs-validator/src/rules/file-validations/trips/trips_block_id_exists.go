@@ -3,6 +3,7 @@ package trips
 import (
 	"context"
 	"database/sql"
+
 	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
 	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/utils/fields"
 )
@@ -45,7 +46,7 @@ At forbidden severity, rejects supplied values.
 [trips.txt]: https://gtfs.org/schedule/reference/#tripstxt
 [transfers]: https://gtfs.org/documentation/schedule/reference/#transferstxt
 */
-func (TripsChecks) TripBlockIDExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
+func (TripsChecks) TripsBlockIDExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
 	//
 	// 1. Reject supplied values when the field is forbidden
