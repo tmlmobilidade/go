@@ -14,6 +14,7 @@ type UpdateRule = (rule?: AgenciesDetailValidationRule) => GtfsValidationRule | 
 
 interface AgenciesDetailValidationRulesContextState {
 	actions: {
+		replaceRules: (rules: AgenciesDetailValidationRule[]) => void
 		selectRule: (ruleId: GtfsValidatorRuleId) => void
 		setSearch: (value: string) => void
 		setSeverityFilter: (value: null | string) => void
@@ -80,6 +81,12 @@ export function AgenciesDetailValidationRulesContextProvider({ children }: Props
 	//
 	// C. Handle actions
 
+	const replaceRules = useCallback((nextRules: AgenciesDetailValidationRule[]) => {
+		if (!editEnabled) return;
+		setSelectedId(undefined);
+		form.setValue('plans.validation_rules', nextRules, { shouldDirty: true, shouldValidate: true });
+	}, [editEnabled, form]);
+
 	const selectRule = useCallback((ruleId: GtfsValidatorRuleId) => {
 		setSelectedId(currentId => currentId === ruleId ? undefined : ruleId);
 	}, []);
@@ -109,11 +116,11 @@ export function AgenciesDetailValidationRulesContextProvider({ children }: Props
 	// D. Return state
 
 	const value = useMemo<AgenciesDetailValidationRulesContextState>(() => ({
-		actions: { selectRule, setSearch, setSeverityFilter, updateRule },
+		actions: { replaceRules, selectRule, setSearch, setSeverityFilter, updateRule },
 		data: { configuredEntries, entries: matchingEntries, entriesById, selectedEntry, selectedRule },
 		filters,
 		flags: { can_edit: editEnabled },
-	}), [configuredEntries, editEnabled, entriesById, filters, matchingEntries, selectRule, selectedEntry, selectedRule, setSearch, setSeverityFilter, updateRule]);
+	}), [configuredEntries, editEnabled, entriesById, filters, matchingEntries, replaceRules, selectRule, selectedEntry, selectedRule, setSearch, setSeverityFilter, updateRule]);
 
 	return <AgenciesDetailValidationRulesContext.Provider value={value}>{children}</AgenciesDetailValidationRulesContext.Provider>;
 }
