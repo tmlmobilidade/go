@@ -41,7 +41,7 @@ func TestAgencyFormatRules(t *testing.T) {
 		{"fare_url", "('http://example.org/fares'), ('ftp://example.org/fares'), (NULL)", [][]int{{1}}},
 		{"lang", "('pt-PT'), ('zh-Hant'), ('en_US'), ('??'), (' ')", [][]int{{2}, {3}}},
 		{"phone", "('(+351) 21 123-4567'), ('503-238-RIDE'), ('information only'), ('21 call us')", [][]int{{2}, {3}}},
-		{"timezone", "('Europe/Lisbon'), ('Local'), ('Europe/Madrid'), (NULL)", [][]int{{1}, {0, 2}}},
+		{"timezone", "('Europe/Lisbon'), ('Local'), ('Europe/Madrid'), (NULL), (' ')", [][]int{{1}}},
 	} {
 		t.Run(test.field, func(t *testing.T) {
 			column := "agency_" + test.field
@@ -50,6 +50,14 @@ func TestAgencyFormatRules(t *testing.T) {
 			checkAgencyRule(t, setup, config, test.want)
 		})
 	}
+}
+
+func TestAgencyTimezoneSameAllEntries(t *testing.T) {
+	const agencyTable = "CREATE TABLE agency (agency_timezone TEXT);"
+	config := types.Rule{RuleID: "agency_timezone_same_all_entries", Severity: types.SEVERITY_WARNING}
+	checkAgencyRule(t, "CREATE TABLE agency (agency_name TEXT);", config, nil)
+	checkAgencyRule(t, agencyTable+"INSERT INTO agency VALUES (' Europe/Lisbon '), ('Europe/Lisbon'), ('Local'), (NULL), (' ');", config, nil)
+	checkAgencyRule(t, agencyTable+"INSERT INTO agency VALUES ('Europe/Lisbon'), ('Local'), ('Europe/Madrid'), ('Europe/Lisbon'), (NULL), (' ');", config, [][]int{{0, 2, 3}})
 }
 
 func TestAgencyConfiguredValuesAndDuplicateIDs(t *testing.T) {

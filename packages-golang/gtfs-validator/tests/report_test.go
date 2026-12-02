@@ -123,7 +123,10 @@ func TestReportRetainsTranslationVariants(t *testing.T) {
 		CREATE TABLE agency (agency_timezone TEXT);
 		INSERT INTO agency VALUES ('Europe/Lisbon'), ('Local'), ('Europe/Madrid');
 	`
-	graph, err := rules.NewValidationGraph([]types.Rule{{RuleID: "agency_timezone_valid", Severity: types.SEVERITY_ERROR}})
+	graph, err := rules.NewValidationGraph([]types.Rule{
+		{RuleID: "agency_timezone_valid", Severity: types.SEVERITY_ERROR},
+		{RuleID: "agency_timezone_same_all_entries", Severity: types.SEVERITY_WARNING},
+	})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -132,24 +135,29 @@ func TestReportRetainsTranslationVariants(t *testing.T) {
 		t.Fatal(err)
 	}
 	service := services.NewReport()
-	for _, finding := range results[0].Value {
-		service.Add(results[0].ID, finding)
+	for _, result := range results {
+		for _, finding := range result.Value {
+			service.Add(result.ID, finding)
+		}
 	}
 	summary := service.Summary()
-	if summary.Totals != (types.Totals{Errors: 1}) {
-		t.Fatal(summary.Totals)
+	if summary.Totals != (types.Totals{Errors: 1, Warnings: 1}) || len(summary.Results) != 2 {
+		t.Fatal(summary)
 	}
-	result := summary.Results[0]
-	if !reflect.DeepEqual(result.DescriptionTranslation, &types.Translation{Variant: "default"}) || len(result.Messages) != 2 {
-		t.Fatal(result)
+	consistency, validity := summary.Results[0], summary.Results[1]
+	if consistency.RuleID != "agency_timezone_same_all_entries" || len(consistency.Messages) != 1 ||
+		!reflect.DeepEqual(consistency.DescriptionTranslation, &types.Translation{Variant: "default"}) ||
+		!reflect.DeepEqual(consistency.Messages[0].Translation, &types.Translation{Variant: "default"}) {
+		t.Fatal(consistency)
 	}
-	want := &types.Translation{Variant: "invalid_timezone", Values: map[string]string{"value": "Local"}}
-	if !reflect.DeepEqual(result.Messages[0].Translation, want) ||
-		!reflect.DeepEqual(result.Messages[1].Translation, &types.Translation{Variant: "inconsistent_timezones"}) {
-		t.Fatal(result.Messages)
+	want := &types.Translation{Variant: "default", Values: map[string]string{"value": "Local"}}
+	if validity.RuleID != "agency_timezone_valid" || len(validity.Messages) != 1 ||
+		!reflect.DeepEqual(validity.DescriptionTranslation, &types.Translation{Variant: "default"}) ||
+		!reflect.DeepEqual(validity.Messages[0].Translation, want) {
+		t.Fatal(validity)
 	}
-	result.Messages[0].Translation.Values["value"] = "modified"
-	if !reflect.DeepEqual(service.Summary().Results[0].Messages[0].Translation, want) {
+	validity.Messages[0].Translation.Values["value"] = "modified"
+	if !reflect.DeepEqual(service.Summary().Results[1].Messages[0].Translation, want) {
 		t.Fatal("snapshot aliases service translation values")
 	}
 }

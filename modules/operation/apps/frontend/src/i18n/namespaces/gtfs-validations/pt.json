@@ -24,8 +24,11 @@
 				"agency_phone_valid": {
 					"default": "O campo agency_phone contém um número de telefone inválido."
 				},
+				"agency_timezone_same_all_entries": {
+					"default": "Todos os operadores do feed têm de usar o mesmo fuso horário."
+				},
 				"agency_timezone_valid": {
-					"default": "Os fusos horários dos operadores têm de ser válidos e iguais em todo o feed."
+					"default": "Os fusos horários dos operadores têm de ser nomes de fusos horários IANA válidos."
 				},
 				"agency_url_valid": {
 					"default": "O campo agency_url contém um URL HTTP ou HTTPS inválido."
@@ -288,8 +291,10 @@
 				"agency_id_matched_with_agency_name": {
 					"default": "O identificador de operador “{id}” está associado ao nome inesperado “{name}”."
 				},
+				"agency_timezone_same_all_entries": {
+					"inconsistent_timezones": "Todos os operadores do feed têm de usar o mesmo fuso horário."
+				},
 				"agency_timezone_valid": {
-					"inconsistent_timezones": "Todos os operadores do feed têm de usar o mesmo fuso horário.",
 					"invalid_timezone": "O fuso horário IANA “{value}” é inválido."
 				},
 				"calendar_dates_date_unique_per_service_id": {

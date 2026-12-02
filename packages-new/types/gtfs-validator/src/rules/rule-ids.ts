@@ -27,6 +27,7 @@ export const GtfsValidatorRuleIdValues = [
 	'agency_phone_exists',
 	'agency_phone_valid',
 	'agency_timezone_exists',
+	'agency_timezone_same_all_entries',
 	'agency_timezone_valid',
 	'agency_url_exists',
 	'agency_url_valid',
