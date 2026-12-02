@@ -26,6 +26,17 @@
 				"warning": "Warning"
 			}
 		},
+		"AgenciesDetailValidationRulesClipboard": {
+			"cancel": "Cancel",
+			"copy": "Copy all rules",
+			"copy_error": "Could not copy rules to the clipboard.",
+			"copy_success": "Validation rules copied to the clipboard.",
+			"paste": "Paste rules",
+			"paste_description": "Pasting replaces all validation rules in this form. Save the agency to keep the changes.",
+			"paste_error": "Invalid validation rules. Paste the JSON copied from the validation rules editor.",
+			"paste_label": "Validation rules (JSON)",
+			"replace": "Replace rules"
+		},
 		"AgenciesDetailValidationRulesFilters": {
 			"search": "Search rules...",
 			"severity": "Severity"

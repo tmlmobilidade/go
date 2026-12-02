@@ -26,6 +26,17 @@
 				"warning": "Aviso"
 			}
 		},
+		"AgenciesDetailValidationRulesClipboard": {
+			"cancel": "Cancelar",
+			"copy": "Copiar todas las reglas",
+			"copy_error": "No se pudieron copiar las reglas al portapapeles.",
+			"copy_success": "Reglas de validación copiadas al portapapeles.",
+			"paste": "Pegar reglas",
+			"paste_description": "Al pegar se sustituyen todas las reglas de validación del formulario. Guarda la agencia para conservar los cambios.",
+			"paste_error": "Las reglas de validación no son válidas. Pega el JSON copiado del editor de reglas de validación.",
+			"paste_label": "Reglas de validación (JSON)",
+			"replace": "Sustituir reglas"
+		},
 		"AgenciesDetailValidationRulesFilters": {
 			"search": "Buscar regla...",
 			"severity": "Severidad"

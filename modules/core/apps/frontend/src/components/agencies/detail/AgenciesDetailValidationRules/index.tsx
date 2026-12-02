@@ -1,6 +1,6 @@
 'use client';
 
-import { CloseButton, Collapsible, PanesManager, Section } from '@tmlmobilidade/ui';
+import { Collapsible, PanesManager, Section } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
@@ -8,6 +8,7 @@ import styles from './styles.module.css';
 import { useAgenciesDetailAgencyId } from '../use-agencies-detail-agency-id';
 import { AgenciesDetailValidationRuleInspector } from './AgenciesDetailValidationRuleInspector';
 import { AgenciesDetailValidationRulesContextProvider } from './AgenciesDetailValidationRules.context';
+import { AgenciesDetailValidationRulesClipboard } from './AgenciesDetailValidationRulesClipboard';
 import { AgenciesDetailValidationRulesFilters } from './AgenciesDetailValidationRulesFilters';
 import { AgenciesDetailValidationRulesGraph } from './AgenciesDetailValidationRulesGraph';
 import { AgenciesDetailValidationRulesTable } from './AgenciesDetailValidationRulesTable';
@@ -33,6 +34,7 @@ export function AgenciesDetailValidationRules() {
 		>
 			<AgenciesDetailValidationRulesContextProvider key={agencyId}>
 				<Section className={styles.container} gap="md">
+					<AgenciesDetailValidationRulesClipboard />
 					<PanesManager
 						id="agencies-validation-rules"
 						stackBelow={650}
