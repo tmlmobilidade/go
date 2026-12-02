@@ -175,6 +175,7 @@ export const GtfsValidatorRuleIdValues = [
 	'stop_times_location_group_id_exists',
 	'stop_times_location_group_id_forbidden',
 	'stop_times_location_id_forbidden',
+	'stop_times_no_consecutive_stops',
 	'stop_times_pickup_booking_rule_id_exists',
 	'stop_times_pickup_booking_rule_id_foreign_key_exists',
 	'stop_times_pickup_type_exists',
