@@ -1,6 +1,6 @@
 'use client';
 
-import { CloseButton, Section } from '@tmlmobilidade/ui';
+import { CloseButton, IdTag, Label, Section } from '@tmlmobilidade/ui';
 
 import { AgenciesDetailValidationRuleDependencies } from '../AgenciesDetailValidationRuleDependencies';
 import { AgenciesDetailValidationRuleModifier } from '../AgenciesDetailValidationRuleModifier';
@@ -24,7 +24,10 @@ export function AgenciesDetailValidationRuleInspector() {
 
 	return (
 		<Section key={agenciesDetailValidationRulesContext.data.selectedEntry.ruleId} gap="md" padding="none">
-			<CloseButton onClick={() => agenciesDetailValidationRulesContext.actions.selectRule(undefined)} type="close" />
+			<Section flexDirection="row" justifyContent="space-between">
+				<CloseButton onClick={() => agenciesDetailValidationRulesContext.actions.selectRule(undefined)} type="close" />
+				<IdTag id={agenciesDetailValidationRulesContext.data.selectedEntry.ruleId} copyOnClick />
+			</Section>
 			<AgenciesDetailValidationRuleSeverity />
 			<AgenciesDetailValidationRuleDependencies />
 			<AgenciesDetailValidationRuleModifier />
