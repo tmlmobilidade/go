@@ -33,7 +33,7 @@ direction (0 or 1) are skipped; their field checks handle those values.
 
 [trips.txt]: https://gtfs.org/schedule/reference/#tripstxt
 */
-func (TripsChecks) TripssShapeNoReusePerRouteDirection(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
+func (TripsChecks) TripsShapeNoReusePerRouteDirection(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
 	//
 	// 1. Check if the trips table exists
