@@ -6,6 +6,9 @@
 				"severity": "Severity"
 			},
 			"rule_descriptions": {
+				"agencies_max_entries": {
+					"default": "agency.txt exceeds the maximum of {maximum} entries."
+				},
 				"agency_email_valid": {
 					"default": "The agency_email field contains an invalid email address."
 				},
@@ -276,6 +279,9 @@
 			"no_rule_selected": "Select a rule to see details",
 			"open_documentation": "View rule documentation",
 			"rule_messages": {
+				"agencies_max_entries": {
+					"default": "agency.txt contains {count} entries. The maximum is {maximum}."
+				},
 				"agency_email_valid": {
 					"default": "Invalid email address “{value}”."
 				},

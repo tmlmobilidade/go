@@ -6,6 +6,9 @@
 				"severity": "Severidade"
 			},
 			"rule_descriptions": {
+				"agencies_max_entries": {
+					"default": "O ficheiro agency.txt excede o máximo de {maximum} registos."
+				},
 				"agency_email_valid": {
 					"default": "O campo agency_email contém um endereço de correio eletrónico inválido."
 				},
@@ -276,6 +279,9 @@
 			"no_rule_selected": "Seleciona uma regra para ver detalhes",
 			"open_documentation": "Consultar documentação desta regra",
 			"rule_messages": {
+				"agencies_max_entries": {
+					"default": "O ficheiro agency.txt contém {count} registos. O máximo é {maximum}."
+				},
 				"agency_email_valid": {
 					"default": "O endereço de correio eletrónico “{value}” é inválido."
 				},

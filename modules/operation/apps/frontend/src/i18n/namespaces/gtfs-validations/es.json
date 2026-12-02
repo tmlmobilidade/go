@@ -6,6 +6,9 @@
 				"severity": "Severidad"
 			},
 			"rule_descriptions": {
+				"agencies_max_entries": {
+					"default": "El archivo agency.txt supera el máximo de {maximum} registros."
+				},
 				"agency_email_valid": {
 					"default": "El campo agency_email contiene una dirección de correo electrónico no válida."
 				},
@@ -276,6 +279,9 @@
 			"no_rule_selected": "Selecciona una regla para ver detalles",
 			"open_documentation": "Consultar documentación de esta regla",
 			"rule_messages": {
+				"agencies_max_entries": {
+					"default": "El archivo agency.txt contiene {count} registros. El máximo es {maximum}."
+				},
 				"agency_email_valid": {
 					"default": "La dirección de correo electrónico «{value}» no es válida."
 				},

@@ -10,6 +10,7 @@ import { z } from 'zod';
  */
 
 export const GtfsValidatorRuleIdValues = [
+	'agencies_max_entries',
 	'agency_email_exists',
 	'agency_email_valid',
 	'agency_fare_url_exists',
