@@ -5,6 +5,8 @@
 import { type UserAnalytics } from '@tmlmobilidade/go-types-core';
 import { useEffect } from 'react';
 
+import { createAmplitudeClient } from '../client.js';
+
 /* * */
 
 interface UseSessionReplayArgs {
@@ -47,13 +49,10 @@ export function useSessionReplay({ enabled, userId }: UseSessionReplayArgs) {
 		enqueueSessionReplayTask(async () => {
 			// Skip a start that was cancelled before its turn in the queue
 			if (!isCurrentCapture) return;
-			// Load the SDK only in the browser and only for users who opted in
-			const { createInstance } = await import('@amplitude/analytics-browser');
-			const { sessionReplayPlugin } = await import('@amplitude/plugin-session-replay-browser');
+			// Each capture has its own instance, so a new user never reuses the previous identity
+			const { amplitude, sessionReplayPlugin } = await createAmplitudeClient();
 			// Skip a start that was cancelled while the SDK was loading
 			if (!isCurrentCapture) return;
-			// Each capture has its own instance, so a new user never reuses the previous identity
-			const amplitude = createInstance();
 			const replayPlugin = sessionReplayPlugin({ sampleRate: 1 });
 			stopCapture = async () => await amplitude.remove(replayPlugin.name).promise;
 			// The SDK queues add() until init() finishes, so only init() is awaited
