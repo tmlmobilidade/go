@@ -26,7 +26,7 @@ Missing values are handled by trip_route_id_exists.
 
 [trips.txt]: https://gtfs.org/schedule/reference/#trips
 */
-func (TripsChecks) TripRouteIDForeignKeyExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
+func (TripsChecks) TripsRouteIDForeignKeyExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
 	//
 	// 1. Report each route_id missing from routes.txt

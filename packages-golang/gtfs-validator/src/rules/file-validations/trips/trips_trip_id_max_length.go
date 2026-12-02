@@ -3,6 +3,7 @@ package trips
 import (
 	"context"
 	"database/sql"
+
 	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
 	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/utils/fields"
 )
@@ -22,7 +23,7 @@ Blank values are handled by trip_id_exists.
 
 [trips.txt]: https://gtfs.org/schedule/reference/#trips
 */
-func (TripsChecks) TripIDMaxLength(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
+func (TripsChecks) TripsTripIDMaxLength(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
 	//
 	// 1. Validate that each supplied trip ID is at most 36 bytes long

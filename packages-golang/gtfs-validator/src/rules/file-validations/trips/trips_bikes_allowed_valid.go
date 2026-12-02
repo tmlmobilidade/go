@@ -31,7 +31,7 @@ Valid options are:
 
 [trips.txt]: https://gtfs.org/schedule/reference/#tripstxt
 */
-func (TripsChecks) TripBikesAllowedValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
+func (TripsChecks) TripsBikesAllowedValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
 	//
 	// 1. Prepare the diagnostic for the configured severity

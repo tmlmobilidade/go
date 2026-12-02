@@ -24,7 +24,7 @@ Validation: Reports duplicate nonblank trip_id values with all of their source r
 
 [trips.txt]: https://gtfs.org/schedule/reference/#trips
 */
-func (TripsChecks) TripIDUnique(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
+func (TripsChecks) TripsTripIDUnique(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
 	//
 	// 1. Check for duplicate values

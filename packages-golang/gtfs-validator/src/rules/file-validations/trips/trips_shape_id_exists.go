@@ -32,7 +32,7 @@ At forbidden severity, rejects supplied shape_id values.
 
 [trips.txt]: https://gtfs.org/schedule/reference/#tripstxt
 */
-func (TripsChecks) TripShapeIDExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
+func (TripsChecks) TripsShapeIDExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
 	//
 	// 1. Apply the configured requirement to every trip

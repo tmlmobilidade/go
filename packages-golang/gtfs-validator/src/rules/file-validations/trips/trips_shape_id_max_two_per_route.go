@@ -14,27 +14,28 @@ import (
 # Attributes
 
   - File: [trips.txt]
-  - Field: trip_headsign
-  - Presence: Optional
-  - Type: Text
+  - Field: shape_id
+  - Presence: Conditionally Required
+  - Type: Foreign Key referencing shapes.shape_id
 
 # Description
 
-Text that appears on signage identifying the trip's destination to riders.
-This field is recommended for all services with headsign text displayed on the vehicle which may be used to distinguish amongst trips in a route.
+Identifies a geospatial shape describing the vehicle travel path for a trip.
 
-If the headsign changes during a trip, values for `trip_headsign` may be overridden by defining values in `stop_times.stop_headsign` for specific `stop_time`s along the trip.
+Conditionally Required:
+  - Required if the trip has a continuous pickup or drop-off behavior defined either in routes.txt or in stop_times.txt.
+  - Optional otherwise.
 
-Validation: Each route may have at most two distinct nonblank trip_headsign values.
+Validation: Each route may have at most two distinct nonblank shape_id values.
 Findings include the source rows containing those values.
 
 [trips.txt]: https://gtfs.org/schedule/reference/#tripstxt
 */
-func (TripsChecks) TripHeadsignMaxTwoPerRoute(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
+func (TripsChecks) TripsShapeIDMaxTwoPerRoute(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
 	//
 	// 1. Check if the trips table exists
-	const column = "trip_headsign"
+	const column = "shape_id"
 	exists, err := sqlutils.TableExists(ctx, db, tripsTable)
 	if err != nil || !exists {
 		return err == nil, nil, err

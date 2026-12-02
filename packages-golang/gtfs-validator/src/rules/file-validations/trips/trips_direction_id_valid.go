@@ -43,7 +43,7 @@ At forbidden severity, rejects supplied values. Blank values are handled by the 
 
 [trips.txt]: https://gtfs.org/schedule/reference/#tripstxt
 */
-func (TripsChecks) TripDirectionIDValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
+func (TripsChecks) TripsDirectionIDValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
 	//
 	// 1. Prepare the diagnostic for the configured severity
