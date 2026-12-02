@@ -27,6 +27,7 @@ export function AgenciesDetailValidationRulesGraph() {
 	// C. Transform data
 
 	const graph = useMemo(() => selectedEntry && layoutAgenciesDetailValidationRulesGraph(selectedEntry, configuredEntries), [configuredEntries, selectedEntry]);
+	const rulesWithDependencies = configuredEntries.filter(entry => entry.dependsOn.length <= 0);
 	const caption = !graph
 		? t('agencies:detail.AgenciesDetailValidationRulesGraph.select_rule')
 		: graph.edges.length > 0
@@ -76,7 +77,7 @@ export function AgenciesDetailValidationRulesGraph() {
 					</svg>
 				) : (
 					<div className={styles.overview}>
-						{Array.from(entriesById.keys(), renderRule)}
+						{rulesWithDependencies.map(entry => renderRule(entry.ruleId))}
 					</div>
 				)}
 			</Section>
