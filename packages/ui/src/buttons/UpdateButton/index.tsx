@@ -1,5 +1,6 @@
 'use client';
 
+import { useHotkeys } from '@mantine/hooks';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '../Button';
@@ -32,6 +33,12 @@ export function UpdateButton({ isDisabled, isLoading, onClick }: UpdateButtonPro
 		// Trigger the onClick action
 		onClick();
 	};
+
+	useHotkeys([['mod+S', (event) => {
+		if (event.defaultPrevented) return;
+		event.preventDefault();
+		if (!event.repeat) handleClick();
+	}, { preventDefault: false }]], [], true);
 
 	//
 	// C. Render components
