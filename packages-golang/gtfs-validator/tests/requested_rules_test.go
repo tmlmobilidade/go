@@ -130,6 +130,17 @@ func TestRequestedRulesThroughGraph(t *testing.T) {
 		{name: "feed info date column missing", rule: "feed_info_start_date_before_end_date", setup: "CREATE TABLE feed_info (feed_start_date TEXT); INSERT INTO feed_info VALUES ('20240301')"},
 		{name: "feed info table missing", rule: "feed_info_start_date_before_end_date", setup: "CREATE TABLE calendar (start_date TEXT)"},
 		{name: "time", rule: "stop_times_arrival_time_valid", setup: "CREATE TABLE stop_times (arrival_time TEXT); INSERT INTO stop_times VALUES ('7:01:02'), ('25:01:02'), ('25:60:00'), ('7:1:02'), (NULL)", file: "stop_times", field: "arrival_time", rows: [][]int{{2}, {3}}},
+		{name: "headsign matches its referenced stop name", rule: "stop_times_stop_headsign_not_equals_stop_name", setup: `CREATE TABLE stops (stop_id TEXT, stop_name TEXT);
+			INSERT INTO stops VALUES ('01', 'Estação'), ('1', 'Airport'), ('blank', ' '), ('unnamed', NULL),
+			('duplicate', 'Estação'), ('duplicate', 'Airport'), (' ', 'Estação');
+			CREATE TABLE stop_times (stop_id TEXT, stop_headsign TEXT);
+			INSERT INTO stop_times VALUES ('01', 'Estação'), ('01', 'Airport'), ('1', 'Estação'), ('1', 'Airport'),
+			('01', 'estação'), ('01', 'Estação '), ('01', NULL), ('01', ' '), ('unknown', 'Estação'),
+			(NULL, 'Estação'), ('blank', ' '), ('unnamed', 'Estação'), ('duplicate', 'Estação'), (' ', 'Estação');`,
+			file: "stop_times", field: "stop_headsign", rows: [][]int{{0}, {3}}},
+		{name: "headsign column missing", rule: "stop_times_stop_headsign_not_equals_stop_name", setup: "CREATE TABLE stop_times (stop_id TEXT); CREATE TABLE stops (stop_id TEXT, stop_name TEXT)"},
+		{name: "stop name column missing", rule: "stop_times_stop_headsign_not_equals_stop_name", setup: "CREATE TABLE stop_times (stop_id TEXT, stop_headsign TEXT); CREATE TABLE stops (stop_id TEXT)"},
+		{name: "stops table missing for headsign check", rule: "stop_times_stop_headsign_not_equals_stop_name", setup: "CREATE TABLE stop_times (stop_id TEXT, stop_headsign TEXT)"},
 		{name: "arrival before departure at a stop", rule: "stop_times_arrival_time_before_departure_time", setup: `CREATE TABLE stop_times (arrival_time TEXT, departure_time TEXT);
 			INSERT INTO stop_times VALUES ('9:59:59', '10:00:00'), ('9:00:00', '09:00:00'),
 			(' 25:00:00 ', '24:59:59'), ('23:59:59', '24:00:00'), (NULL, '09:00:00'),
