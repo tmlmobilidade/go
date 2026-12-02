@@ -144,6 +144,9 @@
 				"stop_times_departure_time_valid": {
 					"default": "The departure_time field must be an H:MM:SS or HH:MM:SS service-day time, including hours beyond midnight."
 				},
+				"stop_times_drop_off_type_minimum_exitable": {
+					"default": "Each trip must have the minimum number of stops where alighting is allowed."
+				},
 				"stop_times_end_pickup_drop_off_window_valid": {
 					"default": "The end_pickup_drop_off_window field must be an H:MM:SS or HH:MM:SS service-day time, including hours beyond midnight."
 				},
@@ -164,6 +167,9 @@
 				},
 				"stop_times_location_id_forbidden": {
 					"default": "The location_id is forbidden when stop_id or location_group_id is supplied."
+				},
+				"stop_times_pickup_type_minimum_boardable": {
+					"default": "Each trip must have the minimum number of stops where boarding is allowed."
 				},
 				"stop_times_shape_dist_traveled_valid": {
 					"default": "The shape_dist_traveled field must be a finite non-negative decimal."
@@ -330,6 +336,9 @@
 				"stop_times_arrival_time_before_departure_time": {
 					"default": "The arrival_time “{arrival}” is after the departure_time “{departure}”."
 				},
+				"stop_times_drop_off_type_minimum_exitable": {
+					"default": "Trip “{trip_id}” allows alighting at {count} stops. The minimum is {minimum}."
+				},
 				"stop_times_increasing_arrival_time": {
 					"default": "Trip “{trip_id}” has arrival_time “{current}” at stop_sequence {current_sequence} after “{previous}” at stop_sequence {previous_sequence}."
 				},
@@ -347,6 +356,9 @@
 				},
 				"stop_times_location_id_forbidden": {
 					"default": "The location_id “{location_id}” conflicts with stop_id “{stop_id}” or location_group_id “{group_id}”."
+				},
+				"stop_times_pickup_type_minimum_boardable": {
+					"default": "Trip “{trip_id}” allows boarding at {count} stops. The minimum is {minimum}."
 				},
 				"stop_too_far_from_shape": {
 					"default": "Stop “{stop_id}” is {distance} m from shape “{shape_id}” on route “{route_id}” with direction_id {direction_id}."

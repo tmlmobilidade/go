@@ -22,9 +22,15 @@ export const GtfsValidationRuleCompareModifierSchema = z.strictObject({
 	values: z.array(z.strictObject({ key: z.string(), value: z.string() })),
 });
 
+export const GtfsValidationRuleIntegerModifierSchema = z.strictObject({
+	type: z.literal('integer'),
+	value: z.int().nonnegative(),
+});
+
 export const GtfsValidationRuleModifierSchema = z.discriminatedUnion('type', [
 	GtfsValidationRuleOptionsModifierSchema,
 	GtfsValidationRuleCompareModifierSchema,
+	GtfsValidationRuleIntegerModifierSchema,
 ]);
 
 export type GtfsValidationRuleModifier = z.infer<typeof GtfsValidationRuleModifierSchema>;

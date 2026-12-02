@@ -8,6 +8,7 @@
 			"choose": "Select modifier",
 			"compare": "Comparisons",
 			"expected_value": "Expected value",
+			"integer": "Integer",
 			"label": "Modifier",
 			"legacy_modifiers": "This rule has both options and comparisons. It can only use one of them.",
 			"none": "No modifier",

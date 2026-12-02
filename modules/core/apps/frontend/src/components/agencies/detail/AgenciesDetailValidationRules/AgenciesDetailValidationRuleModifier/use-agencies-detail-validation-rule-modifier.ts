@@ -25,7 +25,7 @@ export function useAgenciesDetailValidationRuleModifier(): UseAgenciesDetailVali
 	// A. Setup variables
 
 	const { actions: { updateRule }, data: { selectedEntry, selectedRule }, flags } = useAgenciesDetailValidationRulesContext();
-	const [draftType, setDraftType] = useState<GtfsValidationRuleModifier['type']>();
+	const [draftType, setDraftType] = useState<'compare' | 'options'>();
 	const ruleId = selectedEntry?.ruleId;
 	const canEdit = flags.can_edit && !!selectedEntry?.severity;
 	const { compare, modifiers, options } = selectedRule ?? {};
@@ -51,6 +51,11 @@ export function useAgenciesDetailValidationRuleModifier(): UseAgenciesDetailVali
 		if (!canEdit) return;
 		if (type === 'none') {
 			if (modifiers) setModifier();
+			else setDraftType(undefined);
+			return;
+		}
+		if (type === 'integer') {
+			if (modifiers?.type !== 'integer') setModifier({ type, value: 1 });
 			else setDraftType(undefined);
 			return;
 		}
