@@ -89,11 +89,17 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - uses: docker/setup-buildx-action@v4
+        if: steps.dockerfile.outputs.path == '.github/templates/docker/nodejs.dockerfile'
+
       - uses: docker/build-push-action@v7
         with:
           push: true
           context: .
           file: ${{ steps.dockerfile.outputs.path }}
+          cache-from: ${{ steps.dockerfile.outputs.path == '.github/templates/docker/nodejs.dockerfile' && format('type=gha,scope=node-{0}-{1}', inputs.module, matrix.app) || '' }}
+          cache-to: ${{ steps.dockerfile.outputs.path == '.github/templates/docker/nodejs.dockerfile' && format('type=gha,scope=node-{0}-{1},mode=max,ignore-error=true', inputs.module, matrix.app) || '' }}
+          no-cache-filters: ${{ steps.dockerfile.outputs.path == '.github/templates/docker/nodejs.dockerfile' && 'version' || '' }}
           tags: ghcr.io/tmlmobilidade/go-${{ inputs.module }}-${{ matrix.app }}:${{ inputs.image-tag }}
           build-args: |
             ENVIRONMENT=${{ inputs.environment }}
