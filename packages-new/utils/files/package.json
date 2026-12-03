@@ -39,7 +39,7 @@
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/strings": "*",
 		"jszip": "3.10.2",
-		"papaparse": "5.7.0"
+		"papaparse": "5.7.1"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",

@@ -39,7 +39,7 @@
 		"@tmlmobilidade/go-types-hub": "*",
 		"@tmlmobilidade/go-types-operation": "*",
 		"@tmlmobilidade/go-types-vehicle-events": "*",
-		"@turf/turf": "7.4.0"
+		"@turf/turf": "7.5.1"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",

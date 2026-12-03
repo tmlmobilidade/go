@@ -34,7 +34,7 @@
 		"watch": "tsc-watch --onSuccess 'resolve-tspaths'"
 	},
 	"dependencies": {
-		"@clickhouse/client": "1.24.1",
+		"@clickhouse/client": "1.25.0",
 		"@tmlmobilidade/go-clients-ssh": "*",
 		"@tmlmobilidade/go-utils-telemetry": "*"
 	},

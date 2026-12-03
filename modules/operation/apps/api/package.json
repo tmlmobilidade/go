@@ -19,8 +19,8 @@
 		"lint:fix": "eslint --fix ."
 	},
 	"dependencies": {
-		"@fastify/multipart": "10.1.6",
-		"@fastify/websocket": "11.3.4",
+		"@fastify/multipart": "10.1.9",
+		"@fastify/websocket": "11.3.8",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-clients-fastify": "*",
 		"@tmlmobilidade/go-interfaces-godb": "*",

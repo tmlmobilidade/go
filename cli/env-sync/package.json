@@ -28,12 +28,12 @@
 		"test": "echo \"Error: no test specified\" && exit 1"
 	},
 	"dependencies": {
-		"@clack/prompts": "1.8.1",
+		"@clack/prompts": "1.9.0",
 		"@tmlmobilidade/consts": "*",
 		"archiver": "8.0.0",
 		"chalk": "6.0.1",
-		"dotenv": "18.0.9",
 		"mongodb": "7.7.0"
+		"dotenv": "18.0.10",
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",

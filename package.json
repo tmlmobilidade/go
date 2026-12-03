@@ -200,14 +200,14 @@
 		"repo:validator-rules": "bash ./scripts/generate-validator-rules.sh"
 	},
 	"devDependencies": {
-		"@commitlint/cli": "21.2.4",
-		"@commitlint/config-conventional": "21.2.4",
+		"@commitlint/cli": "21.3.0",
+		"@commitlint/config-conventional": "21.3.0",
 		"@tmlmobilidade/eslint": "*",
 		"husky": "9.1.7",
 		"playwright-core": "1.64.1",
 		"turbo": "2.11.10"
 	},
-	"packageManager": "npm@12.2.1",
+	"packageManager": "npm@12.2.3",
 	"workspaces": [
 		"!**/.next",
 		"modules/**/*",
