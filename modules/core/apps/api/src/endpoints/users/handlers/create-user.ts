@@ -36,6 +36,7 @@ export async function createUserHandler(request: FastifyRequest<{ Body: UsersCre
 
 	const newUserData = await goDb.core.users.insertOne({
 		...validatedRequest.data,
+		analytics: null,
 		created_by: request.me._id,
 		dismissed_banners: [],
 		email_verified: null,
