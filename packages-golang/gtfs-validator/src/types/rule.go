@@ -16,7 +16,7 @@ type Rule struct {
 	Modifiers RuleModifier `json:"modifiers,omitempty"`
 }
 
-// RuleModifier is an options list, a list of comparisons, or a single integer.
+// RuleModifier is an options list, a list of comparisons, a single integer, or a single string.
 type RuleModifier interface {
 	clone() RuleModifier
 }
@@ -24,10 +24,12 @@ type RuleModifier interface {
 type RuleOptionsModifier []string
 type RuleCompareModifier []RuleComparison
 type RuleIntegerModifier int
+type RuleStringModifier string
 
 func (m RuleOptionsModifier) clone() RuleModifier { return slices.Clone(m) }
 func (m RuleCompareModifier) clone() RuleModifier { return slices.Clone(m) }
 func (m RuleIntegerModifier) clone() RuleModifier { return m }
+func (m RuleStringModifier) clone() RuleModifier  { return m }
 
 func (m RuleOptionsModifier) MarshalJSON() ([]byte, error) {
 	return marshalModifier("options", []string(m))
@@ -42,6 +44,13 @@ func (m RuleIntegerModifier) MarshalJSON() ([]byte, error) {
 		Type  string `json:"type"`
 		Value int    `json:"value"`
 	}{"integer", int(m)})
+}
+
+func (m RuleStringModifier) MarshalJSON() ([]byte, error) {
+	return json.Marshal(struct {
+		Type  string `json:"type"`
+		Value string `json:"value"`
+	}{"string", string(m)})
 }
 
 func marshalModifier[T any](kind string, values []T) ([]byte, error) {
@@ -79,6 +88,11 @@ func (r Rule) Compare() []RuleComparison {
 func (r Rule) Integer() (int, bool) {
 	value, ok := r.Modifiers.(RuleIntegerModifier)
 	return int(value), ok
+}
+
+func (r Rule) StringValue() (string, bool) {
+	value, ok := r.Modifiers.(RuleStringModifier)
+	return string(value), ok
 }
 
 // Clone keeps the graph's configuration independent of the input slices.
@@ -133,6 +147,13 @@ func decodeModifier(data []byte) (RuleModifier, error) {
 			return nil, fmt.Errorf("integer modifier requires a single non-negative integer value")
 		}
 		return RuleIntegerModifier(*value), nil
+	}
+	if wire.Type == "string" {
+		var value *string
+		if len(wire.Values) != 0 || json.Unmarshal(wire.Value, &value) != nil || value == nil {
+			return nil, fmt.Errorf("string modifier requires a single string value")
+		}
+		return RuleStringModifier(*value), nil
 	}
 	if len(wire.Value) != 0 {
 		return nil, fmt.Errorf("modifier type %q does not accept a single value", wire.Type)

@@ -14,7 +14,8 @@
 			"none": "Sem modificador",
 			"options": "Opções",
 			"options_placeholder": "Escreva e separe por vírgulas ou espaços.",
-			"pending": "Introduza valores para substituir o modificador guardado."
+			"pending": "Introduza valores para substituir o modificador guardado.",
+			"string": "Texto"
 		},
 		"AgenciesDetailValidationRuleSeverity": {
 			"label": "Severidade",

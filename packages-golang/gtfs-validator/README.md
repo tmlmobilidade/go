@@ -19,15 +19,15 @@ go build -ldflags=-w -o dist/gtfs-validator ./src/cli.go
 Provide exactly one of `-path` or `-url`. The required `-rules` file holds a nonempty
 JSON array. Each entry has a `rule_id` and `severity`, with optional
 `depends_on` and `modifiers`. Use a `values` array for `options` (strings)
-or `compare` (`{"key":"…","value":"…"}` pairs). An `integer` modifier takes
-a single non-negative integer in `value`.
+or `compare` (`{"key":"…","value":"…"}` pairs). Use a single `value` for
+`integer` (non-negative) or `string` modifiers.
 
 ```json
 [
   {"rule_id": "agency_file_exists", "severity": "error"},
   {"rule_id": "agency_email_exists", "severity": "error", "depends_on": ["agency_file_exists"]},
   {"rule_id": "agency_name_valid", "severity": "warning", "depends_on": ["agency_file_exists"],
-   "modifiers": {"type": "options", "values": ["Example Transit"]}}
+   "modifiers": {"type": "string", "value": "Example Transit"}}
 ]
 ```
 
@@ -37,9 +37,11 @@ the column and a value on each row. GTFS requires `agency_id` when there are
 multiple agencies. Configure agency field rules with `agency_file_exists` in
 `depends_on`.
 
-`agency_id_valid` and `agency_name_valid` accept all supplied values by default.
-Use an `options` modifier to allow specific values or include `all_options` to
-allow all values. An empty options list allows no values for these rules.
+`agency_name_valid` uses a `string` modifier to require an exact name and
+accepts all supplied values by default. Existing `options` configurations
+continue to work. `agency_id_valid` uses `options` to allow specific IDs.
+An omitted options modifier or an options list containing `all_options` allows
+all values. An empty options list allows no supplied values.
 `agency_id_matched_with_agency_name` uses a `compare` modifier whose `key` is
 the agency ID and whose `value` is the agency name.
 

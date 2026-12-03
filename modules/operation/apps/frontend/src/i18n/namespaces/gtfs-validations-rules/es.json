@@ -52,7 +52,7 @@
 		"message": "El campo obligatorio agency_name falta o está vacío."
 	},
 	"agency_name_valid": {
-		"description": "El campo agency_name contiene un valor que no está entre las opciones configuradas.",
+		"description": "El campo agency_name contiene un nombre distinto del configurado.",
 		"message": "El valor «{value}» del campo agency_name no es válido."
 	},
 	"agency_phone_exists": {

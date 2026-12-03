@@ -27,10 +27,16 @@ export const GtfsValidationRuleIntegerModifierSchema = z.strictObject({
 	value: z.int().nonnegative(),
 });
 
+export const GtfsValidationRuleStringModifierSchema = z.strictObject({
+	type: z.literal('string'),
+	value: z.string(),
+});
+
 export const GtfsValidationRuleModifierSchema = z.discriminatedUnion('type', [
 	GtfsValidationRuleOptionsModifierSchema,
 	GtfsValidationRuleCompareModifierSchema,
 	GtfsValidationRuleIntegerModifierSchema,
+	GtfsValidationRuleStringModifierSchema,
 ]);
 
 export type GtfsValidationRuleModifier = z.infer<typeof GtfsValidationRuleModifierSchema>;

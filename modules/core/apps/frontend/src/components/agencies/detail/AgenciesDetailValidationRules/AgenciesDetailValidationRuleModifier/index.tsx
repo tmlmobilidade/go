@@ -1,6 +1,6 @@
 'use client';
 
-import { KeyValueListInput, Label, NumberInput, Section, Select, TagsInput } from '@tmlmobilidade/ui';
+import { KeyValueListInput, Label, NumberInput, Section, Select, TagsInput, TextInput } from '@tmlmobilidade/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -28,6 +28,7 @@ export function AgenciesDetailValidationRuleModifier() {
 		{ label: optionsLabel, value: 'options' },
 		{ label: t('agencies:detail.AgenciesDetailValidationRuleModifier.compare'), value: 'compare' },
 		{ label: integerLabel, value: 'integer' },
+		{ label: t('agencies:detail.AgenciesDetailValidationRuleModifier.string'), value: 'string' },
 	];
 
 	//
@@ -106,6 +107,15 @@ export function AgenciesDetailValidationRuleModifier() {
 								readOnly={!canEdit}
 								size="sm"
 								value={integerDraft ?? modifier.value}
+							/>
+						)}
+						{modifier.type === 'string' && (
+							<TextInput
+								aria-label={t('agencies:detail.AgenciesDetailValidationRuleModifier.expected_value')}
+								onChange={event => setModifier({ type: 'string', value: event.currentTarget.value })}
+								readOnly={!canEdit}
+								size="sm"
+								value={modifier.value}
 							/>
 						)}
 					</div>
