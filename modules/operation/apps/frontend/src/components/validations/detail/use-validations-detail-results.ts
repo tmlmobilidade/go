@@ -59,7 +59,7 @@ export function useValidationsDetailResults(): UseValidationsDetailResultsReturn
 	const { results, totals } = useMemo(() => getValidationsDetailResults(summary, severity), [summary, severity]);
 
 	const searchableResults = useMemo(() => results.map(({ id, result }) => ({
-		description: translateValidationResult(i18n, 'description', result.rule_id, result.description_translation, result.description),
+		description: translateValidationResult(i18n, 'description', result.rule_id, result.description_values, result.description),
 		id,
 		result,
 		ruleId: result.rule_id,

@@ -47,12 +47,12 @@ func (FareAttributesChecks) FareAttributesTransfersExists(ctx context.Context, d
 	// 4. Return the missing column finding
 	const message = "The required transfers column is missing."
 	return false, []types.Finding{{
-		Description:            message,
-		DescriptionTranslation: types.NewTranslation("missing_column", map[string]any{"field": "transfers"}),
-		Message:                message,
-		MessageTranslation:     types.NewTranslation("missing_column", map[string]any{"field": "transfers"}),
-		Severity:               config.Severity,
-		FileName:               "fare_attributes.txt",
-		Field:                  "transfers",
+		Description:       message,
+		DescriptionValues: types.StringifyValues(map[string]any{"field": "transfers"}),
+		Message:           message,
+		MessageValues:     types.StringifyValues(map[string]any{"field": "transfers"}),
+		Severity:          config.Severity,
+		FileName:          "fare_attributes.txt",
+		Field:             "transfers",
 	}}, nil
 }

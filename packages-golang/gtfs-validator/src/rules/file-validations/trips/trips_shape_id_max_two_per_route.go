@@ -71,14 +71,14 @@ func (TripsChecks) TripsShapeIDMaxTwoPerRoute(ctx context.Context, db *sql.DB, c
 		g := groups[route]
 		if len(g.values) > 2 {
 			findings = append(findings, types.Finding{
-				Description:            "A route must have at most two distinct " + column + " values.",
-				DescriptionTranslation: types.NewTranslation("default", map[string]any{"field": column}),
-				Message:                fmt.Sprintf("Route %q has %d distinct %s values.", route, len(g.values), column),
-				MessageTranslation:     types.NewTranslation("default", map[string]any{"route_id": route, "count": len(g.values), "field": column}),
-				Severity:               config.Severity,
-				FileName:               tripsFile,
-				Field:                  column,
-				Rows:                   g.rows,
+				Description:       "A route must have at most two distinct " + column + " values.",
+				DescriptionValues: types.StringifyValues(map[string]any{"field": column}),
+				Message:           fmt.Sprintf("Route %q has %d distinct %s values.", route, len(g.values), column),
+				MessageValues:     types.StringifyValues(map[string]any{"route_id": route, "count": len(g.values), "field": column}),
+				Severity:          config.Severity,
+				FileName:          tripsFile,
+				Field:             column,
+				Rows:              g.rows,
 			})
 		}
 	}

@@ -36,14 +36,13 @@ func (AgencyChecks) AgencyTimezoneValid(ctx context.Context, db *sql.DB, config 
 		value = strings.TrimSpace(value)
 		if !validators.ValidateTimezone(value) {
 			findings = append(findings, types.Finding{
-				DescriptionTranslation: types.NewTranslation("default", nil),
-				MessageTranslation:     types.NewTranslation("default", map[string]any{"value": value}),
-				Description:            "Agency timezones must be valid IANA timezone names.",
-				Severity:               config.Severity,
-				Message:                fmt.Sprintf("Invalid IANA timezone %q.", value),
-				FileName:               agencyFile,
-				Field:                  timezoneColumn,
-				Rows:                   []int{row},
+				MessageValues: types.StringifyValues(map[string]any{"value": value}),
+				Description:   "Agency timezones must be valid IANA timezone names.",
+				Severity:      config.Severity,
+				Message:       fmt.Sprintf("Invalid IANA timezone %q.", value),
+				FileName:      agencyFile,
+				Field:         timezoneColumn,
+				Rows:          []int{row},
 			})
 		}
 	})

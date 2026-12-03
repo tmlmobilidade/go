@@ -116,10 +116,10 @@ func TestCLI(t *testing.T) {
 						t.Fatal("expected a missing agency finding", string(data))
 					}
 					result := report.Results[0]
-					wantTranslation := &types.Translation{Variant: "missing_file", Values: map[string]string{"file": "agency.txt"}}
-					if !reflect.DeepEqual(result.DescriptionTranslation, wantTranslation) || len(result.Messages) != 1 ||
-						!reflect.DeepEqual(result.Messages[0].Translation, wantTranslation) {
-						t.Fatal("expected translation metadata in the CLI report", string(data))
+					wantValues := map[string]string{"file": "agency.txt"}
+					if !reflect.DeepEqual(result.DescriptionValues, wantValues) || len(result.Messages) != 1 ||
+						!reflect.DeepEqual(result.Messages[0].MessageValues, wantValues) {
+						t.Fatal("expected interpolation values in the CLI report", string(data))
 					}
 				} else if report.Results == nil || len(report.Results) != 0 || report.Totals.Errors != 0 || report.Totals.Warnings != 0 {
 					t.Fatal("unexpected report", string(data))

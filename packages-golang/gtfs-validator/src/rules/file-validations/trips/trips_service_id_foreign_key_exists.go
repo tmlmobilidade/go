@@ -55,14 +55,14 @@ func (TripsChecks) TripsServiceIDForeignKeyExists(ctx context.Context, db *sql.D
 			return
 		}
 		findings = append(findings, types.Finding{
-			Description:            "The service_id references a missing service_id.",
-			DescriptionTranslation: types.NewTranslation("missing_reference_value", map[string]any{"field": "service_id", "target_field": "service_id"}),
-			Message:                fmt.Sprintf("Unknown service_id %q.", value),
-			MessageTranslation:     types.NewTranslation("missing_reference_value", map[string]any{"target_field": "service_id", "value": value}),
-			Severity:               config.Severity,
-			FileName:               "trips.txt",
-			Field:                  "service_id",
-			Rows:                   []int{row},
+			Description:       "The service_id references a missing service_id.",
+			DescriptionValues: types.StringifyValues(map[string]any{"field": "service_id", "target_field": "service_id"}),
+			Message:           fmt.Sprintf("Unknown service_id %q.", value),
+			MessageValues:     types.StringifyValues(map[string]any{"target_field": "service_id", "value": value}),
+			Severity:          config.Severity,
+			FileName:          "trips.txt",
+			Field:             "service_id",
+			Rows:              []int{row},
 		})
 	})
 

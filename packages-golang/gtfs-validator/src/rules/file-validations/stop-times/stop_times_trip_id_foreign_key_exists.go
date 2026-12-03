@@ -30,17 +30,17 @@ func (StopTimesChecks) StopTimesTripIDForeignKeyExists(ctx context.Context, db *
 	//
 	// 1. Report each trip_id missing from trips.txt
 	var findings []types.Finding
-	descriptionTranslation := types.NewTranslation("missing_reference_value", map[string]any{"field": "trip_id", "target_field": "trip_id"})
+	descriptionValues := types.StringifyValues(map[string]any{"field": "trip_id", "target_field": "trip_id"})
 	err := fields.ForEachMissingForeignKey(ctx, db, "stop_times", "trip_id", "trips", "trip_id", func(row int, value string) {
 		findings = append(findings, types.Finding{
-			Description:            "The trip_id references a missing trip_id.",
-			DescriptionTranslation: descriptionTranslation,
-			Message:                fmt.Sprintf("Unknown trip_id %q.", value),
-			MessageTranslation:     types.NewTranslation("missing_reference_value", map[string]any{"target_field": "trip_id", "value": value}),
-			Severity:               config.Severity,
-			FileName:               "stop_times.txt",
-			Field:                  "trip_id",
-			Rows:                   []int{row},
+			Description:       "The trip_id references a missing trip_id.",
+			DescriptionValues: descriptionValues,
+			Message:           fmt.Sprintf("Unknown trip_id %q.", value),
+			MessageValues:     types.StringifyValues(map[string]any{"target_field": "trip_id", "value": value}),
+			Severity:          config.Severity,
+			FileName:          "stop_times.txt",
+			Field:             "trip_id",
+			Rows:              []int{row},
 		})
 	})
 

@@ -66,14 +66,13 @@ func (StopTimesChecks) StopTimesStopHeadsignNotEqualsStopName(ctx context.Contex
 		id, headsign := values["stop_id"], values["stop_headsign"]
 		if headsign == namesByID[id] && strings.TrimSpace(headsign) != "" {
 			findings = append(findings, types.Finding{
-				Description:            "The stop headsign must differ from the referenced stop name.",
-				DescriptionTranslation: types.NewTranslation("default", nil),
-				Message:                fmt.Sprintf("The stop_headsign %q matches the stop_name of stop_id %q.", headsign, id),
-				MessageTranslation:     types.NewTranslation("default", map[string]any{"stop_headsign": headsign, "stop_id": id}),
-				Severity:               config.Severity,
-				FileName:               "stop_times.txt",
-				Field:                  "stop_headsign",
-				Rows:                   []int{row},
+				Description:   "The stop headsign must differ from the referenced stop name.",
+				Message:       fmt.Sprintf("The stop_headsign %q matches the stop_name of stop_id %q.", headsign, id),
+				MessageValues: types.StringifyValues(map[string]any{"stop_headsign": headsign, "stop_id": id}),
+				Severity:      config.Severity,
+				FileName:      "stop_times.txt",
+				Field:         "stop_headsign",
+				Rows:          []int{row},
 			})
 		}
 		return nil

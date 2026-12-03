@@ -48,11 +48,11 @@ func (AgencyChecks) AgenciesMaxEntries(ctx context.Context, db *sql.DB, config t
 	}
 
 	return false, []types.Finding{{
-		Description:            fmt.Sprintf("agency.txt exceeds the maximum of %d entries.", maximum),
-		DescriptionTranslation: types.NewTranslation("default", map[string]any{"maximum": maximum}),
-		Message:                fmt.Sprintf("agency.txt contains %d entries. The maximum is %d.", count, maximum),
-		MessageTranslation:     types.NewTranslation("default", map[string]any{"count": count, "maximum": maximum}),
-		Severity:               config.Severity,
-		FileName:               agencyFile,
+		Description:       fmt.Sprintf("agency.txt exceeds the maximum of %d entries.", maximum),
+		DescriptionValues: types.StringifyValues(map[string]any{"maximum": maximum}),
+		Message:           fmt.Sprintf("agency.txt contains %d entries. The maximum is %d.", count, maximum),
+		MessageValues:     types.StringifyValues(map[string]any{"count": count, "maximum": maximum}),
+		Severity:          config.Severity,
+		FileName:          agencyFile,
 	}}, nil
 }

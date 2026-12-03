@@ -80,13 +80,11 @@ func (TripsChecks) TripsShapeIDExists(ctx context.Context, db *sql.DB, config ty
 
 	// 4. Find trips that require a shape but do not supply one
 	finding := types.Finding{
-		Description:            "A shape_id is required for trips with continuous pickup or drop-off.",
-		DescriptionTranslation: types.NewTranslation("default", nil),
-		Message:                "The shape_id is missing for a trip with continuous service.",
-		MessageTranslation:     types.NewTranslation("default", nil),
-		Severity:               config.Severity,
-		FileName:               tripsFile,
-		Field:                  "shape_id",
+		Description: "A shape_id is required for trips with continuous pickup or drop-off.",
+		Message:     "The shape_id is missing for a trip with continuous service.",
+		Severity:    config.Severity,
+		FileName:    tripsFile,
+		Field:       "shape_id",
 	}
 	err = sqlutils.ForEachRow(ctx, db, tripsTable, []string{"trip_id", "route_id", "shape_id"}, func(row int, values map[string]string) error {
 		if strings.TrimSpace(values["shape_id"]) == "" && (required["routes"][values["route_id"]] || required["stop_times"][values["trip_id"]]) {

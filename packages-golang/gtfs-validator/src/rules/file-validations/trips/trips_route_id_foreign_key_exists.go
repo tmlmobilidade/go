@@ -33,14 +33,14 @@ func (TripsChecks) TripsRouteIDForeignKeyExists(ctx context.Context, db *sql.DB,
 	var findings []types.Finding
 	err := fields.ForEachMissingForeignKey(ctx, db, "trips", "route_id", "routes", "route_id", func(row int, value string) {
 		findings = append(findings, types.Finding{
-			Description:            "The route_id references a missing route_id.",
-			DescriptionTranslation: types.NewTranslation("missing_reference_value", map[string]any{"field": "route_id", "target_field": "route_id"}),
-			Message:                fmt.Sprintf("Unknown route_id %q.", value),
-			MessageTranslation:     types.NewTranslation("missing_reference_value", map[string]any{"target_field": "route_id", "value": value}),
-			Severity:               config.Severity,
-			FileName:               "trips.txt",
-			Field:                  "route_id",
-			Rows:                   []int{row},
+			Description:       "The route_id references a missing route_id.",
+			DescriptionValues: types.StringifyValues(map[string]any{"field": "route_id", "target_field": "route_id"}),
+			Message:           fmt.Sprintf("Unknown route_id %q.", value),
+			MessageValues:     types.StringifyValues(map[string]any{"target_field": "route_id", "value": value}),
+			Severity:          config.Severity,
+			FileName:          "trips.txt",
+			Field:             "route_id",
+			Rows:              []int{row},
 		})
 	})
 

@@ -95,14 +95,13 @@ func (StopTimesChecks) StopTimesDropOffTypeMinimumExitable(ctx context.Context, 
 		trip := trips[tripID]
 		if trip.count < minimum {
 			findings = append(findings, types.Finding{
-				Description:            "Each trip must have the minimum number of exitable stops.",
-				DescriptionTranslation: types.NewTranslation("default", nil),
-				Message:                fmt.Sprintf("Trip %q has %d exitable stops and requires at least %d.", tripID, trip.count, minimum),
-				MessageTranslation:     types.NewTranslation("default", map[string]any{"trip_id": tripID, "count": trip.count, "minimum": minimum}),
-				Severity:               config.Severity,
-				FileName:               "stop_times.txt",
-				Field:                  "drop_off_type",
-				Rows:                   trip.rows,
+				Description:   "Each trip must have the minimum number of exitable stops.",
+				Message:       fmt.Sprintf("Trip %q has %d exitable stops and requires at least %d.", tripID, trip.count, minimum),
+				MessageValues: types.StringifyValues(map[string]any{"trip_id": tripID, "count": trip.count, "minimum": minimum}),
+				Severity:      config.Severity,
+				FileName:      "stop_times.txt",
+				Field:         "drop_off_type",
+				Rows:          trip.rows,
 			})
 		}
 	}

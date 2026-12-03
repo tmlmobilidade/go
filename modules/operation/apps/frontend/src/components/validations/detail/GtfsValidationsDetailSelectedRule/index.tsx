@@ -21,7 +21,7 @@ export function GtfsValidationsDetailSelectedRule() {
 	const columns: DataTableColumn<GtfsValidationOutputMessage>[] = [
 		{
 			accessor: 'message',
-			render: item => <Text>{translateValidationResult(i18n, 'message', data.selected?.ruleId, item.translation, item.message)}</Text>,
+			render: item => <Text>{translateValidationResult(i18n, 'message', data.selected?.ruleId, item.message_values, item.message)}</Text>,
 			title: t('gtfs_validations:detail.GtfsValidationsDetailSelectedRule.columns.message'),
 			width: 400,
 		},

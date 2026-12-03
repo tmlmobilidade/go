@@ -50,13 +50,11 @@ func (AgencyChecks) AgencyTimezoneSameAllEntries(ctx context.Context, db *sql.DB
 
 	const message = "All agencies in the feed must use the same timezone."
 	return false, []types.Finding{{
-		DescriptionTranslation: types.NewTranslation("default", nil),
-		MessageTranslation:     types.NewTranslation("default", nil),
-		Description:            message,
-		Severity:               config.Severity,
-		Message:                message,
-		FileName:               agencyFile,
-		Field:                  timezoneColumn,
-		Rows:                   validRows,
+		Description: message,
+		Severity:    config.Severity,
+		Message:     message,
+		FileName:    agencyFile,
+		Field:       timezoneColumn,
+		Rows:        validRows,
 	}}, nil
 }

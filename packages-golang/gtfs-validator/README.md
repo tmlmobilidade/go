@@ -70,10 +70,9 @@ distinct affected rows across files before sampling. Zero-based input rows becom
 CSV line numbers (index + 2 for the header). Findings without source rows use
 `rows: []`.
 
-Results can include `description_translation` and individual messages can include
-`translation`. Both identify a template `variant` for the result's `rule_id`
-and can supply named `values` for interpolation. The Operation frontend uses
-these fields to render the report in the selected language and falls back to the
+Results can include a `description_values` map and individual messages can include
+a `message_values` map. The Operation frontend selects translation templates using
+the result's `rule_id` and uses these maps for interpolation. It falls back to the
 report's description and message strings when a template is unavailable.
 
 `totals.errors`, `totals.warnings`, and `totals.infos` count each `rule_id` once

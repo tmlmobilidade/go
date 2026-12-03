@@ -94,14 +94,13 @@ tripLoop:
 				continue
 			}
 			findings = append(findings, types.Finding{
-				Description:            "Consecutive stop times within a trip must use different stop IDs.",
-				DescriptionTranslation: types.NewTranslation("default", nil),
-				Message:                fmt.Sprintf("Trip %q repeats stop_id %q at adjacent stop_sequence values %d and %d.", tripID, current.stopID, previous.sequence, current.sequence),
-				MessageTranslation:     types.NewTranslation("default", map[string]any{"trip_id": tripID, "stop_id": current.stopID, "previous_sequence": previous.sequence, "current_sequence": current.sequence}),
-				Severity:               config.Severity,
-				FileName:               "stop_times.txt",
-				Field:                  "stop_id",
-				Rows:                   []int{previous.row, current.row},
+				Description:   "Consecutive stop times within a trip must use different stop IDs.",
+				Message:       fmt.Sprintf("Trip %q repeats stop_id %q at adjacent stop_sequence values %d and %d.", tripID, current.stopID, previous.sequence, current.sequence),
+				MessageValues: types.StringifyValues(map[string]any{"trip_id": tripID, "stop_id": current.stopID, "previous_sequence": previous.sequence, "current_sequence": current.sequence}),
+				Severity:      config.Severity,
+				FileName:      "stop_times.txt",
+				Field:         "stop_id",
+				Rows:          []int{previous.row, current.row},
 			})
 		}
 	}

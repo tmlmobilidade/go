@@ -3,6 +3,7 @@ package gtfsvalidator_test
 import (
 	"encoding/json"
 	"fmt"
+	"maps"
 	"reflect"
 	"testing"
 
@@ -76,25 +77,25 @@ func TestReportDetailCap(t *testing.T) {
 
 func TestReportGroupsRepeatedMessages(t *testing.T) {
 	service := services.NewReport()
-	translation := &types.Translation{Variant: "default", Values: map[string]string{"shape_id": "2002_0_1", "direction_id": "0", "suffix": "_0"}}
+	values := map[string]string{"shape_id": "2002_0_1", "direction_id": "0", "suffix": "_0"}
 	finding := types.Finding{
-		FileName:           "trips.txt",
-		Severity:           rules.SEVERITY_WARNING,
-		Message:            `Shape ID "2002_0_1" must end in "_0" for direction_id 0.`,
-		MessageTranslation: translation,
-		Rows:               []int{1},
+		FileName:      "trips.txt",
+		Severity:      rules.SEVERITY_WARNING,
+		Message:       `Shape ID "2002_0_1" must end in "_0" for direction_id 0.`,
+		MessageValues: values,
+		Rows:          []int{1},
 	}
 	service.Add("trip_shape_id_uses_direction_id", finding)
 	finding.Rows = []int{0}
-	finding.MessageTranslation = translation.Clone()
+	finding.MessageValues = maps.Clone(values)
 	service.Add("trip_shape_id_uses_direction_id", finding)
-	finding.MessageTranslation.Variant = "other"
+	finding.MessageValues["suffix"] = "_1"
 	service.Add("trip_shape_id_uses_direction_id", finding)
 
 	result := service.Summary().Results[0]
 	want := []types.Message{
-		{Message: finding.Message, Rows: []int{2, 3}, Translation: translation},
-		{Message: finding.Message, Rows: []int{2}, Translation: finding.MessageTranslation},
+		{Message: finding.Message, Rows: []int{2, 3}, MessageValues: values},
+		{Message: finding.Message, Rows: []int{2}, MessageValues: finding.MessageValues},
 	}
 	if !reflect.DeepEqual(result.Messages, want) || result.TotalRows != 2 {
 		t.Fatalf("unexpected grouped result: %+v", result)
@@ -118,7 +119,7 @@ func TestReportGroupsRowsAcrossFiles(t *testing.T) {
 	}
 }
 
-func TestReportRetainsTranslationVariants(t *testing.T) {
+func TestReportRetainsInterpolationValues(t *testing.T) {
 	const setup = `
 		CREATE TABLE agency (agency_timezone TEXT);
 		INSERT INTO agency VALUES ('Europe/Lisbon'), ('Local'), ('Europe/Madrid');
@@ -146,18 +147,18 @@ func TestReportRetainsTranslationVariants(t *testing.T) {
 	}
 	consistency, validity := summary.Results[0], summary.Results[1]
 	if consistency.RuleID != "agency_timezone_same_all_entries" || len(consistency.Messages) != 1 ||
-		!reflect.DeepEqual(consistency.DescriptionTranslation, &types.Translation{Variant: "default"}) ||
-		!reflect.DeepEqual(consistency.Messages[0].Translation, &types.Translation{Variant: "default"}) {
+		consistency.DescriptionValues != nil ||
+		consistency.Messages[0].MessageValues != nil {
 		t.Fatal(consistency)
 	}
-	want := &types.Translation{Variant: "default", Values: map[string]string{"value": "Local"}}
+	want := map[string]string{"value": "Local"}
 	if validity.RuleID != "agency_timezone_valid" || len(validity.Messages) != 1 ||
-		!reflect.DeepEqual(validity.DescriptionTranslation, &types.Translation{Variant: "default"}) ||
-		!reflect.DeepEqual(validity.Messages[0].Translation, want) {
+		validity.DescriptionValues != nil ||
+		!reflect.DeepEqual(validity.Messages[0].MessageValues, want) {
 		t.Fatal(validity)
 	}
-	validity.Messages[0].Translation.Values["value"] = "modified"
-	if !reflect.DeepEqual(service.Summary().Results[1].Messages[0].Translation, want) {
-		t.Fatal("snapshot aliases service translation values")
+	validity.Messages[0].MessageValues["value"] = "modified"
+	if !reflect.DeepEqual(service.Summary().Results[1].Messages[0].MessageValues, want) {
+		t.Fatal("snapshot aliases service message values")
 	}
 }
