@@ -37,7 +37,7 @@
 		"next": "16.5.0",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
-		"react-i18next": "17.1.8",
+		"react-i18next": "18.0.3",
 		"swr": "2.5.1"
 	},
 	"devDependencies": {
