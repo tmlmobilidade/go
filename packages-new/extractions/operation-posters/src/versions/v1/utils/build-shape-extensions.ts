@@ -17,13 +17,13 @@ export function buildShapeExtensions(trips: GtfsStrictV30Trips[]): Map<string, S
 	//
 
 	//
-	// A. Setup variables
+	// start counting variants
 
 	let variantCount: number;
 	let variantIdentifier: string;
 
 	//
-	// B. Group trips by poster route and direction
+	// Group trips by poster route and direction
 
 	const groups = new Map<string, GtfsStrictV30Trips[]>();
 	for (const trip of trips) {
@@ -34,31 +34,31 @@ export function buildShapeExtensions(trips: GtfsStrictV30Trips[]): Map<string, S
 	}
 
 	//
-	// C. Order each group's patterns and build one extension per shape
+	// Order each group's patterns and build one extension per shape
 
 	const extensions = new Map<string, ShapesExt>();
 	for (const group of groups.values()) {
 		//
-		// 1. Place every _0 shape first, followed by the remaining distinct variants
+		// Place every _0 shape first, followed by the remaining distinct variants
 
 		const baseRouteId = getPosterRouteId(group[0].route_id);
 		const shapeIds = [...new Set(group.map(trip => trip.shape_id))].sort((a, b) =>
 			Number(isBaseShape(b, baseRouteId)) - Number(isBaseShape(a, baseRouteId)) || a.localeCompare(b, undefined, { numeric: true }));
 
 		//
-		// 2. Assign sequence, priority and the variant note
+		// Assign sequence, priority and the variant note
 
 		variantCount = 0;
 		for (const [index, shapeId] of shapeIds.entries()) {
 			//
-			// A. setup variables
+			// Assign sequence, priority and the variant note
 
 			const sequence = index + 1;
 			const isBase = isBaseShape(shapeId, baseRouteId);
 			variantIdentifier = '';
 
 			//
-			// B. Build the variant identifier
+			// Build the variant identifier
 
 			if (!isBase) {
 				variantCount++;
@@ -68,7 +68,7 @@ export function buildShapeExtensions(trips: GtfsStrictV30Trips[]): Map<string, S
 			}
 
 			//
-			// C. Add the extension
+			// Add the extension
 
 			const existing = extensions.get(shapeId);
 			if (existing && existing.sequence_number !== sequence) throw new Error(`Shape ${shapeId} has conflicting variant orders.`);
@@ -84,7 +84,7 @@ export function buildShapeExtensions(trips: GtfsStrictV30Trips[]): Map<string, S
 	}
 
 	//
-	// D. Return the shape extensions
+	// Return the shape extensions
 
 	return extensions;
 }

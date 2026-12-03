@@ -13,9 +13,12 @@ export async function exportDayTypesFile(context: OperationPostersV1Context) {
 	//
 
 	//
-	// A. Export day types file
+	// Export day types file
 
 	let exportedRows = 0;
+
+	//
+	// Export the day types
 
 	for (const dayType of DAY_TYPES) {
 		const dayTypeExt: DayTypesExt = {
@@ -30,12 +33,16 @@ export async function exportDayTypesFile(context: OperationPostersV1Context) {
 			tuesday: '',
 			wednesday: '',
 		};
+
+		//
+		// Write the day type extension
+
 		await context.writers.day_types_ext.write(dayTypeExt);
 		await yieldToEventLoop(++exportedRows);
 	}
 
 	//
-	// B. Flush the day types file
+	// Flush the day types file
 
 	await context.writers.day_types_ext.flush();
 

@@ -12,20 +12,30 @@ export async function exportShapesExtFile(context: OperationPostersV1Context, sq
 	//
 
 	//
-	// A. Write one extension per exported pattern, in shape order
+	// Write one extension per exported pattern, in shape order
 	// The main pattern still needs sequence/priority even though its note is blank.
 
 	let exportedRows = 0;
 
+	//
+	// Export the shapes extensions
+
 	for (const { shape_id: shapeId } of sqlTables.shapes.query<{ shape_id: string }>('SELECT DISTINCT shape_id FROM shapes ORDER BY shape_id ASC')) {
+		//
+		// Get the shape extension
+
 		const extension = shapeExtensions.get(shapeId);
 		if (!extension) continue;
+
+		//
+		// Write the shape extension
+
 		await context.writers.shapes_ext.write(extension);
 		await yieldToEventLoop(++exportedRows);
 	}
 
 	//
-	// B. Flush shapesExt.txt
+	// Flush shapesExt.txt
 
 	await context.writers.shapes_ext.flush();
 
