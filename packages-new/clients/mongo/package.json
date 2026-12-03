@@ -37,7 +37,7 @@
 		"@tmlmobilidade/go-clients-ssh": "*",
 		"@tmlmobilidade/go-types-shared": "*",
 		"@tmlmobilidade/go-utils-telemetry": "*",
-		"mongodb": "7.7.0"
+		"mongodb": "7.9.1"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
