@@ -35,7 +35,7 @@
 	},
 	"dependencies": {
 		"@tmlmobilidade/go-utils-validation": "*",
-		"gtfs-types": "5.1.1",
+		"gtfs-types": "6.1.0",
 		"zod": "4.6.7"
 	},
 	"devDependencies": {
