@@ -11,6 +11,7 @@ import { OperationPostersV1ExtractionVersionValue } from './modules/operation/po
 import { OperationRidesV1ExtractionVersionValue } from './modules/operation/rides/v1/version.js';
 import { OperationRidesV2ExtractionVersionValue } from './modules/operation/rides/v2/version.js';
 import { OperationRidesV3ExtractionVersionValue } from './modules/operation/rides/v3/version.js';
+import { OperationVehiclesV1ExtractionVersionValue } from './modules/operation/vehicles/v1/version.js';
 
 /* * */
 
@@ -24,6 +25,7 @@ export const ExtractionVersionValues = [
 	OperationRidesV1ExtractionVersionValue,
 	OperationRidesV2ExtractionVersionValue,
 	OperationRidesV3ExtractionVersionValue,
+	OperationVehiclesV1ExtractionVersionValue,
 ] as const;
 
 export const ExtractionVersionSchema = z.enum(ExtractionVersionValues);
