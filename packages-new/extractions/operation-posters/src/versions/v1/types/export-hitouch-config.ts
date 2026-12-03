@@ -19,5 +19,7 @@ export interface ExportHitouchConfig {
 	workdir: string
 }
 
-/** Optional selection settings accepted before the export workspace is initialized. */
-export type ExportHitouchOptions = Partial<Pick<ExportHitouchConfig, 'canvas_profile' | 'content' | 'filter_mode' | 'stop_ids'>>;
+/**
+ * Optional selection settings accepted before the export workspace is initialized.
+ */
+export type ExportHitouchOptions = Partial<Pick<OperationPostersV1ExtractionProperties, 'canvas_profile' | 'content' | 'filter_mode' | 'start_date' | 'stop_ids'>>;

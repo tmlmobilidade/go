@@ -12,25 +12,25 @@ export async function exportTripsFile(context: OperationPostersV1Context, sqlTab
 	//
 
 	//
-	// A. Export trips.txt
+	// Export trips.txt
 
 	let exportedRows = 0;
 
 	//
-	// B. Export the trips
+	// Export the trips
 
 	for (const tripData of sqlTables.trips.all(`ORDER BY trip_id ASC`, [])) {
 		//
-		// 1. Get the route ID
+		// Get the route ID
 
 		const routeId = routeIds.get(tripData.route_id);
 		if (!routeId) throw new Error(`Cannot export trip ${tripData.trip_id}: route ${tripData.route_id} was not exported.`);
 
 		//
-		// 2. Validate and write the trip
+		// Validate and write the trip
 
 		const data = TripsSchema.parse({
-			direction_id: tripData.direction_id,
+			direction_id: '0',
 			route_id: routeId,
 			service_id: tripData.service_id,
 			shape_id: tripData.shape_id,
@@ -43,7 +43,7 @@ export async function exportTripsFile(context: OperationPostersV1Context, sqlTab
 	}
 
 	//
-	// C. Flush the trips file
+	// Flush the trips file
 
 	await context.writers.trips.flush();
 

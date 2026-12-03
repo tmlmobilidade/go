@@ -8,12 +8,14 @@
 			"choose": "Seleccionar modificador",
 			"compare": "Comparaciones",
 			"expected_value": "Valor esperado",
+			"integer": "Número entero",
 			"label": "Modificador",
 			"legacy_modifiers": "Esta regla tiene opciones y comparaciones. Solo puede usar una de ellas.",
 			"none": "Sin modificador",
 			"options": "Opciones",
 			"options_placeholder": "Escriba y separe por comas o espacios.",
-			"pending": "Introduzca valores para sustituir el modificador guardado."
+			"pending": "Introduzca valores para sustituir el modificador guardado.",
+			"string": "Texto"
 		},
 		"AgenciesDetailValidationRuleSeverity": {
 			"label": "Severidad",
@@ -25,6 +27,17 @@
 				"unconfigured": "Sin configurar",
 				"warning": "Aviso"
 			}
+		},
+		"AgenciesDetailValidationRulesClipboard": {
+			"cancel": "Cancelar",
+			"copy": "Copiar todas las reglas",
+			"copy_error": "No se pudieron copiar las reglas al portapapeles.",
+			"copy_success": "Reglas de validación copiadas al portapapeles.",
+			"paste": "Pegar reglas",
+			"paste_description": "Al pegar se sustituyen todas las reglas de validación del formulario. Guarda la agencia para conservar los cambios.",
+			"paste_error": "Las reglas de validación no son válidas. Pega el JSON copiado del editor de reglas de validación.",
+			"paste_label": "Reglas de validación (JSON)",
+			"replace": "Sustituir reglas"
 		},
 		"AgenciesDetailValidationRulesFilters": {
 			"search": "Buscar regla...",

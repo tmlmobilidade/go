@@ -13,7 +13,7 @@ export async function exportRoutesToCanvasExtFile(context: OperationPostersV1Con
 	//
 
 	//
-	// A. Skip route poster targets when exporting stop schedules
+	// Skip route poster targets when exporting stop schedules
 	// All-content and stop exports use stopsToCanvasExt.txt instead.
 
 	if (exportConfig.content === 'all' || exportConfig.content === 'stops') {
@@ -22,7 +22,7 @@ export async function exportRoutesToCanvasExtFile(context: OperationPostersV1Con
 	}
 
 	//
-	// B. Select and deduplicate route targets by poster route and direction
+	// Select and deduplicate route targets by poster route and direction
 
 	const directions = sqlTables.trips.query<{ direction_id: number, route_id: string }>(
 		` SELECT DISTINCT trips.route_id, trips.direction_id
@@ -46,17 +46,20 @@ export async function exportRoutesToCanvasExtFile(context: OperationPostersV1Con
 	}
 
 	//
-	// C. Write route targets
+	// Export the route targets
 
 	let exportedRows = 0;
 
 	for (const target of targets.values()) {
+		//
+		// Write the route target
+
 		await context.writers.routes_to_canvas_ext.write(target);
 		await yieldToEventLoop(++exportedRows);
 	}
 
 	//
-	// D. Flush routesToCanvasExt.txt
+	// Flush routesToCanvasExt.txt
 
 	await context.writers.routes_to_canvas_ext.flush();
 

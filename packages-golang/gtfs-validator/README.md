@@ -18,15 +18,16 @@ go build -ldflags=-w -o dist/gtfs-validator ./src/cli.go
 
 Provide exactly one of `-path` or `-url`. The required `-rules` file holds a nonempty
 JSON array. Each entry has a `rule_id` and `severity`, with optional
-`depends_on` and `modifiers`. A modifier has a `type` and a `values` array.
-Use `options` for strings or `compare` for `{"key":"…","value":"…"}` pairs.
+`depends_on` and `modifiers`. Use a `values` array for `options` (strings)
+or `compare` (`{"key":"…","value":"…"}` pairs). Use a single `value` for
+`integer` (non-negative) or `string` modifiers.
 
 ```json
 [
   {"rule_id": "agency_file_exists", "severity": "error"},
   {"rule_id": "agency_email_exists", "severity": "error", "depends_on": ["agency_file_exists"]},
   {"rule_id": "agency_name_valid", "severity": "warning", "depends_on": ["agency_file_exists"],
-   "modifiers": {"type": "options", "values": ["Example Transit"]}}
+   "modifiers": {"type": "string", "value": "Example Transit"}}
 ]
 ```
 
@@ -36,11 +37,18 @@ the column and a value on each row. GTFS requires `agency_id` when there are
 multiple agencies. Configure agency field rules with `agency_file_exists` in
 `depends_on`.
 
-`agency_id_valid` and `agency_name_valid` accept all supplied values by default.
-Use an `options` modifier to allow specific values or include `all_options` to
-allow all values. An empty options list allows no values for these rules.
+`agency_name_valid` uses a `string` modifier to require an exact name and
+accepts all supplied values by default. Existing `options` configurations
+continue to work. `agency_id_valid` uses `options` to allow specific IDs.
+An omitted options modifier or an options list containing `all_options` allows
+all values. An empty options list allows no supplied values.
 `agency_id_matched_with_agency_name` uses a `compare` modifier whose `key` is
 the agency ID and whose `value` is the agency name.
+
+`stop_times_pickup_type_minimum_boardable` and
+`stop_times_drop_off_type_minimum_exitable` each require at least one
+qualifying stop time per trip by default. Set a different threshold with
+`"modifiers": {"type": "integer", "value": 2}`. Zero allows any count.
 
 `-concurrency` defaults to 1 and must be positive. SQLite uses one connection,
 so concurrent rules still serialize database queries.
@@ -64,10 +72,9 @@ distinct affected rows across files before sampling. Zero-based input rows becom
 CSV line numbers (index + 2 for the header). Findings without source rows use
 `rows: []`.
 
-Results can include `description_translation` and individual messages can include
-`translation`. Both identify a template `variant` for the result's `rule_id`
-and can supply named `values` for interpolation. The Operation frontend uses
-these fields to render the report in the selected language and falls back to the
+Results can include a `description_values` map and individual messages can include
+a `message_values` map. The Operation frontend selects translation templates using
+the result's `rule_id` and uses these maps for interpolation. It falls back to the
 report's description and message strings when a template is unavailable.
 
 `totals.errors`, `totals.warnings`, and `totals.infos` count each `rule_id` once
@@ -165,7 +172,7 @@ scheduled, regardless of its configured severity. Independent checks continue,
 and checks depending on that rule are skipped. The validator rejects invalid
 severities, duplicate rules or dependencies, missing prerequisites, and cycles
 before importing the feed. Rules can read typed modifier values with
-`config.Options()` or `config.Compare()`.
+`config.Options()`, `config.Compare()`, or `config.Integer()`.
 
 A finding at any reported severity fails the rule and skips dependent rules.
 Independent branches continue. Ignored ordinary rules are skipped and block their

@@ -12,12 +12,12 @@ export async function operationPostersV1Extraction(context: ExtractionTaskContex
 	//
 
 	//
-	// A. Parse the extraction properties
+	// Parse the extraction properties
 
 	const properties = OperationPostersV1ExtractionPropertiesSchema.parse(extraction.properties);
 
 	//
-	// B. Find the selected plans and validate them
+	// Find the selected plans and validate them
 
 	const plans = await goDb.operation.plans.findMany({
 		_id: { $in: properties.plan_ids },
@@ -28,12 +28,12 @@ export async function operationPostersV1Extraction(context: ExtractionTaskContex
 	if (plans.length !== properties.plan_ids.length) throw new Error('Some selected plans were not found for the selected agencies.');
 
 	//
-	// D. Set the attachment name
+	// Set the attachment name
 
 	context.attachment_name = `posters-v1-${extraction._id}.zip`;
 
 	//
-	// E. Export the plans posters
+	// Export the plans posters
 
 	await exportPostersFile(context, plans, extraction._id, properties);
 

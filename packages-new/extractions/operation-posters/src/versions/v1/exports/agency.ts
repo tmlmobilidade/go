@@ -13,13 +13,13 @@ export async function exportAgencyFile(context: OperationPostersV1Context, planD
 	//
 
 	//
-	// A. Export agency file
+	// Export agency file
 
 	const agency = await goDb.core.agencies.findById(planData.agency_id);
 	if (!agency) throw new Error(`Agency ${planData.agency_id} not found for poster export.`);
 
 	//
-	// B. Validate the agency file
+	// Validate the agency file
 
 	const data = AgencySchema.parse({
 		agency_email: agency.open_data?.details?.email,
@@ -33,7 +33,7 @@ export async function exportAgencyFile(context: OperationPostersV1Context, planD
 	});
 
 	//
-	// C. Write and flush the agency file
+	// Write and flush the agency file
 
 	await context.writers.agency.write(data);
 	await context.writers.agency.flush();

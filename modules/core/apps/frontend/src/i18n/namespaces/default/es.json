@@ -847,6 +847,20 @@
 			}
 		},
 		"detail": {
+			"Analytics": {
+				"description": "Opciones de recogida de datos de uso de la plataforma para este usuario.",
+				"fields": {
+					"session_replay_enabled": {
+						"description": "Graba las sesiones de este usuario en la plataforma para el análisis de uso.",
+						"label": "Grabación de sesiones"
+					}
+				},
+				"notifications": {
+					"session_replay_disabled": "Grabación de sesiones desactivada",
+					"session_replay_enabled": "Grabación de sesiones activada"
+				},
+				"title": "Permisos de analítica"
+			},
 			"BasicInfo": {
 				"description": "Información básica del usuario",
 				"fields": {

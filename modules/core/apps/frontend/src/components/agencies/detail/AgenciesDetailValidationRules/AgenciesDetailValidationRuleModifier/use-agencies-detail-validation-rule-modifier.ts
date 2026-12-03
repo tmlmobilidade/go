@@ -25,13 +25,16 @@ export function useAgenciesDetailValidationRuleModifier(): UseAgenciesDetailVali
 	// A. Setup variables
 
 	const { actions: { updateRule }, data: { selectedEntry, selectedRule }, flags } = useAgenciesDetailValidationRulesContext();
-	const [draftType, setDraftType] = useState<GtfsValidationRuleModifier['type']>();
+	const [draftType, setDraftType] = useState<'compare' | 'options' | 'string'>();
 	const ruleId = selectedEntry?.ruleId;
 	const canEdit = flags.can_edit && !!selectedEntry?.severity;
 	const { compare, modifiers, options } = selectedRule ?? {};
 	const hasConflictingModifiers = compare !== undefined && options !== undefined;
 	const isChoosingType = canEdit && draftType !== undefined;
-	const modifier: GtfsValidationRuleModifier | undefined = isChoosingType ? { type: draftType, values: [] } : modifiers;
+	const draftModifier: GtfsValidationRuleModifier | undefined = draftType === 'string'
+		? { type: draftType, value: '' }
+		: draftType && { type: draftType, values: [] };
+	const modifier = isChoosingType ? draftModifier : modifiers;
 
 	//
 	// B. Handle actions
@@ -52,6 +55,15 @@ export function useAgenciesDetailValidationRuleModifier(): UseAgenciesDetailVali
 		if (type === 'none') {
 			if (modifiers) setModifier();
 			else setDraftType(undefined);
+			return;
+		}
+		if (type === 'integer') {
+			if (modifiers?.type !== 'integer') setModifier({ type, value: 1 });
+			else setDraftType(undefined);
+			return;
+		}
+		if (type === 'string') {
+			setDraftType(modifiers?.type === type ? undefined : type);
 			return;
 		}
 		if (type !== 'compare' && type !== 'options') return;

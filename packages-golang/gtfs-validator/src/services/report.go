@@ -2,6 +2,7 @@ package services
 
 import (
 	"encoding/json"
+	"maps"
 	"slices"
 	"strings"
 
@@ -12,7 +13,7 @@ import (
 const MaxDetails = 100
 
 type messageKey struct {
-	text, translation string
+	text, values string
 }
 
 type sourceRow struct {
@@ -44,8 +45,8 @@ func (s *ReportService) Add(ruleID string, finding types.Finding) {
 	rows := append([]int{}, finding.Rows...)
 	slices.Sort(rows)
 	rows = slices.Compact(rows)
-	encodedTranslation, _ := json.Marshal(finding.MessageTranslation)
-	message := messageKey{finding.Message, string(encodedTranslation)}
+	encodedValues, _ := json.Marshal(finding.MessageValues)
+	message := messageKey{finding.Message, string(encodedValues)}
 	severity := finding.Severity
 	if severity == types.SEVERITY_FORBIDDEN {
 		severity = types.SEVERITY_ERROR
@@ -54,11 +55,11 @@ func (s *ReportService) Add(ruleID string, finding types.Finding) {
 	g := s.groups[ruleID]
 	if g == nil {
 		g = &group{result: types.RuleResult{
-			Description:            finding.Description,
-			DescriptionTranslation: finding.DescriptionTranslation.Clone(),
-			Messages:               []types.Message{},
-			RuleID:                 ruleID,
-			Severity:               severity,
+			Description:       finding.Description,
+			DescriptionValues: maps.Clone(finding.DescriptionValues),
+			Messages:          []types.Message{},
+			RuleID:            ruleID,
+			Severity:          severity,
 		}, rows: make(map[sourceRow]struct{}), messageIndexes: make(map[messageKey]int)}
 		s.groups[ruleID] = g
 	}
@@ -80,9 +81,9 @@ func (s *ReportService) Add(ruleID string, finding types.Finding) {
 	} else if len(g.result.Messages) < MaxDetails {
 		g.messageIndexes[message] = len(g.result.Messages)
 		g.result.Messages = append(g.result.Messages, types.Message{
-			Message:     finding.Message,
-			Rows:        slices.Clone(rows),
-			Translation: finding.MessageTranslation.Clone(),
+			Message:       finding.Message,
+			Rows:          slices.Clone(rows),
+			MessageValues: maps.Clone(finding.MessageValues),
 		})
 	}
 }
@@ -101,11 +102,11 @@ func (s *ReportService) Summary() types.Summary {
 			summary.Totals.Infos++
 		}
 		result.TotalRows = len(g.rows)
-		result.DescriptionTranslation = result.DescriptionTranslation.Clone()
+		result.DescriptionValues = maps.Clone(result.DescriptionValues)
 		result.Messages = slices.Clone(result.Messages)
 		for i := range result.Messages {
 			result.Messages[i].Rows = slices.Clone(result.Messages[i].Rows)
-			result.Messages[i].Translation = result.Messages[i].Translation.Clone()
+			result.Messages[i].MessageValues = maps.Clone(result.Messages[i].MessageValues)
 		}
 		summary.Results = append(summary.Results, result)
 	}

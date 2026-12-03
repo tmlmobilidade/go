@@ -12,17 +12,17 @@ import (
 // CheckForeignKey requires each supplied value to occur in the referenced column.
 func CheckForeignKey(ctx context.Context, db *sql.DB, config types.Rule, table, column, targetTable, targetColumn string) (bool, []types.Finding, error) {
 	var findings []types.Finding
-	descriptionTranslation := types.NewTranslation("foreign_key", map[string]any{"field": column, "target_table": targetTable, "target_field": targetColumn})
+	descriptionValues := types.StringifyValues(map[string]any{"field": column, "target_table": targetTable, "target_field": targetColumn})
 	err := ForEachMissingForeignKey(ctx, db, table, column, targetTable, targetColumn, func(row int, value string) {
 		findings = append(findings, types.Finding{
-			Description:            fmt.Sprintf("The %s references a missing %s.%s value.", column, targetTable, targetColumn),
-			DescriptionTranslation: descriptionTranslation,
-			Message:                fmt.Sprintf("Unknown %s %q in %s.txt.", targetColumn, value, targetTable),
-			MessageTranslation:     types.NewTranslation("unknown_reference", map[string]any{"target_field": targetColumn, "value": value, "file": targetTable + ".txt"}),
-			Severity:               config.Severity,
-			FileName:               table + ".txt",
-			Field:                  column,
-			Rows:                   []int{row},
+			Description:       fmt.Sprintf("The %s references a missing %s.%s value.", column, targetTable, targetColumn),
+			DescriptionValues: descriptionValues,
+			Message:           fmt.Sprintf("Unknown %s %q in %s.txt.", targetColumn, value, targetTable),
+			MessageValues:     types.StringifyValues(map[string]any{"target_field": targetColumn, "value": value, "file": targetTable + ".txt"}),
+			Severity:          config.Severity,
+			FileName:          table + ".txt",
+			Field:             column,
+			Rows:              []int{row},
 		})
 	})
 	if err != nil {

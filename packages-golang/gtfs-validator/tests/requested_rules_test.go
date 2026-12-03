@@ -15,6 +15,12 @@ import (
 )
 
 func TestRequestedRulesThroughGraph(t *testing.T) {
+	const calendarDateExtensions = `CREATE TABLE calendar_dates (period TEXT, day_type TEXT);
+		INSERT INTO calendar_dates VALUES ('school', '1'), ('01', '02'), ('1', '3'),
+		('summer', '4'), (NULL, NULL), (' ', ' ');`
+	const stopSequenceValues = `CREATE TABLE stop_times (stop_sequence TEXT);
+		INSERT INTO stop_times VALUES ('0'), ('23'), ('23'), ('-1'), ('1.5'), ('x'),
+		('9223372036854775808'), (NULL), (' ');`
 	const shapeSegmentLengths = `CREATE TABLE shapes (shape_id TEXT, shape_pt_sequence TEXT, shape_pt_lat TEXT, shape_pt_lon TEXT, shape_dist_traveled TEXT);
 		INSERT INTO shapes VALUES ('a', '20', '0', '.016', '0'), ('b', '1', '0', '90', NULL),
 		('a', '2', '0', '0', NULL), ('a', '10', '0', '.008', 'bad'),
@@ -97,6 +103,18 @@ func TestRequestedRulesThroughGraph(t *testing.T) {
 			file: "calendar_dates", field: "date", rows: [][]int{{0, 2, 4}, {5, 6}}},
 		{name: "calendar dates date column missing", rule: "calendar_dates_date_unique_per_service_id", setup: "CREATE TABLE calendar_dates (service_id TEXT); INSERT INTO calendar_dates VALUES ('a'), ('a')"},
 		{name: "calendar dates table missing", rule: "calendar_dates_date_unique_per_service_id", setup: "CREATE TABLE calendar (service_id TEXT)"},
+		{name: "period column missing", rule: "calendar_dates_period_exists", setup: "CREATE TABLE calendar_dates (date TEXT)", file: "calendar_dates", field: "period", rows: [][]int{nil}},
+		{name: "period required", rule: "calendar_dates_period_exists", setup: calendarDateExtensions, file: "calendar_dates", field: "period", rows: [][]int{{4, 5}}},
+		{name: "agency-defined period codes", rule: "calendar_dates_period_valid", setup: calendarDateExtensions},
+		{name: "period options match exact codes", rule: "calendar_dates_period_valid", setup: calendarDateExtensions, file: "calendar_dates", field: "period", modifier: types.RuleOptionsModifier{"school", "01"}, rows: [][]int{{2}, {3}}},
+		{name: "all period options", rule: "calendar_dates_period_valid", setup: calendarDateExtensions, modifier: types.RuleOptionsModifier{"all_options"}},
+		{name: "empty period options", rule: "calendar_dates_period_valid", setup: calendarDateExtensions, file: "calendar_dates", field: "period", modifier: types.RuleOptionsModifier{}, rows: [][]int{{0}, {1}, {2}, {3}}},
+		{name: "forbidden period", rule: "calendar_dates_period_valid", setup: calendarDateExtensions, file: "calendar_dates", field: "period", severity: types.SEVERITY_FORBIDDEN, rows: [][]int{{0}, {1}, {2}, {3}}},
+		{name: "day type column missing", rule: "calendar_dates_day_type_exists", setup: "CREATE TABLE calendar_dates (date TEXT)", file: "calendar_dates", field: "day_type", rows: [][]int{nil}},
+		{name: "day type required", rule: "calendar_dates_day_type_exists", setup: calendarDateExtensions, file: "calendar_dates", field: "day_type", rows: [][]int{{4, 5}}},
+		{name: "day type enum", rule: "calendar_dates_day_type_valid", setup: calendarDateExtensions, file: "calendar_dates", field: "day_type", rows: [][]int{{3}}},
+		{name: "day type options", rule: "calendar_dates_day_type_valid", setup: calendarDateExtensions, file: "calendar_dates", field: "day_type", modifier: types.RuleOptionsModifier{"2"}, rows: [][]int{{0}, {2}, {3}}},
+		{name: "all day type options still check the enum", rule: "calendar_dates_day_type_valid", setup: calendarDateExtensions, file: "calendar_dates", field: "day_type", modifier: types.RuleOptionsModifier{"all_options"}, rows: [][]int{{3}}},
 		{name: "calendar date order", rule: "calendar_start_date_before_end_date", setup: `CREATE TABLE calendar (start_date TEXT, end_date TEXT);
 			INSERT INTO calendar VALUES ('20231231', '20240101'), ('20240229', '20240229'),
 			('20240301', '20240229'), (NULL, '20240101'), ('20240401', ' '),
@@ -112,6 +130,17 @@ func TestRequestedRulesThroughGraph(t *testing.T) {
 		{name: "feed info date column missing", rule: "feed_info_start_date_before_end_date", setup: "CREATE TABLE feed_info (feed_start_date TEXT); INSERT INTO feed_info VALUES ('20240301')"},
 		{name: "feed info table missing", rule: "feed_info_start_date_before_end_date", setup: "CREATE TABLE calendar (start_date TEXT)"},
 		{name: "time", rule: "stop_times_arrival_time_valid", setup: "CREATE TABLE stop_times (arrival_time TEXT); INSERT INTO stop_times VALUES ('7:01:02'), ('25:01:02'), ('25:60:00'), ('7:1:02'), (NULL)", file: "stop_times", field: "arrival_time", rows: [][]int{{2}, {3}}},
+		{name: "headsign matches its referenced stop name", rule: "stop_times_stop_headsign_not_equals_stop_name", setup: `CREATE TABLE stops (stop_id TEXT, stop_name TEXT);
+			INSERT INTO stops VALUES ('01', 'Estação'), ('1', 'Airport'), ('blank', ' '), ('unnamed', NULL),
+			('duplicate', 'Estação'), ('duplicate', 'Airport'), (' ', 'Estação');
+			CREATE TABLE stop_times (stop_id TEXT, stop_headsign TEXT);
+			INSERT INTO stop_times VALUES ('01', 'Estação'), ('01', 'Airport'), ('1', 'Estação'), ('1', 'Airport'),
+			('01', 'estação'), ('01', 'Estação '), ('01', NULL), ('01', ' '), ('unknown', 'Estação'),
+			(NULL, 'Estação'), ('blank', ' '), ('unnamed', 'Estação'), ('duplicate', 'Estação'), (' ', 'Estação');`,
+			file: "stop_times", field: "stop_headsign", rows: [][]int{{0}, {3}}},
+		{name: "headsign column missing", rule: "stop_times_stop_headsign_not_equals_stop_name", setup: "CREATE TABLE stop_times (stop_id TEXT); CREATE TABLE stops (stop_id TEXT, stop_name TEXT)"},
+		{name: "stop name column missing", rule: "stop_times_stop_headsign_not_equals_stop_name", setup: "CREATE TABLE stop_times (stop_id TEXT, stop_headsign TEXT); CREATE TABLE stops (stop_id TEXT)"},
+		{name: "stops table missing for headsign check", rule: "stop_times_stop_headsign_not_equals_stop_name", setup: "CREATE TABLE stop_times (stop_id TEXT, stop_headsign TEXT)"},
 		{name: "arrival before departure at a stop", rule: "stop_times_arrival_time_before_departure_time", setup: `CREATE TABLE stop_times (arrival_time TEXT, departure_time TEXT);
 			INSERT INTO stop_times VALUES ('9:59:59', '10:00:00'), ('9:00:00', '09:00:00'),
 			(' 25:00:00 ', '24:59:59'), ('23:59:59', '24:00:00'), (NULL, '09:00:00'),
@@ -136,6 +165,24 @@ func TestRequestedRulesThroughGraph(t *testing.T) {
 		{name: "stop times missing for location ID restriction", rule: "stop_times_location_id_forbidden", setup: "CREATE TABLE trips (trip_id TEXT)"},
 		{name: "stop times missing for location group restriction", rule: "stop_times_location_group_id_forbidden", setup: "CREATE TABLE trips (trip_id TEXT)"},
 		{name: "stop sequence unique within each trip", rule: "stop_times_increasing_stop_sequence", setup: stopDistanceOrder, file: "stop_times", field: "stop_sequence", rows: [][]int{{13, 14}}},
+		{name: "same stop at adjacent numeric sequences within a trip", rule: "stop_times_no_consecutive_stops", setup: `CREATE TABLE stop_times (trip_id TEXT, stop_sequence TEXT, stop_id TEXT);
+			INSERT INTO stop_times VALUES ('repeat', '23', 'A'), ('loop', '10', 'B'),
+			('repeat', '2', 'A'), ('loop', '2', 'A'), ('loop', '20', 'A'), ('repeat', '40', 'A'),
+			('single', '1', 'A'), ('location', '1', 'A'), ('location', '2', NULL), ('location', '3', 'A'),
+			('location', '4', ' '), ('location', '5', ' '), ('exact', '1', '01'), ('exact', '2', '1');`,
+			file: "stop_times", field: "stop_id", rows: [][]int{{2, 0}, {0, 5}}},
+		{name: "consecutive stop check skips ambiguous trip order", rule: "stop_times_no_consecutive_stops", setup: `CREATE TABLE stop_times (trip_id TEXT, stop_sequence TEXT, stop_id TEXT);
+			INSERT INTO stop_times VALUES ('missing', '1', 'A'), ('missing', NULL, 'B'), ('missing', '3', 'A'),
+			('invalid', '1', 'A'), ('invalid', 'bad', 'B'), ('invalid', '3', 'A'),
+			('duplicate', '1', 'A'), ('duplicate', '2', 'A'), ('duplicate', '02', 'B'),
+			(NULL, '1', 'A'), (NULL, '2', 'A');`},
+		{name: "consecutive stop check skips missing stop ID column", rule: "stop_times_no_consecutive_stops", setup: "CREATE TABLE stop_times (trip_id TEXT, stop_sequence TEXT)"},
+		{name: "consecutive stop check skips missing stop times table", rule: "stop_times_no_consecutive_stops", setup: "CREATE TABLE trips (trip_id TEXT)"},
+		{name: "stop sequence header required", rule: "stop_times_stop_sequence_exists", setup: "CREATE TABLE stop_times (trip_id TEXT)", file: "stop_times", field: "stop_sequence", rows: [][]int{nil}},
+		{name: "stop sequence value required", rule: "stop_times_stop_sequence_exists", setup: stopSequenceValues, file: "stop_times", field: "stop_sequence", rows: [][]int{{7, 8}}},
+		{name: "stop sequence presence skips missing table", rule: "stop_times_stop_sequence_exists", setup: "CREATE TABLE trips (trip_id TEXT)"},
+		{name: "stop sequence validity skips missing column", rule: "stop_times_stop_sequence_valid", setup: "CREATE TABLE stop_times (trip_id TEXT)"},
+		{name: "stop sequence non-negative integer", rule: "stop_times_stop_sequence_valid", setup: stopSequenceValues, file: "stop_times", field: "stop_sequence", rows: [][]int{{3}, {4}, {5}, {6}}},
 		{name: "stop distance increases by numeric sequence", rule: "stop_times_increasing_shape_dist_traveled", setup: stopDistanceOrder, file: "stop_times", field: "shape_dist_traveled", rows: [][]int{{2, 0}, {0, 3}}},
 		{name: "stop sequence column missing", rule: "stop_times_increasing_stop_sequence", setup: "CREATE TABLE stop_times (trip_id TEXT); INSERT INTO stop_times VALUES ('a'), ('a')"},
 		{name: "stop distance column missing", rule: "stop_times_increasing_shape_dist_traveled", setup: "CREATE TABLE stop_times (trip_id TEXT, stop_sequence TEXT); INSERT INTO stop_times VALUES ('a', '1'), ('a', '2')"},
@@ -220,9 +267,9 @@ func TestRequestedRulesThroughGraph(t *testing.T) {
 		{name: "shape sequence column missing", rule: "shapes_shape_pt_sequence_strictly_increasing", setup: "CREATE TABLE shapes (shape_id TEXT); INSERT INTO shapes VALUES ('a'), ('a')"},
 		{name: "shapes table missing for sequence", rule: "shapes_shape_pt_sequence_strictly_increasing", setup: "CREATE TABLE trips (trip_id TEXT)"},
 		{name: "shapes table missing for distance", rule: "shapes_shape_dist_traveled_strictly_increasing", setup: "CREATE TABLE trips (trip_id TEXT)"},
-		{name: "required bicycle capacity", rule: "vehicles_vehicle_bicycle_capacity_exists", setup: "CREATE TABLE vehicles (bicycles_capacity TEXT); INSERT INTO vehicles VALUES ('0'), (NULL)", file: "vehicles", field: "bicycles_capacity", rows: [][]int{{1}}},
-		{name: "integer bicycle capacity", rule: "vehicles_vehicle_bicycle_capacity_valid", setup: "CREATE TABLE vehicles (bicycles_capacity TEXT); INSERT INTO vehicles VALUES ('0'), ('5'), ('-1'), ('1.5'), ('1e1'), (NULL)", file: "vehicles", field: "bicycles_capacity", rows: [][]int{{2}, {3}, {4}}},
-		{name: "vehicle emissions", rule: "vehicles_vehicle_emission_valid", setup: "CREATE TABLE vehicles (emission TEXT); INSERT INTO vehicles VALUES ('Euro VI'), ('N/A'), ('8'), ('Euro VIII')", file: "vehicles", field: "emission", rows: [][]int{{2}, {3}}},
+		{name: "required bicycle capacity", rule: "vehicles_bicycle_capacity_exists", setup: "CREATE TABLE vehicles (bicycles_capacity TEXT); INSERT INTO vehicles VALUES ('0'), (NULL)", file: "vehicles", field: "bicycles_capacity", rows: [][]int{{1}}},
+		{name: "integer bicycle capacity", rule: "vehicles_bicycle_capacity_valid", setup: "CREATE TABLE vehicles (bicycles_capacity TEXT); INSERT INTO vehicles VALUES ('0'), ('5'), ('-1'), ('1.5'), ('1e1'), (NULL)", file: "vehicles", field: "bicycles_capacity", rows: [][]int{{2}, {3}, {4}}},
+		{name: "vehicle emissions", rule: "vehicles_emission_valid", setup: "CREATE TABLE vehicles (emission TEXT); INSERT INTO vehicles VALUES ('Euro VI'), ('N/A'), ('8'), ('Euro VIII')", file: "vehicles", field: "emission", rows: [][]int{{2}, {3}}},
 		{name: "pattern distances", rule: "pattern_same_stop_dist_traveled", setup: `CREATE TABLE trips (trip_id TEXT, route_id TEXT, direction_id TEXT);
 			INSERT INTO trips VALUES ('a', 'r', '0'), ('b', 'r', '0');
 			CREATE TABLE stop_times (trip_id TEXT, stop_sequence TEXT, shape_dist_traveled TEXT);
@@ -332,7 +379,7 @@ func TestRequestedRulesWithFeedArchive(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	const capacityRule = "vehicles_vehicle_bicycle_capacity_valid"
+	const capacityRule = "vehicles_bicycle_capacity_valid"
 	const zoneRule = "stops_zone_id_foreign_key_exists"
 	configs := []types.Rule{
 		{RuleID: "vehicles_file_exists", Severity: types.SEVERITY_IGNORE},

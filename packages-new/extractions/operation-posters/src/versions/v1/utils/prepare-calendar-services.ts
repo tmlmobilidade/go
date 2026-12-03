@@ -16,10 +16,7 @@ export async function prepareCalendarServices(sqlTables: OperationPostersV1Table
 	//
 
 	//
-	// A. Classify operating dates using each service's source plan
-	// The imported GTFS defines when each service runs; this map classifies those
-	// dates as weekdays, Saturdays or Sundays/holidays using the operator's holidays.
-	// For example, a holiday Monday belongs to the Sunday/holiday group.
+	// Prepare calendars by plan and service
 
 	const calendarsByPlan = new Map<string, GtfsCalendar>();
 	const calendarsByService = new Map<string, GtfsCalendar>();
@@ -41,7 +38,7 @@ export async function prepareCalendarServices(sqlTables: OperationPostersV1Table
 	}
 
 	//
-	// B. Rebuild services once before any file exporter reads trips or stop times
+	// Rebuild services once before any file exporter reads trips or stop times
 
 	const services = await rebuildCalendarServices(sqlTables, calendarsByService);
 
@@ -49,6 +46,9 @@ export async function prepareCalendarServices(sqlTables: OperationPostersV1Table
 	for (const service of services) {
 		Logger.info({ message: `Service ID "${service._id}" has ${service.dates.length} dates.` });
 	}
+
+	//
+	// Return the rebuilt services
 
 	return services;
 }

@@ -12,6 +12,9 @@ import namespaceDefaultPt from '@/i18n/namespaces/default/pt.json' with { type: 
 import namespaceEffectsEn from '@/i18n/namespaces/effects/en.json' with { type: 'json' };
 import namespaceEffectsEs from '@/i18n/namespaces/effects/es.json' with { type: 'json' };
 import namespaceEffectsPt from '@/i18n/namespaces/effects/pt.json' with { type: 'json' };
+import namespaceGtfsValidationsRulesEn from '@/i18n/namespaces/gtfs-validations-rules/en.json' with { type: 'json' };
+import namespaceGtfsValidationsRulesEs from '@/i18n/namespaces/gtfs-validations-rules/es.json' with { type: 'json' };
+import namespaceGtfsValidationsRulesPt from '@/i18n/namespaces/gtfs-validations-rules/pt.json' with { type: 'json' };
 import namespaceGtfsValidationsEn from '@/i18n/namespaces/gtfs-validations/en.json' with { type: 'json' };
 import namespaceGtfsValidationsEs from '@/i18n/namespaces/gtfs-validations/es.json' with { type: 'json' };
 import namespaceGtfsValidationsPt from '@/i18n/namespaces/gtfs-validations/pt.json' with { type: 'json' };
@@ -40,6 +43,7 @@ export const i18nResourceKeysPt = {
 	default: namespaceDefaultPt,
 	effects: namespaceEffectsPt,
 	gtfs_validations: namespaceGtfsValidationsPt,
+	gtfs_validations_rules: namespaceGtfsValidationsRulesPt,
 	reference_types: namespaceReferenceTypesPt,
 	ride_analysis: namespaceAnalysisPt,
 	ride_status: namespaceStatusPt,
@@ -55,6 +59,7 @@ export const i18nResourceKeysEs = {
 	default: namespaceDefaultEs,
 	effects: namespaceEffectsEs,
 	gtfs_validations: namespaceGtfsValidationsEs,
+	gtfs_validations_rules: namespaceGtfsValidationsRulesEs,
 	reference_types: namespaceReferenceTypesEs,
 	ride_analysis: namespaceAnalysisEs,
 	ride_status: namespaceStatusEs,
@@ -70,6 +75,7 @@ export const i18nResourceKeysEn = {
 	default: namespaceDefaultEn,
 	effects: namespaceEffectsEn,
 	gtfs_validations: namespaceGtfsValidationsEn,
+	gtfs_validations_rules: namespaceGtfsValidationsRulesEn,
 	reference_types: namespaceReferenceTypesEn,
 	ride_analysis: namespaceAnalysisEn,
 	ride_status: namespaceStatusEn,

@@ -16,16 +16,20 @@ type Rule struct {
 	Modifiers RuleModifier `json:"modifiers,omitempty"`
 }
 
-// RuleModifier is one optional options list or list of comparisons.
+// RuleModifier is an options list, a list of comparisons, a single integer, or a single string.
 type RuleModifier interface {
 	clone() RuleModifier
 }
 
 type RuleOptionsModifier []string
 type RuleCompareModifier []RuleComparison
+type RuleIntegerModifier int
+type RuleStringModifier string
 
 func (m RuleOptionsModifier) clone() RuleModifier { return slices.Clone(m) }
 func (m RuleCompareModifier) clone() RuleModifier { return slices.Clone(m) }
+func (m RuleIntegerModifier) clone() RuleModifier { return m }
+func (m RuleStringModifier) clone() RuleModifier  { return m }
 
 func (m RuleOptionsModifier) MarshalJSON() ([]byte, error) {
 	return marshalModifier("options", []string(m))
@@ -33,6 +37,20 @@ func (m RuleOptionsModifier) MarshalJSON() ([]byte, error) {
 
 func (m RuleCompareModifier) MarshalJSON() ([]byte, error) {
 	return marshalModifier("compare", []RuleComparison(m))
+}
+
+func (m RuleIntegerModifier) MarshalJSON() ([]byte, error) {
+	return json.Marshal(struct {
+		Type  string `json:"type"`
+		Value int    `json:"value"`
+	}{"integer", int(m)})
+}
+
+func (m RuleStringModifier) MarshalJSON() ([]byte, error) {
+	return json.Marshal(struct {
+		Type  string `json:"type"`
+		Value string `json:"value"`
+	}{"string", string(m)})
 }
 
 func marshalModifier[T any](kind string, values []T) ([]byte, error) {
@@ -65,6 +83,16 @@ func (r Rule) Compare() []RuleComparison {
 		return []RuleComparison{}
 	}
 	return values
+}
+
+func (r Rule) Integer() (int, bool) {
+	value, ok := r.Modifiers.(RuleIntegerModifier)
+	return int(value), ok
+}
+
+func (r Rule) StringValue() (string, bool) {
+	value, ok := r.Modifiers.(RuleStringModifier)
+	return string(value), ok
 }
 
 // Clone keeps the graph's configuration independent of the input slices.
@@ -107,10 +135,28 @@ func (r *Rule) UnmarshalJSON(data []byte) error {
 func decodeModifier(data []byte) (RuleModifier, error) {
 	var wire struct {
 		Type   string          `json:"type"`
+		Value  json.RawMessage `json:"value"`
 		Values json.RawMessage `json:"values"`
 	}
 	if err := decodeRuleJSON(data, &wire); err != nil {
 		return nil, err
+	}
+	if wire.Type == "integer" {
+		var value *int
+		if len(wire.Values) != 0 || json.Unmarshal(wire.Value, &value) != nil || value == nil || *value < 0 {
+			return nil, fmt.Errorf("integer modifier requires a single non-negative integer value")
+		}
+		return RuleIntegerModifier(*value), nil
+	}
+	if wire.Type == "string" {
+		var value *string
+		if len(wire.Values) != 0 || json.Unmarshal(wire.Value, &value) != nil || value == nil {
+			return nil, fmt.Errorf("string modifier requires a single string value")
+		}
+		return RuleStringModifier(*value), nil
+	}
+	if len(wire.Value) != 0 {
+		return nil, fmt.Errorf("modifier type %q does not accept a single value", wire.Type)
 	}
 	switch wire.Type {
 	case "options":

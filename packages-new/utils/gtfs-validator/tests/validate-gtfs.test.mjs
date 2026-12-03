@@ -20,13 +20,14 @@ test('returns completed reports and rejects a failed feed import', async (t) => 
 			rules: [
 				{ rule_id: 'agency_file_exists', severity: 'error' },
 				{ depends_on: ['agency_file_exists'], rule_id: 'agency_name_exists', severity: 'error' },
+				{ modifiers: { type: 'string', value: 'Example Transit' }, rule_id: 'agency_name_valid', severity: 'error' },
 			],
 			source: { path },
 		}),
 		validateGtfs({
 			rules: [
 				{ rule_id: 'agency_file_exists', severity: 'forbidden' },
-				{ modifiers: { type: 'options', values: [] }, rule_id: 'agency_name_valid', severity: 'info' },
+				{ modifiers: { type: 'string', value: 'Other Transit' }, rule_id: 'agency_name_valid', severity: 'info' },
 				{
 					modifiers: { type: 'compare', values: [{ key: '01', value: 'Other Transit' }] },
 					rule_id: 'agency_id_matched_with_agency_name',
@@ -41,11 +42,11 @@ test('returns completed reports and rejects a failed feed import', async (t) => 
 	assert.deepEqual(invalid.totals, { errors: 1, infos: 1, warnings: 1 });
 	const forbidden = invalid.results.find(result => result.rule_id === 'agency_file_exists');
 	assert.equal(forbidden.severity, 'error');
-	const forbiddenTranslation = { values: { file: 'agency.txt' }, variant: 'forbidden_file' };
-	assert.deepEqual(forbidden.description_translation, forbiddenTranslation);
-	assert.deepEqual(forbidden.messages[0], { message: 'The forbidden agency.txt file is present.', rows: [], translation: forbiddenTranslation });
-	const options = invalid.results.find(result => result.rule_id === 'agency_name_valid');
-	assert.deepEqual(options.messages[0].rows, [2]);
+	const forbiddenValues = { file: 'agency.txt' };
+	assert.deepEqual(forbidden.description_values, forbiddenValues);
+	assert.deepEqual(forbidden.messages[0], { message: 'The forbidden agency.txt file is present.', rows: [], message_values: forbiddenValues });
+	const name = invalid.results.find(result => result.rule_id === 'agency_name_valid');
+	assert.deepEqual(name.messages[0].rows, [2]);
 	await assert.rejects(validateGtfs({
 		rules: [{ options: [], rule_id: 'agency_name_valid', severity: 'error' }],
 		source: { path },

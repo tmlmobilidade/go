@@ -50,14 +50,14 @@ func TestStopTimesForeignKeys(t *testing.T) {
 					for row := range 7 {
 						if value, missing := test.missing[row]; missing {
 							want = append(want, types.Finding{
-								Description:            fmt.Sprintf("The %s references a missing %s.", rule.field, rule.targetField),
-								DescriptionTranslation: types.NewTranslation("missing_reference_value", map[string]any{"field": rule.field, "target_field": rule.targetField}),
-								Message:                fmt.Sprintf("Unknown %s %q.", rule.targetField, value),
-								MessageTranslation:     types.NewTranslation("missing_reference_value", map[string]any{"target_field": rule.targetField, "value": value}),
-								Severity:               severity,
-								FileName:               "stop_times.txt",
-								Field:                  rule.field,
-								Rows:                   []int{row},
+								Description:       fmt.Sprintf("The %s references a missing %s.", rule.field, rule.targetField),
+								DescriptionValues: types.StringifyValues(map[string]any{"field": rule.field, "target_field": rule.targetField}),
+								Message:           fmt.Sprintf("Unknown %s %q.", rule.targetField, value),
+								MessageValues:     types.StringifyValues(map[string]any{"target_field": rule.targetField, "value": value}),
+								Severity:          severity,
+								FileName:          "stop_times.txt",
+								Field:             rule.field,
+								Rows:              []int{row},
 							})
 						}
 					}
