@@ -875,6 +875,21 @@
 			"text": "Seleccione un Vehículo"
 		},
 		"create": {
+			"VehiclesCreateFlags": {
+				"add_flag_button": {
+					"label": "Añadir otro código de operador"
+				},
+				"fields": {
+					"agency_ids": {
+						"label": "Operadores"
+					},
+					"vehicle_id": {
+						"label": "Código del vehículo",
+						"placeholder": "Introduzca el código del vehículo"
+					}
+				},
+				"title": "Códigos de operador"
+			},
 			"VehiclesCreateHeader": {
 				"title": "Nuevo Vehículo"
 			},
@@ -884,24 +899,23 @@
 						"label": "ID del vehículo",
 						"placeholder": "Introduzca el ID del vehículo"
 					},
-					"agency_id": {
-						"label": "Operador del vehículo"
+					"registration_date": {
+						"label": "Fecha de registro del vehículo"
+					}
+				},
+				"title": "Identificación"
+			},
+			"VehiclesCreateSpecifications": {
+				"fields": {
+					"bicycles_capacity": {
+						"label": "Capacidad para bicicletas"
 					},
-					"available_seats": {
-						"label": "Capacidad de asientos",
-						"placeholder": "Introduzca la capacidad de asientos"
-					},
-					"available_standing": {
-						"label": "Capacidad de pie",
-						"placeholder": "Introduzca la capacidad de pie"
+					"car_capacity": {
+						"label": "Capacidad para automóviles"
 					},
 					"emission": {
 						"label": "Clase de emisión",
 						"placeholder": "Seleccione la clase de emisión del vehículo"
-					},
-					"license_plate": {
-						"label": "Matrícula del vehículo",
-						"placeholder": "AA00AA"
 					},
 					"make": {
 						"label": "Marca del vehículo",
@@ -911,25 +925,22 @@
 						"label": "Modelo del vehículo",
 						"placeholder": "Introduzca el modelo del vehículo"
 					},
-					"owner": {
-						"label": "Propietario del vehículo",
-						"placeholder": "Introduzca el propietario del vehículo"
-					},
 					"propulsion": {
 						"label": "Propulsión",
 						"placeholder": "Seleccione la propulsión del vehículo"
 					},
-					"registration_date": {
-						"label": "Fecha de registro del vehículo"
+					"total_capacity": {
+						"label": "Capacidad total"
 					},
-					"start_date": {
-						"label": "Fecha de inicio de operación"
+					"vehicle_type": {
+						"label": "Tipo de vehículo",
+						"placeholder": "Seleccione el tipo de vehículo"
 					},
-					"typology": {
-						"label": "Tipología",
-						"placeholder": "Seleccione la tipología del vehículo"
+					"wheelchair_accessible": {
+						"label": "Accesibilidad para sillas de ruedas"
 					}
-				}
+				},
+				"title": "Especificaciones"
 			}
 		},
 		"detail": {

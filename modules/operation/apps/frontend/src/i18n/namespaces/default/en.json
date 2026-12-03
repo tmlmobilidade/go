@@ -961,6 +961,21 @@
 			"text": "Select a Vehicle"
 		},
 		"create": {
+			"VehiclesCreateFlags": {
+				"add_flag_button": {
+					"label": "Add another operator code"
+				},
+				"fields": {
+					"agency_ids": {
+						"label": "Operators"
+					},
+					"vehicle_id": {
+						"label": "Vehicle code",
+						"placeholder": "Enter the vehicle code"
+					}
+				},
+				"title": "Operator codes"
+			},
 			"VehiclesCreateHeader": {
 				"title": "New Vehicle"
 			},
@@ -970,24 +985,23 @@
 						"label": "Vehicle ID",
 						"placeholder": "Enter the vehicle ID"
 					},
-					"agency_id": {
-						"label": "Vehicle operator"
+					"registration_date": {
+						"label": "Vehicle registration date"
+					}
+				},
+				"title": "Identification"
+			},
+			"VehiclesCreateSpecifications": {
+				"fields": {
+					"bicycles_capacity": {
+						"label": "Bicycle capacity"
 					},
-					"available_seats": {
-						"label": "Seating capacity",
-						"placeholder": "Enter the seating capacity"
-					},
-					"available_standing": {
-						"label": "Standing capacity",
-						"placeholder": "Enter the standing capacity"
+					"car_capacity": {
+						"label": "Car capacity"
 					},
 					"emission": {
 						"label": "Emission class",
 						"placeholder": "Select the vehicle emission class"
-					},
-					"license_plate": {
-						"label": "Vehicle registration plate",
-						"placeholder": "AA00AA"
 					},
 					"make": {
 						"label": "Vehicle make",
@@ -997,25 +1011,22 @@
 						"label": "Vehicle model",
 						"placeholder": "Enter the vehicle model"
 					},
-					"owner": {
-						"label": "Vehicle owner",
-						"placeholder": "Enter the vehicle owner"
-					},
 					"propulsion": {
 						"label": "Propulsion",
 						"placeholder": "Select the vehicle propulsion"
 					},
-					"registration_date": {
-						"label": "Vehicle registration date"
+					"total_capacity": {
+						"label": "Total capacity"
 					},
-					"start_date": {
-						"label": "Operation start date"
-					},
-					"typology": {
+					"vehicle_type": {
 						"label": "Vehicle type",
 						"placeholder": "Select the vehicle type"
+					},
+					"wheelchair_accessible": {
+						"label": "Wheelchair accessibility"
 					}
-				}
+				},
+				"title": "Specifications"
 			}
 		},
 		"detail": {
