@@ -24,10 +24,10 @@
 		"test": "node --import tsx --test tests/*.test.ts"
 	},
 	"peerDependencies": {
-		"i18next": "26.4.2",
+		"i18next": "27.x",
 		"react": "19.x",
 		"react-dom": "19.x",
-		"react-i18next": "17.1.8",
+		"react-i18next": "18.x",
 		"swr": "2.x"
 	},
 	"dependencies": {
@@ -50,10 +50,10 @@
 		"@tmlmobilidade/geo": "*",
 		"@tmlmobilidade/go-types-core": "*",
 		"@tmlmobilidade/go-types-dates": "*",
-		"@tmlmobilidade/go-types-locations": "*",
 		"@tmlmobilidade/go-types-extractions": "*",
 		"@tmlmobilidade/go-types-gtfs-rt": "*",
 		"@tmlmobilidade/go-types-hub": "*",
+		"@tmlmobilidade/go-types-locations": "*",
 		"@tmlmobilidade/go-types-offer": "*",
 		"@tmlmobilidade/go-types-operation": "*",
 		"@tmlmobilidade/go-types-permissions": "*",
