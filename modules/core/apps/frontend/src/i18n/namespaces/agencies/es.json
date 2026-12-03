@@ -8,6 +8,7 @@
 			"choose": "Seleccionar modificador",
 			"compare": "Comparaciones",
 			"expected_value": "Valor esperado",
+			"integer": "Número entero",
 			"label": "Modificador",
 			"legacy_modifiers": "Esta regla tiene opciones y comparaciones. Solo puede usar una de ellas.",
 			"none": "Sin modificador",

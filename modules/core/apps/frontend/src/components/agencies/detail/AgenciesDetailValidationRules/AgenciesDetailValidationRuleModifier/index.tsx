@@ -1,6 +1,7 @@
 'use client';
 
-import { KeyValueListInput, Label, Section, Select, TagsInput } from '@tmlmobilidade/ui';
+import { KeyValueListInput, Label, NumberInput, Section, Select, TagsInput } from '@tmlmobilidade/ui';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
@@ -19,15 +20,36 @@ export function AgenciesDetailValidationRuleModifier() {
 	const { t } = useTranslation();
 	const { data: { selectedEntry } } = useAgenciesDetailValidationRulesContext();
 	const { canEdit, hasConflictingModifiers, isReplacingModifier, modifier, setModifier, setType } = useAgenciesDetailValidationRuleModifier();
+	const [integerDraft, setIntegerDraft] = useState<string>();
+	const integerLabel = t('agencies:detail.AgenciesDetailValidationRuleModifier.integer');
 	const optionsLabel = t('agencies:detail.AgenciesDetailValidationRuleModifier.options');
 	const options = [
 		{ disabled: hasConflictingModifiers, label: t('agencies:detail.AgenciesDetailValidationRuleModifier.none'), value: 'none' },
 		{ label: optionsLabel, value: 'options' },
 		{ label: t('agencies:detail.AgenciesDetailValidationRuleModifier.compare'), value: 'compare' },
+		{ label: integerLabel, value: 'integer' },
 	];
 
 	//
-	// B. Render components
+	// B. Handle actions
+
+	const handleTypeChange = (type: null | string) => {
+		setIntegerDraft(undefined);
+		setType(type);
+	};
+
+	const handleIntegerChange = (value: number | string) => {
+		if (typeof value === 'string') {
+			setIntegerDraft(value);
+			return;
+		}
+		if (!Number.isSafeInteger(value) || value < 0) return;
+		setIntegerDraft(undefined);
+		setModifier({ type: 'integer', value });
+	};
+
+	//
+	// C. Render components
 
 	return (
 		<div className={styles.modifier}>
@@ -37,7 +59,7 @@ export function AgenciesDetailValidationRuleModifier() {
 					data={options}
 					description={hasConflictingModifiers ? t('agencies:detail.AgenciesDetailValidationRuleModifier.legacy_modifiers') : undefined}
 					label={t('agencies:detail.AgenciesDetailValidationRuleModifier.label')}
-					onChange={setType}
+					onChange={handleTypeChange}
 					placeholder={t('agencies:detail.AgenciesDetailValidationRuleModifier.choose')}
 					readOnly={!canEdit}
 					searchable={false}
@@ -48,7 +70,7 @@ export function AgenciesDetailValidationRuleModifier() {
 				{isReplacingModifier && <Label size="sm" variant="muted">{t('agencies:detail.AgenciesDetailValidationRuleModifier.pending')}</Label>}
 				{modifier && (
 					<div className={styles.values}>
-						{modifier.type === 'options' ? (
+						{modifier.type === 'options' && (
 							<TagsInput
 								aria-label={optionsLabel}
 								onChange={values => setModifier({ type: 'options', values })}
@@ -59,7 +81,8 @@ export function AgenciesDetailValidationRuleModifier() {
 								value={modifier.values}
 								w="100%"
 							/>
-						) : (
+						)}
+						{modifier.type === 'compare' && (
 							<KeyValueListInput
 								ariaLabel={selectedEntry?.ruleId}
 								readOnly={!canEdit}
@@ -69,6 +92,20 @@ export function AgenciesDetailValidationRuleModifier() {
 									type: 'compare',
 									values: pairs.map(({ key, value }) => ({ key: key ?? '', value: value ?? '' })),
 								})}
+							/>
+						)}
+						{modifier.type === 'integer' && (
+							<NumberInput
+								allowDecimal={false}
+								allowNegative={false}
+								aria-label={integerLabel}
+								max={Number.MAX_SAFE_INTEGER}
+								min={0}
+								onBlur={() => setIntegerDraft(undefined)}
+								onChange={handleIntegerChange}
+								readOnly={!canEdit}
+								size="sm"
+								value={integerDraft ?? modifier.value}
 							/>
 						)}
 					</div>

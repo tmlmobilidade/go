@@ -13,25 +13,25 @@ import (
 # Attributes
 
   - File: [vehicles.txt]
-  - Field: car_capacity
-  - Presence: Optional
+  - Field: seating_capacity
+  - Presence: Required
   - Type: Non-negative integer
 
 # Description
 
-Checks that each supplied car_capacity is a non-negative base-ten integer.
+Checks that each supplied seating_capacity is a non-negative base-ten integer.
 Missing or blank values are handled by the presence rule. Forbidden severity rejects supplied values.
 
 [vehicles.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/vehicles
 */
-func (VehiclesChecks) VehiclesVehicleCarCapacityValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
+func (VehiclesChecks) VehiclesSeatingCapacityValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
 	//
 	// 1. Reject supplied values when the field is forbidden
 	if config.Severity == types.SEVERITY_FORBIDDEN {
-		return fields.CheckForbiddenValues(ctx, db, config, "vehicles", "car_capacity")
+		return fields.CheckForbiddenValues(ctx, db, config, "vehicles", "seating_capacity")
 	}
 
 	// 2. Check the format of supplied values
-	return fields.CheckValues(ctx, db, config, "vehicles", "car_capacity", "The car_capacity field must be a non-negative base-ten integer.", validators.ValidateInteger)
+	return fields.CheckValues(ctx, db, config, "vehicles", "seating_capacity", "The seating_capacity field must be a non-negative base-ten integer.", validators.ValidateInteger)
 }

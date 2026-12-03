@@ -6,6 +6,9 @@
 				"severity": "Severidade"
 			},
 			"rule_descriptions": {
+				"agencies_max_entries": {
+					"default": "O ficheiro agency.txt excede o máximo de {maximum} registos."
+				},
 				"agency_email_valid": {
 					"default": "O campo agency_email contém um endereço de correio eletrónico inválido."
 				},
@@ -144,6 +147,9 @@
 				"stop_times_departure_time_valid": {
 					"default": "O campo departure_time tem de conter uma hora do dia de serviço no formato H:MM:SS ou HH:MM:SS, incluindo horas após a meia-noite."
 				},
+				"stop_times_drop_off_type_minimum_exitable": {
+					"default": "Cada viagem tem de ter o número mínimo de paragens onde é permitido desembarcar."
+				},
 				"stop_times_end_pickup_drop_off_window_valid": {
 					"default": "O campo end_pickup_drop_off_window tem de conter uma hora do dia de serviço no formato H:MM:SS ou HH:MM:SS, incluindo horas após a meia-noite."
 				},
@@ -164,6 +170,9 @@
 				},
 				"stop_times_location_id_forbidden": {
 					"default": "O campo location_id não é permitido quando stop_id ou location_group_id está preenchido."
+				},
+				"stop_times_pickup_type_minimum_boardable": {
+					"default": "Cada viagem tem de ter o número mínimo de paragens onde é permitido embarcar."
 				},
 				"stop_times_shape_dist_traveled_valid": {
 					"default": "O campo shape_dist_traveled tem de conter um número decimal finito e não negativo."
@@ -222,19 +231,19 @@
 				"trips_shape_no_reuse_per_route_direction": {
 					"default": "Um traçado só pode ser usado para um par de linha e sentido."
 				},
-				"vehicles_vehicle_bicycle_capacity_valid": {
+				"vehicles_bicycle_capacity_valid": {
 					"default": "O campo bicycles_capacity tem de conter um número inteiro não negativo em base 10."
 				},
-				"vehicles_vehicle_car_capacity_valid": {
+				"vehicles_car_capacity_valid": {
 					"default": "O campo car_capacity tem de conter um número inteiro não negativo em base 10."
 				},
-				"vehicles_vehicle_registration_date_valid": {
+				"vehicles_registration_date_valid": {
 					"default": "O campo registration_date tem de conter uma data válida no formato YYYYMMDD."
 				},
-				"vehicles_vehicle_seating_capacity_valid": {
+				"vehicles_seating_capacity_valid": {
 					"default": "O campo seating_capacity tem de conter um número inteiro não negativo em base 10."
 				},
-				"vehicles_vehicle_standing_capacity_valid": {
+				"vehicles_standing_capacity_valid": {
 					"default": "O campo standing_capacity tem de conter um número inteiro não negativo em base 10."
 				}
 			},
@@ -270,6 +279,9 @@
 			"no_rule_selected": "Seleciona uma regra para ver detalhes",
 			"open_documentation": "Consultar documentação desta regra",
 			"rule_messages": {
+				"agencies_max_entries": {
+					"default": "O ficheiro agency.txt contém {count} registos. O máximo é {maximum}."
+				},
 				"agency_email_valid": {
 					"default": "O endereço de correio eletrónico “{value}” é inválido."
 				},
@@ -330,6 +342,9 @@
 				"stop_times_arrival_time_before_departure_time": {
 					"default": "A arrival_time “{arrival}” é posterior à departure_time “{departure}”."
 				},
+				"stop_times_drop_off_type_minimum_exitable": {
+					"default": "Na viagem “{trip_id}” é permitido desembarcar em {count} paragens. O mínimo é {minimum}."
+				},
 				"stop_times_increasing_arrival_time": {
 					"default": "Na viagem “{trip_id}”, a arrival_time é “{current}” na posição {current_sequence} de stop_sequence, depois de “{previous}” na posição {previous_sequence}."
 				},
@@ -347,6 +362,9 @@
 				},
 				"stop_times_location_id_forbidden": {
 					"default": "O location_id “{location_id}” entra em conflito com stop_id “{stop_id}” ou location_group_id “{group_id}”."
+				},
+				"stop_times_pickup_type_minimum_boardable": {
+					"default": "Na viagem “{trip_id}” é permitido embarcar em {count} paragens. O mínimo é {minimum}."
 				},
 				"stop_too_far_from_shape": {
 					"default": "A paragem “{stop_id}” está a {distance} m do traçado “{shape_id}” na linha “{route_id}” com direction_id {direction_id}."

@@ -6,6 +6,9 @@
 				"severity": "Severidad"
 			},
 			"rule_descriptions": {
+				"agencies_max_entries": {
+					"default": "El archivo agency.txt supera el máximo de {maximum} registros."
+				},
 				"agency_email_valid": {
 					"default": "El campo agency_email contiene una dirección de correo electrónico no válida."
 				},
@@ -144,6 +147,9 @@
 				"stop_times_departure_time_valid": {
 					"default": "El campo departure_time debe contener una hora del día de servicio en formato H:MM:SS o HH:MM:SS, incluidas las horas posteriores a medianoche."
 				},
+				"stop_times_drop_off_type_minimum_exitable": {
+					"default": "Cada viaje debe tener el número mínimo de paradas en las que se permite bajar."
+				},
 				"stop_times_end_pickup_drop_off_window_valid": {
 					"default": "El campo end_pickup_drop_off_window debe contener una hora del día de servicio en formato H:MM:SS o HH:MM:SS, incluidas las horas posteriores a medianoche."
 				},
@@ -164,6 +170,9 @@
 				},
 				"stop_times_location_id_forbidden": {
 					"default": "El campo location_id no está permitido cuando se indica stop_id o location_group_id."
+				},
+				"stop_times_pickup_type_minimum_boardable": {
+					"default": "Cada viaje debe tener el número mínimo de paradas en las que se permite subir."
 				},
 				"stop_times_shape_dist_traveled_valid": {
 					"default": "El campo shape_dist_traveled debe contener un número decimal finito y no negativo."
@@ -222,19 +231,19 @@
 				"trips_shape_no_reuse_per_route_direction": {
 					"default": "Un trazado solo puede utilizarse para un par de línea y sentido."
 				},
-				"vehicles_vehicle_bicycle_capacity_valid": {
+				"vehicles_bicycle_capacity_valid": {
 					"default": "El campo bicycles_capacity debe contener un número entero no negativo en base 10."
 				},
-				"vehicles_vehicle_car_capacity_valid": {
+				"vehicles_car_capacity_valid": {
 					"default": "El campo car_capacity debe contener un número entero no negativo en base 10."
 				},
-				"vehicles_vehicle_registration_date_valid": {
+				"vehicles_registration_date_valid": {
 					"default": "El campo registration_date debe contener una fecha válida en formato YYYYMMDD."
 				},
-				"vehicles_vehicle_seating_capacity_valid": {
+				"vehicles_seating_capacity_valid": {
 					"default": "El campo seating_capacity debe contener un número entero no negativo en base 10."
 				},
-				"vehicles_vehicle_standing_capacity_valid": {
+				"vehicles_standing_capacity_valid": {
 					"default": "El campo standing_capacity debe contener un número entero no negativo en base 10."
 				}
 			},
@@ -270,6 +279,9 @@
 			"no_rule_selected": "Selecciona una regla para ver detalles",
 			"open_documentation": "Consultar documentación de esta regla",
 			"rule_messages": {
+				"agencies_max_entries": {
+					"default": "El archivo agency.txt contiene {count} registros. El máximo es {maximum}."
+				},
 				"agency_email_valid": {
 					"default": "La dirección de correo electrónico «{value}» no es válida."
 				},
@@ -330,6 +342,9 @@
 				"stop_times_arrival_time_before_departure_time": {
 					"default": "La arrival_time «{arrival}» es posterior a la departure_time «{departure}»."
 				},
+				"stop_times_drop_off_type_minimum_exitable": {
+					"default": "En el viaje «{trip_id}» se permite bajar en {count} paradas. El mínimo es {minimum}."
+				},
 				"stop_times_increasing_arrival_time": {
 					"default": "En el viaje «{trip_id}», la arrival_time es «{current}» en la posición {current_sequence} de stop_sequence, después de «{previous}» en la posición {previous_sequence}."
 				},
@@ -347,6 +362,9 @@
 				},
 				"stop_times_location_id_forbidden": {
 					"default": "El location_id «{location_id}» entra en conflicto con stop_id «{stop_id}» o location_group_id «{group_id}»."
+				},
+				"stop_times_pickup_type_minimum_boardable": {
+					"default": "En el viaje «{trip_id}» se permite subir en {count} paradas. El mínimo es {minimum}."
 				},
 				"stop_too_far_from_shape": {
 					"default": "La parada «{stop_id}» está a {distance} m del trazado «{shape_id}» en la línea «{route_id}» con direction_id {direction_id}."

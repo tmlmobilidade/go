@@ -18,8 +18,9 @@ go build -ldflags=-w -o dist/gtfs-validator ./src/cli.go
 
 Provide exactly one of `-path` or `-url`. The required `-rules` file holds a nonempty
 JSON array. Each entry has a `rule_id` and `severity`, with optional
-`depends_on` and `modifiers`. A modifier has a `type` and a `values` array.
-Use `options` for strings or `compare` for `{"key":"…","value":"…"}` pairs.
+`depends_on` and `modifiers`. Use a `values` array for `options` (strings)
+or `compare` (`{"key":"…","value":"…"}` pairs). An `integer` modifier takes
+a single non-negative integer in `value`.
 
 ```json
 [
@@ -41,6 +42,11 @@ Use an `options` modifier to allow specific values or include `all_options` to
 allow all values. An empty options list allows no values for these rules.
 `agency_id_matched_with_agency_name` uses a `compare` modifier whose `key` is
 the agency ID and whose `value` is the agency name.
+
+`stop_times_pickup_type_minimum_boardable` and
+`stop_times_drop_off_type_minimum_exitable` each require at least one
+qualifying stop time per trip by default. Set a different threshold with
+`"modifiers": {"type": "integer", "value": 2}`. Zero allows any count.
 
 `-concurrency` defaults to 1 and must be positive. SQLite uses one connection,
 so concurrent rules still serialize database queries.
@@ -165,7 +171,7 @@ scheduled, regardless of its configured severity. Independent checks continue,
 and checks depending on that rule are skipped. The validator rejects invalid
 severities, duplicate rules or dependencies, missing prerequisites, and cycles
 before importing the feed. Rules can read typed modifier values with
-`config.Options()` or `config.Compare()`.
+`config.Options()`, `config.Compare()`, or `config.Integer()`.
 
 A finding at any reported severity fails the rule and skips dependent rules.
 Independent branches continue. Ignored ordinary rules are skipped and block their
