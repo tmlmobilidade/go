@@ -1095,27 +1095,6 @@
 					}
 				}
 			},
-			"VehiclesListExport": {
-				"activeFilters": "Filtros activos en la lista",
-				"cancel": "Cancelar",
-				"filters": {
-					"agency": "Operadores",
-					"search": "Búsqueda"
-				},
-				"noFilters": "Sin filtros activos. La exportación usará todos los vehículos de la lista actual.",
-				"submit": "Exportar",
-				"title": "Exportar vehículos",
-				"toast": {
-					"error": {
-						"message": "Error al iniciar la exportación",
-						"title": "Error"
-					},
-					"success": {
-						"message": "La exportación ha sido iniciada",
-						"title": "Éxito"
-					}
-				}
-			},
 			"VehiclesListFilterAgency": {
 				"label": "Operadores"
 			},
@@ -1135,11 +1114,6 @@
 			},
 			"VehiclesListHeader": {
 				"title": "Vehículos"
-			},
-			"VehiclesListHeaderMenu": {
-				"create": "Nuevo vehículo",
-				"export": "Exportar vehículos",
-				"import": "Importar vehículo"
 			}
 		},
 		"shared": {

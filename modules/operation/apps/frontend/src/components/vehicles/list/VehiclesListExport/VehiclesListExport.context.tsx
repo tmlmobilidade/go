@@ -1,151 +1,118 @@
-// 'use client';
+'use client';
 
-// import { useVehiclesListFilterAgency } from '@/components/vehicles/list/filters/VehiclesListFilterAgency/use-vehicles-list-filter-agency';
-// import { useVehiclesListFilterSearch } from '@/components/vehicles/list/filters/VehiclesListFilterSearch/use-vehicles-list-filter-search';
-// import { useVehiclesListData } from '@/components/vehicles/list/use-vehicles-list-data';
-// import { type CreateFileExportDto, type VehicleExportProperties } from '@tmlmobilidade/go-types-downloads';
-// import { closeModal, useAgenciesData, useToast } from '@tmlmobilidade/ui';
-// import { createContext, type PropsWithChildren, useCallback, useContext, useMemo, useState } from 'react';
-// import { useTranslation } from 'react-i18next';
+import { API_ROUTES } from '@tmlmobilidade/consts';
+import { type Extraction, type OperationVehiclesV1ExtractionCreate, type OperationVehiclesV1ExtractionProperties, OperationVehiclesV1ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions';
+import { fetchApiData, openExtractionsListModal, type SelectDataItem, useExtractionsListData, useHandleAction } from '@tmlmobilidade/ui';
+import { createContext, type PropsWithChildren, useContext, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
-// import { VEHICLES_LIST_EXPORT_MODAL_ID } from './VehiclesListExport.modal';
+import { useVehiclesListFilterAgency } from '../filters/VehiclesListFilterAgency/use-vehicles-list-filter-agency';
+import { useVehiclesListDataForAgencies } from '../use-vehicles-list-data';
+import { closeVehiclesListExportModal } from './VehiclesListExport.modal';
 
-// /* * */
+/* * */
 
-// export interface VehiclesListExportSummaryFilter {
-// 	label: string
-// 	value: string
-// }
+interface VehiclesListExportContextState {
+	actions: {
+		exportVehicles: () => Promise<void>
+		setAgencyIds: (agencyIds: string[]) => void
+	}
+	data: {
+		agencyOptions: SelectDataItem[]
+		properties: OperationVehiclesV1ExtractionProperties
+	}
+	flags: {
+		canExport: boolean
+		error: null | string
+		isCounting: boolean
+		isLoading: boolean
+	}
+}
 
-// export interface VehiclesListExportContextState {
-// 	actions: {
-// 		exportVehicles: () => void
-// 	}
-// 	filters: VehiclesListExportSummaryFilter[]
-// 	flags: {
-// 		canSave: boolean
-// 		error: Error | undefined
-// 		loading: boolean
-// 	}
-// }
+/* * */
 
-// /* * */
+const VehiclesListExportContext = createContext<undefined | VehiclesListExportContextState>(undefined);
 
-// const VehiclesListExportContext = createContext<undefined | VehiclesListExportContextState>(undefined);
+export function useVehiclesListExportContext() {
+	const context = useContext(VehiclesListExportContext);
+	if (!context) throw new Error('useVehiclesListExportContext must be used within VehiclesListExportContextProvider');
+	return context;
+}
 
-// export function useVehiclesListExportContext() {
-// 	const context = useContext(VehiclesListExportContext);
-// 	if (!context) {
-// 		throw new Error('useVehiclesListExportContext must be used within a VehiclesListExportContextProvider');
-// 	}
-// 	return context;
-// }
+/* * */
 
-// /* * */
+export function VehiclesListExportContextProvider({ children }: PropsWithChildren) {
+	//
 
-// export function VehiclesListExportContextProvider({ children }: PropsWithChildren) {
-// 	//
+	//
+	// A. Setup variables
 
-// 	//
-// 	// A. Setup variables
+	const { t } = useTranslation('vehicles', { keyPrefix: 'list.VehiclesListExport' });
+	const { mutate } = useExtractionsListData();
+	const filterAgency = useVehiclesListFilterAgency();
+	const [selectedAgencyIds, setAgencyIds] = useState(filterAgency.value);
 
-// 	const { t } = useTranslation();
+	//
+	// B. Apply the modal's agency selection and the other active list filters
 
-// 	const [loading, setLoading] = useState(false);
+	const agencyIds = useMemo(() => filterAgency.options
+		.filter(option => selectedAgencyIds.includes(option.value))
+		.map(option => option.value), [filterAgency.options, selectedAgencyIds]);
 
-// 	const filterAgency = useVehiclesListFilterAgency();
-// 	const filterSearch = useVehiclesListFilterSearch();
+	const vehicles = useVehiclesListDataForAgencies(agencyIds);
+	const properties = useMemo((): OperationVehiclesV1ExtractionProperties => ({
+		agency_ids: agencyIds,
+		vehicle_codes: vehicles.data?.map(vehicle => vehicle._id) ?? [],
+	}), [agencyIds, vehicles.data]);
 
-// 	const { data: vehiclesData } = useVehiclesListData();
-// 	const { options: agencyOptions } = useAgenciesData();
+	//
+	// C. Queue the vehicles included in the preview
 
-// 	//
-// 	// B. Transform data
+	const { action: exportVehicles, isError, isLoading } = useHandleAction<Extraction[]>({
+		fetchFn: () => fetchApiData<Extraction[], OperationVehiclesV1ExtractionCreate>({
+			body: {
+				properties,
+				send_email_notification: false,
+				version: OperationVehiclesV1ExtractionVersionValue,
+			},
+			method: 'POST',
+			url: API_ROUTES.core.EXTRACTIONS_CREATE,
+		}),
+		labels: {
+			error_title: t('toast.error.title'),
+			success_message: t('toast.success.message'),
+			success_title: t('toast.success.title'),
+		},
+		onSuccess: (response) => {
+			mutate(response);
+			closeVehiclesListExportModal();
+			openExtractionsListModal();
+		},
+	});
 
-// 	const activeFilters = useMemo(() => {
-// 		const filters: VehiclesListExportSummaryFilter[] = [];
-// 		const searchValue = filterSearch.value.trim();
+	//
+	// D. Provide the export selection and submission state
 
-// 		if (searchValue.length > 0) {
-// 			filters.push({ label: t('default:vehicles.list.VehiclesListExport.filters.search'), value: searchValue });
-// 		}
+	const canExport = agencyIds.length > 0 && properties.vehicle_codes.length > 0 && !vehicles.error && !vehicles.isLoading && !isLoading;
+	const contextValue = useMemo((): VehiclesListExportContextState => ({
+		actions: {
+			exportVehicles: async () => {
+				if (canExport) await exportVehicles();
+			},
+			setAgencyIds,
+		},
+		data: { agencyOptions: filterAgency.options, properties },
+		flags: {
+			canExport,
+			error: vehicles.error ?? isError?.message ?? null,
+			isCounting: vehicles.isLoading,
+			isLoading,
+		},
+	}), [canExport, exportVehicles, filterAgency.options, isError, isLoading, properties, vehicles.error, vehicles.isLoading]);
 
-// 		if (filterAgency.isActive && filterAgency.value.length > 0) {
-// 			filters.push({
-// 				label: t('default:vehicles.list.VehiclesListExport.filters.agency'),
-// 				value: agencyOptions.filter(option => filterAgency.value.includes(option.value)).map(option => option.label).join(', '),
-// 			});
-// 		}
-
-// 		return filters;
-// 	}, [agencyOptions, filterAgency.isActive, filterAgency.value, filterSearch.value, t]);
-
-// 	const exportProperties = useMemo((): VehicleExportProperties['properties'] => {
-// 		const searchValue = filterSearch.value.trim();
-// 		return {
-// 			agency_ids: filterAgency.value.length > 0 ? filterAgency.value : undefined,
-// 			search: searchValue.length > 0 ? searchValue : undefined,
-// 			vehicle_ids: vehiclesData.map(vehicle => vehicle._id),
-// 		};
-// 	}, [filterAgency.value, filterSearch.value, vehiclesData]);
-
-// 	//
-// 	// C. Handle actions
-
-// 	const exportVehicles = useCallback(async () => {
-// 		if (loading) return;
-
-// 		const dateTag = new Date().toISOString().slice(0, 10);
-// 		const fileName = `vehicles_${dateTag}_${Date.now()}.csv`;
-// 		const createFileExportDto: CreateFileExportDto<VehicleExportProperties> = {
-// 			created_by: 'will-be-set-by-api',
-// 			file_id: null,
-// 			file_name: fileName,
-// 			processing_status: 'waiting',
-// 			properties: exportProperties,
-// 			type: 'vehicle',
-// 		};
-
-// 		setLoading(true);
-// 		try {
-// 			// ponytail: downloads client not wired yet (same gap as SamsExport); replace when available
-// 			void createFileExportDto;
-// 			useToast.success({
-// 				message: t('default:vehicles.list.VehiclesListExport.toast.success.message'),
-// 				title: t('default:vehicles.list.VehiclesListExport.toast.success.title'),
-// 			});
-// 			closeModal(VEHICLES_LIST_EXPORT_MODAL_ID);
-// 		} catch (error) {
-// 			useToast.error({
-// 				message: error instanceof Error ? error.message : t('default:vehicles.list.VehiclesListExport.toast.error.message'),
-// 				title: t('default:vehicles.list.VehiclesListExport.toast.error.title'),
-// 			});
-// 		} finally {
-// 			setLoading(false);
-// 		}
-// 	}, [exportProperties, loading, t]);
-
-// 	//
-// 	// D. Define context value
-
-// 	const contextValue: VehiclesListExportContextState = useMemo(() => ({
-// 		actions: {
-// 			exportVehicles,
-// 		},
-// 		filters: activeFilters,
-// 		flags: {
-// 			canSave: !loading,
-// 			error: undefined,
-// 			loading,
-// 		},
-// 	}), [activeFilters, exportVehicles, loading]);
-
-// 	//
-// 	// E. Render components
-
-// 	return (
-// 		<VehiclesListExportContext.Provider value={contextValue}>
-// 			{children}
-// 		</VehiclesListExportContext.Provider>
-// 	);
-// }
+	return (
+		<VehiclesListExportContext.Provider value={contextValue}>
+			{children}
+		</VehiclesListExportContext.Provider>
+	);
+}

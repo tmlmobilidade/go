@@ -1181,27 +1181,6 @@
 					}
 				}
 			},
-			"VehiclesListExport": {
-				"activeFilters": "Active list filters",
-				"cancel": "Cancel",
-				"filters": {
-					"agency": "Agencies",
-					"search": "Search"
-				},
-				"noFilters": "No active filters. The export will include all vehicles in the current list.",
-				"submit": "Export",
-				"title": "Export vehicles",
-				"toast": {
-					"error": {
-						"message": "Error starting the export",
-						"title": "Error"
-					},
-					"success": {
-						"message": "The export has started",
-						"title": "Success"
-					}
-				}
-			},
 			"VehiclesListFilterAgency": {
 				"label": "Agencies"
 			},
@@ -1221,11 +1200,6 @@
 			},
 			"VehiclesListHeader": {
 				"title": "Vehicles"
-			},
-			"VehiclesListHeaderMenu": {
-				"create": "New vehicle",
-				"export": "Export vehicles",
-				"import": "Import vehicle"
 			}
 		},
 		"shared": {

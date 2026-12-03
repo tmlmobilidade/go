@@ -1,7 +1,7 @@
 'use client';
 
 import { API_ROUTES } from '@tmlmobilidade/consts';
-import { type VehiclesListFilters, type VehiclesListItem } from '@tmlmobilidade/go-operation-pckg-types';
+import { type VehiclesListFilters, VehiclesListFiltersSchema, type VehiclesListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { normalizeString } from '@tmlmobilidade/strings';
 import { fetchApiData, useSearch } from '@tmlmobilidade/ui';
@@ -29,12 +29,16 @@ interface UseVehiclesListDataReturnType {
 /* * */
 
 export function useVehiclesListData(): UseVehiclesListDataReturnType {
+	const filterAgency = useVehiclesListFilterAgency();
+	return useVehiclesListDataForAgencies(filterAgency.value);
+}
+
+export function useVehiclesListDataForAgencies(agencyIds: string[]): UseVehiclesListDataReturnType {
 	//
 
 	//
 	// A. Setup variables
 
-	const filterAgency = useVehiclesListFilterAgency();
 	const filterSearch = useVehiclesListFilterSearch();
 	const filterType = useVehiclesListFilterType();
 	const filterEmission = useVehiclesListFilterEmission();
@@ -44,14 +48,14 @@ export function useVehiclesListData(): UseVehiclesListDataReturnType {
 	//
 	// B. Transform data
 
-	const query = useMemo<VehiclesListFilters>(() => ({
-		agency_ids: filterAgency.value,
-	}), [filterAgency.value]);
+	const query = useMemo(() => VehiclesListFiltersSchema.parse({
+		agency_ids: agencyIds,
+	}), [agencyIds]);
 
 	//
 	// C. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR([API_ROUTES.operation.VEHICLES_LIST, query], {
+	const { data, error, isLoading, isValidating, mutate } = useSWR(agencyIds.length ? [API_ROUTES.operation.VEHICLES_LIST, query] : null, {
 		fetcher: async ([url, body]: [string, VehiclesListFilters]) => await fetchApiData<VehiclesListItem[]>({ body, method: 'POST', url }),
 		refreshInterval: 5_000,
 	});
@@ -80,10 +84,10 @@ export function useVehiclesListData(): UseVehiclesListDataReturnType {
 
 	return useMemo(() => ({
 		data: searchResultsData,
-		error: error?.error,
+		error: data?.error ?? error?.message ?? null,
 		isLoading,
 		isValidating,
 		mutate,
 		timestamp: data?.timestamp,
-	}), [data?.timestamp, error, isLoading, isValidating, mutate, searchResultsData]);
+	}), [data?.error, data?.timestamp, error, isLoading, isValidating, mutate, searchResultsData]);
 };

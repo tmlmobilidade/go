@@ -24,6 +24,9 @@ import namespaceStatusPt from '@/i18n/namespaces/ride-status/pt.json' with { typ
 import namespaceVehicleEnumsEn from '@/i18n/namespaces/vehicle-enums/en.json' with { type: 'json' };
 import namespaceVehicleEnumsEs from '@/i18n/namespaces/vehicle-enums/es.json' with { type: 'json' };
 import namespaceVehicleEnumsPt from '@/i18n/namespaces/vehicle-enums/pt.json' with { type: 'json' };
+import namespaceVehiclesEn from '@/i18n/namespaces/vehicles/en.json' with { type: 'json' };
+import namespaceVehiclesEs from '@/i18n/namespaces/vehicles/es.json' with { type: 'json' };
+import namespaceVehiclesPt from '@/i18n/namespaces/vehicles/pt.json' with { type: 'json' };
 import { i18nResourceKeysEnShared, i18nResourceKeysEsShared, i18nResourceKeysPtShared } from '@tmlmobilidade/ui';
 
 /**
@@ -43,6 +46,7 @@ export const i18nResourceKeysPt = {
 	'ride_analysis': namespaceAnalysisPt,
 	'ride_status': namespaceStatusPt,
 	'vehicle-enums': namespaceVehicleEnumsPt,
+	'vehicles': namespaceVehiclesPt,
 } as const;
 
 /**
@@ -58,6 +62,7 @@ export const i18nResourceKeysEs = {
 	'ride_analysis': namespaceAnalysisEs,
 	'ride_status': namespaceStatusEs,
 	'vehicle-enums': namespaceVehicleEnumsEs,
+	'vehicles': namespaceVehiclesEs,
 } as const;
 
 /**
@@ -73,4 +78,5 @@ export const i18nResourceKeysEn = {
 	'ride_analysis': namespaceAnalysisEn,
 	'ride_status': namespaceStatusEn,
 	'vehicle-enums': namespaceVehicleEnumsEn,
+	'vehicles': namespaceVehiclesEn,
 } as const;

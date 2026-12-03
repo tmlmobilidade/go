@@ -1,0 +1,31 @@
+{
+	"list": {
+		"VehiclesListExport": {
+			"toast": {
+				"error": {
+					"title": "Error"
+				},
+				"success": {
+					"message": "La exportación ha sido iniciada",
+					"title": "Éxito"
+				}
+			}
+		},
+		"VehiclesListExportBody": {
+			"agencies": "Operadores",
+			"no_agencies_found": "No se han encontrado operadores",
+			"select_agencies": "Seleccionar operadores"
+		},
+		"VehiclesListExportHeader": {
+			"cancel": "Cancelar",
+			"counting": "Contando vehículos…",
+			"submit": "Exportar {count, plural, one {# vehículo} other {# vehículos}}",
+			"title": "Exportar vehículos"
+		},
+		"VehiclesListHeaderMenu": {
+			"create": "Nuevo vehículo",
+			"export": "Exportar vehículos",
+			"import": "Importar vehículo"
+		}
+	}
+}
