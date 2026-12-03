@@ -13,14 +13,14 @@ export async function exportStopsToCanvasExtFile(context: OperationPostersV1Cont
 	//
 
 	//
-	// A. Prepare the selected stop filter
+	// Prepare the selected stop filter
 
 	const parameters = exportConfig.content === 'stops' ? exportConfig.stop_ids : [];
 	const placeholders = parameters.map(() => '?').join(', ');
 	const canvasFilter = parameters.length ? `WHERE stop_times.stop_id ${exportConfig.filter_mode === 'exclude' ? 'NOT IN' : 'IN'} (${placeholders})` : '';
 
 	//
-	// B. Find the routes and longest trips serving each stop
+	// Find the routes and longest trips serving each stop
 
 	const servingRoutes = sqlTables.stop_times.query<{ direction_id: number, route_id: string, stop_count: number, stop_id: string }>(
 		` WITH trip_stop_counts AS (
@@ -38,7 +38,7 @@ export async function exportStopsToCanvasExtFile(context: OperationPostersV1Cont
 	const targets = buildStopCanvasTargets(servingRoutes, exportConfig);
 
 	//
-	// C. Reject filters that leave no stop poster targets
+	// Reject filters that leave no stop poster targets
 
 	if (!targets.length) {
 		if (exportConfig.content === 'stops') {
@@ -48,7 +48,7 @@ export async function exportStopsToCanvasExtFile(context: OperationPostersV1Cont
 	}
 
 	//
-	// D. Write stop targets
+	// Write stop targets
 
 	let exportedRows = 0;
 
@@ -58,7 +58,7 @@ export async function exportStopsToCanvasExtFile(context: OperationPostersV1Cont
 	}
 
 	//
-	// E. Flush stopsToCanvasExt.txt
+	// Flush stopsToCanvasExt.txt
 
 	await context.writers.stops_to_canvas_ext.flush();
 

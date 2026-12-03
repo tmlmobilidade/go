@@ -8,6 +8,7 @@ import path from 'node:path';
 import { generatePDF } from './controller/generate-pdf.js';
 import { generateToken } from './controller/generate-token.js';
 import { getPDFStatus } from './controller/get-pdf-status.js';
+import { generateParametersJson } from './generate-parameters-json.js';
 import { importPlans } from './import-plans.js';
 import { type ExportHitouchConfig, type ExportHitouchOptions } from './types/export-hitouch-config.js';
 import { type PDFStatus } from './types/interfaces.js';
@@ -19,26 +20,26 @@ export async function generatePlanDownload(plans: Plan[], exportId: string, opti
 	//
 
 	//
-	// A. setup variables
+	// Setup export configuration and PDF status
 
 	let exportConfig: ExportHitouchConfig | undefined;
 	let pdfStatus: PDFStatus | undefined;
 
 	//
-	// B. import plans to sqlite
+	// Import plans to sqlite
 
 	try {
 		//
 
 		//
-		// 1. Prepare the combined GTFS files
+		// Prepare the combined GTFS files
 
 		Logger.info({ message: `Preparing combined GTFS files for poster export ${exportId} (${plans.length} plans).` });
 
 		exportConfig = await importPlans(plans, { ...options, workdir: `/tmp/hitouch/export-${exportId}` });
 
 		//
-		// 2. Preserve the HiTouch request ZIP file
+		// Preserve the HiTouch request ZIP file
 
 		const requestZipPath = path.resolve(exportConfig.workdir, exportConfig.output);
 		const preservedRequestZipPath = `/tmp/hitouch/export-${exportId}-request.zip`;
@@ -47,21 +48,27 @@ export async function generatePlanDownload(plans: Plan[], exportId: string, opti
 		Logger.info({ message: `Preserved HiTouch request ZIP at ${preservedRequestZipPath}.` });
 
 		//
-		// 3. Generate a new access token
+		// Generate a new access token
 
 		await generateToken();
 
 		//
-		// 4. Submit the poster GTFS to ZPHERES
+		// Prepare the parameters for this upload
+
+		const parameters = generateParametersJson(options?.start_date);
+
+		Logger.info({ message: `ZPHERES parameters.json: ${parameters}` });
+
+		//
+		// Submit the poster GTFS to ZPHERES
 
 		Logger.info({ message: `Submitting poster GTFS for export ${exportId} to ZPHERES.` });
-
-		const pdfId = await generatePDF(exportConfig);
+		const pdfId = await generatePDF(exportConfig, parameters);
 
 		Logger.info({ message: `Created ZPHERES PDF job ${pdfId} for poster export ${exportId}.` });
 
 		//
-		// 5. Wait for the PDF status
+		// Wait for the PDF status
 
 		pdfStatus = await getPDFStatus(pdfId);
 
@@ -76,7 +83,7 @@ export async function generatePlanDownload(plans: Plan[], exportId: string, opti
 		}
 
 		//
-		// 6. Return the download URL
+		// Return the download URL
 
 		if (!pdfStatus.downloadLink) {
 			throw new Error(`PDF job ${pdfId} completed without a download URL.`);

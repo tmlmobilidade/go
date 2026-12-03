@@ -16,7 +16,7 @@ export async function exportPostersFile(context: ExtractionTaskContext, plans: P
 	//
 
 	//
-	// A. Validate the plans
+	// Validate the plans
 
 	for (const plan of plans) {
 		if (!plan.attachments.operation_gtfs_normalized) {
@@ -25,17 +25,18 @@ export async function exportPostersFile(context: ExtractionTaskContext, plans: P
 	}
 
 	//
-	// B. Generate the plan posters download
+	// Generate the plan posters download
 
 	const downloadUrl = await generatePlanDownload(plans, extractionId, {
 		canvas_profile: properties.canvas_profile ?? 'auto',
 		content: properties.content,
 		filter_mode: properties.filter_mode,
+		start_date: properties.start_date,
 		stop_ids: properties.stop_ids ?? [],
 	});
 
 	//
-	// C. Save the download URL to the extraction
+	// Save the download URL to the extraction
 
 	await goDb.core.extractions.updateById(extractionId, {
 		properties: {
@@ -47,7 +48,7 @@ export async function exportPostersFile(context: ExtractionTaskContext, plans: P
 	Logger.info({ message: `Saved posters download URL: ${downloadUrl}` });
 
 	//
-	// D. Download the plan posters
+	// Download the plan posters
 
 	const outputFile = path.join(context.output_path, `posters-${extractionId}.zip`);
 
@@ -57,12 +58,12 @@ export async function exportPostersFile(context: ExtractionTaskContext, plans: P
 	if (!response.body) throw new Error('Poster ZIP download returned no body.');
 
 	//
-	// E. Write the plan posters to the output file
+	// Write the plan posters to the output file
 
 	await pipeline(response.body, fs.createWriteStream(outputFile));
 
 	//
-	// F. Validate the output file
+	// Validate the output file
 
 	if (!fs.statSync(outputFile).size) throw new Error('Poster ZIP download returned an empty file.');
 }
