@@ -4,11 +4,12 @@ import { z } from 'zod';
 
 import { PublicFeedbackEntityTypeSchema } from '../v1/entity-type.js';
 import { PublicFeedbackMoodSchema } from '../v1/mood.js';
-import { PUBLIC_FEEDBACK_REASON_SELECTION_LIMIT } from '../v1/submission.js';
 import { PublicFeedbackV2ReasonSchema } from './reason.js';
 import { validateReasonsForEntity } from './validate-reasons.js';
 
 /* * */
+
+export const PUBLIC_FEEDBACK_V2_REASON_SELECTION_LIMIT = 4;
 
 export const PUBLIC_FEEDBACK_V2_COMMENT_MAX_LENGTH = 50;
 
@@ -18,7 +19,7 @@ const PublicFeedbackSubmissionBaseSchema = z.object({
 	comment: PublicFeedbackCommentSchema.optional(),
 	entity_id: z.string().min(1),
 	mood: PublicFeedbackMoodSchema,
-	reasons: z.array(PublicFeedbackV2ReasonSchema).max(PUBLIC_FEEDBACK_REASON_SELECTION_LIMIT),
+	reasons: z.array(PublicFeedbackV2ReasonSchema).max(PUBLIC_FEEDBACK_V2_REASON_SELECTION_LIMIT),
 	schema_version: z.literal('v2'),
 });
 
