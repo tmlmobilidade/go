@@ -3,23 +3,23 @@
 import { UnixMillisecondsSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
-import { PublicFeedbackCommentSchema, PublicLineFeedbackSubmissionSchema, PublicStopFeedbackSubmissionSchema } from './submission.js';
-import { validateReasonsForEntity } from './validate-reasons.js';
+import { PublicFeedbackCommentSchema, PublicLineFeedbackV2SubmissionSchema, PublicStopFeedbackV2SubmissionSchema } from './submission.js';
+import { validateV2ReasonsForEntity } from './validate-reasons.js';
 
 /* * */
 
 export const PublicFeedbackV2Schema = z.discriminatedUnion('entity_type', [
-	PublicLineFeedbackSubmissionSchema.extend({
+	PublicLineFeedbackV2SubmissionSchema.extend({
 		comment: PublicFeedbackCommentSchema.nullable().default(null),
 		created_at: UnixMillisecondsSchema,
 	}),
-	PublicStopFeedbackSubmissionSchema.omit({ agency_id: true }).extend({
+	PublicStopFeedbackV2SubmissionSchema.omit({ agency_id: true }).extend({
 		agency_id: z.null(),
 		comment: PublicFeedbackCommentSchema.nullable().default(null),
 		created_at: UnixMillisecondsSchema,
 	}),
 ])
-	.superRefine(validateReasonsForEntity);
+	.superRefine(validateV2ReasonsForEntity);
 
 /* * */
 

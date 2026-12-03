@@ -3,7 +3,7 @@
 import { z } from 'zod';
 
 import { PublicFeedbackV1Schema } from './v1/feedback.js';
-import { PublicFeedbackV1SubmissionSchema } from './v1/submission-payload.js';
+import { PublicFeedbackV1SubmissionSchema } from './v1/submission.js';
 import { PublicFeedbackV2Schema } from './v2/feedback.js';
 import { PublicFeedbackV2SubmissionSchema } from './v2/submission.js';
 

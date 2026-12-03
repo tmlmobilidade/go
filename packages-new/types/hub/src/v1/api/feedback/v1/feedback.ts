@@ -3,7 +3,7 @@
 import { UnixMillisecondsSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
-import { PublicLineFeedbackSubmissionSchema, PublicStopFeedbackSubmissionSchema } from './submission-payload.js';
+import { PublicLineFeedbackSubmissionSchema, PublicStopFeedbackSubmissionSchema } from './submission.js';
 import { validateReasonsForEntity } from './validate-reasons.js';
 
 /* * */
