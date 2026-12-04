@@ -1,8 +1,8 @@
 /* * */
 
-import { lab, reference } from '#/.source/server';
 import { type InferPageType, loader } from 'fumadocs-core/source';
 import { toFumadocsSource } from 'fumadocs-mdx/runtime/server';
+import { reference, lab } from '#/../../.source/server';
 
 /* * */
 

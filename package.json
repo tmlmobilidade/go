@@ -30,6 +30,7 @@
 		"build:exporter": "turbo run build --filter=@tmlmobilidade/go-exporter-*",
 		"build:hub": "turbo run build --filter=@tmlmobilidade/go-hub-*",
 		"build:hub:api": "turbo run build --filter=@tmlmobilidade/go-hub-api",
+		"build:hub:frontend-docs": "turbo run build --filter=@tmlmobilidade/go-hub-frontend-docs",
 		"build:hub:frontend-navegante-app": "turbo run build --filter=@tmlmobilidade/go-hub-frontend-navegante-app",
 		"build:hub:frontend-videowall": "turbo run build --filter=@tmlmobilidade/go-hub-frontend-videowall",
 		"build:hub:pckg": "turbo run build --filter='@tmlmobilidade/go-hub-pckg-*'",
@@ -72,7 +73,6 @@
 		"dev:exporter": "npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-exporter-*",
 		"dev:exporter-api": "npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-exporter-api",
 		"dev:exporter-merged": "npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-exporter-export-gtfs-merged",
-
 		"dev:go-import-gtfs": "turbo run dev --filter=@tmlmobilidade/go-golang-import-gtfs",
 		"dev:hub": "npm run build:hub:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-hub-*",
 		"dev:hub:api": "npm run build:hub:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-hub-api",
@@ -85,6 +85,7 @@
 		"dev:hub:publish-network": "npm run build:hub:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-hub-publish-network",
 		"dev:hub:publish-plans": "npm run build:hub:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-hub-publish-plans",
 		"dev:hub:publish-vehicles": "npm run build:hub:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-hub-publish-vehicles",
+		"dev:hub:ui:docs": "npm run build:hub:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-hub-frontend-docs",
 		"dev:hub:ui:navegante-app": "npm run build:hub:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-hub-api --filter=@tmlmobilidade/go-hub-frontend-navegante-app",
 		"dev:hub:ui:videowall": "npm run build:hub:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-hub-api --filter=@tmlmobilidade/go-hub-frontend-videowall",
 		"dev:infrastructure": "npm run build:infrastructure:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-infrastructure-*",
