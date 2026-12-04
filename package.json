@@ -223,7 +223,6 @@
 	},
 	"allowScripts": {
 		"@parcel/watcher": true,
-		"@sentry/cli": true,
 		"@swc/core": true,
 		"@tmlmobilidade/go-operation-validator": true,
 		"better-sqlite3": true,
