@@ -14,7 +14,8 @@ const MODAL_ID = 'landing-video-modal';
 
 export interface LandingVideoModalContentProps {
 	sections: { description: string, title: string }[]
-	src: string
+	subtitlesSrc?: { en?: string, es?: string, pt?: string }
+	videoSrc: string
 }
 
 /* * */
@@ -46,14 +47,20 @@ export const closeLandingVideoModal = () => {
 
 /* * */
 
-export function LandingVideoModalContent({ sections, src }: LandingVideoModalContentProps) {
+export function LandingVideoModalContent({ sections, subtitlesSrc, videoSrc }: LandingVideoModalContentProps) {
+	console.log(subtitlesSrc);
 	return (
 		<div className={styles.overlay}>
 			<LandingSection>
 				<div className={styles.container}>
+
 					<video className={styles.video} preload="metadata" autoPlay controls>
-						<source src={src} type="video/mp4" />
+						<source src={videoSrc} type="video/mp4" />
+						{subtitlesSrc?.pt && <track kind="subtitles" label="Português" src={subtitlesSrc.pt} srcLang="pt" default />}
+						{subtitlesSrc?.en && <track kind="subtitles" label="English" src={subtitlesSrc.en} srcLang="en" />}
+						{subtitlesSrc?.es && <track kind="subtitles" label="Español" src={subtitlesSrc.es} srcLang="es" />}
 					</video>
+
 					<Section gap="md" padding="lg">
 						<Button label="Fechar" onClick={closeLandingVideoModal} />
 						{sections?.map(item => (
@@ -63,6 +70,7 @@ export function LandingVideoModalContent({ sections, src }: LandingVideoModalCon
 							</div>
 						))}
 					</Section>
+
 				</div>
 			</LandingSection>
 		</div>
