@@ -28,7 +28,6 @@
 		"@tmlmobilidade/go-utils-exec": "*",
 		"@tmlmobilidade/go-utils-gtfs-validator": "*",
 		"@tmlmobilidade/go-utils-telemetry": "*",
-		"@tmlmobilidade/logger": "*",
 		"@tmlmobilidade/timer": "*"
 	},
 	"devDependencies": {

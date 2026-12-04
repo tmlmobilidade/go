@@ -9,7 +9,7 @@ import { type GtfsValidationRule, GtfsValidatorRulesSchema } from '@tmlmobilidad
 import { type GtfsValidation } from '@tmlmobilidade/go-types-operation';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { validateGtfs } from '@tmlmobilidade/go-utils-gtfs-validator';
-import { Logger } from '@tmlmobilidade/logger';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { createWriteStream } from 'node:fs';
 import { mkdtempDisposable } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
