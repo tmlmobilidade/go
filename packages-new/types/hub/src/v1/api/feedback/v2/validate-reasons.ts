@@ -13,7 +13,7 @@ interface PublicFeedbackV2ReasonSelection {
 	reasons: PublicFeedbackV2Reason[]
 }
 
-export function validateReasonsForEntity(feedback: PublicFeedbackV2ReasonSelection, context: z.RefinementCtx) {
+export function validateV2ReasonsForEntity(feedback: PublicFeedbackV2ReasonSelection, context: z.RefinementCtx) {
 	const allowedReasons = new Set(getPublicFeedbackV2ReasonValuesByEntity(feedback.entity_type));
 	const selectedReasons = new Set<PublicFeedbackV2Reason>();
 

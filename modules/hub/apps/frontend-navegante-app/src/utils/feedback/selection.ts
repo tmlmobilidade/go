@@ -1,4 +1,4 @@
-import { PUBLIC_FEEDBACK_REASON_SELECTION_LIMIT, type PublicFeedbackV2Reason } from '@tmlmobilidade/go-types-hub';
+import { PUBLIC_FEEDBACK_V2_REASON_SELECTION_LIMIT, type PublicFeedbackV2Reason } from '@tmlmobilidade/go-types-hub';
 
 /* * */
 
@@ -7,7 +7,7 @@ export function toggleFeedbackReason(selectedValues: PublicFeedbackV2Reason[], r
 		return selectedValues.filter(value => value !== reasonValue);
 	}
 
-	if (selectedValues.length >= PUBLIC_FEEDBACK_REASON_SELECTION_LIMIT) return selectedValues;
+	if (selectedValues.length >= PUBLIC_FEEDBACK_V2_REASON_SELECTION_LIMIT) return selectedValues;
 
 	return [...selectedValues, reasonValue];
 }

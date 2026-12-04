@@ -14,7 +14,8 @@
 			"none": "No modifier",
 			"options": "Options",
 			"options_placeholder": "Enter values separated by commas or spaces.",
-			"pending": "Enter values to replace the saved modifier."
+			"pending": "Enter values to replace the saved modifier.",
+			"string": "Text"
 		},
 		"AgenciesDetailValidationRuleSeverity": {
 			"label": "Severity",

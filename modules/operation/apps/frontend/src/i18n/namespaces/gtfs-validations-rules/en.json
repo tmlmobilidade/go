@@ -52,7 +52,7 @@
 		"message": "The required agency_name field is missing or blank."
 	},
 	"agency_name_valid": {
-		"description": "The agency_name field contains a value outside the configured options.",
+		"description": "The agency_name field does not match the configured name.",
 		"message": "Invalid agency_name value “{value}”."
 	},
 	"agency_phone_exists": {

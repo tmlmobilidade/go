@@ -14,7 +14,8 @@
 			"none": "Sin modificador",
 			"options": "Opciones",
 			"options_placeholder": "Escriba y separe por comas o espacios.",
-			"pending": "Introduzca valores para sustituir el modificador guardado."
+			"pending": "Introduzca valores para sustituir el modificador guardado.",
+			"string": "Texto"
 		},
 		"AgenciesDetailValidationRuleSeverity": {
 			"label": "Severidad",

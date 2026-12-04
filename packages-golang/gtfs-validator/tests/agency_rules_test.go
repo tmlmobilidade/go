@@ -83,6 +83,22 @@ func TestAgencyConfiguredValuesAndDuplicateIDs(t *testing.T) {
 	}, [][]int{{2}})
 }
 
+func TestAgencyNameValidStringModifier(t *testing.T) {
+	const setup = `
+		CREATE TABLE agency (agency_name TEXT);
+		INSERT INTO agency VALUES ('Example Transit'), ('example transit'), ('Example Transit '), ('all_options'), (NULL), (' ');
+	`
+	config := types.Rule{RuleID: "agency_name_valid", Severity: types.SEVERITY_WARNING}
+	checkAgencyRule(t, setup, config, nil)
+	config.Modifiers = types.RuleStringModifier("Example Transit")
+	checkAgencyRule(t, setup, config, [][]int{{1}, {2}, {3}})
+	config.Modifiers = types.RuleStringModifier("all_options")
+	checkAgencyRule(t, setup, config, [][]int{{0}, {1}, {2}})
+	config.Modifiers = types.RuleStringModifier("")
+	checkAgencyRule(t, setup, config, [][]int{{0}, {1}, {2}, {3}})
+	checkAgencyRule(t, "CREATE TABLE agency (agency_id TEXT);", config, nil)
+}
+
 func TestAgencyForbiddenFile(t *testing.T) {
 	config := types.Rule{RuleID: "agency_file_exists", Severity: types.SEVERITY_FORBIDDEN}
 	checkAgencyRule(t, "CREATE TABLE routes (route_id TEXT);", config, nil)

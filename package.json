@@ -187,7 +187,7 @@
 		"repo:assets": "bash ./scripts/set-public-symlinks.sh",
 		"repo:build": "turbo build --filter=./packages-new/**/* && turbo build --filter=./packages/**/* && turbo build --filter=./modules/**/packages/**/* && turbo build --filter=./cli/**/*",
 		"repo:deps": "npx --yes @tmlmobilidade/repo-deps",
-		"repo:init": "npm run repo:validator-binary && npm i && npm run repo:assets && npm run repo:sql && npm run repo:validator-rules && npm run repo:build && npm run repo:routes",
+		"repo:init": "npm i && npm run repo:assets && npm run repo:sql && npm run repo:validator-binary && npm run repo:validator-rules && npm run repo:build && npm run repo:routes",
 		"repo:lint": "turbo lint",
 		"repo:lint:fix": "turbo lint:fix",
 		"repo:load-env-prd": "ENVIRONMENT=dev npx --yes @dotenv-run/cli -v -f ./environments/prd/.env.prd --",
@@ -200,14 +200,13 @@
 		"repo:validator-rules": "bash ./scripts/generate-validator-rules.sh"
 	},
 	"devDependencies": {
-		"@commitlint/cli": "21.2.4",
-		"@commitlint/config-conventional": "21.2.4",
+		"@commitlint/cli": "21.3.0",
+		"@commitlint/config-conventional": "21.3.0",
 		"@tmlmobilidade/eslint": "*",
 		"husky": "9.1.7",
-		"playwright-core": "1.64.1",
-		"turbo": "2.11.10"
+		"turbo": "2.11.13"
 	},
-	"packageManager": "npm@12.2.1",
+	"packageManager": "npm@12.2.3",
 	"workspaces": [
 		"!**/.next",
 		"modules/**/*",
