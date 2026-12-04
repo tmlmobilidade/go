@@ -2,7 +2,8 @@
 
 import { type InferPageType, loader } from 'fumadocs-core/source';
 import { toFumadocsSource } from 'fumadocs-mdx/runtime/server';
-import { reference, lab } from '#/../../.source/server';
+
+const { lab, reference } = await import('../../.source/server');
 
 /* * */
 
