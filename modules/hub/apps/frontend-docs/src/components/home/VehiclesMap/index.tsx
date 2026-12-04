@@ -2,7 +2,7 @@
 
 /* * */
 
-import { useVehiclePositionContext } from '#/src/app/contexts/VehiclePosition.context';
+import { useVehiclePositionContext } from '@/app/contexts/VehiclePosition.context';
 import { MapOverlayVehicles, MapView } from '@/components/map';
 
 import styles from './styles.module.css';

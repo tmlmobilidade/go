@@ -6,24 +6,37 @@ import { type NextConfig } from 'next';
 /* * */
 
 const nextConfig: NextConfig = {
+	basePath: '/hub/docs',
 	devIndicators: false,
+	agentRules: false,
+	env: {
+		NEXT_PUBLIC_BASE_PATH: '/hub/docs',
+		NEXT_PUBLIC_ENVIRONMENT: process.env.ENVIRONMENT,
+	},
+	experimental: {
+		optimizePackageImports: ['@tmlmobilidade/ui'],
+	},
 	images: {
 		remotePatterns: [
-			{
-				hostname: '*.carrismetropolitana.pt',
-				port: '',
-				protocol: 'https',
-			},
 			{
 				hostname: '*.oraclecloud.com',
 				port: '',
 				protocol: 'https',
 			},
 		],
-		unoptimized: true,
 	},
 	output: 'standalone',
 	reactStrictMode: true,
+	async redirects() {
+		return [
+			{
+				basePath: false,
+				destination: '/hub/docs',
+				permanent: true,
+				source: '/',
+			},
+		];
+	},
 	async rewrites() {
 		return [
 			{
