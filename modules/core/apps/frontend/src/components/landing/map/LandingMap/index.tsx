@@ -37,7 +37,7 @@ interface LandingMapProps {
 
 /* * */
 
-export function LandingMap({ fitToVehicles = false, interactive = false }: LandingMapProps) {
+export function LandingMap({ fitToVehicles = true, interactive = false }: LandingMapProps) {
 	//
 
 	//

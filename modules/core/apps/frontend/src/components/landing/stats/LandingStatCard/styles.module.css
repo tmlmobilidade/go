@@ -5,13 +5,13 @@
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
-	padding: 0 30px;
-	border-left: 1px solid rgba(255, 255, 255, 0.25);
+	padding: 20px 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .card:first-child {
-	padding-left: 0;
-	border-left: none;
+	padding-top: 0;
+	border-top: none;
 }
 
 /* * */
