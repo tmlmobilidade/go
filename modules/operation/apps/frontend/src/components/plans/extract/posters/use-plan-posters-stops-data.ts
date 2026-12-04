@@ -28,7 +28,9 @@ export function usePlanPostersStopsData(planIds: string[]): UsePlanPostersStopsD
 			const stops = new Map<string, SelectDataItem>();
 			for (const rows of results) {
 				for (const stop of rows) {
-					if (!stops.has(stop.stop_id)) stops.set(stop.stop_id, { label: `[${stop.stop_id}] ${stop.stop_name}`, value: stop.stop_id });
+					const option = stops.get(stop.stop_id) ?? { label: `[${stop.stop_id}] ${stop.stop_name}`, value: stop.stop_id };
+					option.keywords = [option.keywords, ...(stop.flag_stop_ids ?? [])].filter(Boolean).join(' ');
+					stops.set(stop.stop_id, option);
 				}
 			}
 			return Array.from(stops.values()).sort((a, b) => a.value.localeCompare(b.value));

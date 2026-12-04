@@ -143,7 +143,7 @@
 			"stops_empty": "Nenhuma paragem encontrada",
 			"stops_error": "Não foi possível carregar as paragens dos planos selecionados.",
 			"stops_loading": "A carregar paragens…",
-			"stops_placeholder": "Pesquisar por ID ou nome da paragem"
+			"stops_placeholder": "Pesquisar por ID da paragem, ID da paragem no operador ou nome"
 		},
 		"PlanPostersExtractHeader": {
 			"exportButtonLabel": "Gerar PDFs",

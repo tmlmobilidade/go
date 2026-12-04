@@ -143,7 +143,7 @@
 			"stops_empty": "No stops found",
 			"stops_error": "Could not load stops for the selected plans.",
 			"stops_loading": "Loading stops…",
-			"stops_placeholder": "Search by stop ID or name"
+			"stops_placeholder": "Search by stop ID, operator stop ID, or name"
 		},
 		"PlanPostersExtractHeader": {
 			"exportButtonLabel": "Generate PDFs",

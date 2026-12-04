@@ -146,7 +146,7 @@
 			"stops_empty": "No se encontraron paradas",
 			"stops_error": "No se pudieron cargar las paradas de los planes seleccionados.",
 			"stops_loading": "Cargando paradas…",
-			"stops_placeholder": "Buscar por ID o nombre de parada"
+			"stops_placeholder": "Buscar por ID de parada, ID de parada del operador o nombre"
 		},
 		"PlanPostersExtractHeader": {
 			"exportButtonLabel": "Generar PDFs",

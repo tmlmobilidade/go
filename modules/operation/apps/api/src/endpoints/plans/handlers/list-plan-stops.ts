@@ -49,9 +49,13 @@ export async function listPlanStopsHandler(request: FastifyRequest<{ Params: { i
 	const stops = await goDb.infrastructure.stops.findMany({
 		'flags.agency_ids': planData.agency_id,
 		'is_deleted': { $ne: true },
-	}, { projection: { _id: 1, name: 1 } });
+	}, { projection: { '_id': 1, 'flags.agency_ids': 1, 'flags.stop_id': 1, 'name': 1 } });
 
-	return sendSuccessApiResponse(reply, stops.map(stop => ({ stop_id: stop._id, stop_name: stop.name })));
+	return sendSuccessApiResponse(reply, stops.map(stop => ({
+		flag_stop_ids: stop.flags.filter(flag => flag.agency_ids.includes(planData.agency_id)).map(flag => flag.stop_id),
+		stop_id: stop._id,
+		stop_name: stop.name,
+	})));
 
 	//
 }
