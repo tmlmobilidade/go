@@ -37,7 +37,7 @@ export async function prepareCalendarServices(sqlTables: OperationPostersV1Table
 	//
 	// Rebuild calendar services
 
-	const services = await rebuildCalendarServices(sqlTables, dates);
+	const services = await rebuildCalendarServices(dates, sqlTables);
 
 	//
 	// Return calendar services
