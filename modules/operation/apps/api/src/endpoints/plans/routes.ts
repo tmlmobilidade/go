@@ -1,6 +1,7 @@
 /* * */
 
 import { authorizationMiddleware, FastifyService } from '@tmlmobilidade/go-clients-fastify';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 
 import { changeOperationGtfsHandler } from './handlers/change-operation-gtfs.js';
 import { controllerReprocessPlanHandler } from './handlers/controller-reprocess-plan.js';
@@ -14,6 +15,7 @@ import { getOperationGtfsNormalizedHandler } from './handlers/get-operation-gtfs
 import { getOperationGtfsHandler } from './handlers/get-operation-gtfs.js';
 import { getPlanHandler } from './handlers/get-plan.js';
 import { listAgenciesHandler } from './handlers/list-agencies.js';
+import { listPlanStopsHandler } from './handlers/list-plan-stops.js';
 import { listPlansHandler } from './handlers/list-plans.js';
 import { lockPlanHandler } from './handlers/lock-plan.js';
 import { sendApexNotificationHandler } from './handlers/send-apex-notification.js';
@@ -37,6 +39,8 @@ server.register(
 		instance.get('/list-agencies', { preHandler: authorizationMiddleware('plans', ['read']) }, listAgenciesHandler);
 
 		instance.get('/:id', { preHandler: authorizationMiddleware('plans', ['read']) }, getPlanHandler);
+
+		instance.get('/:id/stops', { preHandler: authorizationMiddleware(PermissionCatalog.all.plans.scope, [PermissionCatalog.all.plans.actions.read]) }, listPlanStopsHandler);
 
 		instance.put('/:id', { preHandler: authorizationMiddleware('plans', ['update']) }, updatePlanHandler);
 

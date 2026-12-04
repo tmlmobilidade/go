@@ -40,6 +40,7 @@
 		"@tmlmobilidade/go-utils-files": "*",
 		"@tmlmobilidade/go-utils-sql": "*",
 		"@tmlmobilidade/go-utils-telemetry": "*",
+		"@tmlmobilidade/go-utils-zip": "*",
 		"@tmlmobilidade/strings": "*",
 		"zod": "4.6.7"
 	},
