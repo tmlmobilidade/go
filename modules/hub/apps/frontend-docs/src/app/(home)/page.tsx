@@ -1,6 +1,6 @@
 /* * */
 
-import { VehiclesMap } from '#/src/components/home/VehiclesMap';
+import { VehiclesMap } from '@/components/home/VehiclesMap';
 import { HomeHero } from '@/components/home/HomeHero';
 // import { LabList } from '@/components/lab/LabList';
 import { BASE_OPTIONS, NAVBAR_LINKS } from '@/lib/settings';
