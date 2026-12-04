@@ -1,7 +1,8 @@
 /* * */
 
 import { GoLogo } from '@/components/brand/GoLogo';
-import { LoginButton } from '@/components/brand/LoginButton';
+import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { Button } from '@tmlmobilidade/ui';
 import { type BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 
 import { getCurrentEnvironment } from './environment';
@@ -20,10 +21,10 @@ export function baseOptions(): BaseLayoutProps {
 				active: 'nested-url',
 				on: 'nav',
 				text: 'Documentação',
-				url: '/reference',
+				url: '/',
 			},
 			{
-				children: <LoginButton />,
+				children: <Button href={PAGE_ROUTES.core.LOGIN_LIST} label="Login" />,
 				on: 'nav',
 				type: 'custom',
 			},

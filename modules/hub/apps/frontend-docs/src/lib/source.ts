@@ -36,7 +36,7 @@ const lab = defineCollections({
 /* * */
 
 export const sourceReference = loader({
-	baseUrl: '/reference',
+	baseUrl: '/',
 	source: reference.toFumadocsSource(),
 });
 

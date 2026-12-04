@@ -8,6 +8,7 @@ import 'katex/dist/katex.css';
 /* * */
 
 import DefaultSearchDialog from '@/components/mdx/search';
+import { BaseProvider } from '@tmlmobilidade/ui';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import { type Metadata } from 'next';
 import { type PropsWithChildren } from 'react';
@@ -23,12 +24,10 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: PropsWithChildren) {
 	return (
-		<html lang="en" suppressHydrationWarning>
-			<body className="flex flex-col min-h-screen">
-				<RootProvider search={{ SearchDialog: DefaultSearchDialog }}>
-					{children}
-				</RootProvider>
-			</body>
-		</html>
+		<BaseProvider version="1.0.0">
+			<RootProvider search={{ SearchDialog: DefaultSearchDialog }}>
+				{children}
+			</RootProvider>
+		</BaseProvider>
 	);
 }
