@@ -1,0 +1,361 @@
+---
+title: Rede de Transportes
+description: Explora como utilizar o API para construir aplicações de planeamento de viagens.
+---
+
+Nestes endpoints são disponibilizados os dados de oferta de transporte, em JSON, para os operadores associados à organização selecionada. Consulta a [lista de organizações](/reference/hub/v1/organizations) para obter `:organizationId`.
+
+O sistema que converte os dados para JSON tem por base os dados GTFS que são disponibilizados ao público, incluindo às aplicações de planeamento de viagens como o Transit, Citymapper, Moovit, Google Maps, Apple Maps, entre outros. É possível construir aplicações de planeamento sem ser necessário investimento em servidores ou código complexo para o processamento de ficheiros GTFS.
+
+Estes endpoints são utilizados nos suportes de informação da TML, como o site da Carris Metropolitana, a app navegante®, os painéis nas paragens (PIPs), MUPIs, etc. Fazemos questão de utilizar a mesma base para garantir que a informação é consistente e de qualidade independentemente de onde os passageiros a prefiram consultar.
+
+A utilização da informação disponibilizada nestes endpoints é livre e não requer nenhum pedido de permissão antecipado, estando sujeita apenas ao bom senso em termos de carga nos sistemas. Mesmo assim, estamos sempre curiosos para conhecer novos projetos que utilizam os nossos dados.
+
+## Organização da Rede
+
+As redes de transporte público no mundo estão organizadas, na sua maioria, na lógica de linhas, rotas e percursos. Uma linha pode ter inúmeras rotas (também chamadas de base e variantes) e uma rota pode ter, no máximo, dois percursos (o de ida e o de volta).
+
+A linha define a intenção do serviço, enquanto que cada percurso define o caminho exato que será percorrido pelo veículo, e a sequência de paragens que serão servidas em determinados horários.
+
+Um exemplo é a linha Amarela do Metro de Lisboa. Esta linha tem duas rotas e cada rota tem dois sentidos:
+
+- **A. Linha Amarela** `line`
+  - A.1. Rato - Odivelas `route`
+    - A.1.1. Rato - Odivelas `pattern`
+    - A.1.2. Odivelas - Rato `pattern`
+  - A.2. Rato - Campo Grande `route`
+    - A.2.1. Rato - Campo Grande `pattern`
+    - A.2.2. Campo Grande - Rato `pattern`
+- **B. Linha Vermelha** `line`
+  - etc...
+
+Cada um destes sentidos é um percurso, ou `pattern`, e é a este nível que são definidos os horários e os caminhos dos veículos (`shapes`, `path` e `trips`).
+
+Por este motivo, decidimos formalizar esta hierarquia no API para que fique totalmente adaptado à forma como os passageiros esperam consultar a informação. Estes conceitos são quase universais, fundamentais ao planeamento das redes, e aplicáveis aos suportes de informação digitais e físicos. Consideramos que as exceções encontradas a esta lógica devem ser tratadas como erros a ser corrigidos, pois vão contra as expetativas dos passageiros.
+
+## Linhas, Rotas e Percursos
+
+### Linhas
+
+O tipo `HubV1ApiLine` representa uma linha. No Hub, uma linha é representada por um objeto JSON com as seguintes propriedades:
+
+| Propriedade          |        Tipo       | Descrição                                                                                                       |
+| -------------------- | :---------------: | --------------------------------------------------------------------------------------------------------------- |
+| `_id`                |       String      | ID único da linha.                                                                                              |
+| `agency_id`          |       String      | ID único do operador ao qual a linha pertence.                                                                  |
+| `color`              | HexColor (String) | Cor da linha, em formato hexadecimal, com o prefixo `#`.                                                        |
+| `text_color`         | HexColor (String) | Cor do texto da linha, em formato hexadecimal, com o prefixo `#`.                                               |
+| `short_name`         |       String      | Identificador principal da linha para os passageiros.                                                           |
+| `long_name`          |       String      | Nome da linha, que normalmente é a origem-destino da rota base ou um resumo do serviço efetuado (ex: Circular). |
+| `tts_name`           |       String      | Nome da linha adaptado para leitores de ecrã.                                                                   |
+| `pattern_ids`        |   Array\<String>  | IDs dos percursos que pertencem a esta linha.                                                                   |
+| `route_ids`          |   Array\<String>  | IDs das rotas que pertencem a esta linha.                                                                       |
+| `stop_ids`           |   Array\<String>  | IDs das paragens que pertencem a esta linha.                                                                    |
+| `district_ids`       |   Array\<String>  | IDs de todos os distritos por onde todos os percursos desta linha passam (códigos DICOFRE).                     |
+| `district_names`     |   Array\<String>  | Nomes dos distritos por onde todos os percursos desta linha passam (CAOP).                                      |
+| `municipality_ids`   |   Array\<String>  | IDs de todos os municípios por onde todos os percursos desta linha passam.                                      |
+| `municipality_names` |   Array\<String>  | Nomes dos municípios por onde todos os percursos desta linha passam.                                            |
+| `parish_ids`         |   Array\<String>  | IDs de todas as freguesias por onde todos os percursos desta linha passam.                                      |
+| `parish_names`       |   Array\<String>  | Nomes das freguesias por onde todos os percursos desta linha passam.                                            |
+| `locality_ids`       |   Array\<String>  | IDs de todas as localidades por onde todos os percursos desta linha passam.                                     |
+| `locality_names`     |   Array\<String>  | Nomes das localidades por onde todos os percursos desta linha passam.                                           |
+| `facilities`         |   Array\<String>  | Instalações de utilidade pública que esta linha serve (Escolas, Hospitais, etc.). *Em desenvolvimento.*         |
+
+```typescript
+export const HubV1ApiLineSchema = z.object({
+	_id: z.string(),
+	agency_id: z.string(),
+	color: HexColorSchema,
+	district_ids: z.array(z.string()).default([]),
+	district_names: z.array(z.string()).default([]),
+	facilities: z.array(z.string()).default([]),
+	locality_ids: z.array(z.string()).default([]),
+	locality_names: z.array(z.string()).default([]),
+	long_name: z.string(),
+	municipality_ids: z.array(z.string()).default([]),
+	municipality_names: z.array(z.string()).default([]),
+	parish_ids: z.array(z.string()).default([]),
+	parish_names: z.array(z.string()).default([]),
+	pattern_ids: z.array(z.string()).default([]),
+	route_ids: z.array(z.string()).default([]),
+	short_name: z.string(),
+	stop_ids: z.array(z.string()).default([]),
+	text_color: HexColorSchema,
+	tts_name: z.string(),
+});
+```
+### Rotas
+
+O tipo `HubV1ApiRoute` representa uma rota. No Hub, uma rota é descendente de uma linha e é representada por um objeto JSON com as seguintes propriedades:
+
+| Propriedade          |        Tipo       | Descrição                                                                                              |
+| -------------------- | :---------------: | ------------------------------------------------------------------------------------------------------ |
+| `_id`                |       String      | ID único da rota.                                                                                      |
+| `agency_id`          |       String      | ID único do operador ao qual a rota pertence.                                                          |
+| `color`              | HexColor (String) | Cor da rota, em formato hexadecimal, com o prefixo `#`.                                                |
+| `text_color`         | HexColor (String) | Cor do texto da rota, em formato hexadecimal, com o prefixo `#`.                                       |
+| `short_name`         |       String      | Identificador principal da rota para os passageiros.                                                   |
+| `long_name`          |       String      | Nome da rota, que normalmente é a origem-destino ou um resumo do serviço efetuado (ex: Circular).      |
+| `tts_name`           |       String      | Nome da rota adaptado para leitores de ecrã.                                                           |
+| `line_id`            |       String      | ID da linha a que a rota pertence.                                                                     |
+| `pattern_ids`        |   Array\<String>  | IDs dos percursos que pertencem a esta rota.                                                           |
+| `stop_ids`           |   Array\<String>  | IDs das paragens que pertencem a esta rota.                                                            |
+| `district_ids`       |   Array\<String>  | IDs de todos os distritos por onde todos os percursos desta rota passam (códigos DICOFRE).             |
+| `district_names`     |   Array\<String>  | Nomes dos distritos por onde todos os percursos desta rota passam (CAOP).                              |
+| `municipality_ids`   |   Array\<String>  | IDs de todos os municípios por onde todos os percursos desta rota passam.                              |
+| `municipality_names` |   Array\<String>  | Nomes dos municípios por onde todos os percursos desta rota passam.                                    |
+| `parish_ids`         |   Array\<String>  | IDs de todas as freguesias por onde todos os percursos desta rota passam.                              |
+| `parish_names`       |   Array\<String>  | Nomes das freguesias por onde todos os percursos desta rota passam.                                    |
+| `locality_ids`       |   Array\<String>  | IDs de todas as localidades por onde todos os percursos desta rota passam.                             |
+| `locality_names`     |   Array\<String>  | Nomes das localidades por onde todos os percursos desta rota passam.                                   |
+| `facilities`         |   Array\<String>  | Instalações de utilidade pública que esta rota serve (Escolas, Hospitais, etc.). *Em desenvolvimento.* |
+
+```typescript
+export const HubV1ApiRouteSchema = z.object({
+	_id: z.string(),
+	agency_id: z.string(),
+	color: HexColorSchema,
+	district_ids: z.array(z.string()).default([]),
+	district_names: z.array(z.string()).default([]),
+	facilities: z.array(z.string()).default([]),
+	line_id: z.string(),
+	locality_ids: z.array(z.string()).default([]),
+	locality_names: z.array(z.string()).default([]),
+	long_name: z.string(),
+	municipality_ids: z.array(z.string()).default([]),
+	municipality_names: z.array(z.string()).default([]),
+	parish_ids: z.array(z.string()).default([]),
+	parish_names: z.array(z.string()).default([]),
+	pattern_ids: z.array(z.string()).default([]),
+	short_name: z.string(),
+	stop_ids: z.array(z.string()).default([]),
+	text_color: HexColorSchema,
+	tts_name: z.string(),
+});
+```
+### Percursos
+
+No Hub, um percurso (ou `pattern`) é descendente de uma rota e contém a informação relevante sobre o serviço de transporte disponibilizado.
+Para ser possível apresentar alterações antecipadas, e manter o serviço atual, o endpoint dos patterns retorna uma lista. Enquanto que o ID do percurso é único,
+podem existir várias versões do mesmo percurso, identificadas pela propriedade `version_id` e com uma determinada validade temporal.
+
+#### Pattern Version
+
+Um percurso (`HubV1ApiPattern`) é representado por um objeto JSON com as seguintes propriedades:
+
+| Propriedade          |                    Tipo                   | Descrição                                                                                                                                                                                                                                                                                         |
+| -------------------- | :---------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `_id`                |                   String                  | ID único do percurso.                                                                                                                                                                                                                                                                             |
+| `agency_id`          |                   String                  | ID único do operador ao qual o percurso pertence.                                                                                                                                                                                                                                                 |
+| `version_id`         |                   String                  | Hash do conteúdo do percurso que identifica a sua versão, válida num determinado período temporal.                                                                                                                                                                                                |
+| `valid_on`           | Array\<OperationalDateInt> (Array\<Integer>) | Datas de validade da versão do percurso, no formato `AAAAMMDD`.                                                                                                                                                                                                                                   |
+| `color`              |             HexColor (String)             | Cor do percurso, em formato hexadecimal, com o prefixo `#`.                                                                                                                                                                                                                                       |
+| `text_color`         |             HexColor (String)             | Cor do texto do percurso, em formato hexadecimal, com o prefixo `#`.                                                                                                                                                                                                                              |
+| `short_name`         |                   String                  | Identificador principal do percurso para os passageiros.                                                                                                                                                                                                                                          |
+| `headsign`           |                   String                  | Destino do percurso para os passageiros. Também conhecido como Bandeira.                                                                                                                                                                                                                          |
+| `tts_headsign`       |                   String                  | Nome do percurso adaptado para leitores de ecrã.                                                                                                                                                                                                                                                  |
+| `direction_id`       |         GtfsTripDirection (String)        | Indica se o percurso é de ida `0` ou de volta `1`.                                                                                                                                                                                                                                                |
+| `line_id`            |                   String                  | ID da linha a que o percurso pertence.                                                                                                                                                                                                                                                            |
+| `route_id`           |                   String                  | ID da rota a que o percurso pertence.                                                                                                                                                                                                                                                             |
+| `shape_id`           |                   String                  | ID do caminho do percurso                                                                                                                                                                                                                                                                         |
+| `shape_extension`    |        NonNegativeInteger (Integer)       | Extensão do percurso, em metros.                                                                                                                                                                                                                                                                  |
+| `shape_polyline`     |          EncodedPolyline (String)         | [Google Encoded Polyline](https://developers.google.com/maps/documentation/utilities/polylineutility) do caminho do percurso. Podes utilizar o nosso pacote [`@tmlmobilidade/go-utils-geo`](https://www.npmjs.com/package/@tmlmobilidade/go-utils-geo) para descodificar o conteúdo para GeoJSON. |
+| `path`               | Array\<HubV1ApiPatternWaypoint>              | Sequência de paragens servidas por esta versão do percurso.                                                                                                                                                                                                                                       |
+| `trips`              | Array\<HubV1ApiPatternTrip>                  | Horários de passagem em todas as paragens desta versão do percurso.                                                                                                                                                                                                                               |
+| `district_ids`       |               Array\<String>              | IDs de todos os distritos por onde o percurso passa (códigos DICOFRE).                                                                                                                                                                                                                            |
+| `district_names`     |               Array\<String>              | Nomes dos distritos por onde o percurso passa (CAOP).                                                                                                                                                                                                                                             |
+| `municipality_ids`   |               Array\<String>              | IDs de todos os municípios por onde o percurso passa.                                                                                                                                                                                                                                             |
+| `municipality_names` |               Array\<String>              | Nomes dos municípios por onde o percurso passa.                                                                                                                                                                                                                                                   |
+| `parish_ids`         |               Array\<String>              | IDs de todas as freguesias por onde o percurso passa.                                                                                                                                                                                                                                             |
+| `parish_names`       |               Array\<String>              | Nomes das freguesias por onde o percurso passa.                                                                                                                                                                                                                                                   |
+| `locality_ids`       |               Array\<String>              | IDs de todas as localidades por onde o percurso passa.                                                                                                                                                                                                                                            |
+| `locality_names`     |               Array\<String>              | Nomes das localidades por onde o percurso passa.                                                                                                                                                                                                                                                  |
+| `facilities`         |               Array\<String>              | Instalações de utilidade pública que o percurso serve (Escolas, Hospitais, etc.). *Em desenvolvimento.*                                                                                                                                                                                           |
+
+```typescript
+export const HubV1ApiPatternSchema = z.object({
+	_id: z.string(),
+	agency_id: z.string(),
+	color: HexColorSchema,
+	direction_id: GtfsTripDirectionSchema,
+	district_ids: z.array(z.string()).default([]),
+	district_names: z.array(z.string()).default([]),
+	facilities: z.array(z.string()).default([]),
+	headsign: z.string(),
+	line_id: z.string(),
+	locality_ids: z.array(z.string()).default([]),
+	locality_names: z.array(z.string()).default([]),
+	municipality_ids: z.array(z.string()).default([]),
+	municipality_names: z.array(z.string()).default([]),
+	parish_ids: z.array(z.string()).default([]),
+	parish_names: z.array(z.string()).default([]),
+	path: z.array(HubV1ApiPatternWaypointSchema),
+	route_id: z.string(),
+	shape_extension: NonNegativeIntegerSchema,
+	shape_id: z.string(),
+	shape_polyline: EncodedPolylineSchema,
+	short_name: z.string(),
+	text_color: HexColorSchema,
+	trips: z.array(HubV1ApiPatternTripSchema),
+	tts_headsign: z.string(),
+	valid_on: z.array(OperationalDateIntSchema).default([]),
+	version_id: z.string(),
+});
+```
+#### Pattern Waypoint
+
+Um `waypoint` representa um ponto de recolha e/ou largada de passageiros no percurso.
+A chave primária deve ser a combinação das propriedades `stop_id` e `stop_sequence` pois uma paragem pode ser servida mais do que uma vez na mesma viagem (ex: percursos circulares).
+Um `waypoint` é representado por um objeto JSON com as seguintes propriedades:
+
+| Propriedade      |             Tipo             | Descrição                                        |
+| ---------------- | :--------------------------: | ------------------------------------------------ |
+| `stop_id`        |            String            | ID da paragem servida.                           |
+| `stop_sequence`  | NonNegativeInteger (Integer) | Índice de sequência da paragem no percurso.      |
+| `allow_pickup`   |            Boolean           | Indica se são permitidas entradas nesta paragem. |
+| `allow_drop_off` |            Boolean           | Indica se são permitidas saídas nesta paragem.   |
+| `distance`       | NonNegativeInteger (Integer) | Distância acumulada desde o início do percurso.  |
+| `distance_delta` | NonNegativeInteger (Integer) | Distância entre esta e a paragem anterior.       |
+
+```typescript
+export const HubV1ApiPatternWaypointSchema = z.object({
+	allow_drop_off: z.boolean(),
+	allow_pickup: z.boolean(),
+	distance: NonNegativeIntegerSchema,
+	distance_delta: NonNegativeIntegerSchema,
+	stop_id: z.string(),
+	stop_sequence: NonNegativeIntegerSchema,
+});
+```
+#### Pattern Trip
+
+O GTFS é bastante flexível para conseguir responder a inúmeras necessidades de diferentes operações de transporte público, com a consequência de provocar uma enorme duplicação de informação, especialmente no ficheiro `stop_times.txt`.
+
+No GO Hub, com o objetivo de aumentar a eficiência do API, combinamos viagens iguais no mesmo objeto, identificando-as não pelo `trip_id` do GTFS mas sim por um hash do seu conteúdo. Para que não se perca a correspondência com o GTFS, disponibilizamos a propriedade `trip_ids`. O trade-off é que para um determinado dia, apenas com a informação do API dos percursos, não é possível saber qual o trip\_id exato que será executado. Aceitamos esta característica pois o necessário é ligar a informação em tempo real à informação planeada, e não o contrário.
+
+Uma `trip` é representada por um objeto JSON com as seguintes propriedades:
+
+| Propriedade   |                    Tipo                   | Descrição                                                                                        |
+| ------------- | :---------------------------------------: | ------------------------------------------------------------------------------------------------ |
+| `version_id`  |                   String                  | Hash do conteúdo da viagem que identifica a sua versão, válida num determinado período temporal. |
+| `valid_on`    | Array\<OperationalDateInt> (Array\<Integer>) | Datas em que esta viagem se irá realizar, no formato `AAAAMMDD`.                                 |
+| `trip_ids`    |               Array\<String>              | IDs originais do GTFS de viagens iguais (mesmos horários e mesmo percurso, mas dias diferentes). |
+| `service_ids` |               Array\<String>              | IDs originais dos calendários do GTFS associados aos `trip_ids` desta viagem.                    |
+| `schedule`    | Array\<HubV1ApiScheduledArrival>             | Horários de passagem em todas as paragens desta viagem.                                          |
+
+```typescript
+export const HubV1ApiPatternTripSchema = z.object({
+	schedule: z.array(HubV1ApiScheduledArrivalSchema),
+	service_ids: z.array(z.string()),
+	trip_ids: z.array(z.string()),
+	valid_on: z.array(OperationalDateIntSchema),
+	version_id: z.string(),
+});
+```
+#### Schedule Arrival
+
+Uma `arrival` é representado por um objeto JSON com as seguintes propriedades:
+
+| Propriedade        |  Tipo  | Descrição                                                   |
+| ------------------ | :----: | ----------------------------------------------------------- |
+| `stop_id`          | String | ID da paragem servida.                                      |
+| `stop_sequence`    | NonNegativeInteger (Integer) | Índice de sequência da paragem no percurso.                 |
+| `arrival_time`     | String | Horário de chegada à paragem no formato operacional (24h+). |
+| `arrival_time_24h` | String | Horário de chegada à paragem, em formato 24h.               |
+
+```typescript
+export const HubV1ApiScheduledArrivalSchema = z.object({
+	arrival_time: z.string(),
+	arrival_time_24h: z.string(),
+	stop_id: z.string(),
+	stop_sequence: NonNegativeIntegerSchema,
+});
+```
+## Paragens
+
+O tipo `HubV1ApiStop` representa uma paragem física. As paragens partilhadas entre operadores são combinadas pelo `_id`, reunindo as referências aos operadores, linhas, rotas, percursos, IDs antigos e bandeiras sem duplicados.
+
+| Propriedade        |  Tipo  | Descrição                                                   |
+| ---                 | ---                      | ---                                                                             |
+| `_id`               | String                   | ID único da paragem.                                                            |
+| `name`              | String                   | Nome da paragem.                                                                |
+| `short_name`        | String                   | Nome abreviado.                                                                 |
+| `tts_name`          | String                   | Nome adaptado para leitores de ecrã.                                            |
+| `latitude`          | Number                   | Latitude da paragem.                                                            |
+| `longitude`         | Number                   | Longitude da paragem.                                                           |
+| `agency_ids`        | Array\<String>           | IDs dos operadores que servem a paragem.                                        |
+| `line_ids`          | Array\<String>           | IDs das linhas.                                                                 |
+| `route_ids`         | Array\<String>           | IDs das rotas.                                                                  |
+| `pattern_ids`       | Array\<String>           | IDs dos percursos.                                                              |
+| `legacy_ids`        | Array\<String>           | Identificadores antigos.                                                        |
+| `flags`             | Array\<HubV1ApiStopFlag> | Identificadores da paragem por operador: `agency_id` e `stop_id`, ambos String. |
+| `district_id`       | String                   | ID do distrito.                                                                 |
+| `district_name`     | String                   | Nome do distrito.                                                               |
+| `municipality_id`   | String                   | ID do município.                                                                |
+| `municipality_name` | String                   | Nome do município.                                                              |
+| `parish_id`         | String                   | ID da freguesia.                                                                |
+| `parish_name`       | String                   | Nome da freguesia.                                                              |
+| `locality_id`       | String ou null           | ID da localidade.                                                               |
+| `locality_name`     | String ou null           | Nome da localidade.                                                             |
+| `lifecycle_status`  | String, opcional         | `draft`, `active`, `inactive`, `provisional`, `seasonal` ou `voided`.           |
+
+```typescript
+export const HubV1ApiStopSchema = z.object({
+	_id: z.string(),
+	agency_ids: z.array(z.string()),
+	district_id: z.string(),
+	district_name: z.string(),
+	flags: z.array(z.object({ agency_id: z.string(), stop_id: z.string() })),
+	latitude: LatitudeSchema,
+	legacy_ids: z.array(z.string()),
+	lifecycle_status: LifecycleStatusSchema.optional(),
+	line_ids: z.array(z.string()),
+	locality_id: z.string().nullable(),
+	locality_name: z.string().nullable(),
+	longitude: LongitudeSchema,
+	municipality_id: z.string(),
+	municipality_name: z.string(),
+	name: z.string(),
+	parish_id: z.string(),
+	parish_name: z.string(),
+	pattern_ids: z.array(z.string()),
+	route_ids: z.array(z.string()),
+	short_name: z.string(),
+	tts_name: z.string(),
+});
+```
+## Geometrias
+
+O endpoint de geometrias procura o `shape_id` nos percursos publicados da organização e devolve o seguinte objeto em `data`:
+
+| Propriedade        |  Tipo  | Descrição                                                   |
+| ---                | ---                          | ---                                                      |
+| `_id`              | String                       | ID da geometria (`shape_id` do percurso).                |
+| `agency_id`        | String                       | ID do operador.                                          |
+| `encoded_polyline` | EncodedPolyline (String)     | Geometria codificada, correspondente a `shape_polyline`. |
+| `extension`        | NonNegativeInteger (Integer) | Extensão em metros, correspondente a `shape_extension`.  |
+
+```typescript
+export const HubV1ApiShapeSchema = z.object({
+	_id: z.string(),
+	agency_id: z.string(),
+	encoded_polyline: EncodedPolylineSchema,
+	extension: NonNegativeIntegerSchema,
+});
+```
+## Endpoints disponíveis
+
+Todos os endpoints usam o método `GET`. Substitui `:organizationId` por um ID da [lista de organizações](/reference/hub/v1/organizations) e os restantes parâmetros pelos IDs dos recursos publicados. Codifica os IDs para utilização num segmento de URL.
+
+| Método | Path | Tipo de `data` | Descrição |
+| --- | --- | --- | --- |
+| GET | [`/v1/:organizationId/network/stops`](https://go.tmlmobilidade.pt/hub/api/v1/0XJC9/network/stops) | `HubV1ApiStop[]` | Paragens da organização, combinadas entre operadores. |
+| GET | [`/v1/:organizationId/network/stops/:stopId`](https://go.tmlmobilidade.pt/hub/api/v1/0XJC9/network/stops/294889) | `HubV1ApiStop` | Detalhe de uma paragem. |
+| GET | [`/v1/:organizationId/network/lines`](https://go.tmlmobilidade.pt/hub/api/v1/0XJC9/network/lines) | `HubV1ApiLine[]` | Linhas dos operadores da organização. |
+| GET | [`/v1/:organizationId/network/lines/:lineId`](https://go.tmlmobilidade.pt/hub/api/v1/0XJC9/network/lines/[IA2N9]DAm) | `HubV1ApiLine` | Detalhe de uma linha. |
+| GET | [`/v1/:organizationId/network/routes`](https://go.tmlmobilidade.pt/hub/api/v1/0XJC9/network/routes) | `HubV1ApiRoute[]` | Rotas dos operadores da organização. |
+| GET | [`/v1/:organizationId/network/routes/:routeId`](https://go.tmlmobilidade.pt/hub/api/v1/0XJC9/network/routes/[IA2N9]B_0) | `HubV1ApiRoute` | Detalhe de uma rota. |
+| GET | [`/v1/:organizationId/network/patterns/:patternId`](https://go.tmlmobilidade.pt/hub/api/v1/0XJC9/network/patterns/[IA2N9]B_0_1) | `HubV1ApiPattern[]` | Versões publicadas de um percurso, com validades em `valid_on`. |
+| GET | [`/v1/:organizationId/network/shapes/:shapeId`](https://go.tmlmobilidade.pt/hub/api/v1/0XJC9/network/shapes/KC7R0[IA2N9]B_0_1) | Object | Geometria de um percurso publicado. |
+
+As respostas de sucesso usam HTTP `200`, o [formato comum do Hub](/reference/hub/responses) e cache pública de uma hora. Uma lista sem dados publicados devolve `data: []`.

@@ -1,0 +1,50 @@
+---
+title: "Preenchimento do identificador do operador"
+description: "Verifica o preenchimento de agency_id em agency.txt conforme a configuração da regra."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+|---|---|
+| Rule ID | `agency_id_field` |
+| Ficheiro | `agency.txt` |
+| Campo | `agency_id` |
+| Tipo | Identificador único |
+| Severidade | Condicional (obrigatório quando existem vários operadores; recomendado nos restantes casos) |
+
+**Descrição do campo:** identifica o operador ou a marca de transporte representados na linha. O ficheiro pode incluir vários operadores.
+
+Mais informação em [agency.txt](/reference/gtfs/schedule/agency).
+
+## Como funciona
+
+Um valor preenchido passa nesta verificação. Se estiver vazio, a configuração da regra determina a mensagem. A regra não verifica o formato nem rejeita valores preenchidos.
+
+A regra avalia cada linha do `agency.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
+
+| # | Pergunta | Se sim | Se não |
+|---|---|---|---|
+| 1 | O campo está vazio? | Segue para o passo 2 | ✅ Passa |
+| 2 | A configuração da regra manda ignorar a verificação ou proíbe este campo? | Não reporta a ausência | Segue para o passo 3 |
+| 3 | A configuração da regra exige o campo? | ❌ Reporta o problema: campo obrigatório em falta | Segue para o passo 4 |
+| 4 | A configuração da regra recomenda o campo? | ❌ Reporta o problema: campo recomendado em falta | ❌ Reporta o problema: campo informativo em falta |
+
+Os espaços não são removidos. Um valor composto apenas por espaços conta como preenchimento. Esta regra não conta os operadores para decidir o preenchimento.
+
+## Exemplos
+
+| Valor | Resultado | Porquê |
+|---|---|---|
+| `A1` | ✅ Passa | Campo preenchido |
+| Vazio; a configuração da regra exige o campo | ❌ Problema | Preenchimento obrigatório |
+| Vazio; a configuração da regra recomenda o campo | ❌ Problema | Preenchimento recomendado |
+| Vazio; a configuração da regra comunica a ausência | ❌ Problema | Ausência comunicada como informação |
+
+## Como corrigir
+
+| Problema | Causa provável | O que fazer |
+|---|---|---|
+| Campo obrigatório em falta | A configuração da regra exige o preenchimento | Preencher `agency_id` em `agency.txt`. |
+| Campo recomendado em falta | A configuração da regra recomenda o preenchimento | Preencher `agency_id` em `agency.txt`. |
+| Campo informativo em falta | A configuração da regra comunica a ausência | Preencher `agency_id` em `agency.txt`, se a informação estiver disponível. |

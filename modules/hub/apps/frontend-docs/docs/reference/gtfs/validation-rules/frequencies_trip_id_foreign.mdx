@@ -1,0 +1,54 @@
+---
+title: "Referência: viagem por frequência"
+description: "Verifica a referência de trip_id em frequencies.txt."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+|---|---|
+| Rule ID | `frequencies_trip_id_foreign` |
+| Ficheiros | `frequencies.txt`, `trips.txt` |
+| Campos | `trip_id`, `trip_id` |
+| Tipo | Referência a `trips.trip_id` |
+| Severidade | Obrigatório |
+
+**Descrição dos campos:**
+
+- `trip_id`: identifica a viagem de referência definida em `trips.txt`.
+- `trip_id`: identifica a viagem de transporte.
+
+Mais informação em [frequencies.txt](/reference/gtfs/schedule/frequencies), [trips.txt](/reference/gtfs/schedule/trips).
+
+## Como funciona
+
+A regra confirma que cada identificador preenchido encontra uma referência em `trips.txt`. Não verifica o formato nem o preenchimento do identificador.
+
+A regra avalia cada linha do `frequencies.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
+
+| # | Pergunta | Se sim | Se não |
+|---|---|---|---|
+| 1 | A configuração da regra está desativada? | A verificação não é executada | Segue para o passo 2 |
+| 2 | Os ficheiros necessários estão disponíveis? | Segue para o passo 3 | A verificação não é executada |
+| 3 | O campo está vazio? | Não reporta a ausência nesta regra | Segue para o passo 4 |
+| 4 | O identificador existe em `trips.txt`? | ✅ Passa | ❌ Reporta o problema: referência não encontrada |
+
+A comparação utiliza o texto original. Os espaços no início e no fim não são removidos.
+
+## Como se relacionam
+
+Cada `trip_id` preenchido de `frequencies.txt` deve corresponder a `trip_id` em `trips.txt`.
+
+## Exemplos
+
+| `trip_id` em `frequencies.txt` | `trip_id` em `trips.txt` | Resultado | Porquê |
+|---|---|---|---|
+| `A1` | `A1` | ✅ Passa | Referência existente |
+| `B1` | `A1` | ❌ Problema | Referência inexistente |
+| ` A1 ` | `A1` | ❌ Problema | Texto diferente da referência |
+
+## Como corrigir
+
+| Problema | Causa provável | O que fazer |
+|---|---|---|
+| Referência não encontrada | O identificador não consta do ficheiro de referência | Corrigir `trip_id` em `frequencies.txt`, ou acrescentar o respetivo `trip_id` em `trips.txt`. |

@@ -1,0 +1,37 @@
+---
+title: Validações
+description: As validações permitem às equipas compreender a utilização da rede e melhorar a oferta para os utilizadores.
+---
+
+## O que são transações de validação?
+
+São transações do tipo `11` geradas pelos equipamentos embarcados sempre que um passageiro efetua a validação do seu título de transporte (passe/zapping) ou compra um bilhete de bordo.
+
+Estas transações são fundamentais pois permitem registar cada entrada e/ou saída de um passageiro no sistema de transportes públicos. É possível contabilizar o número de pessoas transportados em cada viagem, percurso, linha ou paragem, compreender quais serviços estão a ser mais utilizados, e com isso ajustar a rede para melhor responder às necessidades dos utilizadores.
+
+## Estrutura Simplificada
+
+| Propriedade              |   Tipo  | Descrição                                                                                                                                                                           |
+| ------------------------ | :-----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| \_id                     |   GUID  | identificador único da transação                                                                                                                                                    |
+| agency\_id               |  STRING | código do Operador de transporte                                                                                                                                                    |
+| apex\_version            |  STRING | versão da APEX em utilização                                                                                                                                                        |
+| card\_serial\_number     |  STRING | número de série do título de transporte do passageiro (codificado)                                                                                                                  |
+| category                 |   ENUM  | categoria do tipo de título de transporte utilizado:  <br/>ocasional a bordo -> on\_board\_sale  <br/>ocasional pré-pago -> prepaid  <br/>passe mensal -> subscription              |
+| created\_at              | INTEGER | *timestamp* (data+hora) da geração da transação                                                                                                                                     |
+| device\_id               |  STRING | identificador do equipamento embarcado que gerou a transação                                                                                                                        |
+| event\_type              |   ENUM  | tipo de validação (entrada/saída/reentrada/entrada com recuperação)                                                                                                                 |
+| is\_passenger            | BOOLEAN | verificação de que 1) a validação é válida e 2) não tem uma anulação associada (para aferição do número de passageiros transportados)                                               |
+| line\_id                 |  STRING | código identifiador da linha                                                                                                                                                        |
+| pattern\_id              |  STRING | código identificador do percurso                                                                                                                                                    |
+| trip\_id                 |  STRING | código identificador da circulação                                                                                                                                                  |
+| stop\_id                 |  STRING | código identificador da paragem                                                                                                                                                     |
+| vehicle\_id              |  STRING | identificador do veículo                                                                                                                                                            |
+| updated\_at              | INTEGER | *timestamp* (data+hora) da integração da transação nos sistemas da TML                                                                                                              |
+| mac\_sam\_serial\_number | INTEGER | identificador do número de série do cartão SAM que gerou a transação                                                                                                                |
+| mac\_ase\_counter\_value | INTEGER | número de contador incremental associado à transação, atribuído pelo equipamento embarcado, que permite a avaliação da sequencialidade das transações geradas por aquele cartão SAM |
+| on\_board\_refund\_id    |   GUID  | identificador único do reembolso a que a validação está associada, quando aplicável                                                                                                 |
+| on\_board\_sale\_id      |   GUID  | identificador único da venda do título de bordo a que a validação está associada, quando aplicável                                                                                  |
+| product\_id              |  STRING | identificador do tipo de título utilizado                                                                                                                                           |
+| units\_qty               | INTEGER | valor descontado do cartão (apenas aplicável quando o título utilizado é ocasional pré-pago)                                                                                        |
+| validation\_status       |   ENUM  | resultado da validação                                                                                                                                                              |
