@@ -139,7 +139,11 @@
 			"contentModeStops": "Paragens",
 			"filterModeExclude": "Todas exceto selecionadas",
 			"filterModeInclude": "Apenas selecionadas",
-			"stop_filter_label": "Filtro de paragens"
+			"stop_filter_label": "Filtro de paragens",
+			"stops_empty": "Nenhuma paragem encontrada",
+			"stops_error": "Não foi possível carregar as paragens dos planos selecionados.",
+			"stops_loading": "A carregar paragens…",
+			"stops_placeholder": "Pesquisar por ID ou nome da paragem"
 		},
 		"PlanPostersExtractHeader": {
 			"exportButtonLabel": "Gerar PDFs",

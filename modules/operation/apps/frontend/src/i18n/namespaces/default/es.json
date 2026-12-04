@@ -142,7 +142,11 @@
 			"contentModeStops": "Paradas",
 			"filterModeExclude": "Todas excepto seleccionadas",
 			"filterModeInclude": "Solo seleccionadas",
-			"stop_filter_label": "Filtro de paradas"
+			"stop_filter_label": "Filtro de paradas",
+			"stops_empty": "No se encontraron paradas",
+			"stops_error": "No se pudieron cargar las paradas de los planes seleccionados.",
+			"stops_loading": "Cargando paradas…",
+			"stops_placeholder": "Buscar por ID o nombre de parada"
 		},
 		"PlanPostersExtractHeader": {
 			"exportButtonLabel": "Generar PDFs",

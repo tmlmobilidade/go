@@ -139,7 +139,11 @@
 			"contentModeStops": "Stops",
 			"filterModeExclude": "All except selected",
 			"filterModeInclude": "Only selected",
-			"stop_filter_label": "Stops filter"
+			"stop_filter_label": "Stops filter",
+			"stops_empty": "No stops found",
+			"stops_error": "Could not load stops for the selected plans.",
+			"stops_loading": "Loading stops…",
+			"stops_placeholder": "Search by stop ID or name"
 		},
 		"PlanPostersExtractHeader": {
 			"exportButtonLabel": "Generate PDFs",

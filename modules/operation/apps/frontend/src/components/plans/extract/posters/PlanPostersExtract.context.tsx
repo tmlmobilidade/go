@@ -9,6 +9,7 @@ import { fetchApiData, type SelectDataItem, useForm, type UseFormReturnType, use
 import { createContext, type PropsWithChildren, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 import { closePlanPostersExtractModal } from './PlanPostersExtract.modal';
+import { usePlanPostersStopsData } from './use-plan-posters-stops-data';
 
 /* * */
 
@@ -32,10 +33,13 @@ interface PlanPostersExtractFormContextState {
 		planIds: string[]
 		plans: PlansListItem[]
 		stopIds: string[]
+		stopOptions: SelectDataItem[]
 	}
 	flags: {
 		canSave: boolean
 		has_error: boolean
+		has_stops_error: boolean
+		is_loading_stops: boolean
 		loading: boolean
 	}
 }
@@ -79,6 +83,8 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 
 	const { options: agencyOptions } = usePlansAgenciesData();
 	const plansData = usePlansExtractListData(agencyIds);
+	const selectedPlans = plansData.data.filter(plan => planIds.includes(plan._id) && agencyIds.includes(plan.agency_id));
+	const stopsData = usePlanPostersStopsData(contentMode === 'stops' ? selectedPlans : []);
 
 	//
 	// C. Handle selections
@@ -136,10 +142,9 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 	//
 	// D. Setup flags
 
-	const selectedPlans = plansData.data.filter(plan => planIds.includes(plan._id) && agencyIds.includes(plan.agency_id));
 	const hasOnePlanPerAgency = new Set(selectedPlans.map(plan => plan.agency_id)).size === agencyIds.length && planIds.length === agencyIds.length;
 	const hasSelectedPlans = agencyIds.length > 0 && selectedPlans.length === planIds.length && hasOnePlanPerAgency && selectedPlans.every(plan => !!plan.attachments.operation_gtfs_normalized);
-	const hasSelectedStops = contentMode === 'stops' && stopIds.length > 0;
+	const hasSelectedStops = !stopsData.hasError && stopIds.length > 0 && stopIds.every(id => stopsData.options.some(option => option.value === id));
 	const hasSelectedContent = contentMode === 'all' || hasSelectedStops;
 	const canSave = !plansData.isLoading && !plansData.error && hasSelectedPlans && hasSelectedContent && (contentMode === 'all' || !!canvasProfile);
 
@@ -204,9 +209,10 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 			planIds,
 			plans: plansData.data,
 			stopIds,
+			stopOptions: stopsData.options,
 		},
-		flags: { canSave, has_error: !!plansData.error, loading },
-	}), [agencyIds, agencyOptions, canSave, canvasProfile, contentMode, exportPosters, filterMode, form, loading, planIds, plansData.data, plansData.error, setAgencyIds, setCanvasProfile, setContent, setFilterMode, setPlanId, setStopIds, stopIds]);
+		flags: { canSave, has_error: !!plansData.error, has_stops_error: stopsData.hasError, is_loading_stops: stopsData.isLoading, loading },
+	}), [agencyIds, agencyOptions, canSave, canvasProfile, contentMode, exportPosters, filterMode, form, loading, planIds, plansData.data, plansData.error, setAgencyIds, setCanvasProfile, setContent, setFilterMode, setPlanId, setStopIds, stopIds, stopsData.hasError, stopsData.isLoading, stopsData.options]);
 
 	//
 	// G. Render components
