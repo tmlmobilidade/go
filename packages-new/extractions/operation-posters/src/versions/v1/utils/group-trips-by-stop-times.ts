@@ -1,6 +1,7 @@
 /* * */
 
 import { type GtfsStrictV30StopTimes, type GtfsStrictV30Trips } from '@tmlmobilidade/go-types-gtfs-strict';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { type TripGroup } from '../types/interfaces.js';
 
@@ -25,7 +26,7 @@ export async function groupTripsByStopTimes(trips: GtfsStrictV30Trips[], getStop
 		const key = stopTimes.map(stopTime => JSON.stringify({ ...stopTime, trip_id: null })).join('|');
 		let group = groups.get(key);
 		if (!group) {
-			group = { serviceIds: new Set(), startTime: stopTimes[0].arrival_time.slice(0, 5).replaceAll(':', ''), stopTimes, trip, tripIds: [] };
+			group = { serviceIds: new Set(), stopTimes, trip, tripIds: [] };
 			groups.set(key, group);
 		}
 		group.tripIds.push(trip.trip_id);
@@ -33,7 +34,9 @@ export async function groupTripsByStopTimes(trips: GtfsStrictV30Trips[], getStop
 	}
 
 	//
-	// Return the trip groups
+	// Return trip groups
 
-	return [...groups.values()];
+	const tripGroups = [...groups.values()];
+	Logger.info({ message: `Grouped ${tripGroups.length} trip groups for ${trips.length} trips.` });
+	return tripGroups;
 }

@@ -1,6 +1,7 @@
 /* * */
 
 import { type StopToCanvasExt } from '@tmlmobilidade/go-types-gtfs-hitouch';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { type ExportHitouchConfig } from '../types/export-hitouch-config.js';
 import { type StopCanvasGroup, type StopRouteDirection } from '../types/interfaces.js';
@@ -44,7 +45,8 @@ export function buildStopCanvasTargets(rows: StopRouteDirection[], config: Pick<
 	}
 
 	//
-	// Return the stop canvas targets
+	// Return stop canvas targets
 
+	Logger.info({ message: `Built ${targets.length} stop canvas targets for ${stops.size} stops.` });
 	return targets;
 }

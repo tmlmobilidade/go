@@ -3,14 +3,13 @@
 import { type CalendarAssignmentsExt } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { DAY_TYPES } from '../day-types.js';
 import { type OperationPostersV1Context } from '../types/context.js';
-import { type CalendarService } from '../types/interfaces.js';
+import { type PosterPeriodSection } from '../types/interfaces.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportCalendarAssignmentsExtFile(context: OperationPostersV1Context, services: readonly CalendarService[]) {
+export async function exportCalendarAssignmentsExtFile(context: OperationPostersV1Context, sections: PosterPeriodSection[]) {
 	//
 
 	//
@@ -19,21 +18,16 @@ export async function exportCalendarAssignmentsExtFile(context: OperationPosters
 	let exportedRows = 0;
 
 	//
-	// Export the calendar assignments
+	// Export calendar_assignmentsExt.txt file
 
-	for (const service of services) {
-		for (const dayType of DAY_TYPES) {
-			if (service.day_type !== dayType.day_type) continue;
-			const assignment: CalendarAssignmentsExt = {
-				day_type_id: dayType._id,
-				service_id: service._id,
-			};
+	for (const section of sections) {
+		for (const dayType of section.day_types) {
+			for (const serviceId of dayType.service_ids) {
+				const assignment: CalendarAssignmentsExt = { day_type_id: dayType._id, service_id: serviceId };
 
-			//
-			// Write the calendar assignment
-
-			await context.writers.calendar_assignments_ext.write(assignment);
-			await yieldToEventLoop(++exportedRows);
+				await context.writers.calendar_assignments_ext.write(assignment);
+				await yieldToEventLoop(++exportedRows);
+			}
 		}
 	}
 
