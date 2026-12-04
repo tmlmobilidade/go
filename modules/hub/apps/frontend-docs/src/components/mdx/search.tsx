@@ -11,7 +11,7 @@ import { useI18n } from 'fumadocs-ui/contexts/i18n';
 export default function DefaultSearchDialog(props: SharedProps) {
 	const { locale } = useI18n();
 	const client = useStaticSearch({
-		from: `${process.env.NEXT_PUBLIC_BASE_PATH}/api/search`,
+		from: `${process.env.NEXT_PUBLIC_BASE_PATH}/search`,
 		locale,
 	});
 
