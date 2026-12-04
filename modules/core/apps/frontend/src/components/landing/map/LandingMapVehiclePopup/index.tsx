@@ -84,6 +84,4 @@ export function LandingMapVehiclePopup({ data, onMouseEnter, onMouseLeave }: Lan
 			</div>
 		</Popup>
 	);
-
-	//
 }
