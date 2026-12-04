@@ -1,16 +1,19 @@
 {
-	"name": "@tmlmobilidade/docs",
+	"name": "@tmlmobilidade/go-hub-frontend-docs",
 	"version": "1.0.0",
+	"author": {
+		"email": "iso@tmlmobilidade.pt",
+		"name": "TML-ISO"
+	},
+	"license": "AGPL-3.0-or-later",
 	"private": true,
 	"scripts": {
 		"build": "next build",
-		"dev": "next dev -p 50000",
+		"dev": "next dev -p 51100",
 		"edit": "npx --yes @fumadocs-editor/studio --root ./docs",
 		"lint": "eslint ./src && tsc --noEmit",
-		"lint:fix": "eslint ./src --fix",
+		"lint:fix": "eslint --fix ./src",
 		"postinstall": "fumadocs-mdx",
-		"rinse": "npx --yes @tmlmobilidade/repo-rinse",
-		"start": "next start",
 		"types:check": "fumadocs-mdx && next typegen && tsc --noEmit"
 	},
 	"dependencies": {
@@ -55,10 +58,5 @@
 		"tailwindcss": "4.3.3",
 		"typescript": "6.0.3",
 		"vite": "8.3.0"
-	},
-	"packageManager": "npm@12.1.0",
-	"allowScripts": {
-		"esbuild@0.28.2": true,
-		"fsevents@2.3.3": true
 	}
 }
