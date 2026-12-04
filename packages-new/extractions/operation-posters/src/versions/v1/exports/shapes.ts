@@ -12,24 +12,35 @@ export async function exportShapesFile(context: OperationPostersV1Context, sqlTa
 	//
 
 	//
-	// A. Write geometry for patterns referenced by the rebuilt trips
+	// Write geometry for patterns referenced by the rebuilt trips
 
 	let exportedRows = 0;
 
+	//
+	// Export the shapes
+
 	for (const shapeData of sqlTables.shapes.all('ORDER BY shape_id ASC, CAST(shape_pt_sequence AS INTEGER) ASC')) {
+		//
+		// Validate the shape data
+
 		if (!shapeExtensions.has(shapeData.shape_id)) continue;
-		await context.writers.shapes.write(ShapesSchema.parse({
+		const data = ShapesSchema.parse({
 			...shapeData,
 			shape_dist_traveled: Number(shapeData.shape_dist_traveled ?? undefined),
 			shape_pt_lat: Number(shapeData.shape_pt_lat ?? undefined),
 			shape_pt_lon: Number(shapeData.shape_pt_lon ?? undefined),
 			shape_pt_sequence: Number(shapeData.shape_pt_sequence ?? undefined),
-		}));
+		});
+
+		//
+		// Write the shape data
+
+		await context.writers.shapes.write(data);
 		await yieldToEventLoop(++exportedRows);
 	}
 
 	//
-	// B. Flush shapes.txt
+	// Flush shapes.txt
 
 	await context.writers.shapes.flush();
 

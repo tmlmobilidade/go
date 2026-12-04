@@ -11,12 +11,12 @@ export async function groupTripsByStopTimes(trips: GtfsStrictV30Trips[], getStop
 	//
 
 	//
-	// A. Prepare groups for trips with identical stop times
+	// Prepare groups for trips with identical stop times
 
 	const groups = new Map<string, TripGroup>();
 
 	//
-	// B. Read ordered stop times and collect matching trips and services
+	// Read ordered stop times and collect matching trips and services
 
 	for (const trip of trips) {
 		await onTripRead();

@@ -13,7 +13,7 @@ export async function exportDayTypesFile(context: OperationPostersV1Context, sec
 	//
 
 	//
-	// A. Export day types file
+	// Export day types file
 
 	let exportedRows = 0;
 
@@ -31,13 +31,14 @@ export async function exportDayTypesFile(context: OperationPostersV1Context, sec
 				tuesday: '',
 				wednesday: '',
 			};
+
 			await context.writers.day_types_ext.write(dayTypeExt);
 			await yieldToEventLoop(++exportedRows);
 		}
 	}
 
 	//
-	// B. Flush the day types file
+	// Flush the day types file
 
 	await context.writers.day_types_ext.flush();
 

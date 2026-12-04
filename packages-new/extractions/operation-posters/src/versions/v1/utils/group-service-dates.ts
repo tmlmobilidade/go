@@ -12,12 +12,12 @@ export function groupServiceDates(activeDates: OperationPostersV1Tables['calenda
 	//
 
 	//
-	// A. Prepare date groups for each period and day type
+	// Prepare date groups for each period and day type
 
 	const groups = new Map<string, DateGroup>();
 
 	//
-	// B. Classify each source service once per plan calendar, then reuse its date groups
+	// Classify each source service once per plan calendar, then reuse its date groups
 
 	for (const serviceId of serviceIds) {
 		//

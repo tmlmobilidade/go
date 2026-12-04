@@ -37,12 +37,12 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 	//
 
 	//
-	// A. Setup variables
+	// Setup one output directory for the combined export
 
 	let sqlGtfs: OperationPostersV1Tables | undefined;
 
 	//
-	// B. Validate every plan before importing any GTFS
+	// Validate every plan before importing any GTFS
 
 	if (!plans.length) throw new Error('At least one plan is required for poster export.');
 
@@ -56,7 +56,7 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 	}
 
 	//
-	// C. Setup one output directory for the combined export
+	// Prepare the export configuration
 
 	const runId = plans.map(plan => plan._id).join('-');
 
@@ -75,14 +75,14 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 	};
 
 	//
-	// D. Setup the output directory and context
+	// Setup the output directory and context
 
 	if (fs.existsSync(exportConfig.workdir)) {
 		fs.rmSync(exportConfig.workdir, { recursive: true });
 	}
 
 	//
-	// E. Initialize the context and collect rebuilt services across plans
+	// Initialize the context and track each service's source plan
 
 	const context = initContext(runId, exportConfig.workdir);
 	const services: CalendarService[] = [];
@@ -92,7 +92,7 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 			//
 
 			//
-			// 1. Import the plan's GTFS file to the combined database
+			// Import the plan's GTFS file to the combined database
 
 			const operationFileUrl = await storageProvider.getSignedUrl({ fileId: plan.attachments.operation_gtfs_normalized ?? undefined });
 
@@ -102,7 +102,7 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 			});
 
 			//
-			// 2. Rebuild the source plan's services before merging potentially shared GTFS IDs.
+			// Merge the GTFS tables with the combined database
 
 			try {
 				const planServices = await prepareCalendarServices(importedGtfs, plan);
@@ -112,14 +112,14 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 				Logger.info({ message: `Imported plan ${plan._id} into the combined poster database.` });
 			} finally {
 				//
-				// 3. Cleanup the imported plan's GTFS database
+				// Cleanup the imported plan's GTFS database
 
 				if (importedGtfs !== sqlGtfs) importedGtfs._db.cleanup();
 			}
 		}
 
 		//
-		// E. Export the combined database once
+		// Export the combined database once
 
 		if (!sqlGtfs) throw new Error('No GTFS database was initialized for poster export.');
 
@@ -156,7 +156,7 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 		Logger.info({ message: `Exported files in ${exportTimer.get()} seconds` });
 
 		//
-		// E. Package all exported TXT files into one ZIP archive
+		// Package all exported TXT files into one ZIP archive
 
 		const outputPath = await createHitouchZip(exportConfig);
 
@@ -165,13 +165,13 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 		return exportConfig;
 	} catch (error) {
 		//
-		// 5. Cleanup the context and workdir
+		// Cleanup the context and workdir
 
 		context.workdir.remove();
 		throw error;
 	} finally {
 		//
-		// 6. Cleanup the SQL database
+		// Cleanup the SQL database
 
 		sqlGtfs?._db.cleanup();
 	}

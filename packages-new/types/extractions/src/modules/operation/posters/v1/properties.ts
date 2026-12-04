@@ -1,5 +1,6 @@
 /* * */
 
+import { OperationalDateIntSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
 /* * */
@@ -17,6 +18,8 @@ const PosterPropertiesSchema = z.object({
 	filter_mode: z.enum(['include', 'exclude']).optional(),
 
 	plan_ids: z.array(z.string()),
+
+	start_date: OperationalDateIntSchema,
 
 	stop_ids: z.array(z.string()).optional(),
 

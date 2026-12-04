@@ -13,12 +13,18 @@ import { yieldToEventLoop } from './yield-to-event-loop.js';
 
 /* * */
 
-/** Merge identical trip schedules and rebuild services by year period and day type within one plan. */
-export async function rebuildCalendarServices(tables: OperationPostersV1Tables, dates: ReadonlyMap<OperationalDateInt, GtfsDate>): Promise<CalendarService[]> {
+/**
+ * Merge identical trip schedules and rebuild services by plan and day type.
+ *
+ * @param dates - The dates map.
+ * @param tables - The tables to merge.
+ * @returns The rebuilt services.
+ */
+export async function rebuildCalendarServices(dates: ReadonlyMap<OperationalDateInt, GtfsDate>, tables: OperationPostersV1Tables): Promise<CalendarService[]> {
 	//
 
 	//
-	// A. Prepare shape IDs, service storage and reusable read queries
+	// Prepare shape IDs, service storage and reusable read queries
 
 	const shapeIds = tables.trips.distinct('shape_id').sort();
 	const totalTrips = tables.trips.size;
@@ -35,7 +41,7 @@ export async function rebuildCalendarServices(tables: OperationPostersV1Tables, 
 	let lastProgressAt = Date.now();
 
 	//
-	// B. Track progress and yield while reading trips
+	// Track progress and yield while reading trips
 
 	const logProgress = () => {
 		if (Date.now() - lastProgressAt < 5_000) return;
@@ -50,12 +56,12 @@ export async function rebuildCalendarServices(tables: OperationPostersV1Tables, 
 	};
 
 	//
-	// C. Prepare the transaction that replaces each merged trip group
+	// Prepare the transaction that replaces each merged trip group
 
 	const replaceTrips = createTripReplacer(tables, services);
 
 	//
-	// D. Group each shape's schedules and rebuild its services
+	// Group each shape's schedules and rebuild its services
 
 	Logger.info({ message: `Found ${shapeIds.length} unique shape IDs in trips.` });
 	for (const shapeId of shapeIds) {
