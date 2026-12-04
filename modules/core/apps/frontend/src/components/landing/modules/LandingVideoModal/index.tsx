@@ -1,7 +1,8 @@
 'use client';
 
+import { IconPlayerPauseFilled } from '@tabler/icons-react';
 import { CloseButton, closeModal, openModal, Spacer, Switch, Toolbar, useSessionStorage } from '@tmlmobilidade/ui';
-import { ChangeEvent } from 'react';
+import { ChangeEvent, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
@@ -55,6 +56,9 @@ export function LandingVideoModalContent({ videoId }: LandingVideoModalContentPr
 
 	const { i18n, t } = useTranslation();
 
+	const videoRef = useRef<HTMLVideoElement>(null);
+	const [isPlaying, setIsPlaying] = useState(true);
+
 	const [isSoundEnabled, setIsSoundEnabled] = useSessionStorage({
 		defaultValue: false,
 		key: 'landing-video-modal-sound-enabled',
@@ -67,6 +71,13 @@ export function LandingVideoModalContent({ videoId }: LandingVideoModalContentPr
 
 	//
 	// B. Handle actions
+
+	const handleVideoClick = () => {
+		if (!videoRef.current) return;
+		const isPlaying = videoRef.current.paused;
+		if (isPlaying) videoRef.current.play();
+		else videoRef.current.pause();
+	};
 
 	const handleSoundChange = (event: ChangeEvent<HTMLInputElement>) => {
 		setIsSoundEnabled(event.target.checked);
@@ -84,10 +95,18 @@ export function LandingVideoModalContent({ videoId }: LandingVideoModalContentPr
 			<LandingSection>
 				<div className={styles.container}>
 
+					<div className={styles.pauseIndicator} data-visible={!isPlaying}>
+						<IconPlayerPauseFilled size={100} />
+					</div>
+
 					<video
+						ref={videoRef}
 						className={styles.video}
 						controlsList="nodownload noplaybackrate nofullscreen"
 						muted={!isSoundEnabled}
+						onClick={handleVideoClick}
+						onPause={() => setIsPlaying(false)}
+						onPlay={() => setIsPlaying(true)}
 						preload="metadata"
 						autoPlay
 						controls
