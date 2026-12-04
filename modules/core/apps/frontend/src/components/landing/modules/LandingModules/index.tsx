@@ -113,7 +113,7 @@ export function LandingModules() {
 					description={t('landing:LandingModules.meetings.description')}
 					title={t('landing:LandingModules.meetings.title')}
 				>
-					<Section className={styles.meetingActions} gap="md" padding="none">
+					<Section gap="md" padding="none">
 						<Button
 							href="mailto:info@tmlmobilidade.pt"
 							label={t('landing:LandingModules.meetings.actions.send_email')}

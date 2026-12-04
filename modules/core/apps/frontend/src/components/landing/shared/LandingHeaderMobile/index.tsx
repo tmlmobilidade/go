@@ -32,11 +32,11 @@ export function LandingHeaderMobile({ appearance }: LandingHeaderMobileProps) {
 
 	return (
 		<div className={styles.controls}>
-			<button aria-haspopup="dialog" aria-label={t('landing:shared.LandingHeaderMobile.language')} className={styles.language} onClick={() => setActiveSheet('language')} type="button">
+			<button aria-haspopup="dialog" aria-label={t('landing:LandingHeaderMobile.language')} className={styles.language} onClick={() => setActiveSheet('language')} type="button">
 				<span aria-hidden="true">{locale.data.locale?.toUpperCase()}</span>
 				<IconChevronDown aria-hidden="true" size={16} />
 			</button>
-			<button aria-haspopup="dialog" aria-label={t('landing:shared.LandingHeaderPreferences.title')} className={styles.preferences} onClick={() => setActiveSheet('preferences')} type="button">
+			<button aria-haspopup="dialog" aria-label={t('landing:LandingHeaderPreferences.title')} className={styles.preferences} onClick={() => setActiveSheet('preferences')} type="button">
 				<IconSettings aria-hidden="true" size={22} stroke={1.75} />
 			</button>
 			<LandingHeaderLanguage onClose={() => setActiveSheet(null)} opened={activeSheet === 'language'} />

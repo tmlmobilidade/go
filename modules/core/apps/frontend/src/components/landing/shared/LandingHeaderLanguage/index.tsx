@@ -34,7 +34,12 @@ export function LandingHeaderLanguage({ onClose, opened }: LandingHeaderLanguage
 	// C. Render components
 
 	return (
-		<BottomSheet closeLabel={t('landing:shared.LandingHeaderLanguage.close')} onClose={onClose} opened={opened} title={t('landing:shared.LandingHeaderLanguage.title')}>
+		<BottomSheet
+			closeLabel={t('landing:LandingHeaderLanguage.close')}
+			onClose={onClose}
+			opened={opened}
+			title={t('landing:LandingHeaderLanguage.title')}
+		>
 			<div className={styles.options}>
 				{enabledLocales.map(item => (
 					<button key={item._id} aria-pressed={locale.data.locale === item._id} className={styles.option} lang={item._id} onClick={() => handleSelect(item._id)} type="button">

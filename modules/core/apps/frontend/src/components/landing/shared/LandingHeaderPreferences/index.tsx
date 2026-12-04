@@ -34,21 +34,21 @@ export function LandingHeaderPreferences({ appearance, onClose, opened }: Landin
 	// B. Render components
 
 	return (
-		<BottomSheet closeLabel={t('landing:shared.LandingHeaderPreferences.close')} onClose={onClose} opened={opened} title={t('landing:shared.LandingHeaderPreferences.title')}>
+		<BottomSheet closeLabel={t('landing:LandingHeaderPreferences.close')} onClose={onClose} opened={opened} title={t('landing:LandingHeaderPreferences.title')}>
 			<div className={styles.body}>
 				<fieldset className={styles.fieldset}>
-					<legend>{t('landing:shared.LandingHeaderPreferences.appearance')}</legend>
+					<legend>{t('landing:LandingHeaderPreferences.appearance')}</legend>
 					<div className={styles.modes}>
 						{modes.map(({ icon: Icon, value }) => (
 							<button key={value} aria-pressed={appearance.mode === value} className={styles.mode} onClick={() => appearance.setMode(value)} type="button">
 								<Icon aria-hidden="true" size={22} stroke={1.75} />
-								{t(`landing:shared.LandingHeaderPreferences.modes.${value}`)}
+								{t(`landing:LandingHeaderPreferences.modes.${value}`)}
 							</button>
 						))}
 					</div>
 				</fieldset>
 				<fieldset className={styles.fieldset}>
-					<legend>{t('landing:shared.LandingHeaderPreferences.accent_colour')}</legend>
+					<legend>{t('landing:LandingHeaderPreferences.accent_colour')}</legend>
 					<LandingOverviewTheme activeTheme={appearance.theme} onChange={appearance.setTheme} expanded />
 				</fieldset>
 			</div>

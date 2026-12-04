@@ -56,25 +56,4 @@
 		padding: 0;
 		margin-top: 32px;
 	}
-
-	.meetingActions[data-flex-direction] {
-		flex-direction: row;
-		align-items: stretch;
-		gap: 12px;
-	}
-
-	.meetingActions > button {
-		flex: 1;
-		min-width: 0;
-		min-height: 44px;
-		height: auto;
-		padding: 8px;
-	}
-
-	.meetingActionLabel {
-		font-size: 14px;
-		line-height: 1.25;
-		white-space: normal;
-		text-align: center;
-	}
 }

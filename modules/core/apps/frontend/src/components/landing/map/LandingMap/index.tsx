@@ -15,9 +15,9 @@ import { setVehicleArrowImage, usePrimaryColor, VEHICLE_ARROW_IMAGE } from './ve
 /* * */
 
 const LISBON_METRO_VIEW = {
-	latitude: 38.7,
-	longitude: -9.15,
-	zoom: 10,
+	latitude: 39.673,
+	longitude: -8.560,
+	zoom: 6,
 };
 
 const VEHICLES_LAYER_ID = 'landing-vehicles';
