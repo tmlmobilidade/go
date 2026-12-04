@@ -2,7 +2,7 @@
 
 /* * */
 
-import { useFetchSearch } from 'fumadocs-core/search/client/fetch';
+import { useStaticSearch } from 'fumadocs-core/search/client';
 import { SearchDialog, SearchDialogClose, SearchDialogContent, SearchDialogHeader, SearchDialogIcon, SearchDialogInput, SearchDialogList, SearchDialogOverlay, type SharedProps } from 'fumadocs-ui/components/dialog/search';
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
 
@@ -10,8 +10,8 @@ import { useI18n } from 'fumadocs-ui/contexts/i18n';
 
 export default function DefaultSearchDialog(props: SharedProps) {
 	const { locale } = useI18n();
-	const client = useFetchSearch({
-		api: `${process.env.NEXT_PUBLIC_BASE_PATH}/api/search`,
+	const client = useStaticSearch({
+		from: `${process.env.NEXT_PUBLIC_BASE_PATH}/api/search`,
 		locale,
 	});
 

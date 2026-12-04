@@ -5,6 +5,8 @@ import { createFromSource } from 'fumadocs-core/search/server';
 
 /* * */
 
-export const { GET } = createFromSource(sourceReference, {
+export const revalidate = false;
+
+export const { staticGET: GET } = createFromSource(sourceReference, {
 	language: 'portuguese',
 });
