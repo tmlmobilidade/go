@@ -1,6 +1,7 @@
 'use client';
 
 import { IconApi, IconArrowRight, IconCalendarTime, IconPlugConnected, IconTicket } from '@tabler/icons-react';
+import { PAGE_ROUTES } from '@tmlmobilidade/consts';
 import { Label } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -20,16 +21,36 @@ export function LandingOverviewLinks() {
 		{
 			label: t('landing:LandingOverviewLinks.operators.label'),
 			links: [
-				{ description: t('landing:LandingOverviewLinks.operators.links.gtfs.description'), href: '#modules', icon: IconCalendarTime, title: t('landing:LandingOverviewLinks.operators.links.gtfs.title') },
-				{ description: t('landing:LandingOverviewLinks.operators.links.apex.description'), href: '#modules', icon: IconTicket, title: t('landing:LandingOverviewLinks.operators.links.apex.title') },
+				{
+					description: t('landing:LandingOverviewLinks.operators.links.gtfs.description'),
+					href: `${PAGE_ROUTES.root.BASE}/hub/reference`,
+					icon: IconCalendarTime,
+					title: t('landing:LandingOverviewLinks.operators.links.gtfs.title'),
+				},
+				{
+					description: t('landing:LandingOverviewLinks.operators.links.apex.description'),
+					href: `${PAGE_ROUTES.root.BASE}/hub/reference`,
+					icon: IconTicket,
+					title: t('landing:LandingOverviewLinks.operators.links.apex.title'),
+				},
 			],
 			title: t('landing:LandingOverviewLinks.operators.title'),
 		},
 		{
 			label: t('landing:LandingOverviewLinks.developers.label'),
 			links: [
-				{ description: t('landing:LandingOverviewLinks.developers.links.open_data.description'), href: '#modules', icon: IconApi, title: t('landing:LandingOverviewLinks.developers.links.open_data.title') },
-				{ description: t('landing:LandingOverviewLinks.developers.links.open_services.description'), href: '#modules', icon: IconPlugConnected, title: t('landing:LandingOverviewLinks.developers.links.open_services.title') },
+				{
+					description: t('landing:LandingOverviewLinks.developers.links.open_data.description'),
+					href: `${PAGE_ROUTES.root.BASE}/hub/reference`,
+					icon: IconApi,
+					title: t('landing:LandingOverviewLinks.developers.links.open_data.title'),
+				},
+				{
+					description: t('landing:LandingOverviewLinks.developers.links.open_services.description'),
+					href: `${PAGE_ROUTES.root.BASE}/hub/reference`,
+					icon: IconPlugConnected,
+					title: t('landing:LandingOverviewLinks.developers.links.open_services.title'),
+				},
 			],
 			title: t('landing:LandingOverviewLinks.developers.title'),
 		},
@@ -46,7 +67,7 @@ export function LandingOverviewLinks() {
 			</div>
 			<div className={styles.links}>
 				{group.links.map(({ description, href, icon: Icon, title }) => (
-					<a key={title} className={styles.link} href={href}>
+					<a key={title} className={styles.link} href={href} target="_blank">
 						<span className={styles.iconChip}>
 							<Icon size={22} stroke={1.75} />
 						</span>

@@ -5,7 +5,7 @@
 			"github": "GitHub",
 			"infrastructure": "Infrastructure",
 			"roadmap": "Roadmap",
-			"status": "Status"
+			"uptime": "Uptime"
 		}
 	},
 	"LandingHeader": {
@@ -64,7 +64,6 @@
 		},
 		"meetings": {
 			"actions": {
-				"schedule_meeting": "Schedule a meeting",
 				"send_email": "Send email"
 			},
 			"description": "In person or on Teams, we're available to talk about what you need.",

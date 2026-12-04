@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Section } from '@tmlmobilidade/ui';
+import { Button, IdTag, Section } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
@@ -114,8 +114,11 @@ export function LandingModules() {
 					title={t('landing:LandingModules.meetings.title')}
 				>
 					<Section className={styles.meetingActions} gap="md" padding="none">
-						<Button classNames={{ label: styles.meetingActionLabel }} label={t('landing:LandingModules.meetings.actions.send_email')} />
-						<Button classNames={{ label: styles.meetingActionLabel }} label={t('landing:LandingModules.meetings.actions.schedule_meeting')} />
+						<Button
+							href="mailto:info@tmlmobilidade.pt"
+							label={t('landing:LandingModules.meetings.actions.send_email')}
+						/>
+						<IdTag id="info@tmlmobilidade.pt" copyOnClick />
 					</Section>
 				</LandingInfoBlock>
 			</div>

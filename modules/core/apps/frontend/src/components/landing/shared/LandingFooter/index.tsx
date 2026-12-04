@@ -19,11 +19,11 @@ export function LandingFooter() {
 	const { t } = useTranslation();
 
 	const footerLinks = [
-		{ href: `${PAGE_ROUTES.root.BASE}/hub/reference`, label: t('landing:shared.LandingFooter.links.documentation') },
-		{ href: '#', label: t('landing:LandingFooter.links.github') },
-		{ href: '#', label: t('landing:LandingFooter.links.status') },
-		{ href: '#', label: t('landing:LandingFooter.links.roadmap') },
-		{ href: '#', label: t('landing:LandingFooter.links.infrastructure') },
+		{ href: `${PAGE_ROUTES.root.BASE}/hub/reference`, label: t('landing:LandingFooter.links.documentation') },
+		{ href: 'https://github.com/tmlmobilidade/go', label: t('landing:LandingFooter.links.github') },
+		{ href: 'https://uptime.go.tmlmobilidade.pt', label: t('landing:LandingFooter.links.uptime') },
+		{ href: 'https://github.com/orgs/tmlmobilidade/projects/3/views/12', label: t('landing:LandingFooter.links.roadmap') },
+		{ href: 'https://github.com/tmlmobilidade/go-infra', label: t('landing:LandingFooter.links.infrastructure') },
 	];
 
 	//
@@ -39,9 +39,8 @@ export function LandingFooter() {
 					/>
 					<div className={styles.links}>
 						{footerLinks.map(({ href, label }) => (
-							<a key={label} className={styles.link} href={href}>{label}</a>
+							<a key={label} className={styles.link} href={href} target="_blank">{label}</a>
 						))}
-						<a className={`${styles.link} ${styles.mobileLogin}`} href={PAGE_ROUTES.core.LOGIN_LIST}>{t('landing:shared.LandingFooter.login')}</a>
 					</div>
 				</footer>
 			</Section>
