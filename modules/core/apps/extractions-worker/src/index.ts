@@ -17,9 +17,6 @@ import { VERSIONS_MAP } from './versions.js';
 
 /* * */
 
-//
-// Initialize Sentry
-
 async function main() {
 	//
 

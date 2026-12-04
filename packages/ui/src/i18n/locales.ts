@@ -49,8 +49,9 @@ export function getMatchingLocale(localeCode: string) {
 }
 
 export function getBrowserLocale() {
+	// Skip if not in browser
 	if (typeof window === 'undefined') return DEFAULT_LOCALE_CODE;
-
+	// Get browser locales
 	const browserLocales = navigator.languages ? navigator.languages : [navigator.language];
 	for (const browserLocale of browserLocales) {
 		const matchingBrowserLocale = getMatchingLocale(browserLocale.split('-')[0]);
