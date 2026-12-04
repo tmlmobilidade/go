@@ -3,6 +3,7 @@
 import { sourceReference } from '@/lib/source';
 // import { getGithubLastEdit } from 'fumadocs-core/content/github';
 import { getMDXComponents } from '@/mdx-components';
+import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/page';
 import { notFound } from 'next/navigation';
 
@@ -74,7 +75,10 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
 				<DocsDescription className="text-md mb-4">{page.data.description}</DocsDescription>
 			</div>
 			<DocsBody>
-				<MDX components={getMDXComponents()} />
+				<MDX components={getMDXComponents({
+					a: createRelativeLink(sourceReference, page),
+				})}
+				/>
 			</DocsBody>
 		</DocsPage>
 	);

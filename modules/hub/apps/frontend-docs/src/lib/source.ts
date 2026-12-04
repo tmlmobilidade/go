@@ -1,9 +1,37 @@
 /* * */
 
 import { type InferPageType, loader } from 'fumadocs-core/source';
-import { toFumadocsSource } from 'fumadocs-mdx/runtime/server';
+import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
+import { defineCollections, defineDocs } from 'fumadocs-mdx/macro';
+import { z } from 'zod';
 
-const { lab, reference } = await import('../../.source/server');
+/* * */
+
+const reference = defineDocs({
+	dir: 'docs/reference',
+	docs: {
+		postprocess: {
+			includeProcessedMarkdown: true,
+		},
+		schema: pageSchema,
+	},
+	meta: {
+		schema: metaSchema,
+	},
+});
+
+const lab = defineCollections({
+	async: true,
+	dir: 'docs/lab',
+	schema: pageSchema.extend({
+		author: z.string(),
+		cover: z.string(),
+		date: z.iso.date().or(z.date()),
+		published: z.boolean().default(false),
+		tags: z.array(z.string()),
+	}),
+	type: 'doc',
+});
 
 /* * */
 
@@ -14,7 +42,7 @@ export const sourceReference = loader({
 
 export const sourceLab = loader({
 	baseUrl: '/lab',
-	source: toFumadocsSource(lab, []),
+	source: lab.toFumadocsSource(),
 });
 
 /* * */

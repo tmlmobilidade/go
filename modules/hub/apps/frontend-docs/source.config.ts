@@ -1,32 +1,14 @@
 /* * */
 
-import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
-import { defineCollections, defineConfig, defineDocs } from 'fumadocs-mdx/config';
+import { defineConfig } from 'fumadocs-mdx/config';
 import { type ElementContent } from 'hast';
 import path from 'node:path';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 import { type ShikiTransformer } from 'shiki';
 import { visit } from 'unist-util-visit';
-import { z } from 'zod';
 
 import { remarkObsidianImages } from './src/lib/remark-obsidian-images';
-
-// You can customise Zod schemas for frontmatter and `meta.json` here
-// see https://fumadocs.dev/docs/mdx/collections
-
-export const reference = defineDocs({
-	dir: 'docs/reference',
-	docs: {
-		postprocess: {
-			includeProcessedMarkdown: true,
-		},
-		schema: pageSchema,
-	},
-	meta: {
-		schema: metaSchema,
-	},
-});
 
 /** Doc roots: [dir under docs, URL path prefix] — wikilinks under each dir become /{urlPrefix}/... */
 const DOC_ROOTS: [string, string][] = [
@@ -75,19 +57,6 @@ export default defineConfig({
 			],
 		};
 	},
-});
-
-export const lab = defineCollections({
-	async: true,
-	dir: 'docs/lab',
-	schema: pageSchema.extend({
-		author: z.string(),
-		cover: z.string(),
-		date: z.iso.date().or(z.date()),
-		published: z.boolean().default(false),
-		tags: z.array(z.string()),
-	}),
-	type: 'doc',
 });
 
 function transformerEscape(): ShikiTransformer {

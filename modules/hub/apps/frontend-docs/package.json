@@ -13,8 +13,7 @@
 		"edit": "npx --yes @fumadocs-editor/studio --root ./docs",
 		"lint": "eslint ./src && tsc --noEmit",
 		"lint:fix": "eslint --fix ./src",
-		"postinstall": "fumadocs-mdx",
-		"types:check": "fumadocs-mdx && next typegen && tsc --noEmit"
+		"types:check": "next typegen && tsc --noEmit"
 	},
 	"dependencies": {
 		"@radix-ui/react-collapsible": "1.2.1",
