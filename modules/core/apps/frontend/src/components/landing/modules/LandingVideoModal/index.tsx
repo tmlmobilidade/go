@@ -87,6 +87,10 @@ export function LandingVideoModalContent({ videoId }: LandingVideoModalContentPr
 		setIsSubtitlesEnabled(event.target.checked);
 	};
 
+	const handleVideoEnded = () => {
+		setTimeout(closeLandingVideoModal, 2_000);
+	};
+
 	//
 	// C. Render components
 
@@ -105,6 +109,7 @@ export function LandingVideoModalContent({ videoId }: LandingVideoModalContentPr
 						controlsList="nodownload noplaybackrate nofullscreen"
 						muted={!isSoundEnabled}
 						onClick={handleVideoClick}
+						onEnded={handleVideoEnded}
 						onPause={() => setIsPlaying(false)}
 						onPlay={() => setIsPlaying(true)}
 						preload="metadata"
