@@ -1,7 +1,7 @@
 'use client';
 
 import { IconPlayerPauseFilled } from '@tabler/icons-react';
-import { CloseButton, closeModal, openModal, Spacer, Switch, Toolbar, useSessionStorage } from '@tmlmobilidade/ui';
+import { CloseButton, closeModal, openModal, Section, Spacer, Switch, Toolbar, useSessionStorage } from '@tmlmobilidade/ui';
 import { ChangeEvent, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -96,8 +96,6 @@ export function LandingVideoModalContent({ videoId }: LandingVideoModalContentPr
 	// C. Render components
 
 	return (
-		<div className={styles.overlay}>
-			<LandingSection>
 				<div className={styles.container}>
 
 					<div className={styles.pauseIndicator} data-visible={!isPlaying}>
@@ -165,7 +163,5 @@ export function LandingVideoModalContent({ videoId }: LandingVideoModalContentPr
 					</Toolbar>
 
 				</div>
-			</LandingSection>
-		</div>
 	);
 }
