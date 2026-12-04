@@ -1,4 +1,8 @@
 {
+	"LocationsSelect": {
+		"no_results": "No se han encontrado lugares",
+		"placeholder": "Buscar o explorar lugares"
+	},
 	"banner": {
 		"dismiss": "Cerrar aviso",
 		"dismiss_error": "No se ha podido descartar el aviso. Inténtalo de nuevo.",
@@ -15,6 +19,39 @@
 		"UpdateButton": {
 			"label": "Guardar"
 		}
+	},
+	"calendar": {
+		"affectedDays": "{count, plural, one {día afectado} other {días afectados}}",
+		"agencies": "Operadores",
+		"agency": "Operador",
+		"copyAffectedDays": "Copiar número de días afectados",
+		"copyDays": "Copiar número de días",
+		"daysCopied": "Número de días copiado",
+		"month": "Mes",
+		"more": "+{count} eventos",
+		"next": "Siguiente",
+		"nextDecade": "Década siguiente",
+		"nextMonth": "Mes siguiente",
+		"nextYear": "Año siguiente",
+		"noTimepoints": "Sin horarios",
+		"previous": "Anterior",
+		"previousDecade": "Década anterior",
+		"previousMonth": "Mes anterior",
+		"previousYear": "Año anterior",
+		"selectMonth": "Seleccionar mes",
+		"selectYear": "Seleccionar año",
+		"switchToMonthView": "Cambiar a vista mensual",
+		"switchToYearView": "Cambiar a vista anual",
+		"today": "Hoy",
+		"types": {
+			"annotation": "Anotaciones",
+			"event": "Eventos",
+			"holiday": "Festivos",
+			"period": "Períodos",
+			"rule-impact": "Días afectados"
+		},
+		"viewSelectLabel": "Vista del calendario",
+		"year": "Año"
 	},
 	"changelog": {
 		"back": "Todas las novedades",
@@ -55,6 +92,11 @@
 		"title": "Novedades en GO",
 		"unread": "Actualización sin leer",
 		"unread_count": "Actualizaciones sin leer"
+	},
+	"common": {
+		"WeekdaySelector": {
+			"sundayAndHolidays": "{day} y festivos"
+		}
 	},
 	"files": {
 		"FileItem": {
@@ -191,7 +233,7 @@
 	"tags": {
 		"IdTag": {
 			"copied": "¡Copiado!",
-			"copy": "Haga clic para copiar el ID"
+			"copy": "Haga clic para copiar"
 		},
 		"SeverityTag": {
 			"error": {
@@ -216,47 +258,5 @@
 		"Topbar": {
 			"show_sidebar_aria": "Mostrar barra lateral"
 		}
-	},
-	"calendar": {
-		"month": "Mes",
-		"year": "Año",
-		"today": "Hoy",
-		"previous": "Anterior",
-		"next": "Siguiente",
-		"selectMonth": "Seleccionar mes",
-		"selectYear": "Seleccionar año",
-		"switchToMonthView": "Cambiar a vista mensual",
-		"switchToYearView": "Cambiar a vista anual",
-		"viewSelectLabel": "Vista del calendario",
-		"more": "+{count} eventos",
-		"agency": "Operador",
-		"agencies": "Operadores",
-		"types": {
-			"annotation": "Anotaciones",
-			"event": "Eventos",
-			"holiday": "Festivos",
-			"period": "Períodos",
-			"rule-impact": "Días afectados"
-		},
-		"nextMonth": "Mes siguiente",
-		"previousMonth": "Mes anterior",
-		"nextYear": "Año siguiente",
-		"previousYear": "Año anterior",
-		"nextDecade": "Década siguiente",
-		"previousDecade": "Década anterior",
-		"daysCopied": "Número de días copiado",
-		"copyDays": "Copiar número de días",
-		"copyAffectedDays": "Copiar número de días afectados",
-		"affectedDays": "{count, plural, one {día afectado} other {días afectados}}",
-		"noTimepoints": "Sin horarios"
-	},
-	"common": {
-		"WeekdaySelector": {
-			"sundayAndHolidays": "{day} y festivos"
-		}
-	},
-	"LocationsSelect": {
-		"no_results": "No se han encontrado lugares",
-		"placeholder": "Buscar o explorar lugares"
 	}
 }
