@@ -1,11 +1,13 @@
 /* * */
 
 import { type MongoClient, MongoDatabaseClient } from '@tmlmobilidade/go-clients-mongo';
+import { type PtCimtsAgencyId, type RawVehicleEventPtCimtsV1 } from '@tmlmobilidade/go-types-vehicle-events';
 import { asyncSingletonProxy } from '@tmlmobilidade/go-utils-exec';
 
 import { ApexDatabase } from './databases/apex.js';
 import { CoreManagementCopyDatabase } from './databases/core-management.js';
 import { VehicleEventsDatabase } from './databases/vehicle-events.js';
+import { type MongoInterfaceTemplate } from './interface.template.js';
 
 /* * */
 
@@ -43,3 +45,10 @@ class RawDBClass {
 /* * */
 
 export const rawDb = asyncSingletonProxy(RawDBClass);
+
+export const ptCimtsVehicleEventCollections = {
+	HTOAW: rawDb.vehicleEvents.ptCimtsHtoaw,
+	PR6AC: rawDb.vehicleEvents.ptCimtsPr6ac,
+	PS9A5: rawDb.vehicleEvents.ptCimtsPs9a5,
+	REIHT: rawDb.vehicleEvents.ptCimtsReiht,
+} satisfies Record<PtCimtsAgencyId, MongoInterfaceTemplate<RawVehicleEventPtCimtsV1, RawVehicleEventPtCimtsV1>>;
