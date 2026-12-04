@@ -25,11 +25,11 @@
 		"@tmlmobilidade/go-utils-telemetry": "*",
 		"@tmlmobilidade/strings": "*",
 		"adm-zip": "0.6.1",
-		"papaparse": "5.7.0"
+		"papaparse": "5.7.1"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
-		"@types/node": "26.6.5",
+		"@types/node": "26.6.11",
 		"@types/papaparse": "5.5.2",
 		"resolve-tspaths": "0.8.23",
 		"tsx": "4.23.15",

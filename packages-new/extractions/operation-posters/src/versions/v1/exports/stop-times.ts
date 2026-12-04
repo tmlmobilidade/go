@@ -12,17 +12,17 @@ export async function exportStopTimesFile(context: OperationPostersV1Context, sq
 	//
 
 	//
-	// A. Export stop times for the same selected routes as trips.txt.
+	// Export stop times for the same selected routes as trips.txt.
 	// Use the final trip IDs from calendar processing.
 	// Pattern annotations belong to shapesExt.txt.
 
 	//
-	// B. Prepare the stop times filter
+	// Prepare the stop times filter
 
 	let exportedRows = 0;
 
 	//
-	// C. Export the stop times
+	// Export the stop times
 
 	for (const stopTimeData of sqlTables.stop_times.all(`ORDER BY trip_id ASC, CAST(stop_sequence AS INTEGER) ASC`, [])) {
 		const data = StopTimesSchema.parse({
@@ -42,7 +42,7 @@ export async function exportStopTimesFile(context: OperationPostersV1Context, sq
 	}
 
 	//
-	// D. Flush the stop times file
+	// Flush the stop times file
 
 	await context.writers.stop_times.flush();
 

@@ -18,7 +18,7 @@ export function buildDatesMap(dateRange: { end: OperationalDateInt, start: Opera
 	//
 
 	//
-	// A. Collect holiday names by operating date
+	// Collect holiday names by operating date
 
 	const holidayByDate = new Map<OperationalDateInt, string[]>();
 
@@ -31,7 +31,7 @@ export function buildDatesMap(dateRange: { end: OperationalDateInt, start: Opera
 	}
 
 	//
-	// B. Classify dates as weekdays, Saturdays or Sundays and holidays
+	// Classify dates as weekdays, Saturdays or Sundays and holidays
 
 	const datesMap = new Map<OperationalDateInt, GtfsDate>();
 
@@ -56,7 +56,7 @@ export function buildDatesMap(dateRange: { end: OperationalDateInt, start: Opera
 	}
 
 	//
-	// C. Return the dates map
+	// Return the dates map
 
 	return datesMap;
 }

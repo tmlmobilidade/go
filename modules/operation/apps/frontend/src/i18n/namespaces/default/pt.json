@@ -119,7 +119,7 @@
 			},
 			"PlansListHeaderMenu": {
 				"extract": "Exportar",
-				"extractPDFs": "Exportar PDFs"
+				"extractPDFs": "Exportar horários PDF"
 			}
 		}
 	},
@@ -138,12 +138,14 @@
 			"contentModeLabel": "Conteúdo a exportar",
 			"contentModeStops": "Paragens",
 			"filterModeExclude": "Todas exceto selecionadas",
-			"filterModeInclude": "Apenas selecionadas",
+			"filterModeInclude": "Apenas as selecionadas",
+			"startDateDescription": "Selecione a data a partir da qual os horários são válidos.",
+			"startDateLabel": "Data de início de validade",
 			"stop_filter_label": "Filtro de paragens"
 		},
 		"PlanPostersExtractHeader": {
-			"exportButtonLabel": "Gerar PDFs",
-			"title": "Gerar PDFs"
+			"exportButtonLabel": "Gerar",
+			"title": "Gerar horários"
 		},
 		"agenciesDescription": "Selecione os operadores e escolha um plano por operador.",
 		"agenciesLabel": "Selecionar operadores",

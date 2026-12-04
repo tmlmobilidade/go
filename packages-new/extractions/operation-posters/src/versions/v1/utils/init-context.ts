@@ -14,7 +14,7 @@ export function initContext(runId: string, workdirPath: string): OperationPoster
 	//
 
 	//
-	// A. Setup the working directory
+	// Setup the working directory
 
 	fs.mkdirSync(workdirPath, { recursive: true });
 	const workdir: OperationPostersV1Context['workdir'] = {
@@ -23,11 +23,11 @@ export function initContext(runId: string, workdirPath: string): OperationPoster
 	};
 
 	//
-	// B. Define the CSV batch writer factory
+	// Define the CSV batch writer factory
 
 	function createWriter<T extends object>(filename: string, options: PosterWriterOptions<T> = {}): BatchWriter<T> {
 		//
-		// 1. Prepare the output path and default CSV settings
+		// Prepare the output path and default CSV settings
 
 		const filePath = path.join(workdir.path, filename);
 		const newline = options.newline ?? '\n';
@@ -35,7 +35,7 @@ export function initContext(runId: string, workdirPath: string): OperationPoster
 			batch_size: options.batch_size ?? 100_000,
 			insertFn: async (data) => {
 				//
-				// 2. Serialize and append the batch with a header only on the first write
+				// Serialize and append the batch with a header only on the first write
 
 				const fileAlreadyExists = fs.existsSync(filePath);
 				const csvData = Papa.unparse(options.fields ? { data, fields: options.fields } : data, {
@@ -53,14 +53,14 @@ export function initContext(runId: string, workdirPath: string): OperationPoster
 	}
 
 	//
-	// C. Define the extension files' column order
+	// Define the extension files' column order
 
 	const calendarAssignmentsFields = ['day_type_id', 'service_id'] as const;
 	const dayTypesFields = ['day_type_id', 'name', 'sequence_number', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'] as const;
 	const stopsToCanvasFields = ['stop_id', 'canvas_profile', 'direction_id'] as const;
 
 	//
-	// D. Configure file writers, batch sizes and CSV formats
+	// Configure file writers, batch sizes and CSV formats
 
 	const writers: OperationPostersV1Context['writers'] = {
 		agency: createWriter('agency.txt', {
@@ -102,7 +102,7 @@ export function initContext(runId: string, workdirPath: string): OperationPoster
 	};
 
 	//
-	// E. Return the export context
+	// Return the export context
 
 	return { run_id: runId, workdir, writers };
 }

@@ -1,0 +1,1034 @@
+{
+	"agencies_max_entries": {
+		"description": "agency.txt exceeds the maximum of {maximum} entries.",
+		"message": "agency.txt contains {count} entries. The maximum is {maximum}."
+	},
+	"agency_email_exists": {
+		"description": "The required agency_email is missing.",
+		"message": "The required agency_email field is missing or blank."
+	},
+	"agency_email_valid": {
+		"description": "The agency_email field contains an invalid email address.",
+		"message": "Invalid email address “{value}”."
+	},
+	"agency_fare_url_exists": {
+		"description": "The required agency_fare_url is missing.",
+		"message": "The required agency_fare_url field is missing or blank."
+	},
+	"agency_fare_url_valid": {
+		"description": "The agency_fare_url field contains an invalid HTTP or HTTPS URL.",
+		"message": "Invalid agency_fare_url value “{value}”."
+	},
+	"agency_file_exists": {
+		"description": "The validation settings determine whether agency.txt must be present.",
+		"message": "The presence of agency.txt does not match the validation settings."
+	},
+	"agency_id_exists": {
+		"description": "The required agency_id is missing.",
+		"message": "The required agency_id field is missing or blank."
+	},
+	"agency_id_matched_with_agency_name": {
+		"description": "An agency ID and name pair is outside the configured pairs.",
+		"message": "Agency ID “{id}” has an unexpected name “{name}”."
+	},
+	"agency_id_unique": {
+		"description": "The agency_id field contains duplicate values.",
+		"message": "The agency_id value “{value}” is used on multiple rows."
+	},
+	"agency_id_valid": {
+		"description": "The agency_id field contains a value outside the configured options.",
+		"message": "Invalid agency_id value “{value}”."
+	},
+	"agency_lang_exists": {
+		"description": "The required agency_lang is missing.",
+		"message": "The required agency_lang field is missing or blank."
+	},
+	"agency_lang_valid": {
+		"description": "The agency_lang field contains an invalid BCP 47 language tag.",
+		"message": "Invalid agency_lang value “{value}”."
+	},
+	"agency_name_exists": {
+		"description": "The required agency_name is missing.",
+		"message": "The required agency_name field is missing or blank."
+	},
+	"agency_name_valid": {
+		"description": "The agency_name field does not match the configured name.",
+		"message": "Invalid agency_name value “{value}”."
+	},
+	"agency_phone_exists": {
+		"description": "The required agency_phone is missing.",
+		"message": "The required agency_phone field is missing or blank."
+	},
+	"agency_phone_valid": {
+		"description": "The agency_phone field contains an invalid phone number.",
+		"message": "Invalid agency_phone value “{value}”."
+	},
+	"agency_timezone_exists": {
+		"description": "The required agency_timezone is missing.",
+		"message": "The required agency_timezone field is missing or blank."
+	},
+	"agency_timezone_same_all_entries": {
+		"description": "All agencies in the feed must use the same timezone.",
+		"message": "All agencies in the feed must use the same timezone."
+	},
+	"agency_timezone_valid": {
+		"description": "Agency timezones must be valid IANA timezone names.",
+		"message": "Invalid IANA timezone “{value}”."
+	},
+	"agency_url_exists": {
+		"description": "The required agency_url is missing.",
+		"message": "The required agency_url field is missing or blank."
+	},
+	"agency_url_valid": {
+		"description": "The agency_url field contains an invalid HTTP or HTTPS URL.",
+		"message": "Invalid agency_url value “{value}”."
+	},
+	"calendar_dates_date_exists": {
+		"description": "The required date is missing.",
+		"message": "The required date field is missing or blank."
+	},
+	"calendar_dates_date_unique_per_service_id": {
+		"description": "The date must be unique within each service_id.",
+		"message": "The date “{date}” occurs multiple times for service_id “{service_id}”."
+	},
+	"calendar_dates_date_valid": {
+		"description": "The date field must be a real calendar date in YYYYMMDD format. If the validation settings forbid this field, it must be empty.",
+		"message": "The date value “{value}” is not allowed."
+	},
+	"calendar_dates_day_type_exists": {
+		"description": "The validation settings determine whether the day_type field is required or must be empty.",
+		"message": "The day_type field is missing, blank, or filled in when it must be empty."
+	},
+	"calendar_dates_day_type_valid": {
+		"description": "The day_type field must be one of 1, 2, 3 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The day_type value “{value}” is not allowed."
+	},
+	"calendar_dates_exception_type_exists": {
+		"description": "The required exception_type is missing.",
+		"message": "The required exception_type field is missing or blank."
+	},
+	"calendar_dates_exception_type_valid": {
+		"description": "The exception_type field must be one of 1, 2 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The exception_type value “{value}” is not allowed."
+	},
+	"calendar_dates_file_exists": {
+		"description": "The validation settings determine whether calendar_dates.txt must be present.",
+		"message": "The presence of calendar_dates.txt does not match the validation settings."
+	},
+	"calendar_dates_period_exists": {
+		"description": "The validation settings determine whether the period field is required or must be empty.",
+		"message": "The period field is missing, blank, or filled in when it must be empty."
+	},
+	"calendar_dates_period_valid": {
+		"description": "The period field must use a value permitted by the validation settings.",
+		"message": "The period value “{value}” is not allowed."
+	},
+	"calendar_dates_service_id_exists": {
+		"description": "The required service_id is missing.",
+		"message": "The required service_id field is missing or blank."
+	},
+	"calendar_end_date_exists": {
+		"description": "The required end_date is missing.",
+		"message": "The required end_date field is missing or blank."
+	},
+	"calendar_end_date_valid": {
+		"description": "The end_date field must be a real calendar date in YYYYMMDD format. If the validation settings forbid this field, it must be empty.",
+		"message": "The end_date value “{value}” is not allowed."
+	},
+	"calendar_file_exists": {
+		"description": "The validation settings determine whether calendar.txt must be present.",
+		"message": "The presence of calendar.txt does not match the validation settings."
+	},
+	"calendar_friday_exists": {
+		"description": "The required friday is missing.",
+		"message": "The required friday field is missing or blank."
+	},
+	"calendar_friday_valid": {
+		"description": "The friday field must be one of 0, 1 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The friday value “{value}” is not allowed."
+	},
+	"calendar_monday_exists": {
+		"description": "The required monday is missing.",
+		"message": "The required monday field is missing or blank."
+	},
+	"calendar_monday_valid": {
+		"description": "The monday field must be one of 0, 1 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The monday value “{value}” is not allowed."
+	},
+	"calendar_saturday_exists": {
+		"description": "The required saturday is missing.",
+		"message": "The required saturday field is missing or blank."
+	},
+	"calendar_saturday_valid": {
+		"description": "The saturday field must be one of 0, 1 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The saturday value “{value}” is not allowed."
+	},
+	"calendar_service_id_exists": {
+		"description": "The required service_id is missing.",
+		"message": "The required service_id field is missing or blank."
+	},
+	"calendar_service_id_unique": {
+		"description": "The service_id field contains duplicate values.",
+		"message": "The service_id value “{value}” is used on multiple rows."
+	},
+	"calendar_start_date_before_end_date": {
+		"description": "The start_date must be on or before the end_date.",
+		"message": "The start_date “{start}” is after the end_date “{end}”."
+	},
+	"calendar_start_date_exists": {
+		"description": "The required start_date is missing.",
+		"message": "The required start_date field is missing or blank."
+	},
+	"calendar_start_date_valid": {
+		"description": "The start_date field must be a real calendar date in YYYYMMDD format. If the validation settings forbid this field, it must be empty.",
+		"message": "The start_date value “{value}” is not allowed."
+	},
+	"calendar_sunday_exists": {
+		"description": "The required sunday is missing.",
+		"message": "The required sunday field is missing or blank."
+	},
+	"calendar_sunday_valid": {
+		"description": "The sunday field must be one of 0, 1 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The sunday value “{value}” is not allowed."
+	},
+	"calendar_thursday_exists": {
+		"description": "The required thursday is missing.",
+		"message": "The required thursday field is missing or blank."
+	},
+	"calendar_thursday_valid": {
+		"description": "The thursday field must be one of 0, 1 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The thursday value “{value}” is not allowed."
+	},
+	"calendar_tuesday_exists": {
+		"description": "The required tuesday is missing.",
+		"message": "The required tuesday field is missing or blank."
+	},
+	"calendar_tuesday_valid": {
+		"description": "The tuesday field must be one of 0, 1 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The tuesday value “{value}” is not allowed."
+	},
+	"calendar_wednesday_exists": {
+		"description": "The required wednesday is missing.",
+		"message": "The required wednesday field is missing or blank."
+	},
+	"calendar_wednesday_valid": {
+		"description": "The wednesday field must be one of 0, 1 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The wednesday value “{value}” is not allowed."
+	},
+	"fare_attributes_agency_id_exists": {
+		"description": "The validation settings determine whether the agency_id field is required or must be empty.",
+		"message": "The agency_id field is missing, blank, or filled in when it must be empty."
+	},
+	"fare_attributes_agency_id_foreign_key_exists": {
+		"description": "The agency_id references a missing agency.agency_id value.",
+		"message": "Unknown agency_id “{value}” in agency.txt."
+	},
+	"fare_attributes_currency_type_exists": {
+		"description": "The validation settings determine whether the currency_type field is required or must be empty.",
+		"message": "The currency_type field is missing, blank, or filled in when it must be empty."
+	},
+	"fare_attributes_currency_type_valid": {
+		"description": "The currency_type field must be an ISO 4217 currency code. If the validation settings forbid this field, it must be empty.",
+		"message": "The currency_type value “{value}” is not allowed."
+	},
+	"fare_attributes_fare_id_exists": {
+		"description": "The validation settings determine whether the fare_id field is required or must be empty.",
+		"message": "The fare_id field is missing, blank, or filled in when it must be empty."
+	},
+	"fare_attributes_fare_id_unique": {
+		"description": "The fare_id field contains duplicate values.",
+		"message": "The fare_id value “{value}” is used on multiple rows."
+	},
+	"fare_attributes_file_exists": {
+		"description": "The validation settings determine whether fare_attributes.txt must be present.",
+		"message": "The presence of fare_attributes.txt does not match the validation settings."
+	},
+	"fare_attributes_payment_method_exists": {
+		"description": "The validation settings determine whether the payment_method field is required or must be empty.",
+		"message": "The payment_method field is missing, blank, or filled in when it must be empty."
+	},
+	"fare_attributes_payment_method_valid": {
+		"description": "The payment_method field must be one of 0, 1 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The payment_method value “{value}” is not allowed."
+	},
+	"fare_attributes_price_exists": {
+		"description": "The validation settings determine whether the price field is required or must be empty.",
+		"message": "The price field is missing, blank, or filled in when it must be empty."
+	},
+	"fare_attributes_price_valid": {
+		"description": "The price field must be a finite non-negative fare price. If the validation settings forbid this field, it must be empty.",
+		"message": "The price value “{value}” is not allowed."
+	},
+	"fare_attributes_transfer_duration_exists": {
+		"description": "The validation settings determine whether the transfer_duration field is required or must be empty.",
+		"message": "The transfer_duration field is missing, blank, or filled in when it must be empty."
+	},
+	"fare_attributes_transfer_duration_valid": {
+		"description": "The transfer_duration field must be a non-negative base-ten integer. If the validation settings forbid this field, it must be empty.",
+		"message": "The transfer_duration value “{value}” is not allowed."
+	},
+	"fare_attributes_transfers_exists": {
+		"description": "The transfers column is required unless the validation settings forbid its values.",
+		"message": "The transfers column is missing, or it contains a value when it must be empty."
+	},
+	"fare_attributes_transfers_valid": {
+		"description": "The transfers field must be one of 0, 1, 2 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The transfers value “{value}” is not allowed."
+	},
+	"fare_rules_contains_id_exists": {
+		"description": "The validation settings determine whether the contains_id field is required or must be empty.",
+		"message": "The contains_id field is missing, blank, or filled in when it must be empty."
+	},
+	"fare_rules_contains_id_foreign_key_exists": {
+		"description": "The contains_id references a missing stops.zone_id value.",
+		"message": "Unknown zone_id “{value}” in stops.txt."
+	},
+	"fare_rules_destination_id_exists": {
+		"description": "The validation settings determine whether the destination_id field is required or must be empty.",
+		"message": "The destination_id field is missing, blank, or filled in when it must be empty."
+	},
+	"fare_rules_destination_id_foreign_key_exists": {
+		"description": "The destination_id references a missing stops.zone_id value.",
+		"message": "Unknown zone_id “{value}” in stops.txt."
+	},
+	"fare_rules_fare_id_exists": {
+		"description": "The validation settings determine whether the fare_id field is required or must be empty.",
+		"message": "The fare_id field is missing, blank, or filled in when it must be empty."
+	},
+	"fare_rules_fare_id_foreign_key_exists": {
+		"description": "The fare_id references a missing fare_attributes.fare_id value.",
+		"message": "Unknown fare_id “{value}” in fare_attributes.txt."
+	},
+	"fare_rules_file_exists": {
+		"description": "The validation settings determine whether fare_rules.txt must be present.",
+		"message": "The presence of fare_rules.txt does not match the validation settings."
+	},
+	"fare_rules_origin_id_exists": {
+		"description": "The validation settings determine whether the origin_id field is required or must be empty.",
+		"message": "The origin_id field is missing, blank, or filled in when it must be empty."
+	},
+	"fare_rules_origin_id_foreign_key_exists": {
+		"description": "The origin_id references a missing stops.zone_id value.",
+		"message": "Unknown zone_id “{value}” in stops.txt."
+	},
+	"fare_rules_route_id_exists": {
+		"description": "The validation settings determine whether the route_id field is required or must be empty.",
+		"message": "The route_id field is missing, blank, or filled in when it must be empty."
+	},
+	"fare_rules_route_id_foreign_key_exists": {
+		"description": "The route_id references a missing routes.route_id value.",
+		"message": "Unknown route_id “{value}” in routes.txt."
+	},
+	"feed_info_default_lang_exists": {
+		"description": "The validation settings determine whether the default_lang field is required or must be empty.",
+		"message": "The default_lang field is missing, blank, or filled in when it must be empty."
+	},
+	"feed_info_default_lang_valid": {
+		"description": "The default_lang field must be a valid BCP 47 language tag. If the validation settings forbid this field, it must be empty.",
+		"message": "The default_lang value “{value}” is not allowed."
+	},
+	"feed_info_feed_contact_email_exists": {
+		"description": "The validation settings determine whether the feed_contact_email field is required or must be empty.",
+		"message": "The feed_contact_email field is missing, blank, or filled in when it must be empty."
+	},
+	"feed_info_feed_contact_email_valid": {
+		"description": "The feed_contact_email field must be a valid email address. If the validation settings forbid this field, it must be empty.",
+		"message": "The feed_contact_email value “{value}” is not allowed."
+	},
+	"feed_info_feed_contact_url_exists": {
+		"description": "The validation settings determine whether the feed_contact_url field is required or must be empty.",
+		"message": "The feed_contact_url field is missing, blank, or filled in when it must be empty."
+	},
+	"feed_info_feed_contact_url_valid": {
+		"description": "The feed_contact_url field must be a fully qualified HTTP or HTTPS URL. If the validation settings forbid this field, it must be empty.",
+		"message": "The feed_contact_url value “{value}” is not allowed."
+	},
+	"feed_info_feed_end_date_exists": {
+		"description": "The validation settings determine whether the feed_end_date field is required or must be empty.",
+		"message": "The feed_end_date field is missing, blank, or filled in when it must be empty."
+	},
+	"feed_info_feed_end_date_valid": {
+		"description": "The feed_end_date field must be a real calendar date in YYYYMMDD format. If the validation settings forbid this field, it must be empty.",
+		"message": "The feed_end_date value “{value}” is not allowed."
+	},
+	"feed_info_feed_lang_exists": {
+		"description": "The validation settings determine whether the feed_lang field is required or must be empty.",
+		"message": "The feed_lang field is missing, blank, or filled in when it must be empty."
+	},
+	"feed_info_feed_lang_valid": {
+		"description": "The feed_lang field must be a valid BCP 47 language tag. If the validation settings forbid this field, it must be empty.",
+		"message": "The feed_lang value “{value}” is not allowed."
+	},
+	"feed_info_feed_publisher_name_exists": {
+		"description": "The validation settings determine whether the feed_publisher_name field is required or must be empty.",
+		"message": "The feed_publisher_name field is missing, blank, or filled in when it must be empty."
+	},
+	"feed_info_feed_publisher_url_exists": {
+		"description": "The validation settings determine whether the feed_publisher_url field is required or must be empty.",
+		"message": "The feed_publisher_url field is missing, blank, or filled in when it must be empty."
+	},
+	"feed_info_feed_publisher_url_valid": {
+		"description": "The feed_publisher_url field must be a fully qualified HTTP or HTTPS URL. If the validation settings forbid this field, it must be empty.",
+		"message": "The feed_publisher_url value “{value}” is not allowed."
+	},
+	"feed_info_feed_start_date_exists": {
+		"description": "The validation settings determine whether the feed_start_date field is required or must be empty.",
+		"message": "The feed_start_date field is missing, blank, or filled in when it must be empty."
+	},
+	"feed_info_feed_start_date_valid": {
+		"description": "The feed_start_date field must be a real calendar date in YYYYMMDD format. If the validation settings forbid this field, it must be empty.",
+		"message": "The feed_start_date value “{value}” is not allowed."
+	},
+	"feed_info_feed_version_exists": {
+		"description": "The validation settings determine whether the feed_version field is required or must be empty.",
+		"message": "The feed_version field is missing, blank, or filled in when it must be empty."
+	},
+	"feed_info_file_exists": {
+		"description": "The validation settings determine whether feed_info.txt must be present.",
+		"message": "The presence of feed_info.txt does not match the validation settings."
+	},
+	"feed_info_start_date_before_end_date": {
+		"description": "The feed_start_date must be on or before the feed_end_date.",
+		"message": "The feed_start_date “{start}” is after the feed_end_date “{end}”."
+	},
+	"pattern_same_shape_id": {
+		"description": "Trips with the same route_id and direction_id must share a shape_id.",
+		"message": "Route “{route_id}” with direction_id “{direction_id}” has conflicting shape IDs {values}."
+	},
+	"pattern_same_stop_dist_traveled": {
+		"description": "Trips with the same route_id and direction_id must have the same shape_dist_traveled list.",
+		"message": "Trips “{reference}” and “{candidate}” on route “{route_id}”, direction “{direction_id}”, have different shape_dist_traveled lists."
+	},
+	"pattern_same_stop_sequence": {
+		"description": "Trips with the same route_id and direction_id must have the same stop sequence.",
+		"message": "Trips “{reference}” and “{candidate}” on route “{route_id}”, direction “{direction_id}”, have different stop sequences."
+	},
+	"pattern_same_trip_headsign": {
+		"description": "Trips with the same route_id and direction_id must share a trip_headsign.",
+		"message": "Route “{route_id}” with direction_id “{direction_id}” has conflicting trip headsigns {values}."
+	},
+	"routes_agency_id_exists": {
+		"description": "The validation settings determine whether the agency_id field is required or must be empty.",
+		"message": "The agency_id field is missing, blank, or filled in when it must be empty."
+	},
+	"routes_agency_id_foreign_key_exists": {
+		"description": "The agency_id references a missing agency.agency_id value.",
+		"message": "Unknown agency_id “{value}” in agency.txt."
+	},
+	"routes_cemv_support_exists": {
+		"description": "The validation settings determine whether the cemv_support field is required or must be empty.",
+		"message": "The cemv_support field is missing, blank, or filled in when it must be empty."
+	},
+	"routes_cemv_support_valid": {
+		"description": "The cemv_support field must be one of 0, 1, 2 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The cemv_support value “{value}” is not allowed."
+	},
+	"routes_continuous_drop_off_exists": {
+		"description": "The validation settings determine whether the continuous_drop_off field is required or must be empty.",
+		"message": "The continuous_drop_off field is missing, blank, or filled in when it must be empty."
+	},
+	"routes_continuous_drop_off_valid": {
+		"description": "The continuous_drop_off field must be one of 0, 1, 2, 3 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The continuous_drop_off value “{value}” is not allowed."
+	},
+	"routes_continuous_pickup_exists": {
+		"description": "The validation settings determine whether the continuous_pickup field is required or must be empty.",
+		"message": "The continuous_pickup field is missing, blank, or filled in when it must be empty."
+	},
+	"routes_continuous_pickup_valid": {
+		"description": "The continuous_pickup field must be one of 0, 1, 2, 3 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The continuous_pickup value “{value}” is not allowed."
+	},
+	"routes_file_exists": {
+		"description": "The validation settings determine whether routes.txt must be present.",
+		"message": "The presence of routes.txt does not match the validation settings."
+	},
+	"routes_route_color_exists": {
+		"description": "The validation settings determine whether the route_color field is required or must be empty.",
+		"message": "The route_color field is missing, blank, or filled in when it must be empty."
+	},
+	"routes_route_color_route_text_color_contrast": {
+		"description": "The route text and background colors must have a contrast ratio of at least 4.5:1.",
+		"message": "The route_text_color “{text}” and route_color “{background}” have a contrast ratio of {contrast}:1."
+	},
+	"routes_route_color_valid": {
+		"description": "The route_color field must be a six-digit hexadecimal color without a leading #. If the validation settings forbid this field, it must be empty.",
+		"message": "The route_color value “{value}” is not allowed."
+	},
+	"routes_route_desc_different_from_route_long_name": {
+		"description": "The route description must differ from the route long name.",
+		"message": "The route_desc value “{value}” duplicates route_long_name."
+	},
+	"routes_route_desc_different_from_route_short_name": {
+		"description": "The route description must differ from the route short name.",
+		"message": "The route_desc value “{value}” duplicates route_short_name."
+	},
+	"routes_route_desc_exists": {
+		"description": "The validation settings determine whether the route_desc field is required or must be empty.",
+		"message": "The route_desc field is missing, blank, or filled in when it must be empty."
+	},
+	"routes_route_id_exists": {
+		"description": "The validation settings determine whether the route_id field is required or must be empty.",
+		"message": "The route_id field is missing, blank, or filled in when it must be empty."
+	},
+	"routes_route_id_unique": {
+		"description": "The route_id field contains duplicate values.",
+		"message": "The route_id value “{value}” is used on multiple rows."
+	},
+	"routes_route_long_name_exists": {
+		"description": "The validation settings determine whether the route_long_name field is required or must be empty.",
+		"message": "The route_long_name field is missing, blank, or filled in when it must be empty."
+	},
+	"routes_route_short_name_exists": {
+		"description": "The validation settings determine whether the route_short_name field is required or must be empty.",
+		"message": "The route_short_name field is missing, blank, or filled in when it must be empty."
+	},
+	"routes_route_sort_order_exists": {
+		"description": "The validation settings determine whether the route_sort_order field is required or must be empty.",
+		"message": "The route_sort_order field is missing, blank, or filled in when it must be empty."
+	},
+	"routes_route_sort_order_valid": {
+		"description": "The route_sort_order field must be a non-negative base-ten integer. If the validation settings forbid this field, it must be empty.",
+		"message": "The route_sort_order value “{value}” is not allowed."
+	},
+	"routes_route_text_color_exists": {
+		"description": "The validation settings determine whether the route_text_color field is required or must be empty.",
+		"message": "The route_text_color field is missing, blank, or filled in when it must be empty."
+	},
+	"routes_route_text_color_valid": {
+		"description": "The route_text_color field must be a six-digit hexadecimal color without a leading #. If the validation settings forbid this field, it must be empty.",
+		"message": "The route_text_color value “{value}” is not allowed."
+	},
+	"routes_route_type_exists": {
+		"description": "The validation settings determine whether the route_type field is required or must be empty.",
+		"message": "The route_type field is missing, blank, or filled in when it must be empty."
+	},
+	"routes_route_type_valid": {
+		"description": "The route_type field must be one of 0, 1, 2, 3, 4, 5, 6, 7, 11, 12 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The route_type value “{value}” is not allowed."
+	},
+	"routes_route_url_different_from_agency_url": {
+		"description": "The route URL must differ from the agency URL.",
+		"message": "The route_url value “{value}” matches its agency_url."
+	},
+	"routes_route_url_exists": {
+		"description": "The validation settings determine whether the route_url field is required or must be empty.",
+		"message": "The route_url field is missing, blank, or filled in when it must be empty."
+	},
+	"routes_route_url_valid": {
+		"description": "The route_url field must be a fully qualified HTTP or HTTPS URL. If the validation settings forbid this field, it must be empty.",
+		"message": "The route_url value “{value}” is not allowed."
+	},
+	"shapes_file_exists": {
+		"description": "The validation settings determine whether shapes.txt must be present.",
+		"message": "The presence of shapes.txt does not match the validation settings."
+	},
+	"shapes_shape_dist_traveled_equals_geo_length": {
+		"description": "The maximum shape_dist_traveled must be within 10 m of the geographic shape length.",
+		"message": "Shape “{shape_id}” declares {declared} m, measures {measured} m, and differs by {difference} m."
+	},
+	"shapes_shape_dist_traveled_exists": {
+		"description": "The validation settings determine whether the shape_dist_traveled field is required or must be empty.",
+		"message": "The shape_dist_traveled field is missing, blank, or filled in when it must be empty."
+	},
+	"shapes_shape_dist_traveled_segment_max_geo_length": {
+		"description": "The distance between consecutive shape points exceeds the configured maximum.",
+		"message": "Shape “{shape_id}” has a {distance} m segment from sequence {previous} to {current}. The maximum is {limit} m."
+	},
+	"shapes_shape_dist_traveled_strictly_increasing": {
+		"description": "The shape_dist_traveled must increase strictly within each shape.",
+		"message": "Shape “{shape_id}” has distance {current_distance} at sequence {current_sequence} after distance {previous_distance} at sequence {previous_sequence}."
+	},
+	"shapes_shape_dist_traveled_valid": {
+		"description": "The shape_dist_traveled field must be a finite non-negative decimal. If the validation settings forbid this field, it must be empty.",
+		"message": "The shape_dist_traveled value “{value}” is not allowed."
+	},
+	"shapes_shape_id_exists": {
+		"description": "The validation settings determine whether the shape_id field is required or must be empty.",
+		"message": "The shape_id field is missing, blank, or filled in when it must be empty."
+	},
+	"shapes_shape_pt_lat_exists": {
+		"description": "The validation settings determine whether the shape_pt_lat field is required or must be empty.",
+		"message": "The shape_pt_lat field is missing, blank, or filled in when it must be empty."
+	},
+	"shapes_shape_pt_lat_valid": {
+		"description": "The shape_pt_lat field must be a latitude between -90 and 90 degrees. If the validation settings forbid this field, it must be empty.",
+		"message": "The shape_pt_lat value “{value}” is not allowed."
+	},
+	"shapes_shape_pt_lon_exists": {
+		"description": "The validation settings determine whether the shape_pt_lon field is required or must be empty.",
+		"message": "The shape_pt_lon field is missing, blank, or filled in when it must be empty."
+	},
+	"shapes_shape_pt_lon_valid": {
+		"description": "The shape_pt_lon field must be a longitude between -180 and 180 degrees. If the validation settings forbid this field, it must be empty.",
+		"message": "The shape_pt_lon value “{value}” is not allowed."
+	},
+	"shapes_shape_pt_sequence_exists": {
+		"description": "The validation settings determine whether the shape_pt_sequence field is required or must be empty.",
+		"message": "The shape_pt_sequence field is missing, blank, or filled in when it must be empty."
+	},
+	"shapes_shape_pt_sequence_strictly_increasing": {
+		"description": "The shape_pt_sequence must increase strictly within each shape.",
+		"message": "Shape “{shape_id}” uses shape_pt_sequence {sequence} more than once."
+	},
+	"shapes_shape_pt_sequence_valid": {
+		"description": "The shape_pt_sequence field must be a non-negative base-ten integer. If the validation settings forbid this field, it must be empty.",
+		"message": "The shape_pt_sequence value “{value}” is not allowed."
+	},
+	"stop_times_arrival_time_before_departure_time": {
+		"description": "The arrival_time must be on or before the departure_time.",
+		"message": "The arrival_time “{arrival}” is after the departure_time “{departure}”."
+	},
+	"stop_times_arrival_time_exists": {
+		"description": "The required arrival_time is missing.",
+		"message": "The required arrival_time field is missing or blank."
+	},
+	"stop_times_arrival_time_valid": {
+		"description": "The arrival_time field must be an H:MM:SS or HH:MM:SS service-day time, including hours beyond midnight. If the validation settings forbid this field, it must be empty.",
+		"message": "The arrival_time value “{value}” is not allowed."
+	},
+	"stop_times_continuous_drop_off_exists": {
+		"description": "The required continuous_drop_off is missing.",
+		"message": "The required continuous_drop_off field is missing or blank."
+	},
+	"stop_times_continuous_drop_off_valid": {
+		"description": "The continuous_drop_off field must be one of 0, 1, 2, 3 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The continuous_drop_off value “{value}” is not allowed."
+	},
+	"stop_times_continuous_pickup_exists": {
+		"description": "The required continuous_pickup is missing.",
+		"message": "The required continuous_pickup field is missing or blank."
+	},
+	"stop_times_continuous_pickup_valid": {
+		"description": "The continuous_pickup field must be one of 0, 1, 2, 3 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The continuous_pickup value “{value}” is not allowed."
+	},
+	"stop_times_departure_time_exists": {
+		"description": "The required departure_time is missing.",
+		"message": "The required departure_time field is missing or blank."
+	},
+	"stop_times_departure_time_valid": {
+		"description": "The departure_time field must be an H:MM:SS or HH:MM:SS service-day time, including hours beyond midnight. If the validation settings forbid this field, it must be empty.",
+		"message": "The departure_time value “{value}” is not allowed."
+	},
+	"stop_times_drop_off_type_exists": {
+		"description": "The required drop_off_type is missing.",
+		"message": "The required drop_off_type field is missing or blank."
+	},
+	"stop_times_drop_off_type_minimum_exitable": {
+		"description": "Each trip must have the minimum number of stops where alighting is allowed.",
+		"message": "Trip “{trip_id}” allows alighting at {count} stops. The minimum is {minimum}."
+	},
+	"stop_times_drop_off_type_valid": {
+		"description": "The drop_off_type field must be one of 0, 1, 2, 3 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The drop_off_type value “{value}” is not allowed."
+	},
+	"stop_times_end_pickup_drop_off_window_exists": {
+		"description": "The required end_pickup_drop_off_window is missing.",
+		"message": "The required end_pickup_drop_off_window field is missing or blank."
+	},
+	"stop_times_end_pickup_drop_off_window_valid": {
+		"description": "The end_pickup_drop_off_window field must be an H:MM:SS or HH:MM:SS service-day time, including hours beyond midnight. If the validation settings forbid this field, it must be empty.",
+		"message": "The end_pickup_drop_off_window value “{value}” is not allowed."
+	},
+	"stop_times_file_exists": {
+		"description": "The validation settings determine whether stop_times.txt must be present.",
+		"message": "The presence of stop_times.txt does not match the validation settings."
+	},
+	"stop_times_increasing_arrival_time": {
+		"description": "The arrival_time must not decrease within a trip.",
+		"message": "Trip “{trip_id}” has arrival_time “{current}” at stop_sequence {current_sequence} after “{previous}” at stop_sequence {previous_sequence}."
+	},
+	"stop_times_increasing_departure_time": {
+		"description": "The departure_time must not decrease within a trip.",
+		"message": "Trip “{trip_id}” has departure_time “{current}” at stop_sequence {current_sequence} after “{previous}” at stop_sequence {previous_sequence}."
+	},
+	"stop_times_increasing_shape_dist_traveled": {
+		"description": "The shape_dist_traveled must increase strictly within each trip.",
+		"message": "Trip “{trip_id}” has distance {current_distance} at sequence {current_sequence} after distance {previous_distance} at sequence {previous_sequence}."
+	},
+	"stop_times_increasing_stop_sequence": {
+		"description": "The stop_sequence must increase strictly within each trip.",
+		"message": "Trip “{trip_id}” uses stop_sequence {sequence} more than once."
+	},
+	"stop_times_no_consecutive_stops": {
+		"description": "Consecutive stop times within a trip must use different stop IDs.",
+		"message": "Trip “{trip_id}” repeats stop_id “{stop_id}” at adjacent stop_sequence values {previous_sequence} and {current_sequence}."
+	},
+	"stop_times_pickup_type_exists": {
+		"description": "The required pickup_type is missing.",
+		"message": "The required pickup_type field is missing or blank."
+	},
+	"stop_times_pickup_type_minimum_boardable": {
+		"description": "Each trip must have the minimum number of stops where boarding is allowed.",
+		"message": "Trip “{trip_id}” allows boarding at {count} stops. The minimum is {minimum}."
+	},
+	"stop_times_pickup_type_valid": {
+		"description": "The pickup_type field must be one of 0, 1, 2, 3 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The pickup_type value “{value}” is not allowed."
+	},
+	"stop_times_shape_dist_traveled_exists": {
+		"description": "The required shape_dist_traveled is missing.",
+		"message": "The required shape_dist_traveled field is missing or blank."
+	},
+	"stop_times_shape_dist_traveled_valid": {
+		"description": "The shape_dist_traveled field must be a finite non-negative decimal. If the validation settings forbid this field, it must be empty.",
+		"message": "The shape_dist_traveled value “{value}” is not allowed."
+	},
+	"stop_times_stop_headsign_exists": {
+		"description": "The required stop_headsign is missing.",
+		"message": "The required stop_headsign field is missing or blank."
+	},
+	"stop_times_stop_headsign_not_equals_stop_name": {
+		"description": "The stop_headsign must differ from the referenced stop_name.",
+		"message": "The stop_headsign “{stop_headsign}” matches the stop_name of stop_id “{stop_id}”."
+	},
+	"stop_times_stop_id_exists": {
+		"description": "The required stop_id is missing.",
+		"message": "The required stop_id field is missing or blank."
+	},
+	"stop_times_stop_id_foreign_key_exists": {
+		"description": "The stop_id references a missing stop_id value.",
+		"message": "Unknown stop_id “{value}”."
+	},
+	"stop_times_stop_sequence_exists": {
+		"description": "The validation settings determine whether the stop_sequence field is required or must be empty.",
+		"message": "The stop_sequence field is missing, blank, or filled in when it must be empty."
+	},
+	"stop_times_stop_sequence_valid": {
+		"description": "The stop_sequence field must be a non-negative base-ten integer. If the validation settings forbid this field, it must be empty.",
+		"message": "The stop_sequence value “{value}” is not allowed."
+	},
+	"stop_times_timepoint_exists": {
+		"description": "The required timepoint is missing.",
+		"message": "The required timepoint field is missing or blank."
+	},
+	"stop_times_timepoint_valid": {
+		"description": "The timepoint field must be one of 0, 1 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The timepoint value “{value}” is not allowed."
+	},
+	"stop_times_trip_id_exists": {
+		"description": "The required trip_id is missing.",
+		"message": "The required trip_id field is missing or blank."
+	},
+	"stop_times_trip_id_foreign_key_exists": {
+		"description": "The trip_id references a missing trip_id value.",
+		"message": "Unknown trip_id “{value}”."
+	},
+	"stop_too_far_from_shape": {
+		"description": "Stops must be within {limit} m of the shapes of the trips that serve them.",
+		"message": "Stop “{stop_id}” is {distance} m from shape “{shape_id}” on route “{route_id}” with direction_id {direction_id}."
+	},
+	"stops_file_exists": {
+		"description": "The validation settings determine whether stops.txt must be present.",
+		"message": "The presence of stops.txt does not match the validation settings."
+	},
+	"stops_id_matches_database": {
+		"description": "The id field must match the value in the stop database.",
+		"message": "The id field does not match the value in the stop database."
+	},
+	"stops_lat_matches_database": {
+		"description": "The lat field must match the value in the stop database.",
+		"message": "The lat field does not match the value in the stop database."
+	},
+	"stops_location_type_exists": {
+		"description": "The validation settings determine whether the location_type field is required or must be empty.",
+		"message": "The location_type field is missing, blank, or filled in when it must be empty."
+	},
+	"stops_location_type_valid": {
+		"description": "The location_type field must be one of 0, 1, 2, 3, 4 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The location_type value “{value}” is not allowed."
+	},
+	"stops_lon_matches_database": {
+		"description": "The lon field must match the value in the stop database.",
+		"message": "The lon field does not match the value in the stop database."
+	},
+	"stops_name_matches_database": {
+		"description": "The name field must match the value in the stop database.",
+		"message": "The name field does not match the value in the stop database."
+	},
+	"stops_parent_station_exists": {
+		"description": "The validation settings determine whether the parent_station field is required or must be empty.",
+		"message": "The parent_station field is missing, blank, or filled in when it must be empty."
+	},
+	"stops_parent_station_foreign_key_exists": {
+		"description": "The parent_station references a missing stops.stop_id value.",
+		"message": "Unknown stop_id “{value}” in stops.txt."
+	},
+	"stops_platform_code_exists": {
+		"description": "The validation settings determine whether the platform_code field is required or must be empty.",
+		"message": "The platform_code field is missing, blank, or filled in when it must be empty."
+	},
+	"stops_stop_code_equals_stop_id": {
+		"description": "The stop_code must match the stop_id.",
+		"message": "The stop_code “{code}” differs from the stop_id “{id}”."
+	},
+	"stops_stop_code_exists": {
+		"description": "The validation settings determine whether the stop_code field is required or must be empty.",
+		"message": "The stop_code field is missing, blank, or filled in when it must be empty."
+	},
+	"stops_stop_code_unique": {
+		"description": "The stop_code field contains duplicate values.",
+		"message": "The stop_code value “{value}” is used on multiple rows."
+	},
+	"stops_stop_id_exists": {
+		"description": "The validation settings determine whether the stop_id field is required or must be empty.",
+		"message": "The stop_id field is missing, blank, or filled in when it must be empty."
+	},
+	"stops_stop_id_unique": {
+		"description": "The stop_id field contains duplicate values.",
+		"message": "The stop_id value “{value}” is used on multiple rows."
+	},
+	"stops_stop_lat_exists": {
+		"description": "The validation settings determine whether the stop_lat field is required or must be empty.",
+		"message": "The stop_lat field is missing, blank, or filled in when it must be empty."
+	},
+	"stops_stop_lat_valid": {
+		"description": "The stop_lat field must be a latitude between -90 and 90 degrees. If the validation settings forbid this field, it must be empty.",
+		"message": "The stop_lat value “{value}” is not allowed."
+	},
+	"stops_stop_lon_exists": {
+		"description": "The validation settings determine whether the stop_lon field is required or must be empty.",
+		"message": "The stop_lon field is missing, blank, or filled in when it must be empty."
+	},
+	"stops_stop_lon_valid": {
+		"description": "The stop_lon field must be a longitude between -180 and 180 degrees. If the validation settings forbid this field, it must be empty.",
+		"message": "The stop_lon value “{value}” is not allowed."
+	},
+	"stops_stop_name_exists": {
+		"description": "The validation settings determine whether the stop_name field is required or must be empty.",
+		"message": "The stop_name field is missing, blank, or filled in when it must be empty."
+	},
+	"stops_stop_timezone_exists": {
+		"description": "The validation settings determine whether the stop_timezone field is required or must be empty.",
+		"message": "The stop_timezone field is missing, blank, or filled in when it must be empty."
+	},
+	"stops_stop_timezone_valid": {
+		"description": "The stop_timezone field must be a valid IANA time zone. If the validation settings forbid this field, it must be empty.",
+		"message": "The stop_timezone value “{value}” is not allowed."
+	},
+	"stops_stop_url_exists": {
+		"description": "The validation settings determine whether the stop_url field is required or must be empty.",
+		"message": "The stop_url field is missing, blank, or filled in when it must be empty."
+	},
+	"stops_stop_url_valid": {
+		"description": "The stop_url field must be a fully qualified HTTP or HTTPS URL. If the validation settings forbid this field, it must be empty.",
+		"message": "The stop_url value “{value}” is not allowed."
+	},
+	"stops_wheelchair_boarding_exists": {
+		"description": "The validation settings determine whether the wheelchair_boarding field is required or must be empty.",
+		"message": "The wheelchair_boarding field is missing, blank, or filled in when it must be empty."
+	},
+	"stops_wheelchair_boarding_valid": {
+		"description": "The wheelchair_boarding field must be one of 0, 1, 2 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The wheelchair_boarding value “{value}” is not allowed."
+	},
+	"stops_zone_id_exists": {
+		"description": "The validation settings determine whether the zone_id field is required or must be empty.",
+		"message": "The zone_id field is missing, blank, or filled in when it must be empty."
+	},
+	"stops_zone_id_foreign_key_exists": {
+		"description": "The zone_id references a missing zones.zone_id value.",
+		"message": "Unknown zone_id “{value}” in zones.txt."
+	},
+	"system_error_generic": {
+		"description": "An unexpected error occurred during validation. Try again or contact us.",
+		"message": "An unexpected error occurred during validation. Try again or contact us."
+	},
+	"system_error_max_attempts_reached": {
+		"description": "The maximum number of validation attempts was reached. Check the file and try again.",
+		"message": "The maximum number of validation attempts was reached. Check the file and try again."
+	},
+	"trips_bikes_allowed_exists": {
+		"description": "The validation settings determine whether the bikes_allowed field is required or must be empty.",
+		"message": "The bikes_allowed field is missing, blank, or filled in when it must be empty."
+	},
+	"trips_bikes_allowed_valid": {
+		"description": "The bikes_allowed field must be one of 0, 1, 2 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The bikes_allowed value “{value}” is not allowed."
+	},
+	"trips_block_id_exists": {
+		"description": "The validation settings determine whether the block_id field is required or must be empty.",
+		"message": "The block_id field is missing, blank, or filled in when it must be empty."
+	},
+	"trips_direction_id_exists": {
+		"description": "The validation settings determine whether the direction_id field is required or must be empty.",
+		"message": "The direction_id field is missing, blank, or filled in when it must be empty."
+	},
+	"trips_direction_id_valid": {
+		"description": "The direction_id field must be one of 0, 1 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The direction_id value “{value}” is not allowed."
+	},
+	"trips_file_exists": {
+		"description": "The validation settings determine whether trips.txt must be present.",
+		"message": "The presence of trips.txt does not match the validation settings."
+	},
+	"trips_route_id_exists": {
+		"description": "The validation settings determine whether the route_id field is required or must be empty.",
+		"message": "The route_id field is missing, blank, or filled in when it must be empty."
+	},
+	"trips_route_id_foreign_key_exists": {
+		"description": "The route_id references a missing route_id value.",
+		"message": "Unknown route_id “{value}”."
+	},
+	"trips_service_id_exists": {
+		"description": "The validation settings determine whether the service_id field is required or must be empty.",
+		"message": "The service_id field is missing, blank, or filled in when it must be empty."
+	},
+	"trips_service_id_foreign_key_exists": {
+		"description": "The service_id references a missing service_id value.",
+		"message": "Unknown service_id “{value}”."
+	},
+	"trips_shape_id_exists": {
+		"description": "Whether a trip requires a shape_id depends on continuous pickup or drop-off and the validation settings.",
+		"message": "The shape_id is missing where required or filled in when it must be empty."
+	},
+	"trips_shape_id_foreign_key_exists": {
+		"description": "The shape_id references a missing shape_id value.",
+		"message": "Unknown shape_id “{value}”."
+	},
+	"trips_shape_id_max_two_per_route": {
+		"description": "A route must have at most two distinct {field} values.",
+		"message": "Route “{route_id}” has {count} distinct {field} values."
+	},
+	"trips_shape_id_uses_direction_id": {
+		"description": "The shape_id suffix must match direction_id.",
+		"message": "Shape ID “{shape_id}” must end in “{suffix}” for direction_id {direction_id}."
+	},
+	"trips_shape_no_reuse_per_route_direction": {
+		"description": "A shape must not be reused across route and direction pairs.",
+		"message": "Shape “{shape_id}” is used by {count} route and direction pairs."
+	},
+	"trips_trip_headsign_exists": {
+		"description": "The validation settings determine whether the trip_headsign field is required or must be empty.",
+		"message": "The trip_headsign field is missing, blank, or filled in when it must be empty."
+	},
+	"trips_trip_headsign_max_two_per_route": {
+		"description": "A route must have at most two distinct {field} values.",
+		"message": "Route “{route_id}” has {count} distinct {field} values."
+	},
+	"trips_trip_id_exists": {
+		"description": "The validation settings determine whether the trip_id field is required or must be empty.",
+		"message": "The trip_id field is missing, blank, or filled in when it must be empty."
+	},
+	"trips_trip_id_max_length": {
+		"description": "The trip_id must be at most 36 bytes long.",
+		"message": "Invalid trip_id value “{value}”."
+	},
+	"trips_trip_id_unique": {
+		"description": "The trip_id field contains duplicate values.",
+		"message": "The trip_id value “{value}” is used on multiple rows."
+	},
+	"trips_wheelchair_accessible_exists": {
+		"description": "The validation settings determine whether the wheelchair_accessible field is required or must be empty.",
+		"message": "The wheelchair_accessible field is missing, blank, or filled in when it must be empty."
+	},
+	"trips_wheelchair_accessible_valid": {
+		"description": "The wheelchair_accessible field must be one of 0, 1, 2 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The wheelchair_accessible value “{value}” is not allowed."
+	},
+	"vehicles_agency_id_exists": {
+		"description": "The validation settings determine whether the agency_id field is required or must be empty.",
+		"message": "The agency_id field is missing, blank, or filled in when it must be empty."
+	},
+	"vehicles_agency_id_foreign_key_exists": {
+		"description": "The agency_id references a missing agency.agency_id value.",
+		"message": "Unknown agency_id “{value}” in agency.txt."
+	},
+	"vehicles_bicycle_capacity_exists": {
+		"description": "The validation settings determine whether the bicycles_capacity field is required or must be empty.",
+		"message": "The bicycles_capacity field is missing, blank, or filled in when it must be empty."
+	},
+	"vehicles_bicycle_capacity_valid": {
+		"description": "The bicycles_capacity field must be a non-negative base-ten integer. If the validation settings forbid this field, it must be empty.",
+		"message": "The bicycles_capacity value “{value}” is not allowed."
+	},
+	"vehicles_car_capacity_exists": {
+		"description": "The validation settings determine whether the car_capacity field is required or must be empty.",
+		"message": "The car_capacity field is missing, blank, or filled in when it must be empty."
+	},
+	"vehicles_car_capacity_valid": {
+		"description": "The car_capacity field must be a non-negative base-ten integer. If the validation settings forbid this field, it must be empty.",
+		"message": "The car_capacity value “{value}” is not allowed."
+	},
+	"vehicles_emission_exists": {
+		"description": "The validation settings determine whether the emission field is required or must be empty.",
+		"message": "The emission field is missing, blank, or filled in when it must be empty."
+	},
+	"vehicles_emission_valid": {
+		"description": "The emission field must be one of Euro I, Euro II, Euro III, Euro IV, Euro V, Euro VI, Euro VII, N/A and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The emission value “{value}” is not allowed."
+	},
+	"vehicles_file_exists": {
+		"description": "The validation settings determine whether vehicles.txt must be present.",
+		"message": "The presence of vehicles.txt does not match the validation settings."
+	},
+	"vehicles_make_exists": {
+		"description": "The validation settings determine whether the make field is required or must be empty.",
+		"message": "The make field is missing, blank, or filled in when it must be empty."
+	},
+	"vehicles_model_exists": {
+		"description": "The validation settings determine whether the model field is required or must be empty.",
+		"message": "The model field is missing, blank, or filled in when it must be empty."
+	},
+	"vehicles_propulsion_exists": {
+		"description": "The validation settings determine whether the propulsion field is required or must be empty.",
+		"message": "The propulsion field is missing, blank, or filled in when it must be empty."
+	},
+	"vehicles_propulsion_valid": {
+		"description": "The propulsion field must be one of 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 101, 102, 103, 104, 105, 106 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The propulsion value “{value}” is not allowed."
+	},
+	"vehicles_registration_date_exists": {
+		"description": "The validation settings determine whether the registration_date field is required or must be empty.",
+		"message": "The registration_date field is missing, blank, or filled in when it must be empty."
+	},
+	"vehicles_registration_date_valid": {
+		"description": "The registration_date field must be a real calendar date in YYYYMMDD format. If the validation settings forbid this field, it must be empty.",
+		"message": "The registration_date value “{value}” is not allowed."
+	},
+	"vehicles_seating_capacity_exists": {
+		"description": "The validation settings determine whether the seating_capacity field is required or must be empty.",
+		"message": "The seating_capacity field is missing, blank, or filled in when it must be empty."
+	},
+	"vehicles_seating_capacity_valid": {
+		"description": "The seating_capacity field must be a non-negative base-ten integer. If the validation settings forbid this field, it must be empty.",
+		"message": "The seating_capacity value “{value}” is not allowed."
+	},
+	"vehicles_standing_capacity_exists": {
+		"description": "The validation settings determine whether the standing_capacity field is required or must be empty.",
+		"message": "The standing_capacity field is missing, blank, or filled in when it must be empty."
+	},
+	"vehicles_standing_capacity_valid": {
+		"description": "The standing_capacity field must be a non-negative base-ten integer. If the validation settings forbid this field, it must be empty.",
+		"message": "The standing_capacity value “{value}” is not allowed."
+	},
+	"vehicles_vehicle_code_exists": {
+		"description": "The validation settings determine whether the vehicle_code field is required or must be empty.",
+		"message": "The vehicle_code field is missing, blank, or filled in when it must be empty."
+	},
+	"vehicles_vehicle_id_exists": {
+		"description": "The validation settings determine whether the vehicle_id field is required or must be empty.",
+		"message": "The vehicle_id field is missing, blank, or filled in when it must be empty."
+	},
+	"vehicles_vehicle_id_unique": {
+		"description": "The vehicle_id field contains duplicate values.",
+		"message": "The vehicle_id value “{value}” is used on multiple rows."
+	},
+	"vehicles_vehicle_type_exists": {
+		"description": "The validation settings determine whether the vehicle_type field is required or must be empty.",
+		"message": "The vehicle_type field is missing, blank, or filled in when it must be empty."
+	},
+	"vehicles_vehicle_type_valid": {
+		"description": "The vehicle_type field must be one of 0, 1, 2, 3, 4, 5, 6, 7, 11, 12 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The vehicle_type value “{value}” is not allowed."
+	},
+	"vehicles_wheelchair_accessible_exists": {
+		"description": "The validation settings determine whether the wheelchair_accessible field is required or must be empty.",
+		"message": "The wheelchair_accessible field is missing, blank, or filled in when it must be empty."
+	},
+	"vehicles_wheelchair_accessible_valid": {
+		"description": "The wheelchair_accessible field must be one of 0, 1, 2 and match the configured options. If the validation settings forbid this field, it must be empty.",
+		"message": "The wheelchair_accessible value “{value}” is not allowed."
+	}
+}

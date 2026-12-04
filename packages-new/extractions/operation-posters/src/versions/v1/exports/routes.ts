@@ -14,12 +14,13 @@ export async function exportRoutesFile(context: OperationPostersV1Context, sqlTa
 	//
 
 	//
-	// A. Map source routes to poster routes and choose their metadata
-	// Keep one route per base ID, preferring the main (_0) route's metadata.
-	// Sorting gives a stable fallback when a family has no _0 route.
+	// Map the source routes to poster routes
 
 	const posterRoutes = new Map<string, GtfsStrictV30Routes>();
 	const routeIds = new Map<string, string>();
+
+	//
+	// Export the routes
 
 	for (const route of sqlTables.routes.all('ORDER BY route_id ASC')) {
 		const routeId = getPosterRouteId(route.route_id);
@@ -30,11 +31,17 @@ export async function exportRoutesFile(context: OperationPostersV1Context, sqlTa
 	}
 
 	//
-	// B. Validate and write routes.txt
+	// Validate and write routes.txt
 
 	let exportedRows = 0;
 
+	//
+	// Export the routes
+
 	for (const [routeId, route] of posterRoutes) {
+		//
+		// Validate the route data
+
 		const data = RoutesSchema.parse({
 			agency_id: route.agency_id,
 			route_color: route.route_color ?? undefined,
@@ -44,12 +51,16 @@ export async function exportRoutesFile(context: OperationPostersV1Context, sqlTa
 			route_text_color: route.route_text_color ?? undefined,
 			route_type: route.route_type,
 		});
+
+		//
+		// Write the route data
+
 		await context.writers.routes.write(data);
 		await yieldToEventLoop(++exportedRows);
 	}
 
 	//
-	// C. Flush routes.txt
+	// Flush routes.txt
 
 	await context.writers.routes.flush();
 

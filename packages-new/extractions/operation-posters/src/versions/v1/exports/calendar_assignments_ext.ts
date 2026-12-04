@@ -14,21 +14,31 @@ export async function exportCalendarAssignmentsExtFile(context: OperationPosters
 	//
 
 	//
-	// A. Assign each rebuilt service to its matching day type
+	// Assign each rebuilt service to its matching day type
 
 	let exportedRows = 0;
+
+	//
+	// Export the calendar assignments
 
 	for (const service of services) {
 		for (const dayType of DAY_TYPES) {
 			if (service.day_type !== dayType.day_type) continue;
-			const assignment: CalendarAssignmentsExt = { day_type_id: dayType._id, service_id: service._id };
+			const assignment: CalendarAssignmentsExt = {
+				day_type_id: dayType._id,
+				service_id: service._id,
+			};
+
+			//
+			// Write the calendar assignment
+
 			await context.writers.calendar_assignments_ext.write(assignment);
 			await yieldToEventLoop(++exportedRows);
 		}
 	}
 
 	//
-	// B. Flush calendar_assignmentsExt.txt when assignments exist
+	// Flush calendar_assignmentsExt.txt when assignments exist
 
 	if (exportedRows) {
 		await context.writers.calendar_assignments_ext.flush();
