@@ -1,6 +1,7 @@
 /* * */
 
 import { pushUptime } from './push.js';
+import { resolveUptimePushUrl } from './resolve-push-url.js';
 
 export type StartUptimeOptions = {
 	/** Override the push URL. Defaults to `UPTIME_KUMA_PUSH_URL`. */
@@ -19,7 +20,7 @@ export type StartUptimeHandle = {
  * No-ops when the URL is empty.
  */
 export function startUptime(options: StartUptimeOptions = {}): StartUptimeHandle {
-	const pushUrl = options.pushUrl ?? process.env.UPTIME_KUMA_PUSH_URL ?? '';
+	const pushUrl = resolveUptimePushUrl(options.pushUrl);
 	const intervalMs = options.intervalMs ?? 60_000;
 	const msg = options.msg ?? 'OK';
 

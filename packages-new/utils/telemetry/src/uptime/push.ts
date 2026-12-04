@@ -1,5 +1,7 @@
 /* * */
 
+import { resolveUptimePushUrl } from './resolve-push-url.js';
+
 export type UptimeStatus = 'up' | 'down';
 
 export type PushUptimeOptions = {
@@ -15,7 +17,7 @@ export type PushUptimeOptions = {
  * No-ops when the URL is empty. Never throws — monitoring must not kill the worker.
  */
 export async function pushUptime(options: PushUptimeOptions = {}): Promise<void> {
-	const pushUrl = options.pushUrl ?? process.env.UPTIME_KUMA_PUSH_URL ?? '';
+	const pushUrl = resolveUptimePushUrl(options.pushUrl);
 	if (!pushUrl) return;
 
 	const url = new URL(pushUrl);
