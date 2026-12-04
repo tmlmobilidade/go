@@ -1,7 +1,7 @@
 'use client';
 
 import { type MapLayerMouseEvent, type ViewStateChangeEvent } from '@vis.gl/react-maplibre';
-import { type CSSProperties, type PropsWithChildren, useState } from 'react';
+import { type CSSProperties, type PropsWithChildren, type ReactNode, useState } from 'react';
 
 import styles from './styles.module.css';
 
@@ -31,12 +31,15 @@ interface MapViewProps {
 	onMouseOver?: (e: MapLayerMouseEvent) => void
 	/** When false, hides the search coordinate pin layer. */
 	showSearchPin?: boolean
+	showSearch?: boolean
+	showZoomControls?: boolean
 	toolbar?: boolean
+	toolbarChildren?: ReactNode
 }
 
 /* * */
 
-export function MapView({ children, cursor, defaultScrollZoom, height, id, interactiveLayerIds = [], layers, onClick, onDrag, onDragEnd, onDragStart, onMouseDrag, onMouseEnter, onMouseLeave, onMouseMove, onMouseOut, onMouseOver, showSearchPin = true, toolbar = true }: PropsWithChildren<MapViewProps>) {
+export function MapView({ children, cursor, defaultScrollZoom, height, id, interactiveLayerIds = [], layers, onClick, onDrag, onDragEnd, onDragStart, onMouseDrag, onMouseEnter, onMouseLeave, onMouseMove, onMouseOut, onMouseOver, showSearch = true, showSearchPin = true, showZoomControls = true, toolbar = true, toolbarChildren }: PropsWithChildren<MapViewProps>) {
 	const [scrollZoom, setScrollZoom] = useState(defaultScrollZoom);
 
 	return (
@@ -61,7 +64,7 @@ export function MapView({ children, cursor, defaultScrollZoom, height, id, inter
 					onMouseOut={onMouseOut}
 					onMouseOver={onMouseOver}
 					scrollZoom={scrollZoom}
-					showSearchPin={showSearchPin}
+					showSearchPin={showSearch && showSearchPin}
 				>
 					{children}
 				</MapViewBasemap>
@@ -69,7 +72,11 @@ export function MapView({ children, cursor, defaultScrollZoom, height, id, inter
 					<MapViewToolbar
 						onScrollZoomChange={defaultScrollZoom === undefined ? undefined : setScrollZoom}
 						scrollZoom={scrollZoom}
-					/>
+						showSearch={showSearch}
+						showZoomControls={showZoomControls}
+					>
+						{toolbarChildren}
+					</MapViewToolbar>
 				)}
 			</div>
 		</MapViewContextProvider>

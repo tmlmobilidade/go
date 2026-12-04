@@ -2,6 +2,7 @@
 
 import { SegmentedControl, Switch } from '@mantine/core';
 import { IconCrosshair } from '@tabler/icons-react';
+import { type PropsWithChildren } from 'react';
 
 import { Button } from '../../../../buttons';
 import { useMapContext } from '../../../../contexts/Map.context';
@@ -16,11 +17,13 @@ import { useMapViewContext } from '../MapViewContext';
 interface MapViewToolbarProps {
 	onScrollZoomChange?: (value: boolean) => void
 	scrollZoom?: boolean
+	showSearch?: boolean
+	showZoomControls?: boolean
 }
 
 /* * */
 
-export function MapViewToolbar({ onScrollZoomChange, scrollZoom }: MapViewToolbarProps) {
+export function MapViewToolbar({ children, onScrollZoomChange, scrollZoom, showSearch = true, showZoomControls = true }: PropsWithChildren<MapViewToolbarProps>) {
 	//
 
 	//
@@ -53,10 +56,15 @@ export function MapViewToolbar({ onScrollZoomChange, scrollZoom }: MapViewToolba
 
 	return (
 		<Toolbar>
-			<Switch checked={isScrollZoomEnabled} label="Permitir Zoom" onChange={handleToggleScrollZoom} />
-			<Switch checked={mapViewContext.flags.auto_zoom} label="Auto Zoom" onChange={() => mapViewContext.actions.toggleAutoZoom()} />
+			{showZoomControls && (
+				<>
+					<Switch checked={isScrollZoomEnabled} label="Permitir Zoom" onChange={handleToggleScrollZoom} />
+					<Switch checked={mapViewContext.flags.auto_zoom} label="Auto Zoom" onChange={() => mapViewContext.actions.toggleAutoZoom()} />
+				</>
+			)}
+			{children}
 			<Spacer />
-			<SearchField onChange={mapContext.actions.handleSearch} value={mapContext.data.search} />
+			{showSearch && <SearchField onChange={mapContext.actions.handleSearch} value={mapContext.data.search} />}
 			<Button icon={<IconCrosshair />} label="Centrar" loading={mapViewContext.flags.loading} onClick={() => mapViewContext.actions.toggleAutoZoom(true)} />
 			<SegmentedControl data={mapStyleOptions} onChange={() => mapContext.actions.toggleStyle()} value={mapContext.flags.style} />
 		</Toolbar>
