@@ -84,7 +84,7 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 	const { options: agencyOptions } = usePlansAgenciesData();
 	const plansData = usePlansExtractListData(agencyIds);
 	const selectedPlans = plansData.data.filter(plan => planIds.includes(plan._id) && agencyIds.includes(plan.agency_id));
-	const stopsData = usePlanPostersStopsData(contentMode === 'stops' ? selectedPlans : []);
+	const stopsData = usePlanPostersStopsData(contentMode === 'stops' ? planIds : []);
 
 	//
 	// C. Handle selections

@@ -3,13 +3,10 @@
 import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { type PlanStop } from '@tmlmobilidade/go-operation-pckg-types';
-import { storageProvider } from '@tmlmobilidade/go-providers-storage';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { Files } from '@tmlmobilidade/go-utils-files';
-import { readRemoteZipTextFile } from '@tmlmobilidade/go-utils-zip';
 
 /**
- * List stops from the same normalized GTFS used for poster exports.
+ * List Infrastructure stops for the plan's agency using their canonical IDs.
  * @param request Fastify request containing plan ID in params
  * @param reply Fastify reply
  */
@@ -47,28 +44,14 @@ export async function listPlanStopsHandler(request: FastifyRequest<{ Params: { i
 	}
 
 	//
-	// Fetch the attachment associated with the plan
+	// List the agency's stops for the picker
 
-	if (!planData.attachments.operation_gtfs_normalized) {
-		return sendErrorApiResponse(reply, {
-			error: 'Operation GTFS normalized attachment not found',
-			status_code: '404',
-		});
-	}
+	const stops = await goDb.infrastructure.stops.findMany({
+		'flags.agency_ids': planData.agency_id,
+		'is_deleted': { $ne: true },
+	}, { projection: { _id: 1, name: 1 } });
 
-	const foundAttachmentData = await storageProvider.findById(planData.attachments.operation_gtfs_normalized);
-
-	if (!foundAttachmentData?.url) {
-		return sendErrorApiResponse(reply, {
-			error: 'Plan operation GTFS normalized attachment not found',
-			status_code: '404',
-		});
-	}
-
-	const csv = await readRemoteZipTextFile(foundAttachmentData.url, foundAttachmentData.size, 'stops.txt');
-	const rows = await Files.parseCsv<PlanStop>(csv, { delimiter: ',' });
-	const stops = rows.filter(row => row.stop_id).map(row => ({ stop_id: row.stop_id, stop_name: row.stop_name }));
-	return sendSuccessApiResponse(reply, stops);
+	return sendSuccessApiResponse(reply, stops.map(stop => ({ stop_id: stop._id, stop_name: stop.name })));
 
 	//
 }
