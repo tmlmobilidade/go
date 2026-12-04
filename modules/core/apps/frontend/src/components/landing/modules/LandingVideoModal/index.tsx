@@ -1,13 +1,11 @@
 'use client';
 
 import { IconPlayerPauseFilled } from '@tabler/icons-react';
-import { CloseButton, closeModal, openModal, Section, Spacer, Switch, Toolbar, useSessionStorage } from '@tmlmobilidade/ui';
+import { CloseButton, closeModal, openModal, Spacer, Switch, Toolbar, useSessionStorage } from '@tmlmobilidade/ui';
 import { ChangeEvent, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
-
-import { LandingSection } from '../../shared/LandingContainer';
 
 /* * */
 
@@ -96,72 +94,72 @@ export function LandingVideoModalContent({ videoId }: LandingVideoModalContentPr
 	// C. Render components
 
 	return (
-				<div className={styles.container}>
+		<div className={styles.container}>
 
-					<div className={styles.pauseIndicator} data-visible={!isPlaying}>
-						<IconPlayerPauseFilled size={100} />
-					</div>
+			<div className={styles.pauseIndicator} data-visible={!isPlaying}>
+				<IconPlayerPauseFilled size={100} />
+			</div>
 
-					<video
-						ref={videoRef}
-						className={styles.video}
-						controlsList="nodownload noplaybackrate nofullscreen"
-						muted={!isSoundEnabled}
-						onClick={handleVideoClick}
-						onEnded={handleVideoEnded}
-						onPause={() => setIsPlaying(false)}
-						onPlay={() => setIsPlaying(true)}
-						preload="metadata"
-						autoPlay
-						controls
-						disablePictureInPicture
-					>
-						<source
-							src={`/core/assets/landing/modules/${videoId}/${videoId}-video.mp4`}
-							type="video/mp4"
+			<video
+				ref={videoRef}
+				className={styles.video}
+				controlsList="nodownload noplaybackrate nofullscreen"
+				muted={!isSoundEnabled}
+				onClick={handleVideoClick}
+				onEnded={handleVideoEnded}
+				onPause={() => setIsPlaying(false)}
+				onPlay={() => setIsPlaying(true)}
+				preload="metadata"
+				autoPlay
+				controls
+				disablePictureInPicture
+			>
+				<source
+					src={`/core/assets/landing/modules/${videoId}/${videoId}-video.mp4`}
+					type="video/mp4"
+				/>
+				{isSubtitlesEnabled && (
+					<>
+						<track
+							default={i18n.language === 'pt'}
+							kind="subtitles"
+							label="Português"
+							src={`/core/assets/landing/modules/${videoId}/${videoId}-subtitles-pt.vtt`}
+							srcLang="pt"
 						/>
-						{isSubtitlesEnabled && (
-							<>
-								<track
-									default={i18n.language === 'pt'}
-									kind="subtitles"
-									label="Português"
-									src={`/core/assets/landing/modules/${videoId}/${videoId}-subtitles-pt.vtt`}
-									srcLang="pt"
-								/>
-								<track
-									default={i18n.language === 'es'}
-									kind="subtitles"
-									label="Español"
-									src={`/core/assets/landing/modules/${videoId}/${videoId}-subtitles-es.vtt`}
-									srcLang="es"
-								/>
-								<track
-									default={i18n.language === 'en'}
-									kind="subtitles"
-									label="English"
-									src={`/core/assets/landing/modules/${videoId}/${videoId}-subtitles-en.vtt`}
-									srcLang="en"
-								/>
-							</>
-						)}
-					</video>
-
-					<Toolbar>
-						<CloseButton onClick={closeLandingVideoModal} type="close" />
-						<Spacer size="full" shrink />
-						<Switch
-							checked={isSoundEnabled}
-							label={t('landing:LandingVideoModalContent.controls.sound')}
-							onChange={handleSoundChange}
+						<track
+							default={i18n.language === 'es'}
+							kind="subtitles"
+							label="Español"
+							src={`/core/assets/landing/modules/${videoId}/${videoId}-subtitles-es.vtt`}
+							srcLang="es"
 						/>
-						<Switch
-							checked={isSubtitlesEnabled}
-							label={t('landing:LandingVideoModalContent.controls.subtitles')}
-							onChange={handleSubtitlesChange}
+						<track
+							default={i18n.language === 'en'}
+							kind="subtitles"
+							label="English"
+							src={`/core/assets/landing/modules/${videoId}/${videoId}-subtitles-en.vtt`}
+							srcLang="en"
 						/>
-					</Toolbar>
+					</>
+				)}
+			</video>
 
-				</div>
+			<Toolbar>
+				<CloseButton onClick={closeLandingVideoModal} type="close" />
+				<Spacer size="full" shrink />
+				<Switch
+					checked={isSoundEnabled}
+					label={t('landing:LandingVideoModalContent.controls.sound')}
+					onChange={handleSoundChange}
+				/>
+				<Switch
+					checked={isSubtitlesEnabled}
+					label={t('landing:LandingVideoModalContent.controls.subtitles')}
+					onChange={handleSubtitlesChange}
+				/>
+			</Toolbar>
+
+		</div>
 	);
 }
