@@ -22,9 +22,10 @@ export const openLandingVideoModal = (videoId: string) => {
 		),
 		closeOnClickOutside: true,
 		closeOnEscape: true,
-		fullScreen: true,
+		// fullScreen: true,
 		modalId: MODAL_ID,
 		padding: 0,
+		size: 'full',
 		styles: {
 			body: { backgroundColor: 'transparent' },
 			content: { backgroundColor: 'transparent' },
