@@ -4,16 +4,14 @@ import { Fragment } from 'react';
 
 import styles from './styles.module.css';
 
-import { type LandingVideoModalContentProps } from '../LandingVideoModal';
 import { LandingVideoModalButton } from '../LandingVideoModalButton';
 
 /* * */
 
 export interface LandingModuleBlockContent {
+	_id: string
 	description: string
 	subtitle: string
-	thumbnailSrc: string
-	videoContent?: LandingVideoModalContentProps
 }
 
 interface LandingModuleBlockProps {
@@ -40,11 +38,7 @@ export function LandingModuleBlock({ content, index, title }: LandingModuleBlock
 							<h2 className={styles.subtitle}>{item.subtitle}</h2>
 							<p className={styles.description}>{item.description}</p>
 						</div>
-						<LandingVideoModalButton
-							className={styles.video}
-							thumbnailSrc={item.thumbnailSrc}
-							videoContent={item.videoContent}
-						/>
+						<LandingVideoModalButton videoId={item._id} />
 					</div>
 					{idx < content.length - 1 && <div className={styles.divider} />}
 				</Fragment>

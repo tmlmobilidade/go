@@ -40,27 +40,9 @@ export function LandingModules() {
 					index={1}
 					title={t('landing:LandingModules.infrastructure.title')}
 					content={[{
+						_id: 'stops',
 						description: t('landing:LandingModules.infrastructure.stops.description'),
 						subtitle: t('landing:LandingModules.infrastructure.stops.subtitle'),
-						thumbnailSrc: '/core/assets/landing/modules/stops-video-thumbnail.jpg',
-						videoContent: {
-							sections: [
-								{
-									description: t('landing:LandingModules.infrastructure.stops.sections.1.description'),
-									title: t('landing:LandingModules.infrastructure.stops.sections.1.title'),
-								},
-								{
-									description: t('landing:LandingModules.infrastructure.stops.sections.2.description'),
-									title: t('landing:LandingModules.infrastructure.stops.sections.2.title'),
-								},
-							],
-							// subtitlesSrc: {
-							// 	en: 'https://storage.carrismetropolitana.pt/static/go/stops.en.vtt',
-							// 	es: 'https://storage.carrismetropolitana.pt/static/go/stops.es.vtt',
-							// 	pt: 'https://storage.carrismetropolitana.pt/static/go/stops.pt.vtt',
-							// },
-							videoSrc: 'https://storage.carrismetropolitana.pt/static/go/stops.mp4',
-						},
 					}]}
 				/>
 
@@ -70,23 +52,9 @@ export function LandingModules() {
 					index={2}
 					title={t('landing:LandingModules.offer.title')}
 					content={[{
+						_id: 'offer',
 						description: t('landing:LandingModules.offer.offer.description'),
 						subtitle: t('landing:LandingModules.offer.offer.subtitle'),
-						thumbnailSrc: '/core/assets/landing/modules/offer-video-thumbnail.jpg',
-						videoContent: {
-							sections: [
-								{
-									description: 'iuhiuhiu',
-									title: 'iuhiuhiu',
-								},
-							],
-							// subtitlesSrc: {
-							// 	en: 'https://storage.carrismetropolitana.pt/static/go/offer.en.vtt',
-							// 	es: 'https://storage.carrismetropolitana.pt/static/go/offer.es.vtt',
-							// 	pt: 'https://storage.carrismetropolitana.pt/static/go/offer.pt.vtt',
-							// },
-							videoSrc: 'https://storage.carrismetropolitana.pt/static/go/offer.mp4',
-						},
 					}]}
 				/>
 
@@ -97,61 +65,19 @@ export function LandingModules() {
 					title={t('landing:LandingModules.operation.title')}
 					content={[
 						{
+							_id: 'plans',
 							description: t('landing:LandingModules.operation.plans.description'),
 							subtitle: t('landing:LandingModules.operation.plans.subtitle'),
-							thumbnailSrc: '/core/assets/landing/modules/plans-video-thumbnail.jpg',
-							videoContent: {
-								sections: [
-									{
-										description: 'iuhiuhiu',
-										title: 'iuhiuhiu',
-									},
-								],
-								// subtitlesSrc: {
-								// 	en: 'https://storage.carrismetropolitana.pt/static/go/plans.en.vtt',
-								// 	es: 'https://storage.carrismetropolitana.pt/static/go/plans.es.vtt',
-								// 	pt: 'https://storage.carrismetropolitana.pt/static/go/plans.pt.vtt',
-								// },
-								videoSrc: 'https://storage.carrismetropolitana.pt/static/go/plans.mp4',
-							},
 						},
 						{
+							_id: 'rides',
 							description: t('landing:LandingModules.operation.rides.description'),
 							subtitle: t('landing:LandingModules.operation.rides.subtitle'),
-							thumbnailSrc: '/core/assets/landing/modules/rides-video-thumbnail.jpg',
-							videoContent: {
-								sections: [
-									{
-										description: 'iuhiuhiu',
-										title: 'iuhiuhiu',
-									},
-								],
-								subtitlesSrc: {
-									// en: 'https://storage.carrismetropolitana.pt/static/go/rides/rides.en.vtt',
-									// es: 'https://storage.carrismetropolitana.pt/static/go/rides/rides.es.vtt',
-									pt: '/core/assets/landing/modules/rides/rides.pt.vtt',
-								},
-								videoSrc: 'https://storage.carrismetropolitana.pt/static/go/rides.mp4',
-							},
 						},
 						{
+							_id: 'alerts',
 							description: t('landing:LandingModules.operation.alerts.description'),
 							subtitle: t('landing:LandingModules.operation.alerts.subtitle'),
-							thumbnailSrc: '/core/assets/landing/modules/alerts-video-thumbnail.jpg',
-							videoContent: {
-								sections: [
-									{
-										description: 'iuhiuhiu',
-										title: 'iuhiuhiu',
-									},
-								],
-								// subtitlesSrc: {
-								// 	en: 'https://storage.carrismetropolitana.pt/static/go/alerts.en.vtt',
-								// 	es: 'https://storage.carrismetropolitana.pt/static/go/alerts.es.vtt',
-								// 	pt: 'https://storage.carrismetropolitana.pt/static/go/alerts.pt.vtt',
-								// },
-								videoSrc: 'https://storage.carrismetropolitana.pt/static/go/alerts.mp4',
-							},
 						},
 					]}
 				/>
@@ -162,23 +88,9 @@ export function LandingModules() {
 					index={4}
 					title={t('landing:LandingModules.performance.title')}
 					content={[{
+						_id: 'performance',
 						description: t('landing:LandingModules.performance.performance.description'),
 						subtitle: t('landing:LandingModules.performance.performance.subtitle'),
-						thumbnailSrc: '/core/assets/landing/modules/performance-video-thumbnail.jpg',
-						videoContent: {
-							sections: [
-								{
-									description: 'iuhiuhiu',
-									title: 'iuhiuhiu',
-								},
-							],
-							// subtitlesSrc: {
-							// 	en: 'https://storage.carrismetropolitana.pt/static/go/performance.en.vtt',
-							// 	es: 'https://storage.carrismetropolitana.pt/static/go/performance.es.vtt',
-							// 	pt: 'https://storage.carrismetropolitana.pt/static/go/performance.pt.vtt',
-							// },
-							videoSrc: 'https://storage.carrismetropolitana.pt/static/go/performance.mp4',
-						},
 					}]}
 				/>
 
@@ -188,23 +100,9 @@ export function LandingModules() {
 					index={5}
 					title={t('landing:LandingModules.hub.open_data.title')}
 					content={[{
+						_id: 'hub',
 						description: t('landing:LandingModules.hub.open_data.description'),
 						subtitle: t('landing:LandingModules.hub.open_data.subtitle'),
-						thumbnailSrc: '/core/assets/landing/modules/hub-video-thumbnail.jpg',
-						videoContent: {
-							sections: [
-								{
-									description: 'iuhiuhiu',
-									title: 'iuhiuhiu',
-								},
-							],
-							// subtitlesSrc: {
-							// 	en: 'https://storage.carrismetropolitana.pt/static/go/hub.en.vtt',
-							// 	es: 'https://storage.carrismetropolitana.pt/static/go/hub.es.vtt',
-							// 	pt: 'https://storage.carrismetropolitana.pt/static/go/hub.pt.vtt',
-							// },
-							videoSrc: 'https://storage.carrismetropolitana.pt/static/go/hub.mp4',
-						},
 					}]}
 				/>
 

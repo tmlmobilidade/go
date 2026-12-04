@@ -36,16 +36,6 @@
 		"infrastructure": {
 			"stops": {
 				"description": "Uma base de paragens unificada para todos os operadores, com funcionalidades essenciais para a manter organizada e sempre atualizada.",
-				"sections": {
-					"1": {
-						"description": "As paragens são a espinha dorsal da rede de transportes.",
-						"title": "As paragens são a espinha dorsal da rede de transportes."
-					},
-					"2": {
-						"description": "As paragens são a espinha dorsal da rede de transportes.",
-						"title": "As paragens são a espinha dorsal da rede de transportes."
-					}
-				},
 				"subtitle": "As paragens são a espinha dorsal da rede de transportes."
 			},
 			"title": "Infraestrutura"
@@ -130,6 +120,12 @@
 		"operators": "Operadores",
 		"vehicle_events": "Eventos de veículos nas últimas 24h",
 		"vehicles_live": "Veículos em circulação"
+	},
+	"LandingVideoModalContent": {
+		"controls": {
+			"sound": "Som",
+			"subtitles": "Legendas"
+		}
 	},
 	"overview": {
 		"LandingOverviewTheme": {
