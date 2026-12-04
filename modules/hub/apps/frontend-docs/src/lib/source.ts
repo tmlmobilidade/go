@@ -1,6 +1,6 @@
 /* * */
 
-import { type InferPageType, loader } from 'fumadocs-core/source';
+import { type InferPageType, llms, loader } from 'fumadocs-core/source';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 import { defineCollections, defineDocs } from 'fumadocs-mdx/macro';
 import { z } from 'zod';
@@ -43,6 +43,12 @@ export const sourceReference = loader({
 export const sourceLab = loader({
 	baseUrl: '/lab',
 	source: lab.toFumadocsSource(),
+});
+
+export const docsLlms = llms(sourceReference, {
+	renderPage: async page => `# ${page.data.title} (${page.url})
+
+${await page.data.getText('processed')}`,
 });
 
 /* * */

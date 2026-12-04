@@ -40,17 +40,12 @@ const nextConfig: NextConfig = {
 	async rewrites() {
 		return [
 			{
-				destination: '/llms.mdx/reference',
-				source: '/reference/index.md',
+				destination: '/llms.mdx/:path*',
+				source: '/:path*.md',
 			},
 			{
-				destination: '/llms.mdx/reference/:path*',
-				source: '/reference/:path*.md',
-			},
-			// local / direct access; prod ingress only exposes /reference/*
-			{
-				destination: '/llms.mdx/reference',
-				source: '/reference.md',
+				destination: '/llms.mdx/:path*',
+				source: '/:path*.txt',
 			},
 		];
 	},
