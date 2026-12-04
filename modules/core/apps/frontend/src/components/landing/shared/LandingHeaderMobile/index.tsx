@@ -33,7 +33,7 @@ export function LandingHeaderMobile({ appearance }: LandingHeaderMobileProps) {
 	return (
 		<div className={styles.controls}>
 			<button aria-haspopup="dialog" aria-label={t('landing:shared.LandingHeaderMobile.language')} className={styles.language} onClick={() => setActiveSheet('language')} type="button">
-				<span aria-hidden="true">{locale.data.locale.toUpperCase()}</span>
+				<span aria-hidden="true">{locale.data.locale?.toUpperCase()}</span>
 				<IconChevronDown aria-hidden="true" size={16} />
 			</button>
 			<button aria-haspopup="dialog" aria-label={t('landing:shared.LandingHeaderPreferences.title')} className={styles.preferences} onClick={() => setActiveSheet('preferences')} type="button">

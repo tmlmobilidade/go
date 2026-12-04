@@ -12,6 +12,24 @@
 		"login": "Login",
 		"toggle_mode": "Alternar modo oscuro"
 	},
+	"LandingHeaderLanguage": {
+		"close": "Cerrar la selección de idioma",
+		"title": "Idioma"
+	},
+	"LandingHeaderMobile": {
+		"language": "Idioma"
+	},
+	"LandingHeaderPreferences": {
+		"accent_colour": "Color de acento",
+		"appearance": "Apariencia",
+		"close": "Cerrar preferencias",
+		"modes": {
+			"dark": "Oscuro",
+			"light": "Claro",
+			"system": "Sistema"
+		},
+		"title": "Preferencias"
+	},
 	"LandingMap": {
 		"close": "Cerrar mapa",
 		"explore": "Explorar el mapa en tiempo real",
@@ -137,29 +155,6 @@
 				"royal": "Morado",
 				"street": "Lima"
 			}
-		}
-	},
-	"shared": {
-		"LandingFooter": {
-			"login": "Entrar en GO"
-		},
-		"LandingHeaderLanguage": {
-			"close": "Cerrar la selección de idioma",
-			"title": "Idioma"
-		},
-		"LandingHeaderMobile": {
-			"language": "Idioma"
-		},
-		"LandingHeaderPreferences": {
-			"accent_colour": "Color de acento",
-			"appearance": "Apariencia",
-			"close": "Cerrar preferencias",
-			"modes": {
-				"dark": "Oscuro",
-				"light": "Claro",
-				"system": "Sistema"
-			},
-			"title": "Preferencias"
 		}
 	},
 	"stats": {

@@ -113,7 +113,7 @@ export function LandingModules() {
 					description={t('landing:LandingModules.meetings.description')}
 					title={t('landing:LandingModules.meetings.title')}
 				>
-					<Section className={styles.meetingActions} flexDirection="row" gap="md" padding="none">
+					<Section className={styles.meetingActions} gap="md" padding="none">
 						<Button classNames={{ label: styles.meetingActionLabel }} label={t('landing:LandingModules.meetings.actions.send_email')} />
 						<Button classNames={{ label: styles.meetingActionLabel }} label={t('landing:LandingModules.meetings.actions.schedule_meeting')} />
 					</Section>

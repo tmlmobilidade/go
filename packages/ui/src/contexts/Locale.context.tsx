@@ -1,5 +1,6 @@
 'use client';
 
+import { useSessionStorage } from '@mantine/hooks';
 import { type Resource } from 'i18next';
 import { createContext, type PropsWithChildren, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { I18nextProvider } from 'react-i18next';
@@ -44,24 +45,31 @@ export const LocaleContextProvider = ({ children, i18n }: PropsWithChildren<Loca
 	// A. Setup Variables
 
 	const [i18nInstance] = useState(() => createI18nInstance(i18n));
-	const [locale, setLocaleState] = useState<string>(DEFAULT_LOCALE_CODE);
+
+	const [localeState, setLocaleState] = useSessionStorage<string | undefined>({
+		defaultValue: DEFAULT_LOCALE_CODE,
+		key: 'locale',
+	});
 
 	useEffect(() => {
-		setLocaleState(getBrowserLocale());
-	}, []);
+		if (localeState) return;
+		const detectedBrowserLocale = getBrowserLocale();
+		if (detectedBrowserLocale) setLocaleState(detectedBrowserLocale);
+	}, [localeState, setLocaleState]);
 
 	//
 	// B. Transform Data
 
 	useEffect(() => {
-		void i18nInstance.changeLanguage(locale);
-		document.documentElement.lang = locale;
-	}, [i18nInstance, locale]);
+		if (!localeState) return;
+		void i18nInstance.changeLanguage(localeState);
+		document.documentElement.lang = localeState;
+	}, [i18nInstance, localeState]);
 
 	const setLocale = useCallback((localeCode: string) => {
 		const matchingLocale = getMatchingLocale(localeCode);
 		setLocaleState(matchingLocale?._id ?? DEFAULT_LOCALE_CODE);
-	}, []);
+	}, [setLocaleState]);
 
 	//
 	// C. Context value
@@ -71,9 +79,9 @@ export const LocaleContextProvider = ({ children, i18n }: PropsWithChildren<Loca
 			setLocale,
 		},
 		data: {
-			locale,
+			locale: localeState,
 		},
-	}), [locale, setLocale]);
+	}), [localeState, setLocale]);
 
 	//
 	// D. Render components

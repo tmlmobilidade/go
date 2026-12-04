@@ -12,6 +12,24 @@
 		"login": "Login",
 		"toggle_mode": "Toggle dark mode"
 	},
+	"LandingHeaderLanguage": {
+		"close": "Close language selection",
+		"title": "Language"
+	},
+	"LandingHeaderMobile": {
+		"language": "Language"
+	},
+	"LandingHeaderPreferences": {
+		"accent_colour": "Accent colour",
+		"appearance": "Appearance",
+		"close": "Close preferences",
+		"modes": {
+			"dark": "Dark",
+			"light": "Light",
+			"system": "System"
+		},
+		"title": "Preferences"
+	},
 	"LandingMap": {
 		"close": "Close map",
 		"explore": "Explore the real-time map",
@@ -49,8 +67,8 @@
 				"schedule_meeting": "Schedule a meeting",
 				"send_email": "Send email"
 			},
-			"description": "In person or on Teams, we are available to talk about what you need.",
-			"title": "Shall we schedule a meeting?"
+			"description": "In person or on Teams, we're available to talk about what you need.",
+			"title": "Let's schedule a meeting?"
 		},
 		"offer": {
 			"offer": {
@@ -137,29 +155,6 @@
 				"royal": "Purple",
 				"street": "Lime"
 			}
-		}
-	},
-	"shared": {
-		"LandingFooter": {
-			"login": "Log in to GO"
-		},
-		"LandingHeaderLanguage": {
-			"close": "Close language selection",
-			"title": "Language"
-		},
-		"LandingHeaderMobile": {
-			"language": "Language"
-		},
-		"LandingHeaderPreferences": {
-			"accent_colour": "Accent colour",
-			"appearance": "Appearance",
-			"close": "Close preferences",
-			"modes": {
-				"dark": "Dark",
-				"light": "Light",
-				"system": "System"
-			},
-			"title": "Preferences"
 		}
 	},
 	"stats": {
