@@ -1,23 +1,28 @@
 'use client';
 
-import { closeModal, openModal, Section } from '@tmlmobilidade/ui';
-import { useTranslation } from 'react-i18next';
+import { Button, closeModal, openModal, Section } from '@tmlmobilidade/ui';
 
 import styles from './styles.module.css';
 
 import { LandingSection } from '../../shared/LandingContainer';
-import { LandingInfoBlock } from '../../shared/LandingInfoBlock';
 
 /* * */
 
-const MODAL_ID = 'extractions-list-modal';
+const MODAL_ID = 'landing-video-modal';
 
 /* * */
 
-export const openLandingVideoModal = (videoSrc: string) => {
+export interface LandingVideoModalContentProps {
+	sections: { description: string, title: string }[]
+	src: string
+}
+
+/* * */
+
+export const openLandingVideoModal = (props: LandingVideoModalContentProps) => {
 	openModal({
 		children: (
-			<LandingVideoModalContent videoSrc={videoSrc} />
+			<LandingVideoModalContent {...props} />
 		),
 		closeOnClickOutside: true,
 		closeOnEscape: true,
@@ -41,31 +46,22 @@ export const closeLandingVideoModal = () => {
 
 /* * */
 
-interface LandingVideoModalContentProps {
-	videoSrc: string
-}
-
-export function LandingVideoModalContent({ videoSrc }: LandingVideoModalContentProps) {
-	//
-
-	const { t } = useTranslation();
-
+export function LandingVideoModalContent({ sections, src }: LandingVideoModalContentProps) {
 	return (
-		<div className={styles.overlay} onClick={closeLandingVideoModal}>
+		<div className={styles.overlay}>
 			<LandingSection>
 				<div className={styles.container}>
 					<video className={styles.video} preload="metadata" autoPlay controls>
-						<source src={videoSrc} type="video/mp4" />
+						<source src={src} type="video/mp4" />
 					</video>
-					<Section padding="lg">
-						<LandingInfoBlock
-							description={t('landing:LandingModules.intro.description')}
-							title={t('landing:LandingModules.intro.title')}
-						/>
-						<LandingInfoBlock
-							description={t('landing:LandingModules.intro.description')}
-							title={t('landing:LandingModules.intro.title')}
-						/>
+					<Section gap="md" padding="lg">
+						<Button label="Fechar" onClick={closeLandingVideoModal} />
+						{sections?.map(item => (
+							<div key={item.title} className={styles.text}>
+								<h2 className={styles.subtitle}>{item.title}</h2>
+								<p className={styles.description}>{item.description}</p>
+							</div>
+						))}
 					</Section>
 				</div>
 			</LandingSection>

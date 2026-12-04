@@ -28,3 +28,19 @@
 	aspect-ratio: 16 / 9;
 	background: #000000;
 }
+
+/* * */
+/* SUBTITLE & DESCRIPTION */
+
+.subtitle,
+.description {
+	font-size: 22px;
+	line-height: 1.28;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+.description {
+	font-weight: 400;
+	padding-bottom: 15px;
+}
