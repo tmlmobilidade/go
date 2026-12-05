@@ -1,27 +1,14 @@
 :root {
-	--theme-ocean-color-primary: #005ADC;
-	--theme-ocean-color-secondary: #0041A0;
-	--theme-ocean-color-background: #E6F0FF;
-	--theme-ocean-color-contrast: #FFF;
-	--theme-ocean-color-shadow: #000A5040;
-	--theme-ocean-chart-color-1: #005ADC;
-	--theme-ocean-chart-color-2: #1A6FE6;
-	--theme-ocean-chart-color-3: #3384F0;
-	--theme-ocean-chart-color-4: #0041A0;
-	--theme-ocean-chart-color-5: #002B6B;
-}
-
-:root[data-mode="dark"] {
-	--theme-ocean-color-primary: #2864B9;
-	--theme-ocean-color-secondary: #1E4B96;
-	--theme-ocean-color-background: #1E283C;
-	--theme-ocean-color-contrast: #CDE1FF;
-	--theme-ocean-color-shadow: #00083D40;
-	--theme-ocean-chart-color-1: #2864B9;
-	--theme-ocean-chart-color-2: #3975C3;
-	--theme-ocean-chart-color-3: #4A86CD;
-	--theme-ocean-chart-color-4: #1E4B96;
-	--theme-ocean-chart-color-5: #143373;
+	--theme-ocean-color-primary: light-dark(#005ADC, #2864B9);
+	--theme-ocean-color-secondary: light-dark(#0041A0, #1E4B96);
+	--theme-ocean-color-background: light-dark(#E6F0FF, #1E283C);
+	--theme-ocean-color-contrast: light-dark(#FFF, #CDE1FF);
+	--theme-ocean-color-shadow: light-dark(#000A5040, #00083D40);
+	--theme-ocean-chart-color-1: light-dark(#005ADC, #2864B9);
+	--theme-ocean-chart-color-2: light-dark(#1A6FE6, #3975C3);
+	--theme-ocean-chart-color-3: light-dark(#3384F0, #4A86CD);
+	--theme-ocean-chart-color-4: light-dark(#0041A0, #1E4B96);
+	--theme-ocean-chart-color-5: light-dark(#002B6B, #143373);
 }
 
 /* * */

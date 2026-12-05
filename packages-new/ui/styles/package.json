@@ -22,6 +22,12 @@
 			"default": "./src/fonts/index.ts"
 		}
 	},
+	"browserslist": [
+		"chrome >= 123",
+		"edge >= 123",
+		"firefox >= 120",
+		"safari >= 17.5"
+	],
 	"scripts": {
 		"lint": "eslint ./src && tsc --noEmit",
 		"lint:fix": "eslint ./src --fix",
