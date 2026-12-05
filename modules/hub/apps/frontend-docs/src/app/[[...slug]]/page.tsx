@@ -3,8 +3,8 @@
 import { sourceReference } from '@/lib/source';
 // import { getGithubLastEdit } from 'fumadocs-core/content/github';
 import { getMDXComponents } from '@/mdx-components';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/notebook/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/page';
 import { notFound } from 'next/navigation';
 
 /* * */

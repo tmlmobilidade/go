@@ -40,10 +40,10 @@
 		"@tmlmobilidade/go-utils-exec": "*",
 		"nodemailer": "10.6.3",
 		"react": "19.3.1",
-		"react-email": "6.11.18"
+		"react-email": "6.11.19"
 	},
 	"devDependencies": {
-		"@react-email/ui": "6.11.18",
+		"@react-email/ui": "6.11.19",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.11",
 		"@types/nodemailer": "8.0.2",

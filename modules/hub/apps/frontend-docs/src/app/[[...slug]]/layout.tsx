@@ -17,7 +17,7 @@ export default function Layout({ children }: PropsWithChildren) {
 	return (
 		<DocsLayout
 			{...baseOptions()}
-			sidebar={{ className: 'w-auto' }}
+			// sidebar={{ className: 'w-auto' }}
 			tree={sourceReference.getPageTree()}
 		>
 			{children}

@@ -36,6 +36,14 @@
 	content-visibility: visible !important;
 }
 
+/* The TOC column is 0 until its node is mounted, so it collapses while a page swaps. */
+@media (width >= 80rem) {
+	[id='nd-docs-layout'],
+	[id='nd-notebook-layout'] {
+		--fd-toc-width: 268px;
+	}
+}
+
 /* * */
 /* TYPOGRAPHY */
 
