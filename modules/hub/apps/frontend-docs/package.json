@@ -22,46 +22,28 @@
 		"safari >= 17.5"
 	],
 	"dependencies": {
-		"@fuma-translate/react": "^1.0.2",
-		"@fumadocs/language": "^0.2.21",
-		"@radix-ui/react-collapsible": "1.2.2",
-		"@radix-ui/react-popover": "^1.3.2",
-		"@radix-ui/react-presence": "^1.1.12",
-		"@radix-ui/react-scroll-area": "^1.4.1",
-		"@radix-ui/react-tabs": "1.2.2",
 		"@tabler/icons-react": "3.55.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-ui-styles": "*",
-		"@tmlmobilidade/ui": "*",
-		"class-variance-authority": "0.7.1",
 		"fumadocs-core": "16.19.11",
 		"fumadocs-mdx": "15.6.6",
 		"fumadocs-ui": "16.19.11",
 		"katex": "0.19.1",
-		"lucide-react": "1.88.0",
 		"next": "16.5.0",
-		"next-themes": "^0.4.6",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"rehype-katex": "7.0.1",
-		"remark-math": "6.0.0",
-		"scroll-into-view-if-needed": "^3.2.1",
-		"tailwind-merge": "3.7.3",
-		"unist-util-visit": "5.2.0",
-		"zod": "4.6.7"
+		"remark-math": "6.0.0"
 	},
 	"devDependencies": {
 		"@tailwindcss/postcss": "4.3.5",
-		"@tmlmobilidade/eslint": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/mdx": "2.0.14",
 		"@types/node": "26.6.11",
 		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
 		"postcss": "8.5.34",
-		"serve": "14.2.8",
 		"tailwindcss": "4.3.5",
-		"typescript": "6.0.3",
-		"vite": "8.4.1"
+		"typescript": "6.0.3"
 	}
 }
