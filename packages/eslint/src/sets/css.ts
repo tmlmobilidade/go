@@ -12,7 +12,6 @@ export default {
 		'comment-empty-line-before': ['always', { ignore: ['after-comment'] }],
 		'declaration-block-no-duplicate-properties': true,
 		'declaration-block-no-shorthand-property-overrides': true,
-		'declaration-block-single-line-max-declarations': 0,
 		'declaration-empty-line-before': ['never'],
 		'function-calc-no-unspaced-operator': true,
 		'length-zero-no-unit': true,
