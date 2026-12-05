@@ -21,7 +21,6 @@ type BaseProviderProps = LocaleContextProps & VersionContextProps & {
 	 * @dangerous
 	 */
 	theme?: MantineProviderProps['theme']
-
 };
 
 /**
