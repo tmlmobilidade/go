@@ -13,8 +13,6 @@
 		"edit": "npx --yes @fumadocs-editor/studio",
 		"lint": "eslint ./src && tsc --noEmit",
 		"lint:fix": "eslint --fix ./src",
-		"prebuild": "mkdir -p public/files && rm -rf public/files/docs && cp -R content/docs/files public/files/docs",
-		"predev": "mkdir -p public/files && rm -rf public/files/docs && ln -sfn ../../content/docs/files public/files/docs",
 		"types:check": "next typegen && tsc --noEmit"
 	},
 	"browserslist": [

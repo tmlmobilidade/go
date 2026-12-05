@@ -19,11 +19,8 @@ export default defineConfig({
 				},
 				transformers: [transformerEscape()],
 			},
-			rehypePlugins: plugins => [
-				rehypeKatex,
-				remarkMath,
-				...plugins,
-			],
+			rehypePlugins: plugins => [rehypeKatex, ...plugins],
+			remarkPlugins: plugins => [remarkMath, ...plugins],
 		};
 	},
 });

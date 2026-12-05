@@ -9,11 +9,12 @@ export default defineConfig({
 	media: {
 		resolve(src) {
 			if (/^[a-z]+:/i.test(src)) return src;
+			// Document URLs are /files/<name>; Studio serves uploads from <root>/assets.
 			const name = src
-				.replace(/^\/files\/docs\//, '')
-				.replace(/^\.\/files\//, '')
-				.replace(/^files\//, '');
-			return `${ASSET_ENDPOINT}/files/${name}`;
+				.replace(/^\/files\//, '')
+				.replace(/^\.\/assets\//, '')
+				.replace(/^assets\//, '');
+			return `${ASSET_ENDPOINT}/assets/${name}`;
 		},
 		async upload(file) {
 			const res = await fetch(UPLOAD_ENDPOINT, {
@@ -23,10 +24,9 @@ export default defineConfig({
 			});
 			if (!res.ok) throw new Error(`upload failed: ${res.status}`);
 			const { src } = (await res.json()) as { src: string };
-			// Studio stores under <root>/files and returns ./files/<name>.
-			// Rewrite to a site-absolute path Next can import from public/.
-			const name = src.replace(/^\.\/files\//, '');
-			return `/files/docs/${name}`;
+			// Studio always returns ./assets/<name>; rewrite to the public URL shape.
+			const name = src.replace(/^\.\/assets\//, '');
+			return `/files/${name}`;
 		},
 	},
 	root: 'content/docs',
