@@ -32,15 +32,6 @@ export default [
 				html: true,
 			}],
 
-			// JSX Props organization
-			'@stylistic/jsx-sort-props': ['error', {
-				ignoreCase: true,
-				multiline: 'last',
-				reservedFirst: ['key', 'ref'],
-				shorthandLast: true,
-			}],
-			'perfectionist/sort-jsx-props': 'off',
-
 			// JSX Best practices
 			'@stylistic/jsx-closing-bracket-location': ['error', 'tag-aligned'],
 			'@stylistic/jsx-closing-tag-location': 'error',
@@ -79,9 +70,16 @@ export default [
 		},
 		rules: {
 			// JSX Rules
+			'perfectionist/sort-jsx-props': 'off',
 			'react-hooks/exhaustive-deps': 'warn',
 			'react-hooks/rules-of-hooks': 'error',
 			'react/jsx-key': 'error',
+			'react/jsx-sort-props': ['error', {
+				ignoreCase: true,
+				multiline: 'last',
+				reservedFirst: ['key', 'ref'],
+				shorthandLast: true,
+			}],
 			'react/no-children-prop': 'error',
 			'react/no-unescaped-entities': 'error',
 		},

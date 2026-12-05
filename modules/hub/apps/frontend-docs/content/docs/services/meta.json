@@ -1,0 +1,10 @@
+{
+	"pages": [
+		"index",
+		"maps",
+		"valhalla",
+		"motis",
+		"nominatim",
+		"tts"
+	]
+}

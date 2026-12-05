@@ -21,11 +21,7 @@ export const indentConfig: Config[] = [
 	{
 		files: ['**/*.tsx', '**/*.jsx'],
 		rules: {
-			// JSX Indentation and formatting
-			'@stylistic/jsx-indent': ['error', 'tab', {
-				checkAttributes: true,
-				indentLogicalExpressions: true,
-			}],
+			// Element indentation is handled by @stylistic/indent.
 			'@stylistic/jsx-indent-props': ['error', 'tab'],
 		},
 	},

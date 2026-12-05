@@ -83,7 +83,9 @@ export function validationTransform<TInput, TOutput>(validate: (value: TInput) =
 /** A fixed-language map. Safe to use concurrently without changing global language. */
 export function createValidationErrorMap(locale = 'pt') {
 	const language = getLocale(locale);
-	const base = makeZodI18nMap({ handlePath: false, ns: 'validation', t: instance.getFixedT });
+	// Bind the language. i18next 27's TFunction is not assignable to zod-i18n-map's translator, and passing getFixedT itself translates nothing.
+	const translate = instance.getFixedT(language, 'validation');
+	const base = makeZodI18nMap({ handlePath: false, ns: 'validation', t: (key, options) => translate(key, options as never) });
 	const resolve: z.core.$ZodErrorMap = (issue) => {
 		if ('validation' in issue) {
 			const metadata = issue.validation as { key: ValidationKey, values: ValidationValues };

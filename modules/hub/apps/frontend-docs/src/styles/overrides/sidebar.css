@@ -1,0 +1,20 @@
+/* stylelint-disable selector-id-pattern */
+/* stylelint-disable selector-class-pattern */
+
+aside#nd-sidebar {
+	width: auto;
+}
+
+#nd-sidebar > div.flex.flex-col.gap-3.p-4.pb-2 > div > button {
+	margin: unset;
+}
+
+#nd-sidebar > div.flex.flex-col.gap-3.p-4.pb-2 > div > a.inline-flex.text-\[0\.9375rem\].items-center.gap-2\.5.font-medium.me-auto {
+	display: none;
+}
+
+#nd-sidebar > div.overflow-hidden.min-h-0.flex-1 > div > div > p {
+	font-size: 13px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
