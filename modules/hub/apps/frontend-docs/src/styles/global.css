@@ -1,11 +1,10 @@
 /* stylelint-disable selector-class-pattern */
 
-@import 'tailwindcss';
-@import 'fumadocs-ui/css/black.css';
-@import 'fumadocs-ui/css/preset.css';
+/* Utilities stay above the UI reset. Import order cannot move layers that are already named. */
+@layer theme, base, mantine, go-ui-reset, go-ui-color, components, utilities;
 
-/* relative to this file: src/styles → app node_modules */
-@source '../../node_modules/fumadocs-ui/dist/**/*.js';
+@import url('fumadocs-ui/css/style.css');
+@import url('fumadocs-ui/css/black.css');
 
 :root {
 	--color-fd-background: var(--color-system-background-200);
