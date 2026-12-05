@@ -13,6 +13,10 @@
 			"types": "./index.ts",
 			"default": "./index.ts"
 		},
+		"./colors": {
+			"types": "./src/colors/index.ts",
+			"default": "./src/colors/index.ts"
+		},
 		"./fonts": {
 			"types": "./src/fonts/index.ts",
 			"default": "./src/fonts/index.ts"

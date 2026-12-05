@@ -1,3 +1,5 @@
+@layer go-ui-styles-fonts {
+
 :root {
 
 	/* FAMILY */
@@ -24,4 +26,6 @@
 
 * {
 	font-family: var(--font-family-default);
+}
+
 }
