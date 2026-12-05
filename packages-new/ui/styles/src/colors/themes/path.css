@@ -1,0 +1,27 @@
+:root {
+	--theme-path-color-primary: light-dark(#a09682, #6e6a64);
+	--theme-path-color-secondary: light-dark(#8c826e, #5f5a55);
+	--theme-path-color-background: light-dark(#f0f0eb, #232328);
+	--theme-path-color-contrast: light-dark(#fff, #d2cdc8);
+	--theme-path-color-shadow: light-dark(#32322d40, #32322d40);
+	--theme-path-chart-color-1: light-dark(#a09682, #6e6a64);
+	--theme-path-chart-color-2: light-dark(#AAA08C, #78746E);
+	--theme-path-chart-color-3: light-dark(#B4AA96, #827E78);
+	--theme-path-chart-color-4: light-dark(#8c826e, #5f5a55);
+	--theme-path-chart-color-5: light-dark(#726A58, #4B4742);
+}
+
+/* * */
+
+:root[data-theme="path"] {
+	--color-primary: var(--theme-path-color-primary);
+	--color-secondary: var(--theme-path-color-secondary);
+	--color-background: var(--theme-path-color-background);
+	--color-contrast: var(--theme-path-color-contrast);
+	--color-shadow: var(--theme-path-color-shadow);
+	--chart-color-1: var(--theme-path-chart-color-1);
+	--chart-color-2: var(--theme-path-chart-color-2);
+	--chart-color-3: var(--theme-path-chart-color-3);
+	--chart-color-4: var(--theme-path-chart-color-4);
+	--chart-color-5: var(--theme-path-chart-color-5);
+}

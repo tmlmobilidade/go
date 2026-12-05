@@ -1,0 +1,467 @@
+---
+title: 🗺️ Cobertura
+description: Descobre que operadores e regiões estão disponíveis nos dados abertos.
+---
+## Estado da Arte
+
+Nesta página pretende-se compilar um mapa do sistema de transportes públicos nacional para funcionar como um guia para quem necessita de aceder a dados abertos de uma determinada região. É um trabalho em curso, e sem fim à vista. Pedimos-te que reportes o erro caso o encontres, para manter esta página atual e útil.
+
+## Área Metropolitana de Lisboa
+
+A Área Metropolitana de Lisboa é uma associação pública de âmbito territorial, composta pelos municípios de Alcochete, Almada, Amadora, Barreiro, Cascais, Lisboa, Loures, Mafra, Moita, Montijo, Odivelas, Oeiras, Palmela, Seixal, Sesimbra, Setúbal, Sintra e Vila Franca de Xira.
+
+Guia-se pelo interesse público, e tem como missão a promoção, otimização e defesa dos interesses estratégicos da região metropolitana. Desde 2015, é a autoridade para os serviços públicos de transporte de passageiros inter-municipais que se desenvolvam integral ou maioritariamente na região metropolitana de Lisboa. [Fonte](https://www.aml.pt/sobre/quem-somos/)
+
+### Carris Metropolitana
+
+A Carris Metropolitana é o operador municipal de autocarros de 15 dos 18 municípios da AML e o operador inter-municipal de autocarros de todos os 18 municípios. É a maior operação rodoviária do país, com mais de 21.000 viagens num dia útil, e transporta mais de 700 mil passageiros num dia útil.
+
+Para mais informações visita o site oficial em [carrismetropolitana.pt](https://carrismetropolitana.pt)
+
+| Funcionalidade GTFS       | Disponibilidade |                 Link de Acesso                 |
+| :------------------------ | :-------------: | :--------------------------------------------: |
+| GTFS Scheduled            |        ✅        |    https://api.carrismetropolitana.pt/gtfs     |
+| GTFS-RT Service Alerts    |        ✅        |  https://api.carrismetropolitana.pt/alerts.pb  |
+| GTFS-RT Vehicle Positions |        ✅        | https://api.carrismetropolitana.pt/vehicles.pb |
+| GTFS-RT Trip Updates      |        ❌        |                       -                        |
+
+### Carris (municipal)
+
+A Carris opera no município de Lisboa mais de 700 autocarros, elétricos e elevadores.
+
+Para mais informações visita o site oficial em [carris.pt](https://www.carris.pt)
+
+| Funcionalidade GTFS       | Disponibilidade |                       Link de Acesso                        |
+| :------------------------ | :-------------: | :---------------------------------------------------------: |
+| GTFS Scheduled            |        ✅        |    https://gateway.carris.pt/gateway/gtfs/api/v2.8/GTFS     |
+| GTFS-RT Service Alerts    |        -        |                              -                              |
+| GTFS-RT Vehicle Positions |        ✅        | [Carris Developers Portal](https://gateway.carris.pt/apiui) |
+| GTFS-RT Trip Updates      |        -        |                              -                              |
+
+### MobiCascais
+
+A MobiCascais é o sistema integrado de gestão da mobilidade sustentável de Cascais, assente numa plataforma integradora de vários operadores de serviços de transporte e numa rede de infraestruturas e equipamentos. [Fonte](https://mobi.cascais.pt/geral/o-mobicascais)
+
+Para mais informações visita o site oficial em [mobi.cascais.pt](https://mobi.cascais.pt)
+
+| Funcionalidade GTFS       | Disponibilidade |                                                                                            Link de Acesso                                                                                            |
+| :------------------------ | :-------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| GTFS Scheduled            |        ✅        | [https://drive.usercontent.google.com/u/0/uc?id=13ucYiAJRtu-gXsLa02qKJrGOgDjbnUWX&export=download](https://drive.usercontent.google.com/u/0/uc?id=13ucYiAJRtu-gXsLa02qKJrGOgDjbnUWX&export=download) |
+| GTFS-RT Service Alerts    |       TBD       |                                                                                                 TBD                                                                                                  |
+| GTFS-RT Vehicle Positions |       TBD       |                                                                                                 TBD                                                                                                  |
+| GTFS-RT Trip Updates      |       TBD       |                                                                                                 TBD                                                                                                  |
+
+### Metro de Lisboa
+
+O Metro de Lisboa opera na cidade de Lisboa, ligando várias zonas da capital através de uma rede de quatro linhas.
+
+Para mais informações visita o site oficial em [metrolisboa.pt](https://www.metrolisboa.pt)
+
+| Funcionalidade GTFS       | Disponibilidade |                       Link de Acesso                        |
+| :------------------------ | :-------------: | :---------------------------------------------------------: |
+| GTFS Scheduled            |        ✅        | https://www.metrolisboa.pt/google_transit/googleTransit.zip |
+| GTFS-RT Service Alerts    |       TBD       |                             TBD                             |
+| GTFS-RT Vehicle Positions |       TBD       |                             TBD                             |
+| GTFS-RT Trip Updates      |       TBD       |                             TBD                             |
+
+### Transportes Coletivos do Barreiro
+
+Os Transportes Coletivos do Barreiro asseguram o serviço de transporte público rodoviário no município do Barreiro.
+
+Para mais informações visita o site oficial em [tcbarreiro.pt](https://www.tcbarreiro.pt)
+
+| Funcionalidade GTFS       | Disponibilidade |                                       Link de Acesso                                       |
+| :------------------------ | :-------------: | :----------------------------------------------------------------------------------------: |
+| GTFS Scheduled            |        ✅        | [https://backend.tcbarreiro.pt/download-gtfs](https://backend.tcbarreiro.pt/download-gtfs) |
+| GTFS-RT Service Alerts    |       TBD       |                                            TBD                                             |
+| GTFS-RT Vehicle Positions |       TBD       |                                            TBD                                             |
+| GTFS-RT Trip Updates      |       TBD       |                                            TBD                                             |
+
+### Transtejo e Soflusa
+
+A Transtejo Soflusa é a empresa responsável pelo transporte fluvial de passageiros no rio Tejo, ligando Lisboa aos concelhos da margem sul
+
+Para mais informações visita o site oficial em [ttsl.pt/](https://ttsl.pt/)
+
+| Funcionalidade GTFS       | Disponibilidade |                                                        Link de Acesso                                                        |
+| :------------------------ | :-------------: | :--------------------------------------------------------------------------------------------------------------------------: |
+| GTFS Scheduled            |        ✅        | [https://api.transtejo.pt/files/GTFS.zip](https://api.transtejo.pt/files/GTFS.zip "https://api.transtejo.pt/files/gtfs.zip") |
+| GTFS-RT Service Alerts    |       TBD       |                                                             TBD                                                              |
+| GTFS-RT Vehicle Positions |       TBD       |                                                             TBD                                                              |
+| GTFS-RT Trip Updates      |       TBD       |                                                             TBD                                                              |
+
+### Fertagus
+
+A Fertagus opera o serviço no eixo ferroviário Norte/Sul, ligando Lisboa a várias estações da Margem Sul. É responsável pela exploração da ligação ferroviária, manutenção dos comboios e de algumas estações (do Pragal a Penalva), e pela venda de títulos de transporte.
+
+Para mais informações visita o site oficial em [fertagus.pt](https://www.fertagus.pt/)
+
+| Funcionalidade GTFS       | Disponibilidade |                                                Link de Acesso                                                |
+| :------------------------ | :-------------: | :----------------------------------------------------------------------------------------------------------: |
+| GTFS Scheduled            |        ✅        | [https://www.fertagus.pt/GTFSTMLzip/Fertagus_GTFS.zip](https://www.fertagus.pt/GTFSTMLzip/Fertagus_GTFS.zip) |
+| GTFS-RT Service Alerts    |       TBD       |                                                     TBD                                                      |
+| GTFS-RT Vehicle Positions |       TBD       |                                                     TBD                                                      |
+| GTFS-RT Trip Updates      |       TBD       |                                                     TBD                                                      |
+
+### Metro Transportes do Sul (MTS)
+
+O Metro Transportes do Sul é o sistema de metro ligeiro que serve os concelhos de Almada e Seixal.
+
+Para mais informações visita o site oficial em [mts.pt](https://www.mts.pt/)
+
+| Funcionalidade GTFS       | Disponibilidade |                               Link de Acesso                               |
+| :------------------------ | :-------------: | :------------------------------------------------------------------------: |
+| GTFS Scheduled            |        ✅        | [https://mts.pt/imt/MTS-20240129.zip](https://mts.pt/imt/MTS-20240129.zip) |
+| GTFS-RT Service Alerts    |       TBD       |                                    TBD                                     |
+| GTFS-RT Vehicle Positions |       TBD       |                                    TBD                                     |
+| GTFS-RT Trip Updates      |       TBD       |                                    TBD                                     |
+
+### Comboios de Portugal (CP)
+
+A Comboios de Portugal (CP) é a empresa pública responsável pelo transporte ferroviário de passageiros em Portugal, operando serviços urbanos, regionais, inter-regionais e de longo curso.
+
+Para mais informações visita o site oficial em [cp.pt](https://www.cp.pt/pt)
+
+| Funcionalidade GTFS       | Disponibilidade |                                                  Link de Acesso                                                  |
+| :------------------------ | :-------------: | :--------------------------------------------------------------------------------------------------------------: |
+| GTFS Scheduled            |        ✅        | [https://publico.cp.pt/gtfs/gtfs.zip](https://publico.cp.pt/gtfs/gtfs.zip "https://publico.cp.pt/gtfs/gtfs.zip") |
+| GTFS-RT Service Alerts    |       TBD       |                                                       TBD                                                        |
+| GTFS-RT Vehicle Positions |       TBD       |                                                       TBD                                                        |
+| GTFS-RT Trip Updates      |       TBD       |                                                       TBD                                                        |
+
+Lista antiga:
+
+| Public Transit Operator                  |                              GTFS Schedule                              | GTFS Realtime |
+| ---------------------------------------- | :---------------------------------------------------------------------: | :-----------: |
+| Comboios de Portugal (CP)                |              ✅ [Link](https://publico.cp.pt/gtfs/gtfs.zip)              |       -       |
+| Transtejo Soflusa (TTSL)                 |            ✅ [Link](https://api.transtejo.pt/files/GTFS.zip)            |       -       |
+| Transportes Colectivos do Barreiro (TCB) |                   ✅ [Link](https://www.tcbarreiro.pt)                   |       -       |
+| Fertagus                                 | ✅ [Link](https://nap-portugal.imt-ip.pt/nap/multimodalsupplydetail/185) |       -       |
+| Metro Transportes do Sul (MTS)           | ✅ [Link](https://nap-portugal.imt-ip.pt/nap/multimodalsupplydetail/200) |       -       |
+
+
+## Área Metropolitana do Porto
+
+A Área Metropolitana do Porto (AMP) é uma associação de municípios de direito público com fins múltiplos, composta pelos municípios de Arouca, Espinho, Gondomar, Maia, Matosinhos, Oliveira de Azeméis, Paredes, Porto, Póvoa de Varzim, Santa Maria da Feira, Santo Tirso, São João da Madeira, Trofa, Vale de Cambra, Valongo, Vila do Conde e Vila Nova de Gaia. [Fonte](https://portalautarquico.dgal.gov.pt/pt-PT/entidades-locais/areas-metropolitanas/area-metropolitana-do-porto/)
+
+Tem como missão promover o planeamento e a gestão estratégica do desenvolvimento económico, social e ambiental do território que representa, estimulando a cooperação e coordenação entre os municípios que a compõem para responder a desafios comuns, incluindo a mobilidade metropolitana e a promoção de políticas públicas integradas. [Fonte](https://www.amp.pt/amp-instituicao/zone-amp-instituicao-or-area-metropolitana-do-porto/)
+
+### STCP
+
+A STCP opera a rede de autocarros urbanos nos municípios de Porto, Vila Nova de Gaia, Matosinhos, Gondomar, Maia e Valongo, integrando o sistema tarifário _Andante_.
+
+Para mais informações visita o site oficial em [stcp.pt](https://www.stcp.pt)
+
+| Funcionalidade GTFS       | Disponibilidade |                                                                                                                                                                                                                     Link de Acesso                                                                                                                                                                                                                      |
+| :------------------------ | :-------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| GTFS Scheduled            |        ✅        | [https://opendata.porto.digital/dataset/5275c986-592c-43f5-8f87-aabbd4e4f3a4/resource/3c88db83-09be-46a4-a22d-07d45f999757/download/gtfs_feed.zip](https://opendata.porto.digital/dataset/5275c986-592c-43f5-8f87-aabbd4e4f3a4/resource/3c88db83-09be-46a4-a22d-07d45f999757/download/gtfs_feed.zip "https://opendata.porto.digital/dataset/5275c986-592c-43f5-8f87-aabbd4e4f3a4/resource/3c88db83-09be-46a4-a22d-07d45f999757/download/gtfs_feed.zip") |
+| GTFS-RT Service Alerts    |       TBD       |                                                                                                                                                                                                                           TBD                                                                                                                                                                                                                           |
+| GTFS-RT Vehicle Positions |       TBD       |                                                                                                                                                                                                                           TBD                                                                                                                                                                                                                           |
+| GTFS-RT Trip Updates      |       TBD       |                                                                                                                                                                                                                           TBD                                                                                                                                                                                                                           |
+
+### Metro do Porto
+
+O Metro do Porto é a rede de metropolitano ligeiro que cobre grande parte da Área Metropolitana do Porto, composta por 6 linhas que ligam várias zonas da região.
+
+Para mais informações visita o site oficial em [metrodoporto.pt](https://www.metrodoporto.pt)
+
+| Funcionalidade GTFS       | Disponibilidade |                                                                                                                                                               Link de Acesso                                                                                                                                                               |
+| :------------------------ | :-------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| GTFS Scheduled            |        ✅        | [https://opendata.porto.digital/dataset/15f22603-a216-492a-ab1c-40b1d8aa2f08/resource/dc78a9c2-e3e3-4e8d-823d-08ae99666682/download/horarios_gtfs_mdp_02_04_2026.zip](https://opendata.porto.digital/dataset/15f22603-a216-492a-ab1c-40b1d8aa2f08/resource/dc78a9c2-e3e3-4e8d-823d-08ae99666682/download/horarios_gtfs_mdp_02_04_2026.zip) |
+| GTFS-RT Service Alerts    |       TBD       |                                                                                                                                                                    TBD                                                                                                                                                                     |
+| GTFS-RT Vehicle Positions |       TBD       |                                                                                                                                                                    TBD                                                                                                                                                                     |
+| GTFS-RT Trip Updates      |       TBD       |                                                                                                                                                                    TBD                                                                                                                                                                     |
+
+### Unir
+A UNIR é a rede intermunicipal de autocarros da Área Metropolitana do Porto, que liga os 17 municípios da região, integrando o sistema tarifário _Andante_.
+
+Para mais informações visita o site oficial em [unirmobilidade.pt]()
+
+| Funcionalidade GTFS       | Disponibilidade | Link de Acesso |
+| :------------------------ | :-------------: | :------------: |
+| GTFS Scheduled            |       TBD       |      TBD       |
+| GTFS-RT Service Alerts    |       TBD       |      TBD       |
+| GTFS-RT Vehicle Positions |       TBD       |      TBD       |
+| GTFS-RT Trip Updates      |       TBD       |      TBD       |
+
+
+## Comunidades Intermunicipais (CIMs)
+
+As Comunidades Intermunicipais são responsáveis pela coordenação e integração dos serviços de transporte dentro das áreas de atuação, quando lhes são delegadas competências de autoridade de transporte.
+
+### CIM do Alto Minho
+
+A CIM do Alto Minho é a entidade intermunicipal responsável pela coordenação estratégica e articulação de políticas entre os municípios da região, assegurando o planeamento e a gestão do desenvolvimento económico, social e ambiental, bem como a organização e gestão de serviços de interesse supramunicipal, incluindo os transportes públicos rodoviários intermunicipais.
+
+Para mais informações visita o site oficial em [cim-altominho.pt](https://www.cim-altominho.pt)
+
+|Funcionalidade GTFS|Disponibilidade|Link de Acesso|
+|:--|:-:|:-:|
+|GTFS Scheduled|TBD|TBD|
+|GTFS-RT Service Alerts|TBD|TBD|
+|GTFS-RT Vehicle Positions|TBD|TBD|
+|GTFS-RT Trip Updates|TBD|TBD|
+
+### CIM do Cávado
+
+A CIM do Cávado é a entidade responsável por articular e promover interesses comuns entre os municípios da região, coordenando o planeamento estratégico e a gestão do desenvolvimento económico, social e ambiental, bem como a organização e gestão de serviços intermunicipais.
+
+Para mais informações visita o site oficial em [cimcavado.pt](https://www.cimcavado.pt)
+
+| Funcionalidade GTFS       | Disponibilidade |                                                                                                                                                    Link de Acesso                                                                                                                                                    |
+| :------------------------ | :-------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| GTFS Scheduled            |        ✅        | [https://minhoaccesspoint.eu/dataset/rede-de-transporte-publico-cim-cavado/resource/fe33292a-b695-4c62-961b-e775e0fb38c4/download/CIMCavado_2025_GTFS.zip](https://minhoaccesspoint.eu/dataset/rede-de-transporte-publico-cim-cavado/resource/fe33292a-b695-4c62-961b-e775e0fb38c4/download/CIMCavado_2025_GTFS.zip) |
+| GTFS-RT Service Alerts    |       TBD       |                                                                                                                                                         TBD                                                                                                                                                          |
+| GTFS-RT Vehicle Positions |       TBD       |                                                                                                                                                         TBD                                                                                                                                                          |
+| GTFS-RT Trip Updates      |       TBD       |                                                                                                                                                         TBD                                                                                                                                                          |
+
+### CIM do Ave
+
+A CIM do Ave é a entidade que promove a cooperação entre os municípios da região, assegurando a gestão de projetos e o planeamento estratégico de âmbito intermunicipal, nomeadamente nas áreas da mobilidade e dos transportes públicos.
+
+Para mais informações visita o site oficial em [cim-ave.pt](https://www.cim-ave.pt)
+
+| Funcionalidade GTFS       | Disponibilidade |                                                                                                                                        Link de Acesso                                                                                                                                        |
+| :------------------------ | :-------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| GTFS Scheduled            |        ✅        | [https://minhoaccesspoint.eu/dataset/d4d6e951-1fb5-45f7-a36f-5484cc79a95d/resource/cbe81174-a474-4249-873e-7d2156e976f3/download/gtfs_ave.zip](https://minhoaccesspoint.eu/dataset/d4d6e951-1fb5-45f7-a36f-5484cc79a95d/resource/cbe81174-a474-4249-873e-7d2156e976f3/download/gtfs_ave.zip) |
+| GTFS-RT Service Alerts    |       TBD       |                                                                                                                                             TBD                                                                                                                                              |
+| GTFS-RT Vehicle Positions |       TBD       |                                                                                                                                             TBD                                                                                                                                              |
+| GTFS-RT Trip Updates      |       TBD       |                                                                                                                                             TBD                                                                                                                                              |
+
+### CIM do Alto Tâmega e Barroso
+
+A CIM do Alto Tâmega e Barroso é a entidade intermunicipal responsável por definir e implementar estratégias de desenvolvimento regional, assegurando a articulação entre municípios e a coordenação de investimentos e políticas de âmbito supramunicipal, incluindo o planeamento e a gestão da mobilidade e dos transportes públicos.
+
+Para mais informações visita o site oficial em  [cimat.pt](https://www.cimat.pt) 
+
+| Funcionalidade GTFS       | Disponibilidade | Link de Acesso |
+| :------------------------ | :-------------: | :------------: |
+| GTFS Scheduled            |       TBD       |      TBD       |
+| GTFS-RT Service Alerts    |       TBD       |      TBD       |
+| GTFS-RT Vehicle Positions |       TBD       |      TBD       |
+| GTFS-RT Trip Updates      |       TBD       |      TBD       |
+
+### CIM do Tâmega e Sousa
+
+A CIM do Tâmega e Sousa é a entidade responsável por coordenar o desenvolvimento regional e promover a articulação entre os municípios da sua área, incluindo a gestão e o planeamento dos serviços de transporte público intermunicipais.
+
+Para mais informações visita o site oficial em [cimtamegaesousa.pt](https://www.cimtamegaesousa.pt)
+
+|Funcionalidade GTFS|Disponibilidade|Link de Acesso|
+|:--|:-:|:-:|
+|GTFS Scheduled|TBD|TBD|
+|GTFS-RT Service Alerts|TBD|TBD|
+|GTFS-RT Vehicle Positions|TBD|TBD|
+|GTFS-RT Trip Updates|TBD|TBD|
+
+### CIM do Douro
+
+A CIM do Douro é a entidade responsável por promover a cooperação intermunicipal e assegurar o planeamento estratégico dos transportes públicos para melhorar a mobilidade e a ligação entre os territórios do Douro.
+
+Para mais informações visita o site oficial em [cimdouro.pt]( https://www.cimdouro.pt)
+
+|Funcionalidade GTFS|Disponibilidade|Link de Acesso|
+|:--|:-:|:-:|
+|GTFS Scheduled|TBD|TBD|
+|GTFS-RT Service Alerts|TBD|TBD|
+|GTFS-RT Vehicle Positions|TBD|TBD|
+|GTFS-RT Trip Updates|TBD|TBD|
+
+
+### CIM das Terras de Trás-os-Montes
+
+A CIM das Terras de Trás-os-Montes é a entidade responsável por articular a cooperação entre os municípios da região, promovendo a coordenação regional e assegurando o planeamento e a gestão dos transportes públicos intermunicipais.
+
+Para mais informações visita o site oficial em [cim-ttm.pt](https://www.cim-ttm.pt)
+
+|Funcionalidade GTFS|Disponibilidade|Link de Acesso|
+|:--|:-:|:-:|
+|GTFS Scheduled|TBD|TBD|
+|GTFS-RT Service Alerts|TBD|TBD|
+|GTFS-RT Vehicle Positions|TBD|TBD|
+|GTFS-RT Trip Updates|TBD|TBD|
+
+### CIM da Região de Aveiro
+
+A CIM da Região de Aveiro coordena políticas intermunicipais, promovendo a articulação e o planeamento estratégico de serviços públicos essenciais, com o objetivo de fortalecer a coesão e o desenvolvimento sustentável da região.
+
+Para mais informações visita o site oficial em [regiaodeaveiro.pt](https://www.regiaodeaveiro.pt)
+
+|Funcionalidade GTFS|Disponibilidade|Link de Acesso|
+|:--|:-:|:-:|
+|GTFS Scheduled|TBD|TBD|
+|GTFS-RT Service Alerts|TBD|TBD|
+|GTFS-RT Vehicle Positions|TBD|TBD|
+|GTFS-RT Trip Updates|TBD|TBD|
+
+### CIM da Região de Coimbra
+
+A CIM da Região de Coimbra é responsável pela coordenação intermunicipal e pelo planeamento estratégico dos serviços de transporte público, promovendo a mobilidade integrada e contribuindo para o desenvolvimento sustentável e a coesão da região.
+
+Para mais informações visita o site oficial em [cim-regiaodecoimbra.pt](https://www.cim-regiaodecoimbra.pt)
+
+|Funcionalidade GTFS|Disponibilidade|Link de Acesso|
+|:--|:-:|:-:|
+|GTFS Scheduled|TBD|TBD|
+|GTFS-RT Service Alerts|TBD|TBD|
+|GTFS-RT Vehicle Positions|TBD|TBD|
+|GTFS-RT Trip Updates|TBD|TBD|
+
+### CIM da Região de Leiria
+
+A CIM da Região de Leiria assegura a coordenação intermunicipal e o planeamento estratégico regional, promovendo serviços públicos integrados e contribuindo para o desenvolvimento sustentável, a coesão territorial e a qualidade de vida da população.
+
+Para mais informações visita o site oficial em [cimregiaodeleiria.pt](https://www.cimregiaodeleiria.pt)
+
+|Funcionalidade GTFS|Disponibilidade|Link de Acesso|
+|:--|:-:|:-:|
+|GTFS Scheduled|TBD|TBD|
+|GTFS-RT Service Alerts|TBD|TBD|
+|GTFS-RT Vehicle Positions|TBD|TBD|
+|GTFS-RT Trip Updates|TBD|TBD|
+
+### CIM de Viseu Dão Lafões
+
+A CIM Viseu Dão Lafões coordena políticas intermunicipais e lidera o planeamento da mobilidade e dos transportes na região, promovendo soluções integradas que reforçam a inovação, a coesão e o desenvolvimento sustentável do território.
+
+Para mais informações visita o site oficial em [cimvdl.pt](https://www.cimvdl.pt)
+
+|Funcionalidade GTFS|Disponibilidade|Link de Acesso|
+|:--|:-:|:-:|
+|GTFS Scheduled|TBD|TBD|
+|GTFS-RT Service Alerts|TBD|TBD|
+|GTFS-RT Vehicle Positions|TBD|TBD|
+|GTFS-RT Trip Updates|TBD|TBD|
+
+### CIM das Beiras e Serra da Estrela
+
+A CIM das Beiras e Serra da Estrela coordena a articulação intermunicipal e o planeamento estratégico dos transportes públicos, promovendo soluções integradas que fortalecem a coesão territorial, o desenvolvimento sustentável e a qualidade de vida na região.
+
+Para mais informações visita o site oficial em  [cimbse.pt](https://www.cimbse.pt)
+
+|Funcionalidade GTFS|Disponibilidade|Link de Acesso|
+|:--|:-:|:-:|
+|GTFS Scheduled|TBD|TBD|
+|GTFS-RT Service Alerts|TBD|TBD|
+|GTFS-RT Vehicle Positions|TBD|TBD|
+|GTFS-RT Trip Updates|TBD|TBD|
+
+### CIM da Beira Baixa
+
+A CIM da Beira Baixa assegura a coordenação intermunicipal e o planeamento estratégico dos serviços de transporte público, promovendo a mobilidade integrada e contribuindo para o desenvolvimento sustentável e a coesão da região.
+
+Para mais informações visita o site oficial em [cimbb.pt](https://www.cimbb.pt)
+
+|Funcionalidade GTFS|Disponibilidade|Link de Acesso|
+|:--|:-:|:-:|
+|GTFS Scheduled|TBD|TBD|
+|GTFS-RT Service Alerts|TBD|TBD|
+|GTFS-RT Vehicle Positions|TBD|TBD|
+|GTFS-RT Trip Updates|TBD|TBD|
+
+### CIM do Oeste
+
+A CIM do Oeste coordena o desenvolvimento regional e o planeamento estratégico dos transportes públicos intermunicipais, promovendo soluções integradas que reforçam a coesão territorial, a sustentabilidade e a qualidade de vida nos municípios da região.
+
+Para mais informações visita o site oficial em [oestecim.pt](https://www.oestecim.pt)
+
+|Funcionalidade GTFS|Disponibilidade|Link de Acesso|
+|:--|:-:|:-:|
+|GTFS Scheduled|TBD|TBD|
+|GTFS-RT Service Alerts|TBD|TBD|
+|GTFS-RT Vehicle Positions|TBD|TBD|
+|GTFS-RT Trip Updates|TBD|TBD|
+
+### CIM do Médio Tejo
+
+A CIM do Médio Tejo coordena políticas intermunicipais e lidera o planeamento da mobilidade e dos transportes na região, promovendo soluções integradas que fortalecem a coesão territorial, a eficiência dos serviços públicos e o desenvolvimento sustentável.
+
+Para mais informações visita o site oficial em [mediotejo.pt](https://www.mediotejo.pt)
+
+|Funcionalidade GTFS|Disponibilidade|Link de Acesso|
+|:--|:-:|:-:|
+|GTFS Scheduled|TBD|TBD|
+|GTFS-RT Service Alerts|TBD|TBD|
+|GTFS-RT Vehicle Positions|TBD|TBD|
+|GTFS-RT Trip Updates|TBD|TBD|
+
+### CIM da Lezíria do Tejo
+
+A CIM da Lezíria do Tejo coordena a atuação intermunicipal e o planeamento estratégico da mobilidade e dos transportes públicos, promovendo soluções integradas que fortalecem a coesão territorial, articulam os municípios associados e contribuem para o desenvolvimento sustentável da região.
+
+Para mais informações visita o site oficial em [cimlt.pt/](https://www.cimlt.eu/)
+
+|Funcionalidade GTFS|Disponibilidade|Link de Acesso|
+|:--|:-:|:-:|
+|GTFS Scheduled|TBD|TBD|
+|GTFS-RT Service Alerts|TBD|TBD|
+|GTFS-RT Vehicle Positions|TBD|TBD|
+|GTFS-RT Trip Updates|TBD|TBD|
+
+### CIM do Alentejo Litoral
+
+A CIM do Alentejo Litoral coordena o desenvolvimento regional e o planeamento estratégico dos transportes públicos intermunicipais, promovendo soluções integradas que reforçam a coesão territorial e contribuem para o crescimento sustentável da região.
+
+Para mais informações visita o site oficial em [cimal.pt](https://www.cimal.pt/pt/Default.aspx)
+
+|Funcionalidade GTFS|Disponibilidade|Link de Acesso|
+|:--|:-:|:-:|
+|GTFS Scheduled|TBD|TBD|
+|GTFS-RT Service Alerts|TBD|TBD|
+|GTFS-RT Vehicle Positions|TBD|TBD|
+|GTFS-RT Trip Updates|TBD|TBD|
+
+### CIM do Baixo Alentejo
+
+A CIM do Baixo Alentejo assegura a coordenação intermunicipal e o planeamento estratégico dos serviços de transporte público, promovendo soluções integradas que fortalecem a coesão territorial e contribuem para o desenvolvimento sustentável da região.
+
+Para mais informações visita o site oficial em [cimbal.pt](https://cimbal.pt/pt/Default.aspx)
+
+|Funcionalidade GTFS|Disponibilidade|Link de Acesso|
+|:--|:-:|:-:|
+|GTFS Scheduled|TBD|TBD|
+|GTFS-RT Service Alerts|TBD|TBD|
+|GTFS-RT Vehicle Positions|TBD|TBD|
+|GTFS-RT Trip Updates|TBD|TBD|
+
+### CIM do Alentejo Central
+
+A CIM do Alentejo Central coordena políticas intermunicipais e o planeamento estratégico, promovendo soluções integradas que fortalecem a coesão territorial, otimizam os serviços públicos e contribuem para o desenvolvimento sustentável da região.
+
+Para mais informações visita o site oficial em [cimac.pt](https://www.cimac.pt/)
+
+|Funcionalidade GTFS|Disponibilidade|Link de Acesso|
+|:--|:-:|:-:|
+|GTFS Scheduled|TBD|TBD|
+|GTFS-RT Service Alerts|TBD|TBD|
+|GTFS-RT Vehicle Positions|TBD|TBD|
+|GTFS-RT Trip Updates|TBD|TBD|
+
+### CIM do Alto Alentejo
+
+A CIM do Alto Alentejo coordena a atuação intermunicipal e o planeamento estratégico dos transportes públicos, promovendo soluções integradas que fortalecem a coesão territorial, valorizam as parcerias regionais e impulsionam o desenvolvimento sustentável.
+
+Para mais informações visita o site oficial em [cimaa.pt](https://www.cimaa.pt/)
+
+| Funcionalidade GTFS       | Disponibilidade | Link de Acesso |
+| :------------------------ | :-------------: | :------------: |
+| GTFS Scheduled            |       TBD       |      TBD       |
+| GTFS-RT Service Alerts    |       TBD       |      TBD       |
+| GTFS-RT Vehicle Positions |       TBD       |      TBD       |
+| GTFS-RT Trip Updates      |       TBD       |      TBD       |
+
+### CIM do Algarve
+
+A CIM do Algarve é a entidade responsável pela coordenação intermunicipal e pelo planeamento estratégico dos transportes públicos, promovendo soluções integradas que reforçam a coesão territorial, a mobilidade eficiente e o desenvolvimento sustentável da região.
+
+Para mais informações visita o site oficial em [amal.pt](https://www.amal.pt)
+
+| Funcionalidade GTFS                      | Disponibilidade |                                                          Link de Acesso                                                          |
+| :--------------------------------------- | :-------------: | :------------------------------------------------------------------------------------------------------------------------------: |
+| GTFS Scheduled - EVA Transportes         |        ✅        |         [https://www.transit.land/gtfs/operador/eva-transportes](https://www.transit.land/gtfs/operador/eva-transportes)         |
+| GTFS Scheduled - Frota Azul              |        ✅        |              [https://www.transit.land/gtfs/operador/frota-azul](https://www.transit.land/gtfs/operador/frota-azul)              |
+| GTFS Scheduled - Transportes del Algarve |        ✅        | [https://www.transit.land/gtfs/operador/transportes-del-algarve](https://www.transit.land/gtfs/operador/transportes-del-algarve) |
+| GTFS-RT Service Alerts                   |       TBD       |                                                               TBD                                                                |
+| GTFS-RT Vehicle Positions                |       TBD       |                                                               TBD                                                                |
+| GTFS-RT Trip Updates                     |       TBD       |                                                               TBD                                                                |
+

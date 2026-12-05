@@ -33,12 +33,18 @@
 		"lint:fix": "eslint ./src/ --fix",
 		"watch": "tsc-watch --onSuccess 'resolve-tspaths'"
 	},
+	"browserslist": [
+		"chrome >= 123",
+		"edge >= 123",
+		"firefox >= 120",
+		"safari >= 17.5"
+	],
 	"peerDependencies": {
 		"react": "19.x"
 	},
 	"dependencies": {
 		"@amplitude/analytics-browser": "2.52.0",
-		"@amplitude/plugin-session-replay-browser": "1.39.1",
+		"@amplitude/plugin-session-replay-browser": "1.39.2",
 		"@tmlmobilidade/go-types-core": "*"
 	},
 	"devDependencies": {

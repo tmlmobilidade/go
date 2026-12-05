@@ -1,0 +1,65 @@
+@layer go-ui-styles-colors {
+
+	:root {
+
+		color-scheme: light dark;
+
+		/* SYSTEM / BACKGROUND */
+		--color-system-background-100: light-dark(#FFFFFF, #282832);
+		--color-system-background-200: light-dark(#F6F8FA, #1E1E28);
+		--color-system-background-300: light-dark(#F0F0F0, #0A0A14);
+
+		/* SYSTEM / BORDER */
+		--color-system-border-100: light-dark(#E1E1E6, #3C3C41);
+		--color-system-border-200: light-dark(#D3D3D5, #505055);
+
+		/* SYSTEM / TEXT */
+		--color-system-text-100: light-dark(#000, #FFFFFF);
+		--color-system-text-200: light-dark(#646482, #C8C8D2);
+		--color-system-text-300: light-dark(#BEBEC8, #9696A5);
+
+		/* STATUS / INFO */
+		--color-status-info-primary: light-dark(#1971C2, #74C0FC);
+		--color-status-info-contrast: light-dark(#EFF6FF, #102A43);
+
+		/* STATUS / SUCCESS */
+		--color-status-success-primary: light-dark(#00B932, #329150);
+		--color-status-success-contrast: light-dark(#E6FAEB, #052314);
+
+		/* STATUS / WARNING */
+		--color-status-warning-primary: light-dark(#F09600, #ff6a00);
+		--color-status-warning-contrast: light-dark(#FFFAF0, #2d1e05);
+
+		/* STATUS / DANGER */
+		--color-status-danger-primary: light-dark(#D20F1E, #c83c3c);
+		--color-status-danger-contrast: light-dark(#FFEBEB, #2d0505);
+
+		/* PILLS */
+		--pill-1-bg: light-dark(#E7F0FF, #0B3D91);
+		--pill-1-border: light-dark(#B8D2FF, #0B3D91);
+		--pill-1-text: light-dark(#0B3D91, #E7F0FF);
+		--pill-2-bg: light-dark(#E6FCF5, #087F5B);
+		--pill-2-border: light-dark(#96F2D7, #087F5B);
+		--pill-2-text: light-dark(#087F5B, #E6FCF5);
+		--pill-3-bg: light-dark(#FFF4E6, #B85C00);
+		--pill-3-border: light-dark(#FFD8A8, #B85C00);
+		--pill-3-text: light-dark(#B85C00, #FFF4E6);
+		--pill-4-bg: light-dark(#FFF0F6, #A61E4D);
+		--pill-4-border: light-dark(#FCC2D7, #A61E4D);
+		--pill-4-text: light-dark(#A61E4D, #FFF0F6);
+		--pill-5-bg: light-dark(#F3F0FF, #5F3DC4);
+		--pill-5-border: light-dark(#D0BFFF, #5F3DC4);
+		--pill-5-text: light-dark(#5F3DC4, #F3F0FF);
+		--pill-6-bg: light-dark(#E3FAFC, #0B7285);
+		--pill-6-border: light-dark(#99E9F2, #0B7285);
+		--pill-6-text: light-dark(#0B7285, #E3FAFC);
+		--pill-7-bg: light-dark(#F8F9FA, #343A40);
+		--pill-7-border: light-dark(#DEE2E6, #343A40);
+		--pill-7-text: light-dark(#343A40, #F8F9FA);
+		--pill-8-bg: light-dark(#EBFBEE, #2B8A3E);
+		--pill-8-border: light-dark(#B2F2BB, #2B8A3E);
+		--pill-8-text: light-dark(#2B8A3E, #EBFBEE);
+		--pill-count: 8;
+	}
+
+}

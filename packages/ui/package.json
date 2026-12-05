@@ -27,7 +27,7 @@
 		"@dnd-kit/core": "6.3.1",
 		"@dnd-kit/sortable": "10.0.0",
 		"@dnd-kit/utilities": "3.2.2",
-		"@hookform/resolvers": "7.0.10",
+		"@hookform/resolvers": "7.0.12",
 		"@mantine/carousel": "9.9.0",
 		"@mantine/charts": "9.9.0",
 		"@mantine/core": "9.9.0",

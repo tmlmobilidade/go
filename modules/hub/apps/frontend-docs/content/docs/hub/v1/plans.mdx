@@ -1,0 +1,92 @@
+---
+title: Planos & GTFS
+description: Acesso à informação normalizada da rede de transportes públicos em GTFS.
+---
+
+O GTFS é uma forma standardizada de representar a informação da rede de transportes públicos. [Sabe mais aqui](/reference/gtfs).
+
+Um plano é a nomenclatura normalmente utilizada no setor dos transportes públicos para se referir
+a uma determinada versão do planeamento da rede. Ou seja, podemos referir-nos ao plano de um determinado mês ou ano,
+que contém todos os horários, linhas, paragens, etc. para esse período. Este plano é normalmente um arquivo GTFS.
+
+No API dos planos é possível consultar os planos publicados dos operadores de uma organização e obter o ficheiro GTFS
+correspondente. Cada plano tem um ID único, uma data de início e de fim, um operador associado e dois ficheiros GTFS
+— o original e o normalizado.
+
+### Normalização de planos
+
+No GO, os GTFS passam por uma etapa de validação e por uma etapa de normalização ao serem publicados, para garantir
+que toda a informação contida no arquivo está correta e consistente. Sugerimos a utilização do plano normalizado
+pois é mais provável que a informação seja mais uniforme entre planos de diferentes operadores.
+
+Este passo de normalização é automático e pode ser alterado a qualquer momento consoante as necessidades da TML.
+Conseguimos garantir apenas que o plano é válido de acordo com o standard do GTFS, contendo, no mínimo, as principais
+colunas obrigatórias dos principais ficheiros obrigatórios.
+
+| Passo de Normalização                                                                                                                                                                                  |      Ficheiros alterados      |     Estado     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :---------------------------: | :------------: |
+| Recriar o ficheiro `agency.txt` de acordo com as informações do operador na base de dados do GO.                                                                                                       |          `agency.txt`         | ✅ Implementado |
+| Recriar o ficheiro `feed_info.txt` de acordo com as informações do respetivo plano na base de dados do GO.                                                                                             |        `feed_info.txt`        |  ✅ Implementado  |
+| Igualar a coluna `shape_id` à coluna `pattern_id`, caso o plano original disponibilize a coluna `pattern_id`.                                                                                          |    `trips.txt` `shapes.txt`   |  ✅ Implementado  |
+| Adicionar a coluna `pattern_id`, igual à coluna `shape_id`, caso o plano original não disponibilize a coluna `pattern_id`.                                                                             |    `trips.txt` `shapes.txt`   |  ✅ Implementado  |
+| Adicionar as colunas `district_id`, `district_name`, `municipality_id`, `municipality_name`, `parish_id`, `parish_name`, `locality_id` e `locality_name` de acordo com as coordenadas de cada paragem. |          `stops.txt`          |   *Em breve*   |
+| Converter as extensões dos percursos para metros, caso o plano original utilize outra escala.                                                                                                          | `shapes.txt` `stop_times.txt` |   *Em breve*   |
+| Produzir o ficheiro de afetação APEX base caso o plano original não o disponibilize.                                                                                                                   |         `afetacao.txt`        |   *Em breve*   |
+
+<Callout type="success" title="Integridade do ficheiro original">
+  O passo de normalização é não-destrutivo, ou seja, não há qualquer alteração ao conteúdo do ficheiro original submetido pelo operador.
+</Callout>
+
+<Callout type="idea" title="Deteção de alterações a planos">
+  A adição de passos de normalização produz um ficheiro GTFS diferente do anterior, o que naturalmente provoca uma alteração ao valor da propriedade `hash` do plano. Para detetar diferenças significativas a possíveis alterações ao conteúdo dos ficheiros GTFS de cada plano, sugerimos que o consumidor dos dados produza um hash, ou uma concatenação de strings por exemplo, através das propriedades:
+
+  `_id` `active_from` `active_until` `operation_gtfs_original_id`
+</Callout>
+
+### Estrutura de um plano
+
+No Hub, um plano é representado por um objeto JSON com as seguintes propriedades:
+
+| Propriedade                     |            Tipo            | Descrição                                                                                                                               |
+| ------------------------------- | :------------------------: | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `_id`                           |           String           | ID único do plano.                                                                                                                      |
+| `active_from`                   |  OperationalDateInt (Integer) | Data de início do plano (inclusive), no formato `AAAAMMDD`.                                                                                                    |
+| `active_until`                  |  OperationalDateInt (Integer) | Data de fim do plano (inclusive), no formato `AAAAMMDD`.                                                                                                       |
+| `agency_code`                   |           String           | Código do operador associado ao plano.                                                                                                  |
+| `agency_id`                     |           String           | ID único do operador associado ao plano.                                                                                                |
+| `agency_name`                   |           String           | Nome do operador associado ao plano.                                                                                                    |
+| `hash`                          |           String           | Hash do plano, que identifica inequívocamente a versão deste plano. Este hash depende dos ficheiros GTFS em si e das datas de ativação. |
+| `is_active`                     |           Boolean          | Indica se o plano está ativo no momento do pedido HTTP.                                                                                 |
+| `operation_gtfs_original_id`    |           String           | ID do ficheiro GTFS original tal como submetido pelo operador.                                                                          |
+| `operation_gtfs_original_url`   |        URL (String)        | URL para descarregar o ficheiro GTFS original.                                                                                          |
+| `operation_gtfs_normalized_id`  |           String           | ID do ficheiro GTFS normalizado gerado pelo GO.                                                                                         |
+| `operation_gtfs_normalized_url` |        URL (String)        | URL para descarregar o ficheiro GTFS normalizado.                                                                                       |
+| `created_at`                    | UnixMilliseconds (Integer) | Data de publicação do plano.                                                                                                            |
+| `updated_at`                    | UnixMilliseconds (Integer) | Data da última atualização do plano.                                                                                                    |
+
+```typescript
+export const HubV1ApiPlanSchema = z.object({
+	_id: z.string(),
+	active_from: OperationalDateIntSchema,
+	active_until: OperationalDateIntSchema,
+	agency_code: z.string(),
+	agency_id: z.string(),
+	agency_name: z.string(),
+	created_at: UnixMillisecondsSchema,
+	hash: z.string(),
+	is_active: z.boolean().default(false),
+	operation_gtfs_normalized_id: z.string(),
+	operation_gtfs_normalized_url: z.string().url(),
+	operation_gtfs_original_id: z.string(),
+	operation_gtfs_original_url: z.string().url(),
+	updated_at: UnixMillisecondsSchema,
+});
+```
+## Endpoints disponíveis
+
+| Método | Path                             | Tipo de resposta           | Descrição                                                  |
+| ---    | ---                              | ---                        | ---                                                        |
+| GET    | [`/v1/:organizationId/plans`](https://go.tmlmobilidade.pt/hub/api/v1/0XJC9/plans)      | `HubV1ApiPlan[]` em `data` | Planos publicados dos operadores associados à organização. |
+| GET    | [`/v1/:organizationId/plans/gtfs`](https://go.tmlmobilidade.pt/hub/api/v1/0XJC9/plans/gtfs) | Download ZIP               | Último GTFS unificado da organização.                      |
+
+Obtém `:organizationId` na [lista de organizações](/reference/hub/v1/organizations). A lista devolve HTTP `200` no [formato comum do Hub](/reference/hub/responses), com cache pública de 5 minutos. Se não existirem planos publicados, `data` é `[]`.
