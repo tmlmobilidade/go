@@ -81,6 +81,4 @@ export function BaseProvider({ children, i18n, theme, version }: PropsWithChildr
 			</body>
 		</html>
 	);
-
-	//
 }
