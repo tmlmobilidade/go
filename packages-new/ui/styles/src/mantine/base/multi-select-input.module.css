@@ -1,0 +1,19 @@
+/* * */
+/* WRAPPER */
+
+.wrapper {
+	padding: 0;
+}
+
+
+/* * */
+/* INPUT */
+
+.input {
+	height: auto;
+	min-height: 36px;
+}
+
+.inputField::placeholder {
+	color: var(--color-system-text-300);
+}
