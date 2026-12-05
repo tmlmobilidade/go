@@ -8,13 +8,13 @@
 	"license": "AGPL-3.0-or-later",
 	"private": true,
 	"scripts": {
-		"predev": "mkdir -p public/assets && rm -rf public/assets/docs && ln -sfn ../../content/docs/assets public/assets/docs",
-		"dev": "next dev -p 51100",
-		"prebuild": "mkdir -p public/assets && rm -rf public/assets/docs && cp -R content/docs/assets public/assets/docs",
 		"build": "next build",
+		"dev": "next dev -p 51100",
 		"edit": "npx --yes @fumadocs-editor/studio",
 		"lint": "eslint ./src && tsc --noEmit",
 		"lint:fix": "eslint --fix ./src",
+		"prebuild": "mkdir -p public/files && rm -rf public/files/docs && cp -R content/docs/files public/files/docs",
+		"predev": "mkdir -p public/files && rm -rf public/files/docs && ln -sfn ../../content/docs/files public/files/docs",
 		"types:check": "next typegen && tsc --noEmit"
 	},
 	"browserslist": [
