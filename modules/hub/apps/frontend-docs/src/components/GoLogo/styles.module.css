@@ -2,23 +2,45 @@
 /* CONTAINER */
 
 .container {
+	display: flex;
+	flex-direction: row;
+	gap: 2px;
+	align-items: center;
+	justify-content: center;
+	padding: 4px;
+	border-radius: 999px;
+}
+
+/* * */
+/* TEXT */
+
+.text {
+	font-size: 30px;
+	font-weight: 900;
+	line-height: 1;
+	color: var(--color-system-text-100);
+}
+
+/* * */
+/* LIVE ICON */
+
+.liveIcon {
 	position: relative;
 	display: inline-flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	width: 26px;
-	height: 26px;
-	margin-left: -8px;
+	width: 30px;
+	height: 30px;
 }
 
 /* * */
 /* DOT */
 
 .dot {
-	width: 8px;
-	height: 8px;
-	background-color: var(--color-brand-primary);
+	width: 12px;
+	height: 12px;
+	background-color: var(--theme-ocean-color-primary);
 	border-radius: 999px;
 }
 
@@ -27,9 +49,9 @@
 
 .ripple {
 	position: absolute;
-	width: 26px;
-	height: 26px;
-	background-color: var(--color-brand-primary);
+	width: 30px;
+	height: 30px;
+	background-color: var(--theme-ocean-color-primary);
 	border-radius: 999px;
 	animation: 8000ms linear infinite pulse;
 }

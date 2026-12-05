@@ -2,13 +2,12 @@
 
 import { type InferPageType, llms, loader } from 'fumadocs-core/source';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
-import { defineCollections, defineDocs } from 'fumadocs-mdx/macro';
-import { z } from 'zod';
+import { defineDocs } from 'fumadocs-mdx/macro';
 
 /* * */
 
-const reference = defineDocs({
-	dir: 'docs/reference',
+const content = defineDocs({
+	dir: 'content/docs',
 	docs: {
 		postprocess: {
 			includeProcessedMarkdown: true,
@@ -20,32 +19,14 @@ const reference = defineDocs({
 	},
 });
 
-const lab = defineCollections({
-	async: true,
-	dir: 'docs/lab',
-	schema: pageSchema.extend({
-		author: z.string(),
-		cover: z.string(),
-		date: z.iso.date().or(z.date()),
-		published: z.boolean().default(false),
-		tags: z.array(z.string()),
-	}),
-	type: 'doc',
-});
-
 /* * */
 
-export const sourceReference = loader({
+export const source = loader({
 	baseUrl: '/',
-	source: reference.toFumadocsSource(),
+	source: content.toFumadocsSource(),
 });
 
-export const sourceLab = loader({
-	baseUrl: '/lab',
-	source: lab.toFumadocsSource(),
-});
-
-export const docsLlms = llms(sourceReference, {
+export const docsLlms = llms(source, {
 	renderPage: async page => `# ${page.data.title} (${page.url})
 
 ${await page.data.getText('processed')}`,
@@ -53,7 +34,7 @@ ${await page.data.getText('processed')}`,
 
 /* * */
 
-export function getPageImage(page: InferPageType<typeof sourceReference>) {
+export function getPageImage(page: InferPageType<typeof source>) {
 	const segments = [...page.slugs, 'image.png'];
 	return {
 		segments,
@@ -61,4 +42,4 @@ export function getPageImage(page: InferPageType<typeof sourceReference>) {
 	};
 }
 
-export type Page = InferPageType<typeof sourceReference>;
+export type Page = InferPageType<typeof source>;

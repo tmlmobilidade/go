@@ -1,10 +1,13 @@
 /* * */
 
-import DefaultSearchDialog from '@/components/mdx/search';
-import { BaseProvider } from '@tmlmobilidade/ui';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import { type Metadata } from 'next';
 import { type PropsWithChildren } from 'react';
+
+import 'katex/dist/katex.css';
+import '@/styles/imports.css';
+import '@tmlmobilidade/go-ui-styles/colors';
+import '@tmlmobilidade/go-ui-styles/fonts';
 
 /* * */
 
@@ -17,10 +20,12 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: PropsWithChildren) {
 	return (
-		<BaseProvider version="1.0.0">
-			<RootProvider search={{ SearchDialog: DefaultSearchDialog }}>
-				{children}
-			</RootProvider>
-		</BaseProvider>
+		<html suppressHydrationWarning>
+			<body>
+				<RootProvider>
+					{children}
+				</RootProvider>
+			</body>
+		</html>
 	);
 }

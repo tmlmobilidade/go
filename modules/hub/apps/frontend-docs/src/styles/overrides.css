@@ -1,7 +1,6 @@
+/* stylelint-disable selector-id-pattern */
 /* stylelint-disable unit-allowed-list */
 /* stylelint-disable selector-class-pattern */
-
-/* * */
 
 :root {
 	--color-fd-background: var(--color-system-background-200);
@@ -11,14 +10,21 @@
 	--color-fd-border: var(--color-system-border-100);
 	--color-fd-muted: var(--color-system-background-200);
 	--color-fd-muted-foreground: var(--color-system-text-200);
-	--color-fd-primary: var(--color-brand-primary);
-	--color-fd-primary-foreground: var(--color-brand-contrast);
+	--color-fd-primary: var(--theme-ocean-color-primary);
+	--color-fd-primary-foreground: var(--theme-ocean-color-contrast);
 	--color-fd-secondary: var(--color-system-background-100);
 }
 
-:root.dark {
+.dark {
 	--color-fd-primary: #8CB6F1;
 	--color-fd-primary-foreground: #19202A;
+}
+
+/* * */
+/* SIDEBAR */
+
+aside#nd-sidebar {
+	width: auto;
 }
 
 /* * */
@@ -36,14 +42,6 @@
 	content-visibility: visible !important;
 }
 
-/* The TOC column is 0 until its node is mounted, so it collapses while a page swaps. */
-@media (width >= 80rem) {
-	[id='nd-docs-layout'],
-	[id='nd-notebook-layout'] {
-		--fd-toc-width: 268px;
-	}
-}
-
 /* * */
 /* TYPOGRAPHY */
 
@@ -58,6 +56,7 @@ body {
 .prose h2,
 .prose h3,
 .prose h4 {
+	font-family: var(--font-family-default);
 	font-weight: 600;
 	letter-spacing: -0.02em;
 }
@@ -103,7 +102,7 @@ body {
 
 .prose p a:hover,
 .prose li a:hover {
-	background-color: var(--color-brand-background);
+	background-color: var(--color-background);
 	opacity: 1;
 }
 

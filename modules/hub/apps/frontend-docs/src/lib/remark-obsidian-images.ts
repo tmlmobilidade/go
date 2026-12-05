@@ -17,7 +17,7 @@ export function remarkObsidianImages() {
 				children.push({
 					alt: match[1],
 					type: 'image',
-					url: path.relative(fromDir, path.resolve('docs/files', match[1])).replaceAll('\\', '/'),
+					url: path.relative(fromDir, path.resolve('content/files', match[1])).replaceAll('\\', '/'),
 				});
 				offset = match.index + match[0].length;
 			}

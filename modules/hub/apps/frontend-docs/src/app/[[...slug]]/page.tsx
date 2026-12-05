@@ -1,9 +1,8 @@
 /* * */
 
-import { sourceReference } from '@/lib/source';
-// import { getGithubLastEdit } from 'fumadocs-core/content/github';
-import { getMDXComponents } from '@/mdx-components';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/notebook/page';
+import { getMDXComponents } from '@/lib/mdx-components';
+import { source } from '@/lib/source';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { notFound } from 'next/navigation';
 
@@ -11,7 +10,7 @@ import { notFound } from 'next/navigation';
 
 export async function generateMetadata(props: { params: Promise<{ slug?: string[] }> }) {
 	const params = await props.params;
-	const page = sourceReference.getPage(params.slug);
+	const page = source.getPage(params.slug);
 	if (!page) notFound();
 	return {
 		description: page.data.description,
@@ -22,7 +21,7 @@ export async function generateMetadata(props: { params: Promise<{ slug?: string[
 /* * */
 
 export async function generateStaticParams() {
-	return sourceReference.generateParams();
+	return source.generateParams();
 }
 
 /* * */
@@ -35,24 +34,9 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
 
 	const params = await props.params;
 
-	const page = sourceReference.getPage(params.slug);
+	const page = source.getPage(params.slug);
+
 	if (!page) notFound();
-
-	//
-	// B. Setup options
-
-	const editOnGithubOptions = {
-		owner: 'tmlmobilidade',
-		path: `docs/reference/${page.path}`,
-		repo: 'docs',
-		sha: 'production',
-	};
-
-	// const lastUpdateOptions = await getGithubLastEdit({
-	// 	owner: 'tmlmobilidade',
-	// 	path: `docs/reference/${page.path}`,
-	// 	repo: 'docs',
-	// });
 
 	const MDX = page.data.body;
 
@@ -60,23 +44,14 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
 	// C. Render components
 
 	return (
-		<DocsPage
-			editOnGithub={editOnGithubOptions}
-			// lastUpdate={new Date(lastUpdateOptions ?? 0)}
-			toc={page.data.toc}
-			tableOfContent={{
-				enabled: true,
-				style: 'clerk',
-			}}
-			full
-		>
+		<DocsPage toc={page.data.toc}>
 			<div>
 				<DocsTitle>{page.data.title}</DocsTitle>
 				<DocsDescription className="text-md mb-4">{page.data.description}</DocsDescription>
 			</div>
 			<DocsBody>
 				<MDX components={getMDXComponents({
-					a: createRelativeLink(sourceReference, page),
+					a: createRelativeLink(source, page),
 				})}
 				/>
 			</DocsBody>
