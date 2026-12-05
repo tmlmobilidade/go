@@ -6,7 +6,7 @@ import { defineDocs } from 'fumadocs-mdx/macro';
 
 /* * */
 
-const content = defineDocs({
+const docs = defineDocs({
 	dir: 'content/docs',
 	docs: {
 		postprocess: {
@@ -23,7 +23,7 @@ const content = defineDocs({
 
 export const source = loader({
 	baseUrl: '/',
-	source: content.toFumadocsSource(),
+	source: docs.toFumadocsSource(),
 });
 
 export const docsLlms = llms(source, {

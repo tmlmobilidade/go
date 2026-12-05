@@ -8,9 +8,11 @@
 	"license": "AGPL-3.0-or-later",
 	"private": true,
 	"scripts": {
-		"build": "next build",
+		"predev": "mkdir -p public/assets && rm -rf public/assets/docs && ln -sfn ../../content/docs/assets public/assets/docs",
 		"dev": "next dev -p 51100",
-		"edit": "npx --yes @fumadocs-editor/studio --root ./docs",
+		"prebuild": "mkdir -p public/assets && rm -rf public/assets/docs && cp -R content/docs/assets public/assets/docs",
+		"build": "next build",
+		"edit": "npx --yes @fumadocs-editor/studio",
 		"lint": "eslint ./src && tsc --noEmit",
 		"lint:fix": "eslint --fix ./src",
 		"types:check": "next typegen && tsc --noEmit"
@@ -22,6 +24,7 @@
 		"safari >= 17.5"
 	],
 	"dependencies": {
+		"@fumadocs-editor/studio": "latest",
 		"@tabler/icons-react": "3.55.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-ui-styles": "*",

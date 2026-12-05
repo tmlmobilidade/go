@@ -22,7 +22,7 @@ O acesso é controlado através de uma **chave de acesso** que é introduzida ao
 > [!NOTE]
 > ⚠️ Se surgir o erro seguinte, é porque a execução da ferramenta esta a ser bloqueada por restrições à exportação de dados pelo PowerShell. Para contornar esta situação, recomenda-se a utilização da Linha de comandos (CMD).
 
-![powershell-error](./assets/mxamsw26328e-powershell-error.png)
+![powershell-error](/assets/docs/mxamsw26328e-powershell-error.png)
 
 ### 2. Executar a ferramenta
 
@@ -91,30 +91,30 @@ Use as **setas do teclado** para navegar, a **barra de espaços** para seleciona
 
 Dados sobre validações de títulos de transporte.
 
-- **Validações em bruto**  
+- **Validações em bruto**
   Cada validação individual (cada vez que um passageiro valida um passe). Gera ficheiros grandes com todos os detalhes.
 
-- **Validações agregadas**  
+- **Validações agregadas**
   Dados de validação resumidos por data e dimensões escolhidas (linha, paragem, veículo, operador, viagem, tipo de título). Ideal para relatórios e análise sem ficheiros volumosos.
 
 ### 2. Rides
 
-- **Rides em bruto**  
+- **Rides em bruto**
   Dados completos de viagens/serviço. Útil para análise de SLAs e desempenho operacional.
 
 ### 3. Eventos de veículos
 
-- **Eventos de veículos em bruto**  
+- **Eventos de veículos em bruto**
   Eventos registados pelos veículos (passagens em paragens, etc.). Útil para análise operacional detalhada.
 
 ### 4. HashedShapes
 
-- **HashedShapes para GeoJSON**  
+- **HashedShapes para GeoJSON**
   Traçados geográficos de percursos exportados como GeoJSON. Útil para visualização em mapas ou ferramentas GIS. Requer especificar os IDs das formas a exportar.
 
 ### 5. SAMs
 
-- **SAMs em bruto**  
+- **SAMs em bruto**
   Dados de Sequencialidade: informação sobre sequências de transações (esperadas vs encontradas vs em falta). Útil para análise de consistência, tipicamente por operador.
 
 
@@ -140,7 +140,7 @@ Selecionar as colunas que pretende no ficheiro final. A **data é sempre incluí
 
 Neste exemplo, vamos selecionar:
 - Linha (line_id)
-- Tipo de passe (product_id)  
+- Tipo de passe (product_id)
 - Paragem (stop_id)
 ```bash
 ◆  Escolhe os campos para agrupar as validações (a data é sempre incluída):
@@ -206,7 +206,7 @@ Neste exemplo: `030009,030021,060001,090099`
 
 Introduzir a data de início e de fim no formato `YYYYMMDD` ou `YYYY-MM-DD`.
 
-**Importante**: 
+**Importante**:
 - Filtrar por datas é obrigatório
 - A data de início não pode ser anterior a 1 de janeiro de 2024 (20240101)
 
@@ -230,7 +230,7 @@ Neste exemplo: de 16 de março de 2025 até 17 de março de 2025
 
 A exportação será executada e o ficheiro será guardado no local indicado no início.
 
-**Localização do ficheiro**:  
+**Localização do ficheiro**:
 `/Users/{nome-de-utilizador}/export-7DTHDZ/validations-by-line_id-product_id-stop_id-20250316-20250317.csv`
 
 **Exemplo do conteúdo do ficheiro**:
