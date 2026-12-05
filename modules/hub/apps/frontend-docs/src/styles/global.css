@@ -1,10 +1,7 @@
+/* stylelint-disable unit-allowed-list */
 /* stylelint-disable selector-class-pattern */
 
-/* Utilities stay above the UI reset. Import order cannot move layers that are already named. */
-@layer theme, base, mantine, go-ui-reset, go-ui-color, components, utilities;
-
-@import url('fumadocs-ui/css/style.css');
-@import url('fumadocs-ui/css/black.css');
+/* * */
 
 :root {
 	--color-fd-background: var(--color-system-background-200);
@@ -43,6 +40,7 @@
 /* TYPOGRAPHY */
 
 body {
+	height: initial;
 	-moz-osx-font-smoothing: grayscale;
 	text-rendering: optimizelegibility;
 	-webkit-font-smoothing: antialiased;
@@ -121,15 +119,4 @@ body {
 
 .prose :where(strong) {
 	font-weight: 600;
-}
-
-/* * */
-/* THEME SWITCH */
-
-html.dark .theme-light {
-	display: none;
-}
-
-html.light .theme-dark {
-	display: none;
 }

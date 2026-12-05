@@ -1,10 +1,5 @@
 /* * */
 
-import '@/styles/global.css';
-import 'katex/dist/katex.css';
-
-/* * */
-
 import DefaultSearchDialog from '@/components/mdx/search';
 import { BaseProvider } from '@tmlmobilidade/ui';
 import { RootProvider } from 'fumadocs-ui/provider/next';

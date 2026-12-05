@@ -1,5 +1,11 @@
 /* * */
 
+import '@/styles/global.css';
+import 'fumadocs-ui/css/style.css';
+import 'katex/dist/katex.css';
+
+/* * */
+
 import { baseOptions } from '@/lib/layout.shared';
 import { sourceReference } from '@/lib/source';
 import { DocsLayout } from 'fumadocs-ui/layouts/notebook';
