@@ -8,6 +8,8 @@
 	align-items: center;
 	justify-content: center;
 	padding: 4px;
+	margin-right: auto;
+	user-select: none;
 	border-radius: 999px;
 }
 

@@ -6,6 +6,7 @@ import { type PropsWithChildren } from 'react';
 
 import 'katex/dist/katex.css';
 import '@/styles/imports.css';
+import '@/styles/overrides.css';
 import '@tmlmobilidade/go-ui-styles/colors';
 import '@tmlmobilidade/go-ui-styles/fonts';
 
