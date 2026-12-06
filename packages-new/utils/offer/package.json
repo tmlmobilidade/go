@@ -42,7 +42,7 @@
 		"@tmlmobilidade/go-types-offer": "*",
 		"@tmlmobilidade/go-types-shared": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
-		"i18next": "27.2.10",
+		"i18next": "27.2.11",
 		"i18next-icu": "2.7.1"
 	},
 	"devDependencies": {

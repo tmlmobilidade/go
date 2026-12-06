@@ -44,9 +44,6 @@
 				"passengers_observed": {
 					"label": "Pax"
 				},
-				"seen_last_at": {
-					"label": ""
-				},
 				"start_time_observed": {
 					"label": "Observed"
 				},

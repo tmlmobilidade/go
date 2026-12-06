@@ -41,7 +41,7 @@ export function RidesList() {
 		{
 			accessor: 'seen_last_at',
 			render: item => <SeenStatusDisplay status={item.seen_status} tooltip={displayUnixMilliseconds(item.seen_last_at)} />,
-			title: t('default:list.RidesList.columns.seen_last_at.label'),
+			title: '',
 			width: 24,
 		},
 		{

@@ -19,7 +19,7 @@
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/interfaces": "*",
 		"archiver": "8.0.0",
-		"mongodb": "7.9.1",
+		"mongodb": "7.10.0",
 		"nodemailer": "10.6.3",
 		"pg": "8.23.1",
 		"yaml": "2.9.1"

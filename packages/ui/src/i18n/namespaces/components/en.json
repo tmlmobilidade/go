@@ -1,4 +1,8 @@
 {
+	"LocationsSelect": {
+		"no_results": "No locations found",
+		"placeholder": "Search or browse locations"
+	},
 	"banner": {
 		"dismiss": "Dismiss notice",
 		"dismiss_error": "Could not dismiss the notice. Please try again.",
@@ -15,6 +19,39 @@
 		"UpdateButton": {
 			"label": "Save"
 		}
+	},
+	"calendar": {
+		"affectedDays": "{count, plural, one {affected day} other {affected days}}",
+		"agencies": "Operators",
+		"agency": "Operator",
+		"copyAffectedDays": "Copy affected day count",
+		"copyDays": "Copy day count",
+		"daysCopied": "Day count copied",
+		"month": "Month",
+		"more": "+{count} events",
+		"next": "Next",
+		"nextDecade": "Next decade",
+		"nextMonth": "Next month",
+		"nextYear": "Next year",
+		"noTimepoints": "No times",
+		"previous": "Previous",
+		"previousDecade": "Previous decade",
+		"previousMonth": "Previous month",
+		"previousYear": "Previous year",
+		"selectMonth": "Select month",
+		"selectYear": "Select year",
+		"switchToMonthView": "Switch to month view",
+		"switchToYearView": "Switch to year view",
+		"today": "Today",
+		"types": {
+			"annotation": "Annotations",
+			"event": "Events",
+			"holiday": "Holidays",
+			"period": "Periods",
+			"rule-impact": "Affected days"
+		},
+		"viewSelectLabel": "Calendar view",
+		"year": "Year"
 	},
 	"changelog": {
 		"back": "All updates",
@@ -55,6 +92,11 @@
 		"title": "What’s new in GO",
 		"unread": "Unread update",
 		"unread_count": "Unread updates"
+	},
+	"common": {
+		"WeekdaySelector": {
+			"sundayAndHolidays": "{day} and holidays"
+		}
 	},
 	"files": {
 		"FileItem": {
@@ -191,7 +233,7 @@
 	"tags": {
 		"IdTag": {
 			"copied": "Copied!",
-			"copy": "Click to copy the ID"
+			"copy": "Click to copy"
 		},
 		"SeverityTag": {
 			"error": {
@@ -216,47 +258,5 @@
 		"Topbar": {
 			"show_sidebar_aria": "Show sidebar"
 		}
-	},
-	"calendar": {
-		"month": "Month",
-		"year": "Year",
-		"today": "Today",
-		"previous": "Previous",
-		"next": "Next",
-		"selectMonth": "Select month",
-		"selectYear": "Select year",
-		"switchToMonthView": "Switch to month view",
-		"switchToYearView": "Switch to year view",
-		"viewSelectLabel": "Calendar view",
-		"more": "+{count} events",
-		"agency": "Operator",
-		"agencies": "Operators",
-		"types": {
-			"annotation": "Annotations",
-			"event": "Events",
-			"holiday": "Holidays",
-			"period": "Periods",
-			"rule-impact": "Affected days"
-		},
-		"nextMonth": "Next month",
-		"previousMonth": "Previous month",
-		"nextYear": "Next year",
-		"previousYear": "Previous year",
-		"nextDecade": "Next decade",
-		"previousDecade": "Previous decade",
-		"daysCopied": "Day count copied",
-		"copyDays": "Copy day count",
-		"copyAffectedDays": "Copy affected day count",
-		"affectedDays": "{count, plural, one {affected day} other {affected days}}",
-		"noTimepoints": "No times"
-	},
-	"common": {
-		"WeekdaySelector": {
-			"sundayAndHolidays": "{day} and holidays"
-		}
-	},
-	"LocationsSelect": {
-		"no_results": "No locations found",
-		"placeholder": "Search or browse locations"
 	}
 }

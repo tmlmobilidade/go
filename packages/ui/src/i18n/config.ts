@@ -37,6 +37,8 @@ export function createI18nInstance(resources: Resource = {}) {
 				...(resources.pt ?? {}),
 			},
 		},
+		// v27 treats '' as a missing translation. These catalogs use '' for a blank column title.
+		returnEmptyString: true,
 	});
 
 	return instance;
