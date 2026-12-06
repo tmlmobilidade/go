@@ -1,6 +1,6 @@
 /* * */
 
-import { defaultManifest } from '@tmlmobilidade/ui';
+import { defaultManifest } from '@tmlmobilidade/go-ui-utils';
 
 /* * */
 

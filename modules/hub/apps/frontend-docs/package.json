@@ -26,6 +26,7 @@
 		"@tabler/icons-react": "3.55.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-ui-styles": "*",
+		"@tmlmobilidade/go-ui-utils": "*",
 		"fumadocs-core": "16.19.11",
 		"fumadocs-mdx": "15.6.6",
 		"fumadocs-ui": "16.19.11",
