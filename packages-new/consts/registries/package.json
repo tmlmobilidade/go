@@ -36,6 +36,9 @@
 		"lint:fix": "eslint ./src/ --fix",
 		"watch": "tsc-watch --onSuccess 'resolve-tspaths'"
 	},
+	"dependencies": {
+		"@tmlmobilidade/go-consts-configs": "*"
+	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.11",

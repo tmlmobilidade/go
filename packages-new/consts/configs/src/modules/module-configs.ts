@@ -89,7 +89,7 @@ export const MODULE_CONFIGS: Record<string, Record<Environment, ModuleConfigGrou
 			cors_origin: true,
 			frontend_navegante_app_url: 'http://localhost:51101/hub',
 			frontend_port: 51100,
-			frontend_videowall_app_url: 'http://localhost:51102/hub',
+			frontend_videowall_url: 'http://localhost:51102/hub',
 		},
 		prd: {
 			api_url: 'https://go.tmlmobilidade.pt/hub/api',

@@ -197,7 +197,7 @@
 		"repo:load-env-prd": "ENVIRONMENT=dev npx --yes @dotenv-run/cli -v -f ./environments/prd/.env.prd --",
 		"repo:load-env-stg": "ENVIRONMENT=dev npx --yes @dotenv-run/cli -v -f ./environments/stg/.env.stg --",
 		"repo:rinse": "npx --yes @tmlmobilidade/repo-rinse",
-		"repo:routes": "bash ./scripts/generate-routes.sh",
+		"repo:routes": "turbo run build --filter=@tmlmobilidade/repo-routes && node ./cli/repo-routes/dist/index.js",
 		"repo:sql": "bash ./scripts/generate-sql-registry.sh",
 		"repo:sql:check": "bash ./scripts/generate-sql-registry.sh --check",
 		"repo:validator-binary": "bash packages-golang/validator/compile.sh",

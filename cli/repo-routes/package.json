@@ -1,6 +1,6 @@
 {
-	"name": "@tmlmobilidade/generate-routes",
-	"description": "A CLI tool to generate route constants from a monorepo.",
+	"name": "@tmlmobilidade/repo-routes",
+	"description": "A CLI tool to generate PAGE_REGISTRY and API_REGISTRY from frontend apps and API endpoints.",
 	"version": "1.0.0",
 	"author": {
 		"email": "iso@tmlmobilidade.pt",
@@ -13,21 +13,19 @@
 	],
 	"main": "./dist/index.js",
 	"bin": {
-		"generate-routes": "dist/index.js"
+		"repo-routes": "dist/index.js"
 	},
 	"types": "./dist/index.d.ts",
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
-		"dev": "tsx watch src/index.ts",
-		"lint": "eslint . --fix && tsc --noEmit",
-		"lint:fix": "eslint ./src --fix",
+		"lint": "eslint ./src/ && tsc --noEmit",
+		"lint:fix": "eslint ./src/ --fix",
 		"start": "tsc && resolve-tspaths && node dist/index.js"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.11",
 		"resolve-tspaths": "0.8.23",
-		"tsx": "4.23.15",
 		"typescript": "6.0.3"
 	}
 }
