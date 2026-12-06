@@ -46,7 +46,7 @@ export const sidebarNavigationGroups = [
 			},
 			{
 				_id: 'reference',
-				href: PAGE_REGISTRY.root.REFERENCE_LIST,
+				href: `${PAGE_REGISTRY.root.BASE}/hub/docs`,
 				icon: <IconBook />,
 				permissions: [],
 			},
