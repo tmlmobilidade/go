@@ -43,11 +43,14 @@ RUN --mount=type=cache,target=/root/go/pkg/mod \
     turbo run build --filter="@tmlmobilidade/go-${MODULE}-${APP}"
 
 # Trim the installed dependency tree and built workspaces before packaging.
+# Turbo prune only keeps workspace roots the app needs, so mkdir the expected
+# roots before the runner COPY (e.g. packages/ is absent when only packages-new is used).
 RUN --mount=type=bind,source=.github/templates/docker/scripts,target=/scripts \
     --mount=type=cache,target=/root/.npm \
     npm prune --no-audit --no-fund && \
     node /scripts/trim-node-modules.js /app/node_modules && \
-    node /scripts/trim-workspaces.js /app/packages /app/modules /app/packages-new
+    node /scripts/trim-workspaces.js /app/packages /app/modules /app/packages-new && \
+    mkdir -p /app/packages /app/packages-new /app/modules
 
 # -----------------------------------------------------------------------------
 # Deployment version
