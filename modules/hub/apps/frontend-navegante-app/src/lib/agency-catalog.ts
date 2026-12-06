@@ -138,7 +138,7 @@ export function getAgencyLogo(agencyId: null | string | undefined, size: '120x12
 	const agency = getAgencyDisplayInfo(agencyId);
 	if (!agency) return;
 
-	return `${process.env.NEXT_PUBLIC_BASE_PATH}/assets/navegante/agency-logos/${size}/navegante-agency-logo-${agency.logoSlug}-${size}-${mode}.png`;
+	return `${process.env.NEXT_PUBLIC_BASE_PATH}/shared/navegante/agency-logos/${size}/navegante-agency-logo-${agency.logoSlug}-${size}-${mode}.png`;
 }
 
 export function getAgencyMapOperatorId(agencyId: null | string | undefined): BaseMapOperatorId | null {

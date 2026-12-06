@@ -1,6 +1,7 @@
 'use client';
 
 import { Image } from '@mantine/core';
+import { ASSET_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 
 import styles from './styles.module.css';
 
@@ -35,7 +36,7 @@ export function SidebarHeaderLogo() {
 				dark={(
 					<Image
 						alt="Logo"
-						fallbackSrc={`${process.env.NEXT_PUBLIC_BASE_PATH}/assets/layout/sidebar/go-sidebar-fallback-dark.png`}
+						fallbackSrc={`${process.env.NEXT_PUBLIC_BASE_PATH}${ASSET_REGISTRY.shared.LAYOUT_SIDEBAR_GO_SIDEBAR_FALLBACK_DARK}`}
 						src={data}
 						width={70}
 					/>
@@ -43,7 +44,7 @@ export function SidebarHeaderLogo() {
 				light={(
 					<Image
 						alt="Logo"
-						fallbackSrc={`${process.env.NEXT_PUBLIC_BASE_PATH}/assets/layout/sidebar/go-sidebar-fallback-light.png`}
+						fallbackSrc={`${process.env.NEXT_PUBLIC_BASE_PATH}${ASSET_REGISTRY.shared.LAYOUT_SIDEBAR_GO_SIDEBAR_FALLBACK_LIGHT}`}
 						src={data}
 						width={70}
 					/>

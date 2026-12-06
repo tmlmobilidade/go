@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { AlertsComposeRequest, AlertsComposeResponse } from '@tmlmobilidade/go-operation-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -25,7 +25,7 @@ export function useAlertsComposeData(requestBody: AlertsComposeRequest, enabled 
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<AlertsComposeResponse>>([enabled && API_ROUTES.operation.ALERTS_COMPOSE, requestBody], {
+	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<AlertsComposeResponse>>([enabled && API_REGISTRY.operation.ALERTS_COMPOSE, requestBody], {
 		fetcher: async ([url, requestBody]) => await fetchApiData<AlertsComposeResponse>({ body: requestBody, method: 'POST', url }),
 		refreshInterval: 0, // Disabled
 		revalidateIfStale: false,

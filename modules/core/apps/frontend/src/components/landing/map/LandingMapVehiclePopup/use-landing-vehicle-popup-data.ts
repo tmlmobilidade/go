@@ -46,7 +46,7 @@ export function useLandingVehiclePopupData(agencyId: string, routeId: string) {
 	const logoSlug = AGENCY_LOGO_SLUGS[agencyId];
 
 	return {
-		agencyLogoSrc: logoSlug ? `/core/assets/navegante/agency-logos/120x120/navegante-agency-logo-${logoSlug}-120x120-light.png` : undefined,
+		agencyLogoSrc: logoSlug ? `${process.env.NEXT_PUBLIC_BASE_PATH}/shared/navegante/agency-logos/120x120/navegante-agency-logo-${logoSlug}-120x120-light.png` : undefined,
 		agencyName: agencies.find(agency => agency._id === agencyId)?.name,
 		route: route?.data,
 	};

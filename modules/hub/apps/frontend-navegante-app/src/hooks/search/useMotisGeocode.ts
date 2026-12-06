@@ -3,7 +3,7 @@
 import { type RoutePlannerLocation } from '@/types/route-planner/models';
 import { deduplicateMotisLocations } from '@/utils/search/deduplicate-motis-locations';
 import { mapMotisGeocodeResultToLocation } from '@/utils/search/motis-geocode';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type HubV1ApiMotisGeocodeResponse } from '@tmlmobilidade/go-types-hub';
 import { fetchApiData } from '@tmlmobilidade/ui';
 import { useEffect, useState } from 'react';
@@ -80,7 +80,7 @@ export function useMotisGeocode(query: string, options: UseMotisGeocodeOptions):
 			const response = await fetchApiData<HubV1ApiMotisGeocodeResponse>({
 				credentials: 'omit',
 				options: { signal: abortController.signal },
-				url: `${API_ROUTES.hub.MOTIS_GEOCODE}?${params.toString()}`,
+				url: `${API_REGISTRY.hub.MOTIS_GEOCODE}?${params.toString()}`,
 			});
 
 			if (abortController.signal.aborted) return;

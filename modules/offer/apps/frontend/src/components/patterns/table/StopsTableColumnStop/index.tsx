@@ -1,6 +1,6 @@
 'use client';
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { PatternsDetailPathItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { Text } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
@@ -22,7 +22,7 @@ export function PathTableColumnStop({ pathItem }: { pathItem: PatternsDetailPath
 
 	const handleOpenStop = () => {
 		if (pathItem.stop_id) {
-			window.open(PAGE_ROUTES.infrastructure.STOPS_DETAIL(String(pathItem.stop_id)), '_blank', 'noopener,noreferrer');
+			window.open(PAGE_REGISTRY.infrastructure.STOPS_DETAIL(String(pathItem.stop_id)), '_blank', 'noopener,noreferrer');
 		}
 	};
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type EventsPatternsResponse } from '@tmlmobilidade/go-offer-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -33,7 +33,7 @@ export function useEventsDetailPatternsData(): UseEventsDetailPatternsDataReturn
 	//
 	// B. Fetch data independently of the event record
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<EventsPatternsResponse>>(eventId ? API_ROUTES.offer.EVENTS_DETAIL_PATTERNS(eventId) : null, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<EventsPatternsResponse>>(eventId ? API_REGISTRY.offer.EVENTS_DETAIL_PATTERNS(eventId) : null, {
 		fetcher: async (url: string) => await fetchApiData<EventsPatternsResponse>({ url }),
 		refreshInterval: 60_000, // 1 minute
 	});

@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Annotation, type Holiday } from '@tmlmobilidade/go-types-dates';
 import { type Event, type YearPeriod } from '@tmlmobilidade/go-types-offer';
 import { filterPermissionResourceValues, hasPermission, type Permission, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
@@ -53,10 +53,10 @@ export function useCalendarScheduleData(selectedAgencyId: null | string): UseCal
 	//
 	// B. Fetch independent sources and the shared Core agency lookup
 
-	const yearPeriods = useCalendarSource<YearPeriod>(canReadPeriods ? API_ROUTES.offer.YEAR_PERIODS_LIST : null);
-	const annotations = useCalendarSource<Annotation>(canReadAnnotations ? API_ROUTES.dates.ANNOTATIONS_LIST : null);
-	const holidays = useCalendarSource<Holiday>(canReadHolidays ? API_ROUTES.dates.HOLIDAYS_LIST : null);
-	const events = useCalendarSource<Event>(canReadEvents ? API_ROUTES.offer.EVENTS_LIST : null);
+	const yearPeriods = useCalendarSource<YearPeriod>(canReadPeriods ? API_REGISTRY.offer.YEAR_PERIODS_LIST : null);
+	const annotations = useCalendarSource<Annotation>(canReadAnnotations ? API_REGISTRY.dates.ANNOTATIONS_LIST : null);
+	const holidays = useCalendarSource<Holiday>(canReadHolidays ? API_REGISTRY.dates.HOLIDAYS_LIST : null);
+	const events = useCalendarSource<Event>(canReadEvents ? API_REGISTRY.offer.EVENTS_LIST : null);
 	const agencies = useAgenciesData({ enabled: !!me });
 
 	//

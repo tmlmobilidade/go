@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { CreateOrganizationDto, CreateOrganizationSchema, Organization } from '@tmlmobilidade/go-types-core';
 import { hasPermission } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
@@ -45,14 +45,14 @@ export function OrganizationsCreateFormContextProvider({ children }: PropsWithCh
 	// C. Handle actions
 
 	const { action: handleCreate, isLoading: isCreating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Organization>({ body: form.getValues(), method: 'POST', url: API_ROUTES.core.ORGANIZATIONS_CREATE }),
+		fetchFn: async () => await fetchApiData<Organization>({ body: form.getValues(), method: 'POST', url: API_REGISTRY.core.ORGANIZATIONS_CREATE }),
 		onSuccess: ({ data }) => {
 			closeOrganizationsCreateModal();
 			form.reset();
 			unblock();
 			mutate();
 			if (!data?._id) return;
-			router.push(keepUrlParams(PAGE_ROUTES.core.ORGANIZATIONS_DETAIL(data._id)));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.ORGANIZATIONS_DETAIL(data._id)));
 		},
 	});
 

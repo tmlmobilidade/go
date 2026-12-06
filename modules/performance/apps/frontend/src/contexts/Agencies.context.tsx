@@ -4,7 +4,7 @@ import { AGENCY_IDS_BY_AREA, type AgencyType } from '@/constants';
 import { MetricsRoutes } from '@/routes';
 import { getMetricAgencyData } from '@/utils/agencies';
 import { calculateSystemHealthIndex, getSystemStatusInfo, type StatusInfo } from '@/utils/systemStatus';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Agency as APIAgency } from '@tmlmobilidade/go-types-core';
 import { type RealtimeDemand, type RealtimeServiceCompliance } from '@tmlmobilidade/go-types-performance';
 import { useTranslations } from 'next-intl';
@@ -58,7 +58,7 @@ export const AgenciesContextProvider = ({ children }: PropsWithChildren) => {
 	//
 	// B. Fetch data
 
-	const { data: allAgenciesData, error: allAgenciesError, isLoading: allAgenciesLoading } = useSWR<APIAgency[], Error>(API_ROUTES.core.AGENCIES_LIST);
+	const { data: allAgenciesData, error: allAgenciesError, isLoading: allAgenciesLoading } = useSWR<APIAgency[], Error>(API_REGISTRY.core.AGENCIES_LIST);
 	const { data: serviceComplianceData, error: serviceComplianceError, isLoading: serviceComplianceLoading } = useSWR<RealtimeServiceCompliance[]>(MetricsRoutes.REALTIME_SERVICE_COMPLIANCE);
 	const { data: demandData, error: demandError, isLoading: demandLoading } = useSWR<RealtimeDemand[]>(MetricsRoutes.REALTIME_DEMAND);
 

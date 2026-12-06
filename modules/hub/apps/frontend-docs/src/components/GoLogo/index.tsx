@@ -1,6 +1,6 @@
 /* * */
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 
 import styles from './styles.module.css';
 
@@ -8,7 +8,7 @@ import styles from './styles.module.css';
 
 export function GoLogo() {
 	return (
-		<a className={styles.container} href={PAGE_ROUTES.root.BASE}>
+		<a className={styles.container} href={PAGE_REGISTRY.root.BASE}>
 			<p className={styles.text}>GO</p>
 			<div className={styles.liveIcon}>
 				<div className={styles.ripple} />

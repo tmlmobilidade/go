@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Changelog } from '@tmlmobilidade/go-types-core';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -27,7 +27,7 @@ export function useChangelogDetailData(): UseChangelogDetailDataReturnType {
 	// A. Fetch data
 
 	const { id } = useChangelogDetailId();
-	const { data, error, isLoading, mutate } = useSWR<ApiResponse<Changelog>, Error>(id ? API_ROUTES.core.CHANGELOGS_DETAIL(id) : null, {
+	const { data, error, isLoading, mutate } = useSWR<ApiResponse<Changelog>, Error>(id ? API_REGISTRY.core.CHANGELOGS_DETAIL(id) : null, {
 		fetcher: (url: string) => fetchApiData<Changelog>({ url }),
 		refreshInterval: 0,
 	});

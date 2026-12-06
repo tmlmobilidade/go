@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Permission } from '@tmlmobilidade/go-types-permissions';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -26,7 +26,7 @@ export function useMePermissions(): UseMePermissionsReturnType {
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR(API_ROUTES.core.ME_LIST_ME_PERMISSIONS, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR(API_REGISTRY.core.ME_LIST_ME_PERMISSIONS, {
 		fetcher: async (url: string) => await fetchApiData<Permission[]>({ url }),
 		refreshInterval: 60_000, // 1 minute
 	});

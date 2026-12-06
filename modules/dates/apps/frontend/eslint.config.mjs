@@ -1,6 +1,6 @@
 /* * */
 
-import { next } from '@tmlmobilidade/eslint'
+import { next } from '@tmlmobilidade/go-utils-eslint'
 
 /* * */
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type StopsGetLocationRequest } from '@tmlmobilidade/go-infrastructure-pckg-types';
 import { type Location } from '@tmlmobilidade/go-types-locations';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
@@ -28,7 +28,7 @@ export function useStopsGetLocationData(request: StopsGetLocationRequest): UseSt
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading } = useSWRImmutable<ApiResponse<Location>>([API_ROUTES.infrastructure.STOPS_GET_STOP_LOCATION, request], {
+	const { data, error, isLoading } = useSWRImmutable<ApiResponse<Location>>([API_REGISTRY.infrastructure.STOPS_GET_STOP_LOCATION, request], {
 		fetcher: async ([url, request]: [string, StopsGetLocationRequest]) => await fetchApiData<Location>({ body: request, method: 'POST', url }),
 	});
 

@@ -1,6 +1,6 @@
 /* * */
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { render } from 'react-email';
@@ -63,7 +63,7 @@ PlanApprovedTemplate.PreviewProps = {
 	endDate: 20260131 as OperationalDateInt,
 	firstName: 'Josué',
 	planId: 'YUA81A',
-	planUrl: PAGE_ROUTES.operation.PLANS_DETAIL('YUA81A'),
+	planUrl: PAGE_REGISTRY.operation.PLANS_DETAIL('YUA81A'),
 	startDate: 20250101 as OperationalDateInt,
 } satisfies PlanApprovedTemplateProps;
 

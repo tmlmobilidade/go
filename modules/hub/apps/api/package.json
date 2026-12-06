@@ -30,14 +30,13 @@
 		"@tmlmobilidade/go-types-shared": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-telemetry": "*",
+		"@tmlmobilidade/go-clients-mongo": "*",
+		"@tmlmobilidade/go-clients-oci-storage": "*",
+		"@tmlmobilidade/go-clients-redis": "*",
 		"@tmlmobilidade/gtfs-rt": "*",
 		"@tmlmobilidade/rss": "*"
 	},
 	"devDependencies": {
-		"@tmlmobilidade/eslint": "*",
-		"@tmlmobilidade/go-clients-mongo": "*",
-		"@tmlmobilidade/go-clients-oci-storage": "*",
-		"@tmlmobilidade/go-clients-redis": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.11",
 		"resolve-tspaths": "0.8.23",

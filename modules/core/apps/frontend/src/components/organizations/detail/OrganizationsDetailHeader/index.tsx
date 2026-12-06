@@ -2,7 +2,7 @@
 
 import { useOrganizationsDetailFormContext } from '@/components/organizations/detail/OrganizationsDetailForm.context';
 import { useOrganizationsDetailOrganizationId } from '@/components/organizations/detail/use-organizations-detail-organization-id';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { CloseButton, DeleteButton, HasPermission, IdTag, keepUrlParams, Label, LockButton, Spacer, Toolbar, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -34,7 +34,7 @@ export function OrganizationsDetailHeader() {
 	// B. Handle actions
 
 	const handleClose = () => {
-		router.push(keepUrlParams(PAGE_ROUTES.core.ORGANIZATIONS_LIST));
+		router.push(keepUrlParams(PAGE_REGISTRY.core.ORGANIZATIONS_LIST));
 	};
 
 	//

@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type CreateFareDto, CreateFareSchema, type Fare } from '@tmlmobilidade/go-types-offer';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -55,13 +55,13 @@ export function FaresCreateFormContextProvider({ children }: PropsWithChildren) 
 	// C. Handle actions
 
 	const { action: handleCreateRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async (data: CreateFareDto) => await fetchApiData<Fare>({ body: data, method: 'POST', url: API_ROUTES.offer.FARES_CREATE }),
+		fetchFn: async (data: CreateFareDto) => await fetchApiData<Fare>({ body: data, method: 'POST', url: API_REGISTRY.offer.FARES_CREATE }),
 		onSuccess: (response) => {
 			form.reset();
 			unblock();
 			listMutate();
 			closeCreateFareModal();
-			if (response.data) router.push(keepUrlParams(PAGE_ROUTES.offer.FARES_DETAIL(response.data._id)));
+			if (response.data) router.push(keepUrlParams(PAGE_REGISTRY.offer.FARES_DETAIL(response.data._id)));
 		},
 	});
 

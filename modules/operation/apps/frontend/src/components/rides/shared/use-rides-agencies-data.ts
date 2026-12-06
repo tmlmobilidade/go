@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type RidesAgencyItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData, SelectDataItem, toAgencySelectItem } from '@tmlmobilidade/ui';
@@ -29,7 +29,7 @@ export function useRidesAgenciesData(): UseRidesAgenciesDataReturnType {
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<RidesAgencyItem[]>>(API_ROUTES.operation.RIDES_LIST_AGENCIES, {
+	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<RidesAgencyItem[]>>(API_REGISTRY.operation.RIDES_LIST_AGENCIES, {
 		fetcher: async (url: string) => await fetchApiData<RidesAgencyItem[]>({ method: 'GET', url: url }),
 		refreshInterval: 300_000, // 5 minutes
 	});

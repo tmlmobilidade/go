@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { AlertCauseValues, type RideAcceptance, type RideJustification } from '@tmlmobilidade/go-types-operation';
 import { Button, fetchApiData, Section, Select, Textarea, TextInput, useHandleAction } from '@tmlmobilidade/ui';
 import { type FormEvent } from 'react';
@@ -34,7 +34,7 @@ export function RideAcceptanceJustificationEditable() {
 		fetchFn: async body => await fetchApiData<RideAcceptance, JustifyRideAcceptanceBody>({
 			body,
 			method: 'PUT',
-			url: API_ROUTES.operation.RIDE_ACCEPTANCES_JUSTIFY(rideId),
+			url: API_REGISTRY.operation.RIDE_ACCEPTANCES_JUSTIFY(rideId),
 		}),
 		onSuccess: response => mutate(response),
 	});

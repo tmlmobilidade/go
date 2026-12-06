@@ -6,7 +6,7 @@ import { SamsListHeader } from '@/components/sams/list/SamsHeader';
 import { type SamsListItem, useSamsListContext } from '@/contexts/SamList.context';
 import { getSamSystemStatus } from '@/lib/sam-status';
 import { translateFilterValue } from '@/lib/translations';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Sam } from '@tmlmobilidade/go-types-operation';
 import { AgencyTag, DataTable, DataTableColumn, IdTag, keepUrlParams, Label, Pane, Tag } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -96,7 +96,7 @@ export function SamsList() {
 	// B. Handle actions
 
 	const handleRowClick = useCallback((item: Sam | SamsListItem) => {
-		router.push(keepUrlParams(PAGE_ROUTES.operation.SAMS_DETAIL(item._id.toString())));
+		router.push(keepUrlParams(PAGE_REGISTRY.operation.SAMS_DETAIL(item._id.toString())));
 	}, [router]);
 
 	const tableRecords = useMemo(

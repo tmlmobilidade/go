@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type SidebarLogoPlatformResponse } from '@tmlmobilidade/go-types-core';
 import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { useMemo } from 'react';
@@ -32,7 +32,7 @@ export function useSidebarHeaderLogo(): UseSidebarHeaderLogoReturnType {
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR([API_ROUTES.core.SIDEBAR_LOGO, currentThemeMode], {
+	const { data, error, isLoading, isValidating, mutate } = useSWR([API_REGISTRY.core.SIDEBAR_LOGO, currentThemeMode], {
 		fetcher: async ([url, themeMode]) => await fetchApiData<SidebarLogoPlatformResponse>({ body: { theme_mode: themeMode }, method: 'POST', url }),
 		refreshInterval: 600_000, // 10 minutes
 	});

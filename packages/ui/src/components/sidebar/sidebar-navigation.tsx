@@ -3,7 +3,7 @@
 /* * */
 
 import { IconAlertTriangle, IconBeach, IconBook, IconBuildings, IconBus, IconCalendarEvent, IconCalendarStar, IconClock, IconDeviceSim, IconFileCertificate, IconFileCheck, IconFlag2, IconHome, IconKey, IconLayoutCollage, IconListCheck, IconNews, IconNote, IconRocket, IconRoute, IconSitemap, IconSpeakerphone, IconTicket, IconTopologyStar3, IconUser } from '@tabler/icons-react';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Permission } from '@tmlmobilidade/go-types-permissions';
 import { type JSX } from 'react';
 
@@ -31,7 +31,7 @@ export const sidebarNavigationGroups = [
 		items: [
 			{
 				_id: 'home',
-				href: PAGE_ROUTES.core.HOME_LIST,
+				href: PAGE_REGISTRY.core.HOME_LIST,
 				icon: <IconHome />,
 				permissions: [
 					{ action: 'read_links', scope: 'home' },
@@ -40,13 +40,13 @@ export const sidebarNavigationGroups = [
 			},
 			{
 				_id: 'performance',
-				href: PAGE_ROUTES.performance.BASE,
+				href: PAGE_REGISTRY.performance.BASE,
 				icon: <IconRocket />,
 				permissions: [{ action: 'read', scope: 'performance' }],
 			},
 			{
 				_id: 'reference',
-				href: PAGE_ROUTES.root.REFERENCE_LIST,
+				href: PAGE_REGISTRY.root.REFERENCE_LIST,
 				icon: <IconBook />,
 				permissions: [],
 			},
@@ -57,37 +57,37 @@ export const sidebarNavigationGroups = [
 		items: [
 			{
 				_id: 'alerts',
-				href: PAGE_ROUTES.operation.ALERTS_LIST,
+				href: PAGE_REGISTRY.operation.ALERTS_LIST,
 				icon: <IconAlertTriangle />,
 				permissions: [{ action: 'read', resources: { agency_ids: [], reference_types: [] }, scope: 'alerts' }],
 			},
 			{
 				_id: 'gtfs_validations',
-				href: PAGE_ROUTES.operation.GTFS_VALIDATIONS_LIST,
+				href: PAGE_REGISTRY.operation.GTFS_VALIDATIONS_LIST,
 				icon: <IconFileCheck />,
 				permissions: [{ action: 'read', resources: { agency_ids: [] }, scope: 'gtfs_validations' }],
 			},
 			{
 				_id: 'plans',
-				href: PAGE_ROUTES.operation.PLANS_LIST,
+				href: PAGE_REGISTRY.operation.PLANS_LIST,
 				icon: <IconFileCertificate />,
 				permissions: [{ action: 'read', resources: { agency_ids: [] }, scope: 'plans' }],
 			},
 			{
 				_id: 'rides',
-				href: PAGE_ROUTES.operation.RIDES_LIST,
+				href: PAGE_REGISTRY.operation.RIDES_LIST,
 				icon: <IconListCheck />,
 				permissions: [{ action: 'analysis_read', resources: { agency_ids: [] }, scope: 'rides' }],
 			},
 			{
 				_id: 'sams',
-				href: PAGE_ROUTES.operation.SAMS_LIST,
+				href: PAGE_REGISTRY.operation.SAMS_LIST,
 				icon: <IconDeviceSim />,
 				permissions: [{ action: 'read', resources: { agency_ids: [] }, scope: 'sams' }],
 			},
 			{
 				_id: 'vehicles',
-				href: PAGE_ROUTES.operation.VEHICLES_LIST,
+				href: PAGE_REGISTRY.operation.VEHICLES_LIST,
 				icon: <IconBus />,
 				permissions: [{ action: 'read', resources: { agency_ids: [] }, scope: 'vehicles' }],
 			},
@@ -98,37 +98,37 @@ export const sidebarNavigationGroups = [
 		items: [
 			{
 				_id: 'lines',
-				href: PAGE_ROUTES.offer.LINES_LIST,
+				href: PAGE_REGISTRY.offer.LINES_LIST,
 				icon: <IconRoute />,
 				permissions: [{ action: 'read', resources: { agency_ids: [] }, scope: 'lines' }],
 			},
 			{
 				_id: 'typologies',
-				href: PAGE_ROUTES.offer.TYPOLOGIES_LIST,
+				href: PAGE_REGISTRY.offer.TYPOLOGIES_LIST,
 				icon: <IconTopologyStar3 />,
 				permissions: [{ action: 'nav', resources: { agency_ids: [] }, scope: 'typologies' }],
 			},
 			{
 				_id: 'fares',
-				href: PAGE_ROUTES.offer.FARES_LIST,
+				href: PAGE_REGISTRY.offer.FARES_LIST,
 				icon: <IconTicket />,
 				permissions: [{ action: 'nav', resources: { agency_ids: [] }, scope: 'fares' }],
 			},
 			{
 				_id: 'zones',
-				href: PAGE_ROUTES.offer.ZONES_LIST,
+				href: PAGE_REGISTRY.offer.ZONES_LIST,
 				icon: <IconLayoutCollage />,
 				permissions: [{ action: 'nav', resources: { agency_ids: [] }, scope: 'zones' }],
 			},
 			{
 				_id: 'events',
-				href: PAGE_ROUTES.offer.EVENTS_LIST,
+				href: PAGE_REGISTRY.offer.EVENTS_LIST,
 				icon: <IconCalendarStar />,
 				permissions: [{ action: 'read', resources: { agency_ids: [] }, scope: 'events' }],
 			},
 			{
 				_id: 'year_periods',
-				href: PAGE_ROUTES.offer.YEAR_PERIODS_LIST,
+				href: PAGE_REGISTRY.offer.YEAR_PERIODS_LIST,
 				icon: <IconClock />,
 				permissions: [{ action: 'read', resources: { agency_ids: [] }, scope: 'year_periods' }],
 			},
@@ -139,21 +139,21 @@ export const sidebarNavigationGroups = [
 		items: [
 			{
 				_id: 'calendar',
-				href: PAGE_ROUTES.dates.CALENDAR_LIST,
+				href: PAGE_REGISTRY.dates.CALENDAR_LIST,
 				icon: <IconCalendarEvent />,
 				permissions: [],
 			},
 
 			{
 				_id: 'holidays',
-				href: PAGE_ROUTES.dates.HOLIDAYS_LIST,
+				href: PAGE_REGISTRY.dates.HOLIDAYS_LIST,
 				icon: <IconBeach />,
 				permissions: [{ action: 'read', resources: { agency_ids: [] }, scope: 'holidays' }],
 			},
 
 			{
 				_id: 'annotations',
-				href: PAGE_ROUTES.dates.ANNOTATIONS_LIST,
+				href: PAGE_REGISTRY.dates.ANNOTATIONS_LIST,
 				icon: <IconNote />,
 				permissions: [],
 			},
@@ -164,7 +164,7 @@ export const sidebarNavigationGroups = [
 		items: [
 			{
 				_id: 'stops',
-				href: PAGE_ROUTES.infrastructure.STOPS_LIST,
+				href: PAGE_REGISTRY.infrastructure.STOPS_LIST,
 				icon: <IconFlag2 />,
 				permissions: [{ action: 'read', resources: { agency_ids: [], location_ids: [] }, scope: 'stops' }],
 			},
@@ -175,25 +175,25 @@ export const sidebarNavigationGroups = [
 		items: [
 			{
 				_id: 'agencies',
-				href: PAGE_ROUTES.core.AGENCIES_LIST,
+				href: PAGE_REGISTRY.core.AGENCIES_LIST,
 				icon: <IconBuildings />,
 				permissions: [{ action: 'read', scope: 'agencies' }],
 			},
 			{
 				_id: 'organizations',
-				href: PAGE_ROUTES.core.ORGANIZATIONS_LIST,
+				href: PAGE_REGISTRY.core.ORGANIZATIONS_LIST,
 				icon: <IconSitemap />,
 				permissions: [{ action: 'read', scope: 'organizations' }],
 			},
 			{
 				_id: 'roles',
-				href: PAGE_ROUTES.core.ROLES_LIST,
+				href: PAGE_REGISTRY.core.ROLES_LIST,
 				icon: <IconKey />,
 				permissions: [{ action: 'read', scope: 'roles' }],
 			},
 			{
 				_id: 'users',
-				href: PAGE_ROUTES.core.USERS_LIST,
+				href: PAGE_REGISTRY.core.USERS_LIST,
 				icon: <IconUser />,
 				permissions: [{ action: 'read', scope: 'users' }],
 			},
@@ -204,13 +204,13 @@ export const sidebarNavigationGroups = [
 		items: [
 			{
 				_id: 'banners',
-				href: PAGE_ROUTES.core.DEV_BANNERS_LIST,
+				href: PAGE_REGISTRY.core.DEV_BANNERS_LIST,
 				icon: <IconSpeakerphone />,
 				permissions: [{ action: 'read', scope: 'banners' }],
 			},
 			{
 				_id: 'changelog',
-				href: PAGE_ROUTES.core.DEV_CHANGELOGS_LIST,
+				href: PAGE_REGISTRY.core.DEV_CHANGELOGS_LIST,
 				icon: <IconNews />,
 				permissions: [{ action: 'read', scope: 'changelogs' }],
 			},

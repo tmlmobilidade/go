@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type GtfsValidationsAgencyItem, type GtfsValidationsAgencyRequest } from '@tmlmobilidade/go-operation-pckg-types';
 import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData, SelectDataItem, toAgencySelectItem } from '@tmlmobilidade/ui';
@@ -29,7 +29,7 @@ export function useGtfsValidationsAgenciesData(query: GtfsValidationsAgencyReque
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR([API_ROUTES.operation.GTFS_VALIDATIONS_LIST_AGENCIES, query], {
+	const { data, error, isLoading, isValidating } = useSWR([API_REGISTRY.operation.GTFS_VALIDATIONS_LIST_AGENCIES, query], {
 		fetcher: async ([url, query]) => await fetchApiData<GtfsValidationsAgencyItem[]>({ body: query, method: 'POST', url }),
 		refreshInterval: 300_000, // 5 minutes
 	});

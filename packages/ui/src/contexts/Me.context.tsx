@@ -1,6 +1,7 @@
 'use client';
 
-import { API_ROUTES, HttpException, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { HttpException } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type MeUser, type UserPreferenceValue } from '@tmlmobilidade/go-types-core';
 import { type ActionsOf, type GetScopePermissionsArgs, type HasPermissionResourceArgs, type Permission, PermissionCatalog, type ScopePermissions } from '@tmlmobilidade/go-types-permissions';
 import { AnalyticsContextProvider } from '@tmlmobilidade/go-ui-analytics';
@@ -70,7 +71,7 @@ export const MeContextProvider = ({ children }: PropsWithChildren) => {
 		if (meLoading || mePermissionsLoading || isLoggingOut) return;
 		// Redirect to login when the session is missing or expired
 		if (!meUser || !mePermissions || isUnauthorized) {
-			const loginUrl = new URL(PAGE_ROUTES.core.LOGIN_LIST, window.location.origin);
+			const loginUrl = new URL(PAGE_REGISTRY.core.LOGIN_LIST, window.location.origin);
 			loginUrl.searchParams.set('redirect', `${window.location.pathname}${window.location.search}`);
 			window.location.href = loginUrl.href;
 		}
@@ -101,13 +102,13 @@ export const MeContextProvider = ({ children }: PropsWithChildren) => {
 		setIsLoggingOut(true);
 		try {
 			// Call the logout endpoint
-			await fetch(API_ROUTES.core.AUTH_LOGOUT, { credentials: 'include' });
+			await fetch(API_REGISTRY.core.AUTH_LOGOUT, { credentials: 'include' });
 			// Clear the SWR cache without revalidating — the session is already gone,
 			// so a revalidate would 401 and surface ErrorDisplay before redirect.
 			meMutate();
 		} finally {
 			// Always redirect to login, even if logout or cache clear fails
-			window.location.href = PAGE_ROUTES.core.LOGIN_LIST;
+			window.location.href = PAGE_REGISTRY.core.LOGIN_LIST;
 		}
 	};
 
@@ -124,7 +125,7 @@ export const MeContextProvider = ({ children }: PropsWithChildren) => {
 		const updatedScope = { ...currentScope, [key]: value };
 		const updatedPreferences = { ...currentPreferences, [scope]: updatedScope };
 		// Call the update endpoint
-		await fetchApiData<MeUser>({ body: { preferences: updatedPreferences }, method: 'PUT', url: API_ROUTES.core.ME_UPDATE_PREFERENCES });
+		await fetchApiData<MeUser>({ body: { preferences: updatedPreferences }, method: 'PUT', url: API_REGISTRY.core.ME_UPDATE_PREFERENCES });
 	};
 
 	//

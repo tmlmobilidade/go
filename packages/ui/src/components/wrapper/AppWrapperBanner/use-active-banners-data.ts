@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type BannerDismissPlatformResponse, type BannerPlatformResponse } from '@tmlmobilidade/go-types-core';
 import { type ApiResponse, type ModuleId, ModuleIdSchema } from '@tmlmobilidade/go-types-shared';
 import { useCallback, useMemo } from 'react';
@@ -38,7 +38,7 @@ export function useActiveBannersData(): UseActiveBannersDataReturnType {
 	//
 	// B. Fetch data
 
-	const { data, mutate } = useSWR<ApiResponse<BannerPlatformResponse[]>>(API_ROUTES.core.BANNERS_ACTIVE, {
+	const { data, mutate } = useSWR<ApiResponse<BannerPlatformResponse[]>>(API_REGISTRY.core.BANNERS_ACTIVE, {
 		fetcher: (url: string) => {
 			const moduleId = getCurrentModuleId();
 			return fetchApiData<BannerPlatformResponse[]>({ url: moduleId ? `${url}?module_id=${moduleId}` : url });
@@ -53,7 +53,7 @@ export function useActiveBannersData(): UseActiveBannersDataReturnType {
 		const response = await fetchApiData<BannerDismissPlatformResponse>({
 			body: { dismissal_version: banner.dismissal_version, module_id: getCurrentModuleId() },
 			method: 'POST',
-			url: API_ROUTES.core.BANNERS_DETAIL_DISMISS(banner._id),
+			url: API_REGISTRY.core.BANNERS_DETAIL_DISMISS(banner._id),
 		});
 
 		if (response.error || !response.data?.success) {

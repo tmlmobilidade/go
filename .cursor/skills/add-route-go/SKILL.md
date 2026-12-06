@@ -51,7 +51,7 @@ Remind the user to run:
 ```bash
 npm run generate-routes
 ```
-This updates `API_ROUTES` in `@tmlmobilidade/consts` automatically. The new route keys will be available as `API_ROUTES.[module].[RESOURCE]_LIST` and `API_ROUTES.[module].[RESOURCE]_DETAIL`.
+This updates `API_ROUTES` in `@tmlmobilidade/consts` automatically. The new route keys will be available as `API_REGISTRY.[module].[RESOURCE]_LIST` and `API_REGISTRY.[module].[RESOURCE]_DETAIL`.
 
 ### 6. Checklist before finishing
 - [ ] Routes file created with all 5 CRUD endpoints
