@@ -2,7 +2,7 @@
 
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import { DashboardDefinition, TopicDefinition } from '@/constants';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 
 import styles from './styles.module.css';
 
@@ -12,7 +12,7 @@ export default function DashboardWrapper({ children, dashboard, topic }: { child
 	// A. Setup variables
 
 	const breadcrumbsData = [
-		{ href: PAGE_ROUTES.performance.BASE, title: 'Performance' },
+		{ href: PAGE_REGISTRY.performance.BASE, title: 'Performance' },
 		{ href: topic.href, title: topic.label },
 		{ href: dashboard.href, title: dashboard.label },
 	];

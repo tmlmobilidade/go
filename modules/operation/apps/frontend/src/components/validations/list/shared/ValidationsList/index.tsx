@@ -4,7 +4,7 @@ import { ValidationsListFiltersBar } from '@/components/validations/list/filters
 import { ValidationsListCellDate } from '@/components/validations/list/shared/ValidationsListCellCreatedAt';
 import { ValidationsListHeader } from '@/components/validations/list/shared/ValidationsListHeader';
 import { useGtfsValidationsAgenciesData } from '@/components/validations/shared/use-gtfs-validations-agencies-data';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type ValidationListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { AgencyTag, DataTable, type DataTableColumn, ErrorDisplay, IdTag, Pane, ProcessingStatusDisplay, ValidityStatusDisplay } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
@@ -73,7 +73,7 @@ export function ValidationsList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: ValidationListItem) => {
-		router.push(keepUrlParams(PAGE_ROUTES.operation.GTFS_VALIDATIONS_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL(item._id)));
 	};
 
 	//

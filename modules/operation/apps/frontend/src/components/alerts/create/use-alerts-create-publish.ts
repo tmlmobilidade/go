@@ -37,7 +37,7 @@ export function useAlertsCreatePublish(): UseAlertsCreatePublishReturnType {
 			unblock();
 			mutate();
 			if (data?._id) {
-				const newUrl = keepUrlParams(PAGE_ROUTES.operation.ALERTS_DETAIL(data._id));
+				const newUrl = keepUrlParams(PAGE_REGISTRY.operation.ALERTS_DETAIL(data._id));
 				window.location.href = newUrl;
 			};
 		},

@@ -95,7 +95,7 @@ export async function processValidation(gtfsValidation: GtfsValidation) {
 					data: {
 						firstName: foundUser.first_name,
 						gtfsValidationId: gtfsValidation._id,
-						gtfsValidationUrl: PAGE_ROUTES.operation.GTFS_VALIDATIONS_DETAIL(gtfsValidation._id),
+						gtfsValidationUrl: PAGE_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL(gtfsValidation._id),
 						totalWarnings: summary.totals.warnings,
 					},
 					to: foundUser.email,
@@ -105,7 +105,7 @@ export async function processValidation(gtfsValidation: GtfsValidation) {
 					data: {
 						firstName: foundUser.first_name,
 						gtfsValidationId: gtfsValidation._id,
-						gtfsValidationUrl: PAGE_ROUTES.operation.GTFS_VALIDATIONS_DETAIL(gtfsValidation._id),
+						gtfsValidationUrl: PAGE_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL(gtfsValidation._id),
 						totalErrors: summary.totals.errors,
 						totalWarnings: summary.totals.warnings,
 					},

@@ -63,7 +63,7 @@ export function HolidaysCreateFormContextProvider({ children }: PropsWithChildre
 			unblock();
 			listMutate();
 			closeCreateHolidayModal();
-			if (response.data) router.push(keepUrlParams(PAGE_ROUTES.dates.HOLIDAYS_DETAIL(response.data._id)));
+			if (response.data) router.push(keepUrlParams(PAGE_REGISTRY.dates.HOLIDAYS_DETAIL(response.data._id)));
 		},
 	});
 

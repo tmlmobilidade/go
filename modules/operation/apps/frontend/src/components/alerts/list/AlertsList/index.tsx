@@ -1,6 +1,6 @@
 'use client';
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type AlertsListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { AgencyTag, DataTable, type DataTableColumn, ErrorDisplay, keepUrlParams, Pane, PublishStatusDisplay, UnixMillisecondsDisplay } from '@tmlmobilidade/ui';
@@ -93,7 +93,7 @@ export function AlertsList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: AlertsListItem) => {
-		router.push(keepUrlParams(PAGE_ROUTES.operation.ALERTS_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.operation.ALERTS_DETAIL(item._id)));
 	};
 
 	//

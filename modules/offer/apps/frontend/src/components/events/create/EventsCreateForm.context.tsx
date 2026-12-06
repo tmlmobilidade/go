@@ -65,7 +65,7 @@ export function EventsCreateFormContextProvider({ children }: PropsWithChildren)
 			unblock();
 			listMutate();
 			closeCreateEventModal();
-			if (response.data) router.push(keepUrlParams(PAGE_ROUTES.offer.EVENTS_DETAIL(response.data._id)));
+			if (response.data) router.push(keepUrlParams(PAGE_REGISTRY.offer.EVENTS_DETAIL(response.data._id)));
 		},
 	});
 

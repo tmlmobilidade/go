@@ -140,7 +140,7 @@ export function ValidationCreateContextProvider({ children }: PropsWithChildren)
 			unblock();
 			mutate();
 			if (!data?._id) return;
-			router.push(keepUrlParams(PAGE_ROUTES.operation.GTFS_VALIDATIONS_DETAIL(data._id)));
+			router.push(keepUrlParams(PAGE_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL(data._id)));
 		},
 	});
 

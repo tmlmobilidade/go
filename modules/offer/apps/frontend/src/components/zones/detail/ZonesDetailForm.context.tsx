@@ -75,7 +75,7 @@ export function ZonesDetailFormContextProvider({ children }: PropsWithChildren) 
 			form.reset();
 			unblock();
 			listMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.offer.ZONES_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.offer.ZONES_LIST));
 		},
 	});
 

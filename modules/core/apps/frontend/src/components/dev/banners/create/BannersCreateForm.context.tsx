@@ -73,7 +73,7 @@ export function BannersCreateFormContextProvider({ children }: PropsWithChildren
 			unblock();
 			closeBannersCreateModal();
 			mutate();
-			router.push(keepUrlParams(PAGE_ROUTES.core.DEV_BANNERS_DETAIL(response.data._id)));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.DEV_BANNERS_DETAIL(response.data._id)));
 		},
 	});
 	const capabilities = useStandardFormCapabilities({ create: { hasPermission: canCreate, isCreating: isCreating }, form: { isDirty, isValid } });

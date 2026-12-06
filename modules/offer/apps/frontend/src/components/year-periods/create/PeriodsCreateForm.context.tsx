@@ -65,7 +65,7 @@ export function PeriodsCreateFormContextProvider({ children }: PropsWithChildren
 			unblock();
 			listMutate();
 			closeCreatePeriodModal();
-			if (response.data) router.push(keepUrlParams(PAGE_ROUTES.offer.YEAR_PERIODS_DETAIL(response.data._id)));
+			if (response.data) router.push(keepUrlParams(PAGE_REGISTRY.offer.YEAR_PERIODS_DETAIL(response.data._id)));
 		},
 	});
 

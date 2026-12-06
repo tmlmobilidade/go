@@ -75,7 +75,7 @@ export function AnnotationsDetailFormContextProvider({ children }: PropsWithChil
 			form.reset();
 			unblock();
 			listMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.dates.ANNOTATIONS_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.dates.ANNOTATIONS_LIST));
 		},
 	});
 

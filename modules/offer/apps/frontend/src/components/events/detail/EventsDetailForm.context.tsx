@@ -75,7 +75,7 @@ export function EventsDetailFormContextProvider({ children }: PropsWithChildren)
 			form.reset();
 			unblock();
 			listMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.offer.EVENTS_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.offer.EVENTS_LIST));
 		},
 	});
 

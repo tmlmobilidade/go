@@ -32,7 +32,7 @@ export function GtfsValidationsApprove() {
 		onSuccess: ({ data }) => {
 			if (!data?._id) return;
 			closeGtfsValidationsApproveModal();
-			window.location.href = PAGE_ROUTES.operation.PLANS_DETAIL(data._id);
+			window.location.href = PAGE_REGISTRY.operation.PLANS_DETAIL(data._id);
 		},
 	});
 

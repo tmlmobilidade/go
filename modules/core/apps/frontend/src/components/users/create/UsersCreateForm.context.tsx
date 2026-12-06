@@ -52,7 +52,7 @@ export function UsersCreateFormContextProvider({ children }: PropsWithChildren) 
 			unblock();
 			mutate();
 			if (!data?.user_id) return;
-			router.push(keepUrlParams(PAGE_ROUTES.core.USERS_DETAIL(data.user_id)));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.USERS_DETAIL(data.user_id)));
 		},
 	});
 

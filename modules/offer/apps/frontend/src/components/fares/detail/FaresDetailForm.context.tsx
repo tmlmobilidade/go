@@ -75,7 +75,7 @@ export function FaresDetailFormContextProvider({ children }: PropsWithChildren) 
 			form.reset();
 			unblock();
 			listMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.offer.FARES_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.offer.FARES_LIST));
 		},
 	});
 

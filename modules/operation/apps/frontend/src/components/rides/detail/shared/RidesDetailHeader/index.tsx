@@ -75,7 +75,7 @@ export function RidesDetailHeader() {
 	// C. Handle actions
 
 	const handleClose = () => {
-		router.push(keepUrlParams(PAGE_ROUTES.operation.RIDES_LIST));
+		router.push(keepUrlParams(PAGE_REGISTRY.operation.RIDES_LIST));
 	};
 
 	const { action: handleUpdateProcessingStatus, isLoading: isUpdatingRideProcessingStatus } = useHandleAction<Ride, ProcessingStatus>({

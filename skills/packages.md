@@ -53,8 +53,8 @@ API_ROUTES.operation.ALERTS_DETAIL_IMAGE(id)
 API_ROUTES.operation.ALERTS_DETAIL_LOCK(id)
 
 // Page routes (used in frontend navigation)
-PAGE_ROUTES.operation.ALERTS_LIST
-PAGE_ROUTES.operation.ALERTS_DETAIL(id)
+PAGE_REGISTRY.operation.ALERTS_LIST
+PAGE_REGISTRY.operation.ALERTS_DETAIL(id)
 
 // HTTP status codes
 HTTP_STATUS.OK          // 200

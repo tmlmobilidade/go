@@ -76,7 +76,7 @@ export function ChangePasswordForm() {
 		// Skip if the token is present
 		if (tokenValue) return;
 		// Otherwise, redirect to the login page
-		window.location.href = PAGE_ROUTES.core.LOGIN_LIST;
+		window.location.href = PAGE_REGISTRY.core.LOGIN_LIST;
 	}, [tokenValue]);
 
 	const { action: handleChangePassword, isLoading: isChangingPassword } = useHandleAction({
@@ -96,7 +96,7 @@ export function ChangePasswordForm() {
 			setIsFormSubmitted(true);
 			// Wait for a few seconds before redirecting to login page
 			await new Promise(resolve => setTimeout(resolve, 3_000));
-			window.location.href = PAGE_ROUTES.core.LOGIN_LIST;
+			window.location.href = PAGE_REGISTRY.core.LOGIN_LIST;
 		},
 	});
 
@@ -119,7 +119,7 @@ export function ChangePasswordForm() {
 		<AuthenticationForm
 			description={t('unauthenticated:ChangePasswordForm.description')}
 			footerLabel={t('unauthenticated:ChangePasswordForm.footer.label')}
-			footerUrl={PAGE_ROUTES.core.LOGIN_LIST}
+			footerUrl={PAGE_REGISTRY.core.LOGIN_LIST}
 			loading={isChangingPassword}
 			onSubmit={handleChangePassword}
 			submitDisabled={isDisabled}

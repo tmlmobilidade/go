@@ -77,7 +77,7 @@ export function LineDetailContextProvider({ children, lineId }: PropsWithChildre
 			form.reset();
 			unblock();
 			listMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.offer.LINES_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.offer.LINES_LIST));
 		},
 	});
 

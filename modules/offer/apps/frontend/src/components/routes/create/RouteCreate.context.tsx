@@ -53,7 +53,7 @@ export function RouteCreateContextProvider({ children, lineId }: PropsWithChildr
 			listMutate();
 			lineMutate();
 			closeCreateRouteModal();
-			if (data?._id) router.push(keepUrlParams(PAGE_ROUTES.offer.ROUTE_DETAIL(lineId, data._id)));
+			if (data?._id) router.push(keepUrlParams(PAGE_REGISTRY.offer.ROUTE_DETAIL(lineId, data._id)));
 		},
 	});
 

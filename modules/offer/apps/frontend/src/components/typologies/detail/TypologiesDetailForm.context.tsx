@@ -75,7 +75,7 @@ export function TypologiesDetailFormContextProvider({ children }: PropsWithChild
 			form.reset();
 			unblock();
 			listMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.offer.TYPOLOGIES_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.offer.TYPOLOGIES_LIST));
 		},
 	});
 

@@ -66,7 +66,7 @@ export function RolesDetailFormContextProvider({ children }: PropsWithChildren) 
 		fetchFn: async () => await fetchApiData<Role>({ method: 'DELETE', url: API_ROUTES.core.ROLES_DELETE(roleId) }),
 		onSuccess: () => {
 			rolesListMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.core.ROLES_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.ROLES_LIST));
 		},
 	});
 

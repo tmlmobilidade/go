@@ -52,7 +52,7 @@ export function VehiclesCreateFormContextProvider({ children }: PropsWithChildre
 			unblock();
 			mutate();
 			if (!data?._id) return;
-			router.push(keepUrlParams(PAGE_ROUTES.operation.VEHICLES_DETAIL(data._id)));
+			router.push(keepUrlParams(PAGE_REGISTRY.operation.VEHICLES_DETAIL(data._id)));
 		},
 	});
 

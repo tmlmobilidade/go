@@ -70,7 +70,7 @@ export const MeContextProvider = ({ children }: PropsWithChildren) => {
 		if (meLoading || mePermissionsLoading || isLoggingOut) return;
 		// Redirect to login when the session is missing or expired
 		if (!meUser || !mePermissions || isUnauthorized) {
-			const loginUrl = new URL(PAGE_ROUTES.core.LOGIN_LIST, window.location.origin);
+			const loginUrl = new URL(PAGE_REGISTRY.core.LOGIN_LIST, window.location.origin);
 			loginUrl.searchParams.set('redirect', `${window.location.pathname}${window.location.search}`);
 			window.location.href = loginUrl.href;
 		}
@@ -107,7 +107,7 @@ export const MeContextProvider = ({ children }: PropsWithChildren) => {
 			meMutate();
 		} finally {
 			// Always redirect to login, even if logout or cache clear fails
-			window.location.href = PAGE_ROUTES.core.LOGIN_LIST;
+			window.location.href = PAGE_REGISTRY.core.LOGIN_LIST;
 		}
 	};
 

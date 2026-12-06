@@ -1,6 +1,6 @@
 'use client';
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Button } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -37,7 +37,7 @@ export function LandingHeader() {
 						<LandingOverviewI18n />
 						<LandingOverviewTheme activeTheme={appearance.theme} onChange={appearance.setTheme} />
 						<LandingOverviewMode activeMode={appearance.resolvedMode} onChange={appearance.setMode} />
-						<Button href={PAGE_ROUTES.core.LOGIN_LIST} label={t('landing:LandingHeader.login')} />
+						<Button href={PAGE_REGISTRY.core.LOGIN_LIST} label={t('landing:LandingHeader.login')} />
 					</div>
 					<LandingHeaderMobile appearance={appearance} />
 				</div>

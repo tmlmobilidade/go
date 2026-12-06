@@ -52,7 +52,7 @@ export function LineCreateContextProvider({ children }: PropsWithChildren) {
 			unblock();
 			listMutate();
 			closeCreateLineModal();
-			if (data?._id) router.push(keepUrlParams(PAGE_ROUTES.offer.LINES_DETAIL(data._id)));
+			if (data?._id) router.push(keepUrlParams(PAGE_REGISTRY.offer.LINES_DETAIL(data._id)));
 		},
 	});
 

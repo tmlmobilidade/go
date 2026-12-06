@@ -1,6 +1,6 @@
 'use client';
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type CalendarDate, toCalendarDate } from '@tmlmobilidade/go-types-shared';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { type CalendarScheduleEventType, ErrorDisplay, isCalendarSchedulePayload, LoadingOverlay, type ScheduleEventData, type ScheduleViewLevel, CalendarSchedule as UICalendarSchedule, useLocaleContext, useQueryState } from '@tmlmobilidade/ui';
@@ -76,10 +76,10 @@ export function CalendarSchedule() {
 
 		let route: string | undefined;
 
-		if (event.payload.type === 'annotation') route = PAGE_ROUTES.dates.ANNOTATIONS_DETAIL(event.payload.sourceId);
-		if (event.payload.type === 'holiday') route = PAGE_ROUTES.dates.HOLIDAYS_DETAIL(event.payload.sourceId);
-		if (event.payload.type === 'event') route = PAGE_ROUTES.offer.EVENTS_DETAIL(event.payload.sourceId);
-		if (event.payload.type === 'period') route = PAGE_ROUTES.offer.YEAR_PERIODS_DETAIL(event.payload.sourceId);
+		if (event.payload.type === 'annotation') route = PAGE_REGISTRY.dates.ANNOTATIONS_DETAIL(event.payload.sourceId);
+		if (event.payload.type === 'holiday') route = PAGE_REGISTRY.dates.HOLIDAYS_DETAIL(event.payload.sourceId);
+		if (event.payload.type === 'event') route = PAGE_REGISTRY.offer.EVENTS_DETAIL(event.payload.sourceId);
+		if (event.payload.type === 'period') route = PAGE_REGISTRY.offer.YEAR_PERIODS_DETAIL(event.payload.sourceId);
 
 		if (route) window.open(route, '_blank', 'noopener,noreferrer');
 	};

@@ -61,7 +61,7 @@ export function SendPasswordResetEmailForm() {
 		<AuthenticationForm
 			description={t('unauthenticated:SendPasswordResetEmailForm.description')}
 			footerLabel={t('unauthenticated:SendPasswordResetEmailForm.footer.label')}
-			footerUrl={PAGE_ROUTES.core.LOGIN_LIST}
+			footerUrl={PAGE_REGISTRY.core.LOGIN_LIST}
 			loading={isSendingResetPasswordEmail}
 			onSubmit={handleSendResetPasswordEmail}
 			submitDisabled={emailValue.length === 0}

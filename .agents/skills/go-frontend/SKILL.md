@@ -66,12 +66,12 @@ Every hook declares a `Use<Name>ReturnType` interface and returns a `useMemo` ob
 
 ## Sources of truth
 
-- **URLs**: `PAGE_ROUTES.<module>.X_LIST` / `X_DETAIL(id)` and `API_ROUTES.<module>.X_*` from `@tmlmobilidade/consts`. The file is generated: after adding a `page.tsx` or an API `routes.ts`, run `npm run repo:registries` at the repo root and the key appears (see the `go-architecture` skill).
+- **URLs**: `PAGE_REGISTRY.<module>.X_LIST` / `X_DETAIL(id)` and `API_ROUTES.<module>.X_*` from `@tmlmobilidade/consts`. The file is generated: after adding a `page.tsx` or an API `routes.ts`, run `npm run repo:registries` at the repo root and the key appears (see the `go-architecture` skill).
 - **Entity, DTO, schema**: `@tmlmobilidade/go-types-<module>` (`Agency`, `UpdateAgencyDto`, `UpdateAgencySchema`, `CreateAgencySchema`).
 - **List item types**: `@tmlmobilidade/go-<module>-pckg-types` (`AgenciesListItem`, `UsersOrganizationItem`), defined in `modules/<module>/packages/types/src/<feature>/`.
 - **UI**: everything from `@tmlmobilidade/ui`. Icons from `@tabler/icons-react`.
 - **Permissions**: `hasPermission(meData?.permissions, { action, scope })` in hooks; `<HasPermission action={PermissionCatalog.all.x.actions.y} scope={PermissionCatalog.all.x.scope}>` around buttons.
-- **Navigation**: always `router.push(keepUrlParams(PAGE_ROUTES...))` so active filters survive.
+- **Navigation**: always `router.push(keepUrlParams(PAGE_REGISTRY...))` so active filters survive.
 
 ## Data hooks
 

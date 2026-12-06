@@ -78,7 +78,7 @@ export function RouteDetailContextProvider({ children, lineId, routeId }: PropsW
 			unblock();
 			listMutate();
 			lineMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.offer.LINES_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.offer.LINES_LIST));
 		},
 	});
 

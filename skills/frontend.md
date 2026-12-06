@@ -211,12 +211,12 @@ return (
 Page routes come from `@tmlmobilidade/consts`. Use `keepUrlParams` from `@tmlmobilidade/ui` when navigating to preserve active filters.
 
 ```tsx
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { keepUrlParams } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 
 const router = useRouter();
-router.push(keepUrlParams(PAGE_ROUTES.operation.ALERTS_LIST));
+router.push(keepUrlParams(PAGE_REGISTRY.operation.ALERTS_LIST));
 ```
 
 ---

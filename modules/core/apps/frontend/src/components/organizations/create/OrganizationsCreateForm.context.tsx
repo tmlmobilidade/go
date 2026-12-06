@@ -52,7 +52,7 @@ export function OrganizationsCreateFormContextProvider({ children }: PropsWithCh
 			unblock();
 			mutate();
 			if (!data?._id) return;
-			router.push(keepUrlParams(PAGE_ROUTES.core.ORGANIZATIONS_DETAIL(data._id)));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.ORGANIZATIONS_DETAIL(data._id)));
 		},
 	});
 

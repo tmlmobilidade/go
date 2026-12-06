@@ -52,7 +52,7 @@ export function RolesCreateFormContextProvider({ children }: PropsWithChildren) 
 			unblock();
 			mutate();
 			if (!data?._id) return;
-			router.push(keepUrlParams(PAGE_ROUTES.core.ROLES_DETAIL(data._id)));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.ROLES_DETAIL(data._id)));
 		},
 	});
 

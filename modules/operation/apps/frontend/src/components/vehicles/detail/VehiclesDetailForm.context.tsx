@@ -63,7 +63,7 @@ export function VehiclesDetailFormContextProvider({ children }: PropsWithChildre
 		fetchFn: async () => await fetchApiData<Vehicle>({ method: 'DELETE', url: API_ROUTES.operation.VEHICLES_DETAIL(vehicleId) }),
 		onSuccess: () => {
 			vehiclesListMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.operation.VEHICLES_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.operation.VEHICLES_LIST));
 		},
 	});
 

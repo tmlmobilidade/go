@@ -75,7 +75,7 @@ export function HolidaysDetailFormContextProvider({ children }: PropsWithChildre
 			form.reset();
 			unblock();
 			listMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.dates.HOLIDAYS_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.dates.HOLIDAYS_LIST));
 		},
 	});
 

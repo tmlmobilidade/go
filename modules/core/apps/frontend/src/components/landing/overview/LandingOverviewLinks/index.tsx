@@ -1,7 +1,7 @@
 'use client';
 
 import { IconApi, IconArrowRight, IconCalendarTime, IconPlugConnected, IconTicket } from '@tabler/icons-react';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Label } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -23,13 +23,13 @@ export function LandingOverviewLinks() {
 			links: [
 				{
 					description: t('landing:LandingOverviewLinks.operators.links.gtfs.description'),
-					href: `${PAGE_ROUTES.root.BASE}/hub/docs`,
+					href: `${PAGE_REGISTRY.root.BASE}/hub/docs`,
 					icon: IconCalendarTime,
 					title: t('landing:LandingOverviewLinks.operators.links.gtfs.title'),
 				},
 				{
 					description: t('landing:LandingOverviewLinks.operators.links.apex.description'),
-					href: `${PAGE_ROUTES.root.BASE}/hub/docs`,
+					href: `${PAGE_REGISTRY.root.BASE}/hub/docs`,
 					icon: IconTicket,
 					title: t('landing:LandingOverviewLinks.operators.links.apex.title'),
 				},
@@ -41,13 +41,13 @@ export function LandingOverviewLinks() {
 			links: [
 				{
 					description: t('landing:LandingOverviewLinks.developers.links.open_data.description'),
-					href: `${PAGE_ROUTES.root.BASE}/hub/docs`,
+					href: `${PAGE_REGISTRY.root.BASE}/hub/docs`,
 					icon: IconApi,
 					title: t('landing:LandingOverviewLinks.developers.links.open_data.title'),
 				},
 				{
 					description: t('landing:LandingOverviewLinks.developers.links.open_services.description'),
-					href: `${PAGE_ROUTES.root.BASE}/hub/docs`,
+					href: `${PAGE_REGISTRY.root.BASE}/hub/docs`,
 					icon: IconPlugConnected,
 					title: t('landing:LandingOverviewLinks.developers.links.open_services.title'),
 				},

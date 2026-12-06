@@ -101,7 +101,7 @@ export function ChangelogDetailFormContextProvider({ children }: PropsWithChildr
 			form.reset();
 			unblock();
 			mutateList();
-			router.push(keepUrlParams(PAGE_ROUTES.core.DEV_CHANGELOGS_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.DEV_CHANGELOGS_LIST));
 		},
 	});
 

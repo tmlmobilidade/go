@@ -85,7 +85,7 @@ export function OrganizationsDetailFormContextProvider({ children }: PropsWithCh
 		fetchFn: async () => await fetchApiData<Organization>({ method: 'DELETE', url: API_ROUTES.core.ORGANIZATIONS_DETAIL_DELETE(organizationId) }),
 		onSuccess: () => {
 			organizationsListMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.core.ORGANIZATIONS_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.ORGANIZATIONS_LIST));
 		},
 	});
 

@@ -265,8 +265,8 @@ Run this any time you add, rename, or remove a `page.tsx` or `*.routes.ts` file 
 import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
 
 // Frontend navigation
-router.push(PAGE_ROUTES.operation.ALERTS_LIST);
-router.push(PAGE_ROUTES.operation.ALERTS_DETAIL(alertId));
+router.push(PAGE_REGISTRY.operation.ALERTS_LIST);
+router.push(PAGE_REGISTRY.operation.ALERTS_DETAIL(alertId));
 
 // SWR data fetching
 useSWR(API_ROUTES.operation.ALERTS_DETAIL(alertId));

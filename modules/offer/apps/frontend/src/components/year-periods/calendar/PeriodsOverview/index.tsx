@@ -1,7 +1,7 @@
 'use client';
 
 import { usePeriodsData } from '@/components/year-periods/shared/use-periods-data';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { ErrorDisplay, keepUrlParams, LoadingOverlay, Pane, Section, Select, Text } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useMemo } from 'react';
@@ -30,7 +30,7 @@ export function PeriodsOverview() {
 	// B. Transform data
 
 	const visiblePeriods = useMemo(() => periods.filter(period => period.agency_ids.some(id => agencyIds.includes(id))), [periods, agencyIds]);
-	const selectPeriod = (id: string) => router.push(keepUrlParams(PAGE_ROUTES.offer.YEAR_PERIODS_DETAIL(id)));
+	const selectPeriod = (id: string) => router.push(keepUrlParams(PAGE_REGISTRY.offer.YEAR_PERIODS_DETAIL(id)));
 
 	//
 	// C. Render components

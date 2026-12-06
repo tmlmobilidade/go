@@ -111,7 +111,7 @@ export function BannersDetailFormContextProvider({ children }: PropsWithChildren
 			form.reset();
 			unblock();
 			mutateList();
-			router.push(keepUrlParams(PAGE_ROUTES.core.DEV_BANNERS_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.DEV_BANNERS_LIST));
 		},
 	});
 

@@ -61,7 +61,7 @@ export function TypologiesCreateFormContextProvider({ children }: PropsWithChild
 			unblock();
 			listMutate();
 			closeCreateTypologyModal();
-			if (response.data) router.push(keepUrlParams(PAGE_ROUTES.offer.TYPOLOGIES_DETAIL(response.data._id)));
+			if (response.data) router.push(keepUrlParams(PAGE_REGISTRY.offer.TYPOLOGIES_DETAIL(response.data._id)));
 		},
 	});
 

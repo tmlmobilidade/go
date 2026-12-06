@@ -61,7 +61,7 @@ export function FaresCreateFormContextProvider({ children }: PropsWithChildren) 
 			unblock();
 			listMutate();
 			closeCreateFareModal();
-			if (response.data) router.push(keepUrlParams(PAGE_ROUTES.offer.FARES_DETAIL(response.data._id)));
+			if (response.data) router.push(keepUrlParams(PAGE_REGISTRY.offer.FARES_DETAIL(response.data._id)));
 		},
 	});
 

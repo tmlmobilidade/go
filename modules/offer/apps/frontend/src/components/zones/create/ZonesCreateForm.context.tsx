@@ -61,7 +61,7 @@ export function ZonesCreateFormContextProvider({ children }: PropsWithChildren) 
 			unblock();
 			listMutate();
 			closeCreateZoneModal();
-			if (response.data) router.push(keepUrlParams(PAGE_ROUTES.offer.ZONES_DETAIL(response.data._id)));
+			if (response.data) router.push(keepUrlParams(PAGE_REGISTRY.offer.ZONES_DETAIL(response.data._id)));
 		},
 	});
 

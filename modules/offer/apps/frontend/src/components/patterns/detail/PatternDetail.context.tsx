@@ -196,7 +196,7 @@ export const PatternDetailContextProvider = ({ children }: PropsWithChildren) =>
 			unblock();
 			form.reset(form.getValues());
 			void lineMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.offer.LINES_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.offer.LINES_LIST));
 		},
 	});
 

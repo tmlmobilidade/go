@@ -90,7 +90,7 @@ export function PeriodsDetailFormContextProvider({ children }: PropsWithChildren
 			form.reset();
 			unblock();
 			listMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.offer.YEAR_PERIODS_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.offer.YEAR_PERIODS_LIST));
 		},
 	});
 

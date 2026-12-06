@@ -64,7 +64,7 @@ export function UsersDetailFormContextProvider({ children }: PropsWithChildren) 
 		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.core.USERS_DELETE(userId) }),
 		onSuccess: () => {
 			usersListMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.core.USERS_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.USERS_LIST));
 		},
 	});
 

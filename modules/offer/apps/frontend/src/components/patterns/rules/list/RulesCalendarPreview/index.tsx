@@ -5,7 +5,7 @@ import { useAnnotationsContext } from '@/contexts/Annotations.context';
 import { useEventsContext } from '@/contexts/Events.context';
 import { useHolidaysContext } from '@/contexts/Holidays.context';
 import { usePeriodsContext } from '@/contexts/Periods.context';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type HHMM, type ScheduleRule } from '@tmlmobilidade/go-types-offer';
 import { CalendarDate, toCalendarDate } from '@tmlmobilidade/go-types-shared';
 import { Dates, datesFromCalendarKey } from '@tmlmobilidade/go-utils-dates';
@@ -110,10 +110,10 @@ export function RulesCalendarPreview({ rules }: RulesCalendarPreviewProps) {
 
 		let route: string | undefined;
 
-		if (event.payload.type === 'annotation') route = PAGE_ROUTES.dates.ANNOTATIONS_DETAIL(event.payload.sourceId);
-		if (event.payload.type === 'holiday') route = PAGE_ROUTES.dates.HOLIDAYS_DETAIL(event.payload.sourceId);
-		if (event.payload.type === 'event') route = PAGE_ROUTES.offer.EVENTS_DETAIL(event.payload.sourceId);
-		if (event.payload.type === 'period') route = PAGE_ROUTES.offer.YEAR_PERIODS_DETAIL(event.payload.sourceId);
+		if (event.payload.type === 'annotation') route = PAGE_REGISTRY.dates.ANNOTATIONS_DETAIL(event.payload.sourceId);
+		if (event.payload.type === 'holiday') route = PAGE_REGISTRY.dates.HOLIDAYS_DETAIL(event.payload.sourceId);
+		if (event.payload.type === 'event') route = PAGE_REGISTRY.offer.EVENTS_DETAIL(event.payload.sourceId);
+		if (event.payload.type === 'period') route = PAGE_REGISTRY.offer.YEAR_PERIODS_DETAIL(event.payload.sourceId);
 
 		if (route) window.open(route, '_blank', 'noopener,noreferrer');
 	};
