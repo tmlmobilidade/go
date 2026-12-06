@@ -64,7 +64,7 @@ export function LandingVideoModalContent({ videoId }: LandingVideoModalContentPr
 	});
 
 	const [isSubtitlesEnabled, setIsSubtitlesEnabled] = useSessionStorage({
-		defaultValue: false,
+		defaultValue: true,
 		key: 'landing-video-modal-subtitles-enabled',
 	});
 
