@@ -93,12 +93,16 @@ export const MODULE_CONFIGS: Record<string, Record<Environment, ModuleConfigGrou
 		},
 		prd: {
 			api_url: 'https://go.tmlmobilidade.pt/hub/api',
+			frontend_navegante_app_url: 'https://go.tmlmobilidade.pt/hub/navegante-app',
 			frontend_url: 'https://go.tmlmobilidade.pt/hub',
+			frontend_videowall_url: 'https://go.tmlmobilidade.pt/hub/videowall',
 			...DEFAULT_PRD_CONFIG,
 		},
 		stg: {
 			api_url: `https://${process.env.ENVIRONMENT || process.env.NEXT_PUBLIC_ENVIRONMENT}.go-stg.tmlmobilidade.pt/hub/api`,
+			frontend_navegante_app_url: `https://${process.env.ENVIRONMENT || process.env.NEXT_PUBLIC_ENVIRONMENT}.go-stg.tmlmobilidade.pt/hub/navegante-app`,
 			frontend_url: `https://${process.env.ENVIRONMENT || process.env.NEXT_PUBLIC_ENVIRONMENT}.go-stg.tmlmobilidade.pt/hub`,
+			frontend_videowall_url: `https://${process.env.ENVIRONMENT || process.env.NEXT_PUBLIC_ENVIRONMENT}.go-stg.tmlmobilidade.pt/hub/videowall`,
 			...DEFAULT_STG_CONFIG,
 		},
 	},
