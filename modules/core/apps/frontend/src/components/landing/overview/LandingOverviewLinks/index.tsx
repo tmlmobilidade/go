@@ -23,13 +23,13 @@ export function LandingOverviewLinks() {
 			links: [
 				{
 					description: t('landing:LandingOverviewLinks.operators.links.gtfs.description'),
-					href: `${PAGE_REGISTRY.root.BASE}/hub/docs`,
+					href: `${PAGE_REGISTRY.root.BASE}/hub/docs/gtfs`,
 					icon: IconCalendarTime,
 					title: t('landing:LandingOverviewLinks.operators.links.gtfs.title'),
 				},
 				{
 					description: t('landing:LandingOverviewLinks.operators.links.apex.description'),
-					href: `${PAGE_REGISTRY.root.BASE}/hub/docs`,
+					href: `${PAGE_REGISTRY.root.BASE}/hub/docs/apex`,
 					icon: IconTicket,
 					title: t('landing:LandingOverviewLinks.operators.links.apex.title'),
 				},
@@ -41,13 +41,13 @@ export function LandingOverviewLinks() {
 			links: [
 				{
 					description: t('landing:LandingOverviewLinks.developers.links.open_data.description'),
-					href: `${PAGE_REGISTRY.root.BASE}/hub/docs`,
+					href: `${PAGE_REGISTRY.root.BASE}/hub/docs/api`,
 					icon: IconApi,
 					title: t('landing:LandingOverviewLinks.developers.links.open_data.title'),
 				},
 				{
 					description: t('landing:LandingOverviewLinks.developers.links.open_services.description'),
-					href: `${PAGE_REGISTRY.root.BASE}/hub/docs`,
+					href: `${PAGE_REGISTRY.root.BASE}/hub/docs/services`,
 					icon: IconPlugConnected,
 					title: t('landing:LandingOverviewLinks.developers.links.open_services.title'),
 				},
