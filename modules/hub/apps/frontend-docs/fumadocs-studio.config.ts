@@ -1,34 +1,29 @@
 /* * */
 
-import { ASSET_ENDPOINT, UPLOAD_ENDPOINT } from '@fumadocs-editor/core/sync';
 import { defineConfig } from '@fumadocs-editor/studio';
 
 /* * */
 
+const UPLOAD_PATH = '/__docs_upload';
+
 export default defineConfig({
 	media: {
 		resolve(src) {
-			if (/^[a-z]+:/i.test(src)) return src;
-			// Document URLs are /files/<name>; Studio serves uploads from <root>/assets.
-			const name = src
-				.replace(/^\/files\//, '')
-				.replace(/^\.\/assets\//, '')
-				.replace(/^assets\//, '');
-			return `${ASSET_ENDPOINT}/assets/${name}`;
+			if (/^[a-z]+:/i.test(src) || src.startsWith('/')) return src;
+			return `/files/${src.replace(/^\.\//, '')}`;
 		},
 		async upload(file) {
-			const res = await fetch(UPLOAD_ENDPOINT, {
+			const res = await fetch(UPLOAD_PATH, {
 				body: file,
 				headers: { 'x-filename': encodeURIComponent(file.name) },
 				method: 'POST',
 			});
 			if (!res.ok) throw new Error(`upload failed: ${res.status}`);
 			const { src } = (await res.json()) as { src: string };
-			// Studio always returns ./assets/<name>; rewrite to the public URL shape.
-			const name = src.replace(/^\.\/assets\//, '');
-			return `/files/${name}`;
+			return src;
 		},
 	},
 	root: 'content/docs',
+	server: './studio.server.ts',
 	syntax: { math: true },
 });
