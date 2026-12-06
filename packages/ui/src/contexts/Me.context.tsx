@@ -1,6 +1,7 @@
 'use client';
 
-import { API_ROUTES, HttpException, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { HttpException } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type MeUser, type UserPreferenceValue } from '@tmlmobilidade/go-types-core';
 import { type ActionsOf, type GetScopePermissionsArgs, type HasPermissionResourceArgs, type Permission, PermissionCatalog, type ScopePermissions } from '@tmlmobilidade/go-types-permissions';
 import { AnalyticsContextProvider } from '@tmlmobilidade/go-ui-analytics';
