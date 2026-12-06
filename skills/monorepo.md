@@ -225,7 +225,7 @@ Path aliases: `@/` maps to `src/` in every app. Use `@/` for all internal import
 
 ## ESLint
 
-All apps and packages extend `@tmlmobilidade/eslint`. Run `npm run lint` from the repo root to lint everything, or `turbo lint --filter=@tmlmobilidade/go-alerts-*` for a specific module.
+All apps and packages extend `@tmlmobilidade/go-utils-eslint`. Run `npm run lint` from the repo root to lint everything, or `turbo lint --filter=@tmlmobilidade/go-alerts-*` for a specific module.
 
 ---
 

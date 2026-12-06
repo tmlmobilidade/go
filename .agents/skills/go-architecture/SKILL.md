@@ -59,7 +59,7 @@ Module packages carry what only this module's apps share: `types` for list items
 
 ## Three kinds of app
 
-Every app is `@tmlmobilidade/go-<module>-<app>` with `"type": "module"`, `build`, `dev` and `lint` scripts, a `tsconfig.json` extending `@tmlmobilidade/go-utils-tsconfig/<nodejs|nextjs>.json` with the `@/*` alias, and an `eslint.config.mjs` spreading `node` or `next` from `@tmlmobilidade/eslint`. Relative imports end in `.js`.
+Every app is `@tmlmobilidade/go-<module>-<app>` with `"type": "module"`, `build`, `dev` and `lint` scripts, a `tsconfig.json` extending `@tmlmobilidade/go-utils-tsconfig/<nodejs|nextjs>.json` with the `@/*` alias, and an `eslint.config.mjs` spreading `node` or `next` from `@tmlmobilidade/go-utils-eslint`. Relative imports end in `.js`.
 
 | Kind | Folder | Runtime | Served at | Skill |
 |---|---|---|---|---|
