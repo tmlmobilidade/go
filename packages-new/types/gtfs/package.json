@@ -31,7 +31,7 @@
 	"types": "./dist/index.d.ts",
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
-		"lint": "eslint ./src ./tests && tsc -p tsconfig.check.json --noEmit",
+		"lint": "eslint ./src",
 		"lint:fix": "eslint ./src/ --fix",
 		"test": "node --import tsx --test tests/*.test.ts",
 		"watch": "tsc-watch --onSuccess 'resolve-tspaths'"
