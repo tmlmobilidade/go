@@ -1,7 +1,3 @@
-/**
- * Mounts shared assets (and docs file aliases) into each frontend public/.
- */
-
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -9,8 +5,9 @@ import { SHARED_ASSETS_DIR } from '../constants.js';
 import { type FrontendApp } from '../types.js';
 import { ensureSymlink } from '../utils/ensure-symlink.js';
 
-/* * */
-
+/**
+ * Mounts shared assets (and docs file aliases) into each frontend public/.
+ */
 export function setupSymlinks(apps: FrontendApp[]) {
 	for (const app of apps) {
 		fs.mkdirSync(app.publicDir, { recursive: true });
