@@ -177,9 +177,6 @@ Also contains batching, caching, generic object/array utilities. Check `packages
 
 ## Infrastructure packages
 
-### `@tmlmobilidade/mongo`
-MongoDB client with connection pooling and helpers. Used by `@tmlmobilidade/interfaces` — you rarely import this directly.
-
 ### `@tmlmobilidade/go-clients-rabbitmq`
 RabbitMQ client for inter-service messaging. Used in worker apps that consume or publish events.
 
@@ -204,9 +201,6 @@ GTFS Schedule import processors. Used by offer module importers.
 
 ### `@tmlmobilidade/normalizers`
 Data normalisation utilities for transforming raw external data into GO internal formats.
-
-### `@tmlmobilidade/controllers`
-Higher-level operation controllers for agencies, rides, and exporter logic. Used by worker apps.
 
 ### `@tmlmobilidade/writers`
 Typed write helpers for bulk database operations.

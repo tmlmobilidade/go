@@ -5,13 +5,6 @@ import { type Collection, type Db, type DbOptions, type Document, MongoClient, t
 /* * */
 
 export class MongoConnector {
-	/**
-	 * Get the MongoClient instance.
-	 */
-	get client(): MongoClient {
-		return this._client;
-	}
-
 	private _client: MongoClient;
 
 	constructor(uri: string, options?: MongoClientOptions) {
@@ -23,6 +16,13 @@ export class MongoConnector {
 		this._client.on('reconnect', () => {
 			console.log('MongoDB reconnected.');
 		});
+	}
+
+	/**
+	 * Get the MongoClient instance.
+	 */
+	get client(): MongoClient {
+		return this._client;
 	}
 
 	/**
