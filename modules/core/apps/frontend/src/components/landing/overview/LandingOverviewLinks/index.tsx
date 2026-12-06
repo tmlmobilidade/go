@@ -67,7 +67,7 @@ export function LandingOverviewLinks() {
 			</div>
 			<div className={styles.links}>
 				{group.links.map(({ description, href, icon: Icon, title }) => (
-					<a key={title} className={styles.link} href={href} target="_blank">
+					<a key={title} className={styles.link} href={href}>
 						<span className={styles.iconChip}>
 							<Icon size={22} stroke={1.75} />
 						</span>
