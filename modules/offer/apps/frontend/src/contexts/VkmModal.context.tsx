@@ -1,6 +1,7 @@
 'use client';
 
-import { API_ROUTES, HttpException } from '@tmlmobilidade/consts';
+import { HttpException } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type CalculateVkmDto, type VkmCalculationMethod, type VkmCalculationResult, type VkmExtensionSource } from '@tmlmobilidade/go-types-offer';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 import { useForm } from '@tmlmobilidade/ui';
