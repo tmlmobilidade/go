@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Extraction } from '@tmlmobilidade/go-types-extractions';
 import { fetchApiData, LockButton, useExtractionsListData, useHandleAction } from '@tmlmobilidade/ui';
 
@@ -26,7 +26,7 @@ export function ExtractionsListActionLock({ extractionItem }: ExtractionsListAct
 	// B. Handle actions
 
 	const { action: handleLock, isLoading } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Extraction[]>({ url: API_ROUTES.core.EXTRACTIONS_LOCK(extractionItem._id) }),
+		fetchFn: async () => await fetchApiData<Extraction[]>({ url: API_REGISTRY.core.EXTRACTIONS_LOCK(extractionItem._id) }),
 		onSuccess: response => mutate(response),
 	});
 

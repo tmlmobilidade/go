@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type AlertsAgencyItem, AlertsAgencyRequest } from '@tmlmobilidade/go-operation-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData, SelectDataItem, toAgencySelectItem } from '@tmlmobilidade/ui';
@@ -29,7 +29,7 @@ export function useAlertsAgenciesData(query: AlertsAgencyRequest): UseAlertsAgen
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<AlertsAgencyItem[]>>([API_ROUTES.operation.ALERTS_LIST_AGENCIES, query], {
+	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<AlertsAgencyItem[]>>([API_REGISTRY.operation.ALERTS_LIST_AGENCIES, query], {
 		fetcher: async ([url, query]) => await fetchApiData<AlertsAgencyItem[]>({ body: query, method: 'POST', url }),
 		refreshInterval: 300_000, // 5 minutes
 	});

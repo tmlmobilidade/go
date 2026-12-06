@@ -2,7 +2,7 @@
 
 /* * */
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PatternsStopSearchItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { type Stop, type StopId } from '@tmlmobilidade/go-types-infrastructure';
 import { fetchApiData, Select, useToast } from '@tmlmobilidade/ui';
@@ -52,7 +52,7 @@ export function ShapeEditorStopSelect({ disabled, excludeStopIds = [], label, on
 		const timeout = window.setTimeout(() => {
 			setIsLoading(true);
 
-			const url = new URL(API_ROUTES.offer.PATTERNS_STOPS);
+			const url = new URL(API_REGISTRY.offer.PATTERNS_STOPS);
 			url.searchParams.set('query', query);
 
 			void fetchApiData<PatternsStopSearchItem[]>({ options: { signal: abortController.signal }, url: url.toString() }).then((response) => {
@@ -84,7 +84,7 @@ export function ShapeEditorStopSelect({ disabled, excludeStopIds = [], label, on
 		}
 
 		setIsLoading(true);
-		const response = await fetchApiData<Stop>({ url: API_ROUTES.offer.PATTERNS_STOPS_DETAIL(stopId) });
+		const response = await fetchApiData<Stop>({ url: API_REGISTRY.offer.PATTERNS_STOPS_DETAIL(stopId) });
 		setIsLoading(false);
 
 		if (response.error || !response.data) {

@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type SimplifiedUser } from '@tmlmobilidade/go-types-core';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
 import useSWR from 'swr';
@@ -48,7 +48,7 @@ export function useDataSimplifiedUser(props?: UseDataSimplifiedUserProps): UseDa
 
 	const userId = props?._id;
 
-	const { data, error, isLoading } = useSWR<ApiResponse<SimplifiedUser>>(userId && userId !== 'system' ? API_ROUTES.core.USERS_DETAIL_SIMPLIFIED(userId) : null, {
+	const { data, error, isLoading } = useSWR<ApiResponse<SimplifiedUser>>(userId && userId !== 'system' ? API_REGISTRY.core.USERS_DETAIL_SIMPLIFIED(userId) : null, {
 		fetcher: async (url: string) => await fetchApiData<SimplifiedUser>({ url }),
 	});
 

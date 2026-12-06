@@ -132,7 +132,7 @@ export default function SamsExportModal() {
 	// A. Setup variables
 
 	const context = useSamsExportContext();
-	// const { filtered: agenciesData } = useDataAgencies(API_ROUTES.core.AGENCIES_LIST);
+	// const { filtered: agenciesData } = useDataAgencies(API_REGISTRY.core.AGENCIES_LIST);
 	const { t } = useTranslation();
 
 	//

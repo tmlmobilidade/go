@@ -1,7 +1,7 @@
 /* * */
 
 import { processValidation } from '@/tasks/process-validation.js';
-import { SYSTEM_CONTACT_EMAIL } from '@tmlmobilidade/consts';
+import { SYSTEM_CONTACT_EMAIL } from '@tmlmobilidade/go-consts-configs';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { sendSystemErrorEmail } from '@tmlmobilidade/go-providers-emails';
 import { Dates } from '@tmlmobilidade/go-utils-dates';

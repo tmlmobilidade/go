@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Extraction } from '@tmlmobilidade/go-types-extractions';
 import { Button, Label, Spacer } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
@@ -25,7 +25,7 @@ export function ExtractionsListActionDownload({ extractionItem }: ExtractionsLis
 	// B. Handle actions
 
 	const handleDownload = () => {
-		window.open(API_ROUTES.core.EXTRACTIONS_DOWNLOAD(extractionItem._id), '_blank');
+		window.open(API_REGISTRY.core.EXTRACTIONS_DOWNLOAD(extractionItem._id), '_blank');
 	};
 
 	//

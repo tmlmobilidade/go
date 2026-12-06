@@ -1,6 +1,6 @@
 /* * */
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Column, Img, Link, Row } from 'react-email';
 
 import styles from './styles.js';
@@ -11,7 +11,7 @@ export function CoverLogo() {
 	return (
 		<Row style={styles.container}>
 			<Column>
-				<Link href={PAGE_ROUTES.root.BASE} target="_blank">
+				<Link href={PAGE_REGISTRY.root.BASE} target="_blank">
 					<Img
 						alt="GO Logo"
 						height={40}
@@ -21,7 +21,7 @@ export function CoverLogo() {
 				</Link>
 			</Column>
 			<Column align="right">
-				<Link href={PAGE_ROUTES.root.BASE} target="_blank">
+				<Link href={PAGE_REGISTRY.root.BASE} target="_blank">
 					<Img
 						alt="TML Logo"
 						height={40}

@@ -59,7 +59,7 @@ Module packages carry what only this module's apps share: `types` for list items
 
 ## Three kinds of app
 
-Every app is `@tmlmobilidade/go-<module>-<app>` with `"type": "module"`, `build`, `dev` and `lint` scripts, a `tsconfig.json` extending `@tmlmobilidade/go-utils-tsconfig/<nodejs|nextjs>.json` with the `@/*` alias, and an `eslint.config.mjs` spreading `node` or `next` from `@tmlmobilidade/eslint`. Relative imports end in `.js`.
+Every app is `@tmlmobilidade/go-<module>-<app>` with `"type": "module"`, `build`, `dev` and `lint` scripts, a `tsconfig.json` extending `@tmlmobilidade/go-utils-tsconfig/<nodejs|nextjs>.json` with the `@/*` alias, and an `eslint.config.mjs` spreading `node` or `next` from `@tmlmobilidade/go-utils-eslint`. Relative imports end in `.js`.
 
 | Kind | Folder | Runtime | Served at | Skill |
 |---|---|---|---|---|
@@ -92,7 +92,7 @@ Inside `main()`, a `Timer` from `@tmlmobilidade/timer` measures the run and `Log
 
 - **Turborepo** with `build` depending on `^build`, so packages build before apps. Apps resolve workspace packages from `dist`: after editing a package, rebuild it (`turbo run build --filter=<package>` or `npm run build:<module>:pckg`) before the app sees the change.
 - `npm run repo:init` installs, links assets, builds every package and generates routes. `npm run dev:<module>:ui` runs the API and frontend of one module; `npm run dev:<module>:<app>` runs one worker. Every dev script wraps `repo:load-env-stg`, which loads `environments/stg/.env.stg` with `ENVIRONMENT=dev`.
-- **Routes are generated.** `packages/consts/src/app-routes.ts` is written by `npm run repo:routes` (`scripts/generate-routes.sh`) from every `page.tsx` under a frontend's `src/app` and every `routes.ts` under an API's `src/endpoints`, using each file's `NAMESPACE`. Add the page or route file, run the script, and the `PAGE_ROUTES` / `API_ROUTES` key appears.
+- **Routes are generated.** `packages-new/consts/registries` is written by `npm run repo:registries` (`cli/repo-registries`) from every `page.tsx` under a frontend's `src/app` and every `routes.ts` under an API's `src/endpoints`, using each file's `NAMESPACE`. Add the page or route file, run the script, and the `PAGE_ROUTES` / `API_ROUTES` key appears.
 - **Deployment** is one container per app. CI discovers `modules/*/apps/*`, runs `turbo prune --docker` for `@tmlmobilidade/go-<module>-<app>`, and builds `ghcr.io/tmlmobilidade/go-<module>-<app>`. Apps whose folder starts with `frontend` use `.github/templates/docker/frontend.dockerfile`; every other app uses `nodejs.dockerfile`; an app-local `Dockerfile` overrides both. The container receives `ENVIRONMENT`, `MODULE` and `APP`.
 
 ## Where new code goes
@@ -115,7 +115,7 @@ Inside `main()`, a `Timer` from `@tmlmobilidade/timer` measures the run and `Log
 - **No import across modules.** Code needed by two modules lifts into `packages-new`; data crosses through `goDb` or `API_ROUTES`.
 - **No app importing another app**, including the same module's API from a worker. Shared logic goes to the module's `packages/`.
 - **No shared package depending on a module**, and no Node package depending on `@tmlmobilidade/ui`.
-- **No hand edits to `packages/consts/src/app-routes.ts`.** Run `npm run repo:routes`.
+- **No hand edits to `packages-new/consts/registries`.** Run `npm run repo:registries`.
 - **No new dependency on `@tmlmobilidade/types`, `interfaces`, `mongo`, `controllers` or `writers`.** Use the `go-types-*`, `go-interfaces-godb` and `go-utils-exec` successors.
 - **No `@mantine/*` outside `packages/ui`**, no `fastify` outside `go-clients-fastify` except a coordinator's internal server.
 - **No hardcoded ports, hosts or URLs.** `getModuleConfig(module, key)` and the generated routes resolve them per environment.

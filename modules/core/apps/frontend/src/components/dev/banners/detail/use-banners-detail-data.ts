@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Banner } from '@tmlmobilidade/go-types-core';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -28,7 +28,7 @@ export function useBannersDetailData(): UseBannersDetailDataReturnType {
 
 	const { id } = useBannersDetailId();
 	const { data, error, isLoading, mutate } = useSWR<ApiResponse<Banner>, Error>(
-		id ? API_ROUTES.core.BANNERS_DETAIL(id) : null,
+		id ? API_REGISTRY.core.BANNERS_DETAIL(id) : null,
 		{ fetcher: (url: string) => fetchApiData<Banner>({ url }), refreshInterval: 0 },
 	);
 

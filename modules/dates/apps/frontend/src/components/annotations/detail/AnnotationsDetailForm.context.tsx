@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Annotation, type UpdateAnnotationDto, UpdateAnnotationSchema } from '@tmlmobilidade/go-types-dates';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -54,7 +54,7 @@ export function AnnotationsDetailFormContextProvider({ children }: PropsWithChil
 	// C. Handle actions
 
 	const { action: handleUpdateRequest, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async (data: UpdateAnnotationDto) => await fetchApiData<Annotation>({ body: UpdateAnnotationSchema.parse(data), method: 'PUT', url: API_ROUTES.dates.ANNOTATIONS_DETAIL(annotationId) }),
+		fetchFn: async (data: UpdateAnnotationDto) => await fetchApiData<Annotation>({ body: UpdateAnnotationSchema.parse(data), method: 'PUT', url: API_REGISTRY.dates.ANNOTATIONS_DETAIL(annotationId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response, { revalidate: false });
@@ -62,7 +62,7 @@ export function AnnotationsDetailFormContextProvider({ children }: PropsWithChil
 		},
 	});
 	const { action: handleLockRequest, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Annotation>({ url: API_ROUTES.dates.ANNOTATIONS_DETAIL_LOCK(annotationId) }),
+		fetchFn: async () => await fetchApiData<Annotation>({ url: API_REGISTRY.dates.ANNOTATIONS_DETAIL_LOCK(annotationId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response, { revalidate: false });
@@ -70,12 +70,12 @@ export function AnnotationsDetailFormContextProvider({ children }: PropsWithChil
 		},
 	});
 	const { action: handleDeleteRequest, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.dates.ANNOTATIONS_DETAIL(annotationId) }),
+		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.dates.ANNOTATIONS_DETAIL(annotationId) }),
 		onSuccess: () => {
 			form.reset();
 			unblock();
 			listMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.dates.ANNOTATIONS_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.dates.ANNOTATIONS_LIST));
 		},
 	});
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type BannerListItem } from '@tmlmobilidade/go-core-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -29,7 +29,7 @@ export function useBannersListData(): UseBannersListDataReturnType {
 	// A. Fetch data
 
 	const { search, status } = useListFilters();
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<BannerListItem[]>, Error>(API_ROUTES.core.BANNERS_LIST, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<BannerListItem[]>, Error>(API_REGISTRY.core.BANNERS_LIST, {
 		fetcher: (url: string) => fetchApiData<BannerListItem[]>({ url }),
 		refreshInterval: 30000,
 	});

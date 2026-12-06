@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Changelog, type CreateChangelogDto, CreateChangelogSchema } from '@tmlmobilidade/go-types-core';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
@@ -55,7 +55,7 @@ export function ChangelogCreateFormContextProvider({ children }: PropsWithChildr
 			fetchApiData<Changelog>({
 				body: CreateChangelogSchema.parse(form.getValues()),
 				method: 'POST',
-				url: API_ROUTES.core.CHANGELOGS_LIST,
+				url: API_REGISTRY.core.CHANGELOGS_LIST,
 			}),
 		onSuccess: (response) => {
 			if (!response.data) return;
@@ -63,7 +63,7 @@ export function ChangelogCreateFormContextProvider({ children }: PropsWithChildr
 			unblock();
 			closeChangelogCreateModal();
 			mutate();
-			router.push(keepUrlParams(PAGE_ROUTES.core.DEV_CHANGELOGS_DETAIL(response.data._id)));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.DEV_CHANGELOGS_DETAIL(response.data._id)));
 		},
 	});
 	const capabilities = useStandardFormCapabilities({ create: { hasPermission: canCreate, isCreating: isCreating }, form: { isDirty, isValid } });

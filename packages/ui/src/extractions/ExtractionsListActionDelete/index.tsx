@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Extraction } from '@tmlmobilidade/go-types-extractions';
 import { DeleteButton, fetchApiData, useExtractionsListData, useHandleAction } from '@tmlmobilidade/ui';
 
@@ -24,7 +24,7 @@ export function ExtractionsListActionDelete({ extractionItem }: ExtractionsListA
 	// B. Handle actions
 
 	const { action: handleDelete, isLoading } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Extraction[]>({ method: 'DELETE', url: API_ROUTES.core.EXTRACTIONS_DELETE(extractionItem._id) }),
+		fetchFn: async () => await fetchApiData<Extraction[]>({ method: 'DELETE', url: API_REGISTRY.core.EXTRACTIONS_DELETE(extractionItem._id) }),
 		onSuccess: response => mutate(response),
 	});
 

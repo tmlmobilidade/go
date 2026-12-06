@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
@@ -32,7 +32,7 @@ export function useOrganizationsImageDetailData(theme: 'dark' | 'light'): UseOrg
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<string>>(API_ROUTES.core.ORGANIZATIONS_DETAIL_DETAIL_IMAGE_VAR(organizationId, theme), {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<string>>(API_REGISTRY.core.ORGANIZATIONS_DETAIL_DETAIL_IMAGE_VAR(organizationId, theme), {
 		fetcher: async (url: string) => await fetchApiData<string>({ url }),
 		refreshInterval: 10_000, // 10 seconds
 	});

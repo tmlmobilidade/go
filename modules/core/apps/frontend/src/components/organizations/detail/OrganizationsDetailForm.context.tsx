@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Organization, type UpdateOrganizationDto, UpdateOrganizationSchema } from '@tmlmobilidade/go-types-core';
 import { hasPermission } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiMultipart, type StandardFormContextValue, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
@@ -73,7 +73,7 @@ export function OrganizationsDetailFormContextProvider({ children }: PropsWithCh
 	// D. Handle actions
 
 	const { action: handleUpdate, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Organization>({ body: form.getValues(), method: 'PUT', url: API_ROUTES.core.ORGANIZATIONS_DETAIL_UPDATE(organizationId) }),
+		fetchFn: async () => await fetchApiData<Organization>({ body: form.getValues(), method: 'PUT', url: API_REGISTRY.core.ORGANIZATIONS_DETAIL_UPDATE(organizationId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			organizationsDetailMutate(response);
@@ -82,15 +82,15 @@ export function OrganizationsDetailFormContextProvider({ children }: PropsWithCh
 	});
 
 	const { action: handleDelete, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Organization>({ method: 'DELETE', url: API_ROUTES.core.ORGANIZATIONS_DETAIL_DELETE(organizationId) }),
+		fetchFn: async () => await fetchApiData<Organization>({ method: 'DELETE', url: API_REGISTRY.core.ORGANIZATIONS_DETAIL_DELETE(organizationId) }),
 		onSuccess: () => {
 			organizationsListMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.core.ORGANIZATIONS_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.ORGANIZATIONS_LIST));
 		},
 	});
 
 	const { action: handleLock, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Organization>({ method: 'PUT', url: API_ROUTES.core.ORGANIZATIONS_DETAIL_LOCK(organizationId) }),
+		fetchFn: async () => await fetchApiData<Organization>({ method: 'PUT', url: API_REGISTRY.core.ORGANIZATIONS_DETAIL_LOCK(organizationId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			organizationsDetailMutate(response);
@@ -99,14 +99,14 @@ export function OrganizationsDetailFormContextProvider({ children }: PropsWithCh
 	});
 
 	const { action: handleDeleteLightLogo, isLoading: isDeletingLightLogo } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Organization>({ method: 'DELETE', url: API_ROUTES.core.ORGANIZATIONS_DETAIL_DELETE_IMAGE_VAR(organizationId, 'light') }),
+		fetchFn: async () => await fetchApiData<Organization>({ method: 'DELETE', url: API_REGISTRY.core.ORGANIZATIONS_DETAIL_DELETE_IMAGE_VAR(organizationId, 'light') }),
 		onSuccess: () => {
 			organizationsImageDetailLightMutate();
 		},
 	});
 
 	const { action: handleDeleteDarkLogo, isLoading: isDeletingDarkLogo } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Organization>({ method: 'DELETE', url: API_ROUTES.core.ORGANIZATIONS_DETAIL_DELETE_IMAGE_VAR(organizationId, 'dark') }),
+		fetchFn: async () => await fetchApiData<Organization>({ method: 'DELETE', url: API_REGISTRY.core.ORGANIZATIONS_DETAIL_DELETE_IMAGE_VAR(organizationId, 'dark') }),
 		onSuccess: () => {
 			organizationsImageDetailDarkMutate();
 		},
@@ -116,7 +116,7 @@ export function OrganizationsDetailFormContextProvider({ children }: PropsWithCh
 		fetchFn: async (imageFile: File) => {
 			const formData = new FormData();
 			formData.append('light', imageFile);
-			return await fetchApiMultipart<Organization>(API_ROUTES.core.ORGANIZATIONS_DETAIL_UPDATE_IMAGE(organizationId), formData);
+			return await fetchApiMultipart<Organization>(API_REGISTRY.core.ORGANIZATIONS_DETAIL_UPDATE_IMAGE(organizationId), formData);
 		},
 		onSuccess: () => {
 			organizationsImageDetailLightMutate();
@@ -127,7 +127,7 @@ export function OrganizationsDetailFormContextProvider({ children }: PropsWithCh
 		fetchFn: async (imageFile: File) => {
 			const formData = new FormData();
 			formData.append('dark', imageFile);
-			return await fetchApiMultipart<Organization>(API_ROUTES.core.ORGANIZATIONS_DETAIL_UPDATE_IMAGE(organizationId), formData);
+			return await fetchApiMultipart<Organization>(API_REGISTRY.core.ORGANIZATIONS_DETAIL_UPDATE_IMAGE(organizationId), formData);
 		},
 		onSuccess: () => {
 			organizationsImageDetailDarkMutate();

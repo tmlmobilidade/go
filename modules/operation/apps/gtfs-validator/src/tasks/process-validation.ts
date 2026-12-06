@@ -1,7 +1,8 @@
 /* * */
 
 import { SYSTEM_ERROR_MESSAGES } from '@/consts/system-errors.js';
-import { PAGE_ROUTES, SYSTEM_CONTACT_EMAIL } from '@tmlmobilidade/consts';
+import { SYSTEM_CONTACT_EMAIL } from '@tmlmobilidade/go-consts-configs';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { sendSucessfulGtfsValidationEmail, sendSystemErrorEmail, sendUnsuccessfulGtfsValidationEmail } from '@tmlmobilidade/go-providers-emails';
 import { storageProvider } from '@tmlmobilidade/go-providers-storage';
@@ -95,7 +96,7 @@ export async function processValidation(gtfsValidation: GtfsValidation) {
 					data: {
 						firstName: foundUser.first_name,
 						gtfsValidationId: gtfsValidation._id,
-						gtfsValidationUrl: PAGE_ROUTES.operation.GTFS_VALIDATIONS_DETAIL(gtfsValidation._id),
+						gtfsValidationUrl: PAGE_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL(gtfsValidation._id),
 						totalWarnings: summary.totals.warnings,
 					},
 					to: foundUser.email,
@@ -105,7 +106,7 @@ export async function processValidation(gtfsValidation: GtfsValidation) {
 					data: {
 						firstName: foundUser.first_name,
 						gtfsValidationId: gtfsValidation._id,
-						gtfsValidationUrl: PAGE_ROUTES.operation.GTFS_VALIDATIONS_DETAIL(gtfsValidation._id),
+						gtfsValidationUrl: PAGE_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL(gtfsValidation._id),
 						totalErrors: summary.totals.errors,
 						totalWarnings: summary.totals.warnings,
 					},

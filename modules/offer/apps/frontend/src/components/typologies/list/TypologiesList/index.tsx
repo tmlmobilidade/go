@@ -3,7 +3,7 @@
 import { TypologiesListFiltersBar } from '@/components/typologies/list/filters/TypologiesListFiltersBar';
 import { TypologiesListCellAgencies } from '@/components/typologies/list/TypologiesListCellAgencies';
 import { TypologiesListHeader } from '@/components/typologies/list/TypologiesListHeader';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Typology } from '@tmlmobilidade/go-types-offer';
 import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, LineBadge, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
@@ -58,7 +58,7 @@ export function TypologiesList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: Typology) => {
-		router.push(keepUrlParams(PAGE_ROUTES.offer.TYPOLOGIES_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.offer.TYPOLOGIES_DETAIL(item._id)));
 	};
 
 	//

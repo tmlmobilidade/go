@@ -2,7 +2,7 @@
 
 import { useLinesDetailData } from '@/components/lines/detail/use-lines-detail-data';
 import { useLinesListData } from '@/components/lines/list/use-lines-list-data';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PopulatedLine, type RoutesDetail } from '@tmlmobilidade/go-offer-pckg-types';
 import { type UpdateRouteDto, UpdateRouteSchema } from '@tmlmobilidade/go-types-offer';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
@@ -62,7 +62,7 @@ export function RouteDetailContextProvider({ children, lineId, routeId }: PropsW
 	// C. Handle requests
 
 	const { action: updateRequest, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<RoutesDetail>({ body: UpdateRouteSchema.parse(form.getValues()), method: 'PUT', url: API_ROUTES.offer.ROUTES_DETAIL(routeId) }),
+		fetchFn: async () => await fetchApiData<RoutesDetail>({ body: UpdateRouteSchema.parse(form.getValues()), method: 'PUT', url: API_REGISTRY.offer.ROUTES_DETAIL(routeId) }),
 		onSuccess: (response) => {
 			form.reset(UpdateRouteSchema.parse(response.data));
 			mutate(response);
@@ -72,18 +72,18 @@ export function RouteDetailContextProvider({ children, lineId, routeId }: PropsW
 	});
 
 	const { action: deleteRequest, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.offer.ROUTES_DETAIL(routeId) }),
+		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.offer.ROUTES_DETAIL(routeId) }),
 		onSuccess: () => {
 			form.reset();
 			unblock();
 			listMutate();
 			lineMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.offer.LINES_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.offer.LINES_LIST));
 		},
 	});
 
 	const { action: lockRequest, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<RoutesDetail>({ url: API_ROUTES.offer.ROUTES_DETAIL_LOCK(routeId) }),
+		fetchFn: async () => await fetchApiData<RoutesDetail>({ url: API_REGISTRY.offer.ROUTES_DETAIL_LOCK(routeId) }),
 		onSuccess: (response) => {
 			mutate(response);
 			listMutate();

@@ -2,7 +2,7 @@
 
 import { GTFS_EXPORT_MODAL_ID } from '@/components/lines/export/GtfsExportModal';
 import { useLinesListContext } from '@/components/lines/list/LinesList.context';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Extraction, type OfferGtfsV29ExtractionCreate } from '@tmlmobilidade/go-types-extractions';
 import { type LinesMode } from '@tmlmobilidade/go-types-offer';
 import { type OperationalDateInt, OperationalDateIntSchema } from '@tmlmobilidade/go-types-shared';
@@ -161,7 +161,7 @@ export const GtfsExportModalContextProvider = ({ children }: PropsWithChildren) 
 			const fileExport = await fetchApiData<Extraction[], OfferGtfsV29ExtractionCreate>({
 				body: createFileExportDto,
 				method: 'POST',
-				url: API_ROUTES.core.EXTRACTIONS_CREATE,
+				url: API_REGISTRY.core.EXTRACTIONS_CREATE,
 			});
 			if (fileExport.error || !fileExport.data) {
 				throw new Error(fileExport.error ?? t('lines:export.GtfsExportModalContextProvider.export_failed'));

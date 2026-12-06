@@ -1,7 +1,7 @@
 'use client';
 
 import { AuthenticationForm } from '@/components/auth/AuthenticationForm';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { AuthSendPasswordResetEmailRequest } from '@tmlmobilidade/go-core-pckg-types';
 import { type Session } from '@tmlmobilidade/go-types-core';
 import { fetchApiData, Label, Section, Surface, TextInput, useHandleAction, useQueryState, useToast } from '@tmlmobilidade/ui';
@@ -29,7 +29,7 @@ export function SendPasswordResetEmailForm() {
 		fetchFn: async () => await fetchApiData<Session, AuthSendPasswordResetEmailRequest>({
 			body: { email: emailValue },
 			method: 'POST',
-			url: API_ROUTES.core.AUTH_SEND_PASSWORD_RESET_EMAIL,
+			url: API_REGISTRY.core.AUTH_SEND_PASSWORD_RESET_EMAIL,
 		}),
 		onError: ({ message }) => {
 			useToast.error({
@@ -61,7 +61,7 @@ export function SendPasswordResetEmailForm() {
 		<AuthenticationForm
 			description={t('unauthenticated:SendPasswordResetEmailForm.description')}
 			footerLabel={t('unauthenticated:SendPasswordResetEmailForm.footer.label')}
-			footerUrl={PAGE_ROUTES.core.LOGIN_LIST}
+			footerUrl={PAGE_REGISTRY.core.LOGIN_LIST}
 			loading={isSendingResetPasswordEmail}
 			onSubmit={handleSendResetPasswordEmail}
 			submitDisabled={emailValue.length === 0}

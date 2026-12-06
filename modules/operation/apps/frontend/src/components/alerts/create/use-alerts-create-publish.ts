@@ -1,7 +1,7 @@
 'use client';
 
 import { useAlertsListData } from '@/components/alerts/list/use-alerts-list-data';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Alert } from '@tmlmobilidade/go-types-operation';
 import { fetchApiData, keepUrlParams, useHandleAction } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
@@ -31,13 +31,13 @@ export function useAlertsCreatePublish(): UseAlertsCreatePublishReturnType {
 	// B. Handle actions
 
 	const { action, isLoading } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Alert>({ body: form.getValues(), method: 'POST', url: API_ROUTES.operation.ALERTS_CREATE }),
+		fetchFn: async () => await fetchApiData<Alert>({ body: form.getValues(), method: 'POST', url: API_REGISTRY.operation.ALERTS_CREATE }),
 		onSuccess: ({ data }) => {
 			form.reset();
 			unblock();
 			mutate();
 			if (data?._id) {
-				const newUrl = keepUrlParams(PAGE_ROUTES.operation.ALERTS_DETAIL(data._id));
+				const newUrl = keepUrlParams(PAGE_REGISTRY.operation.ALERTS_DETAIL(data._id));
 				window.location.href = newUrl;
 			};
 		},
