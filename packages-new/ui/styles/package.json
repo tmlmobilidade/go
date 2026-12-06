@@ -10,8 +10,8 @@
 	"type": "module",
 	"exports": {
 		".": {
-			"types": "./index.ts",
-			"default": "./index.ts"
+			"types": "./src/index.ts",
+			"default": "./src/index.ts"
 		},
 		"./colors": {
 			"types": "./src/colors/index.ts",
