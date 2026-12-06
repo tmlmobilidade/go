@@ -17,7 +17,7 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 RULES_DIR="${PROJECT_ROOT}/packages-golang/gtfs-validator/src/rules"
-OUTPUT_DIR="${1:-${PROJECT_ROOT}/packages-new/types/gtfs-validator/src/rules}"
+OUTPUT_DIR="${1:-${PROJECT_ROOT}/packages-nodejs/types/gtfs-validator/src/rules}"
 TARGET="${OUTPUT_DIR}/rule-ids.ts"
 
 TEMP_DIR=$(mktemp -d)

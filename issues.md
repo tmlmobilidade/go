@@ -77,7 +77,7 @@
 51. Exportação oferta em NETEX
   1. Criar package para ler e escrever XML
 52. Remover packages antigos que já não são usados
-53. Trocar nome da pasta packages-new para packages
+53. Trocar nome da pasta packages-nodejs para packages
 54. Documentar tabelas do Clickhouse nos docs e nas próprias tabelas com as funções de comentários do Clickhouse
 55. Possibilidade de ter um wrapper em electron?
 56. Uniformizar / limpar / finalizar eventos iniciais / antigos na rawDb

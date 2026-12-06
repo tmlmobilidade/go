@@ -53,7 +53,7 @@ The public entry points stay exported through `index.ts`. Internal day collector
 | `replacement.ts` | Forced retarget detection |
 | `collectors.ts` | Per-rule manual / replacement matching |
 
-**Tests:** `packages-new/utils/offer/tests/export-attribution.test.ts` (cite scenario IDs from SCENARIOS).
+**Tests:** `packages-nodejs/utils/offer/tests/export-attribution.test.ts` (cite scenario IDs from SCENARIOS).
 
 ## Responsibility boundaries
 

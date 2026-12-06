@@ -32,10 +32,10 @@ const SQL_ROOT_ENV_VAR = 'GO_SQL_ROOT';
  * location looking for a directory that holds `modules/<module>/sql`. The
  * target of the search is also its own validation, so no marker file is needed.
  *
- * - Dev / monorepo: this file lives in `packages-new/utils/sql/{src,dist}`, and
+ * - Dev / monorepo: this file lives in `packages-nodejs/utils/sql/{src,dist}`, and
  *   the walk stops at the repository root.
  * - Docker runner (`nodejs.dockerfile`): this file lives in
- *   `/app/packages-new/utils/sql/dist`, and the walk stops at `/app`, where the
+ *   `/app/packages-nodejs/utils/sql/dist`, and the walk stops at `/app`, where the
  *   Dockerfile copies `modules/<module>/sql`.
  */
 const selfDir = path.dirname(fileURLToPath(import.meta.url));

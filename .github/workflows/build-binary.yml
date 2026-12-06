@@ -12,8 +12,8 @@ on:
       - 'packages-golang/import-gtfs/**'
       - 'packages-golang/sqlite/**'
       - 'packages-golang/telemetry/**'
-      - 'packages-new/interfaces/validator-db/src/**'
-      - 'packages-new/types/gtfs-validator/src/validation/**'
+      - 'packages-nodejs/interfaces/validator-db/src/**'
+      - 'packages-nodejs/types/gtfs-validator/src/validation/**'
       - '!modules/operation/apps/validator/bin/**'
 
 permissions:

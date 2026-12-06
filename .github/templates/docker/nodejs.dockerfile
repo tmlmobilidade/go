@@ -44,13 +44,13 @@ RUN --mount=type=cache,target=/root/go/pkg/mod \
 
 # Trim the installed dependency tree and built workspaces before packaging.
 # Turbo prune only keeps workspace roots the app needs, so mkdir the expected
-# roots before the runner COPY (e.g. packages/ is absent when only packages-new is used).
+# roots before the runner COPY (e.g. packages/ is absent when only packages-nodejs is used).
 RUN --mount=type=bind,source=.github/templates/docker/scripts,target=/scripts \
     --mount=type=cache,target=/root/.npm \
     npm prune --no-audit --no-fund && \
     node /scripts/trim-node-modules.js /app/node_modules && \
-    node /scripts/trim-workspaces.js /app/packages /app/modules /app/packages-new && \
-    mkdir -p /app/packages /app/packages-new /app/modules
+    node /scripts/trim-workspaces.js /app/packages /app/modules /app/packages-nodejs && \
+    mkdir -p /app/packages /app/packages-nodejs /app/modules
 
 # -----------------------------------------------------------------------------
 # Deployment version
@@ -86,7 +86,7 @@ COPY --from=version /app/modules/${MODULE}/apps/${APP}/package.json ./package.js
 # Preserve workspace paths so npm symlinks resolve inside the runtime image.
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/packages ./packages
-COPY --from=builder /app/packages-new ./packages-new
+COPY --from=builder /app/packages-nodejs ./packages-nodejs
 COPY --from=version /app/modules ./modules
 
 # Restore module SQL assets and place the selected app at the entry point.

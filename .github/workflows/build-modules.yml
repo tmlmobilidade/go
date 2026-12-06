@@ -31,7 +31,7 @@ on:
     paths:
       - 'modules/**'
       - 'packages/**'
-      - 'packages-new/**'
+      - 'packages-nodejs/**'
       - '.github/workflows/build-modules.yml'
       - '.github/actions/**/*'
       - '.github/templates/**/*'

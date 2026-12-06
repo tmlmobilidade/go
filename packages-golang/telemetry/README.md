@@ -1,6 +1,6 @@
 # Telemetry (Go)
 
-Standard-library port of `packages-new/utils/telemetry`. The source layout and names are retained, with initial capitals for exported Go names. Import the facade from `github.com/tmlmobilidade/go/packages-golang/telemetry/src`, or import its logger and timer subpackages directly.
+Standard-library port of `packages-nodejs/utils/telemetry`. The source layout and names are retained, with initial capitals for exported Go names. Import the facade from `github.com/tmlmobilidade/go/packages-golang/telemetry/src`, or import its logger and timer subpackages directly.
 
 ```go
 import telemetry "github.com/tmlmobilidade/go/packages-golang/telemetry/src"
