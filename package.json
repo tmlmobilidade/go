@@ -187,7 +187,7 @@
 		"prd:tracker:pt-tmp-unir": "npm run build:tracker:pckg && npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-tracker-pt-tmp-unir-*",
 		"prd:tracker:rawdb-sync": "npm run build:tracker:pckg && npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-tracker-rawdb-sync",
 
-		"repo:assets": "bash ./scripts/set-public-symlinks.sh",
+		"repo:assets": "turbo run build --filter=@tmlmobilidade/repo-assets && node ./cli/repo-assets/dist/index.js",
 		"repo:build": "turbo build --filter=./packages-new/**/* && turbo build --filter=./packages/**/* && turbo build --filter=./modules/**/packages/**/* && turbo build --filter=./cli/**/*",
 		"repo:deps": "turbo run build --filter=@tmlmobilidade/repo-deps && node ./cli/repo-deps/dist/index.js",
 		"repo:docs": "npm run edit -w @tmlmobilidade/go-hub-frontend-docs",

@@ -1,6 +1,6 @@
 'use client';
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { ASSETS, PAGE_ROUTES } from '@tmlmobilidade/consts';
 import { Image, Section, WhenMode } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -34,8 +34,8 @@ export function LandingFooter() {
 			<Section className={styles.section}>
 				<footer className={styles.footer}>
 					<WhenMode
-						dark={<Image alt="TML Mobilidade" className={styles.tmlmobilidade} src="/core/assets/landing/brand/tmlmobilidade-dark.svg" />}
-						light={<Image alt="TML Mobilidade" className={styles.tmlmobilidade} src="/core/assets/landing/brand/tmlmobilidade-light.svg" />}
+						dark={<Image alt="TML Mobilidade" className={styles.tmlmobilidade} src={`${process.env.NEXT_PUBLIC_BASE_PATH}${ASSETS.shared.LANDING_BRAND_TMLMOBILIDADE_DARK}`} />}
+						light={<Image alt="TML Mobilidade" className={styles.tmlmobilidade} src={`${process.env.NEXT_PUBLIC_BASE_PATH}${ASSETS.shared.LANDING_BRAND_TMLMOBILIDADE_LIGHT}`} />}
 					/>
 					<div className={styles.links}>
 						{footerLinks.map(({ href, label }) => (
