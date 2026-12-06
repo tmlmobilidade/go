@@ -2,7 +2,7 @@
 
 import { useLinesDetailData } from '@/components/lines/detail/use-lines-detail-data';
 import { useLinesListData } from '@/components/lines/list/use-lines-list-data';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PopulatedLine, type RoutesDetail } from '@tmlmobilidade/go-offer-pckg-types';
 import { type UpdateRouteDto, UpdateRouteSchema } from '@tmlmobilidade/go-types-offer';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';

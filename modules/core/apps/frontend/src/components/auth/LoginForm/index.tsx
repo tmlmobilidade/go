@@ -2,7 +2,7 @@
 
 import { AuthenticationForm } from '@/components/auth/AuthenticationForm';
 import { getSafeRedirectToUrl } from '@/utils/get-safe-redirect-to-url';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { AuthLoginRequest } from '@tmlmobilidade/go-core-pckg-types';
 import { type Session } from '@tmlmobilidade/go-types-core';
 import { fetchApiData, PasswordInput, TextInput, useHandleAction, useQueryState, useToast } from '@tmlmobilidade/ui';

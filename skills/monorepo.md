@@ -262,7 +262,7 @@ Run this any time you add, rename, or remove a `page.tsx` or `*.routes.ts` file 
 ### Using generated routes
 
 ```ts
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 
 // Frontend navigation
 router.push(PAGE_REGISTRY.operation.ALERTS_LIST);

@@ -1,7 +1,7 @@
 'use client';
 
 import { useAlertsListData } from '@/components/alerts/list/use-alerts-list-data';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Alert } from '@tmlmobilidade/go-types-operation';
 import { fetchApiData, keepUrlParams, useHandleAction } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';

@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Attachment, type User } from '@tmlmobilidade/go-types-core';
 import { type Plan } from '@tmlmobilidade/go-types-operation';
 import { type UpdatePlanDto, UpdatePlanSchema } from '@tmlmobilidade/go-types-operation';

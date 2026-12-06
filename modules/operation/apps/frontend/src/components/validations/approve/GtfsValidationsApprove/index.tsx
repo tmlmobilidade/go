@@ -1,6 +1,6 @@
 /* * */
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Plan } from '@tmlmobilidade/go-types-operation';
 import { AgencyTag, Button, Divider, fetchApiData, Grid, Label, ProcessingStatusDisplay, Section, Tooltip, useHandleAction, ValidityStatusDisplay } from '@tmlmobilidade/ui';
 

@@ -2,7 +2,7 @@
 
 import { closeCreateLineModal } from '@/components/lines/create/LineCreate.modal';
 import { useLinesListData } from '@/components/lines/list/use-lines-list-data';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PopulatedLine } from '@tmlmobilidade/go-offer-pckg-types';
 import { type CreateLineDto, CreateLineSchema } from '@tmlmobilidade/go-types-offer';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';

@@ -2,7 +2,7 @@
 
 import { useRidesFavoritesData } from '@/components/rides/shared/use-rides-favorites-data';
 import { IconHeart, IconHeartFilled } from '@tabler/icons-react';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Ride } from '@tmlmobilidade/go-types-operation';
 import { hasPermissionResource } from '@tmlmobilidade/go-types-permissions';
 import { ProcessingStatus } from '@tmlmobilidade/go-types-shared';

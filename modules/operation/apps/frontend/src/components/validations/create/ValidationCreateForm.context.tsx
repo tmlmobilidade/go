@@ -1,7 +1,7 @@
 'use client';
 
 import { type WorkerMessage } from '@/types/worker';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type ValidationCreateItem, ValidationCreateItemSchema } from '@tmlmobilidade/go-operation-pckg-types';
 import { type GtfsValidation } from '@tmlmobilidade/go-types-operation';
 import { fetchApiMultipart, keepUrlParams, type SelectDataItem, type StandardFormContextValue, toAgencySelectItem, useHandleAction, useStandardForm, useStandardFormCapabilities, useToast } from '@tmlmobilidade/ui';

@@ -3,7 +3,7 @@
 import { useLinesDetailData } from '@/components/lines/detail/use-lines-detail-data';
 import { useLinesListData } from '@/components/lines/list/use-lines-list-data';
 import { closeCreateRouteModal } from '@/components/routes/create/RouteCreate.modal';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type CreateRouteDto, CreateRouteSchema, type Route } from '@tmlmobilidade/go-types-offer';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';

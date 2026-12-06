@@ -4,7 +4,7 @@ import { useLinesDetailData } from '@/components/lines/detail/use-lines-detail-d
 import { useLinesListData } from '@/components/lines/list/use-lines-list-data';
 import { closeCreatePatternModal } from '@/components/patterns/create/PatternCreate.modal';
 import { useRoutesDetailData } from '@/components/routes/detail/use-routes-detail-data';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type CreatePatternDto, CreatePatternSchema, type Pattern } from '@tmlmobilidade/go-types-offer';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
