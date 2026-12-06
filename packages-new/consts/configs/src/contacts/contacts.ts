@@ -1,5 +1,3 @@
-/* * */
-
 /**
  * Use this variable to set the contact email for
  * any system-related issues, errors, or notifications.
