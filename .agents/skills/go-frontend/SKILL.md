@@ -66,7 +66,7 @@ Every hook declares a `Use<Name>ReturnType` interface and returns a `useMemo` ob
 
 ## Sources of truth
 
-- **URLs**: `PAGE_ROUTES.<module>.X_LIST` / `X_DETAIL(id)` and `API_ROUTES.<module>.X_*` from `@tmlmobilidade/consts`. The file is generated: after adding a `page.tsx` or an API `routes.ts`, run `npm run repo:routes` at the repo root and the key appears (see the `go-architecture` skill).
+- **URLs**: `PAGE_ROUTES.<module>.X_LIST` / `X_DETAIL(id)` and `API_ROUTES.<module>.X_*` from `@tmlmobilidade/consts`. The file is generated: after adding a `page.tsx` or an API `routes.ts`, run `npm run repo:registries` at the repo root and the key appears (see the `go-architecture` skill).
 - **Entity, DTO, schema**: `@tmlmobilidade/go-types-<module>` (`Agency`, `UpdateAgencyDto`, `UpdateAgencySchema`, `CreateAgencySchema`).
 - **List item types**: `@tmlmobilidade/go-<module>-pckg-types` (`AgenciesListItem`, `UsersOrganizationItem`), defined in `modules/<module>/packages/types/src/<feature>/`.
 - **UI**: everything from `@tmlmobilidade/ui`. Icons from `@tabler/icons-react`.
@@ -168,7 +168,7 @@ Each line names a shortcut seen in older code or tempting under time pressure, a
 
 - **No visual content in `app/`.** A page renders one component (plus its provider); markup, `t()` strings beyond the placeholder, and data fetching move to `components/`.
 - **No `@mantine/*`, `nuqs` or raw `fetch` imports in a module frontend.** Use the wrappers from `@tmlmobilidade/ui`: components, `fetchApiData`, `useFilterState*`, `useSearch`.
-- **No hardcoded URLs, no hand edits to `app-routes.ts`.** Every page and API URL is a generated `PAGE_ROUTES` / `API_ROUTES` key; run `npm run repo:routes` to produce it.
+- **No hardcoded URLs, no hand edits to `app-routes.ts`.** Every page and API URL is a generated `PAGE_ROUTES` / `API_ROUTES` key; run `npm run repo:registries` to produce it.
 - **No `router.push(url)` without `keepUrlParams`.** Filter state lives in the URL and is lost otherwise.
 - **No `useParams` / `useSearchParams` / `useQueryState` inside components or data hooks.** Route params go through the `use-<feature>-detail-<entity>-id.ts` hook; filter state goes through the filter hooks.
 - **No `useSWR` inside a component.** Fetching lives in a `use-<feature>-<view>-data.ts` hook with the standard return shape; components consume it.
@@ -184,7 +184,7 @@ Each line names a shortcut seen in older code or tempting under time pressure, a
 
 ## Adding a feature: order of work
 
-1. `app/` layout, index page, detail page and loading file, then `npm run repo:routes` so `PAGE_ROUTES` carries the new keys.
+1. `app/` layout, index page, detail page and loading file, then `npm run repo:registries` so `PAGE_ROUTES` carries the new keys.
 2. List item schema in `modules/<module>/packages/types` if the list needs a trimmed shape, then rebuild that package.
 3. `shared/` option hooks, then `list/` (data hook, filters, table cells, header, list), then `detail/` (ID hook, data hook, form context, sections, header, detail), then `create/`.
 4. i18n keys in both languages.

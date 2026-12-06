@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { type RouteEntry } from '../types.js';
-import { findFiles } from '../utils/find-files.js';
-import { sanitizeRouteName } from '../utils/sanitize-route-name.js';
-import { toSnakeCase } from '../utils/to-snake-case.js';
+import { findFiles } from '../shared/find-files.js';
+import { sanitizeRouteName } from '../shared/sanitize-route-name.js';
+import { toSnakeCase } from '../shared/to-snake-case.js';
+import { type RouteEntry } from '../shared/types.js';
 import { extractInstancePaths } from './extract-instance-paths.js';
 
 /**

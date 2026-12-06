@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { MODULES_DIR } from '../constants.js';
-import { type FrontendApp } from '../types.js';
+import { MODULES_DIR } from './constants.js';
+import { type FrontendApp } from './types.js';
 
 /**
  * Finds every frontend app under modules and its public directory.

@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { MODULES_DIR } from '../constants.js';
-import { type RouteEntry } from '../types.js';
-import { scanApiRoutes } from './scan-api-routes.js';
-import { scanFrontendRoutes } from './scan-frontend-routes.js';
+import { scanApiRoutes } from '../api/scan-api-routes.js';
+import { scanFrontendRoutes } from '../pages/scan-frontend-routes.js';
+import { MODULES_DIR } from './constants.js';
+import { type RouteEntry } from './types.js';
 
 /**
  * Walks all modules and collects frontend + API route entries.

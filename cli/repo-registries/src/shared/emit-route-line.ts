@@ -1,5 +1,5 @@
-import { type RouteEntry } from '../types.js';
-import { encodeRouteParams } from '../utils/encode-route-params.js';
+import { encodeRouteParams } from './encode-route-params.js';
+import { type RouteEntry } from './types.js';
 
 /**
  * Renders one PAGE_REGISTRY / API_REGISTRY property line for a route entry.

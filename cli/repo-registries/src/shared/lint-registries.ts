@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 
-import { PROJECT_ROOT } from '../constants.js';
+import { PROJECT_ROOT } from './constants.js';
 
 /**
  * Runs eslint --fix on the go-consts-registries package after codegen.
@@ -11,6 +11,6 @@ export function lintRegistries() {
 		stdio: 'inherit',
 	});
 	if (lint.status !== 0) {
-		throw new Error('Failed to lint generated route registry files');
+		throw new Error('Failed to lint generated registry files');
 	}
 }

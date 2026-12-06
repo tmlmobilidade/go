@@ -1,6 +1,6 @@
 {
-	"name": "@tmlmobilidade/repo-routes",
-	"description": "A CLI tool to generate PAGE_REGISTRY and API_REGISTRY from frontend apps and API endpoints.",
+	"name": "@tmlmobilidade/repo-registries",
+	"description": "Generate ASSET_REGISTRY, PAGE_REGISTRY and API_REGISTRY, and mount shared frontend assets.",
 	"version": "1.0.0",
 	"author": {
 		"email": "iso@tmlmobilidade.pt",
@@ -13,7 +13,7 @@
 	],
 	"main": "./dist/index.js",
 	"bin": {
-		"repo-routes": "dist/index.js"
+		"repo-registries": "dist/index.js"
 	},
 	"types": "./dist/index.d.ts",
 	"scripts": {

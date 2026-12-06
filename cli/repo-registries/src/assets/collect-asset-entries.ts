@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { walkFiles } from '../shared/walk-files.js';
 import { toAssetKey } from './to-asset-key.js';
-import { walkFiles } from './walk-files.js';
 
 /**
  * Maps files under a root to ASSET_REGISTRY key → public URL entries.

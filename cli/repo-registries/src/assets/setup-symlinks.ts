@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { SHARED_ASSETS_DIR } from '../constants.js';
-import { type FrontendApp } from '../types.js';
-import { ensureSymlink } from '../utils/ensure-symlink.js';
+import { SHARED_ASSETS_DIR } from '../shared/constants.js';
+import { ensureSymlink } from '../shared/ensure-symlink.js';
+import { type FrontendApp } from '../shared/types.js';
 
 /**
  * Mounts shared assets (and docs file aliases) into each frontend public/.

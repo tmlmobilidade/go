@@ -1,5 +1,5 @@
-import { type RouteEntry } from '../types.js';
 import { emitRouteLine } from './emit-route-line.js';
+import { type RouteEntry } from './types.js';
 
 /**
  * Emits nested module/app groups for a PAGE_REGISTRY or API_REGISTRY body.

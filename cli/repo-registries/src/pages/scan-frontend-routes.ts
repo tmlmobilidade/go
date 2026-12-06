@@ -1,12 +1,12 @@
 import path from 'node:path';
 
-import { type RouteEntry } from '../types.js';
-import { findFiles } from '../utils/find-files.js';
-import { frontendGroupKey } from '../utils/frontend-group-key.js';
-import { frontendUrlProperty } from '../utils/frontend-url-property.js';
-import { removeRouteGroups } from '../utils/remove-route-groups.js';
-import { sanitizeRouteName } from '../utils/sanitize-route-name.js';
-import { toSnakeCase } from '../utils/to-snake-case.js';
+import { findFiles } from '../shared/find-files.js';
+import { sanitizeRouteName } from '../shared/sanitize-route-name.js';
+import { toSnakeCase } from '../shared/to-snake-case.js';
+import { type RouteEntry } from '../shared/types.js';
+import { frontendGroupKey } from './frontend-group-key.js';
+import { frontendUrlProperty } from './frontend-url-property.js';
+import { removeRouteGroups } from './remove-route-groups.js';
 
 /**
  * Scans a frontend app's src/app page.tsx files into PAGE_REGISTRY route entries.
