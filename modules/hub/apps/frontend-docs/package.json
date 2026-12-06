@@ -10,7 +10,8 @@
 	"scripts": {
 		"build": "next build",
 		"dev": "next dev -p 51100",
-		"edit": "npx --yes @fumadocs-editor/studio",
+		"edit": "npm run link-assets && npx --yes @fumadocs-editor/studio",
+		"link-assets": "bash ./scripts/link-studio-assets.sh",
 		"lint": "eslint ./src && tsc --noEmit",
 		"lint:fix": "eslint --fix ./src",
 		"types:check": "next typegen && tsc --noEmit"
