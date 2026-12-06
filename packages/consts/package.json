@@ -38,7 +38,6 @@
 	},
 	"dependencies": {
 		"@tmlmobilidade/go-consts-configs": "*",
-		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-types-shared": "*",
 		"@tmlmobilidade/go-utils-dates": "*"
 	},
