@@ -215,7 +215,7 @@ Typed write helpers for bulk database operations.
 
 ## Developer tooling packages
 
-### `@tmlmobilidade/eslint`
+### `@tmlmobilidade/go-utils-eslint`
 Shared ESLint config. Extended by all apps and packages in the monorepo.
 
 ### `@tmlmobilidade/go-utils-tsconfig`

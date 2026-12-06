@@ -24,7 +24,7 @@
 		"build:cli": "turbo run build --filter=./cli/**/*",
 		"build:core": "turbo run build --filter=@tmlmobilidade/go-core-*",
 		"build:dates": "turbo run build --filter=@tmlmobilidade/go-dates-*",
-		"build:eslint": "turbo build --filter=@tmlmobilidade/eslint",
+		"build:eslint": "turbo build --filter=@tmlmobilidade/go-utils-eslint",
 		"build:eta": "turbo run build --filter=@tmlmobilidade/go-eta-*",
 		"build:eta:pckg": "turbo run build --filter=@tmlmobilidade/go-eta-pckg-*",
 		"build:exporter": "turbo run build --filter=@tmlmobilidade/go-exporter-*",
@@ -205,7 +205,7 @@
 	"devDependencies": {
 		"@commitlint/cli": "21.3.0",
 		"@commitlint/config-conventional": "21.3.0",
-		"@tmlmobilidade/eslint": "*",
+		"@tmlmobilidade/go-utils-eslint": "*",
 		"husky": "9.1.7",
 		"turbo": "2.11.14"
 	},
