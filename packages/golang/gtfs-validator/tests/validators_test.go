@@ -3,7 +3,7 @@ package gtfsvalidator_test
 import (
 	"testing"
 
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/utils/validators"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/utils/validators"
 )
 
 // Format helpers reject blanks directly. Field rules decide whether to skip them.

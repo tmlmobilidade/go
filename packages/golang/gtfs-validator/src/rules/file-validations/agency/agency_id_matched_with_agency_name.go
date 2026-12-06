@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
-	sqlutils "github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/utils/sql"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
+	sqlutils "github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/utils/sql"
 )
 
 // AgencyIDMatchedWithAgencyName checks each ID and name against the configured pairs.

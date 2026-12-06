@@ -4,8 +4,8 @@ import (
 	"database/sql"
 	"testing"
 
-	sqlutils "github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/utils/sql"
-	sqlite "github.com/tmlmobilidade/go/packages-golang/sqlite/src"
+	sqlutils "github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/utils/sql"
+	sqlite "github.com/tmlmobilidade/go/packages/golang/sqlite/src"
 )
 
 func TestSQLSchemaAndLookup(t *testing.T) {

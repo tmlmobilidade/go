@@ -1,6 +1,6 @@
 package types
 
-import "github.com/tmlmobilidade/go/packages-golang/telemetry/src/logger/levels"
+import "github.com/tmlmobilidade/go/packages/golang/telemetry/src/logger/levels"
 
 type LogRenderer func(record LogRecord)
 

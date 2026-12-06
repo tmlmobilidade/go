@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	sqlite "github.com/tmlmobilidade/go/packages-golang/sqlite/src"
+	sqlite "github.com/tmlmobilidade/go/packages/golang/sqlite/src"
 )
 
 func TestCreateValidationIndexes(t *testing.T) {

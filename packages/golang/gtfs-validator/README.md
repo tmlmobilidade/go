@@ -116,9 +116,9 @@ on stderr and exits with code `2`. The CLI writes the report and trace independe
 import (
     "context"
 
-    validator "github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src"
-    "github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
-    importgtfs "github.com/tmlmobilidade/go/packages-golang/import-gtfs/src"
+    validator "github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src"
+    "github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
+    importgtfs "github.com/tmlmobilidade/go/packages/golang/import-gtfs/src"
 )
 
 report, err := validator.GtfsValidator(context.Background(), validator.Options{

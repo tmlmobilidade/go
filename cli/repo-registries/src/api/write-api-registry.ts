@@ -6,7 +6,7 @@ import { emitRegistryGroups } from '../shared/emit-registry-groups.js';
 import { type RouteEntry } from '../shared/types.js';
 
 /**
- * Writes API_REGISTRY to packages-nodejs/consts/registries/src/api.ts.
+ * Writes API_REGISTRY to packages/consts/registries/src/api.ts.
  */
 export function writeApiRegistry(routes: RouteEntry[]) {
 	const apiRoutes = routes.filter(r => r.type === 'api');

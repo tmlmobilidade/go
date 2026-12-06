@@ -7,8 +7,8 @@ import (
 	"reflect"
 	"time"
 
-	"github.com/tmlmobilidade/go/packages-golang/telemetry/src/logger/levels"
-	"github.com/tmlmobilidade/go/packages-golang/telemetry/src/logger/types"
+	"github.com/tmlmobilidade/go/packages/golang/telemetry/src/logger/levels"
+	"github.com/tmlmobilidade/go/packages/golang/telemetry/src/logger/types"
 )
 
 type OtelLogRecord struct {

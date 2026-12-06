@@ -1,7 +1,7 @@
 // Package rules contains the built-in GTFS checks and their finding types.
 package rules
 
-import "github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
+import "github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
 
 // Severities are the possible severity levels for a validation rule.
 type Severities = types.Severities

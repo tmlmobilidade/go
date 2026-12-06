@@ -6,9 +6,9 @@ import (
 	"slices"
 	"testing"
 
-	validator "github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src"
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
-	importgtfs "github.com/tmlmobilidade/go/packages-golang/import-gtfs/src"
+	validator "github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
+	importgtfs "github.com/tmlmobilidade/go/packages/golang/import-gtfs/src"
 )
 
 func TestAgencyEmailRules(t *testing.T) {

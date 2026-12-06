@@ -7,7 +7,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
 )
 
 // CheckUnique reports one finding per repeated nonblank value.

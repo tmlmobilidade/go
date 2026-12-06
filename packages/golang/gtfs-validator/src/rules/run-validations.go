@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/services"
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/services"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
 )
 
 // ErrInvalidConfiguration is a sentinel error for bad rule input.

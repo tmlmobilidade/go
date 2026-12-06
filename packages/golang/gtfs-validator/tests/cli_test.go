@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
 )
 
 // Exercise the standalone entry point, including its output files and exit codes.

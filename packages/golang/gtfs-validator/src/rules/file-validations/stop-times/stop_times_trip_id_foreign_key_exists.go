@@ -5,8 +5,8 @@ import (
 	"database/sql"
 	"fmt"
 
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/utils/fields"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/utils/fields"
 )
 
 /*

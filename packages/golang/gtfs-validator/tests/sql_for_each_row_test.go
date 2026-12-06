@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	sqlutils "github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/utils/sql"
+	sqlutils "github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/utils/sql"
 )
 
 func TestForEachRowAllowsNestedQueriesAcrossBatches(t *testing.T) {

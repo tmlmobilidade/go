@@ -7,9 +7,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/rules"
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/services"
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/rules"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/services"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
 )
 
 func TestReportCollection(t *testing.T) {

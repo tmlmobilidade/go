@@ -16,9 +16,9 @@ import (
 	"strings"
 
 	sqlite3 "github.com/mattn/go-sqlite3"
-	importgtfs "github.com/tmlmobilidade/go/packages-golang/import-gtfs/src"
-	telemetry "github.com/tmlmobilidade/go/packages-golang/telemetry/src"
-	"github.com/tmlmobilidade/go/packages-golang/telemetry/src/logger/render"
+	importgtfs "github.com/tmlmobilidade/go/packages/golang/import-gtfs/src"
+	telemetry "github.com/tmlmobilidade/go/packages/golang/telemetry/src"
+	"github.com/tmlmobilidade/go/packages/golang/telemetry/src/logger/render"
 )
 
 /* * */

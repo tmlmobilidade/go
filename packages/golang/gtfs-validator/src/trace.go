@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
 )
 
 type traceRecorder struct {

@@ -12,8 +12,8 @@ import (
 	"reflect"
 	"testing"
 
-	importgtfs "github.com/tmlmobilidade/go/packages-golang/import-gtfs/src"
-	sqlite "github.com/tmlmobilidade/go/packages-golang/sqlite/src"
+	importgtfs "github.com/tmlmobilidade/go/packages/golang/import-gtfs/src"
+	sqlite "github.com/tmlmobilidade/go/packages/golang/sqlite/src"
 )
 
 // requireNoError stops the current test when a setup or database operation fails.

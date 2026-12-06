@@ -1,3 +1,5 @@
+/* * */
+
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -6,7 +8,7 @@ import { emitRegistryGroups } from '../shared/emit-registry-groups.js';
 import { type RouteEntry } from '../shared/types.js';
 
 /**
- * Writes PAGE_REGISTRY to packages-nodejs/consts/registries/src/pages.ts.
+ * Writes PAGE_REGISTRY to packages/consts/registries/src/pages.ts.
  */
 export function writePageRegistry(routes: RouteEntry[]) {
 	const frontendRoutes = routes.filter(r => r.type === 'frontend');

@@ -44,7 +44,7 @@ test('all locale catalogs have the same keys, valid ICU syntax and matching para
 test('custom keys referenced by schemas and UI exist in the catalogs', () => {
 	const root = fileURLToPath(new URL('../../../../', import.meta.url));
 	const messages = flatten(pt);
-	for (const folder of ['packages-nodejs/types', 'packages/types', 'modules', 'packages/ui/src']) {
+	for (const folder of ['packages/types', 'packages/legacy/types', 'modules', 'packages/ui/src']) {
 		const directory = resolve(root, folder);
 		if (!existsSync(directory)) continue;
 		for (const path of readdirSync(directory, { encoding: 'utf8', recursive: true })) {

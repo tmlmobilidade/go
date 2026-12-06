@@ -3,8 +3,8 @@
 package telemetry
 
 import (
-	"github.com/tmlmobilidade/go/packages-golang/telemetry/src/logger"
-	"github.com/tmlmobilidade/go/packages-golang/telemetry/src/timer"
+	"github.com/tmlmobilidade/go/packages/golang/telemetry/src/logger"
+	"github.com/tmlmobilidade/go/packages/golang/telemetry/src/timer"
 )
 
 var Logger = logger.Logger

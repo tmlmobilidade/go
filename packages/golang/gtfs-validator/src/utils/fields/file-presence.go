@@ -5,8 +5,8 @@ import (
 	"database/sql"
 	"fmt"
 
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
-	sqlutils "github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/utils/sql"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
+	sqlutils "github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/utils/sql"
 )
 
 // CheckFilePresence gates rules on the imported table, even at ignore severity.

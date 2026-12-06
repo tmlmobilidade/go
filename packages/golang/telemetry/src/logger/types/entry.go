@@ -1,6 +1,6 @@
 package types
 
-import "github.com/tmlmobilidade/go/packages-golang/telemetry/src/logger/levels"
+import "github.com/tmlmobilidade/go/packages/golang/telemetry/src/logger/levels"
 
 // LogEntry is the object form accepted by every level method.
 // An empty Message defaults to Error.Error(), when an error is attached.

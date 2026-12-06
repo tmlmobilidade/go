@@ -35,8 +35,8 @@ To call the importer from Go:
 
 ```go
 import (
-    sqlite "github.com/tmlmobilidade/go/packages-golang/sqlite/src"
-    importgtfs "github.com/tmlmobilidade/go/packages-golang/import-gtfs/src"
+    sqlite "github.com/tmlmobilidade/go/packages/golang/sqlite/src"
+    importgtfs "github.com/tmlmobilidade/go/packages/golang/import-gtfs/src"
 )
 
 instancePath, err := importgtfs.ImportGtfsToDatabase(importgtfs.ImportGtfsConfig{

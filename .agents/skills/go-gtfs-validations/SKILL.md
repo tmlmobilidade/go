@@ -1,11 +1,11 @@
 ---
 name: go-gtfs-validations
-description: Create, implement, or change file and relationship validation rules in packages-golang/gtfs-validator, including rule naming, documentation, formatting, and tests.
+description: Create, implement, or change file and relationship validation rules in packages/golang/gtfs-validator, including rule naming, documentation, formatting, and tests.
 ---
 
 # GTFS validations
 
-Paths below are relative to the GO repository root. The target package is `packages-golang/gtfs-validator`.
+Paths below are relative to the GO repository root. The target package is `packages/golang/gtfs-validator`.
 
 ## 1. Settle the rule
 
@@ -19,7 +19,7 @@ If any intended behavior remains unclear, use **grill-me** (the **grilling** wor
 
 ## 2. Read the current exemplars
 
-Open the [shape-direction validation](../../../packages-golang/gtfs-validator/src/rules/file-validations/trips/trip_shape_id_uses_direction_id.go) for function layout, documentation, and findings. For field checks, inspect the matching examples in `src/rules/file-validations/agency/` and `src/rules/file-validations/trips/`. Use the current exemplar for formatting; derive behavior from the settled rule, not incidental behavior in a neighboring validation or stub.
+Open the [shape-direction validation](../../../packages/golang/gtfs-validator/src/rules/file-validations/trips/trip_shape_id_uses_direction_id.go) for function layout, documentation, and findings. For field checks, inspect the matching examples in `src/rules/file-validations/agency/` and `src/rules/file-validations/trips/`. Use the current exemplar for formatting; derive behavior from the settled rule, not incidental behavior in a neighboring validation or stub.
 
 Read `src/utils/fields/`, `src/utils/sql/`, and `src/utils/validators/` for applicable helpers. Read `src/types/rule.go`, `src/types/finding.go`, and `src/rules/run-validations.go` for the current configuration and execution contract.
 
@@ -54,7 +54,7 @@ Keep `checks.go` struct-only during formatting changes too.
 
 ## 5. Verify and deliver
 
-For implemented algorithms, add focused tests covering accepted and rejected data and the relevant boundaries: absence, malformed values, grouping, configuration, and source-row reporting. Reuse the SQLite setup and graph-execution patterns in [trip rule tests](../../../packages-golang/gtfs-validator/tests/trip_rules_test.go) and `tests/sql_test.go`. Include a check that the requested rule ID executes through `NewValidationGraph`; an unresolved rule can otherwise become a warning instead of running the algorithm.
+For implemented algorithms, add focused tests covering accepted and rejected data and the relevant boundaries: absence, malformed values, grouping, configuration, and source-row reporting. Reuse the SQLite setup and graph-execution patterns in [trip rule tests](../../../packages/golang/gtfs-validator/tests/trip_rules_test.go) and `tests/sql_test.go`. Include a check that the requested rule ID executes through `NewValidationGraph`; an unresolved rule can otherwise become a warning instead of running the algorithm.
 
 Run the relevant tests from the validator package, format changed Go files with `gofmt`, and run `git diff --check`. For comments/spacing-only work, verify formatting and that executable code is unchanged; algorithm tests need not be added for that edit. Report unrelated existing failures separately from failures caused by the change.
 

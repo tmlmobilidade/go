@@ -1,3 +1,5 @@
+/* * */
+
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -10,10 +12,10 @@ export const MODULES_DIR = path.join(PROJECT_ROOT, 'modules');
 
 export const SHARED_ASSETS_DIR = path.join(PROJECT_ROOT, 'assets');
 
-export const ASSETS_OUTPUT_FILE = path.join(PROJECT_ROOT, 'packages-nodejs/consts/registries/src/assets.ts');
+export const ASSETS_OUTPUT_FILE = path.join(PROJECT_ROOT, 'packages/consts/registries/src/assets.ts');
 
-export const PAGES_OUTPUT_FILE = path.join(PROJECT_ROOT, 'packages-nodejs/consts/registries/src/pages.ts');
+export const PAGES_OUTPUT_FILE = path.join(PROJECT_ROOT, 'packages/consts/registries/src/pages.ts');
 
-export const API_OUTPUT_FILE = path.join(PROJECT_ROOT, 'packages-nodejs/consts/registries/src/api.ts');
+export const API_OUTPUT_FILE = path.join(PROJECT_ROOT, 'packages/consts/registries/src/api.ts');
 
 export const SKIP_PUBLIC_ENTRIES = new Set(['files', 'shared']);

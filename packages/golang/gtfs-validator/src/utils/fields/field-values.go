@@ -7,8 +7,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
-	sqlutils "github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/utils/sql"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
+	sqlutils "github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/utils/sql"
 )
 
 // ForEachValue visits nonblank values in the named column in source row order.

@@ -5,7 +5,7 @@ import (
 	"sync"
 	"testing"
 
-	telemetry "github.com/tmlmobilidade/go/packages-golang/telemetry/src"
+	telemetry "github.com/tmlmobilidade/go/packages/golang/telemetry/src"
 )
 
 func TestLogLevelFiltering(t *testing.T) {

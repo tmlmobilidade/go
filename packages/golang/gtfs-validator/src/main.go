@@ -9,11 +9,11 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/rules"
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/services"
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
-	importgtfs "github.com/tmlmobilidade/go/packages-golang/import-gtfs/src"
-	sqlite "github.com/tmlmobilidade/go/packages-golang/sqlite/src"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/rules"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/services"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
+	importgtfs "github.com/tmlmobilidade/go/packages/golang/import-gtfs/src"
+	sqlite "github.com/tmlmobilidade/go/packages/golang/sqlite/src"
 )
 
 // Options contains the input archive and execution settings for one run.

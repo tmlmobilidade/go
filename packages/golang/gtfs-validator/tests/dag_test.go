@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/services"
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/services"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
 )
 
 // task builds a passing test node; deps ...string accepts any number of prerequisite IDs.

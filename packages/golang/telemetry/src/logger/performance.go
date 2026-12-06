@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/tmlmobilidade/go/packages-golang/telemetry/src/logger/types"
-	"github.com/tmlmobilidade/go/packages-golang/telemetry/src/timer"
+	"github.com/tmlmobilidade/go/packages/golang/telemetry/src/logger/types"
+	"github.com/tmlmobilidade/go/packages/golang/telemetry/src/timer"
 )
 
 func startPerformanceTracker(log func(LogLevel, LogInput), operation string) *types.PerformanceTracker {

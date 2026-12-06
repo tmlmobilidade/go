@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
 )
 
 // MaxDetails limits sampled messages per rule and rows per sampled message.

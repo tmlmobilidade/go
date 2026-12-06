@@ -2,8 +2,8 @@ package telemetry_test
 
 import (
 	"errors"
-	telemetry "github.com/tmlmobilidade/go/packages-golang/telemetry/src"
-	"github.com/tmlmobilidade/go/packages-golang/telemetry/src/logger"
+	telemetry "github.com/tmlmobilidade/go/packages/golang/telemetry/src"
+	"github.com/tmlmobilidade/go/packages/golang/telemetry/src/logger"
 	"reflect"
 	"testing"
 )

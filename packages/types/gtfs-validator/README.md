@@ -33,7 +33,7 @@ from rules configured as `forbidden` are reported as errors.
 ## Generated rule IDs
 
 The generation script reads the rule filenames in
-`packages-golang/gtfs-validator/src/rules` and writes `src/rules/rule-ids.ts`.
+`packages/golang/gtfs-validator/src/rules` and writes `src/rules/rule-ids.ts`.
 It exports the sorted list, a case-normalizing schema, and the inferred rule ID type.
 
 ```sh

@@ -2,8 +2,8 @@ package telemetry_test
 
 import (
 	"encoding/json"
-	telemetry "github.com/tmlmobilidade/go/packages-golang/telemetry/src"
-	"github.com/tmlmobilidade/go/packages-golang/telemetry/src/logger/render"
+	telemetry "github.com/tmlmobilidade/go/packages/golang/telemetry/src"
+	"github.com/tmlmobilidade/go/packages/golang/telemetry/src/logger/render"
 	"io"
 	"os"
 	"os/exec"

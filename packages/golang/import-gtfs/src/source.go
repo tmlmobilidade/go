@@ -11,7 +11,7 @@ import (
 	"os"
 	"time"
 
-	telemetry "github.com/tmlmobilidade/go/packages-golang/telemetry/src"
+	telemetry "github.com/tmlmobilidade/go/packages/golang/telemetry/src"
 )
 
 /* * */

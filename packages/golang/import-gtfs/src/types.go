@@ -2,7 +2,7 @@ package importgtfs
 
 /* * */
 
-import sqlite "github.com/tmlmobilidade/go/packages-golang/sqlite/src"
+import sqlite "github.com/tmlmobilidade/go/packages/golang/sqlite/src"
 
 /* * */
 

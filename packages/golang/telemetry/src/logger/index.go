@@ -2,8 +2,8 @@
 package logger
 
 import (
-	"github.com/tmlmobilidade/go/packages-golang/telemetry/src/logger/render"
-	"github.com/tmlmobilidade/go/packages-golang/telemetry/src/logger/types"
+	"github.com/tmlmobilidade/go/packages/golang/telemetry/src/logger/render"
+	"github.com/tmlmobilidade/go/packages/golang/telemetry/src/logger/types"
 	"os"
 )
 

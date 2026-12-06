@@ -14,11 +14,11 @@ import (
 	"path/filepath"
 	"syscall"
 
-	gtfsvalidator "github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src"
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/rules"
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
-	telemetry "github.com/tmlmobilidade/go/packages-golang/telemetry/src"
-	"github.com/tmlmobilidade/go/packages-golang/telemetry/src/logger/render"
+	gtfsvalidator "github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/rules"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
+	telemetry "github.com/tmlmobilidade/go/packages/golang/telemetry/src"
+	"github.com/tmlmobilidade/go/packages/golang/telemetry/src/logger/render"
 )
 
 // Keep os.Exit outside run: os.Exit ends the process without running defers.

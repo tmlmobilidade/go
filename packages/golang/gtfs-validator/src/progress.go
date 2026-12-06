@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/tmlmobilidade/go/packages-golang/gtfs-validator/src/types"
-	telemetry "github.com/tmlmobilidade/go/packages-golang/telemetry/src"
+	"github.com/tmlmobilidade/go/packages/golang/gtfs-validator/src/types"
+	telemetry "github.com/tmlmobilidade/go/packages/golang/telemetry/src"
 )
 
 type validationProgress struct {

@@ -11,8 +11,8 @@ import (
 	"slices"
 	"strings"
 
-	sqlite "github.com/tmlmobilidade/go/packages-golang/sqlite/src"
-	telemetry "github.com/tmlmobilidade/go/packages-golang/telemetry/src"
+	sqlite "github.com/tmlmobilidade/go/packages/golang/sqlite/src"
+	telemetry "github.com/tmlmobilidade/go/packages/golang/telemetry/src"
 )
 
 /* * */
