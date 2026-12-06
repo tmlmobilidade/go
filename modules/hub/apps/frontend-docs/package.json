@@ -25,6 +25,7 @@
 	"dependencies": {
 		"@fumadocs-editor/studio": "latest",
 		"@tabler/icons-react": "3.55.0",
+		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-ui-styles": "*",
 		"@tmlmobilidade/go-ui-utils": "*",
