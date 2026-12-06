@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Agency } from '@tmlmobilidade/go-types-core';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
@@ -46,7 +46,7 @@ export const AgenciesContextProvider = ({ children }: PropsWithChildren) => {
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading } = useSWR<ApiResponse<Agency[]>>(API_ROUTES.core.AGENCIES_LIST, {
+	const { data, error, isLoading } = useSWR<ApiResponse<Agency[]>>(API_REGISTRY.core.AGENCIES_LIST, {
 		fetcher: async (url: string) => await fetchApiData<Agency[]>({ url }),
 	});
 

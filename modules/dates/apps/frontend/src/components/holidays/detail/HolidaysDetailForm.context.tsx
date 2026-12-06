@@ -54,7 +54,7 @@ export function HolidaysDetailFormContextProvider({ children }: PropsWithChildre
 	// C. Handle actions
 
 	const { action: handleUpdateRequest, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async (data: UpdateHolidayDto) => await fetchApiData<Holiday>({ body: UpdateHolidaySchema.parse(data), method: 'PUT', url: API_ROUTES.dates.HOLIDAYS_DETAIL(holidayId) }),
+		fetchFn: async (data: UpdateHolidayDto) => await fetchApiData<Holiday>({ body: UpdateHolidaySchema.parse(data), method: 'PUT', url: API_REGISTRY.dates.HOLIDAYS_DETAIL(holidayId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response, { revalidate: false });
@@ -62,7 +62,7 @@ export function HolidaysDetailFormContextProvider({ children }: PropsWithChildre
 		},
 	});
 	const { action: handleLockRequest, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Holiday>({ url: API_ROUTES.dates.HOLIDAYS_DETAIL_LOCK(holidayId) }),
+		fetchFn: async () => await fetchApiData<Holiday>({ url: API_REGISTRY.dates.HOLIDAYS_DETAIL_LOCK(holidayId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response, { revalidate: false });
@@ -70,7 +70,7 @@ export function HolidaysDetailFormContextProvider({ children }: PropsWithChildre
 		},
 	});
 	const { action: handleDeleteRequest, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.dates.HOLIDAYS_DETAIL(holidayId) }),
+		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.dates.HOLIDAYS_DETAIL(holidayId) }),
 		onSuccess: () => {
 			form.reset();
 			unblock();

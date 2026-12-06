@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Fare } from '@tmlmobilidade/go-types-offer';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -33,7 +33,7 @@ export function useFaresDetailData(): UseFaresDetailDataReturnType {
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Fare>>(fareId ? API_ROUTES.offer.FARES_DETAIL(fareId) : null, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Fare>>(fareId ? API_REGISTRY.offer.FARES_DETAIL(fareId) : null, {
 		fetcher: async (url: string) => await fetchApiData<Fare>({ url }),
 	});
 

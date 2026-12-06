@@ -31,7 +31,7 @@ export function LoginForm() {
 		fetchFn: async () => await fetchApiData<Session, AuthLoginRequest>({
 			body: { email: emailValue, password: passwordValue },
 			method: 'POST',
-			url: API_ROUTES.core.AUTH_LOGIN,
+			url: API_REGISTRY.core.AUTH_LOGIN,
 		}),
 		onError: (error) => {
 			useToast.error({

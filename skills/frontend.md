@@ -65,11 +65,11 @@ interface AlertDetailContextState extends DetailContextStateTemplate<UpdateAlert
 Use SWR with routes from `@tmlmobilidade/consts`:
 
 ```tsx
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import useSWR from 'swr';
 
 const { data, error, isLoading, mutate } = useSWR<Alert>(
-  API_ROUTES.operation.ALERTS_DETAIL(alertId)
+  API_REGISTRY.operation.ALERTS_DETAIL(alertId)
 );
 ```
 
@@ -162,7 +162,7 @@ import { fetchData } from '@tmlmobilidade/utils';
 
 const { action: handleSave, isLoading: isSaving } = useHandleAction({
   fetchFn: async () => await fetchData<Alert>(
-    API_ROUTES.operation.ALERTS_DETAIL(alertId),
+    API_REGISTRY.operation.ALERTS_DETAIL(alertId),
     'PUT',
     form.getValues()
   ),

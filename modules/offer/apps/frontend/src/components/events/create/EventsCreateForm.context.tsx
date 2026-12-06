@@ -59,7 +59,7 @@ export function EventsCreateFormContextProvider({ children }: PropsWithChildren)
 	// C. Handle actions
 
 	const { action: handleCreateRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async (data: CreateEventDto) => await fetchApiData<Event>({ body: data, method: 'POST', url: API_ROUTES.offer.EVENTS_CREATE }),
+		fetchFn: async (data: CreateEventDto) => await fetchApiData<Event>({ body: data, method: 'POST', url: API_REGISTRY.offer.EVENTS_CREATE }),
 		onSuccess: (response) => {
 			form.reset();
 			unblock();

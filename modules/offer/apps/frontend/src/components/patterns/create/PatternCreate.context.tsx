@@ -48,7 +48,7 @@ export function PatternCreateContextProvider({ children, lineId, routeId }: Prop
 	// C. Handle requests
 
 	const { action: createRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Pattern>({ body: CreatePatternSchema.parse(form.getValues()), method: 'POST', url: API_ROUTES.offer.PATTERNS_CREATE }),
+		fetchFn: async () => await fetchApiData<Pattern>({ body: CreatePatternSchema.parse(form.getValues()), method: 'POST', url: API_REGISTRY.offer.PATTERNS_CREATE }),
 		onSuccess: ({ data }) => {
 			form.reset();
 			unblock();

@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type ValidationListFilters, type ValidationListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type ApiResponse, ProcessingStatus, type UnixMilliseconds, ValidityStatus } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData, useSearch } from '@tmlmobilidade/ui';
@@ -48,7 +48,7 @@ export function useValidationsListData(): UseValidationsListDataReturnType {
 	//
 	// C. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<ValidationListItem[]>>([API_ROUTES.operation.GTFS_VALIDATIONS_LIST, query], {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<ValidationListItem[]>>([API_REGISTRY.operation.GTFS_VALIDATIONS_LIST, query], {
 		fetcher: async ([url, query]) => await fetchApiData<ValidationListItem[]>({ body: query, method: 'POST', url }),
 		refreshInterval: 30_000, // 30 seconds
 	});

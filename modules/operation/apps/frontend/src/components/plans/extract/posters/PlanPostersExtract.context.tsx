@@ -2,7 +2,7 @@
 
 import { usePlansAgenciesData } from '@/components/plans/shared/use-plans-agencies-data';
 import { usePlansExtractListData } from '@/components/plans/shared/use-plans-extract-list-data';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PlansListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type Extraction, type OperationPostersV1ExtractionCreate, type OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
@@ -190,7 +190,7 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 			const extraction = await fetchApiData<Extraction[], OperationPostersV1ExtractionCreate>({
 				body: extractionDto,
 				method: 'POST',
-				url: API_ROUTES.core.EXTRACTIONS_CREATE,
+				url: API_REGISTRY.core.EXTRACTIONS_CREATE,
 			});
 			if (extraction.error || !extraction.data) {
 				throw new Error(extraction.error ?? 'Erro ao iniciar a exportação dos PDFs');

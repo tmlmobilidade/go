@@ -83,7 +83,7 @@ export function ChangePasswordForm() {
 		fetchFn: async () => await fetchApiData<Session, AuthChangePasswordRequest>({
 			body: { password: passwordValue, token: tokenValue },
 			method: 'POST',
-			url: API_ROUTES.core.AUTH_CHANGE_PASSWORD,
+			url: API_REGISTRY.core.AUTH_CHANGE_PASSWORD,
 		}),
 		onError: ({ message }) => {
 			useToast.error({

@@ -45,7 +45,7 @@ export function OrganizationsCreateFormContextProvider({ children }: PropsWithCh
 	// C. Handle actions
 
 	const { action: handleCreate, isLoading: isCreating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Organization>({ body: form.getValues(), method: 'POST', url: API_ROUTES.core.ORGANIZATIONS_CREATE }),
+		fetchFn: async () => await fetchApiData<Organization>({ body: form.getValues(), method: 'POST', url: API_REGISTRY.core.ORGANIZATIONS_CREATE }),
 		onSuccess: ({ data }) => {
 			closeOrganizationsCreateModal();
 			form.reset();

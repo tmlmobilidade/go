@@ -46,7 +46,7 @@ export function LineCreateContextProvider({ children }: PropsWithChildren) {
 	// C. Handle requests
 
 	const { action: createRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<PopulatedLine>({ body: CreateLineSchema.parse(form.getValues()), method: 'POST', url: API_ROUTES.offer.LINES_CREATE }),
+		fetchFn: async () => await fetchApiData<PopulatedLine>({ body: CreateLineSchema.parse(form.getValues()), method: 'POST', url: API_REGISTRY.offer.LINES_CREATE }),
 		onSuccess: ({ data }) => {
 			form.reset();
 			unblock();

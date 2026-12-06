@@ -161,7 +161,7 @@ export const PatternDetailContextProvider = ({ children }: PropsWithChildren) =>
 		fetchFn: async (message: string) => await fetchApiData<Pattern>({
 			body: { message },
 			method: 'POST',
-			url: API_ROUTES.offer.PATTERNS_DETAIL_COMMENT(patternId),
+			url: API_REGISTRY.offer.PATTERNS_DETAIL_COMMENT(patternId),
 		}),
 		onSuccess: () => {
 			void patternMutate();
@@ -176,13 +176,13 @@ export const PatternDetailContextProvider = ({ children }: PropsWithChildren) =>
 	// Used to fetch stops when we revert a path change from the history
 	const enrichPath = useCallback(async (path: Path[]): Promise<PatternsDetailPathItem[]> => {
 		const stopIds = [...new Set(path.map(item => item.stop_id))];
-		const results = await Promise.all(stopIds.map(id => fetchApiData<Stop>({ url: API_ROUTES.offer.PATTERNS_STOPS_DETAIL(id) })));
+		const results = await Promise.all(stopIds.map(id => fetchApiData<Stop>({ url: API_REGISTRY.offer.PATTERNS_STOPS_DETAIL(id) })));
 		const stops = new Map(results.flatMap(result => result.data ? [[result.data._id, result.data] as const] : []));
 		return path.map(item => ({ ...item, stop: stops.get(item.stop_id) ?? null }));
 	}, []);
 
 	const { action: saveRequest, isLoading: isSaving } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Pattern>({ body: UpdatePatternSchema.parse(form.getValues()), method: 'PUT', url: API_ROUTES.offer.PATTERNS_DETAIL(patternId) }),
+		fetchFn: async () => await fetchApiData<Pattern>({ body: UpdatePatternSchema.parse(form.getValues()), method: 'PUT', url: API_REGISTRY.offer.PATTERNS_DETAIL(patternId) }),
 		onSuccess: () => {
 			form.reset(form.getValues());
 			void patternMutate();
@@ -191,7 +191,7 @@ export const PatternDetailContextProvider = ({ children }: PropsWithChildren) =>
 	});
 
 	const { action: deleteRequest, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Pattern>({ method: 'DELETE', url: API_ROUTES.offer.PATTERNS_DETAIL(patternId) }),
+		fetchFn: async () => await fetchApiData<Pattern>({ method: 'DELETE', url: API_REGISTRY.offer.PATTERNS_DETAIL(patternId) }),
 		onSuccess: () => {
 			unblock();
 			form.reset(form.getValues());
@@ -201,7 +201,7 @@ export const PatternDetailContextProvider = ({ children }: PropsWithChildren) =>
 	});
 
 	const { action: lockRequest, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Pattern>({ url: API_ROUTES.offer.PATTERNS_DETAIL_LOCK(patternId) }),
+		fetchFn: async () => await fetchApiData<Pattern>({ url: API_REGISTRY.offer.PATTERNS_DETAIL_LOCK(patternId) }),
 		onSuccess: () => {
 			form.reset(form.getValues());
 			void patternMutate();

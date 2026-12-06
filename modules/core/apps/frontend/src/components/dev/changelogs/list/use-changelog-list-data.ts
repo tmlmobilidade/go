@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type ChangelogListItem } from '@tmlmobilidade/go-core-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -29,7 +29,7 @@ export function useChangelogListData(): UseChangelogListDataReturnType {
 	// A. Fetch data
 
 	const { search, status } = useListFilters();
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<ChangelogListItem[]>, Error>(API_ROUTES.core.CHANGELOGS_LIST, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<ChangelogListItem[]>, Error>(API_REGISTRY.core.CHANGELOGS_LIST, {
 		fetcher: (url: string) => fetchApiData<ChangelogListItem[]>({ url }),
 		refreshInterval: 30000,
 	});

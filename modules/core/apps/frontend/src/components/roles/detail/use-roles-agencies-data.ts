@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type RolesAgencyItem } from '@tmlmobilidade/go-core-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData, SelectDataItem, toAgencySelectItem } from '@tmlmobilidade/ui';
@@ -26,7 +26,7 @@ export function useRolesAgenciesData(): UseRolesAgenciesDataReturnType {
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<RolesAgencyItem[]>>(API_ROUTES.core.ROLES_LIST_AGENCIES, {
+	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<RolesAgencyItem[]>>(API_REGISTRY.core.ROLES_LIST_AGENCIES, {
 		fetcher: async (url: string) => await fetchApiData<RolesAgencyItem[]>({ url }),
 		refreshInterval: 10_000, // 10 seconds
 	});

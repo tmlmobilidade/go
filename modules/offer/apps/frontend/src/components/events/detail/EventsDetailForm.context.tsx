@@ -54,7 +54,7 @@ export function EventsDetailFormContextProvider({ children }: PropsWithChildren)
 	// C. Handle actions
 
 	const { action: handleUpdateRequest, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async (data: UpdateEventDto) => await fetchApiData<Event>({ body: UpdateEventSchema.parse(data), method: 'PUT', url: API_ROUTES.offer.EVENTS_DETAIL(eventId) }),
+		fetchFn: async (data: UpdateEventDto) => await fetchApiData<Event>({ body: UpdateEventSchema.parse(data), method: 'PUT', url: API_REGISTRY.offer.EVENTS_DETAIL(eventId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response);
@@ -62,7 +62,7 @@ export function EventsDetailFormContextProvider({ children }: PropsWithChildren)
 		},
 	});
 	const { action: handleLockRequest, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Event>({ url: API_ROUTES.offer.EVENTS_DETAIL_LOCK(eventId) }),
+		fetchFn: async () => await fetchApiData<Event>({ url: API_REGISTRY.offer.EVENTS_DETAIL_LOCK(eventId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response);
@@ -70,7 +70,7 @@ export function EventsDetailFormContextProvider({ children }: PropsWithChildren)
 		},
 	});
 	const { action: handleDeleteRequest, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.offer.EVENTS_DETAIL(eventId) }),
+		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.offer.EVENTS_DETAIL(eventId) }),
 		onSuccess: () => {
 			form.reset();
 			unblock();

@@ -54,7 +54,7 @@ export function TypologiesDetailFormContextProvider({ children }: PropsWithChild
 	// C. Handle actions
 
 	const { action: handleUpdateRequest, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async (data: UpdateTypologyDto) => await fetchApiData<Typology>({ body: UpdateTypologySchema.parse(data), method: 'PUT', url: API_ROUTES.offer.TYPOLOGIES_DETAIL(typologyId) }),
+		fetchFn: async (data: UpdateTypologyDto) => await fetchApiData<Typology>({ body: UpdateTypologySchema.parse(data), method: 'PUT', url: API_REGISTRY.offer.TYPOLOGIES_DETAIL(typologyId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response, { revalidate: false });
@@ -62,7 +62,7 @@ export function TypologiesDetailFormContextProvider({ children }: PropsWithChild
 		},
 	});
 	const { action: handleLockRequest, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Typology>({ url: API_ROUTES.offer.TYPOLOGIES_DETAIL_LOCK(typologyId) }),
+		fetchFn: async () => await fetchApiData<Typology>({ url: API_REGISTRY.offer.TYPOLOGIES_DETAIL_LOCK(typologyId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response, { revalidate: false });
@@ -70,7 +70,7 @@ export function TypologiesDetailFormContextProvider({ children }: PropsWithChild
 		},
 	});
 	const { action: handleDeleteRequest, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.offer.TYPOLOGIES_DETAIL(typologyId) }),
+		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.offer.TYPOLOGIES_DETAIL(typologyId) }),
 		onSuccess: () => {
 			form.reset();
 			unblock();

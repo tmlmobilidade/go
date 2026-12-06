@@ -55,7 +55,7 @@ export function ChangelogCreateFormContextProvider({ children }: PropsWithChildr
 			fetchApiData<Changelog>({
 				body: CreateChangelogSchema.parse(form.getValues()),
 				method: 'POST',
-				url: API_ROUTES.core.CHANGELOGS_LIST,
+				url: API_REGISTRY.core.CHANGELOGS_LIST,
 			}),
 		onSuccess: (response) => {
 			if (!response.data) return;

@@ -46,7 +46,7 @@ export function RouteCreateContextProvider({ children, lineId }: PropsWithChildr
 	// C. Handle requests
 
 	const { action: createRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Route>({ body: CreateRouteSchema.parse(form.getValues()), method: 'POST', url: API_ROUTES.offer.ROUTES_CREATE }),
+		fetchFn: async () => await fetchApiData<Route>({ body: CreateRouteSchema.parse(form.getValues()), method: 'POST', url: API_REGISTRY.offer.ROUTES_CREATE }),
 		onSuccess: ({ data }) => {
 			form.reset();
 			unblock();

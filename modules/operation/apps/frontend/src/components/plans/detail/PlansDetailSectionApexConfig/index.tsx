@@ -1,7 +1,7 @@
 'use client';
 
 import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { Button, Collapsible, fetchApiData, FileItem, FileUpload, HasPermission, NoDataLabel, Section, useHandleAction, useMeContext } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
@@ -42,11 +42,11 @@ export function PlansDetailSectionApexConfig() {
 	// C. Handle actions
 
 	const handleDownload = async () => {
-		window.open(API_ROUTES.operation.PLANS_DETAIL_APEX_CONFIG_DOWNLOAD(planDetailContext.data.id), '_blank');
+		window.open(API_REGISTRY.operation.PLANS_DETAIL_APEX_CONFIG_DOWNLOAD(planDetailContext.data.id), '_blank');
 	};
 
 	const { action: handleSendApexNotification, isLoading: isSendingApexNotification } = useHandleAction({
-		fetchFn: async () => await fetchApiData<unknown>({ url: API_ROUTES.operation.PLANS_DETAIL_APEX_CONFIG_SEND_NOTIFICATION(planDetailContext.data.id) }),
+		fetchFn: async () => await fetchApiData<unknown>({ url: API_REGISTRY.operation.PLANS_DETAIL_APEX_CONFIG_SEND_NOTIFICATION(planDetailContext.data.id) }),
 		onSuccess: () => {},
 	});
 

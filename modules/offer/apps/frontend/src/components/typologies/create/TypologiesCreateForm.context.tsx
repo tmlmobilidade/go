@@ -55,7 +55,7 @@ export function TypologiesCreateFormContextProvider({ children }: PropsWithChild
 	// C. Handle actions
 
 	const { action: handleCreateRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async (data: CreateTypologyDto) => await fetchApiData<Typology>({ body: data, method: 'POST', url: API_ROUTES.offer.TYPOLOGIES_CREATE }),
+		fetchFn: async (data: CreateTypologyDto) => await fetchApiData<Typology>({ body: data, method: 'POST', url: API_REGISTRY.offer.TYPOLOGIES_CREATE }),
 		onSuccess: (response) => {
 			form.reset();
 			unblock();

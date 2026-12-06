@@ -269,8 +269,8 @@ router.push(PAGE_REGISTRY.operation.ALERTS_LIST);
 router.push(PAGE_REGISTRY.operation.ALERTS_DETAIL(alertId));
 
 // SWR data fetching
-useSWR(API_ROUTES.operation.ALERTS_DETAIL(alertId));
+useSWR(API_REGISTRY.operation.ALERTS_DETAIL(alertId));
 
 // Mutations
-fetchData(API_ROUTES.operation.ALERTS_DETAIL(alertId), 'PUT', body);
+fetchData(API_REGISTRY.operation.ALERTS_DETAIL(alertId), 'PUT', body);
 ```

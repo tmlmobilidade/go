@@ -57,7 +57,7 @@ export function HolidaysCreateFormContextProvider({ children }: PropsWithChildre
 	// C. Handle actions
 
 	const { action: handleCreateRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async (data: CreateHolidayDto) => await fetchApiData<Holiday>({ body: data, method: 'POST', url: API_ROUTES.dates.HOLIDAYS_CREATE }),
+		fetchFn: async (data: CreateHolidayDto) => await fetchApiData<Holiday>({ body: data, method: 'POST', url: API_REGISTRY.dates.HOLIDAYS_CREATE }),
 		onSuccess: (response) => {
 			form.reset();
 			unblock();

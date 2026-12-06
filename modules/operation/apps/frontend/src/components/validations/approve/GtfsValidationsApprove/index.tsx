@@ -28,7 +28,7 @@ export function GtfsValidationsApprove() {
 	// B. Handle actions
 
 	const { action: handleApproveGtfsValidation, isLoading: isLoadingGtfsValidationApprove } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Plan>({ method: 'GET', url: API_ROUTES.operation.GTFS_VALIDATIONS_DETAIL_APPROVE(gtfsValidationData._id) }),
+		fetchFn: async () => await fetchApiData<Plan>({ method: 'GET', url: API_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL_APPROVE(gtfsValidationData._id) }),
 		onSuccess: ({ data }) => {
 			if (!data?._id) return;
 			closeGtfsValidationsApproveModal();

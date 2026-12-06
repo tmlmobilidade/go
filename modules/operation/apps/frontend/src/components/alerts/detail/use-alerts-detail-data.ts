@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Alert } from '@tmlmobilidade/go-types-operation';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -33,7 +33,7 @@ export function useAlertsDetailData(): UseAlertsDetailDataReturnType {
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Alert>>(alertId && API_ROUTES.operation.ALERTS_DETAIL_DETAIL(alertId), {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Alert>>(alertId && API_REGISTRY.operation.ALERTS_DETAIL_DETAIL(alertId), {
 		fetcher: async (url: string) => await fetchApiData<Alert>({ url }),
 		refreshInterval: 30_000, // 30 seconds
 	});

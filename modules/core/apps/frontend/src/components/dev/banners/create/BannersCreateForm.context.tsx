@@ -65,7 +65,7 @@ export function BannersCreateFormContextProvider({ children }: PropsWithChildren
 			fetchApiData<Banner>({
 				body: CreateBannerSchema.parse(form.getValues()),
 				method: 'POST',
-				url: API_ROUTES.core.BANNERS_LIST,
+				url: API_REGISTRY.core.BANNERS_LIST,
 			}),
 		onSuccess: (response) => {
 			if (!response.data) return;

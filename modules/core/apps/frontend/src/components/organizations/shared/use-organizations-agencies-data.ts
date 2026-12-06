@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type AgenciesListItem } from '@tmlmobilidade/go-core-pckg-types';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData, type SelectDataItem } from '@tmlmobilidade/ui';
@@ -18,7 +18,7 @@ export function useOrganizationsAgenciesData() {
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<AgenciesListItem[]>>(API_ROUTES.core.AGENCIES_LIST, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<AgenciesListItem[]>>(API_REGISTRY.core.AGENCIES_LIST, {
 		fetcher: async (url: string) => await fetchApiData<AgenciesListItem[]>({ url }),
 		refreshInterval: 10_000,
 	});

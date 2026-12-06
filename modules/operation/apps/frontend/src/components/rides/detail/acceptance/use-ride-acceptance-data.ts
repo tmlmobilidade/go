@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type RideAcceptance } from '@tmlmobilidade/go-types-operation';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -33,7 +33,7 @@ export function useRideAcceptanceData(): UseRideAcceptanceDataReturnType {
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<RideAcceptance>>(rideId && API_ROUTES.operation.RIDE_ACCEPTANCES_DETAIL(rideId), {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<RideAcceptance>>(rideId && API_REGISTRY.operation.RIDE_ACCEPTANCES_DETAIL(rideId), {
 		fetcher: async (url: string) => await fetchApiData<RideAcceptance>({ url }),
 		refreshInterval: 10_000, // 10 seconds
 	});

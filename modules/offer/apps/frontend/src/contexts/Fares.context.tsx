@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Fare } from '@tmlmobilidade/go-types-offer';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -35,7 +35,7 @@ export const FaresContextProvider = ({ agencyId, children }: PropsWithChildren<{
 	//
 	// A. Fetch data
 
-	const { data: faresData } = useSWR<ApiResponse<Fare[]>>(API_ROUTES.offer.FARES_LIST, {
+	const { data: faresData } = useSWR<ApiResponse<Fare[]>>(API_REGISTRY.offer.FARES_LIST, {
 		fetcher: async url => await fetchApiData<Fare[]>({ url }),
 	});
 

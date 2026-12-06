@@ -73,7 +73,7 @@ export function ChangelogDetailFormContextProvider({ children }: PropsWithChildr
 			fetchApiData<Changelog>({
 				body: UpdateChangelogSchema.parse(form.getValues()),
 				method: 'PUT',
-				url: API_ROUTES.core.CHANGELOGS_DETAIL(id),
+				url: API_REGISTRY.core.CHANGELOGS_DETAIL(id),
 			}),
 		onSuccess: (response) => {
 			form.reset(response.data);
@@ -86,7 +86,7 @@ export function ChangelogDetailFormContextProvider({ children }: PropsWithChildr
 			fetchApiData<Changelog>({
 				body: { publish_status: ({ archive: 'archived', publish: 'published', unpublish: 'draft' } as const)[action] },
 				method: 'PUT',
-				url: API_ROUTES.core.CHANGELOGS_DETAIL(id),
+				url: API_REGISTRY.core.CHANGELOGS_DETAIL(id),
 			}),
 		onSuccess: (response) => {
 			form.reset(response.data);
@@ -96,7 +96,7 @@ export function ChangelogDetailFormContextProvider({ children }: PropsWithChildr
 	});
 
 	const { action: handleDelete, isLoading: isDeleting } = useHandleAction({
-		fetchFn: () => fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.core.CHANGELOGS_DETAIL(id) }),
+		fetchFn: () => fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.core.CHANGELOGS_DETAIL(id) }),
 		onSuccess: () => {
 			form.reset();
 			unblock();

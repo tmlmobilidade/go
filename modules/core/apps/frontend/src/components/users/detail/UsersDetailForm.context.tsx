@@ -52,7 +52,7 @@ export function UsersDetailFormContextProvider({ children }: PropsWithChildren) 
 	// D. Handle actions
 
 	const { action: handleUpdate, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<UsersUpdateItemResponse>({ body: form.getValues(), method: 'PUT', url: API_ROUTES.core.USERS_UPDATE(userId) }),
+		fetchFn: async () => await fetchApiData<UsersUpdateItemResponse>({ body: form.getValues(), method: 'PUT', url: API_REGISTRY.core.USERS_UPDATE(userId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			usersDetailMutate(response);
@@ -61,7 +61,7 @@ export function UsersDetailFormContextProvider({ children }: PropsWithChildren) 
 	});
 
 	const { action: handleDelete, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.core.USERS_DELETE(userId) }),
+		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.core.USERS_DELETE(userId) }),
 		onSuccess: () => {
 			usersListMutate();
 			router.push(keepUrlParams(PAGE_REGISTRY.core.USERS_LIST));
@@ -69,7 +69,7 @@ export function UsersDetailFormContextProvider({ children }: PropsWithChildren) 
 	});
 
 	const { action: handleLock, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<undefined>({ method: 'PUT', url: API_ROUTES.core.USERS_LOCK(userId) }),
+		fetchFn: async () => await fetchApiData<undefined>({ method: 'PUT', url: API_REGISTRY.core.USERS_LOCK(userId) }),
 		onSuccess: () => {
 			usersListMutate();
 		},

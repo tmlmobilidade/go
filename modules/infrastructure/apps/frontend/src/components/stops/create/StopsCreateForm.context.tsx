@@ -75,7 +75,7 @@ export function StopsCreateFormContextProvider({ children }: PropsWithChildren) 
 	const { action: handleCreate, isLoading: isCreating } = useHandleAction({
 		fetchFn: async () => {
 			if (!agenciesValid) throw new Error(t('stops:create.StopsCreateFormContextProvider.fields.agency_ids.required'));
-			return await fetchApiData<Stop>({ body: form.getValues(), method: 'POST', url: API_ROUTES.infrastructure.STOPS_CREATE });
+			return await fetchApiData<Stop>({ body: form.getValues(), method: 'POST', url: API_REGISTRY.infrastructure.STOPS_CREATE });
 		},
 		onSuccess: (response) => {
 			form.reset();

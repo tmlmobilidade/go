@@ -61,7 +61,7 @@ export function AnnotationsCreateFormContextProvider({ children }: PropsWithChil
 	// C. Handle actions
 
 	const { action: handleCreateRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async (data: CreateAnnotationDto) => await fetchApiData<Annotation>({ body: data, method: 'POST', url: API_ROUTES.dates.ANNOTATIONS_CREATE }),
+		fetchFn: async (data: CreateAnnotationDto) => await fetchApiData<Annotation>({ body: data, method: 'POST', url: API_REGISTRY.dates.ANNOTATIONS_CREATE }),
 		onSuccess: (response) => {
 			form.reset();
 			unblock();

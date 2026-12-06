@@ -31,7 +31,7 @@ export function useAlertsCreatePublish(): UseAlertsCreatePublishReturnType {
 	// B. Handle actions
 
 	const { action, isLoading } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Alert>({ body: form.getValues(), method: 'POST', url: API_ROUTES.operation.ALERTS_CREATE }),
+		fetchFn: async () => await fetchApiData<Alert>({ body: form.getValues(), method: 'POST', url: API_REGISTRY.operation.ALERTS_CREATE }),
 		onSuccess: ({ data }) => {
 			form.reset();
 			unblock();

@@ -51,7 +51,7 @@ export function VehiclesDetailFormContextProvider({ children }: PropsWithChildre
 	// C. Handle actions
 
 	const { action: handleUpdate, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Vehicle>({ body: form.getValues(), method: 'PUT', url: API_ROUTES.operation.VEHICLES_DETAIL(vehicleId) }),
+		fetchFn: async () => await fetchApiData<Vehicle>({ body: form.getValues(), method: 'PUT', url: API_REGISTRY.operation.VEHICLES_DETAIL(vehicleId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			vehiclesDetailMutate(response);
@@ -60,7 +60,7 @@ export function VehiclesDetailFormContextProvider({ children }: PropsWithChildre
 	});
 
 	const { action: handleDelete, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Vehicle>({ method: 'DELETE', url: API_ROUTES.operation.VEHICLES_DETAIL(vehicleId) }),
+		fetchFn: async () => await fetchApiData<Vehicle>({ method: 'DELETE', url: API_REGISTRY.operation.VEHICLES_DETAIL(vehicleId) }),
 		onSuccess: () => {
 			vehiclesListMutate();
 			router.push(keepUrlParams(PAGE_REGISTRY.operation.VEHICLES_LIST));
@@ -68,7 +68,7 @@ export function VehiclesDetailFormContextProvider({ children }: PropsWithChildre
 	});
 
 	const { action: handleLock, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Vehicle>({ method: 'GET', url: API_ROUTES.operation.VEHICLES_DETAIL_LOCK(vehicleId) }),
+		fetchFn: async () => await fetchApiData<Vehicle>({ method: 'GET', url: API_REGISTRY.operation.VEHICLES_DETAIL_LOCK(vehicleId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			vehiclesDetailMutate(response);

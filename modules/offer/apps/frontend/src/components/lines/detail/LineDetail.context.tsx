@@ -63,7 +63,7 @@ export function LineDetailContextProvider({ children, lineId }: PropsWithChildre
 	// C. Handle requests
 
 	const { action: updateRequest, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<PopulatedLine>({ body: UpdateLineSchema.parse(form.getValues()), method: 'PUT', url: API_ROUTES.offer.LINES_DETAIL(lineId) }),
+		fetchFn: async () => await fetchApiData<PopulatedLine>({ body: UpdateLineSchema.parse(form.getValues()), method: 'PUT', url: API_REGISTRY.offer.LINES_DETAIL(lineId) }),
 		onSuccess: (response) => {
 			form.reset(UpdateLineSchema.parse(response.data));
 			mutate(response);
@@ -72,7 +72,7 @@ export function LineDetailContextProvider({ children, lineId }: PropsWithChildre
 	});
 
 	const { action: deleteRequest, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.offer.LINES_DETAIL(lineId) }),
+		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.offer.LINES_DETAIL(lineId) }),
 		onSuccess: () => {
 			form.reset();
 			unblock();
@@ -82,7 +82,7 @@ export function LineDetailContextProvider({ children, lineId }: PropsWithChildre
 	});
 
 	const { action: lockRequest, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<PopulatedLine>({ url: API_ROUTES.offer.LINES_DETAIL_LOCK(lineId) }),
+		fetchFn: async () => await fetchApiData<PopulatedLine>({ url: API_REGISTRY.offer.LINES_DETAIL_LOCK(lineId) }),
 		onSuccess: (response) => {
 			mutate(response);
 			listMutate();

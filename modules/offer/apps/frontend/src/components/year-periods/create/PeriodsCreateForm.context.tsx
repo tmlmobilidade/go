@@ -59,7 +59,7 @@ export function PeriodsCreateFormContextProvider({ children }: PropsWithChildren
 	// C. Handle actions
 
 	const { action: handleCreateRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async (data: CreateYearPeriodDto) => await fetchApiData<YearPeriod>({ body: data, method: 'POST', url: API_ROUTES.offer.YEAR_PERIODS_CREATE }),
+		fetchFn: async (data: CreateYearPeriodDto) => await fetchApiData<YearPeriod>({ body: data, method: 'POST', url: API_REGISTRY.offer.YEAR_PERIODS_CREATE }),
 		onSuccess: (response) => {
 			form.reset();
 			unblock();

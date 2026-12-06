@@ -66,7 +66,7 @@ Every hook declares a `Use<Name>ReturnType` interface and returns a `useMemo` ob
 
 ## Sources of truth
 
-- **URLs**: `PAGE_REGISTRY.<module>.X_LIST` / `X_DETAIL(id)` and `API_ROUTES.<module>.X_*` from `@tmlmobilidade/consts`. The file is generated: after adding a `page.tsx` or an API `routes.ts`, run `npm run repo:registries` at the repo root and the key appears (see the `go-architecture` skill).
+- **URLs**: `PAGE_REGISTRY.<module>.X_LIST` / `X_DETAIL(id)` and `API_REGISTRY.<module>.X_*` from `@tmlmobilidade/consts`. The file is generated: after adding a `page.tsx` or an API `routes.ts`, run `npm run repo:registries` at the repo root and the key appears (see the `go-architecture` skill).
 - **Entity, DTO, schema**: `@tmlmobilidade/go-types-<module>` (`Agency`, `UpdateAgencyDto`, `UpdateAgencySchema`, `CreateAgencySchema`).
 - **List item types**: `@tmlmobilidade/go-<module>-pckg-types` (`AgenciesListItem`, `UsersOrganizationItem`), defined in `modules/<module>/packages/types/src/<feature>/`.
 - **UI**: everything from `@tmlmobilidade/ui`. Icons from `@tabler/icons-react`.
@@ -89,7 +89,7 @@ export function useAgenciesDetailData(): UseAgenciesDetailDataReturnType {
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Agency>>(API_ROUTES.core.AGENCIES_DETAIL(agencyId), {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Agency>>(API_REGISTRY.core.AGENCIES_DETAIL(agencyId), {
 		fetcher: async (url: string) => await fetchApiData<Agency>({ url }),
 		refreshInterval: 10_000, // 10 seconds
 	});

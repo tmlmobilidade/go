@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PatternsDetail } from '@tmlmobilidade/go-offer-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -21,7 +21,7 @@ interface UsePatternsDetailDataReturnType {
 /* * */
 
 export function usePatternsDetailData(patternId: string): UsePatternsDetailDataReturnType {
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<PatternsDetail>>(patternId ? API_ROUTES.offer.PATTERNS_DETAIL(patternId) : null, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<PatternsDetail>>(patternId ? API_REGISTRY.offer.PATTERNS_DETAIL(patternId) : null, {
 		fetcher: async (url: string) => await fetchApiData<PatternsDetail>({ url }),
 		refreshInterval: 10_000,
 	});

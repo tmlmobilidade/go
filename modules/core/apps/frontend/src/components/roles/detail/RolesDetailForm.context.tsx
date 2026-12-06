@@ -53,7 +53,7 @@ export function RolesDetailFormContextProvider({ children }: PropsWithChildren) 
 
 	const { action: handleUpdate, isLoading: isUpdating } = useHandleAction({
 		fetchFn: async () => {
-			return await fetchApiData<Role>({ body: form.getValues(), method: 'PUT', url: API_ROUTES.core.ROLES_UPDATE(roleId) });
+			return await fetchApiData<Role>({ body: form.getValues(), method: 'PUT', url: API_REGISTRY.core.ROLES_UPDATE(roleId) });
 		},
 		onSuccess: (response) => {
 			form.reset(response.data);
@@ -63,7 +63,7 @@ export function RolesDetailFormContextProvider({ children }: PropsWithChildren) 
 	});
 
 	const { action: handleDelete, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Role>({ method: 'DELETE', url: API_ROUTES.core.ROLES_DELETE(roleId) }),
+		fetchFn: async () => await fetchApiData<Role>({ method: 'DELETE', url: API_REGISTRY.core.ROLES_DELETE(roleId) }),
 		onSuccess: () => {
 			rolesListMutate();
 			router.push(keepUrlParams(PAGE_REGISTRY.core.ROLES_LIST));
@@ -71,7 +71,7 @@ export function RolesDetailFormContextProvider({ children }: PropsWithChildren) 
 	});
 
 	const { action: handleLock, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Role>({ method: 'PUT', url: API_ROUTES.core.ROLES_DETAIL(roleId) }),
+		fetchFn: async () => await fetchApiData<Role>({ method: 'PUT', url: API_REGISTRY.core.ROLES_DETAIL(roleId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			rolesDetailMutate(response);

@@ -29,7 +29,7 @@ export function SendPasswordResetEmailForm() {
 		fetchFn: async () => await fetchApiData<Session, AuthSendPasswordResetEmailRequest>({
 			body: { email: emailValue },
 			method: 'POST',
-			url: API_ROUTES.core.AUTH_SEND_PASSWORD_RESET_EMAIL,
+			url: API_REGISTRY.core.AUTH_SEND_PASSWORD_RESET_EMAIL,
 		}),
 		onError: ({ message }) => {
 			useToast.error({

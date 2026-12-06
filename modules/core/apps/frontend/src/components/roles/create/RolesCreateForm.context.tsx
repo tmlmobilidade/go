@@ -45,7 +45,7 @@ export function RolesCreateFormContextProvider({ children }: PropsWithChildren) 
 	// C. Handle actions
 
 	const { action: handleCreate, isLoading: isCreating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Role>({ body: form.getValues(), method: 'POST', url: API_ROUTES.core.ROLES_CREATE }),
+		fetchFn: async () => await fetchApiData<Role>({ body: form.getValues(), method: 'POST', url: API_REGISTRY.core.ROLES_CREATE }),
 		onSuccess: ({ data }) => {
 			closeRolesCreateModal();
 			form.reset();

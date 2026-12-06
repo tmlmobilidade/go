@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type AgencyReference } from '@tmlmobilidade/go-types-core';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { useMemo } from 'react';
@@ -32,7 +32,7 @@ export function useAgenciesData({ enabled = true }: { enabled?: boolean } = {}):
 	//
 	// A. Fetch basic agency references from Core
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<AgencyReference[]>>(enabled ? API_ROUTES.core.AGENCIES_LOOKUP : null, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<AgencyReference[]>>(enabled ? API_REGISTRY.core.AGENCIES_LOOKUP : null, {
 		fetcher: async (url: string) => await fetchApiData<AgencyReference[]>({ url }),
 		shouldRetryOnError: false,
 	});

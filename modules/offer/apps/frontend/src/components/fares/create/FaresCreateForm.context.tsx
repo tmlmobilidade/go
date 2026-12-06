@@ -55,7 +55,7 @@ export function FaresCreateFormContextProvider({ children }: PropsWithChildren) 
 	// C. Handle actions
 
 	const { action: handleCreateRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async (data: CreateFareDto) => await fetchApiData<Fare>({ body: data, method: 'POST', url: API_ROUTES.offer.FARES_CREATE }),
+		fetchFn: async (data: CreateFareDto) => await fetchApiData<Fare>({ body: data, method: 'POST', url: API_REGISTRY.offer.FARES_CREATE }),
 		onSuccess: (response) => {
 			form.reset();
 			unblock();

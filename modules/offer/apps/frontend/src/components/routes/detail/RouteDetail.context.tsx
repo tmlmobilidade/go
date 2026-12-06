@@ -62,7 +62,7 @@ export function RouteDetailContextProvider({ children, lineId, routeId }: PropsW
 	// C. Handle requests
 
 	const { action: updateRequest, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<RoutesDetail>({ body: UpdateRouteSchema.parse(form.getValues()), method: 'PUT', url: API_ROUTES.offer.ROUTES_DETAIL(routeId) }),
+		fetchFn: async () => await fetchApiData<RoutesDetail>({ body: UpdateRouteSchema.parse(form.getValues()), method: 'PUT', url: API_REGISTRY.offer.ROUTES_DETAIL(routeId) }),
 		onSuccess: (response) => {
 			form.reset(UpdateRouteSchema.parse(response.data));
 			mutate(response);
@@ -72,7 +72,7 @@ export function RouteDetailContextProvider({ children, lineId, routeId }: PropsW
 	});
 
 	const { action: deleteRequest, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.offer.ROUTES_DETAIL(routeId) }),
+		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.offer.ROUTES_DETAIL(routeId) }),
 		onSuccess: () => {
 			form.reset();
 			unblock();
@@ -83,7 +83,7 @@ export function RouteDetailContextProvider({ children, lineId, routeId }: PropsW
 	});
 
 	const { action: lockRequest, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<RoutesDetail>({ url: API_ROUTES.offer.ROUTES_DETAIL_LOCK(routeId) }),
+		fetchFn: async () => await fetchApiData<RoutesDetail>({ url: API_REGISTRY.offer.ROUTES_DETAIL_LOCK(routeId) }),
 		onSuccess: (response) => {
 			mutate(response);
 			listMutate();

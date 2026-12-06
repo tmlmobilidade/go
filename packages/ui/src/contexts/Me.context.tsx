@@ -101,7 +101,7 @@ export const MeContextProvider = ({ children }: PropsWithChildren) => {
 		setIsLoggingOut(true);
 		try {
 			// Call the logout endpoint
-			await fetch(API_ROUTES.core.AUTH_LOGOUT, { credentials: 'include' });
+			await fetch(API_REGISTRY.core.AUTH_LOGOUT, { credentials: 'include' });
 			// Clear the SWR cache without revalidating — the session is already gone,
 			// so a revalidate would 401 and surface ErrorDisplay before redirect.
 			meMutate();
@@ -124,7 +124,7 @@ export const MeContextProvider = ({ children }: PropsWithChildren) => {
 		const updatedScope = { ...currentScope, [key]: value };
 		const updatedPreferences = { ...currentPreferences, [scope]: updatedScope };
 		// Call the update endpoint
-		await fetchApiData<MeUser>({ body: { preferences: updatedPreferences }, method: 'PUT', url: API_ROUTES.core.ME_UPDATE_PREFERENCES });
+		await fetchApiData<MeUser>({ body: { preferences: updatedPreferences }, method: 'PUT', url: API_REGISTRY.core.ME_UPDATE_PREFERENCES });
 	};
 
 	//

@@ -54,7 +54,7 @@ export function ZonesDetailFormContextProvider({ children }: PropsWithChildren) 
 	// C. Handle actions
 
 	const { action: handleUpdateRequest, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async (data: UpdateZoneDto) => await fetchApiData<Zone>({ body: UpdateZoneSchema.parse(data), method: 'PUT', url: API_ROUTES.offer.ZONES_DETAIL(zoneId) }),
+		fetchFn: async (data: UpdateZoneDto) => await fetchApiData<Zone>({ body: UpdateZoneSchema.parse(data), method: 'PUT', url: API_REGISTRY.offer.ZONES_DETAIL(zoneId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response, { revalidate: false });
@@ -62,7 +62,7 @@ export function ZonesDetailFormContextProvider({ children }: PropsWithChildren) 
 		},
 	});
 	const { action: handleLockRequest, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Zone>({ url: API_ROUTES.offer.ZONES_DETAIL_LOCK(zoneId) }),
+		fetchFn: async () => await fetchApiData<Zone>({ url: API_REGISTRY.offer.ZONES_DETAIL_LOCK(zoneId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response, { revalidate: false });
@@ -70,7 +70,7 @@ export function ZonesDetailFormContextProvider({ children }: PropsWithChildren) 
 		},
 	});
 	const { action: handleDeleteRequest, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.offer.ZONES_DETAIL(zoneId) }),
+		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.offer.ZONES_DETAIL(zoneId) }),
 		onSuccess: () => {
 			form.reset();
 			unblock();

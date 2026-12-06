@@ -45,7 +45,7 @@ export function UsersCreateFormContextProvider({ children }: PropsWithChildren) 
 	// C. Handle actions
 
 	const { action: handleCreate, isLoading: isCreating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<UsersCreateItemResponse>({ body: form.getValues(), method: 'POST', url: API_ROUTES.core.USERS_CREATE }),
+		fetchFn: async () => await fetchApiData<UsersCreateItemResponse>({ body: form.getValues(), method: 'POST', url: API_REGISTRY.core.USERS_CREATE }),
 		onSuccess: ({ data }) => {
 			closeUsersCreateModal();
 			form.reset();

@@ -79,7 +79,7 @@ export function RidesDetailHeader() {
 	};
 
 	const { action: handleUpdateProcessingStatus, isLoading: isUpdatingRideProcessingStatus } = useHandleAction<Ride, ProcessingStatus>({
-		fetchFn: async data => await fetchApiData<Ride, { processing_status: ProcessingStatus }>({ body: { processing_status: data }, method: 'PUT', url: API_ROUTES.operation.RIDES_DETAIL_PROCESSING_STATUS(rideId) }),
+		fetchFn: async data => await fetchApiData<Ride, { processing_status: ProcessingStatus }>({ body: { processing_status: data }, method: 'PUT', url: API_REGISTRY.operation.RIDES_DETAIL_PROCESSING_STATUS(rideId) }),
 		onSuccess: () => {
 			ridesDetailRideMutate();
 		},

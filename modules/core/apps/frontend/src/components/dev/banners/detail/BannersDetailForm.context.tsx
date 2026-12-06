@@ -83,7 +83,7 @@ export function BannersDetailFormContextProvider({ children }: PropsWithChildren
 			fetchApiData<Banner>({
 				body: UpdateBannerSchema.parse(form.getValues()),
 				method: 'PUT',
-				url: API_ROUTES.core.BANNERS_DETAIL(id),
+				url: API_REGISTRY.core.BANNERS_DETAIL(id),
 			}),
 		onSuccess: (response) => {
 			form.reset(response.data);
@@ -96,7 +96,7 @@ export function BannersDetailFormContextProvider({ children }: PropsWithChildren
 			fetchApiData<Banner>({
 				body: { publish_status: ({ archive: 'archived', publish: 'published', unpublish: 'draft' } as const)[action] },
 				method: 'PUT',
-				url: API_ROUTES.core.BANNERS_DETAIL(id),
+				url: API_REGISTRY.core.BANNERS_DETAIL(id),
 			}),
 		onSuccess: (response) => {
 			form.reset(response.data);
@@ -106,7 +106,7 @@ export function BannersDetailFormContextProvider({ children }: PropsWithChildren
 	});
 
 	const { action: handleDelete, isLoading: isDeleting } = useHandleAction({
-		fetchFn: () => fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.core.BANNERS_DETAIL(id) }),
+		fetchFn: () => fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.core.BANNERS_DETAIL(id) }),
 		onSuccess: () => {
 			form.reset();
 			unblock();

@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type GtfsValidation } from '@tmlmobilidade/go-types-operation';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -33,7 +33,7 @@ export function useGtfsValidationsDetailData(): UseGtfsValidationsDetailDataRetu
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<GtfsValidation>>(API_ROUTES.operation.GTFS_VALIDATIONS_DETAIL(validationId), {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<GtfsValidation>>(API_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL(validationId), {
 		fetcher: async (url: string) => await fetchApiData<GtfsValidation>({ url }),
 		refreshInterval: 15_000, // 15 seconds
 	});
