@@ -92,7 +92,8 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 
-COPY --from=builder --chown=nonroot:nonroot /app/assets ./modules/${MODULE}/apps/${APP}/public/assets
+COPY --from=builder --chown=nonroot:nonroot /app/modules/${MODULE}/apps/${APP}/public ./modules/${MODULE}/apps/${APP}/public
+COPY --from=builder --chown=nonroot:nonroot /app/assets ./modules/${MODULE}/apps/${APP}/public/shared
 COPY --from=builder --chown=nonroot:nonroot /app/modules/${MODULE}/apps/${APP}/.next/standalone ./
 COPY --from=builder --chown=nonroot:nonroot /app/modules/${MODULE}/apps/${APP}/.next/static ./modules/${MODULE}/apps/${APP}/.next/static
 
