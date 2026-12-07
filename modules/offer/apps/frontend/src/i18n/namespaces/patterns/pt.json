@@ -126,6 +126,7 @@
 			"detour_error": "Erro ao adicionar desvio",
 			"missing_segment": "Não foi possível identificar o segmento entre paragens.",
 			"not_editable_shape": "Este shape ainda não está preparado para desvios. Recalcule primeiro o percurso.",
+			"loading_stops": "A carregar paragens",
 			"show_stops": "Mostrar paragens"
 		},
 		"ShapeEditorStopSelect": {

@@ -126,6 +126,7 @@
 			"detour_error": "Error al añadir el desvío",
 			"missing_segment": "No se pudo identificar el tramo entre paradas.",
 			"not_editable_shape": "Esta geometría aún no permite desvíos. Recalcule primero el recorrido.",
+			"loading_stops": "Cargando paradas",
 			"show_stops": "Mostrar paradas"
 		},
 		"ShapeEditorStopSelect": {

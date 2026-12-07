@@ -9,7 +9,7 @@ import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { PatternsDetailPathItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { formatDistanceMeters } from '@tmlmobilidade/go-utils-offer';
 import { type Stop } from '@tmlmobilidade/go-types-infrastructure';
-import { fetchApiData, MapOverlayMultipleStops, type MapOverlayMultipleStopsDataProps, MapOverlayPatternShape, type MapOverlayPatternShapeLineData, type MapOverlayPatternShapeStopsDataProps, MapView, Section, Switch, useToast } from '@tmlmobilidade/ui';
+import { fetchApiData, Loader, MapOverlayMultipleStops, type MapOverlayMultipleStopsDataProps, MapOverlayPatternShape, type MapOverlayPatternShapeLineData, type MapOverlayPatternShapeStopsDataProps, MapView, Section, Switch, Text, useToast } from '@tmlmobilidade/ui';
 import { type Feature, type FeatureCollection, type Point } from 'geojson';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -166,7 +166,12 @@ export function ShapeEditorContent() {
 		[path, stopsMapData.data],
 	);
 
-	const stopsToolbarControl = (
+	const stopsToolbarControl = stopsMapData.isLoading ? (
+		<div className={styles.stopsToolbarStatus} aria-live="polite">
+			<Loader size="sm" />
+			<Text size="sm">{t('patterns:shape.ShapeEditorContent.loading_stops')}</Text>
+		</div>
+	) : (
 		<Switch
 			checked={showStops}
 			label={t('patterns:shape.ShapeEditorContent.show_stops')}

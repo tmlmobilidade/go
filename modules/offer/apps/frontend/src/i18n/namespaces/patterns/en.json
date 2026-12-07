@@ -126,6 +126,7 @@
 			"detour_error": "Error adding detour",
 			"missing_segment": "Could not identify the segment between stops.",
 			"not_editable_shape": "This shape is not ready for detours. Recalculate the route first.",
+			"loading_stops": "Loading stops",
 			"show_stops": "Show stops"
 		},
 		"ShapeEditorStopSelect": {
