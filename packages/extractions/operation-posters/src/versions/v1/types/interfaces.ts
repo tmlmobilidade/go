@@ -45,6 +45,14 @@ export interface DayTypeConfig {
 }
 
 /**
+ * A year period configuration.
+ * */
+export interface YearPeriodCMConfig {
+	code: string
+	name: string
+}
+
+/**
  * A section of a year period with its three ordered day types.
  * */
 export interface PosterPeriodSection {
