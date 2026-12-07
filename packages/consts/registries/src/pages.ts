@@ -7,6 +7,14 @@ import { getModuleConfig } from '@tmlmobilidade/go-consts-configs';
 
 export const PAGE_REGISTRY = Object.freeze({
 
+	root: {
+		// BASE
+		BASE: `${getModuleConfig('root', 'frontend_url')}`,
+
+		// REFERENCE
+		REFERENCE_LIST: `${getModuleConfig('root', 'frontend_url')}/reference`,
+	},
+
 	core: {
 		// BASE
 		BASE: `${getModuleConfig('core', 'frontend_url')}`,
@@ -181,13 +189,5 @@ export const PAGE_REGISTRY = Object.freeze({
 
 		// SUPPLY
 		SUPPLY_LIST: `${getModuleConfig('performance', 'frontend_url')}/supply`,
-	},
-
-	root: {
-		// BASE
-		BASE: `${getModuleConfig('root', 'frontend_url')}`,
-
-		// REFERENCE
-		REFERENCE_LIST: `${getModuleConfig('root', 'frontend_url')}/reference`,
 	},
 } as const);
