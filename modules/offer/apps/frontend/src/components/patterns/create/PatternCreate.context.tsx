@@ -56,7 +56,7 @@ export function PatternCreateContextProvider({ children, lineId, routeId }: Prop
 			lineMutate();
 			routeMutate();
 			closeCreatePatternModal();
-			if (data?._id) router.push(keepUrlParams(PAGE_REGISTRY.offer.PATTERN_DETAIL(lineId, data._id, routeId)));
+			if (data?._id) router.push(keepUrlParams(PAGE_REGISTRY.offer.PATTERN_DETAIL(lineId, routeId, data._id)));
 		},
 	});
 

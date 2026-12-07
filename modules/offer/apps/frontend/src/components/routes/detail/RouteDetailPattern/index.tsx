@@ -22,7 +22,7 @@ export default function RouteDetailPattern({ patternData }: { patternData: Patte
 	// C. Handle actions
 
 	const handleClick = () => {
-		router.push(keepUrlParams(PAGE_REGISTRY.offer.PATTERN_DETAIL(patternData.line_id, patternData._id, patternData.route_id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.offer.PATTERN_DETAIL(patternData.line_id, patternData.route_id, patternData._id)));
 	};
 
 	//
