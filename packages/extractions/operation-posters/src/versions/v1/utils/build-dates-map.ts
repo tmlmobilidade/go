@@ -15,6 +15,8 @@ import { YEAR_PERIODS_CM } from '../year-period.js';
  */
 export function buildDatesMap(tables: OperationPostersV1Tables, plan: Pick<Plan, '_id'>, holidays: Pick<Holiday, 'dates'>[]) {
 	//
+
+	//
 	// Resolve periods per service row and calculate each date's day type once per plan.
 
 	const periodsByCode = new Map(YEAR_PERIODS_CM.map(period => [period.code, period]));
