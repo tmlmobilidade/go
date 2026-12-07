@@ -37,10 +37,11 @@ export function usePlanPostersStopsData(planIds: string[]): UsePlanPostersStopsD
 				}
 			}
 
-			return Array.from(stops, ([id, stop]) => ({
-				label: `${id} - ${stop.name}`,
-				value: id,
-			})).sort((a, b) => a.label.localeCompare(b.label));
+			return Array.from(stops, ([id, stop]) => {
+				const aliases = Array.from(stop.references).filter(reference => reference !== id).sort();
+				const label = `${id} - ${stop.name}`;
+				return { label: aliases.length ? `${label} (${aliases.join(', ')})` : label, value: id };
+			}).sort((a, b) => a.label.localeCompare(b.label));
 		},
 	);
 
