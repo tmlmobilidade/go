@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Organization } from '@tmlmobilidade/go-types-core';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -33,7 +33,7 @@ export function useOrganizationsDetailData(): UseOrganizationsDetailDataReturnTy
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Organization>>(API_ROUTES.core.ORGANIZATIONS_DETAIL_DETAIL(organizationId), {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Organization>>(API_REGISTRY.core.ORGANIZATIONS_DETAIL_DETAIL(organizationId), {
 		fetcher: async (url: string) => await fetchApiData<Organization>({ url }),
 		refreshInterval: 10_000, // 10 seconds
 	});

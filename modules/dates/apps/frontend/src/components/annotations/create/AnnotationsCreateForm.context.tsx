@@ -1,8 +1,8 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Annotation, type CreateAnnotationDto, CreateAnnotationSchema } from '@tmlmobilidade/go-types-dates';
-import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMeData, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { createContext, type PropsWithChildren, useCallback, useContext, useMemo } from 'react';
 
@@ -32,7 +32,7 @@ export function AnnotationsCreateFormContextProvider({ children }: PropsWithChil
 
 	const router = useRouter();
 
-	const { data: me, error: meError, isLoading: meLoading } = useMeData();
+	const { data: mePermissions, error: mePermissionsError, isLoading: mePermissionsLoading } = useMePermissions();
 
 	const { mutate: listMutate } = useAnnotationsData();
 
@@ -61,13 +61,13 @@ export function AnnotationsCreateFormContextProvider({ children }: PropsWithChil
 	// C. Handle actions
 
 	const { action: handleCreateRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async (data: CreateAnnotationDto) => await fetchApiData<Annotation>({ body: data, method: 'POST', url: API_ROUTES.dates.ANNOTATIONS_CREATE }),
+		fetchFn: async (data: CreateAnnotationDto) => await fetchApiData<Annotation>({ body: data, method: 'POST', url: API_REGISTRY.dates.ANNOTATIONS_CREATE }),
 		onSuccess: (response) => {
 			form.reset();
 			unblock();
 			listMutate();
 			closeCreateAnnotationModal();
-			if (response.data) router.push(keepUrlParams(PAGE_ROUTES.dates.ANNOTATIONS_DETAIL(response.data._id)));
+			if (response.data) router.push(keepUrlParams(PAGE_REGISTRY.dates.ANNOTATIONS_DETAIL(response.data._id)));
 		},
 	});
 
@@ -76,7 +76,7 @@ export function AnnotationsCreateFormContextProvider({ children }: PropsWithChil
 
 	const permissions = getAnnotationsPermissions({
 		selectedAgencyIds: values.agency_ids ?? [],
-		userPermissions: me?.permissions,
+		userPermissions: mePermissions,
 	});
 
 	//
@@ -84,8 +84,8 @@ export function AnnotationsCreateFormContextProvider({ children }: PropsWithChil
 
 	const { createEnabled, editEnabled: formEditEnabled } = useStandardFormCapabilities({
 		create: {
-			hasPermission: permissions.create && !meError,
-			isCreating: isCreating || meLoading,
+			hasPermission: permissions.create && !mePermissionsError,
+			isCreating: isCreating || mePermissionsLoading,
 		},
 		form: {
 			isDirty,
@@ -93,7 +93,7 @@ export function AnnotationsCreateFormContextProvider({ children }: PropsWithChil
 		},
 	});
 
-	const editEnabled = formEditEnabled && permissions.create && !meLoading && !meError;
+	const editEnabled = formEditEnabled && permissions.create && !mePermissionsLoading && !mePermissionsError;
 
 	const handleCreate = useCallback(async () => {
 		if (!createEnabled) return;

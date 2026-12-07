@@ -1,7 +1,7 @@
 'use client';
 
 import { AgenciesListHeader } from '@/components/agencies/list/AgenciesListHeader';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type AgenciesListItem } from '@tmlmobilidade/go-core-pckg-types';
 import { IdTag, keepUrlParams, TagGroup } from '@tmlmobilidade/ui';
 import { DataTable, type DataTableColumn, ErrorDisplay, Pane } from '@tmlmobilidade/ui';
@@ -42,12 +42,17 @@ export function AgenciesList() {
 			accessor: 'code',
 			render: item => <IdTag id={item.code} />,
 			title: t('default:agencies.list.Table.columns.code'),
-			width: 80,
+			width: 100,
+		},
+		{
+			accessor: 'short_name',
+			title: t('default:agencies.list.Table.columns.short_name'),
+			width: 100,
 		},
 		{
 			accessor: 'name',
 			title: t('default:agencies.list.Table.columns.name'),
-			width: 600,
+			width: 500,
 		},
 		{
 			accessor: 'organizations',
@@ -66,7 +71,7 @@ export function AgenciesList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: AgenciesListItem) => {
-		router.push(keepUrlParams(PAGE_ROUTES.core.AGENCIES_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.core.AGENCIES_DETAIL(item._id)));
 	};
 
 	//

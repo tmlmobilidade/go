@@ -1,6 +1,6 @@
 /* * */
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type NextConfig } from 'next';
 
 /* * */
@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
 		return [
 			{
 				basePath: false,
-				destination: PAGE_ROUTES.performance.BASE,
+				destination: PAGE_REGISTRY.performance.BASE,
 				permanent: true,
 				source: '/',
 			},

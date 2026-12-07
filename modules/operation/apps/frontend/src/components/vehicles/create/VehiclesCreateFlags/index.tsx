@@ -1,7 +1,7 @@
 'use client';
 
 import { filterPermissionResourceValues, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { Collapsible, MultiSelect, Section, StandardFormController, TextInput, useAgenciesData, useMeData, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Collapsible, MultiSelect, Section, StandardFormController, TextInput, useAgenciesData, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useVehiclesCreateFormContext } from '../VehiclesCreateForm.context';
@@ -17,12 +17,12 @@ export function VehiclesCreateFlags() {
 	const { t } = useTranslation('default', { keyPrefix: 'vehicles.create.VehiclesCreateFlags' });
 	const { capabilities, form } = useVehiclesCreateFormContext();
 
-	const { data: meData } = useMeData();
+	const { data: mePermissions } = useMePermissions();
 	const { ids, isLoading, options } = useAgenciesData();
 
 	const allowedAgencyIds = new Set(filterPermissionResourceValues({
 		action: PermissionCatalog.all.vehicles.actions.create,
-		permissions: meData?.permissions,
+		permissions: mePermissions,
 		resourceKey: 'agency_ids',
 		scope: PermissionCatalog.all.vehicles.scope,
 		values: ids,

@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PlansAgencyItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData, SelectDataItem, toAgencySelectItem } from '@tmlmobilidade/ui';
@@ -29,7 +29,7 @@ export function usePlansAgenciesData(): PlansAgenciesDataReturnType {
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR(API_ROUTES.operation.PLANS_LIST_AGENCIES, {
+	const { data, error, isLoading, isValidating } = useSWR(API_REGISTRY.operation.PLANS_LIST_AGENCIES, {
 		fetcher: async (url: string) => await fetchApiData<PlansAgencyItem[]>({ method: 'GET', url: url }),
 		refreshInterval: 300_000, // 5 minutes
 	});

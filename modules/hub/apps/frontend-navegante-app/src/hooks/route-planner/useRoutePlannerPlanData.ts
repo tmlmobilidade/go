@@ -2,7 +2,7 @@
 
 import { type RoutePlannerLocation, type RoutePlannerTravelTime } from '@/types/route-planner/models';
 import { buildMotisPlanParams } from '@/utils/route-planner/planning/motis-plan-request';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type HubV1ApiMotisPlanResponse } from '@tmlmobilidade/go-types-hub';
 import { type MotisItinerary } from '@tmlmobilidade/go-types-motis';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -32,7 +32,7 @@ async function requestRoutePlan(_key: string, { arg }: { arg: RoutePlanRequest }
 	const params = buildMotisPlanParams(arg.origin, arg.destination, arg.travelTime);
 	const response = await fetchApiData<HubV1ApiMotisPlanResponse>({
 		credentials: 'omit',
-		url: `${API_ROUTES.hub.MOTIS_PLAN}?${params.toString()}`,
+		url: `${API_REGISTRY.hub.MOTIS_PLAN}?${params.toString()}`,
 	});
 
 	if (response.error || !response.data) throw new Error(response.error ?? 'MOTIS plan returned no data');

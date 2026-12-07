@@ -1,9 +1,9 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Changelog, ChangelogSchema, type UpdateChangelogDto, UpdateChangelogSchema } from '@tmlmobilidade/go-types-core';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMeData, useStandardForm, useStandardFormCapabilities, useStandardFormWatch, useToast } from '@tmlmobilidade/ui';
+import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch, useToast } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { createContext, type PropsWithChildren, useCallback, useContext, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -46,12 +46,12 @@ export function ChangelogDetailFormContextProvider({ children }: PropsWithChildr
 	const { t } = useTranslation();
 	const router = useRouter();
 	const { id } = useChangelogDetailId();
-	const { data: me } = useMeData();
+	const { data: mePermissions } = useMePermissions();
 	const { data, error, isLoading, mutate } = useChangelogDetailData();
 	const { mutate: mutateList } = useChangelogListData();
 	const catalog = PermissionCatalog.all.changelogs;
-	const canDelete = PermissionCatalog.hasPermission(me?.permissions ?? [], catalog.scope, catalog.actions.delete);
-	const canUpdate = PermissionCatalog.hasPermission(me?.permissions ?? [], catalog.scope, catalog.actions.update);
+	const canDelete = PermissionCatalog.hasPermission(mePermissions ?? [], catalog.scope, catalog.actions.delete);
+	const canUpdate = PermissionCatalog.hasPermission(mePermissions ?? [], catalog.scope, catalog.actions.update);
 
 	//
 	// B. Set up validation and unsaved-change protection
@@ -73,7 +73,7 @@ export function ChangelogDetailFormContextProvider({ children }: PropsWithChildr
 			fetchApiData<Changelog>({
 				body: UpdateChangelogSchema.parse(form.getValues()),
 				method: 'PUT',
-				url: API_ROUTES.core.CHANGELOGS_DETAIL(id),
+				url: API_REGISTRY.core.CHANGELOGS_DETAIL(id),
 			}),
 		onSuccess: (response) => {
 			form.reset(response.data);
@@ -86,7 +86,7 @@ export function ChangelogDetailFormContextProvider({ children }: PropsWithChildr
 			fetchApiData<Changelog>({
 				body: { publish_status: ({ archive: 'archived', publish: 'published', unpublish: 'draft' } as const)[action] },
 				method: 'PUT',
-				url: API_ROUTES.core.CHANGELOGS_DETAIL(id),
+				url: API_REGISTRY.core.CHANGELOGS_DETAIL(id),
 			}),
 		onSuccess: (response) => {
 			form.reset(response.data);
@@ -96,12 +96,12 @@ export function ChangelogDetailFormContextProvider({ children }: PropsWithChildr
 	});
 
 	const { action: handleDelete, isLoading: isDeleting } = useHandleAction({
-		fetchFn: () => fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.core.CHANGELOGS_DETAIL(id) }),
+		fetchFn: () => fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.core.CHANGELOGS_DETAIL(id) }),
 		onSuccess: () => {
 			form.reset();
 			unblock();
 			mutateList();
-			router.push(keepUrlParams(PAGE_ROUTES.core.DEV_CHANGELOGS_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.DEV_CHANGELOGS_LIST));
 		},
 	});
 

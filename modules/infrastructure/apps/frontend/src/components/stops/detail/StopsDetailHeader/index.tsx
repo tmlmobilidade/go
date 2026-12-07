@@ -3,7 +3,7 @@
 import { useStopsDetailFormContext } from '@/components/stops/detail/StopsDetailForm.context';
 import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-data';
 import { useStopsDetailStopId } from '@/components/stops/detail/use-stops-detail-stop-id';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { locationSlotOsmIds } from '@tmlmobilidade/go-types-locations';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { type LifecycleStatus } from '@tmlmobilidade/go-types-shared';
@@ -39,7 +39,7 @@ export function StopsDetailHeader() {
 	};
 
 	const handleClose = () => {
-		router.push(keepUrlParams(PAGE_ROUTES.infrastructure.STOPS_LIST));
+		router.push(keepUrlParams(PAGE_REGISTRY.infrastructure.STOPS_LIST));
 	};
 
 	//

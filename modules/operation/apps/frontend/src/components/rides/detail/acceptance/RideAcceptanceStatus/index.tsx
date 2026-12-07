@@ -3,10 +3,10 @@
 import { AcceptanceStatusTag } from '@/components/common/AcceptanceStatusTag';
 import { useRideAcceptanceData } from '@/components/rides/detail/acceptance/use-ride-acceptance-data';
 import { IconCheck, IconClock, IconEdit } from '@tabler/icons-react';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type RideAcceptance, RideAcceptanceStatusSchema } from '@tmlmobilidade/go-types-operation';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { fetchApiData, IconButton, Section, Select, Tag, useHandleAction, useMeData } from '@tmlmobilidade/ui';
+import { fetchApiData, IconButton, Section, Select, Tag, useHandleAction, useMePermissions } from '@tmlmobilidade/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -23,7 +23,7 @@ export function RideAcceptanceStatus({ grade }: { grade: RideAcceptance['accepta
 	const { t } = useTranslation();
 	const { rideId } = useRidesDetailRideId();
 	const { mutate } = useRideAcceptanceData();
-	const { data: me } = useMeData();
+	const { data: mePermissions } = useMePermissions();
 
 	const [isEditing, setIsEditing] = useState(false);
 	const [status, setStatus] = useState<RideAcceptance['acceptance_status']>(grade);
@@ -32,8 +32,8 @@ export function RideAcceptanceStatus({ grade }: { grade: RideAcceptance['accepta
 	// B. Transform data
 
 	const { actions, scope } = PermissionCatalog.all.rides;
-	const canChangeStatus = PermissionCatalog.hasPermission(me?.permissions, scope, actions.acceptance_change_status);
-	const canReopen = grade === 'under_review' && PermissionCatalog.hasPermission(me?.permissions, scope, actions.acceptance_justify);
+	const canChangeStatus = PermissionCatalog.hasPermission(mePermissions, scope, actions.acceptance_change_status);
+	const canReopen = grade === 'under_review' && PermissionCatalog.hasPermission(mePermissions, scope, actions.acceptance_justify);
 	const canEdit = canChangeStatus || canReopen;
 	const statusOptions: readonly RideAcceptance['acceptance_status'][] = canChangeStatus ? RideAcceptanceStatusSchema.options : ['justification_required'];
 	const selectedStatus = canChangeStatus ? status : 'justification_required';
@@ -45,7 +45,7 @@ export function RideAcceptanceStatus({ grade }: { grade: RideAcceptance['accepta
 		fetchFn: async acceptance_status => await fetchApiData<RideAcceptance, { acceptance_status: RideAcceptance['acceptance_status'] }>({
 			body: { acceptance_status },
 			method: 'PUT',
-			url: API_ROUTES.operation.RIDE_ACCEPTANCES_CHANGE_STATUS(rideId),
+			url: API_REGISTRY.operation.RIDE_ACCEPTANCES_CHANGE_STATUS(rideId),
 		}),
 		onSuccess: (response) => {
 			mutate(response);

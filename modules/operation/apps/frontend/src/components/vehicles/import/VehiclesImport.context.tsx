@@ -4,11 +4,11 @@ import { closeVehiclesImportModal } from '@/components/vehicles/import/VehiclesI
 import { type VehicleImportPreview } from '@/types/preview';
 import { getVehicleImportPreview } from '@/utils/get-vehicle-import-preview';
 import { parseTxtFile } from '@/utils/parseTxtFile';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type VehiclesListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type Vehicle } from '@tmlmobilidade/go-types-operation';
 import { hasPermissionResource, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { fetchApiData, useAgenciesData, useHandleAction, useMeData } from '@tmlmobilidade/ui';
+import { fetchApiData, useAgenciesData, useHandleAction, useMePermissions } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useCallback, useContext, useMemo, useState } from 'react';
 
 import { useVehiclesListData } from '../list/use-vehicles-list-data';
@@ -55,7 +55,7 @@ export function VehiclesImportContextProvider({ children }: PropsWithChildren) {
 	const [isLoading, setIsLoading] = useState(false);
 	const [importPreview, setImportPreview] = useState<VehicleImportPreview[]>([]);
 
-	const { data: meData } = useMeData();
+	const { data: mePermissions } = useMePermissions();
 	const { data: agenciesData, error: agenciesError, isLoading: agenciesLoading } = useAgenciesData();
 	const { mutate: vehiclesListMutate } = useVehiclesListData();
 
@@ -63,7 +63,7 @@ export function VehiclesImportContextProvider({ children }: PropsWithChildren) {
 	// B. Handle actions
 
 	const canCreateAgency = useCallback((agencyId: string) => {
-		return hasPermissionResource(meData?.permissions ?? [], {
+		return hasPermissionResource(mePermissions ?? [], {
 			requiredPermission: {
 				action: PermissionCatalog.all.vehicles.actions.create,
 				scope: PermissionCatalog.all.vehicles.scope,
@@ -71,7 +71,7 @@ export function VehiclesImportContextProvider({ children }: PropsWithChildren) {
 			requiredValue: agencyId,
 			resourceKey: 'agency_ids',
 		});
-	}, [meData?.permissions]);
+	}, [mePermissions]);
 
 	const handleSetImportFile = useCallback(async (file: File | null) => {
 		setImportPreview([]);
@@ -94,7 +94,7 @@ export function VehiclesImportContextProvider({ children }: PropsWithChildren) {
 			const existingResponse = await fetchApiData<VehiclesListItem[]>({
 				body: { agency_ids: agenciesData?.map(agency => agency._id) ?? [] },
 				method: 'POST',
-				url: API_ROUTES.operation.VEHICLES_LIST,
+				url: API_REGISTRY.operation.VEHICLES_LIST,
 			});
 
 			if (existingResponse.error) throw new Error(existingResponse.error);
@@ -132,7 +132,7 @@ export function VehiclesImportContextProvider({ children }: PropsWithChildren) {
 			return fetchApiData<Vehicle[]>({
 				body: vehicles,
 				method: 'POST',
-				url: API_ROUTES.operation.VEHICLES_CREATE,
+				url: API_REGISTRY.operation.VEHICLES_CREATE,
 			});
 		},
 		labels: {

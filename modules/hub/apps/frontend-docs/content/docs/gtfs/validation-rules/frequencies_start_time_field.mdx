@@ -1,0 +1,49 @@
+---
+title: "Preenchimento: início da frequência"
+description: "Verifica o preenchimento de start_time em frequencies.txt."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+|---|---|
+| Rule ID | `frequencies_start_time_field` |
+| Ficheiro | `frequencies.txt` |
+| Campo | `start_time` |
+| Tipo | Hora |
+| Severidade | Obrigatório |
+
+**Descrição do campo:** hora a que começa o serviço com o intervalo indicado na primeira paragem da viagem.
+
+Mais informação em [frequencies.txt](/reference/gtfs/schedule/frequencies).
+
+## Como funciona
+
+A regra assinala a ausência de `start_time` segundo a configuração da regra. Um valor preenchido passa nesta verificação; o formato e as referências são avaliados por outras regras.
+
+A regra avalia cada linha do `frequencies.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
+
+| # | Pergunta | Se sim | Se não |
+|---|---|---|---|
+| 1 | A configuração da regra está desativada? | A verificação não é executada | Segue para o passo 2 |
+| 2 | O campo está preenchido? | ✅ Passa | Segue para o passo 3 |
+| 3 | A configuração da regra exige o preenchimento? | ❌ Reporta o problema: campo obrigatório | Reporta a ausência como recomendação ou informação, segundo a configuração da regra |
+
+O campo só é considerado vazio quando não contém texto. Os espaços, por si só, contam como preenchimento.
+
+## Exemplos
+
+| Valor | Resultado | Porquê |
+|---|---|---|
+| `10:00:00` | ✅ Passa | Campo preenchido |
+| Vazio; configuração da regra exige o campo | ❌ Problema | Preenchimento obrigatório |
+| Vazio; configuração da regra recomenda o campo | ❌ Problema | Preenchimento recomendado |
+| Vazio; configuração da regra é informativa | ❌ Problema | Ausência comunicada como informação |
+
+## Como corrigir
+
+| Problema | Causa provável | O que fazer |
+|---|---|---|
+| Campo obrigatório em falta | A configuração da regra exige o preenchimento | Preencher `start_time` em `frequencies.txt`. |
+| Campo recomendado em falta | A configuração da regra recomenda o preenchimento | Preencher `start_time` em `frequencies.txt`. |
+| Campo informativo em falta | A configuração da regra comunica a ausência | Preencher `start_time` em `frequencies.txt`, se a informação estiver disponível. |

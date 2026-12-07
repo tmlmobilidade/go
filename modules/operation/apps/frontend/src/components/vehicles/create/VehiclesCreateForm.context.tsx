@@ -1,9 +1,9 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { CreateVehicleSchema, type Vehicle, VehicleFlagSchema } from '@tmlmobilidade/go-types-operation';
 import { hasPermission, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMeData, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
+import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
 
@@ -42,7 +42,7 @@ export function VehiclesCreateFormContextProvider({ children }: PropsWithChildre
 
 	const router = useRouter();
 
-	const { data: meData } = useMeData();
+	const { data: mePermissions } = useMePermissions();
 
 	const { mutate } = useVehiclesListData();
 
@@ -58,14 +58,14 @@ export function VehiclesCreateFormContextProvider({ children }: PropsWithChildre
 	// C. Handle actions
 
 	const { action: handleCreate, isLoading: isCreating } = useHandleAction({
-		fetchFn: async (body: VehiclesCreateFormValues) => await fetchApiData<Vehicle>({ body, method: 'POST', url: API_ROUTES.operation.VEHICLES_CREATE }),
+		fetchFn: async (body: VehiclesCreateFormValues) => await fetchApiData<Vehicle>({ body, method: 'POST', url: API_REGISTRY.operation.VEHICLES_CREATE }),
 		onSuccess: ({ data }) => {
 			closeVehiclesCreateModal();
 			form.reset();
 			unblock();
 			mutate();
 			if (!data?._id) return;
-			router.push(keepUrlParams(PAGE_ROUTES.operation.VEHICLES_DETAIL(data._id)));
+			router.push(keepUrlParams(PAGE_REGISTRY.operation.VEHICLES_DETAIL(data._id)));
 		},
 	});
 
@@ -73,11 +73,11 @@ export function VehiclesCreateFormContextProvider({ children }: PropsWithChildre
 	// D. Setup flags
 
 	const hasCreatePermission = useMemo(() => {
-		return hasPermission(meData?.permissions, {
+		return hasPermission(mePermissions, {
 			action: PermissionCatalog.all.vehicles.actions.create,
 			scope: PermissionCatalog.all.vehicles.scope,
 		});
-	}, [meData?.permissions]);
+	}, [mePermissions]);
 
 	const { createEnabled, editEnabled } = useStandardFormCapabilities({
 		create: {

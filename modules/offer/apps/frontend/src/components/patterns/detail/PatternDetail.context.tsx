@@ -8,13 +8,13 @@ import { useRoutesDetailData } from '@/components/routes/detail/use-routes-detai
 import { useEventsContext } from '@/contexts/Events.context';
 import { usePeriodsContext } from '@/contexts/Periods.context';
 import { StopsParameterExtended } from '@/utils/stops-parameters';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { PatternsDetail, PatternsDetailFormDto, PatternsDetailFormSchema, PatternsDetailPathItem, type PopulatedLine } from '@tmlmobilidade/go-offer-pckg-types';
 import { type Stop } from '@tmlmobilidade/go-types-infrastructure';
 import { EventReplacementRule, EventRestrictionRule, ManualRule, Path, Pattern, ScheduleRule, StopsParameter, UpdatePatternSchema } from '@tmlmobilidade/go-types-offer';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
-import { fetchApiData, keepUrlParams, type MapOverlayPatternShapeLineData, type MapOverlayPatternShapeStopsDataProps, type StandardFormContextValue, useHandleAction, useMeData, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { fetchApiData, keepUrlParams, type MapOverlayPatternShapeLineData, type MapOverlayPatternShapeStopsDataProps, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { type FeatureCollection, type Point } from 'geojson';
 import { useRouter } from 'next/navigation';
 import { createContext, type PropsWithChildren, useCallback, useContext, useEffect, useMemo, useRef } from 'react';
@@ -83,7 +83,7 @@ export const PatternDetailContextProvider = ({ children }: PropsWithChildren) =>
 
 	const router = useRouter();
 	const { lineId, patternId } = usePatternsDetailPatternId();
-	const { data: me, error: meError, isLoading: meLoading } = useMeData();
+	const { data: mePermissions, error: mePermissionsError, isLoading: mePermissionsLoading } = useMePermissions();
 	// Dialogs and asynchronous callbacks must check the latest access, not the opening render.
 	const accessRef = useRef({ deleteEnabled: false, editEnabled: false, lockEnabled: false, patternId, updateEnabled: false });
 	const periodsContext = usePeriodsContext();
@@ -161,7 +161,7 @@ export const PatternDetailContextProvider = ({ children }: PropsWithChildren) =>
 		fetchFn: async (message: string) => await fetchApiData<Pattern>({
 			body: { message },
 			method: 'POST',
-			url: API_ROUTES.offer.PATTERNS_DETAIL_COMMENT(patternId),
+			url: API_REGISTRY.offer.PATTERNS_DETAIL_COMMENT(patternId),
 		}),
 		onSuccess: () => {
 			void patternMutate();
@@ -176,13 +176,13 @@ export const PatternDetailContextProvider = ({ children }: PropsWithChildren) =>
 	// Used to fetch stops when we revert a path change from the history
 	const enrichPath = useCallback(async (path: Path[]): Promise<PatternsDetailPathItem[]> => {
 		const stopIds = [...new Set(path.map(item => item.stop_id))];
-		const results = await Promise.all(stopIds.map(id => fetchApiData<Stop>({ url: API_ROUTES.offer.PATTERNS_STOPS_DETAIL(id) })));
+		const results = await Promise.all(stopIds.map(id => fetchApiData<Stop>({ url: API_REGISTRY.offer.PATTERNS_STOPS_DETAIL(id) })));
 		const stops = new Map(results.flatMap(result => result.data ? [[result.data._id, result.data] as const] : []));
 		return path.map(item => ({ ...item, stop: stops.get(item.stop_id) ?? null }));
 	}, []);
 
 	const { action: saveRequest, isLoading: isSaving } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Pattern>({ body: UpdatePatternSchema.parse(form.getValues()), method: 'PUT', url: API_ROUTES.offer.PATTERNS_DETAIL(patternId) }),
+		fetchFn: async () => await fetchApiData<Pattern>({ body: UpdatePatternSchema.parse(form.getValues()), method: 'PUT', url: API_REGISTRY.offer.PATTERNS_DETAIL(patternId) }),
 		onSuccess: () => {
 			form.reset(form.getValues());
 			void patternMutate();
@@ -191,17 +191,17 @@ export const PatternDetailContextProvider = ({ children }: PropsWithChildren) =>
 	});
 
 	const { action: deleteRequest, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Pattern>({ method: 'DELETE', url: API_ROUTES.offer.PATTERNS_DETAIL(patternId) }),
+		fetchFn: async () => await fetchApiData<Pattern>({ method: 'DELETE', url: API_REGISTRY.offer.PATTERNS_DETAIL(patternId) }),
 		onSuccess: () => {
 			unblock();
 			form.reset(form.getValues());
 			void lineMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.offer.LINES_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.offer.LINES_LIST));
 		},
 	});
 
 	const { action: lockRequest, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Pattern>({ url: API_ROUTES.offer.PATTERNS_DETAIL_LOCK(patternId) }),
+		fetchFn: async () => await fetchApiData<Pattern>({ url: API_REGISTRY.offer.PATTERNS_DETAIL_LOCK(patternId) }),
 		onSuccess: () => {
 			form.reset(form.getValues());
 			void patternMutate();
@@ -214,7 +214,7 @@ export const PatternDetailContextProvider = ({ children }: PropsWithChildren) =>
 
 	const permissions = PermissionCatalog.getScopePermissions({
 		actions: PermissionCatalog.all.lines.actions,
-		permissions: me?.permissions,
+		permissions: mePermissions,
 		resource: {
 			key: 'agency_ids',
 			requireAll: true,
@@ -222,9 +222,9 @@ export const PatternDetailContextProvider = ({ children }: PropsWithChildren) =>
 		},
 		scope: PermissionCatalog.all.lines.scope,
 	});
-	const hasError = !!meError || !!patternError || !!lineError || !!routeError;
+	const hasError = !!mePermissionsError || !!patternError || !!lineError || !!routeError;
 	const hasParents = Boolean(pattern && line && route && pattern.line_id === line._id && route.line_id === line._id);
-	const isLoading = meLoading || patternLoading || lineLoading || routeLoading || !hasParents;
+	const isLoading = mePermissionsLoading || patternLoading || lineLoading || routeLoading || !hasParents;
 	const isOperating = isSaving || isDeleting || isLocking;
 	const standardCapabilities = useStandardFormCapabilities({
 		delete: { hasPermission: permissions.delete, isDeleting },
@@ -312,7 +312,7 @@ export const PatternDetailContextProvider = ({ children }: PropsWithChildren) =>
 			stopsParameterRules: parametersForUI,
 			typologyData,
 		},
-		error: hasError ? new Error(patternError ?? lineError ?? routeError ?? meError ?? '') : null,
+		error: hasError ? new Error(patternError ?? lineError ?? routeError ?? mePermissionsError ?? '') : null,
 		form,
 		geojson: {
 			pattern_line: patternLineFC,
@@ -329,7 +329,7 @@ export const PatternDetailContextProvider = ({ children }: PropsWithChildren) =>
 			isUpdating: isSaving,
 		},
 		unblock,
-	}), [editableShape, editablePath, isDirty, isValid, unblock, hasError, meError, lineError, routeError, applyChanges, isLoading, addComment, handleAddRule, handleDelete, handleDeleteRule, handleEditRule, handleDuplicateRule, handleLock, patternMutate, handleOpenRuleModal, handleOpenRulesCalendarPreviewModal, handleOpenStopsParameterModal, handleSave, enrichPath, form, patternId, lineId, rulesForUI, pattern, parametersForUI, typologyData, canDelete, canLock, canSave, patternError, isDeleting, isLocking, isReadOnly, isSaving, patternLineFC, patternStopsFC, inheritedLock, line]);
+	}), [editableShape, editablePath, isDirty, isValid, unblock, hasError, mePermissionsError, lineError, routeError, applyChanges, isLoading, addComment, handleAddRule, handleDelete, handleDeleteRule, handleEditRule, handleDuplicateRule, handleLock, patternMutate, handleOpenRuleModal, handleOpenRulesCalendarPreviewModal, handleOpenStopsParameterModal, handleSave, enrichPath, form, patternId, lineId, rulesForUI, pattern, parametersForUI, typologyData, canDelete, canLock, canSave, patternError, isDeleting, isLocking, isReadOnly, isSaving, patternLineFC, patternStopsFC, inheritedLock, line]);
 
 	//
 	// J. Render components

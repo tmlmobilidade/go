@@ -4,7 +4,7 @@ import { OfferBreadcrumbs } from '@/components/common/OfferBreadcrumbs';
 import { usePatternDetailContext } from '@/components/patterns/detail/PatternDetail.context';
 import { PatternDetailHistory } from '@/components/patterns/detail/PatternDetailHistory';
 import { IconUpload } from '@tabler/icons-react';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Button, CloseButton, DeleteButton, keepUrlParams, LockButton, Toolbar } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
@@ -25,7 +25,7 @@ export function PatternDetailHeader() {
 	// B. Handle actions
 
 	const handleGoBack = () => {
-		router.push(keepUrlParams(PAGE_ROUTES.offer.ROUTE_DETAIL(patternDetailContext.data.pattern.line_id, patternDetailContext.data.pattern.route_id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.offer.ROUTE_DETAIL(patternDetailContext.data.pattern.line_id, patternDetailContext.data.pattern.route_id)));
 	};
 
 	//

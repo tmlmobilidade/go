@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Extraction, type OperationVehiclesV1ExtractionCreate, type OperationVehiclesV1ExtractionProperties, OperationVehiclesV1ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions';
 import { fetchApiData, openExtractionsListModal, type SelectDataItem, useExtractionsListData, useHandleAction } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useContext, useMemo, useState } from 'react';
@@ -76,7 +76,7 @@ export function VehiclesListExportContextProvider({ children }: PropsWithChildre
 				version: OperationVehiclesV1ExtractionVersionValue,
 			},
 			method: 'POST',
-			url: API_ROUTES.core.EXTRACTIONS_CREATE,
+			url: API_REGISTRY.core.EXTRACTIONS_CREATE,
 		}),
 		labels: {
 			error_title: t('toast.error.title'),

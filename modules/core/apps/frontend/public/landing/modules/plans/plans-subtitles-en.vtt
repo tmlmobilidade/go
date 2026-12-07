@@ -1,0 +1,51 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.460
+The plans module is the entry point
+to operations on the platform.
+
+00:00:04.200 --> 00:00:06.580
+Everything starts with the import
+of a GTFS file,
+
+00:00:06.960 --> 00:00:09.200
+which contains all the operational
+information.
+
+00:00:09.520 --> 00:00:12.600
+This validation is essential to ensure
+that the information is correct,
+
+00:00:13.000 --> 00:00:14.520
+consistent and uniform.
+
+00:00:14.720 --> 00:00:16.600
+If errors or warnings are found,
+
+00:00:16.720 --> 00:00:19.260
+GO displays them
+clearly and in an organised way
+
+00:00:19.480 --> 00:00:22.920
+and provides supporting documentation,
+making them easier to correct.
+
+00:00:23.440 --> 00:00:26.400
+In the plans list, you can view
+the current plan in force,
+
+00:00:26.400 --> 00:00:27.800
+the scheduled service,
+
+00:00:28.080 --> 00:00:31.040
+as well as the full history of changes
+made to operations.
+
+00:00:31.400 --> 00:00:33.320
+In addition to supporting operational management,
+
+00:00:33.480 --> 00:00:35.820
+it also contributes to more reliable mobility,
+
+00:00:36.000 --> 00:00:38.100
+through standardised, high-quality data.

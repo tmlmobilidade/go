@@ -1,0 +1,27 @@
+:root {
+	--theme-pool-color-primary: light-dark(#28c8a0, #1eaa8c);
+	--theme-pool-color-secondary: light-dark(#0a966e, #087355);
+	--theme-pool-color-background: light-dark(#e6fff5, #1e2d28);
+	--theme-pool-color-contrast: light-dark(#fff, #0a3228);
+	--theme-pool-color-shadow: light-dark(#0a643c40, #05231440);
+	--theme-pool-chart-color-1: light-dark(#28c8a0, #1eaa8c)	;
+	--theme-pool-chart-color-2: light-dark(#42D2AA, #38B496);
+	--theme-pool-chart-color-3: light-dark(#5CDCB4, #52BEA0);
+	--theme-pool-chart-color-4: light-dark(#0a966e, #087355);
+	--theme-pool-chart-color-5: light-dark(#087355, #077355);
+}
+
+/* * */
+
+:root[data-theme="pool"] {
+	--color-primary: var(--theme-pool-color-primary);
+	--color-secondary: var(--theme-pool-color-secondary);
+	--color-background: var(--theme-pool-color-background);
+	--color-contrast: var(--theme-pool-color-contrast);
+	--color-shadow: var(--theme-pool-color-shadow);
+	--chart-color-1: var(--theme-pool-chart-color-1);
+	--chart-color-2: var(--theme-pool-chart-color-2);
+	--chart-color-3: var(--theme-pool-chart-color-3);
+	--chart-color-4: var(--theme-pool-chart-color-4);
+	--chart-color-5: var(--theme-pool-chart-color-5);
+}

@@ -1,9 +1,9 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Changelog, type CreateChangelogDto, CreateChangelogSchema } from '@tmlmobilidade/go-types-core';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMeData, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
+import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
 
@@ -34,10 +34,10 @@ export function ChangelogCreateFormContextProvider({ children }: PropsWithChildr
 	// A. Setup variables
 
 	const router = useRouter();
-	const { data: me } = useMeData();
+	const { data: mePermissions } = useMePermissions();
 	const { mutate } = useChangelogListData();
 	const catalog = PermissionCatalog.all.changelogs;
-	const canCreate = PermissionCatalog.hasPermission(me?.permissions ?? [], catalog.scope, catalog.actions.update);
+	const canCreate = PermissionCatalog.hasPermission(mePermissions ?? [], catalog.scope, catalog.actions.update);
 
 	//
 	// B. Set up the draft form
@@ -55,7 +55,7 @@ export function ChangelogCreateFormContextProvider({ children }: PropsWithChildr
 			fetchApiData<Changelog>({
 				body: CreateChangelogSchema.parse(form.getValues()),
 				method: 'POST',
-				url: API_ROUTES.core.CHANGELOGS_LIST,
+				url: API_REGISTRY.core.CHANGELOGS_LIST,
 			}),
 		onSuccess: (response) => {
 			if (!response.data) return;
@@ -63,7 +63,7 @@ export function ChangelogCreateFormContextProvider({ children }: PropsWithChildr
 			unblock();
 			closeChangelogCreateModal();
 			mutate();
-			router.push(keepUrlParams(PAGE_ROUTES.core.DEV_CHANGELOGS_DETAIL(response.data._id)));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.DEV_CHANGELOGS_DETAIL(response.data._id)));
 		},
 	});
 	const capabilities = useStandardFormCapabilities({ create: { hasPermission: canCreate, isCreating: isCreating }, form: { isDirty, isValid } });

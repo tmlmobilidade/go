@@ -3,7 +3,7 @@
 import { LineTag } from '@/components/common/LineTag';
 import { PatternTag } from '@/components/common/PatternTag';
 import { RouteTag } from '@/components/common/RouteTag';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Breadcrumbs } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 
@@ -31,12 +31,12 @@ export function OfferBreadcrumbs({ items }: OfferBreadcrumbsProps) {
 	// B. Handle actions
 
 	const handleLineClick = () => {
-		router.push(PAGE_ROUTES.offer.LINES_DETAIL(items.lineId));
+		router.push(PAGE_REGISTRY.offer.LINES_DETAIL(items.lineId));
 	};
 
 	const handleRouteClick = () => {
 		if (items.routeId) {
-			router.push(PAGE_ROUTES.offer.ROUTE_DETAIL(items.lineId, items.routeId));
+			router.push(PAGE_REGISTRY.offer.ROUTE_DETAIL(items.lineId, items.routeId));
 		}
 	};
 

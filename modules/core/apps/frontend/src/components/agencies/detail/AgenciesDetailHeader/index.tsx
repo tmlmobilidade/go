@@ -1,6 +1,6 @@
 'use client';
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { IdTag, keepUrlParams, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { CloseButton, Label, Spacer, Toolbar } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -28,7 +28,7 @@ export function AgenciesDetailHeader() {
 	// B. Handle actions
 
 	const handleClose = () => {
-		router.push(keepUrlParams(PAGE_ROUTES.core.AGENCIES_LIST));
+		router.push(keepUrlParams(PAGE_REGISTRY.core.AGENCIES_LIST));
 	};
 
 	//

@@ -1,0 +1,46 @@
+---
+title: "Fuso horário reconhecido"
+description: "Verifica se agency_timezone de agency.txt corresponde a um fuso horário reconhecido."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+|---|---|
+| Rule ID | `agency_timezone_valid` |
+| Ficheiro | `agency.txt` |
+| Campo | `agency_timezone` |
+| Tipo | Fuso horário |
+| Severidade | Obrigatório |
+
+**Descrição do campo:** fuso horário utilizado pelo operador. A descrição do campo exige o mesmo fuso horário para todos os operadores do conjunto de dados.
+
+Mais informação em [agency.txt](/reference/gtfs/schedule/agency).
+
+## Como funciona
+
+Um valor preenchido tem de corresponder a um fuso horário reconhecido. A regra não compara os fusos horários dos diferentes operadores.
+
+A regra avalia cada linha do `agency.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
+
+| # | Pergunta | Se sim | Se não |
+|---|---|---|---|
+| 1 | A configuração da regra manda ignorar esta verificação? | A verificação não é executada | Segue para o passo 2 |
+| 2 | O campo está vazio? | Não reporta a ausência nesta regra | Segue para o passo 3 |
+| 3 | O fuso horário é reconhecido no ambiente de execução? | ✅ Passa | ❌ Reporta o problema: fuso horário inválido |
+
+Os espaços no início e no fim não são removidos. O reconhecimento depende dos fusos horários disponíveis no ambiente de execução.
+
+## Exemplos
+
+| Valor | Resultado | Porquê |
+|---|---|---|
+| `Europe/Lisbon` | ✅ Passa | Fuso horário reconhecido |
+| `Europe/Nowhere` | ❌ Problema | Fuso horário desconhecido |
+| ` Europe/Lisbon ` | ❌ Problema | Espaços não removidos |
+
+## Como corrigir
+
+| Problema | Causa provável | O que fazer |
+|---|---|---|
+| Fuso horário inválido | O nome está incorreto ou não está disponível | Corrigir `agency_timezone` em `agency.txt`, por exemplo para `Europe/Lisbon`. |

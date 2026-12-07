@@ -4,7 +4,7 @@ import { openVehiclesCreateModal } from '@/components/vehicles/create/VehiclesCr
 import { openVehiclesImportModal } from '@/components/vehicles/import/VehiclesImport.modal';
 import { IconFileDownload, IconPlus, IconUpload } from '@tabler/icons-react';
 import { hasPermission, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { ToolbarActions, type ToolbarActionsItemType, useMeData } from '@tmlmobilidade/ui';
+import { ToolbarActions, type ToolbarActionsItemType, useMePermissions } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -21,7 +21,7 @@ export function VehiclesListHeaderMenu() {
 
 	const { t } = useTranslation();
 
-	const { data: meData } = useMeData();
+	const { data: mePermissions } = useMePermissions();
 	const filterAgency = useVehiclesListFilterAgency();
 
 	//
@@ -30,7 +30,7 @@ export function VehiclesListHeaderMenu() {
 	const menuActions = useMemo(() => {
 		const actions: ToolbarActionsItemType[] = [];
 
-		if (hasPermission(meData?.permissions, {
+		if (hasPermission(mePermissions, {
 			action: PermissionCatalog.all.vehicles.actions.create,
 			scope: PermissionCatalog.all.vehicles.scope,
 		})) {
@@ -46,7 +46,7 @@ export function VehiclesListHeaderMenu() {
 			});
 		}
 
-		if (hasPermission(meData?.permissions, { action: PermissionCatalog.all.vehicles.actions.read, scope: PermissionCatalog.all.vehicles.scope })) {
+		if (hasPermission(mePermissions, { action: PermissionCatalog.all.vehicles.actions.read, scope: PermissionCatalog.all.vehicles.scope })) {
 			actions.push({
 				disabled: !filterAgency.options.length,
 				icon: <IconFileDownload />,
@@ -56,7 +56,7 @@ export function VehiclesListHeaderMenu() {
 		}
 
 		return actions;
-	}, [filterAgency.options.length, meData?.permissions, t]);
+	}, [filterAgency.options.length, mePermissions, t]);
 
 	//
 	// C. Render components

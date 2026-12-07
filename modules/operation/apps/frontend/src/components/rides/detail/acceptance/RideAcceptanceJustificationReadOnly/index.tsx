@@ -1,7 +1,7 @@
 'use client';
 
 import { IconArrowUpRight } from '@tabler/icons-react';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type RideJustification } from '@tmlmobilidade/go-types-operation';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { Button, HasPermission, Section, Tag, Text } from '@tmlmobilidade/ui';
@@ -49,7 +49,7 @@ export function RideAcceptanceJustificationReadOnly({ justification }: { justifi
 			{justification.justification_source === 'alert' && justification.alert_id && (
 				<HasPermission action={PermissionCatalog.all.alerts.actions.read} scope={PermissionCatalog.all.alerts.scope}>
 					<Button
-						href={PAGE_ROUTES.operation.ALERTS_DETAIL(justification.alert_id)}
+						href={PAGE_REGISTRY.operation.ALERTS_DETAIL(justification.alert_id)}
 						label={t('default:rides.acceptance.RideAcceptanceJustificationReadOnly.view_alert')}
 						rightSection={<IconArrowUpRight size={16} aria-hidden />}
 						variant="transparent"

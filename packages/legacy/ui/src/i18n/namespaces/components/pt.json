@@ -1,0 +1,262 @@
+{
+	"LocationsSelect": {
+		"no_results": "Nenhum local encontrado",
+		"placeholder": "Pesquisar ou explorar locais"
+	},
+	"banner": {
+		"dismiss": "Fechar aviso",
+		"dismiss_error": "Não foi possível dispensar o aviso. Tente novamente.",
+		"until": "Até {end}"
+	},
+	"buttons": {
+		"CreateButton": {
+			"label": "Criar"
+		},
+		"DuplicateButton": {
+			"label": "Duplicar",
+			"tooltip": "Criar cópia deste documento"
+		},
+		"UpdateButton": {
+			"label": "Guardar"
+		}
+	},
+	"calendar": {
+		"affectedDays": "{count, plural, one {dia afetado} other {dias afetados}}",
+		"agencies": "Operadores",
+		"agency": "Operador",
+		"copyAffectedDays": "Copiar número de dias afetados",
+		"copyDays": "Copiar número de dias",
+		"daysCopied": "Número de dias copiado",
+		"month": "Mês",
+		"more": "+{count} eventos",
+		"next": "Seguinte",
+		"nextDecade": "Década seguinte",
+		"nextMonth": "Mês seguinte",
+		"nextYear": "Ano seguinte",
+		"noTimepoints": "Sem horários",
+		"previous": "Anterior",
+		"previousDecade": "Década anterior",
+		"previousMonth": "Mês anterior",
+		"previousYear": "Ano anterior",
+		"selectMonth": "Selecionar mês",
+		"selectYear": "Selecionar ano",
+		"switchToMonthView": "Mudar para a vista mensal",
+		"switchToYearView": "Mudar para a vista anual",
+		"today": "Hoje",
+		"types": {
+			"annotation": "Anotações",
+			"event": "Eventos",
+			"holiday": "Feriados",
+			"period": "Períodos",
+			"rule-impact": "Dias afetados"
+		},
+		"viewSelectLabel": "Vista do calendário",
+		"year": "Ano"
+	},
+	"changelog": {
+		"back": "Todas as novidades",
+		"categories": {
+			"bug_fix": "Correções",
+			"improvement": "Melhorias",
+			"new_feature": "Novidades"
+		},
+		"category_counts": {
+			"bug_fix": "{count, plural, =1 {1 correção} other {# correções}}",
+			"improvement": "{count, plural, =1 {1 melhoria} other {# melhorias}}",
+			"new_feature": "{count, plural, =1 {1 novidade} other {# novidades}}"
+		},
+		"close": "Fechar novidades",
+		"empty": "Ainda não há novidades publicadas. Volte em breve.",
+		"error": "Não foi possível carregar as novidades.",
+		"loading": "A carregar novidades…",
+		"mark_all_read": "Marcar todas como lidas",
+		"mark_read_error": "Não foi possível marcar as atualizações como lidas",
+		"mark_read_success": "Atualizações marcadas como lidas",
+		"modules": {
+			"apex": "Apex",
+			"core": "Base",
+			"dates": "Datas",
+			"exporter": "Exportações",
+			"hub": "Hub",
+			"infrastructure": "Infraestrutura",
+			"offer": "Oferta",
+			"operation": "Operação",
+			"performance": "Desempenho",
+			"platform": "Plataforma",
+			"tracker": "Tracker"
+		},
+		"open_release": "Ver atualização",
+		"read_release": "Lida",
+		"retry": "Tentar novamente",
+		"subtitle": "Descubra as novas funcionalidades, melhorias e correções na plataforma.",
+		"title": "Novidades no GO",
+		"unread": "Atualização por ler",
+		"unread_count": "Atualizações por ler"
+	},
+	"common": {
+		"WeekdaySelector": {
+			"sundayAndHolidays": "{day} e feriados"
+		}
+	},
+	"files": {
+		"FileItem": {
+			"actions": {
+				"delete": {
+					"confirmation_cancel": "Cancelar",
+					"confirmation_confirm": "Eliminar",
+					"confirmation_description": "Tem a certeza que pretende eliminar este ficheiro? Esta ação é irreversível.",
+					"confirmation_title": "Eliminar ficheiro?",
+					"label": "Eliminar"
+				},
+				"download": {
+					"label": "Transferir"
+				}
+			}
+		}
+	},
+	"inputs": {
+		"CoordinatesInput": {
+			"latitude": {
+				"placeholder": "Latitude (-90 to 90)"
+			},
+			"longitude": {
+				"placeholder": "Longitude (-180 to 180)"
+			}
+		},
+		"KeyValueListInput": {
+			"add": "Adicionar par",
+			"key": "Chave",
+			"remove": "Remover par",
+			"value": "Valor"
+		},
+		"SearchField": {
+			"placeholder": "Pesquisar...",
+			"tags": {
+				"d": "Motorista",
+				"l": "Linhas",
+				"v": "Veículos"
+			}
+		},
+		"Select": {
+			"nothing_found": "Nenhum resultado encontrado"
+		}
+	},
+	"layout": {
+		"ListHeader": {
+			"countTooltip": "Total nesta vista. Reflete a pesquisa e os filtros ativos."
+		}
+	},
+	"loaders": {
+		"LoadingActivity": {
+			"days_ago": "Atualizado há {count, plural, =1 {1 dia} other {# dias}}",
+			"hours_ago": "Atualizado há {count, plural, =1 {1 hora} other {# horas}}",
+			"just_now": "Atualizado agora",
+			"minutes_ago": "Atualizado há {count, plural, =1 {1 minuto} other {# minutos}}",
+			"seconds_ago": "Atualizado há {count, plural, =1 {1 segundo} other {# segundos}}"
+		}
+	},
+	"sidebar": {
+		"Sidebar": {
+			"agencies": "Operadores",
+			"alerts": "Alertas",
+			"annotations": "Anotações",
+			"banners": "Avisos Operacionais",
+			"calendar": "Calendário",
+			"changelog": "Novidades",
+			"collapse_sidebar_aria": "Recolher barra lateral",
+			"events": "Eventos & Exceções",
+			"fares": "Tarifas",
+			"gtfs_validations": "Validações GTFS",
+			"hide_sidebar_aria": "Recolher barra lateral",
+			"holidays": "Feriados",
+			"home": "Home",
+			"lines": "Linhas",
+			"organizations": "Organizações",
+			"performance": "Performance",
+			"pin_sidebar_aria": "Fixar barra lateral",
+			"plans": "Planos",
+			"reference": "Documentação",
+			"resize_rail_aria": "Redimensionar barra lateral",
+			"rides": "Circulações",
+			"roles": "Grupos de Permissões",
+			"sams": "SAMS",
+			"stops": "Paragens",
+			"typologies": "Tipologias",
+			"unpin_sidebar_aria": "Soltar barra lateral",
+			"users": "Utilizadores",
+			"vehicles": "Veículos",
+			"year_periods": "Períodos do Ano",
+			"zones": "Zonas"
+		},
+		"SidebarExtractions": {
+			"tooltip": "Exportações"
+		},
+		"SidebarGroups": {
+			"core": "Base",
+			"dates": "Datas",
+			"dev": "Dev",
+			"infrastructure": "Infraestrutura",
+			"offer": "Oferta",
+			"operation": "Operação",
+			"overview": "Visão Geral"
+		},
+		"SidebarNews": {
+			"tooltip": "Novidades",
+			"unread_tooltip": "Novidades — atualizações por ler"
+		},
+		"SidebarNotifications": {
+			"label": "Notificações",
+			"no_notifications": "Sem notificações disponíveis",
+			"read": "Lidas",
+			"unread": "Não Lidas"
+		},
+		"SidebarNotificationsItem": {
+			"mark_as_read_aria": "Marcar como lido",
+			"no_description": "Sem Descrição",
+			"no_title": "Sem titulo"
+		},
+		"SidebarOptions": {
+			"account": "Conta",
+			"customisation": "Personalização",
+			"enable_notifications": "Ativar Notificações",
+			"enter_fullscreen": "Entrar em Fullscreen",
+			"exit_fullscreen": "Sair do Fullscreen",
+			"label": "Definições",
+			"language": "Idioma",
+			"logout": "Logout",
+			"mode": "Modo",
+			"notifications_enabled": "Notificações Ativadas",
+			"theme": "Tema",
+			"version": "Versão"
+		}
+	},
+	"tags": {
+		"IdTag": {
+			"copied": "Copiado!",
+			"copy": "Clique para copiar"
+		},
+		"SeverityTag": {
+			"error": {
+				"filter": "Filtrar por erros",
+				"label": "Erro"
+			},
+			"forbidden": {
+				"filter": "Filtrar por proibidos",
+				"label": "Proibido"
+			},
+			"info": {
+				"filter": "Filtrar por informações",
+				"label": "Info"
+			},
+			"warning": {
+				"filter": "Filtrar por avisos",
+				"label": "Aviso"
+			}
+		}
+	},
+	"topbar": {
+		"Topbar": {
+			"show_sidebar_aria": "Mostrar barra lateral"
+		}
+	}
+}

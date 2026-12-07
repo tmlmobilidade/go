@@ -1,7 +1,7 @@
 'use client';
 
 import { useVehiclesDetailVehicleId } from '@/components/vehicles/detail/use-vehicles-detail-vehicle-id';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type VehiclesListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, keepUrlParams, Label, OperationalDateDisplay, Pane } from '@tmlmobilidade/ui';
@@ -65,7 +65,7 @@ export function VehiclesList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: VehiclesListItem) => {
-		router.push(keepUrlParams(PAGE_ROUTES.operation.VEHICLES_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.operation.VEHICLES_DETAIL(item._id)));
 	};
 
 	//

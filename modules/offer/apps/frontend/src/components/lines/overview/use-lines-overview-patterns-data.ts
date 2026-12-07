@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PatternsShapeMapItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -44,7 +44,7 @@ export function useLinesOverviewPatternsData(agencyIds: string[]): UseLinesOverv
 	const patternsRequestKey = useMemo(() => {
 		if (missingAgencyIds.length === 0) return null;
 
-		return `${API_ROUTES.offer.PATTERNS_SHAPES}?${new URLSearchParams({ agency_ids: missingAgencyIds.join(',') }).toString()}`;
+		return `${API_REGISTRY.offer.PATTERNS_SHAPES}?${new URLSearchParams({ agency_ids: missingAgencyIds.join(',') }).toString()}`;
 	}, [missingAgencyIds]);
 
 	//
