@@ -37,66 +37,63 @@ export function VehiclesCreateInfos() {
 
 	return (
 		<Collapsible title={t('title')} defaultOpen>
-			<Section>
-				<Grid columns="ab" gap="md">
-					<StandardFormController
-						control={form.control}
-						name="_id"
-						render={({ field, fieldState }) => (
-							<TextInput
-								ref={field.ref}
-								error={fieldState.error?.message}
-								label={t('fields._id.label')}
-								onBlur={field.onBlur}
-								onChange={event => field.onChange(event.currentTarget.value)}
-								placeholder={t('fields._id.placeholder')}
-								readOnly={!capabilities.editEnabled}
-								value={field.value ?? ''}
-								withAsterisk
-							/>
-						)}
-					/>
-					<StandardFormController
-						control={form.control}
-						name="registration_date"
-						render={({ field, fieldState }) => (
-							<DateInput
-								ref={field.ref}
-								error={fieldState.error?.message}
-								label={t('fields.registration_date.label')}
-								onBlur={field.onBlur}
-								onChange={value => field.onChange(value == null ? '' : String(value))}
-								readOnly={!capabilities.editEnabled}
-								value={field.value ? Number(field.value) as OperationalDateInt : null}
-								withAsterisk
-							/>
-						)}
-					/>
-				</Grid>
-
-				{flags.map((_, index) => (
-					<Section key={index} alignItems="center" flexDirection="row" gap="sm">
+			{flags.map((_, index) => (
+				<Section key={index}>
+					<Grid columns="ab" gap="md">
 						<StandardFormController
 							control={form.control}
-							name={`flags.${index}.agency_ids`}
+							name="_id"
 							render={({ field, fieldState }) => (
-								<MultiSelect
+								<TextInput
 									ref={field.ref}
-									data={agenciesOptions}
-									disabled={isLoading || !capabilities.editEnabled}
 									error={fieldState.error?.message}
-									label={t('fields.agency_ids.label')}
+									label={t('fields._id.label')}
 									onBlur={field.onBlur}
-									onChange={field.onChange}
-									value={field.value ?? []}
-									w="100%"
+									onChange={event => field.onChange(event.currentTarget.value)}
+									placeholder={t('fields._id.placeholder')}
+									readOnly={!capabilities.editEnabled}
+									value={field.value ?? ''}
 									withAsterisk
 								/>
 							)}
 						/>
-					</Section>
-				))}
-			</Section>
+						<StandardFormController
+							control={form.control}
+							name="registration_date"
+							render={({ field, fieldState }) => (
+								<DateInput
+									ref={field.ref}
+									error={fieldState.error?.message}
+									label={t('fields.registration_date.label')}
+									onBlur={field.onBlur}
+									onChange={value => field.onChange(value == null ? '' : String(value))}
+									readOnly={!capabilities.editEnabled}
+									value={field.value ? Number(field.value) as OperationalDateInt : null}
+									withAsterisk
+								/>
+							)}
+						/>
+					</Grid>
+					<StandardFormController
+						control={form.control}
+						name={`flags.${index}.agency_ids`}
+						render={({ field, fieldState }) => (
+							<MultiSelect
+								ref={field.ref}
+								data={agenciesOptions}
+								disabled={isLoading || !capabilities.editEnabled}
+								error={fieldState.error?.message}
+								label={t('fields.agency_ids.label')}
+								onBlur={field.onBlur}
+								onChange={field.onChange}
+								value={field.value ?? []}
+								w="100%"
+								withAsterisk
+							/>
+						)}
+					/>
+				</Section>
+			))}
 		</Collapsible>
 	);
 }
