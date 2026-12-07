@@ -1,10 +1,10 @@
 import { DataProviders } from '@/providers/data-providers';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Line } from '@tmlmobilidade/go-types-offer';
 import { cookies } from 'next/headers';
 
 async function fetchLine(id: string): Promise<{ data: Line }> {
-	const url = API_ROUTES.offer.LINES_DETAIL(id);
+	const url = API_REGISTRY.offer.LINES_DETAIL(id);
 
 	const res = await fetch(url, {
 		cache: 'no-store',

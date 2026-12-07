@@ -2,7 +2,7 @@
 
 import { FeedInfoDisplay } from '@/components/common/FeedInfoDisplay';
 import { useValidationsDetailContext } from '@/components/validations/detail/ValidationsDetailForm.context';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Collapsible, FileItem, Label, Section, useToast } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -23,7 +23,7 @@ export function ValidationsDetailSectionFeedInfo() {
 	const handleDownload = async () => {
 		try {
 			// Open file.url in a new window
-			window.open(API_ROUTES.operation.GTFS_VALIDATIONS_DETAIL_FILE_DOWNLOAD(validationsDetailContext.data.validation?._id), '_blank');
+			window.open(API_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL_FILE_DOWNLOAD(validationsDetailContext.data.validation?._id), '_blank');
 		} catch (error) {
 			const errorTitle = t('gtfs_validations:detail.ValidationsDetailSectionFeedInfo.download_error');
 			useToast.error({

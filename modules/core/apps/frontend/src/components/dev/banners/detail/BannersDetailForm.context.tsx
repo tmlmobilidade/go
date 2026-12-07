@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Banner, BannerSchema, type UpdateBannerDto, UpdateBannerSchema } from '@tmlmobilidade/go-types-core';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch, useToast } from '@tmlmobilidade/ui';
@@ -83,7 +83,7 @@ export function BannersDetailFormContextProvider({ children }: PropsWithChildren
 			fetchApiData<Banner>({
 				body: UpdateBannerSchema.parse(form.getValues()),
 				method: 'PUT',
-				url: API_ROUTES.core.BANNERS_DETAIL(id),
+				url: API_REGISTRY.core.BANNERS_DETAIL(id),
 			}),
 		onSuccess: (response) => {
 			form.reset(response.data);
@@ -96,7 +96,7 @@ export function BannersDetailFormContextProvider({ children }: PropsWithChildren
 			fetchApiData<Banner>({
 				body: { publish_status: ({ archive: 'archived', publish: 'published', unpublish: 'draft' } as const)[action] },
 				method: 'PUT',
-				url: API_ROUTES.core.BANNERS_DETAIL(id),
+				url: API_REGISTRY.core.BANNERS_DETAIL(id),
 			}),
 		onSuccess: (response) => {
 			form.reset(response.data);
@@ -106,12 +106,12 @@ export function BannersDetailFormContextProvider({ children }: PropsWithChildren
 	});
 
 	const { action: handleDelete, isLoading: isDeleting } = useHandleAction({
-		fetchFn: () => fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.core.BANNERS_DETAIL(id) }),
+		fetchFn: () => fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.core.BANNERS_DETAIL(id) }),
 		onSuccess: () => {
 			form.reset();
 			unblock();
 			mutateList();
-			router.push(keepUrlParams(PAGE_ROUTES.core.DEV_BANNERS_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.DEV_BANNERS_LIST));
 		},
 	});
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type StopsCreateRequest, StopsCreateRequestSchema } from '@tmlmobilidade/go-infrastructure-pckg-types';
 import { type Stop } from '@tmlmobilidade/go-types-infrastructure';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
@@ -75,13 +75,13 @@ export function StopsCreateFormContextProvider({ children }: PropsWithChildren) 
 	const { action: handleCreate, isLoading: isCreating } = useHandleAction({
 		fetchFn: async () => {
 			if (!agenciesValid) throw new Error(t('stops:create.StopsCreateFormContextProvider.fields.agency_ids.required'));
-			return await fetchApiData<Stop>({ body: form.getValues(), method: 'POST', url: API_ROUTES.infrastructure.STOPS_CREATE });
+			return await fetchApiData<Stop>({ body: form.getValues(), method: 'POST', url: API_REGISTRY.infrastructure.STOPS_CREATE });
 		},
 		onSuccess: (response) => {
 			form.reset();
 			unblock();
 			closeStopsCreateModal();
-			window.location.href = keepUrlParams(PAGE_ROUTES.infrastructure.STOPS_DETAIL(response.data._id));
+			window.location.href = keepUrlParams(PAGE_REGISTRY.infrastructure.STOPS_DETAIL(response.data._id));
 		},
 	});
 

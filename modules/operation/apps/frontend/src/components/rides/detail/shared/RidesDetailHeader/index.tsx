@@ -2,7 +2,7 @@
 
 import { useRidesFavoritesData } from '@/components/rides/shared/use-rides-favorites-data';
 import { IconHeart, IconHeartFilled } from '@tabler/icons-react';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Ride } from '@tmlmobilidade/go-types-operation';
 import { hasPermissionResource } from '@tmlmobilidade/go-types-permissions';
 import { ProcessingStatus } from '@tmlmobilidade/go-types-shared';
@@ -75,11 +75,11 @@ export function RidesDetailHeader() {
 	// C. Handle actions
 
 	const handleClose = () => {
-		router.push(keepUrlParams(PAGE_ROUTES.operation.RIDES_LIST));
+		router.push(keepUrlParams(PAGE_REGISTRY.operation.RIDES_LIST));
 	};
 
 	const { action: handleUpdateProcessingStatus, isLoading: isUpdatingRideProcessingStatus } = useHandleAction<Ride, ProcessingStatus>({
-		fetchFn: async data => await fetchApiData<Ride, { processing_status: ProcessingStatus }>({ body: { processing_status: data }, method: 'PUT', url: API_ROUTES.operation.RIDES_DETAIL_PROCESSING_STATUS(rideId) }),
+		fetchFn: async data => await fetchApiData<Ride, { processing_status: ProcessingStatus }>({ body: { processing_status: data }, method: 'PUT', url: API_REGISTRY.operation.RIDES_DETAIL_PROCESSING_STATUS(rideId) }),
 		onSuccess: () => {
 			ridesDetailRideMutate();
 		},

@@ -2,7 +2,7 @@
 
 import { AuthenticationForm } from '@/components/auth/AuthenticationForm';
 import { IconCheck, IconX } from '@tabler/icons-react';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type AuthChangePasswordRequest, passwordRequirementsConditions, passwordRequirementsKeys, PasswordRequirementsSchema } from '@tmlmobilidade/go-core-pckg-types';
 import { type Session } from '@tmlmobilidade/go-types-core';
 import { fetchApiData, Label, PasswordInput, Section, Surface, TextInput, useHandleAction, useQueryState } from '@tmlmobilidade/ui';
@@ -76,14 +76,14 @@ export function ChangePasswordForm() {
 		// Skip if the token is present
 		if (tokenValue) return;
 		// Otherwise, redirect to the login page
-		window.location.href = PAGE_ROUTES.core.LOGIN_LIST;
+		window.location.href = PAGE_REGISTRY.core.LOGIN_LIST;
 	}, [tokenValue]);
 
 	const { action: handleChangePassword, isLoading: isChangingPassword } = useHandleAction({
 		fetchFn: async () => await fetchApiData<Session, AuthChangePasswordRequest>({
 			body: { password: passwordValue, token: tokenValue },
 			method: 'POST',
-			url: API_ROUTES.core.AUTH_CHANGE_PASSWORD,
+			url: API_REGISTRY.core.AUTH_CHANGE_PASSWORD,
 		}),
 		onError: ({ message }) => {
 			useToast.error({
@@ -96,7 +96,7 @@ export function ChangePasswordForm() {
 			setIsFormSubmitted(true);
 			// Wait for a few seconds before redirecting to login page
 			await new Promise(resolve => setTimeout(resolve, 3_000));
-			window.location.href = PAGE_ROUTES.core.LOGIN_LIST;
+			window.location.href = PAGE_REGISTRY.core.LOGIN_LIST;
 		},
 	});
 
@@ -119,7 +119,7 @@ export function ChangePasswordForm() {
 		<AuthenticationForm
 			description={t('unauthenticated:ChangePasswordForm.description')}
 			footerLabel={t('unauthenticated:ChangePasswordForm.footer.label')}
-			footerUrl={PAGE_ROUTES.core.LOGIN_LIST}
+			footerUrl={PAGE_REGISTRY.core.LOGIN_LIST}
 			loading={isChangingPassword}
 			onSubmit={handleChangePassword}
 			submitDisabled={isDisabled}

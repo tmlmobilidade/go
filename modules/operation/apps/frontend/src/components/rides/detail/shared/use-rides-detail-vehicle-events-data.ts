@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { type SimplifiedVehicleEvent } from '@tmlmobilidade/go-types-vehicle-events';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -32,7 +32,7 @@ export function useRidesDetailVehicleEventsData(): UseRidesDetailVehicleEventsDa
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<SimplifiedVehicleEvent[]>>(rideId && API_ROUTES.operation.RIDES_DETAIL_VEHICLE_EVENTS(rideId), {
+	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<SimplifiedVehicleEvent[]>>(rideId && API_REGISTRY.operation.RIDES_DETAIL_VEHICLE_EVENTS(rideId), {
 		fetcher: async (url: string) => await fetchApiData<SimplifiedVehicleEvent[]>({ url }),
 		refreshInterval: 15_000, // 15 seconds
 	});
