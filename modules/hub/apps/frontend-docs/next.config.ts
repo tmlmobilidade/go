@@ -13,9 +13,6 @@ const nextConfig: NextConfig = {
 		NEXT_PUBLIC_BASE_PATH: '/hub/docs',
 		NEXT_PUBLIC_ENVIRONMENT: process.env.ENVIRONMENT,
 	},
-	experimental: {
-		optimizePackageImports: ['@tmlmobilidade/ui'],
-	},
 	images: {
 		remotePatterns: [
 			{

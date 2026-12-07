@@ -1,0 +1,35 @@
+---
+title: "Regras de validação do GTFS"
+description: "O que o validador verifica nos dados da rede e como ler o relatório."
+---
+
+O validador GTFS do GO ajuda a identificar problemas nos dados de paragens, linhas, percursos e horários. Por exemplo, pode assinalar uma viagem associada a uma linha inexistente ou uma paragem demasiado afastada do traçado do percurso que a serve.
+
+## Como funciona
+
+O validador lê os ficheiros do GTFS e aplica as regras selecionadas para a validação. Algumas verificações dependem de outras. Por exemplo, se faltar o ficheiro das paragens, podem ser ignoradas as verificações que precisam das suas coordenadas. As verificações independentes podem decorrer em paralelo.
+
+O relatório identifica a regra que detetou cada problema e, quando aplicável, indica as linhas a consultar. A página de cada regra explica o que foi verificado e como corrigir o problema.
+
+## Severidades
+
+A severidade indica a importância atribuída a um problema e como este aparece no relatório.
+
+| Tipo | Como aparece ou funciona |
+|---|---|
+| <SeverityTag severity="info" /> | Apresenta o problema como informação. |
+| <SeverityTag severity="warning" /> | Apresenta o problema como aviso. |
+| <SeverityTag severity="error" /> | Apresenta o problema como erro. |
+
+## Modificadores
+
+Algumas regras aceitam modificadores para definir os valores que devem ser considerados válidos ou limites a aplicar.
+
+| Tipo | O que permite configurar | Exemplo |
+|---|---|---|
+| `Opções` | Uma lista de valores aceites. | Tipos de transporte permitidos. |
+| `Comparação` | Pares de valores que devem corresponder. | Identificador e nome de operador. |
+| `Limite` | Um limite numérico inteiro. | Número máximo de registos. |
+| `Texto` | Um texto esperado. | Nome do operador. |
+
+Cada página de regra indica se aceita modificadores e explica como os aplica.
