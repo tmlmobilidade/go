@@ -1,23 +1,33 @@
 /* * */
 
-import { resolveUptimePushUrl } from './resolve-push-url.js';
+import { getUptimeConfig, type UptimeApp } from './uptime-configs.js';
 
 export type UptimeStatus = 'up' | 'down';
 
 export type PushUptimeOptions = {
-	/** Override the push URL. Defaults to `UPTIME_KUMA_PUSH_URL`. */
-	pushUrl?: string
 	status?: UptimeStatus
 	msg?: string
 	pingMs?: number
 };
 
+/** Drop UI query junk (`?status=up&msg=OK&ping=`) so we always set params ourselves. */
+function basePushUrl(raw: string): string {
+	if (!raw) return '';
+	try {
+		const url = new URL(raw);
+		return `${url.origin}${url.pathname}`;
+	}
+	catch {
+		return raw.split('?')[0] ?? '';
+	}
+}
+
 /**
  * Send one heartbeat to an Uptime Kuma Push monitor.
  * No-ops when the URL is empty. Never throws — monitoring must not kill the worker.
  */
-export async function pushUptime(options: PushUptimeOptions = {}): Promise<void> {
-	const pushUrl = resolveUptimePushUrl(options.pushUrl);
+export async function pushUptime(app: UptimeApp, options: PushUptimeOptions = {}): Promise<void> {
+	const pushUrl = basePushUrl(getUptimeConfig(app, 'push_url'));
 	if (!pushUrl) return;
 
 	const url = new URL(pushUrl);

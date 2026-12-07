@@ -70,6 +70,8 @@ export const UPTIME_CONFIGS = {
 
 } as const satisfies Record<string, Record<Environment, UptimeConfigGroup>>;
 
+export type UptimeApp = keyof typeof UPTIME_CONFIGS;
+
 /**
  * Retrieves a property from the Uptime Kuma config for a tracker app and environment.
  * @param app Tracker app id (folder name), e.g. `pt-tml-cm-alsa-rawdb-stream`.
