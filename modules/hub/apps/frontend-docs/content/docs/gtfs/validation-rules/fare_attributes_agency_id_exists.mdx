@@ -1,6 +1,6 @@
 ---
-title: "fare_attributes_agency_id_exists"
-description: "Regra `fare_attributes_agency_id_exists`: verifica `agency_id` segundo a validação implementada."
+title: "Preenchimento de agency_id"
+description: "Verifica quando a coluna `agency_id` é exigida em `fare_attributes.txt`."
 ---
 
 ## Propriedades da regra
@@ -8,27 +8,32 @@ description: "Regra `fare_attributes_agency_id_exists`: verifica `agency_id` seg
 | Propriedade | Valor |
 | --- | --- |
 | Rule ID | `fare_attributes_agency_id_exists` |
-| Ficheiro(s) | `fare_attributes.txt` |
+| Ficheiro(s) | `fare_attributes.txt`, `agency.txt` |
 | Campo(s) | `agency_id` |
 | Tipo de dado | Identificador (texto) |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `agency_id`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#fare_attributestxt).
+Consulte a [definição dos campos de `fare_attributes.txt` no GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#fare_attributestxt).
 
 ## Como funciona
 
-A regra verifica se a coluna `agency_id` existe e se os valores necessários estão preenchidos em `fare_attributes.txt`. O campo é obrigatório em todas as severidades ativas. Valores vazios ou só com espaços contam como não preenchidos. Quando a coluna ou o preenchimento são exigidos, a regra reporta a coluna em falta ou as linhas vazias. Com severidade `ignore`, as regras de campo são ignoradas.
+A coluna tem de existir e estar preenchida em todas as linhas aplicáveis sempre que existem pelo menos dois registos em `agency.txt`. Valores vazios ou só com espaços contam como não preenchidos. Com `forbidden`, a regra aceita a ausência da coluna e assinala cada linha em que `agency_id` esteja preenchido. Com `fare_attributes.txt` ausente, a verificação é ignorada. Se faltar `agency.txt`, o preenchimento não é exigido.
 
 ## Exemplos
 
-| Estado de `agency_id` | Resultado |
-|---|---|
-| Coluna presente e valores preenchidos | A regra passa. |
-| Coluna ausente | É reportada se o campo for exigido nesta configuração. |
-| Valor vazio ou só com espaços | É reportado se o campo for obrigatório ou se a severidade configurada for `error`; caso contrário, passa. |
+| Configuração | Estado de `agency_id` | Resultado |
+| --- | --- | --- |
+| `warning` e dois registos em `agency.txt` | Coluna presente e preenchida | Passa. |
+| `warning` e dois registos em `agency.txt` | Coluna ausente | Reporta a coluna em falta. |
+| `warning` e dois registos em `agency.txt` | Valor em branco | Reporta a linha. |
+| `warning` e um registo em `agency.txt` | Coluna ausente | Passa sem exigir o campo. |
+| `error` e um registo em `agency.txt` | Valor em branco | Passa sem exigir o campo. |
+| `forbidden` | Valor preenchido | Reporta a linha. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Campo em falta ou vazio | Acrescente `agency_id` ao cabeçalho de `fare_attributes.txt` e preencha as linhas reportadas quando aplicável. |
+| --- | --- |
+| Coluna em falta | Acrescente `agency_id` ao cabeçalho de `fare_attributes.txt`. |
+| Valor em branco | Preencha `agency_id` nas linhas reportadas. |
+| Valor proibido | Deixe `agency_id` em branco nas linhas reportadas. |

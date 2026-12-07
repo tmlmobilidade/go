@@ -1,6 +1,6 @@
 ---
-title: "routes_route_text_color_valid"
-description: "Regra `routes_route_text_color_valid`: verifica `route_text_color` segundo a validação implementada."
+title: "Valores aceites em route_text_color"
+description: "Em `routes.txt`, a regra verifica se a cor contém exatamente seis algarismos hexadecimais, em maiúsculas ou minúsculas."
 ---
 
 ## Propriedades da regra
@@ -10,25 +10,27 @@ description: "Regra `routes_route_text_color_valid`: verifica `route_text_color`
 | Rule ID | `routes_route_text_color_valid` |
 | Ficheiro(s) | `routes.txt` |
 | Campo(s) | `route_text_color` |
-| Tipo de dado | Texto |
+| Tipo de dado | Cor hexadecimal |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `route_text_color`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes).
+Consulte a [definição dos campos de `routes.txt`](/reference/gtfs/schedule/routes).
 
 ## Como funciona
 
-A regra valida os valores não vazios de `route_text_color` em `routes.txt` segundo o critério implementado no validador. Valores vazios ou só com espaços são ignorados por esta verificação; a regra de preenchimento aplicável trata os campos obrigatórios. Cada valor inválido gera um problema associado à linha e ao campo. Com severidade `ignore`, a regra é ignorada.
+Para cada valor preenchido de `route_text_color`, verifica se a cor contém exatamente seis algarismos hexadecimais, em maiúsculas ou minúsculas. Envie a sequência sem `#` e sem espaços exteriores. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor de `route_text_color` | Resultado |
-|---|---|
-| Valor que cumpre o formato/domínio implementado | A regra passa. |
-| Valor fora do formato/domínio | A linha é reportada. |
-| Valor em branco | Tratado pela regra de preenchimento aplicável. |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `00aaff` | — | Passa. |
+| `#00aaff` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `00aaff` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor inválido | Corrija `route_text_color` na linha indicada para cumprir o formato ou domínio definido na especificação e na implementação. |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `route_text_color`, use um valor no formato aceite, como `00aaff`. |
+| Valor proibido | Deixe `route_text_color` em branco na linha reportada. |

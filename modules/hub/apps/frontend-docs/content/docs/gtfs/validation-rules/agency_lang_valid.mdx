@@ -1,6 +1,6 @@
 ---
-title: "agency_lang_valid"
-description: "Regra `agency_lang_valid`: verifica `agency_lang` segundo a validação implementada."
+title: "Valores aceites em agency_lang"
+description: "Em `agency.txt`, a regra verifica se o valor é uma etiqueta de idioma BCP 47 sem sublinhados."
 ---
 
 ## Propriedades da regra
@@ -10,25 +10,25 @@ description: "Regra `agency_lang_valid`: verifica `agency_lang` segundo a valida
 | Rule ID | `agency_lang_valid` |
 | Ficheiro(s) | `agency.txt` |
 | Campo(s) | `agency_lang` |
-| Tipo de dado | Texto |
+| Tipo de dado | Código de idioma (BCP 47) |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `agency_lang`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#agencytxt).
+Consulte a [definição dos campos de `agency.txt`](/reference/gtfs/schedule/agency).
 
 ## Como funciona
 
-A regra valida os valores não vazios de `agency_lang` em `agency.txt` segundo o critério implementado no validador. Valores vazios ou só com espaços são ignorados por esta verificação; a regra de preenchimento aplicável trata os campos obrigatórios. Cada valor inválido gera um problema associado à linha e ao campo. Com severidade `ignore`, a regra é ignorada.
+Para cada valor preenchido de `agency_lang`, verifica se o valor é uma etiqueta de idioma BCP 47 sem sublinhados. A regra retira os espaços exteriores antes de verificar. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha.
 
 ## Exemplos
 
-| Valor de `agency_lang` | Resultado |
-|---|---|
-| Valor que cumpre o formato/domínio implementado | A regra passa. |
-| Valor fora do formato/domínio | A linha é reportada. |
-| Valor em branco | Tratado pela regra de preenchimento aplicável. |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `pt-PT` | — | Passa. |
+| `pt_PT` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor inválido | Corrija `agency_lang` na linha indicada para cumprir o formato ou domínio definido na especificação e na implementação. |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `agency_lang`, use um valor no formato aceite, como `pt-PT`. |

@@ -1,6 +1,6 @@
 ---
-title: "stop_times_pickup_type_minimum_boardable"
-description: "Regra `stop_times_pickup_type_minimum_boardable`: verifica `pickup_type` segundo a validação implementada."
+title: "Número mínimo de paragens com embarque por viagem"
+description: "Verifica se cada viagem tem pelo menos o número configurado de registos que permitem embarque."
 ---
 
 ## Propriedades da regra
@@ -9,28 +9,27 @@ description: "Regra `stop_times_pickup_type_minimum_boardable`: verifica `pickup
 | --- | --- |
 | Rule ID | `stop_times_pickup_type_minimum_boardable` |
 | Ficheiro(s) | `stop_times.txt` |
-| Campo(s) | `pickup_type` |
-| Tipo de dado | Enumeração |
+| Campo(s) | `trip_id`, `pickup_type` |
+| Tipo de dado | Identificador e enumeração |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
-| Modificador | Inteiro não negativo opcional em `value`, definido em [`modifiers`](/reference/gtfs/validation-rules#modificadores). O mínimo predefinido é `1`; `0` faz a regra passar para todas as viagens. |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `integer` com um inteiro maior ou igual a zero em `value`. O valor predefinido é `1`. |
 
-A especificação descreve o campo `pickup_type`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#stop_timestxt).
+Consulte a [definição dos campos de `stop_times.txt`](/reference/gtfs/schedule/stop-times).
 
 ## Como funciona
 
-Conta, por viagem, as linhas de `stop_times.txt` que permitem embarque. Apenas `pickup_type=1` não conta; valores vazios contam como código `0`. Valores malformados também contam aqui, enquanto a regra de enum os valida separadamente. Viagens sem `trip_id` são ignoradas. Se o número contado for inferior ao mínimo, reporta a viagem e as linhas consideradas.
+A regra conta os horários de paragem por `trip_id`. Exclui da contagem apenas as linhas em que `pickup_type`, lido como inteiro, é `1`. Uma célula vazia, uma coluna ausente ou um valor malformado contam para o mínimo. A regra `stop_times_pickup_type_valid` verifica os códigos inválidos. São ignoradas linhas sem `trip_id`. Um modificador de outro tipo ou com valor negativo devolve um erro de configuração. Se a contagem ficar abaixo do mínimo, todas as linhas da viagem são reportadas.
 
 ## Exemplos
 
-| Mínimo | Códigos `pickup_type` da viagem | Resultado |
-|---:|---|---|
-| Predefinição `1` | `0` | Passa. |
-| Predefinição `1` | `1` | Reporta a viagem. |
-| `value: 2` | `0`, `1` | Reporta: só um local permite embarque. |
-| `value: 0` | Qualquer | Passa. |
+| Mínimo | Códigos numa viagem | Resultado |
+| --- | --- | --- |
+| `2` | `0`, `1`, em branco | Passa com dois registos elegíveis. |
+| `2` | `1`, `0` | Reporta a viagem com um registo elegível. |
+| `0` | `1`, `1` | Passa sem contar. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor ou condição inválida | Garanta que cada viagem tem pelo menos o número configurado de linhas com embarque permitido. |
+| --- | --- |
+| Total inferior ao mínimo | Confirme os valores de `pickup_type` e os horários de paragem da viagem de acordo com o serviço prestado. |

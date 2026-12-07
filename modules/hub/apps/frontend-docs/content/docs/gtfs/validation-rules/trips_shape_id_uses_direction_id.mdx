@@ -15,7 +15,7 @@ description: "Verifica se o final de `shape_id` corresponde ao `direction_id` da
 
 ## Como funciona
 
-Para cada viagem, verifica se `shape_id` termina em `_0` quando `direction_id` é `0`, ou em `_1` quando é `1`. Valores vazios de `shape_id` e sentidos ausentes ou fora de `0`/`1` são ignorados nesta regra e tratados pelas regras de preenchimento ou validade. Cada divergência gera um finding na linha de `trips.txt`. Com severidade `ignore`, a regra é ignorada.
+Para cada viagem, verifica se `shape_id` termina em `_0` quando `direction_id` é `0`, ou em `_1` quando é `1`. A regra lê `direction_id` como inteiro depois de retirar espaços. Compara o sufixo de `shape_id` sem remover espaços exteriores. Valores vazios de `shape_id` e sentidos ausentes ou fora de `0`/`1` são ignorados nesta regra e tratados pelas regras de preenchimento ou validade. Cada divergência gera um finding na linha de `trips.txt`. Com severidade `ignore`, a regra é ignorada.
 
 ## Como se relacionam
 
@@ -33,4 +33,4 @@ A comparação usa os campos da mesma linha de `trips.txt`; não consulta `shape
 
 | Problema | O que fazer |
 |---|---|
-| Sufixo incompatível | Altere `shape_id` para terminar em `_0` ou `_1`, de acordo com `direction_id`.
+| Sufixo incompatível | Altere `shape_id` para terminar em `_0` ou `_1`, de acordo com `direction_id`. |

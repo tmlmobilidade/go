@@ -1,6 +1,6 @@
 ---
-title: "fare_attributes_fare_id_unique"
-description: "Regra `fare_attributes_fare_id_unique`: verifica `fare_id` segundo a validação implementada."
+title: "Unicidade de fare_id"
+description: "Assinala valores repetidos de `fare_id` em `fare_attributes.txt`."
 ---
 
 ## Propriedades da regra
@@ -13,21 +13,22 @@ description: "Regra `fare_attributes_fare_id_unique`: verifica `fare_id` segundo
 | Tipo de dado | Identificador (texto) |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `fare_id`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#fare_attributestxt).
+Consulte a [definição dos campos de `fare_attributes.txt` no GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#fare_attributestxt).
 
 ## Como funciona
 
-A regra procura valores repetidos no campo `fare_id` de `fare_attributes.txt`. Quando encontra duplicados, reporta as linhas que contêm o valor repetido. A severidade dos problemas é configurada em `severity`.
+A regra agrupa os registos de `fare_attributes.txt` pelo valor exato de `fare_id`, incluindo maiúsculas, espaços e zeros iniciais. Ignora células vazias ou só com espaços e a ausência do ficheiro ou da coluna. Cada valor repetido origina um problema com todas as linhas em que aparece.
 
 ## Exemplos
 
-| Valores de `fare_id` | Resultado |
-|---|---|
-| `a`, `b` | A regra passa. |
-| `a`, `a` | As linhas com `a` são reportadas como duplicadas. |
+| Valores no ficheiro | Resultado |
+| --- | --- |
+| `A1`, `A2` | Passa. |
+| `A1`, `A1` | Reporta ambas as linhas. |
+| `A1`, `a1` | Passa, porque os valores são distintos. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor duplicado | Atribua identificadores distintos às linhas reportadas ou remova o registo duplicado, conforme o caso. |
+| --- | --- |
+| Valor repetido | Use valores distintos de `fare_id` ou corrija os registos duplicados. |

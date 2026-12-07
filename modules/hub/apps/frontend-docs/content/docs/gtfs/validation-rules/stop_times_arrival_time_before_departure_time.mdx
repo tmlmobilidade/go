@@ -1,6 +1,6 @@
 ---
-title: "stop_times_arrival_time_before_departure_time"
-description: "Regra `stop_times_arrival_time_before_departure_time`: verifica `arrival_time`, `departure_time` segundo a validação implementada."
+title: "Chegada anterior ou igual à partida"
+description: "Verifica se `arrival_time` é anterior ou igual a `departure_time` na mesma linha de horário."
 ---
 
 ## Propriedades da regra
@@ -10,24 +10,25 @@ description: "Regra `stop_times_arrival_time_before_departure_time`: verifica `a
 | Rule ID | `stop_times_arrival_time_before_departure_time` |
 | Ficheiro(s) | `stop_times.txt` |
 | Campo(s) | `arrival_time`, `departure_time` |
-| Tipo de dado | Hora (`HH:MM:SS`), Hora (`HH:MM:SS`) |
+| Tipo de dado | Hora do dia de serviço |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `arrival_time`, `departure_time`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/stop-times).
+Consulte a [definição dos campos de `stop_times.txt`](/reference/gtfs/schedule/stop-times).
 
 ## Como funciona
 
-A regra verifica a condição de limite ou comparação indicada pelo seu nome e implementada no código, nos campos `arrival_time`, `departure_time`. Os dados que não permitem aplicar essa comparação são tratados pela própria implementação. Os problemas são reportados nas linhas relevantes com a severidade configurada.
+A regra compara a chegada e a partida na mesma linha de `stop_times.txt`. As horas podem ser iguais ou ultrapassar a meia-noite do dia de serviço. Reporta a linha quando a chegada é posterior à partida. Ignora a comparação se uma das horas estiver em branco ou for inválida.
 
 ## Exemplos
 
-| Valores em `arrival_time`, `departure_time` | Resultado |
-|---|---|
-| Dentro da condição implementada | A regra passa. |
-| Fora do limite ou ordem esperada | A linha ou grupo é reportado. |
+| Valores comparados | Resultado |
+| --- | --- |
+| `23:59:00`, `24:02:00` | Passa. |
+| `09:02:00`, `09:01:00` | Reporta a linha. |
+| `09:00:00`, `09:00:00` | Passa. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Limite ou comparação não cumprida | Ajuste os valores em `arrival_time`, `departure_time` nas linhas reportadas para cumprir a condição da regra. |
+| --- | --- |
+| Chegada posterior à partida | Corrija as horas na linha reportada e use horas a partir de `24:00:00` quando o serviço prossegue depois da meia-noite. |

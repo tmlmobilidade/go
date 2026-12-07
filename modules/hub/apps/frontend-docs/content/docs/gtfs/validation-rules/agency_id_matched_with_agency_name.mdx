@@ -1,6 +1,6 @@
 ---
-title: "agency_id_matched_with_agency_name"
-description: "Verifica se cada par de `agency_id` e `agency_name` corresponde a um par configurado."
+title: "Correspondência entre o identificador e o nome do operador"
+description: "Verifica se cada par de `agency_id` e `agency_name` coincide com um dos pares configurados."
 ---
 
 ## Propriedades da regra
@@ -12,22 +12,25 @@ description: "Verifica se cada par de `agency_id` e `agency_name` corresponde a 
 | Campo(s) | `agency_id`, `agency_name` |
 | Tipo de dado | Identificadores e texto |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
-| Modificador | Lista de pares `key`/`value` que associa `agency_id` a `agency_name`, definida em [`modifiers`](/reference/gtfs/validation-rules#modificadores). |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `compare` com uma lista de pares em `values`. Cada par indica `agency_id` em `key` e `agency_name` em `value`. |
+
+Consulte a [definição dos campos de `agency.txt`](/reference/gtfs/schedule/agency).
 
 ## Como funciona
 
-Compara cada par exato de `agency_id` e `agency_name` com os pares configurados. Sem pares configurados, passa sem verificar. Se `agency.txt` estiver ausente, passa sem findings. Cada par não configurado gera um finding na linha da entidade, associado a `agency_id`.
+Se o modificador for omitido ou se faltar `agency.txt`, a comparação é ignorada. Quando a lista é fornecida, a regra compara o par exato em todas as linhas, incluindo células ou colunas em falta, representadas por texto vazio. Uma lista vazia rejeita todos os pares. Cada par sem correspondência é reportado na respetiva linha, em `agency_id`.
 
 ## Exemplos
 
-| Configuração de pares | Par no ficheiro | Resultado |
-|---|---|---|
+| Pares configurados | Par em `agency.txt` | Resultado |
+| --- | --- | --- |
 | `A` → `Operador A` | `A`, `Operador A` | Passa. |
 | `A` → `Operador A` | `A`, `Operador B` | Reporta a linha. |
-| Lista vazia/omitida | Qualquer par | Passa sem verificar. |
+| Lista vazia | `A`, `Operador A` | Reporta a linha. |
+| Modificador omitido | Qualquer par | A comparação é ignorada. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor ou condição inválida | Corrija o `agency_id` ou o `agency_name` para corresponder a um dos pares configurados. |
+| --- | --- |
+| Par sem correspondência | Corrija `agency_id` ou `agency_name` para corresponder ao par previsto na configuração. |

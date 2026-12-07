@@ -1,6 +1,6 @@
 ---
-title: "vehicles_vehicle_id_unique"
-description: "Regra `vehicles_vehicle_id_unique`: verifica `vehicle_id` segundo a validação implementada."
+title: "Unicidade de vehicle_id"
+description: "Assinala valores repetidos de `vehicle_id` em `vehicles.txt`."
 ---
 
 ## Propriedades da regra
@@ -13,21 +13,22 @@ description: "Regra `vehicles_vehicle_id_unique`: verifica `vehicle_id` segundo 
 | Tipo de dado | Identificador (texto) |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `vehicle_id`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/vehicles).
+Consulte a [definição dos campos de `vehicles.txt`](/reference/gtfs/schedule/vehicles).
 
 ## Como funciona
 
-A regra procura valores repetidos no campo `vehicle_id` de `vehicles.txt`. Quando encontra duplicados, reporta as linhas que contêm o valor repetido. A severidade dos problemas é configurada em `severity`.
+A regra agrupa os registos de `vehicles.txt` pelo valor exato de `vehicle_id`, incluindo maiúsculas, espaços e zeros iniciais. Ignora células vazias ou só com espaços e a ausência do ficheiro ou da coluna. Cada valor repetido origina um problema com todas as linhas em que aparece.
 
 ## Exemplos
 
-| Valores de `vehicle_id` | Resultado |
-|---|---|
-| `a`, `b` | A regra passa. |
-| `a`, `a` | As linhas com `a` são reportadas como duplicadas. |
+| Valores no ficheiro | Resultado |
+| --- | --- |
+| `A1`, `A2` | Passa. |
+| `A1`, `A1` | Reporta ambas as linhas. |
+| `A1`, `a1` | Passa, porque os valores são distintos. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor duplicado | Atribua identificadores distintos às linhas reportadas ou remova o registo duplicado, conforme o caso. |
+| --- | --- |
+| Valor repetido | Use valores distintos de `vehicle_id` ou corrija os registos duplicados. |

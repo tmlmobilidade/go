@@ -1,6 +1,6 @@
 ---
-title: "routes_route_id_unique"
-description: "Regra `routes_route_id_unique`: verifica `route_id` segundo a validação implementada."
+title: "Unicidade de route_id"
+description: "Assinala valores repetidos de `route_id` em `routes.txt`."
 ---
 
 ## Propriedades da regra
@@ -13,21 +13,22 @@ description: "Regra `routes_route_id_unique`: verifica `route_id` segundo a vali
 | Tipo de dado | Identificador (texto) |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `route_id`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes).
+Consulte a [definição dos campos de `routes.txt`](/reference/gtfs/schedule/routes).
 
 ## Como funciona
 
-A regra procura valores repetidos no campo `route_id` de `routes.txt`. Quando encontra duplicados, reporta as linhas que contêm o valor repetido. A severidade dos problemas é configurada em `severity`.
+A regra agrupa os registos de `routes.txt` pelo valor exato de `route_id`, incluindo maiúsculas, espaços e zeros iniciais. Ignora células vazias ou só com espaços e a ausência do ficheiro ou da coluna. Cada valor repetido origina um problema com todas as linhas em que aparece.
 
 ## Exemplos
 
-| Valores de `route_id` | Resultado |
-|---|---|
-| `a`, `b` | A regra passa. |
-| `a`, `a` | As linhas com `a` são reportadas como duplicadas. |
+| Valores no ficheiro | Resultado |
+| --- | --- |
+| `A1`, `A2` | Passa. |
+| `A1`, `A1` | Reporta ambas as linhas. |
+| `A1`, `a1` | Passa, porque os valores são distintos. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor duplicado | Atribua identificadores distintos às linhas reportadas ou remova o registo duplicado, conforme o caso. |
+| --- | --- |
+| Valor repetido | Use valores distintos de `route_id` ou corrija os registos duplicados. |

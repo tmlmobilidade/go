@@ -1,6 +1,6 @@
 ---
-title: "agency_phone_valid"
-description: "Regra `agency_phone_valid`: verifica `agency_phone` segundo a validação implementada."
+title: "Valores aceites em agency_phone"
+description: "Em `agency.txt`, a regra verifica se o formato contém pelo menos um algarismo e usa apenas a pontuação ou o sufixo alfanumérico aceites."
 ---
 
 ## Propriedades da regra
@@ -10,25 +10,25 @@ description: "Regra `agency_phone_valid`: verifica `agency_phone` segundo a vali
 | Rule ID | `agency_phone_valid` |
 | Ficheiro(s) | `agency.txt` |
 | Campo(s) | `agency_phone` |
-| Tipo de dado | Texto |
+| Tipo de dado | Número de telefone |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `agency_phone`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#agencytxt).
+Consulte a [definição dos campos de `agency.txt`](/reference/gtfs/schedule/agency).
 
 ## Como funciona
 
-A regra valida os valores não vazios de `agency_phone` em `agency.txt` segundo o critério implementado no validador. Valores vazios ou só com espaços são ignorados por esta verificação; a regra de preenchimento aplicável trata os campos obrigatórios. Cada valor inválido gera um problema associado à linha e ao campo. Com severidade `ignore`, a regra é ignorada.
+Para cada valor preenchido de `agency_phone`, verifica se o formato contém pelo menos um algarismo e usa apenas a pontuação ou o sufixo alfanumérico aceites. A regra retira os espaços exteriores antes de verificar. São aceites espaços, parênteses, pontos e hífenes na parte numérica, um prefixo `+` ou `(+` e um sufixo começado por uma letra, como em `503-238-RIDE`. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha.
 
 ## Exemplos
 
-| Valor de `agency_phone` | Resultado |
-|---|---|
-| Valor que cumpre o formato/domínio implementado | A regra passa. |
-| Valor fora do formato/domínio | A linha é reportada. |
-| Valor em branco | Tratado pela regra de preenchimento aplicável. |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `+351 210 000 000` | — | Passa. |
+| `telefone` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor inválido | Corrija `agency_phone` na linha indicada para cumprir o formato ou domínio definido na especificação e na implementação. |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `agency_phone`, use um valor no formato aceite, como `+351 210 000 000`. |

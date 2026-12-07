@@ -1,6 +1,6 @@
 ---
-title: "shapes_shape_dist_traveled_equals_geo_length"
-description: "Regra `shapes_shape_dist_traveled_equals_geo_length`: verifica `shape_dist_traveled` segundo a validação implementada."
+title: "Distância declarada próxima do comprimento do traçado"
+description: "Verifica se o maior valor de `shape_dist_traveled` difere até 10 metros do comprimento geográfico do traçado."
 ---
 
 ## Propriedades da regra
@@ -9,25 +9,26 @@ description: "Regra `shapes_shape_dist_traveled_equals_geo_length`: verifica `sh
 | --- | --- |
 | Rule ID | `shapes_shape_dist_traveled_equals_geo_length` |
 | Ficheiro(s) | `shapes.txt` |
-| Campo(s) | `shape_dist_traveled` |
-| Tipo de dado | Número |
+| Campo(s) | `shape_id`, `shape_pt_sequence`, `shape_pt_lat`, `shape_pt_lon`, `shape_dist_traveled` |
+| Tipo de dado | Identificador, sequência numérica, coordenadas e distância |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `shape_dist_traveled`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/shapes).
+Consulte a [definição dos campos de `shapes.txt`](/reference/gtfs/schedule/shapes).
 
 ## Como funciona
 
-A regra compara ou agrupa os registos de `shapes.txt` usando os campos `shape_dist_traveled`. Reporta as linhas que não cumprem a condição de consistência implementada; os casos sem dados necessários são ignorados quando assim definido no código. A severidade é a configurada em `severity`.
+Por `shape_id`, a regra ordena os pontos numericamente por `shape_pt_sequence` e soma as distâncias esféricas entre pontos consecutivos. Converte o maior valor válido de `shape_dist_traveled` de quilómetros para metros e compara-o com essa soma. Se a diferença absoluta for superior a 10 metros, reporta todas as linhas que declaram o máximo. A regra ignora traçados com menos de dois pontos, coordenadas inválidas ou sequências ausentes, inválidas ou repetidas. Também ignora traçados sem uma distância declarada válida.
 
 ## Exemplos
 
-| Valores em `shape_dist_traveled` | Resultado |
-|---|---|
-| Registos cumprem a condição comum | A regra passa. |
-| Registos entram em conflito ou não correspondem | As linhas envolvidas são reportadas. |
+| Comprimento geográfico | Maior distância declarada | Resultado |
+| --- | --- | --- |
+| 1000 m | `1.009` km | Passa. |
+| 1000 m | `1.011` km | Reporta as linhas com a distância máxima. |
+| 1000 m | `0.990` km | Passa no limite de 10 m. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Inconsistência | Compare os valores dos campos `shape_dist_traveled` nas linhas reportadas e corrija os registos para cumprir a condição da regra. |
+| --- | --- |
+| Diferença superior a 10 m | Confirme as coordenadas e a ordem dos pontos e recalcule `shape_dist_traveled` em quilómetros. |

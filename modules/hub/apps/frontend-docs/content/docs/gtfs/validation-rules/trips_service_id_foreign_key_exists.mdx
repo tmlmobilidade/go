@@ -1,6 +1,6 @@
 ---
-title: "trips_service_id_foreign_key_exists"
-description: "Regra `trips_service_id_foreign_key_exists`: verifica `service_id` segundo a validação implementada."
+title: "Referência de service_id em trips.txt"
+description: "Em trips.txt, a regra procura o valor de `service_id` em `calendar.txt` no campo `service_id` ou `calendar_dates.txt` no campo `service_id`."
 ---
 
 ## Propriedades da regra
@@ -8,26 +8,31 @@ description: "Regra `trips_service_id_foreign_key_exists`: verifica `service_id`
 | Propriedade | Valor |
 | --- | --- |
 | Rule ID | `trips_service_id_foreign_key_exists` |
-| Ficheiro(s) | `trips.txt` |
+| Ficheiro(s) | `trips.txt`, `calendar.txt`, `calendar_dates.txt` |
 | Campo(s) | `service_id` |
 | Tipo de dado | Identificador (texto) |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `service_id`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#tripstxt).
+Consulte a [definição dos campos de `trips.txt`](/reference/gtfs/schedule/trips).
 
 ## Como funciona
 
-A regra compara os valores de `service_id` em `trips.txt` com os identificadores existentes no ficheiro de destino definido pela relação. Uma referência sem correspondência gera um problema associado à linha de origem. Valores em falta são tratados pela regra de preenchimento correspondente.
+A regra procura o valor de `service_id` em `calendar.txt` no campo `service_id` ou `calendar_dates.txt` no campo `service_id`. A comparação é exata e distingue maiúsculas de minúsculas, espaços e zeros iniciais. Ignora valores em branco e a ausência do ficheiro ou da coluna de origem. Reporta a linha de origem de cada referência sem correspondência. Um destino sem ficheiro ou coluna é tratado como um conjunto vazio de identificadores.
+
+## Como se relacionam
+
+`trips.txt` → `service_id` referencia `calendar.txt` → `service_id` ou `calendar_dates.txt` → `service_id`.
 
 ## Exemplos
 
-| Valor em `service_id` | Correspondência no destino | Resultado |
-|---|---|---|
-| `id-1` | `id-1` | A referência passa. |
-| `id-2` | Não existe | É reportada a referência desconhecida. |
+| Valor na origem | Valores no destino | Resultado |
+| --- | --- | --- |
+| `id-1` | `id-1` | Passa. |
+| `id-2` | Apenas `id-1` | Reporta a linha de origem. |
+| `id-1` | Faltam todos os ficheiros de destino | Reporta a linha se faltar correspondência em todos os destinos. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Referência desconhecida | Corrija `service_id` na linha indicada ou acrescente o registo correspondente ao ficheiro de destino. |
+| --- | --- |
+| Referência desconhecida | Corrija `service_id` em `trips.txt` ou inclua a referência válida no destino aplicável. |

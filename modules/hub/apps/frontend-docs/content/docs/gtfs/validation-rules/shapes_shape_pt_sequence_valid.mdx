@@ -1,6 +1,6 @@
 ---
-title: "shapes_shape_pt_sequence_valid"
-description: "Regra `shapes_shape_pt_sequence_valid`: verifica `shape_pt_sequence` segundo a validação implementada."
+title: "Valores aceites em shape_pt_sequence"
+description: "Em `shapes.txt`, a regra verifica se o valor é um inteiro decimal não negativo representável em 64 bits."
 ---
 
 ## Propriedades da regra
@@ -10,25 +10,27 @@ description: "Regra `shapes_shape_pt_sequence_valid`: verifica `shape_pt_sequenc
 | Rule ID | `shapes_shape_pt_sequence_valid` |
 | Ficheiro(s) | `shapes.txt` |
 | Campo(s) | `shape_pt_sequence` |
-| Tipo de dado | Número |
+| Tipo de dado | Inteiro não negativo |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `shape_pt_sequence`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/shapes).
+Consulte a [definição dos campos de `shapes.txt`](/reference/gtfs/schedule/shapes).
 
 ## Como funciona
 
-A regra valida os valores não vazios de `shape_pt_sequence` em `shapes.txt` segundo o critério implementado no validador. Valores vazios ou só com espaços são ignorados por esta verificação; a regra de preenchimento aplicável trata os campos obrigatórios. Cada valor inválido gera um problema associado à linha e ao campo. Com severidade `ignore`, a regra é ignorada.
+Para cada valor preenchido de `shape_pt_sequence`, verifica se o valor é um inteiro decimal não negativo representável em 64 bits. A regra retira os espaços exteriores antes de verificar. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor de `shape_pt_sequence` | Resultado |
-|---|---|
-| Valor que cumpre o formato/domínio implementado | A regra passa. |
-| Valor fora do formato/domínio | A linha é reportada. |
-| Valor em branco | Tratado pela regra de preenchimento aplicável. |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `0` | — | Passa. |
+| `-1` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `0` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor inválido | Corrija `shape_pt_sequence` na linha indicada para cumprir o formato ou domínio definido na especificação e na implementação. |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `shape_pt_sequence`, use um valor no formato aceite, como `0`. |
+| Valor proibido | Deixe `shape_pt_sequence` em branco na linha reportada. |

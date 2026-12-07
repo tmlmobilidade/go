@@ -15,7 +15,7 @@ description: "Verifica se as viagens da mesma linha e sentido partilham a mesma 
 
 ## Como funciona
 
-A regra ordena as distâncias de cada viagem por `stop_sequence` numérico (em empates, pela distância) e compara as listas dentro do mesmo `route_id` e `direction_id`. As listas numéricas têm de ser idênticas; o finding inclui as linhas de `stop_times.txt` comparadas. São ignoradas tabelas ou a coluna necessárias em falta, viagens sem linha/sentido ou com ID ambíguo, e viagens sem horários, sequência inteira ou distância numérica finita. Com severidade `ignore`, a regra é ignorada.
+A regra ordena as distâncias de cada viagem por `stop_sequence` numérico (em empates, pela distância) e compara as listas dentro do mesmo `route_id` e `direction_id`. As listas numéricas têm de ser idênticas; o finding inclui as linhas de `stop_times.txt` comparadas. A verificação é ignorada se faltar `trips.txt`, `stop_times.txt` ou a coluna `shape_dist_traveled`. A regra exclui viagens sem linha, sentido ou horários, com identificador ambíguo ou com algum horário sem sequência inteira ou distância numérica finita. Com severidade `ignore`, a regra é ignorada.
 
 ## Como se relacionam
 

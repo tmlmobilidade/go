@@ -1,6 +1,6 @@
 ---
-title: "stops_zone_id_foreign_key_exists"
-description: "Regra `stops_zone_id_foreign_key_exists`: verifica `zone_id` segundo a validação implementada."
+title: "Referência de zone_id em stops.txt"
+description: "Em stops.txt, a regra procura o valor de `zone_id` em `zones.txt` no campo `zone_id`."
 ---
 
 ## Propriedades da regra
@@ -8,26 +8,31 @@ description: "Regra `stops_zone_id_foreign_key_exists`: verifica `zone_id` segun
 | Propriedade | Valor |
 | --- | --- |
 | Rule ID | `stops_zone_id_foreign_key_exists` |
-| Ficheiro(s) | `stops.txt` |
+| Ficheiro(s) | `stops.txt`, `zones.txt` |
 | Campo(s) | `zone_id` |
 | Tipo de dado | Identificador (texto) |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `zone_id`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/stops).
+Consulte a [definição dos campos de `stops.txt`](/reference/gtfs/schedule/stops).
 
 ## Como funciona
 
-A regra compara os valores de `zone_id` em `stops.txt` com os identificadores existentes no ficheiro de destino definido pela relação. Uma referência sem correspondência gera um problema associado à linha de origem. Valores em falta são tratados pela regra de preenchimento correspondente.
+A regra procura o valor de `zone_id` em `zones.txt` no campo `zone_id`. A comparação é exata e distingue maiúsculas de minúsculas, espaços e zeros iniciais. Ignora valores em branco e a ausência do ficheiro ou da coluna de origem. Reporta a linha de origem de cada referência sem correspondência. O ficheiro `zones.txt` é uma extensão do feed. A regra só faz esta verificação quando o ficheiro está presente. Se estiver presente e faltar a coluna de destino, cada referência preenchida é reportada.
+
+## Como se relacionam
+
+`stops.txt` → `zone_id` referencia `zones.txt` → `zone_id`.
 
 ## Exemplos
 
-| Valor em `zone_id` | Correspondência no destino | Resultado |
-|---|---|---|
-| `id-1` | `id-1` | A referência passa. |
-| `id-2` | Não existe | É reportada a referência desconhecida. |
+| Valor na origem | Valores no destino | Resultado |
+| --- | --- | --- |
+| `id-1` | `id-1` | Passa. |
+| `id-2` | Apenas `id-1` | Reporta a linha de origem. |
+| `id-1` | Falta o ficheiro de destino | A verificação é ignorada. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Referência desconhecida | Corrija `zone_id` na linha indicada ou acrescente o registo correspondente ao ficheiro de destino. |
+| --- | --- |
+| Referência desconhecida | Corrija `zone_id` em `stops.txt` ou inclua a referência válida no destino aplicável. |

@@ -1,6 +1,6 @@
 ---
-title: "routes_route_color_route_text_color_contrast"
-description: "Regra `routes_route_color_route_text_color_contrast`: verifica `route_color`, `route_text_color` segundo a validação implementada."
+title: "Contraste entre a cor da linha e a cor do texto"
+description: "Verifica se o contraste entre `route_color` e `route_text_color` é de pelo menos 4,5:1."
 ---
 
 ## Propriedades da regra
@@ -10,24 +10,25 @@ description: "Regra `routes_route_color_route_text_color_contrast`: verifica `ro
 | Rule ID | `routes_route_color_route_text_color_contrast` |
 | Ficheiro(s) | `routes.txt` |
 | Campo(s) | `route_color`, `route_text_color` |
-| Tipo de dado | Texto, Texto |
+| Tipo de dado | Cor hexadecimal |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `route_color`, `route_text_color`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes).
+Consulte a [definição dos campos de `routes.txt`](/reference/gtfs/schedule/routes).
 
 ## Como funciona
 
-A regra compara ou agrupa os registos de `routes.txt` usando os campos `route_color`, `route_text_color`. Reporta as linhas que não cumprem a condição de consistência implementada; os casos sem dados necessários são ignorados quando assim definido no código. A severidade é a configurada em `severity`.
+A regra calcula o rácio de contraste WCAG entre o fundo e o texto de cada linha. Só compara cores representadas por seis dígitos hexadecimais, sem prefixo `#` nem espaços exteriores. Um rácio de 4,5:1 passa. Se uma das cores estiver ausente ou tiver formato inválido, a comparação é ignorada.
 
 ## Exemplos
 
-| Valores em `route_color`, `route_text_color` | Resultado |
-|---|---|
-| Registos cumprem a condição comum | A regra passa. |
-| Registos entram em conflito ou não correspondem | As linhas envolvidas são reportadas. |
+| Valores comparados | Resultado |
+| --- | --- |
+| `FFFFFF`, `000000` | Passa. |
+| `FFFFFF`, `EEEEEE` | Reporta a linha. |
+| `FFFFFF`, `#000000` | A comparação é ignorada. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Inconsistência | Compare os valores dos campos `route_color`, `route_text_color` nas linhas reportadas e corrija os registos para cumprir a condição da regra. |
+| --- | --- |
+| Contraste insuficiente | Escolha uma combinação de cores de fundo e texto com contraste de pelo menos 4,5:1. |

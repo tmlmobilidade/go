@@ -1,6 +1,6 @@
 ---
-title: "feed_info_feed_lang_valid"
-description: "Regra `feed_info_feed_lang_valid`: verifica `feed_lang` segundo a validação implementada."
+title: "Valores aceites em feed_lang"
+description: "Em `feed_info.txt`, a regra verifica se o valor é uma etiqueta de idioma BCP 47 sem sublinhados."
 ---
 
 ## Propriedades da regra
@@ -10,25 +10,27 @@ description: "Regra `feed_info_feed_lang_valid`: verifica `feed_lang` segundo a 
 | Rule ID | `feed_info_feed_lang_valid` |
 | Ficheiro(s) | `feed_info.txt` |
 | Campo(s) | `feed_lang` |
-| Tipo de dado | Texto |
+| Tipo de dado | Código de idioma (BCP 47) |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `feed_lang`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/feed-info).
+Consulte a [definição dos campos de `feed_info.txt`](/reference/gtfs/schedule/feed-info).
 
 ## Como funciona
 
-A regra valida os valores não vazios de `feed_lang` em `feed_info.txt` segundo o critério implementado no validador. Valores vazios ou só com espaços são ignorados por esta verificação; a regra de preenchimento aplicável trata os campos obrigatórios. Cada valor inválido gera um problema associado à linha e ao campo. Com severidade `ignore`, a regra é ignorada.
+Para cada valor preenchido de `feed_lang`, verifica se o valor é uma etiqueta de idioma BCP 47 sem sublinhados. A regra retira os espaços exteriores antes de verificar. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor de `feed_lang` | Resultado |
-|---|---|
-| Valor que cumpre o formato/domínio implementado | A regra passa. |
-| Valor fora do formato/domínio | A linha é reportada. |
-| Valor em branco | Tratado pela regra de preenchimento aplicável. |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `pt-PT` | — | Passa. |
+| `pt_PT` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `pt-PT` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor inválido | Corrija `feed_lang` na linha indicada para cumprir o formato ou domínio definido na especificação e na implementação. |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `feed_lang`, use um valor no formato aceite, como `pt-PT`. |
+| Valor proibido | Deixe `feed_lang` em branco na linha reportada. |

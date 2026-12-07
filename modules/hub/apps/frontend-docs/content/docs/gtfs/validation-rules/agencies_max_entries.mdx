@@ -1,6 +1,6 @@
 ---
-title: "agencies_max_entries"
-description: "Regra `agencies_max_entries`: verifica `agency.txt` segundo a validação implementada."
+title: "Número máximo de registos de operadores"
+description: "Verifica se o número de registos em `agency.txt` é menor ou igual ao máximo configurado."
 ---
 
 ## Propriedades da regra
@@ -10,22 +10,30 @@ description: "Regra `agencies_max_entries`: verifica `agency.txt` segundo a vali
 | Rule ID | `agencies_max_entries` |
 | Ficheiro(s) | `agency.txt` |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
-| Modificador | Um inteiro não negativo em `modifiers`, definido em [`modificadores`](/reference/gtfs/validation-rules#modificadores). É obrigatório; `0` permite zero linhas. |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `integer` com um inteiro maior ou igual a zero em `value`. O limite é obrigatório. Por exemplo, `{"type":"integer","value":2}` permite até dois registos. |
 
 ## Como funciona
 
-Conta as linhas de dados de `agency.txt` e compara o total com o máximo configurado. O ficheiro ausente é ignorado nesta regra e tratado por `agency_file_exists`. Se o total exceder o máximo, gera um finding ao nível do ficheiro.
+A regra conta todas as linhas de dados de `agency.txt`, incluindo registos com `agency_id` repetido ou vazio. O cabeçalho fica fora da contagem. Se o total exceder o máximo, o relatório indica o total e o limite num único problema associado ao ficheiro.
+
+| Passo | Condição | Se sim | Se não |
+| --- | --- | --- | --- |
+| 1 | O máximo é um inteiro maior ou igual a zero? | Avança para o passo 2. | Devolve um erro de configuração. |
+| 2 | Existe `agency.txt`? | Avança para o passo 3. | Ignora a contagem. A regra `agency_file_exists` verifica a presença. |
+| 3 | O número de registos é menor ou igual ao máximo? | Passa. | Reporta o total e o máximo. |
 
 ## Exemplos
 
-| Máximo | Linhas em `agency.txt` | Resultado |
-|---|---:|---|
-| `2` | 2 | Passa. |
-| `2` | 3 | Reporta o total. |
-| `0` | 0 | Passa. |
+| Máximo configurado | Registos em `agency.txt` | Resultado |
+| --- | --- | --- |
+| 2 | 2 | Passa. |
+| 2 | 3, dois deles com o mesmo `agency_id` | Reporta 3 registos para um máximo de 2. |
+| 0 | 0 | Passa. |
+| 2 | Ficheiro ausente | A contagem é ignorada. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor ou condição inválida | Reduza o número de registos de `agency.txt` até ao máximo configurado. |
+| --- | --- |
+| Total acima do máximo | Confirme quantos operadores o feed deve incluir. Corrija registos indevidos ou duplicados em `agency.txt` e mantenha as referências de `agency_id` consistentes. |
+| Limite ausente ou inválido | Configure um máximo inteiro maior ou igual a zero em `modifiers.value`. |

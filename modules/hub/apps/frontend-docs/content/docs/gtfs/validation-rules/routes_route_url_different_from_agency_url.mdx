@@ -1,6 +1,6 @@
 ---
-title: "routes_route_url_different_from_agency_url"
-description: "Regra `routes_route_url_different_from_agency_url`: verifica `route_url` segundo a validação implementada."
+title: "URL da linha diferente do URL do operador"
+description: "Assinala linhas cujo `route_url` coincide com o `agency_url` do operador."
 ---
 
 ## Propriedades da regra
@@ -8,26 +8,31 @@ description: "Regra `routes_route_url_different_from_agency_url`: verifica `rout
 | Propriedade | Valor |
 | --- | --- |
 | Rule ID | `routes_route_url_different_from_agency_url` |
-| Ficheiro(s) | `routes.txt` |
-| Campo(s) | `route_url` |
-| Tipo de dado | URL |
+| Ficheiro(s) | `routes.txt`, `agency.txt` |
+| Campo(s) | `agency_id`, `route_url`, `agency_url` |
+| Tipo de dado | Identificador e URL |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `route_url`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#routestxt).
+Consulte a [definição dos campos de `routes.txt`](/reference/gtfs/schedule/routes).
 
 ## Como funciona
 
-A regra compara ou agrupa os registos de `routes.txt` usando os campos `route_url`. Reporta as linhas que não cumprem a condição de consistência implementada; os casos sem dados necessários são ignorados quando assim definido no código. A severidade é a configurada em `severity`.
+A regra compara os dois URL como texto, incluindo maiúsculas, espaços e barras finais. Só reporta uma igualdade quando o URL da linha está preenchido. Se a referência ao operador for desconhecida ou ambígua, ou se faltar um dos URL, a comparação é ignorada.
+
+## Como se relacionam
+
+A linha é ligada ao operador pelo valor exato de `agency_id`. Se a linha não indicar `agency_id` e existir um único registo em `agency.txt`, a regra usa esse registo.
 
 ## Exemplos
 
-| Valores em `route_url` | Resultado |
-|---|---|
-| Registos cumprem a condição comum | A regra passa. |
-| Registos entram em conflito ou não correspondem | As linhas envolvidas são reportadas. |
+| Valores comparados | Resultado |
+| --- | --- |
+| `https://example.org/linha/1`, `https://example.org` | Passa. |
+| `https://example.org` nos dois campos | Reporta a linha de `routes.txt`. |
+| Sem `agency_id` na linha e com mais de um operador | A comparação é ignorada. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Inconsistência | Compare os valores dos campos `route_url` nas linhas reportadas e corrija os registos para cumprir a condição da regra. |
+| --- | --- |
+| URL repetido | Em `route_url`, use o endereço da página específica da linha. |

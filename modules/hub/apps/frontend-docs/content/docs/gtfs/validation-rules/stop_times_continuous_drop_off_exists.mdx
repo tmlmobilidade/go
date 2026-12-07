@@ -1,6 +1,6 @@
 ---
-title: "stop_times_continuous_drop_off_exists"
-description: "Regra `stop_times_continuous_drop_off_exists`: verifica `continuous_drop_off` segundo a validação implementada."
+title: "Preenchimento de continuous_drop_off"
+description: "Verifica quando a coluna `continuous_drop_off` é exigida em `stop_times.txt`."
 ---
 
 ## Propriedades da regra
@@ -13,22 +13,24 @@ description: "Regra `stop_times_continuous_drop_off_exists`: verifica `continuou
 | Tipo de dado | Texto |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `continuous_drop_off`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#stop_timestxt).
+Consulte a [definição dos campos de `stop_times.txt`](/reference/gtfs/schedule/stop-times).
 
 ## Como funciona
 
-A regra verifica se a coluna `continuous_drop_off` existe e se os valores necessários estão preenchidos em `stop_times.txt`. O campo é opcional; só é exigido quando a severidade configurada é `error`. Valores vazios ou só com espaços contam como não preenchidos. Quando a coluna ou o preenchimento são exigidos, a regra reporta a coluna em falta ou as linhas vazias. Com severidade `ignore`, as regras de campo são ignoradas.
+A coluna tem de existir e estar preenchida em todas as linhas aplicáveis sempre que a severidade é `error`. Valores vazios ou só com espaços contam como não preenchidos. Com `stop_times.txt` ausente, a verificação é ignorada.
 
 ## Exemplos
 
-| Estado de `continuous_drop_off` | Resultado |
-|---|---|
-| Coluna presente e valores preenchidos | A regra passa. |
-| Coluna ausente | É reportada se o campo for exigido nesta configuração. |
-| Valor vazio ou só com espaços | É reportado se o campo for obrigatório ou se a severidade configurada for `error`; caso contrário, passa. |
+| Configuração | Estado de `continuous_drop_off` | Resultado |
+| --- | --- | --- |
+| `error` | Coluna presente e preenchida | Passa. |
+| `error` | Coluna ausente | Reporta a coluna em falta. |
+| `error` | Valor vazio ou só com espaços | Reporta a linha. |
+| `warning` | Coluna ausente | Passa sem exigir o campo. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Campo em falta ou vazio | Acrescente `continuous_drop_off` ao cabeçalho de `stop_times.txt` e preencha as linhas reportadas quando aplicável. |
+| --- | --- |
+| Coluna em falta | Acrescente `continuous_drop_off` ao cabeçalho de `stop_times.txt`. |
+| Valor em branco | Preencha `continuous_drop_off` nas linhas reportadas. |

@@ -1,6 +1,6 @@
 ---
-title: "fare_attributes_payment_method_valid"
-description: "Regra `fare_attributes_payment_method_valid`: verifica `payment_method` segundo a validação implementada."
+title: "Valores aceites em payment_method"
+description: "Em `fare_attributes.txt`, a regra verifica se o código pertence ao conjunto `0`, `1` e às opções configuradas."
 ---
 
 ## Propriedades da regra
@@ -12,23 +12,27 @@ description: "Regra `fare_attributes_payment_method_valid`: verifica `payment_me
 | Campo(s) | `payment_method` |
 | Tipo de dado | Texto |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `options` com a lista de textos em `values`. |
 
-A especificação descreve o campo `payment_method`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#fare_attributestxt).
+Consulte a [definição dos campos de `fare_attributes.txt` no GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#fare_attributestxt).
 
 ## Como funciona
 
-A regra valida os valores não vazios de `payment_method` em `fare_attributes.txt` segundo o critério implementado no validador. Valores vazios ou só com espaços são ignorados por esta verificação; a regra de preenchimento aplicável trata os campos obrigatórios. Cada valor inválido gera um problema associado à linha e ao campo. Com severidade `ignore`, a regra é ignorada.
+Para cada valor preenchido de `payment_method`, verifica se o código pertence ao conjunto `0`, `1` e às opções configuradas. A regra retira os espaços exteriores e normaliza os inteiros para a sua representação decimal (por exemplo, `00` é comparado como `0`). Omitir o modificador ou incluir `all_options` em `values` mantém todos os códigos da regra disponíveis. Uma lista vazia rejeita todos os valores preenchidos. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor de `payment_method` | Resultado |
-|---|---|
-| Valor que cumpre o formato/domínio implementado | A regra passa. |
-| Valor fora do formato/domínio | A linha é reportada. |
-| Valor em branco | Tratado pela regra de preenchimento aplicável. |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `0` | Sem modificador | Passa. |
+| `999` | `all_options` | Reporta a linha. |
+| `0` | `values` contém só `1` | Reporta a linha, pois o código foi excluído pela configuração. |
+| Em branco | — | A célula é ignorada. |
+| `0` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor inválido | Corrija `payment_method` na linha indicada para cumprir o formato ou domínio definido na especificação e na implementação. |
+| --- | --- |
+| Valor inválido ou fora das opções | Use em `payment_method` um dos códigos aceites pela regra e incluídos nas opções configuradas. |
+| Valor proibido | Deixe `payment_method` em branco na linha reportada. |

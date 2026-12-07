@@ -1,6 +1,6 @@
 ---
-title: "trips_trip_id_max_length"
-description: "Regra `trips_trip_id_max_length`: verifica `trip_id` segundo a validação implementada."
+title: "Comprimento máximo de trip_id"
+description: "Em `trips.txt`, a regra verifica se o identificador ocupa até 36 bytes em UTF-8."
 ---
 
 ## Propriedades da regra
@@ -13,21 +13,22 @@ description: "Regra `trips_trip_id_max_length`: verifica `trip_id` segundo a val
 | Tipo de dado | Identificador (texto) |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `trip_id`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#tripstxt).
+Consulte a [definição dos campos de `trips.txt`](/reference/gtfs/schedule/trips).
 
 ## Como funciona
 
-A regra verifica a condição de limite ou comparação indicada pelo seu nome e implementada no código, nos campos `trip_id`. Os dados que não permitem aplicar essa comparação são tratados pela própria implementação. Os problemas são reportados nas linhas relevantes com a severidade configurada.
+Para cada valor preenchido de `trip_id`, verifica se o identificador ocupa até 36 bytes em UTF-8. O limite é fixo. Caracteres como `é` ocupam mais de um byte. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha.
 
 ## Exemplos
 
-| Valores em `trip_id` | Resultado |
-|---|---|
-| Dentro da condição implementada | A regra passa. |
-| Fora do limite ou ordem esperada | A linha ou grupo é reportado. |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `123e4567-e89b-12d3-a456-426614174000` | — | Passa. |
+| `123e4567-e89b-12d3-a456-426614174000-x` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Limite ou comparação não cumprida | Ajuste os valores em `trip_id` nas linhas reportadas para cumprir a condição da regra. |
+| --- | --- |
+| Valor inválido ou fora das opções | Use um identificador com até 36 bytes e atualize as referências ao identificador em todo o feed. |

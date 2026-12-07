@@ -1,6 +1,6 @@
 ---
-title: "stop_times_no_consecutive_stops"
-description: "Regra `stop_times_no_consecutive_stops`: verifica `stop_id` segundo a validação implementada."
+title: "Paragens consecutivas diferentes"
+description: "Assinala a mesma paragem quando aparece em duas posições consecutivas de uma viagem."
 ---
 
 ## Propriedades da regra
@@ -9,25 +9,26 @@ description: "Regra `stop_times_no_consecutive_stops`: verifica `stop_id` segund
 | --- | --- |
 | Rule ID | `stop_times_no_consecutive_stops` |
 | Ficheiro(s) | `stop_times.txt` |
-| Campo(s) | `stop_id` |
-| Tipo de dado | Identificador (texto) |
+| Campo(s) | `trip_id`, `stop_sequence`, `stop_id` |
+| Tipo de dado | Identificadores e inteiro não negativo |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `stop_id`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#stop_timestxt).
+Consulte a [definição dos campos de `stop_times.txt`](/reference/gtfs/schedule/stop-times).
 
 ## Como funciona
 
-A regra compara ou agrupa os registos de `stop_times.txt` usando os campos `stop_id`. Reporta as linhas que não cumprem a condição de consistência implementada; os casos sem dados necessários são ignorados quando assim definido no código. A severidade é a configurada em `severity`.
+Em cada `trip_id`, a regra ordena as linhas por `stop_sequence` numérico e compara o `stop_id` exato de cada par consecutivo. Reporta ambas as linhas se o identificador preenchido for igual. Aceita saltos na numeração e repetições em posições não consecutivas. Um `stop_id` em branco mantém a sua posição. A regra ignora linhas sem viagem identificada e viagens com alguma sequência ausente, inválida ou repetida.
 
 ## Exemplos
 
-| Valores em `stop_id` | Resultado |
-|---|---|
-| Registos cumprem a condição comum | A regra passa. |
-| Registos entram em conflito ou não correspondem | As linhas envolvidas são reportadas. |
+| Valores comparados | Resultado |
+| --- | --- |
+| `A`, `B`, `A` | Passa. |
+| `A`, `A`, `B` | Reporta as primeiras duas linhas. |
+| `A`, em branco, `A` | Passa nesta verificação. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Inconsistência | Compare os valores dos campos `stop_id` nas linhas reportadas e corrija os registos para cumprir a condição da regra. |
+| --- | --- |
+| Paragem consecutiva repetida | Corrija o `stop_id` ou remova o registo duplicado, conforme o percurso real. |

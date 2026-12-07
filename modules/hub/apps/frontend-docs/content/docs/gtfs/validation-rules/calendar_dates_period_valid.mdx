@@ -1,6 +1,6 @@
 ---
-title: "calendar_dates_period_valid"
-description: "Regra `calendar_dates_period_valid`: verifica `period` segundo a validação implementada."
+title: "Valores aceites em period"
+description: "Em `calendar_dates.txt`, a regra compara `period` com a lista de valores configurados."
 ---
 
 ## Propriedades da regra
@@ -12,23 +12,27 @@ description: "Regra `calendar_dates_period_valid`: verifica `period` segundo a v
 | Campo(s) | `period` |
 | Tipo de dado | Texto |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `options` com a lista de textos em `values`. |
 
-A especificação descreve o campo `period`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/calendar-dates).
+Consulte a [definição dos campos de `calendar_dates.txt`](/reference/gtfs/schedule/calendar-dates).
 
 ## Como funciona
 
-A regra valida os valores não vazios de `period` em `calendar_dates.txt` segundo o critério implementado no validador. Valores vazios ou só com espaços são ignorados por esta verificação; a regra de preenchimento aplicável trata os campos obrigatórios. Cada valor inválido gera um problema associado à linha e ao campo. Com severidade `ignore`, a regra é ignorada.
+Para cada valor preenchido de `period`, compara `period` com a lista de valores configurados. A comparação conserva maiúsculas, espaços e zeros iniciais. Omitir o modificador ou incluir `all_options` em `values` dispensa a comparação. Uma lista vazia rejeita todos os valores preenchidos. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor de `period` | Resultado |
-|---|---|
-| Valor que cumpre o formato/domínio implementado | A regra passa. |
-| Valor fora do formato/domínio | A linha é reportada. |
-| Valor em branco | Tratado pela regra de preenchimento aplicável. |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `A` | `values` contém só `A` | Passa. |
+| `B` | `values` contém só `A` | Reporta a linha. |
+| `A` | `values` vazio | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `A` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor inválido | Corrija `period` na linha indicada para cumprir o formato ou domínio definido na especificação e na implementação. |
+| --- | --- |
+| Valor inválido ou fora das opções | Use em `period` um valor que corresponda exatamente à configuração. |
+| Valor proibido | Deixe `period` em branco na linha reportada. |

@@ -1,6 +1,6 @@
 ---
-title: "routes_route_url_valid"
-description: "Regra `routes_route_url_valid`: verifica `route_url` segundo a validação implementada."
+title: "Valores aceites em route_url"
+description: "Em `routes.txt`, a regra verifica se o valor é um URL absoluto `http` ou `https` com um nome de anfitrião e escapes válidos."
 ---
 
 ## Propriedades da regra
@@ -13,22 +13,24 @@ description: "Regra `routes_route_url_valid`: verifica `route_url` segundo a val
 | Tipo de dado | URL |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `route_url`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes).
+Consulte a [definição dos campos de `routes.txt`](/reference/gtfs/schedule/routes).
 
 ## Como funciona
 
-A regra valida os valores não vazios de `route_url` em `routes.txt` segundo o critério implementado no validador. Valores vazios ou só com espaços são ignorados por esta verificação; a regra de preenchimento aplicável trata os campos obrigatórios. Cada valor inválido gera um problema associado à linha e ao campo. Com severidade `ignore`, a regra é ignorada.
+Para cada valor preenchido de `route_url`, verifica se o valor é um URL absoluto `http` ou `https` com um nome de anfitrião e escapes válidos. A regra retira os espaços exteriores antes de verificar. São rejeitados espaços e outros caracteres reservados sem codificação. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor de `route_url` | Resultado |
-|---|---|
-| Valor que cumpre o formato/domínio implementado | A regra passa. |
-| Valor fora do formato/domínio | A linha é reportada. |
-| Valor em branco | Tratado pela regra de preenchimento aplicável. |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `https://example.org/horarios` | — | Passa. |
+| `/horarios` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `https://example.org/horarios` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor inválido | Corrija `route_url` na linha indicada para cumprir o formato ou domínio definido na especificação e na implementação. |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `route_url`, use um valor no formato aceite, como `https://example.org/horarios`. |
+| Valor proibido | Deixe `route_url` em branco na linha reportada. |

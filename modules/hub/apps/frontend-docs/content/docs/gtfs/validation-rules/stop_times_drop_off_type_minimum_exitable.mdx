@@ -1,6 +1,6 @@
 ---
-title: "stop_times_drop_off_type_minimum_exitable"
-description: "Regra `stop_times_drop_off_type_minimum_exitable`: verifica `drop_off_type` segundo a validação implementada."
+title: "Número mínimo de paragens com desembarque por viagem"
+description: "Verifica se cada viagem tem pelo menos o número configurado de registos que permitem desembarque."
 ---
 
 ## Propriedades da regra
@@ -9,28 +9,27 @@ description: "Regra `stop_times_drop_off_type_minimum_exitable`: verifica `drop_
 | --- | --- |
 | Rule ID | `stop_times_drop_off_type_minimum_exitable` |
 | Ficheiro(s) | `stop_times.txt` |
-| Campo(s) | `drop_off_type` |
-| Tipo de dado | Enumeração |
+| Campo(s) | `trip_id`, `drop_off_type` |
+| Tipo de dado | Identificador e enumeração |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
-| Modificador | Inteiro não negativo opcional em `value`, definido em [`modifiers`](/reference/gtfs/validation-rules#modificadores). O mínimo predefinido é `1`; `0` faz a regra passar para todas as viagens. |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `integer` com um inteiro maior ou igual a zero em `value`. O valor predefinido é `1`. |
 
-A especificação descreve o campo `drop_off_type`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#stop_timestxt).
+Consulte a [definição dos campos de `stop_times.txt`](/reference/gtfs/schedule/stop-times).
 
 ## Como funciona
 
-Conta, por viagem, as linhas de `stop_times.txt` que permitem desembarque. Apenas `drop_off_type=1` não conta; valores vazios contam como código `0`. Valores malformados também contam aqui, enquanto a regra de enum os valida separadamente. Viagens sem `trip_id` são ignoradas. Se o número contado for inferior ao mínimo, reporta a viagem e as linhas consideradas.
+A regra conta os horários de paragem por `trip_id`. Exclui da contagem apenas as linhas em que `drop_off_type`, lido como inteiro, é `1`. Uma célula vazia, uma coluna ausente ou um valor malformado contam para o mínimo. A regra `stop_times_drop_off_type_valid` verifica os códigos inválidos. São ignoradas linhas sem `trip_id`. Um modificador de outro tipo ou com valor negativo devolve um erro de configuração. Se a contagem ficar abaixo do mínimo, todas as linhas da viagem são reportadas.
 
 ## Exemplos
 
-| Mínimo | Códigos `drop_off_type` da viagem | Resultado |
-|---:|---|---|
-| Predefinição `1` | `0` | Passa. |
-| Predefinição `1` | `1` | Reporta a viagem. |
-| `value: 2` | `0`, `1` | Reporta: só um local permite desembarque. |
-| `value: 0` | Qualquer | Passa. |
+| Mínimo | Códigos numa viagem | Resultado |
+| --- | --- | --- |
+| `2` | `0`, `1`, em branco | Passa com dois registos elegíveis. |
+| `2` | `1`, `0` | Reporta a viagem com um registo elegível. |
+| `0` | `1`, `1` | Passa sem contar. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor ou condição inválida | Garanta que cada viagem tem pelo menos o número configurado de linhas com desembarque permitido. |
+| --- | --- |
+| Total inferior ao mínimo | Confirme os valores de `drop_off_type` e os horários de paragem da viagem de acordo com o serviço prestado. |

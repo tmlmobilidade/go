@@ -1,6 +1,6 @@
 ---
-title: "routes_route_desc_different_from_route_long_name"
-description: "Regra `routes_route_desc_different_from_route_long_name`: verifica `route_desc`, `route_long_name` segundo a validação implementada."
+title: "Descrição da linha diferente do nome longo"
+description: "Assinala linhas em que `route_desc` é igual a `route_long_name`."
 ---
 
 ## Propriedades da regra
@@ -10,24 +10,25 @@ description: "Regra `routes_route_desc_different_from_route_long_name`: verifica
 | Rule ID | `routes_route_desc_different_from_route_long_name` |
 | Ficheiro(s) | `routes.txt` |
 | Campo(s) | `route_desc`, `route_long_name` |
-| Tipo de dado | Texto, Texto |
+| Tipo de dado | Texto |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `route_desc`, `route_long_name`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes).
+Consulte a [definição dos campos de `routes.txt`](/reference/gtfs/schedule/routes).
 
 ## Como funciona
 
-A regra compara ou agrupa os registos de `routes.txt` usando os campos `route_desc`, `route_long_name`. Reporta as linhas que não cumprem a condição de consistência implementada; os casos sem dados necessários são ignorados quando assim definido no código. A severidade é a configurada em `severity`.
+A regra compara a descrição da linha com o seu nome longo na mesma linha de `routes.txt`. A comparação é literal e conserva maiúsculas e espaços. Descrições em branco são ignoradas. Cada igualdade é reportada na respetiva linha.
 
 ## Exemplos
 
-| Valores em `route_desc`, `route_long_name` | Resultado |
-|---|---|
-| Registos cumprem a condição comum | A regra passa. |
-| Registos entram em conflito ou não correspondem | As linhas envolvidas são reportadas. |
+| Valores comparados | Resultado |
+| --- | --- |
+| `Via Hospital`, `Centro` | Passa. |
+| `Centro`, `Centro` | Reporta a linha. |
+| `centro`, `Centro` | Passa, porque os textos diferem. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Inconsistência | Compare os valores dos campos `route_desc`, `route_long_name` nas linhas reportadas e corrija os registos para cumprir a condição da regra. |
+| --- | --- |
+| Descrição repete o nome | Use `route_desc` para dar informação adicional à que já consta em `route_long_name`. |

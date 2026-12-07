@@ -1,6 +1,6 @@
 ---
-title: "stops_stop_timezone_valid"
-description: "Regra `stops_stop_timezone_valid`: verifica `stop_timezone` segundo a validação implementada."
+title: "Valores aceites em stop_timezone"
+description: "Em `stops.txt`, a regra verifica se o valor é um fuso horário reconhecido pela base IANA."
 ---
 
 ## Propriedades da regra
@@ -10,25 +10,27 @@ description: "Regra `stops_stop_timezone_valid`: verifica `stop_timezone` segund
 | Rule ID | `stops_stop_timezone_valid` |
 | Ficheiro(s) | `stops.txt` |
 | Campo(s) | `stop_timezone` |
-| Tipo de dado | Hora (`HH:MM:SS`) |
+| Tipo de dado | Fuso horário IANA |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `stop_timezone`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/stops).
+Consulte a [definição dos campos de `stops.txt`](/reference/gtfs/schedule/stops).
 
 ## Como funciona
 
-A regra valida os valores não vazios de `stop_timezone` em `stops.txt` segundo o critério implementado no validador. Valores vazios ou só com espaços são ignorados por esta verificação; a regra de preenchimento aplicável trata os campos obrigatórios. Cada valor inválido gera um problema associado à linha e ao campo. Com severidade `ignore`, a regra é ignorada.
+Para cada valor preenchido de `stop_timezone`, verifica se o valor é um fuso horário reconhecido pela base IANA. A regra retira os espaços exteriores antes de verificar. Os valores especiais `Local` e `localtime` são rejeitados. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor de `stop_timezone` | Resultado |
-|---|---|
-| Valor que cumpre o formato/domínio implementado | A regra passa. |
-| Valor fora do formato/domínio | A linha é reportada. |
-| Valor em branco | Tratado pela regra de preenchimento aplicável. |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `Europe/Lisbon` | — | Passa. |
+| `Local` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `Europe/Lisbon` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor inválido | Corrija `stop_timezone` na linha indicada para cumprir o formato ou domínio definido na especificação e na implementação. |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `stop_timezone`, use um valor no formato aceite, como `Europe/Lisbon`. |
+| Valor proibido | Deixe `stop_timezone` em branco na linha reportada. |

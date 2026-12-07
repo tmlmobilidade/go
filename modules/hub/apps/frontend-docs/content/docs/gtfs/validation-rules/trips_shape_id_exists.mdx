@@ -1,6 +1,6 @@
 ---
-title: "trips_shape_id_exists"
-description: "Regra `trips_shape_id_exists`: verifica `shape_id` segundo a validação implementada."
+title: "Preenchimento de shape_id"
+description: "Verifica quando `shape_id` é obrigatório em `trips.txt`."
 ---
 
 ## Propriedades da regra
@@ -8,27 +8,34 @@ description: "Regra `trips_shape_id_exists`: verifica `shape_id` segundo a valid
 | Propriedade | Valor |
 | --- | --- |
 | Rule ID | `trips_shape_id_exists` |
-| Ficheiro(s) | `trips.txt` |
-| Campo(s) | `shape_id` |
-| Tipo de dado | Identificador (texto) |
+| Ficheiro(s) | `trips.txt`, `routes.txt`, `stop_times.txt` |
+| Campo(s) | `shape_id`, `trip_id`, `route_id`, `continuous_pickup`, `continuous_drop_off` |
+| Tipo de dado | Identificadores e enumerações |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `shape_id`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#tripstxt).
+Consulte a [definição dos campos de `trips.txt`](/reference/gtfs/schedule/trips).
 
 ## Como funciona
 
-A regra verifica se a coluna `shape_id` existe e se os valores necessários estão preenchidos em `trips.txt`. O campo é opcional; só é exigido quando a severidade configurada é `error`. Valores vazios ou só com espaços contam como não preenchidos. Quando a coluna ou o preenchimento são exigidos, a regra reporta a coluna em falta ou as linhas vazias. Com severidade `ignore`, as regras de campo são ignoradas.
+Com `error`, a coluna `shape_id` é obrigatória e todas as viagens têm de a preencher. Com `forbidden`, a regra reporta todos os valores preenchidos. Com `warning` ou `info`, exige `shape_id` nas viagens em que a linha ou um registo de horário define embarque ou desembarque contínuo com o código `0`, `2` ou `3`. Valores vazios ou só com espaços contam como não preenchidos. Se faltar `trips.txt`, a verificação é ignorada.
+
+## Como se relacionam
+
+A viagem é ligada a `routes.txt` por `route_id` e aos seus horários em `stop_times.txt` por `trip_id`.
 
 ## Exemplos
 
-| Estado de `shape_id` | Resultado |
-|---|---|
-| Coluna presente e valores preenchidos | A regra passa. |
-| Coluna ausente | É reportada se o campo for exigido nesta configuração. |
-| Valor vazio ou só com espaços | É reportado se o campo for obrigatório ou se a severidade configurada for `error`; caso contrário, passa. |
+| Configuração | Estado de `shape_id` | Resultado |
+| --- | --- | --- |
+| `warning`, embarque contínuo com código `0` | `trajeto-1` | Passa. |
+| `warning`, desembarque contínuo com código `2` | Em branco | Reporta a viagem. |
+| `warning`, sem serviço contínuo | Em branco | Passa. |
+| `error`, sem serviço contínuo | Em branco | Reporta a viagem. |
+| `forbidden` | `trajeto-1` | Reporta a viagem. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Campo em falta ou vazio | Acrescente `shape_id` ao cabeçalho de `trips.txt` e preencha as linhas reportadas quando aplicável. |
+| --- | --- |
+| Campo em falta | Acrescente a coluna `shape_id` e indique o traçado nas viagens que o exigem. |
+| Valor proibido | Deixe `shape_id` em branco nas linhas reportadas. |

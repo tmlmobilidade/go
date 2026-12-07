@@ -1,6 +1,6 @@
 ---
-title: "feed_info_start_date_before_end_date"
-description: "Regra `feed_info_start_date_before_end_date`: verifica `feed_start_date`, `feed_end_date` segundo a validação implementada."
+title: "Ordem das datas de início e fim"
+description: "Verifica se `feed_start_date` é anterior ou igual a `feed_end_date`."
 ---
 
 ## Propriedades da regra
@@ -10,24 +10,26 @@ description: "Regra `feed_info_start_date_before_end_date`: verifica `feed_start
 | Rule ID | `feed_info_start_date_before_end_date` |
 | Ficheiro(s) | `feed_info.txt` |
 | Campo(s) | `feed_start_date`, `feed_end_date` |
-| Tipo de dado | Data (`AAAAMMDD`), Data (`AAAAMMDD`) |
+| Tipo de dado | Datas (`AAAAMMDD`) |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `feed_start_date`, `feed_end_date`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/feed-info).
+Consulte a [definição dos campos de `feed_info.txt`](/reference/gtfs/schedule/feed-info).
 
 ## Como funciona
 
-A regra verifica a condição de limite ou comparação indicada pelo seu nome e implementada no código, nos campos `feed_start_date`, `feed_end_date`. Os dados que não permitem aplicar essa comparação são tratados pela própria implementação. Os problemas são reportados nas linhas relevantes com a severidade configurada.
+Em cada linha, a data de início tem de ser anterior ou igual à data de fim. As duas datas são inclusivas, pelo que a mesma data define um intervalo de um dia. A regra ignora linhas com datas em falta ou inválidas e reporta as linhas em que a data de início é posterior à data de fim.
 
 ## Exemplos
 
-| Valores em `feed_start_date`, `feed_end_date` | Resultado |
-|---|---|
-| Dentro da condição implementada | A regra passa. |
-| Fora do limite ou ordem esperada | A linha ou grupo é reportado. |
+| Valores comparados | Resultado |
+| --- | --- |
+| `20260101`, `20260131` | Passa. |
+| `20260131`, `20260101` | Reporta a linha. |
+| `20260101`, `20260101` | Passa. |
+| `20260230`, `20260301` | A comparação é ignorada. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Limite ou comparação não cumprida | Ajuste os valores em `feed_start_date`, `feed_end_date` nas linhas reportadas para cumprir a condição da regra. |
+| --- | --- |
+| Datas invertidas | Corrija `feed_start_date` e `feed_end_date` de modo a representar o intervalo pretendido. |

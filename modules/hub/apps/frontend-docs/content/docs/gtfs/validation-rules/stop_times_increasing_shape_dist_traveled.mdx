@@ -1,6 +1,6 @@
 ---
-title: "stop_times_increasing_shape_dist_traveled"
-description: "Regra `stop_times_increasing_shape_dist_traveled`: verifica `shape_dist_traveled` segundo a validação implementada."
+title: "Distância acumulada crescente por viagem"
+description: "Verifica se `shape_dist_traveled` aumenta estritamente ao longo de cada viagem."
 ---
 
 ## Propriedades da regra
@@ -9,25 +9,26 @@ description: "Regra `stop_times_increasing_shape_dist_traveled`: verifica `shape
 | --- | --- |
 | Rule ID | `stop_times_increasing_shape_dist_traveled` |
 | Ficheiro(s) | `stop_times.txt` |
-| Campo(s) | `shape_dist_traveled` |
-| Tipo de dado | Número |
+| Campo(s) | `trip_id`, `stop_sequence`, `shape_dist_traveled` |
+| Tipo de dado | Identificador, inteiro não negativo e número decimal |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `shape_dist_traveled`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/stop-times).
+Consulte a [definição dos campos de `stop_times.txt`](/reference/gtfs/schedule/stop-times).
 
 ## Como funciona
 
-A regra compara ou agrupa os registos de `stop_times.txt` usando os campos `shape_dist_traveled`. Reporta as linhas que não cumprem a condição de consistência implementada; os casos sem dados necessários são ignorados quando assim definido no código. A severidade é a configurada em `severity`.
+A regra agrupa os registos por `trip_id`, ordena-os numericamente por `stop_sequence` e compara pares consecutivos. Reporta as duas linhas quando a distância seguinte é igual ou inferior à anterior. Exclui linhas sem identificador do grupo ou com sequência inválida, ignora pares com distâncias ausentes ou inválidas e ignora grupos com sequências repetidas.
 
 ## Exemplos
 
-| Valores em `shape_dist_traveled` | Resultado |
-|---|---|
-| Registos cumprem a condição comum | A regra passa. |
-| Registos entram em conflito ou não correspondem | As linhas envolvidas são reportadas. |
+| Valores comparados | Resultado |
+| --- | --- |
+| `0`, `1.5`, `2` | Passa. |
+| `0`, `1.5`, `1.5` | Reporta as duas últimas linhas. |
+| `0`, em branco, `2` | As comparações com a distância em branco são ignoradas. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Inconsistência | Compare os valores dos campos `shape_dist_traveled` nas linhas reportadas e corrija os registos para cumprir a condição da regra. |
+| --- | --- |
+| Distância não aumenta | Corrija a distância acumulada nas linhas reportadas e confirme a ordem em `stop_sequence`. |

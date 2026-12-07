@@ -1,6 +1,6 @@
 ---
-title: "fare_attributes_currency_type_valid"
-description: "Regra `fare_attributes_currency_type_valid`: verifica `currency_type` segundo a validação implementada."
+title: "Valores aceites em currency_type"
+description: "Em `fare_attributes.txt`, a regra verifica se o valor é um código de moeda reconhecido pela norma ISO 4217."
 ---
 
 ## Propriedades da regra
@@ -10,25 +10,27 @@ description: "Regra `fare_attributes_currency_type_valid`: verifica `currency_ty
 | Rule ID | `fare_attributes_currency_type_valid` |
 | Ficheiro(s) | `fare_attributes.txt` |
 | Campo(s) | `currency_type` |
-| Tipo de dado | Enumeração |
+| Tipo de dado | Código de moeda (ISO 4217) |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `currency_type`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#fare_attributestxt).
+Consulte a [definição dos campos de `fare_attributes.txt` no GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#fare_attributestxt).
 
 ## Como funciona
 
-A regra valida os valores não vazios de `currency_type` em `fare_attributes.txt` segundo o critério implementado no validador. Valores vazios ou só com espaços são ignorados por esta verificação; a regra de preenchimento aplicável trata os campos obrigatórios. Cada valor inválido gera um problema associado à linha e ao campo. Com severidade `ignore`, a regra é ignorada.
+Para cada valor preenchido de `currency_type`, verifica se o valor é um código de moeda reconhecido pela norma ISO 4217. A regra retira os espaços exteriores antes de verificar. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor de `currency_type` | Resultado |
-|---|---|
-| Valor que cumpre o formato/domínio implementado | A regra passa. |
-| Valor fora do formato/domínio | A linha é reportada. |
-| Valor em branco | Tratado pela regra de preenchimento aplicável. |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `EUR` | — | Passa. |
+| `EURO` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `EUR` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor inválido | Corrija `currency_type` na linha indicada para cumprir o formato ou domínio definido na especificação e na implementação. |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `currency_type`, use um valor no formato aceite, como `EUR`. |
+| Valor proibido | Deixe `currency_type` em branco na linha reportada. |

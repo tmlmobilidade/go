@@ -1,6 +1,6 @@
 ---
-title: "agency_timezone_valid"
-description: "Regra `agency_timezone_valid`: verifica `agency_timezone` segundo a validação implementada."
+title: "Valores aceites em agency_timezone"
+description: "Em `agency.txt`, a regra verifica se o valor é um fuso horário reconhecido pela base IANA."
 ---
 
 ## Propriedades da regra
@@ -10,25 +10,25 @@ description: "Regra `agency_timezone_valid`: verifica `agency_timezone` segundo 
 | Rule ID | `agency_timezone_valid` |
 | Ficheiro(s) | `agency.txt` |
 | Campo(s) | `agency_timezone` |
-| Tipo de dado | Hora (`HH:MM:SS`) |
+| Tipo de dado | Fuso horário IANA |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `agency_timezone`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#agencytxt).
+Consulte a [definição dos campos de `agency.txt`](/reference/gtfs/schedule/agency).
 
 ## Como funciona
 
-A regra valida os valores não vazios de `agency_timezone` em `agency.txt` segundo o critério implementado no validador. Valores vazios ou só com espaços são ignorados por esta verificação; a regra de preenchimento aplicável trata os campos obrigatórios. Cada valor inválido gera um problema associado à linha e ao campo. Com severidade `ignore`, a regra é ignorada.
+Para cada valor preenchido de `agency_timezone`, verifica se o valor é um fuso horário reconhecido pela base IANA. A regra retira os espaços exteriores antes de verificar. Os valores especiais `Local` e `localtime` são rejeitados. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha.
 
 ## Exemplos
 
-| Valor de `agency_timezone` | Resultado |
-|---|---|
-| Valor que cumpre o formato/domínio implementado | A regra passa. |
-| Valor fora do formato/domínio | A linha é reportada. |
-| Valor em branco | Tratado pela regra de preenchimento aplicável. |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `Europe/Lisbon` | — | Passa. |
+| `Local` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor inválido | Corrija `agency_timezone` na linha indicada para cumprir o formato ou domínio definido na especificação e na implementação. |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `agency_timezone`, use um valor no formato aceite, como `Europe/Lisbon`. |

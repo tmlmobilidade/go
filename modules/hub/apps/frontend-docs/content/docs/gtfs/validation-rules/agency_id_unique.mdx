@@ -1,6 +1,6 @@
 ---
-title: "agency_id_unique"
-description: "Regra `agency_id_unique`: verifica `agency_id` segundo a validação implementada."
+title: "Unicidade de agency_id"
+description: "Assinala valores repetidos de `agency_id` em `agency.txt`."
 ---
 
 ## Propriedades da regra
@@ -13,21 +13,22 @@ description: "Regra `agency_id_unique`: verifica `agency_id` segundo a validaç�
 | Tipo de dado | Identificador (texto) |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-A especificação descreve o campo `agency_id`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#agencytxt).
+Consulte a [definição dos campos de `agency.txt`](/reference/gtfs/schedule/agency).
 
 ## Como funciona
 
-A regra procura valores repetidos no campo `agency_id` de `agency.txt`. Quando encontra duplicados, reporta as linhas que contêm o valor repetido. A severidade dos problemas é configurada em `severity`.
+A regra agrupa os registos de `agency.txt` pelo valor exato de `agency_id`, incluindo maiúsculas, espaços e zeros iniciais. Ignora células vazias ou só com espaços e a ausência do ficheiro ou da coluna. Cada valor repetido origina um problema com todas as linhas em que aparece.
 
 ## Exemplos
 
-| Valores de `agency_id` | Resultado |
-|---|---|
-| `a`, `b` | A regra passa. |
-| `a`, `a` | As linhas com `a` são reportadas como duplicadas. |
+| Valores no ficheiro | Resultado |
+| --- | --- |
+| `A1`, `A2` | Passa. |
+| `A1`, `A1` | Reporta ambas as linhas. |
+| `A1`, `a1` | Passa, porque os valores são distintos. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
-|---|---|
-| Valor duplicado | Atribua identificadores distintos às linhas reportadas ou remova o registo duplicado, conforme o caso. |
+| --- | --- |
+| Valor repetido | Use valores distintos de `agency_id` ou corrija os registos duplicados. |
