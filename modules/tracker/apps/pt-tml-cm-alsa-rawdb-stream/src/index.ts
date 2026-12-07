@@ -6,7 +6,7 @@ import { setRidesAsWaiting } from '@tmlmobilidade/go-tracker-pckg-callback';
 import { handleStreamRawVehicleEventIntoSimplifiedVehicleEvent } from '@tmlmobilidade/go-tracker-pckg-parsers';
 import { type SimplifiedVehicleEvent } from '@tmlmobilidade/go-types-vehicle-events';
 import { BatchWriter } from '@tmlmobilidade/go-utils-exec';
-import { Logger, startUptime } from '@tmlmobilidade/go-utils-telemetry';
+import { getUptimeConfig, Logger, startUptime } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */
 
@@ -25,7 +25,7 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 (async function init() {
 	//
 
-	startUptime();
+	startUptime({ pushUrl: getUptimeConfig('pt-tml-cm-alsa-rawdb-stream', 'push_url') });
 
 	//
 	// Watch for changes to the rawVehicleEventsNew collection

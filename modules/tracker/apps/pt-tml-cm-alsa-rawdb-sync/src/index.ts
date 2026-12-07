@@ -8,7 +8,7 @@ import { type HandleSyncRawVehicleEventIntoSimplifiedVehicleEventParams, handleS
 import { type SimplifiedVehicleEvent } from '@tmlmobilidade/go-types-vehicle-events';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { BatchWriter, performInTimeChunks, runOnInterval } from '@tmlmobilidade/go-utils-exec';
-import { Logger, Timer, pushUptime, startUptime } from '@tmlmobilidade/go-utils-telemetry';
+import { getUptimeConfig, Logger, Timer, pushUptime, startUptime } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */
 
@@ -91,13 +91,17 @@ async function main() {
 
 		//
 	} catch (err) {
-		await pushUptime({ msg: 'sync failed', status: 'down' });
+		await pushUptime({
+			msg: 'sync failed',
+			pushUrl: getUptimeConfig('pt-tml-cm-alsa-rawdb-sync', 'push_url'),
+			status: 'down',
+		});
 		Logger.critical({ error: err, message: 'An error occurred. Halting execution.' });
 	}
 }
 
 /* * */
 
-startUptime();
+startUptime({ pushUrl: getUptimeConfig('pt-tml-cm-alsa-rawdb-sync', 'push_url') });
 
 await runOnInterval(main, { intervalMs: '30m' });
