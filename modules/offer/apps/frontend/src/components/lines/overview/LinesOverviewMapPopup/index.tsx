@@ -88,7 +88,7 @@ export function LinesOverviewMapPopup() {
 											<a
 												key={pattern.pattern_id}
 												className={styles.popupPatternLink}
-												href={keepUrlParams(PAGE_REGISTRY.offer.PATTERN_DETAIL(pattern.line_id, pattern.pattern_id, pattern.route_id))}
+												href={keepUrlParams(PAGE_REGISTRY.offer.PATTERN_DETAIL(pattern.line_id, pattern.route_id, pattern.pattern_id))}
 												onBlur={handlePatternsMouseLeave}
 												onFocus={() => handlePatternMouseEnter(pattern.pattern_id)}
 												onMouseEnter={() => handlePatternMouseEnter(pattern.pattern_id)}
