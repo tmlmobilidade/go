@@ -3,77 +3,95 @@
 import { type GtfsStrictV30StopTimes, type GtfsStrictV30Trips } from '@tmlmobilidade/go-types-gtfs-strict';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 
-/* * */
-
-// controller types
+/**
+ * A PDF status configuration.
+ * */
 export interface PDFStatus {
 	[key: string]: unknown
 	downloadLink?: string
 	status: string
 }
 
+/**
+ * A token response configuration.
+ * */
 export interface TokenResponse {
 	access_token: string
 	expires_in: number
 }
 
-/* * */
-
-// GTFS types
+/**
+ * A GTFS date configuration.
+ * */
 export interface GtfsDate {
-	date: OperationalDateInt
 	day_type: '1' | '2' | '3'
-	holiday: '0' | '1'
-	notes?: string
+	year_period: YearPeriodCMConfig
 }
 
-export interface GtfsCalendar {
-	dates: Map<OperationalDateInt, GtfsDate>
-	plan_id: string
-}
-
-/* * */
-
-// operation posters types
+/**
+ * A day type configuration.
+ * */
 export interface DayTypeConfig {
 	_id: string
-	day_type: '1' | '2' | '3'
+	day_type: GtfsDate['day_type']
 	index: number
 	name: string
 }
 
-/* * */
-
-// calendar services types
-export interface CalendarService {
-	_id: string
-	dates: OperationalDateInt[]
-	day_type: GtfsDate['day_type']
+/**
+ * A year period configuration.
+ * */
+export interface YearPeriodCMConfig {
+	code: string
+	name: string
 }
 
+/**
+ * A section of a year period with its three ordered day types.
+ * */
+export interface PosterPeriodSection {
+	day_types: (DayTypeConfig & { service_ids: string[] })[]
+	first_date: OperationalDateInt
+	year_period: YearPeriodCMConfig
+}
+
+/**
+ * A calendar service configuration.
+ * */
+export interface CalendarService extends GtfsDate {
+	_id: string
+	dates: OperationalDateInt[]
+}
+
+/**
+ * A trip group configuration.
+ * */
 export interface TripGroup {
 	serviceIds: Set<string>
-	startTime: string
 	stopTimes: GtfsStrictV30StopTimes[]
 	trip: GtfsStrictV30Trips
 	tripIds: string[]
 }
 
-export interface DateGroup {
+/**
+ * A date group configuration.
+ * */
+export interface DateGroup extends GtfsDate {
 	dates: Set<OperationalDateInt>
-	day_type: GtfsDate['day_type']
 }
 
-/* * */
-
-// stop canvas targets types
-
+/**
+ * A stop canvas group configuration.
+ * */
 export interface StopCanvasGroup {
 	directions: Set<number>
 	routes: Set<string>
 	stopCount: number
 }
 
+/**
+ * A stop route direction configuration.
+ * */
 export interface StopRouteDirection {
 	direction_id: number
 	route_id: string
@@ -81,9 +99,9 @@ export interface StopRouteDirection {
 	stop_id: string
 }
 
-/* * */
-
-// writer options types
+/**
+ * A writer options configuration.
+ * */
 export interface PosterWriterOptions<T> {
 	batch_size?: number
 	fields?: Extract<keyof T, string>[]

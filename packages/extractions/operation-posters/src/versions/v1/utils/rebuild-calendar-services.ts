@@ -4,19 +4,22 @@ import { type GtfsStrictV30StopTimes, type GtfsStrictV30Trips } from '@tmlmobili
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { type OperationPostersV1Tables } from '../types/context.js';
-import { type CalendarService, type DateGroup, type GtfsCalendar } from '../types/interfaces.js';
+import { type CalendarService, type DateGroup } from '../types/interfaces.js';
 import { createTripReplacer } from './create-trip-replacer.js';
 import { groupServiceDates } from './group-service-dates.js';
 import { groupTripsByStopTimes } from './group-trips-by-stop-times.js';
 import { yieldToEventLoop } from './yield-to-event-loop.js';
 
+/* * */
+
 /**
  * Merge identical trip schedules and rebuild services by plan and day type.
+ *
+ * @param datesByService - Each source service's dates grouped by period and day type.
  * @param tables - The tables to merge.
- * @param calendarsByService - The calendars by service.
  * @returns The rebuilt services.
  */
-export async function rebuildCalendarServices(tables: OperationPostersV1Tables, calendarsByService: Map<string, GtfsCalendar>): Promise<CalendarService[]> {
+export async function rebuildCalendarServices(datesByService: ReadonlyMap<string, ReadonlyMap<string, DateGroup>>, tables: OperationPostersV1Tables): Promise<CalendarService[]> {
 	//
 
 	//
@@ -24,12 +27,18 @@ export async function rebuildCalendarServices(tables: OperationPostersV1Tables, 
 
 	const shapeIds = tables.trips.distinct('shape_id').sort();
 	const totalTrips = tables.trips.size;
-	const services = new Map<string, CalendarService>();
-	const datesByCalendar = new Map<GtfsCalendar, Map<string, DateGroup[]>>();
 	const database = tables._db.databaseInstance;
+
+	//
+	// Prepare services map and reusable read queries
+
+	const services = new Map<string, CalendarService>();
 	const selectTrips = database.prepare('SELECT * FROM trips WHERE shape_id = ?');
 	const selectStopTimes = database.prepare('SELECT * FROM stop_times WHERE trip_id = ? ORDER BY CAST(stop_sequence AS INTEGER) ASC');
 	const getStopTimes = (tripId: string) => selectStopTimes.all(tripId) as GtfsStrictV30StopTimes[];
+
+	//
+	// Prepare progress tracking
 
 	let processedShapes = 0;
 	let processedTrips = 0;
@@ -44,6 +53,9 @@ export async function rebuildCalendarServices(tables: OperationPostersV1Tables, 
 		Logger.info({ message: `Rebuilding poster calendars: ${processedShapes}/${shapeIds.length} shapes, ${processedTrips}/${totalTrips} trips read.` });
 		lastProgressAt = Date.now();
 	};
+
+	//
+	// Callback for trip read
 
 	const onTripRead = async () => {
 		processedTrips++;
@@ -64,25 +76,22 @@ export async function rebuildCalendarServices(tables: OperationPostersV1Tables, 
 		const trips = selectTrips.all(shapeId) as GtfsStrictV30Trips[];
 		if (!trips.length) continue;
 
-		const calendar = calendarsByService.get(trips[0].service_id);
-		if (!calendar) throw new Error(`No plan calendar found for shape ${shapeId}.`);
-
-		let datesByService = datesByCalendar.get(calendar);
-		if (!datesByService) {
-			datesByService = new Map();
-			datesByCalendar.set(calendar, datesByService);
-		}
-
 		for (const group of await groupTripsByStopTimes(trips, getStopTimes, onTripRead)) {
-			const dateGroups = groupServiceDates(tables, group.serviceIds, calendar, datesByService);
+			const dateGroups = groupServiceDates(group.serviceIds, datesByService);
 			if (!dateGroups.length) continue;
 
-			replaceTrips(group, calendar, dateGroups);
+			//
+			// Replace trips and update progress
+
+			replaceTrips(group, dateGroups);
 			processedGroups++;
 			logProgress();
 
 			await yieldToEventLoop(processedGroups);
 		}
+
+		//
+		// Update progress
 
 		processedShapes++;
 		logProgress();
@@ -91,7 +100,9 @@ export async function rebuildCalendarServices(tables: OperationPostersV1Tables, 
 	}
 
 	//
-	// Return the rebuilt services
+	// Return calendar services
 
-	return [...services.values()];
+	const calendarServices = [...services.values()];
+	Logger.info({ message: `Rebuilt ${calendarServices.length} calendar services for ${shapeIds.length} shapes.` });
+	return calendarServices;
 }

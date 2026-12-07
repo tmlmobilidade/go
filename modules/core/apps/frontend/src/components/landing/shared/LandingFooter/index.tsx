@@ -35,8 +35,8 @@ export function LandingFooter() {
 			<Section className={styles.section}>
 				<footer className={styles.footer}>
 					<WhenMode
-						dark={<Image alt="TML Mobilidade" className={styles.tmlmobilidade} src={`${process.env.NEXT_PUBLIC_BASE_PATH}${ASSET_REGISTRY.shared.LANDING_BRAND_TMLMOBILIDADE_DARK}`} />}
-						light={<Image alt="TML Mobilidade" className={styles.tmlmobilidade} src={`${process.env.NEXT_PUBLIC_BASE_PATH}${ASSET_REGISTRY.shared.LANDING_BRAND_TMLMOBILIDADE_LIGHT}`} />}
+						dark={<Image alt="TML Mobilidade" className={styles.tmlmobilidade} src={`${process.env.NEXT_PUBLIC_BASE_PATH}${ASSET_REGISTRY.core.BRAND_TMLMOBILIDADE_DARK}`} />}
+						light={<Image alt="TML Mobilidade" className={styles.tmlmobilidade} src={`${process.env.NEXT_PUBLIC_BASE_PATH}${ASSET_REGISTRY.core.BRAND_TMLMOBILIDADE_LIGHT}`} />}
 					/>
 					<div className={styles.links}>
 						{footerLinks.map(({ href, label, target }) => (

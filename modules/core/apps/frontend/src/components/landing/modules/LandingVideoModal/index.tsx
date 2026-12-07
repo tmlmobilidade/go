@@ -115,7 +115,7 @@ export function LandingVideoModalContent({ videoId }: LandingVideoModalContentPr
 				disablePictureInPicture
 			>
 				<source
-					src={`${process.env.NEXT_PUBLIC_BASE_PATH}/shared/landing/modules/${videoId}/${videoId}-video.mp4`}
+					src={`${process.env.NEXT_PUBLIC_BASE_PATH}/landing/modules/${videoId}/${videoId}-video.mp4`}
 					type="video/mp4"
 				/>
 				{isSubtitlesEnabled && (
@@ -124,21 +124,21 @@ export function LandingVideoModalContent({ videoId }: LandingVideoModalContentPr
 							default={i18n.language === 'pt'}
 							kind="subtitles"
 							label="Português"
-							src={`${process.env.NEXT_PUBLIC_BASE_PATH}/shared/landing/modules/${videoId}/${videoId}-subtitles-pt.vtt`}
+							src={`${process.env.NEXT_PUBLIC_BASE_PATH}/landing/modules/${videoId}/${videoId}-subtitles-pt.vtt`}
 							srcLang="pt"
 						/>
 						<track
 							default={i18n.language === 'es'}
 							kind="subtitles"
 							label="Español"
-							src={`${process.env.NEXT_PUBLIC_BASE_PATH}/shared/landing/modules/${videoId}/${videoId}-subtitles-es.vtt`}
+							src={`${process.env.NEXT_PUBLIC_BASE_PATH}/landing/modules/${videoId}/${videoId}-subtitles-es.vtt`}
 							srcLang="es"
 						/>
 						<track
 							default={i18n.language === 'en'}
 							kind="subtitles"
 							label="English"
-							src={`${process.env.NEXT_PUBLIC_BASE_PATH}/shared/landing/modules/${videoId}/${videoId}-subtitles-en.vtt`}
+							src={`${process.env.NEXT_PUBLIC_BASE_PATH}/landing/modules/${videoId}/${videoId}-subtitles-en.vtt`}
 							srcLang="en"
 						/>
 					</>

@@ -2,6 +2,7 @@
 
 import { type ShapesExt } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { type GtfsStrictV30Trips } from '@tmlmobilidade/go-types-gtfs-strict';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { getPosterRouteId } from './get-poster-route-id.js';
 import { isBaseShape } from './is-base-shape.js';
@@ -86,6 +87,7 @@ export function buildShapeExtensions(trips: GtfsStrictV30Trips[]): Map<string, S
 	//
 	// Return the shape extensions
 
+	Logger.info({ message: `Built ${extensions.size} shape extensions for ${trips.length} trips.` });
 	return extensions;
 }
 
