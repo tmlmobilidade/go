@@ -965,9 +965,6 @@
 					"label": "Adicionar outro código de operador"
 				},
 				"fields": {
-					"agency_ids": {
-						"label": "Operadores"
-					},
 					"vehicle_id": {
 						"label": "Código do veículo",
 						"placeholder": "Introduza o código do veículo"
@@ -983,6 +980,9 @@
 					"_id": {
 						"label": "ID do veículo",
 						"placeholder": "Introduza o ID do veículo"
+					},
+					"agency_ids": {
+						"label": "Operadores"
 					},
 					"registration_date": {
 						"label": "Data de registro do veículo"

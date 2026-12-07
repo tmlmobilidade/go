@@ -1,7 +1,8 @@
 'use client';
 
+import { filterPermissionResourceValues, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
-import { Collapsible, DateInput, Grid, Section, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { Collapsible, DateInput, Grid, MultiSelect, Section, StandardFormController, TextInput, useAgenciesData, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useVehiclesCreateFormContext } from '../VehiclesCreateForm.context';
@@ -16,6 +17,20 @@ export function VehiclesCreateInfos() {
 
 	const { t } = useTranslation('default', { keyPrefix: 'vehicles.create.VehiclesCreateInfos' });
 	const { capabilities, form } = useVehiclesCreateFormContext();
+
+	const { data: mePermissions } = useMePermissions();
+	const { ids, isLoading, options } = useAgenciesData();
+
+	const allowedAgencyIds = new Set(filterPermissionResourceValues({
+		action: PermissionCatalog.all.vehicles.actions.create,
+		permissions: mePermissions,
+		resourceKey: 'agency_ids',
+		scope: PermissionCatalog.all.vehicles.scope,
+		values: ids,
+	}));
+	const agenciesOptions = options.filter(option => allowedAgencyIds.has(option.value));
+
+	const flags = useStandardFormWatch({ control: form.control, name: 'flags' });
 
 	//
 	// B. Render components
@@ -58,6 +73,29 @@ export function VehiclesCreateInfos() {
 						)}
 					/>
 				</Grid>
+
+				{flags.map((_, index) => (
+					<Section key={index} alignItems="center" flexDirection="row" gap="sm">
+						<StandardFormController
+							control={form.control}
+							name={`flags.${index}.agency_ids`}
+							render={({ field, fieldState }) => (
+								<MultiSelect
+									ref={field.ref}
+									data={agenciesOptions}
+									disabled={isLoading || !capabilities.editEnabled}
+									error={fieldState.error?.message}
+									label={t('fields.agency_ids.label')}
+									onBlur={field.onBlur}
+									onChange={field.onChange}
+									value={field.value ?? []}
+									w="100%"
+									withAsterisk
+								/>
+							)}
+						/>
+					</Section>
+				))}
 			</Section>
 		</Collapsible>
 	);
