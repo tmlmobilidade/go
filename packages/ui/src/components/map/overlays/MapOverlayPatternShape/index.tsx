@@ -762,9 +762,8 @@ export function MapOverlayPatternShape({
 				<MapOverlayStopHoverPanel
 					latitude={interactiveStopPopup.activeFeature.geometry.coordinates[1] ?? 0}
 					longitude={interactiveStopPopup.activeFeature.geometry.coordinates[0] ?? 0}
-					onDropdownPointerEnter={interactiveStopPopup.dropdownPointerHandlers.onMouseEnter}
-					onDropdownPointerLeave={interactiveStopPopup.dropdownPointerHandlers.onMouseLeave}
 					open={interactiveStopPopup.popupOpen}
+					{...interactiveStopPopup.dropdownPointerHandlers}
 				>
 					{renderStopPopup(interactiveStopPopup.activeFeature)}
 				</MapOverlayStopHoverPanel>

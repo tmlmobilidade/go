@@ -188,9 +188,8 @@ export function MapOverlayMultipleStops({
 				<MapOverlayStopHoverPanel
 					latitude={panelFeature.geometry.coordinates[1] ?? 0}
 					longitude={panelFeature.geometry.coordinates[0] ?? 0}
-					onDropdownPointerEnter={interactivePopup.dropdownPointerHandlers.onMouseEnter}
-					onDropdownPointerLeave={interactivePopup.dropdownPointerHandlers.onMouseLeave}
 					open={interactivePopup.popupOpen}
+					{...interactivePopup.dropdownPointerHandlers}
 				>
 					{renderPopup(panelFeature)}
 				</MapOverlayStopHoverPanel>

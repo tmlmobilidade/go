@@ -10,29 +10,22 @@ import styles from './styles.module.css';
 
 /* * */
 
-interface MapOverlayStopHoverPanelProps {
+export interface MapOverlayStopHoverPanelProps {
 	children: ReactNode
 	latitude: number
 	longitude: number
-	onDropdownPointerEnter?: () => void
-	onDropdownPointerLeave?: () => void
+	onMouseEnter?: () => void
+	onMouseLeave?: () => void
 	open: boolean
 }
 
 /* * */
 
-export function MapOverlayStopHoverPanel({
-	children,
-	latitude,
-	longitude,
-	onDropdownPointerEnter,
-	onDropdownPointerLeave,
-	open,
-}: MapOverlayStopHoverPanelProps) {
+export function MapOverlayStopHoverPanel(props: MapOverlayStopHoverPanelProps) {
 	return (
-		<Marker anchor="center" latitude={latitude} longitude={longitude}>
+		<Marker anchor="center" latitude={props.latitude} longitude={props.longitude}>
 			<Popover
-				opened={open}
+				opened={props.open}
 				position="top"
 				shadow="md"
 				trapFocus={false}
@@ -40,17 +33,17 @@ export function MapOverlayStopHoverPanel({
 				withArrow
 			>
 				<Popover.Target>
-					<div className={styles.target} data-open={open || undefined} />
+					<div className={styles.target} data-open={props.open || undefined} />
 				</Popover.Target>
 				<Popover.Dropdown
 					className={styles.dropdown}
 					onClick={event => event.stopPropagation()}
 					onMouseDown={event => event.stopPropagation()}
-					onMouseEnter={onDropdownPointerEnter}
-					onMouseLeave={onDropdownPointerLeave}
+					onMouseEnter={props.onMouseEnter}
+					onMouseLeave={props.onMouseLeave}
 					p="sm"
 				>
-					{children}
+					{props.children}
 				</Popover.Dropdown>
 			</Popover>
 		</Marker>
