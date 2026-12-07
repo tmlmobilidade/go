@@ -1,0 +1,34 @@
+---
+title: "trips_bikes_allowed_exists"
+description: "Regra `trips_bikes_allowed_exists`: verifica `bikes_allowed` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `trips_bikes_allowed_exists` |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `bikes_allowed` |
+| Tipo de dado | Enumeração |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `bikes_allowed`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#tripstxt).
+
+## Como funciona
+
+A regra verifica se a coluna `bikes_allowed` existe e se os valores necessários estão preenchidos em `trips.txt`. O campo é opcional; só é exigido quando a severidade configurada é `error`. Valores vazios ou só com espaços contam como não preenchidos. Quando a coluna ou o preenchimento são exigidos, a regra reporta a coluna em falta ou as linhas vazias. Com severidade `ignore`, as regras de campo são ignoradas.
+
+## Exemplos
+
+| Estado de `bikes_allowed` | Resultado |
+|---|---|
+| Coluna presente e valores preenchidos | A regra passa. |
+| Coluna ausente | É reportada se o campo for exigido nesta configuração. |
+| Valor vazio ou só com espaços | É reportado se o campo for obrigatório ou se a severidade configurada for `error`; caso contrário, passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Campo em falta ou vazio | Acrescente `bikes_allowed` ao cabeçalho de `trips.txt` e preencha as linhas reportadas quando aplicável. |

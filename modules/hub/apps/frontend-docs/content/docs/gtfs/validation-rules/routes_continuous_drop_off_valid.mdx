@@ -1,0 +1,34 @@
+---
+title: "routes_continuous_drop_off_valid"
+description: "Regra `routes_continuous_drop_off_valid`: verifica `continuous_drop_off` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `routes_continuous_drop_off_valid` |
+| Ficheiro(s) | `routes.txt` |
+| Campo(s) | `continuous_drop_off` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `continuous_drop_off`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes).
+
+## Como funciona
+
+A regra valida os valores não vazios de `continuous_drop_off` em `routes.txt` segundo o critério implementado no validador. Valores vazios ou só com espaços são ignorados por esta verificação; a regra de preenchimento aplicável trata os campos obrigatórios. Cada valor inválido gera um problema associado à linha e ao campo. Com severidade `ignore`, a regra é ignorada.
+
+## Exemplos
+
+| Valor de `continuous_drop_off` | Resultado |
+|---|---|
+| Valor que cumpre o formato/domínio implementado | A regra passa. |
+| Valor fora do formato/domínio | A linha é reportada. |
+| Valor em branco | Tratado pela regra de preenchimento aplicável. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Valor inválido | Corrija `continuous_drop_off` na linha indicada para cumprir o formato ou domínio definido na especificação e na implementação. |

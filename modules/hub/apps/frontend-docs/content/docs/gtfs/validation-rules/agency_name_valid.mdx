@@ -1,0 +1,35 @@
+---
+title: "agency_name_valid"
+description: "Regra `agency_name_valid`: verifica `agency_name` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `agency_name_valid` |
+| Ficheiro(s) | `agency.txt` |
+| Campo(s) | `agency_name` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Texto esperado em `value`, definido em [`modifiers`](/reference/gtfs/validation-rules#modificadores). Também aceita o modificador legado `options`. |
+
+A especificação descreve o campo `agency_name`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#agencytxt).
+
+## Como funciona
+
+Quando `value` está configurado, cada `agency_name` não vazio tem de corresponder exatamente ao texto esperado. Sem `value`, usa a lista `options` se existir; sem modificador, aceita qualquer nome não vazio. Valores vazios são ignorados por esta regra.
+
+## Exemplos
+
+| Modificador | Valor em `agency_name` | Resultado |
+|---|---|---|
+| `value: "Operador A"` | `Operador A` | Passa. |
+| `value: "Operador A"` | `Operador B` | Reporta a linha. |
+| Nenhum | Qualquer texto preenchido | Passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Valor ou condição inválida | Ajuste `agency_name` ao texto configurado, ou atualize a configuração se o nome publicado estiver correto. |

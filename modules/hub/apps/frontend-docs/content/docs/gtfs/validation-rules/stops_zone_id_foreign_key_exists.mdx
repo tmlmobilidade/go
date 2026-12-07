@@ -1,0 +1,33 @@
+---
+title: "stops_zone_id_foreign_key_exists"
+description: "Regra `stops_zone_id_foreign_key_exists`: verifica `zone_id` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stops_zone_id_foreign_key_exists` |
+| Ficheiro(s) | `stops.txt` |
+| Campo(s) | `zone_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `zone_id`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/stops).
+
+## Como funciona
+
+A regra compara os valores de `zone_id` em `stops.txt` com os identificadores existentes no ficheiro de destino definido pela relação. Uma referência sem correspondência gera um problema associado à linha de origem. Valores em falta são tratados pela regra de preenchimento correspondente.
+
+## Exemplos
+
+| Valor em `zone_id` | Correspondência no destino | Resultado |
+|---|---|---|
+| `id-1` | `id-1` | A referência passa. |
+| `id-2` | Não existe | É reportada a referência desconhecida. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Referência desconhecida | Corrija `zone_id` na linha indicada ou acrescente o registo correspondente ao ficheiro de destino. |

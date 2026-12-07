@@ -1,0 +1,33 @@
+---
+title: "calendar_dates_date_unique_per_service_id"
+description: "Regra `calendar_dates_date_unique_per_service_id`: verifica `service_id`, `date` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `calendar_dates_date_unique_per_service_id` |
+| Ficheiro(s) | `calendar_dates.txt` |
+| Campo(s) | `service_id`, `date` |
+| Tipo de dado | Identificador (texto), Data (`AAAAMMDD`) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `service_id`, `date`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/calendar-dates).
+
+## Como funciona
+
+A regra procura valores repetidos no campo `service_id` de `calendar_dates.txt`. Quando encontra duplicados, reporta as linhas que contêm o valor repetido. A severidade dos problemas é configurada em `severity`.
+
+## Exemplos
+
+| Valores de `service_id` | Resultado |
+|---|---|
+| `a`, `b` | A regra passa. |
+| `a`, `a` | As linhas com `a` são reportadas como duplicadas. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Valor duplicado | Atribua identificadores distintos às linhas reportadas ou remova o registo duplicado, conforme o caso. |

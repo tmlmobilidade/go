@@ -1,0 +1,33 @@
+---
+title: "vehicles_vehicle_id_unique"
+description: "Regra `vehicles_vehicle_id_unique`: verifica `vehicle_id` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `vehicles_vehicle_id_unique` |
+| Ficheiro(s) | `vehicles.txt` |
+| Campo(s) | `vehicle_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `vehicle_id`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/vehicles).
+
+## Como funciona
+
+A regra procura valores repetidos no campo `vehicle_id` de `vehicles.txt`. Quando encontra duplicados, reporta as linhas que contêm o valor repetido. A severidade dos problemas é configurada em `severity`.
+
+## Exemplos
+
+| Valores de `vehicle_id` | Resultado |
+|---|---|
+| `a`, `b` | A regra passa. |
+| `a`, `a` | As linhas com `a` são reportadas como duplicadas. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Valor duplicado | Atribua identificadores distintos às linhas reportadas ou remova o registo duplicado, conforme o caso. |

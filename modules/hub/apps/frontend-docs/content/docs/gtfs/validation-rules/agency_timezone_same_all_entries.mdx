@@ -1,0 +1,36 @@
+---
+title: "agency_timezone_same_all_entries"
+description: "Verifica se todas as entidades têm o mesmo valor válido de `agency_timezone`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `agency_timezone_same_all_entries` |
+| Ficheiro(s) | `agency.txt` |
+| Campo(s) | `agency_timezone` |
+| Tipo de dado | Fuso horário IANA |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+## Como funciona
+
+Compara os fusos horários válidos depois de remover espaços exteriores. Se houver mais de um valor válido distinto, reporta todas as linhas que contêm um fuso horário válido. Valores ausentes, vazios ou inválidos são tratados pelas regras de preenchimento e validade correspondentes e não entram nesta comparação. Com severidade `ignore`, a regra é ignorada.
+
+## Como se relacionam
+
+Compara `agency_timezone` entre todas as linhas de `agency.txt`; não agrupa por `agency_id`.
+
+## Exemplos
+
+| Valores válidos de `agency_timezone` | Resultado |
+|---|---|
+| `Europe/Lisbon`, `Europe/Lisbon` | Passa. |
+| `Europe/Lisbon`, `Europe/Madrid` | Reporta todas as linhas com fuso válido. |
+| `Europe/Lisbon`, em branco | A linha em branco é ignorada nesta regra. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Fusos válidos diferentes | Altere `agency_timezone` nas entidades reportadas para que todas usem o mesmo valor válido.

@@ -1,0 +1,35 @@
+---
+title: "shapes_shape_dist_traveled_segment_max_geo_length"
+description: "Regra `shapes_shape_dist_traveled_segment_max_geo_length`: verifica `shape_pt_lat`, `shape_pt_lon` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `shapes_shape_dist_traveled_segment_max_geo_length` |
+| Ficheiro(s) | `shapes.txt` |
+| Campo(s) | `shape_pt_lat`, `shape_pt_lon` |
+| Tipo de dado | Latitude, Longitude |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | No máximo uma distância finita e não negativa em metros, definida em [`modifiers`](/reference/gtfs/validation-rules#modificadores). O valor predefinido é `1000` metros. |
+
+A especificação descreve o campo `shape_pt_lat`, `shape_pt_lon`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/shapes).
+
+## Como funciona
+
+Ordena os pontos de cada forma por `shape_pt_sequence` numérico e mede a distância de grande círculo entre pontos consecutivos. Um segmento igual ao máximo passa; acima do máximo gera um finding nas duas linhas de `shapes.txt`. Ignora formas com coordenadas inválidas, menos de dois pontos, sequências ausentes/inválidas ou sequências repetidas. O modificador `options` aceita zero ou um limite.
+
+## Exemplos
+
+| Máximo configurado | Distância do segmento | Resultado |
+|---|---:|---|
+| Predefinição `1000` m | `1000` m | Passa. |
+| Predefinição `1000` m | `1000.1` m | Reporta as duas linhas. |
+| `options: ["500"]` | `600` m | Reporta as duas linhas. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Valor ou condição inválida | Corrija as coordenadas ou sequências dos pontos indicados, ou configure um limite adequado em metros. |

@@ -1,0 +1,36 @@
+---
+title: "trips_wheelchair_accessible_valid"
+description: "Regra `trips_wheelchair_accessible_valid`: verifica `wheelchair_accessible` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `trips_wheelchair_accessible_valid` |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `wheelchair_accessible` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Lista opcional de valores permitidos, definida em [`modifiers`](/reference/gtfs/validation-rules#modificadores). A opção `all_options` dispensa apenas a lista configurada. |
+
+A especificação descreve o campo `wheelchair_accessible`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#tripstxt).
+
+## Como funciona
+
+Valida os valores não vazios de `wheelchair_accessible` como inteiros `0`, `1` ou `2` e, se existir lista `options`, exige também que o valor esteja nela. `all_options` não alarga o enum. Com severidade `forbidden`, qualquer valor preenchido é reportado. Valores vazios são ignorados.
+
+## Exemplos
+
+| Severidade e opções | Valor | Resultado |
+|---|---|---|
+| `warning`, sem lista | `0`, `1` ou `2` | Passa. |
+| `warning`, sem lista | `3` ou texto | Reporta. |
+| `warning`, `options: ["1"]` | `2` | Reporta. |
+| `forbidden` | `1` | Reporta. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Valor ou condição inválida | Use um valor permitido entre `0`, `1` e `2`, ou remova-o se estiver configurado como proibido. |

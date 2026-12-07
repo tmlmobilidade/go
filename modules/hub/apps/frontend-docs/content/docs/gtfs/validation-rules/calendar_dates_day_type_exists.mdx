@@ -1,0 +1,34 @@
+---
+title: "calendar_dates_day_type_exists"
+description: "Regra `calendar_dates_day_type_exists`: verifica `day_type` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `calendar_dates_day_type_exists` |
+| Ficheiro(s) | `calendar_dates.txt` |
+| Campo(s) | `day_type` |
+| Tipo de dado | Enumeração |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `day_type`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/calendar-dates).
+
+## Como funciona
+
+A regra verifica se a coluna `day_type` existe e se os valores necessários estão preenchidos em `calendar_dates.txt`. O campo é obrigatório em todas as severidades ativas. Valores vazios ou só com espaços contam como não preenchidos. Quando a coluna ou o preenchimento são exigidos, a regra reporta a coluna em falta ou as linhas vazias. Com severidade `ignore`, as regras de campo são ignoradas.
+
+## Exemplos
+
+| Estado de `day_type` | Resultado |
+|---|---|
+| Coluna presente e valores preenchidos | A regra passa. |
+| Coluna ausente | É reportada se o campo for exigido nesta configuração. |
+| Valor vazio ou só com espaços | É reportado se o campo for obrigatório ou se a severidade configurada for `error`; caso contrário, passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Campo em falta ou vazio | Acrescente `day_type` ao cabeçalho de `calendar_dates.txt` e preencha as linhas reportadas quando aplicável. |

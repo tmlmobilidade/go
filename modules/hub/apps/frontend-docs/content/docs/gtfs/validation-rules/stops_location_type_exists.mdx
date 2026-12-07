@@ -1,0 +1,34 @@
+---
+title: "stops_location_type_exists"
+description: "Regra `stops_location_type_exists`: verifica `location_type` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stops_location_type_exists` |
+| Ficheiro(s) | `stops.txt` |
+| Campo(s) | `location_type` |
+| Tipo de dado | Enumeração |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `location_type`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/stops).
+
+## Como funciona
+
+A regra verifica se a coluna `location_type` existe e se os valores necessários estão preenchidos em `stops.txt`. O campo é obrigatório em todas as severidades ativas. Valores vazios ou só com espaços contam como não preenchidos. Quando a coluna ou o preenchimento são exigidos, a regra reporta a coluna em falta ou as linhas vazias. Com severidade `ignore`, as regras de campo são ignoradas.
+
+## Exemplos
+
+| Estado de `location_type` | Resultado |
+|---|---|
+| Coluna presente e valores preenchidos | A regra passa. |
+| Coluna ausente | É reportada se o campo for exigido nesta configuração. |
+| Valor vazio ou só com espaços | É reportado se o campo for obrigatório ou se a severidade configurada for `error`; caso contrário, passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Campo em falta ou vazio | Acrescente `location_type` ao cabeçalho de `stops.txt` e preencha as linhas reportadas quando aplicável. |

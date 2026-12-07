@@ -1,0 +1,34 @@
+---
+title: "stops_stop_lon_valid"
+description: "Regra `stops_stop_lon_valid`: verifica `stop_lon` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stops_stop_lon_valid` |
+| Ficheiro(s) | `stops.txt` |
+| Campo(s) | `stop_lon` |
+| Tipo de dado | Longitude |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `stop_lon`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/stops).
+
+## Como funciona
+
+A regra valida os valores não vazios de `stop_lon` em `stops.txt` segundo o critério implementado no validador. Valores vazios ou só com espaços são ignorados por esta verificação; a regra de preenchimento aplicável trata os campos obrigatórios. Cada valor inválido gera um problema associado à linha e ao campo. Com severidade `ignore`, a regra é ignorada.
+
+## Exemplos
+
+| Valor de `stop_lon` | Resultado |
+|---|---|
+| Valor que cumpre o formato/domínio implementado | A regra passa. |
+| Valor fora do formato/domínio | A linha é reportada. |
+| Valor em branco | Tratado pela regra de preenchimento aplicável. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Valor inválido | Corrija `stop_lon` na linha indicada para cumprir o formato ou domínio definido na especificação e na implementação. |

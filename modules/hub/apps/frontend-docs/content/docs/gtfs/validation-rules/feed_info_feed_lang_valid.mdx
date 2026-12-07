@@ -1,0 +1,34 @@
+---
+title: "feed_info_feed_lang_valid"
+description: "Regra `feed_info_feed_lang_valid`: verifica `feed_lang` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `feed_info_feed_lang_valid` |
+| Ficheiro(s) | `feed_info.txt` |
+| Campo(s) | `feed_lang` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `feed_lang`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/feed-info).
+
+## Como funciona
+
+A regra valida os valores não vazios de `feed_lang` em `feed_info.txt` segundo o critério implementado no validador. Valores vazios ou só com espaços são ignorados por esta verificação; a regra de preenchimento aplicável trata os campos obrigatórios. Cada valor inválido gera um problema associado à linha e ao campo. Com severidade `ignore`, a regra é ignorada.
+
+## Exemplos
+
+| Valor de `feed_lang` | Resultado |
+|---|---|
+| Valor que cumpre o formato/domínio implementado | A regra passa. |
+| Valor fora do formato/domínio | A linha é reportada. |
+| Valor em branco | Tratado pela regra de preenchimento aplicável. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Valor inválido | Corrija `feed_lang` na linha indicada para cumprir o formato ou domínio definido na especificação e na implementação. |

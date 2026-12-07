@@ -1,0 +1,34 @@
+---
+title: "stop_times_pickup_type_exists"
+description: "Regra `stop_times_pickup_type_exists`: verifica `pickup_type` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stop_times_pickup_type_exists` |
+| Ficheiro(s) | `stop_times.txt` |
+| Campo(s) | `pickup_type` |
+| Tipo de dado | Enumeração |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `pickup_type`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#stop_timestxt).
+
+## Como funciona
+
+A regra verifica se a coluna `pickup_type` existe e se os valores necessários estão preenchidos em `stop_times.txt`. O campo é opcional; só é exigido quando a severidade configurada é `error`. Valores vazios ou só com espaços contam como não preenchidos. Quando a coluna ou o preenchimento são exigidos, a regra reporta a coluna em falta ou as linhas vazias. Com severidade `ignore`, as regras de campo são ignoradas.
+
+## Exemplos
+
+| Estado de `pickup_type` | Resultado |
+|---|---|
+| Coluna presente e valores preenchidos | A regra passa. |
+| Coluna ausente | É reportada se o campo for exigido nesta configuração. |
+| Valor vazio ou só com espaços | É reportado se o campo for obrigatório ou se a severidade configurada for `error`; caso contrário, passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Campo em falta ou vazio | Acrescente `pickup_type` ao cabeçalho de `stop_times.txt` e preencha as linhas reportadas quando aplicável. |

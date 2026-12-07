@@ -1,0 +1,30 @@
+---
+title: "feed_info_file_exists"
+description: "Verifica a presença do ficheiro `feed_info.txt` no feed, segundo a severidade configurada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `feed_info_file_exists` |
+| Ficheiro(s) | `feed_info.txt` |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+## Como funciona
+
+A regra verifica a presença do ficheiro. Com severidade `forbidden`, o ficheiro tem de estar ausente; com qualquer outra severidade (`error`, `warning` ou `info`), tem de estar presente. Se a regra estiver em `ignore`, a ausência não gera finding, mas o resultado continua a bloquear regras dependentes. A regra não avalia o conteúdo do ficheiro.
+
+## Exemplos
+
+| Severidade configurada | Ficheiro presente | Ficheiro ausente |
+|---|---|---|
+| `error`, `warning` ou `info` | Passa. | Reporta falta do ficheiro. |
+| `forbidden` | Reporta a presença proibida. | Passa. |
+| `ignore` | Passa. | Sem finding; regras dependentes ficam bloqueadas. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Ficheiro ausente | Acrescente o ficheiro à raiz do ZIP do feed, com o cabeçalho e os registos aplicáveis. |

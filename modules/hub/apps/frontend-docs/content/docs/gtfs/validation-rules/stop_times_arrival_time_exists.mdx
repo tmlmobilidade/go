@@ -1,0 +1,34 @@
+---
+title: "stop_times_arrival_time_exists"
+description: "Regra `stop_times_arrival_time_exists`: verifica `arrival_time` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stop_times_arrival_time_exists` |
+| Ficheiro(s) | `stop_times.txt` |
+| Campo(s) | `arrival_time` |
+| Tipo de dado | Hora (`HH:MM:SS`) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `arrival_time`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#stop_timestxt).
+
+## Como funciona
+
+A regra verifica se a coluna `arrival_time` existe e se os valores necessários estão preenchidos em `stop_times.txt`. O campo é opcional; só é exigido quando a severidade configurada é `error`. Valores vazios ou só com espaços contam como não preenchidos. Quando a coluna ou o preenchimento são exigidos, a regra reporta a coluna em falta ou as linhas vazias. Com severidade `ignore`, as regras de campo são ignoradas.
+
+## Exemplos
+
+| Estado de `arrival_time` | Resultado |
+|---|---|
+| Coluna presente e valores preenchidos | A regra passa. |
+| Coluna ausente | É reportada se o campo for exigido nesta configuração. |
+| Valor vazio ou só com espaços | É reportado se o campo for obrigatório ou se a severidade configurada for `error`; caso contrário, passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Campo em falta ou vazio | Acrescente `arrival_time` ao cabeçalho de `stop_times.txt` e preencha as linhas reportadas quando aplicável. |

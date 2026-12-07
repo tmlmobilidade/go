@@ -1,0 +1,33 @@
+---
+title: "routes_route_desc_different_from_route_short_name"
+description: "Regra `routes_route_desc_different_from_route_short_name`: verifica `route_desc`, `route_short_name` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `routes_route_desc_different_from_route_short_name` |
+| Ficheiro(s) | `routes.txt` |
+| Campo(s) | `route_desc`, `route_short_name` |
+| Tipo de dado | Texto, Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `route_desc`, `route_short_name`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes).
+
+## Como funciona
+
+A regra compara ou agrupa os registos de `routes.txt` usando os campos `route_desc`, `route_short_name`. Reporta as linhas que não cumprem a condição de consistência implementada; os casos sem dados necessários são ignorados quando assim definido no código. A severidade é a configurada em `severity`.
+
+## Exemplos
+
+| Valores em `route_desc`, `route_short_name` | Resultado |
+|---|---|
+| Registos cumprem a condição comum | A regra passa. |
+| Registos entram em conflito ou não correspondem | As linhas envolvidas são reportadas. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Inconsistência | Compare os valores dos campos `route_desc`, `route_short_name` nas linhas reportadas e corrija os registos para cumprir a condição da regra. |

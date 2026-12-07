@@ -1,0 +1,34 @@
+---
+title: "shapes_shape_id_exists"
+description: "Regra `shapes_shape_id_exists`: verifica `shape_id` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `shapes_shape_id_exists` |
+| Ficheiro(s) | `shapes.txt` |
+| Campo(s) | `shape_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `shape_id`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/shapes).
+
+## Como funciona
+
+A regra verifica se a coluna `shape_id` existe e se os valores necessários estão preenchidos em `shapes.txt`. O campo é obrigatório em todas as severidades ativas. Valores vazios ou só com espaços contam como não preenchidos. Quando a coluna ou o preenchimento são exigidos, a regra reporta a coluna em falta ou as linhas vazias. Com severidade `ignore`, as regras de campo são ignoradas.
+
+## Exemplos
+
+| Estado de `shape_id` | Resultado |
+|---|---|
+| Coluna presente e valores preenchidos | A regra passa. |
+| Coluna ausente | É reportada se o campo for exigido nesta configuração. |
+| Valor vazio ou só com espaços | É reportado se o campo for obrigatório ou se a severidade configurada for `error`; caso contrário, passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Campo em falta ou vazio | Acrescente `shape_id` ao cabeçalho de `shapes.txt` e preencha as linhas reportadas quando aplicável. |

@@ -1,0 +1,33 @@
+---
+title: "stop_times_increasing_departure_time"
+description: "Regra `stop_times_increasing_departure_time`: verifica `departure_time` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stop_times_increasing_departure_time` |
+| Ficheiro(s) | `stop_times.txt` |
+| Campo(s) | `departure_time` |
+| Tipo de dado | Hora (`HH:MM:SS`) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `departure_time`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/stop-times).
+
+## Como funciona
+
+A regra compara ou agrupa os registos de `stop_times.txt` usando os campos `departure_time`. Reporta as linhas que não cumprem a condição de consistência implementada; os casos sem dados necessários são ignorados quando assim definido no código. A severidade é a configurada em `severity`.
+
+## Exemplos
+
+| Valores em `departure_time` | Resultado |
+|---|---|
+| Registos cumprem a condição comum | A regra passa. |
+| Registos entram em conflito ou não correspondem | As linhas envolvidas são reportadas. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Inconsistência | Compare os valores dos campos `departure_time` nas linhas reportadas e corrija os registos para cumprir a condição da regra. |

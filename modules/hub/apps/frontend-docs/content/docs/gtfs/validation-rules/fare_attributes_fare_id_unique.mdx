@@ -1,0 +1,33 @@
+---
+title: "fare_attributes_fare_id_unique"
+description: "Regra `fare_attributes_fare_id_unique`: verifica `fare_id` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `fare_attributes_fare_id_unique` |
+| Ficheiro(s) | `fare_attributes.txt` |
+| Campo(s) | `fare_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `fare_id`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#fare_attributestxt).
+
+## Como funciona
+
+A regra procura valores repetidos no campo `fare_id` de `fare_attributes.txt`. Quando encontra duplicados, reporta as linhas que contêm o valor repetido. A severidade dos problemas é configurada em `severity`.
+
+## Exemplos
+
+| Valores de `fare_id` | Resultado |
+|---|---|
+| `a`, `b` | A regra passa. |
+| `a`, `a` | As linhas com `a` são reportadas como duplicadas. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Valor duplicado | Atribua identificadores distintos às linhas reportadas ou remova o registo duplicado, conforme o caso. |

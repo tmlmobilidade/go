@@ -1,0 +1,34 @@
+---
+title: "fare_attributes_currency_type_exists"
+description: "Regra `fare_attributes_currency_type_exists`: verifica `currency_type` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `fare_attributes_currency_type_exists` |
+| Ficheiro(s) | `fare_attributes.txt` |
+| Campo(s) | `currency_type` |
+| Tipo de dado | Enumeração |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `currency_type`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#fare_attributestxt).
+
+## Como funciona
+
+A regra verifica se a coluna `currency_type` existe e se os valores necessários estão preenchidos em `fare_attributes.txt`. O campo é obrigatório em todas as severidades ativas. Valores vazios ou só com espaços contam como não preenchidos. Quando a coluna ou o preenchimento são exigidos, a regra reporta a coluna em falta ou as linhas vazias. Com severidade `ignore`, as regras de campo são ignoradas.
+
+## Exemplos
+
+| Estado de `currency_type` | Resultado |
+|---|---|
+| Coluna presente e valores preenchidos | A regra passa. |
+| Coluna ausente | É reportada se o campo for exigido nesta configuração. |
+| Valor vazio ou só com espaços | É reportado se o campo for obrigatório ou se a severidade configurada for `error`; caso contrário, passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Campo em falta ou vazio | Acrescente `currency_type` ao cabeçalho de `fare_attributes.txt` e preencha as linhas reportadas quando aplicável. |

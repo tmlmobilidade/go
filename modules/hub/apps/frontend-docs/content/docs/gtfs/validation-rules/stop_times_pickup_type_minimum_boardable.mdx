@@ -1,0 +1,36 @@
+---
+title: "stop_times_pickup_type_minimum_boardable"
+description: "Regra `stop_times_pickup_type_minimum_boardable`: verifica `pickup_type` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stop_times_pickup_type_minimum_boardable` |
+| Ficheiro(s) | `stop_times.txt` |
+| Campo(s) | `pickup_type` |
+| Tipo de dado | Enumeração |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Inteiro não negativo opcional em `value`, definido em [`modifiers`](/reference/gtfs/validation-rules#modificadores). O mínimo predefinido é `1`; `0` faz a regra passar para todas as viagens. |
+
+A especificação descreve o campo `pickup_type`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#stop_timestxt).
+
+## Como funciona
+
+Conta, por viagem, as linhas de `stop_times.txt` que permitem embarque. Apenas `pickup_type=1` não conta; valores vazios contam como código `0`. Valores malformados também contam aqui, enquanto a regra de enum os valida separadamente. Viagens sem `trip_id` são ignoradas. Se o número contado for inferior ao mínimo, reporta a viagem e as linhas consideradas.
+
+## Exemplos
+
+| Mínimo | Códigos `pickup_type` da viagem | Resultado |
+|---:|---|---|
+| Predefinição `1` | `0` | Passa. |
+| Predefinição `1` | `1` | Reporta a viagem. |
+| `value: 2` | `0`, `1` | Reporta: só um local permite embarque. |
+| `value: 0` | Qualquer | Passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Valor ou condição inválida | Garanta que cada viagem tem pelo menos o número configurado de linhas com embarque permitido. |

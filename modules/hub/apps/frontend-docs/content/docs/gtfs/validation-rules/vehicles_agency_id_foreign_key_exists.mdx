@@ -1,0 +1,33 @@
+---
+title: "vehicles_agency_id_foreign_key_exists"
+description: "Regra `vehicles_agency_id_foreign_key_exists`: verifica `agency_id` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `vehicles_agency_id_foreign_key_exists` |
+| Ficheiro(s) | `vehicles.txt` |
+| Campo(s) | `agency_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `agency_id`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/vehicles).
+
+## Como funciona
+
+A regra compara os valores de `agency_id` em `vehicles.txt` com os identificadores existentes no ficheiro de destino definido pela relação. Uma referência sem correspondência gera um problema associado à linha de origem. Valores em falta são tratados pela regra de preenchimento correspondente.
+
+## Exemplos
+
+| Valor em `agency_id` | Correspondência no destino | Resultado |
+|---|---|---|
+| `id-1` | `id-1` | A referência passa. |
+| `id-2` | Não existe | É reportada a referência desconhecida. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Referência desconhecida | Corrija `agency_id` na linha indicada ou acrescente o registo correspondente ao ficheiro de destino. |

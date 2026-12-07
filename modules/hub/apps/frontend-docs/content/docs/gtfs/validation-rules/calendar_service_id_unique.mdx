@@ -1,0 +1,33 @@
+---
+title: "calendar_service_id_unique"
+description: "Regra `calendar_service_id_unique`: verifica `service_id` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `calendar_service_id_unique` |
+| Ficheiro(s) | `calendar.txt` |
+| Campo(s) | `service_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `service_id`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/calendar).
+
+## Como funciona
+
+A regra procura valores repetidos no campo `service_id` de `calendar.txt`. Quando encontra duplicados, reporta as linhas que contêm o valor repetido. A severidade dos problemas é configurada em `severity`.
+
+## Exemplos
+
+| Valores de `service_id` | Resultado |
+|---|---|
+| `a`, `b` | A regra passa. |
+| `a`, `a` | As linhas com `a` são reportadas como duplicadas. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Valor duplicado | Atribua identificadores distintos às linhas reportadas ou remova o registo duplicado, conforme o caso. |

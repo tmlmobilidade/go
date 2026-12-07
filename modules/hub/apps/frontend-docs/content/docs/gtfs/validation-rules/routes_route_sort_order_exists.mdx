@@ -1,0 +1,34 @@
+---
+title: "routes_route_sort_order_exists"
+description: "Regra `routes_route_sort_order_exists`: verifica `route_sort_order` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `routes_route_sort_order_exists` |
+| Ficheiro(s) | `routes.txt` |
+| Campo(s) | `route_sort_order` |
+| Tipo de dado | Número |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `route_sort_order`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes).
+
+## Como funciona
+
+A regra verifica se a coluna `route_sort_order` existe e se os valores necessários estão preenchidos em `routes.txt`. O campo é opcional; só é exigido quando a severidade configurada é `error`. Valores vazios ou só com espaços contam como não preenchidos. Quando a coluna ou o preenchimento são exigidos, a regra reporta a coluna em falta ou as linhas vazias. Com severidade `ignore`, as regras de campo são ignoradas.
+
+## Exemplos
+
+| Estado de `route_sort_order` | Resultado |
+|---|---|
+| Coluna presente e valores preenchidos | A regra passa. |
+| Coluna ausente | É reportada se o campo for exigido nesta configuração. |
+| Valor vazio ou só com espaços | É reportado se o campo for obrigatório ou se a severidade configurada for `error`; caso contrário, passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Campo em falta ou vazio | Acrescente `route_sort_order` ao cabeçalho de `routes.txt` e preencha as linhas reportadas quando aplicável. |

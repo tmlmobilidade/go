@@ -1,0 +1,33 @@
+---
+title: "routes_route_color_route_text_color_contrast"
+description: "Regra `routes_route_color_route_text_color_contrast`: verifica `route_color`, `route_text_color` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `routes_route_color_route_text_color_contrast` |
+| Ficheiro(s) | `routes.txt` |
+| Campo(s) | `route_color`, `route_text_color` |
+| Tipo de dado | Texto, Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `route_color`, `route_text_color`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes).
+
+## Como funciona
+
+A regra compara ou agrupa os registos de `routes.txt` usando os campos `route_color`, `route_text_color`. Reporta as linhas que não cumprem a condição de consistência implementada; os casos sem dados necessários são ignorados quando assim definido no código. A severidade é a configurada em `severity`.
+
+## Exemplos
+
+| Valores em `route_color`, `route_text_color` | Resultado |
+|---|---|
+| Registos cumprem a condição comum | A regra passa. |
+| Registos entram em conflito ou não correspondem | As linhas envolvidas são reportadas. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Inconsistência | Compare os valores dos campos `route_color`, `route_text_color` nas linhas reportadas e corrija os registos para cumprir a condição da regra. |

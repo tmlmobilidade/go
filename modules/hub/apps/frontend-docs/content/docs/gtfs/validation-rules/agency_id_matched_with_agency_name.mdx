@@ -1,0 +1,33 @@
+---
+title: "agency_id_matched_with_agency_name"
+description: "Verifica se cada par de `agency_id` e `agency_name` corresponde a um par configurado."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `agency_id_matched_with_agency_name` |
+| Ficheiro(s) | `agency.txt` |
+| Campo(s) | `agency_id`, `agency_name` |
+| Tipo de dado | Identificadores e texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Lista de pares `key`/`value` que associa `agency_id` a `agency_name`, definida em [`modifiers`](/reference/gtfs/validation-rules#modificadores). |
+
+## Como funciona
+
+Compara cada par exato de `agency_id` e `agency_name` com os pares configurados. Sem pares configurados, passa sem verificar. Se `agency.txt` estiver ausente, passa sem findings. Cada par não configurado gera um finding na linha da entidade, associado a `agency_id`.
+
+## Exemplos
+
+| Configuração de pares | Par no ficheiro | Resultado |
+|---|---|---|
+| `A` → `Operador A` | `A`, `Operador A` | Passa. |
+| `A` → `Operador A` | `A`, `Operador B` | Reporta a linha. |
+| Lista vazia/omitida | Qualquer par | Passa sem verificar. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Valor ou condição inválida | Corrija o `agency_id` ou o `agency_name` para corresponder a um dos pares configurados. |

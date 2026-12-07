@@ -1,0 +1,34 @@
+---
+title: "calendar_dates_period_valid"
+description: "Regra `calendar_dates_period_valid`: verifica `period` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `calendar_dates_period_valid` |
+| Ficheiro(s) | `calendar_dates.txt` |
+| Campo(s) | `period` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `period`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/calendar-dates).
+
+## Como funciona
+
+A regra valida os valores não vazios de `period` em `calendar_dates.txt` segundo o critério implementado no validador. Valores vazios ou só com espaços são ignorados por esta verificação; a regra de preenchimento aplicável trata os campos obrigatórios. Cada valor inválido gera um problema associado à linha e ao campo. Com severidade `ignore`, a regra é ignorada.
+
+## Exemplos
+
+| Valor de `period` | Resultado |
+|---|---|
+| Valor que cumpre o formato/domínio implementado | A regra passa. |
+| Valor fora do formato/domínio | A linha é reportada. |
+| Valor em branco | Tratado pela regra de preenchimento aplicável. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Valor inválido | Corrija `period` na linha indicada para cumprir o formato ou domínio definido na especificação e na implementação. |

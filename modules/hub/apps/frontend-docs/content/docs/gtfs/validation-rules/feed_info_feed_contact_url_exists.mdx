@@ -1,0 +1,34 @@
+---
+title: "feed_info_feed_contact_url_exists"
+description: "Regra `feed_info_feed_contact_url_exists`: verifica `feed_contact_url` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `feed_info_feed_contact_url_exists` |
+| Ficheiro(s) | `feed_info.txt` |
+| Campo(s) | `feed_contact_url` |
+| Tipo de dado | URL |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `feed_contact_url`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/feed-info).
+
+## Como funciona
+
+A regra verifica se a coluna `feed_contact_url` existe e se os valores necessários estão preenchidos em `feed_info.txt`. O campo é opcional; só é exigido quando a severidade configurada é `error`. Valores vazios ou só com espaços contam como não preenchidos. Quando a coluna ou o preenchimento são exigidos, a regra reporta a coluna em falta ou as linhas vazias. Com severidade `ignore`, as regras de campo são ignoradas.
+
+## Exemplos
+
+| Estado de `feed_contact_url` | Resultado |
+|---|---|
+| Coluna presente e valores preenchidos | A regra passa. |
+| Coluna ausente | É reportada se o campo for exigido nesta configuração. |
+| Valor vazio ou só com espaços | É reportado se o campo for obrigatório ou se a severidade configurada for `error`; caso contrário, passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Campo em falta ou vazio | Acrescente `feed_contact_url` ao cabeçalho de `feed_info.txt` e preencha as linhas reportadas quando aplicável. |

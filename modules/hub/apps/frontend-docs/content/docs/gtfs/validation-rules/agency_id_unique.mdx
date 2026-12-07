@@ -1,0 +1,33 @@
+---
+title: "agency_id_unique"
+description: "Regra `agency_id_unique`: verifica `agency_id` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `agency_id_unique` |
+| Ficheiro(s) | `agency.txt` |
+| Campo(s) | `agency_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `agency_id`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#agencytxt).
+
+## Como funciona
+
+A regra procura valores repetidos no campo `agency_id` de `agency.txt`. Quando encontra duplicados, reporta as linhas que contêm o valor repetido. A severidade dos problemas é configurada em `severity`.
+
+## Exemplos
+
+| Valores de `agency_id` | Resultado |
+|---|---|
+| `a`, `b` | A regra passa. |
+| `a`, `a` | As linhas com `a` são reportadas como duplicadas. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Valor duplicado | Atribua identificadores distintos às linhas reportadas ou remova o registo duplicado, conforme o caso. |

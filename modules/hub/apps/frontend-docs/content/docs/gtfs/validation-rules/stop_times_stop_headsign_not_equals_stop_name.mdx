@@ -1,0 +1,33 @@
+---
+title: "stop_times_stop_headsign_not_equals_stop_name"
+description: "Regra `stop_times_stop_headsign_not_equals_stop_name`: verifica `stop_headsign` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stop_times_stop_headsign_not_equals_stop_name` |
+| Ficheiro(s) | `stop_times.txt` |
+| Campo(s) | `stop_headsign` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `stop_headsign`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#stop_timestxt).
+
+## Como funciona
+
+A regra compara ou agrupa os registos de `stop_times.txt` usando os campos `stop_headsign`. Reporta as linhas que não cumprem a condição de consistência implementada; os casos sem dados necessários são ignorados quando assim definido no código. A severidade é a configurada em `severity`.
+
+## Exemplos
+
+| Valores em `stop_headsign` | Resultado |
+|---|---|
+| Registos cumprem a condição comum | A regra passa. |
+| Registos entram em conflito ou não correspondem | As linhas envolvidas são reportadas. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Inconsistência | Compare os valores dos campos `stop_headsign` nas linhas reportadas e corrija os registos para cumprir a condição da regra. |

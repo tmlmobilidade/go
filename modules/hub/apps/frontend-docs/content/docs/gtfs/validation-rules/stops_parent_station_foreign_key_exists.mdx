@@ -1,0 +1,33 @@
+---
+title: "stops_parent_station_foreign_key_exists"
+description: "Regra `stops_parent_station_foreign_key_exists`: verifica `parent_station` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stops_parent_station_foreign_key_exists` |
+| Ficheiro(s) | `stops.txt` |
+| Campo(s) | `parent_station` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `parent_station`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/stops).
+
+## Como funciona
+
+A regra compara os valores de `parent_station` em `stops.txt` com os identificadores existentes no ficheiro de destino definido pela relação. Uma referência sem correspondência gera um problema associado à linha de origem. Valores em falta são tratados pela regra de preenchimento correspondente.
+
+## Exemplos
+
+| Valor em `parent_station` | Correspondência no destino | Resultado |
+|---|---|---|
+| `id-1` | `id-1` | A referência passa. |
+| `id-2` | Não existe | É reportada a referência desconhecida. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Referência desconhecida | Corrija `parent_station` na linha indicada ou acrescente o registo correspondente ao ficheiro de destino. |

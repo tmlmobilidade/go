@@ -1,0 +1,33 @@
+---
+title: "trips_trip_id_max_length"
+description: "Regra `trips_trip_id_max_length`: verifica `trip_id` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `trips_trip_id_max_length` |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `trip_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `trip_id`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#tripstxt).
+
+## Como funciona
+
+A regra verifica a condição de limite ou comparação indicada pelo seu nome e implementada no código, nos campos `trip_id`. Os dados que não permitem aplicar essa comparação são tratados pela própria implementação. Os problemas são reportados nas linhas relevantes com a severidade configurada.
+
+## Exemplos
+
+| Valores em `trip_id` | Resultado |
+|---|---|
+| Dentro da condição implementada | A regra passa. |
+| Fora do limite ou ordem esperada | A linha ou grupo é reportado. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Limite ou comparação não cumprida | Ajuste os valores em `trip_id` nas linhas reportadas para cumprir a condição da regra. |

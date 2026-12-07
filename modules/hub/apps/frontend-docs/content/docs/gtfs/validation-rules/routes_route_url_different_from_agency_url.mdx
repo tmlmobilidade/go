@@ -1,0 +1,33 @@
+---
+title: "routes_route_url_different_from_agency_url"
+description: "Regra `routes_route_url_different_from_agency_url`: verifica `route_url` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `routes_route_url_different_from_agency_url` |
+| Ficheiro(s) | `routes.txt` |
+| Campo(s) | `route_url` |
+| Tipo de dado | URL |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `route_url`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#routestxt).
+
+## Como funciona
+
+A regra compara ou agrupa os registos de `routes.txt` usando os campos `route_url`. Reporta as linhas que não cumprem a condição de consistência implementada; os casos sem dados necessários são ignorados quando assim definido no código. A severidade é a configurada em `severity`.
+
+## Exemplos
+
+| Valores em `route_url` | Resultado |
+|---|---|
+| Registos cumprem a condição comum | A regra passa. |
+| Registos entram em conflito ou não correspondem | As linhas envolvidas são reportadas. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Inconsistência | Compare os valores dos campos `route_url` nas linhas reportadas e corrija os registos para cumprir a condição da regra. |

@@ -1,0 +1,33 @@
+---
+title: "shapes_shape_pt_sequence_strictly_increasing"
+description: "Regra `shapes_shape_pt_sequence_strictly_increasing`: verifica `shape_pt_sequence` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `shapes_shape_pt_sequence_strictly_increasing` |
+| Ficheiro(s) | `shapes.txt` |
+| Campo(s) | `shape_pt_sequence` |
+| Tipo de dado | Número |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `shape_pt_sequence`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/shapes).
+
+## Como funciona
+
+A regra compara ou agrupa os registos de `shapes.txt` usando os campos `shape_pt_sequence`. Reporta as linhas que não cumprem a condição de consistência implementada; os casos sem dados necessários são ignorados quando assim definido no código. A severidade é a configurada em `severity`.
+
+## Exemplos
+
+| Valores em `shape_pt_sequence` | Resultado |
+|---|---|
+| Registos cumprem a condição comum | A regra passa. |
+| Registos entram em conflito ou não correspondem | As linhas envolvidas são reportadas. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Inconsistência | Compare os valores dos campos `shape_pt_sequence` nas linhas reportadas e corrija os registos para cumprir a condição da regra. |

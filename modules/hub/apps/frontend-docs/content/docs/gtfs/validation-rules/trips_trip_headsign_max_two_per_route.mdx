@@ -1,0 +1,36 @@
+---
+title: "trips_trip_headsign_max_two_per_route"
+description: "Verifica se cada linha usa no máximo dois valores distintos e preenchidos de `trip_headsign`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `trips_trip_headsign_max_two_per_route` |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `route_id`, `trip_headsign` |
+| Tipo de dado | Identificador e texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+## Como funciona
+
+Agrupa as viagens por `route_id`, ignora rota e destino em branco e conta destinos distintos. Mais de dois destinos numa linha gera um finding com as linhas que contêm os valores. Um `trip_headsign` vazio não participa na contagem. Se `trips.txt` estiver ausente, não há findings. Com severidade `ignore`, a regra é ignorada.
+
+## Como se relacionam
+
+Compara os destinos das viagens do mesmo `route_id`. Um destino específico pode ser apresentado em `stop_times.stop_headsign`; esta regra avalia apenas `trips.trip_headsign`.
+
+## Exemplos
+
+| `route_id` | Valores de `trip_headsign` | Resultado |
+|---|---|---|
+| `R1` | `Centro`, `Aeroporto` | Passa. |
+| `R1` | `Centro`, `Aeroporto`, `Terminal` | Reporta as linhas com destinos preenchidos. |
+| `R1` | `Centro`, ` ` | Só um destino é contado. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Mais de dois destinos | Reveja `trip_headsign` nas viagens da linha e mantenha no máximo dois valores distintos preenchidos.

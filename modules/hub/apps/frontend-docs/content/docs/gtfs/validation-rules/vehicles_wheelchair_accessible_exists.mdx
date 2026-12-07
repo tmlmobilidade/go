@@ -1,0 +1,34 @@
+---
+title: "vehicles_wheelchair_accessible_exists"
+description: "Regra `vehicles_wheelchair_accessible_exists`: verifica `wheelchair_accessible` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `vehicles_wheelchair_accessible_exists` |
+| Ficheiro(s) | `vehicles.txt` |
+| Campo(s) | `wheelchair_accessible` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+A especificação descreve o campo `wheelchair_accessible`. Consulte a [referência GTFS Schedule](https://go.tmlmobilidade.pt/reference/gtfs/schedule/vehicles).
+
+## Como funciona
+
+A regra verifica se a coluna `wheelchair_accessible` existe e se os valores necessários estão preenchidos em `vehicles.txt`. O campo é obrigatório em todas as severidades ativas. Valores vazios ou só com espaços contam como não preenchidos. Quando a coluna ou o preenchimento são exigidos, a regra reporta a coluna em falta ou as linhas vazias. Com severidade `ignore`, as regras de campo são ignoradas.
+
+## Exemplos
+
+| Estado de `wheelchair_accessible` | Resultado |
+|---|---|
+| Coluna presente e valores preenchidos | A regra passa. |
+| Coluna ausente | É reportada se o campo for exigido nesta configuração. |
+| Valor vazio ou só com espaços | É reportado se o campo for obrigatório ou se a severidade configurada for `error`; caso contrário, passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Campo em falta ou vazio | Acrescente `wheelchair_accessible` ao cabeçalho de `vehicles.txt` e preencha as linhas reportadas quando aplicável. |

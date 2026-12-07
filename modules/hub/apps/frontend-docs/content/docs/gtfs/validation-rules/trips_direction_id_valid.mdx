@@ -1,0 +1,36 @@
+---
+title: "trips_direction_id_valid"
+description: "Regra `trips_direction_id_valid`: verifica `direction_id` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `trips_direction_id_valid` |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `direction_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Lista opcional de valores permitidos, definida em [`modifiers`](/reference/gtfs/validation-rules#modificadores). A opção `all_options` dispensa apenas a lista configurada. |
+
+A especificação descreve o campo `direction_id`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#tripstxt).
+
+## Como funciona
+
+Valida os valores não vazios de `direction_id` como inteiros `0` ou `1` e, se existir lista `options`, exige também que o valor esteja nela. `all_options` não alarga o enum. Com severidade `forbidden`, qualquer valor preenchido é reportado. Valores vazios são ignorados e tratados pela regra de preenchimento quando aplicável.
+
+## Exemplos
+
+| Severidade e opções | Valor | Resultado |
+|---|---|---|
+| `warning`, sem lista | `0` ou `1` | Passa. |
+| `warning`, sem lista | `2` ou `north` | Reporta. |
+| `warning`, `options: ["0"]` | `1` | Reporta. |
+| `forbidden` | `0` | Reporta. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Valor ou condição inválida | Use `0` ou `1` permitido pela configuração; se o campo tiver de ser proibido, remova o valor. |

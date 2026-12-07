@@ -1,0 +1,31 @@
+---
+title: "agencies_max_entries"
+description: "Regra `agencies_max_entries`: verifica `agency.txt` segundo a validação implementada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `agencies_max_entries` |
+| Ficheiro(s) | `agency.txt` |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Um inteiro não negativo em `modifiers`, definido em [`modificadores`](/reference/gtfs/validation-rules#modificadores). É obrigatório; `0` permite zero linhas. |
+
+## Como funciona
+
+Conta as linhas de dados de `agency.txt` e compara o total com o máximo configurado. O ficheiro ausente é ignorado nesta regra e tratado por `agency_file_exists`. Se o total exceder o máximo, gera um finding ao nível do ficheiro.
+
+## Exemplos
+
+| Máximo | Linhas em `agency.txt` | Resultado |
+|---|---:|---|
+| `2` | 2 | Passa. |
+| `2` | 3 | Reporta o total. |
+| `0` | 0 | Passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Valor ou condição inválida | Reduza o número de registos de `agency.txt` até ao máximo configurado. |
