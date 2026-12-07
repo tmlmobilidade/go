@@ -16,14 +16,26 @@ interface UsePlanPostersStopsDataReturnType {
 /* * */
 
 export function usePlanPostersStopsData(planIds: string[]): UsePlanPostersStopsDataReturnType {
+	//
+
+	//
+	// Get stops data by plan IDs
+
 	const { data, error, isLoading } = useSWR(
 		planIds.length ? ['poster-stops', planIds] as const : null,
+
 		async ([, ids]) => {
+			//
+			// Get stops data for each plan ID
+
 			const results = await Promise.all(ids.map(async (id) => {
 				const response = await fetchApiData<PlanStop[]>({ url: API_REGISTRY.operation.PLANS_DETAIL_STOPS(id) });
 				if (response.error || !response.data) throw new Error(response.error ?? 'Could not load plan stops.');
 				return response.data;
 			}));
+
+			//
+			// Build stops data
 
 			const stops = new Map<string, { name: string, references: Set<string> }>();
 			for (const rows of results) {
@@ -37,6 +49,9 @@ export function usePlanPostersStopsData(planIds: string[]): UsePlanPostersStopsD
 				}
 			}
 
+			//
+			// Build stops data for the select component
+
 			return Array.from(stops, ([id, stop]) => {
 				const aliases = Array.from(stop.references).filter(reference => reference !== id).sort();
 				const label = `${id} - ${stop.name}`;
@@ -44,6 +59,9 @@ export function usePlanPostersStopsData(planIds: string[]): UsePlanPostersStopsD
 			}).sort((a, b) => a.label.localeCompare(b.label));
 		},
 	);
+
+	//
+	// Return stops data
 
 	return { hasError: !!error, isLoading, options: data ?? [] };
 }
