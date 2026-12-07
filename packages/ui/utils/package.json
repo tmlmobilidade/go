@@ -26,6 +26,8 @@
 		"test": "node --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {
+		"@tmlmobilidade/go-consts-configs": "*",
+		"@tmlmobilidade/go-consts-registries": "*",
 		"next": "16.5.0",
 		"react": "19.3.1",
 		"react-dom": "19.3.1"

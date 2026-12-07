@@ -1,33 +1,21 @@
 /* * */
 
-import { type MetadataRoute } from 'next';
+import { getModuleConfig } from '@tmlmobilidade/go-consts-configs';
+import { ASSET_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type Metadata } from 'next';
 
 /**
- * The default manifest for the app.
- * This allows the app to be installed as a PWA.
- * @see https://nextjs.org/docs/app/guides/progressive-web-apps
+ * The default metadata for the app.
+ * @see https://nextjs.org/docs/app/api-reference/config/metadata
  */
-export function defaultManifest(): MetadataRoute.Manifest {
+export function defaultMetadata(): Metadata {
 	return {
-		background_color: '#F6F8FA',
-		description: 'Gestão Inteligente da Mobilidade',
-		display: 'standalone',
-		icons: [
-			{
-				sizes: '192x192',
-				src: 'shared/pwa/192x192.png',
-				type: 'image/png',
-			},
-			{
-				sizes: '512x512',
-				src: 'shared/pwa/512x512.png',
-				type: 'image/png',
-			},
-		],
-		name: 'GO',
-		orientation: 'landscape',
-		short_name: 'GO',
-		start_url: '/',
-		theme_color: '#000000',
+		icons: ASSET_REGISTRY.shared.METADATA_ICONS_DEFAULT,
+		metadataBase: `${getModuleConfig('root', 'api_url')}/${process.env.NEXT_PUBLIC_BASE_PATH}`,
+		openGraph: {
+			images: [
+				ASSET_REGISTRY.shared.METADATA_OPENGRAPH_DEFAULT,
+			],
+		},
 	};
 };
