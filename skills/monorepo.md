@@ -225,7 +225,7 @@ Path aliases: `@/` maps to `src/` in every app. Use `@/` for all internal import
 
 ## ESLint
 
-All apps and packages extend `@tmlmobilidade/eslint`. Run `npm run lint` from the repo root to lint everything, or `turbo lint --filter=@tmlmobilidade/go-alerts-*` for a specific module.
+All apps and packages extend `@tmlmobilidade/go-utils-eslint`. Run `npm run lint` from the repo root to lint everything, or `turbo lint --filter=@tmlmobilidade/go-alerts-*` for a specific module.
 
 ---
 
@@ -262,15 +262,15 @@ Run this any time you add, rename, or remove a `page.tsx` or `*.routes.ts` file 
 ### Using generated routes
 
 ```ts
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 
 // Frontend navigation
-router.push(PAGE_ROUTES.operation.ALERTS_LIST);
-router.push(PAGE_ROUTES.operation.ALERTS_DETAIL(alertId));
+router.push(PAGE_REGISTRY.operation.ALERTS_LIST);
+router.push(PAGE_REGISTRY.operation.ALERTS_DETAIL(alertId));
 
 // SWR data fetching
-useSWR(API_ROUTES.operation.ALERTS_DETAIL(alertId));
+useSWR(API_REGISTRY.operation.ALERTS_DETAIL(alertId));
 
 // Mutations
-fetchData(API_ROUTES.operation.ALERTS_DETAIL(alertId), 'PUT', body);
+fetchData(API_REGISTRY.operation.ALERTS_DETAIL(alertId), 'PUT', body);
 ```

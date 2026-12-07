@@ -43,11 +43,12 @@ RUN --mount=type=cache,target=/root/go/pkg/mod \
     turbo run build --filter="@tmlmobilidade/go-${MODULE}-${APP}"
 
 # Trim the installed dependency tree and built workspaces before packaging.
+# Turbo prune only keeps workspace roots the app needs.
 RUN --mount=type=bind,source=.github/templates/docker/scripts,target=/scripts \
     --mount=type=cache,target=/root/.npm \
     npm prune --no-audit --no-fund && \
     node /scripts/trim-node-modules.js /app/node_modules && \
-    node /scripts/trim-workspaces.js /app/packages /app/modules /app/packages-new
+    node /scripts/trim-workspaces.js /app/packages /app/modules
 
 # -----------------------------------------------------------------------------
 # Deployment version
@@ -83,7 +84,6 @@ COPY --from=version /app/modules/${MODULE}/apps/${APP}/package.json ./package.js
 # Preserve workspace paths so npm symlinks resolve inside the runtime image.
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/packages ./packages
-COPY --from=builder /app/packages-new ./packages-new
 COPY --from=version /app/modules ./modules
 
 # Restore module SQL assets and place the selected app at the entry point.

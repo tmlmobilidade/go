@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type YearPeriod } from '@tmlmobilidade/go-types-offer';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -33,7 +33,7 @@ export function usePeriodsDetailData(): UsePeriodsDetailDataReturnType {
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<YearPeriod>>(yearPeriodId ? API_ROUTES.offer.YEAR_PERIODS_DETAIL(yearPeriodId) : null, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<YearPeriod>>(yearPeriodId ? API_REGISTRY.offer.YEAR_PERIODS_DETAIL(yearPeriodId) : null, {
 		fetcher: async (url: string) => await fetchApiData<YearPeriod>({ url }),
 	});
 

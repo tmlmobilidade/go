@@ -30,10 +30,11 @@
 	"dependencies": {
 		"@clack/prompts": "1.9.0",
 		"@tmlmobilidade/consts": "*",
+		"@tmlmobilidade/go-consts-ascii": "*",
 		"archiver": "8.0.0",
 		"chalk": "6.0.1",
 		"dotenv": "18.0.10",
-		"mongodb": "7.9.1"
+		"mongodb": "7.10.0"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",

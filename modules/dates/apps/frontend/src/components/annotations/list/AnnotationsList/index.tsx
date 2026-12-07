@@ -4,7 +4,7 @@ import { AnnotationsListCellAgencies } from '@/components/annotations/list/Annot
 import { AnnotationsListCellDates } from '@/components/annotations/list/AnnotationsListCellDates';
 import { AnnotationsListFiltersBar } from '@/components/annotations/list/AnnotationsListFiltersBar';
 import { AnnotationsListHeader } from '@/components/annotations/list/AnnotationsListHeader';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Annotation } from '@tmlmobilidade/go-types-dates';
 import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, LoadingOverlay, Pane } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
@@ -74,7 +74,7 @@ export function AnnotationsList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: Annotation) => {
-		router.push(keepUrlParams(PAGE_ROUTES.dates.ANNOTATIONS_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.dates.ANNOTATIONS_DETAIL(item._id)));
 	};
 
 	//

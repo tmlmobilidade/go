@@ -2,7 +2,7 @@
 
 import { StopsListFiltersBar } from '@/components/stops/list/filters/StopsListFiltersBar';
 import { StopsListHeader } from '@/components/stops/list/StopsListHeader';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type StopsListItem } from '@tmlmobilidade/go-infrastructure-pckg-types';
 import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, keepUrlParams, Pane } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -75,7 +75,7 @@ export function StopsList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: StopsListItem) => {
-		router.push(keepUrlParams(PAGE_ROUTES.infrastructure.STOPS_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.infrastructure.STOPS_DETAIL(item._id)));
 	};
 
 	//

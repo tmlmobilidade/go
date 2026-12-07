@@ -19,7 +19,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Go up one level from scripts/ to the project root
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 MODULES_DIR="${PROJECT_ROOT}/modules"
-OUTPUT_FILE="${1:-${PROJECT_ROOT}/packages-new/utils/sql/src/registry.generated.ts}"
+OUTPUT_FILE="${1:-${PROJECT_ROOT}/packages/utils/sql/src/registry.generated.ts}"
 
 # Colors for output
 RED='\033[0;31m'

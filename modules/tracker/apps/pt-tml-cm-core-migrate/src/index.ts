@@ -1,6 +1,6 @@
 /* * */
 
-import { getEarliestDate } from '@tmlmobilidade/consts';
+import { getEarliestDate } from '@tmlmobilidade/go-consts-configs';
 import { rawDb } from '@tmlmobilidade/go-interfaces-rawdb';
 import { transformPcgiVehicleEventCore } from '@tmlmobilidade/go-tracker-pckg-shared';
 import { getCurrentEnvironment } from '@tmlmobilidade/go-types-shared';

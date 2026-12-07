@@ -1,6 +1,6 @@
 'use client';
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type ChangelogListItem } from '@tmlmobilidade/go-core-pckg-types';
 import { ChangelogItemCategoryValues } from '@tmlmobilidade/go-types-core';
 import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, keepUrlParams, Pane, PublishStatusDisplay } from '@tmlmobilidade/ui';
@@ -67,7 +67,7 @@ export function ChangelogList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: ChangelogListItem) => {
-		router.push(keepUrlParams(PAGE_ROUTES.core.DEV_CHANGELOGS_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.core.DEV_CHANGELOGS_DETAIL(item._id)));
 	};
 
 	//

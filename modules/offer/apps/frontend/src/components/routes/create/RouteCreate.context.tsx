@@ -3,7 +3,7 @@
 import { useLinesDetailData } from '@/components/lines/detail/use-lines-detail-data';
 import { useLinesListData } from '@/components/lines/list/use-lines-list-data';
 import { closeCreateRouteModal } from '@/components/routes/create/RouteCreate.modal';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type CreateRouteDto, CreateRouteSchema, type Route } from '@tmlmobilidade/go-types-offer';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
@@ -46,14 +46,14 @@ export function RouteCreateContextProvider({ children, lineId }: PropsWithChildr
 	// C. Handle requests
 
 	const { action: createRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Route>({ body: CreateRouteSchema.parse(form.getValues()), method: 'POST', url: API_ROUTES.offer.ROUTES_CREATE }),
+		fetchFn: async () => await fetchApiData<Route>({ body: CreateRouteSchema.parse(form.getValues()), method: 'POST', url: API_REGISTRY.offer.ROUTES_CREATE }),
 		onSuccess: ({ data }) => {
 			form.reset();
 			unblock();
 			listMutate();
 			lineMutate();
 			closeCreateRouteModal();
-			if (data?._id) router.push(keepUrlParams(PAGE_ROUTES.offer.ROUTE_DETAIL(lineId, data._id)));
+			if (data?._id) router.push(keepUrlParams(PAGE_REGISTRY.offer.ROUTE_DETAIL(lineId, data._id)));
 		},
 	});
 

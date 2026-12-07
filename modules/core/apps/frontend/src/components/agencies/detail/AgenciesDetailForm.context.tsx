@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Agency, type AgencyPlans, type UpdateAgencyDto, UpdateAgencySchema } from '@tmlmobilidade/go-types-core';
 import { hasPermission } from '@tmlmobilidade/go-types-permissions';
 import { type StandardFormContextValue, useMePermissions, useStandardForm, useStandardFormCapabilities, useToast } from '@tmlmobilidade/ui';
@@ -71,7 +71,7 @@ export function AgenciesDetailFormContextProvider({ children }: PropsWithChildre
 	// C. Handle actions
 
 	const { action: handleUpdate, isLoading: isUpdating } = useHandleAction<Agency, UpdateAgencyDto>({
-		fetchFn: async body => await fetchApiData<Agency>({ body, method: 'PUT', url: API_ROUTES.core.AGENCIES_DETAIL(agencyId) }),
+		fetchFn: async body => await fetchApiData<Agency>({ body, method: 'PUT', url: API_REGISTRY.core.AGENCIES_DETAIL(agencyId) }),
 		labels: { error_title: t('default:agencies.detail.validationError') },
 		onError: (error) => {
 			console.error('Failed to save agency', agencyId, error);

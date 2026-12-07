@@ -15,16 +15,19 @@
 		"start": "next start"
 	},
 	"dependencies": {
+		"@mantine/core": "9.9.0",
+		"@mantine/dates": "9.9.0",
 		"@tabler/icons-react": "3.55.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-types-core": "*",
 		"@tmlmobilidade/go-types-performance": "*",
 		"@tmlmobilidade/go-types-shared": "*",
+		"@tmlmobilidade/go-ui-utils": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/ui": "*",
 		"luxon": "3.7.2",
-		"next-intl": "4.16.3",
 		"next": "16.5.0",
+		"next-intl": "4.16.3",
 		"react": "19.3.1",
 		"swr": "2.5.1"
 	},

@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Holiday } from '@tmlmobilidade/go-types-dates';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -33,7 +33,7 @@ export function useHolidaysDetailData(): UseHolidaysDetailDataReturnType {
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Holiday>>(holidayId ? API_ROUTES.dates.HOLIDAYS_DETAIL(holidayId) : null, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Holiday>>(holidayId ? API_REGISTRY.dates.HOLIDAYS_DETAIL(holidayId) : null, {
 		fetcher: async (url: string) => await fetchApiData<Holiday>({ url }),
 	});
 
