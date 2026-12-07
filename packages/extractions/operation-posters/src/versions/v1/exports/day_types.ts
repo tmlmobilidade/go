@@ -3,13 +3,13 @@
 import { type DayTypesExt } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { DAY_TYPES } from '../day-types.js';
 import { type OperationPostersV1Context } from '../types/context.js';
+import { type PosterPeriodSection } from '../types/interfaces.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportDayTypesFile(context: OperationPostersV1Context) {
+export async function exportDayTypesFile(context: OperationPostersV1Context, sections: PosterPeriodSection[]) {
 	//
 
 	//
@@ -17,28 +17,24 @@ export async function exportDayTypesFile(context: OperationPostersV1Context) {
 
 	let exportedRows = 0;
 
-	//
-	// Export the day types
+	for (const { day_types: dayTypes, year_period: period } of sections) {
+		for (const dayType of dayTypes) {
+			const dayTypeExt: DayTypesExt = {
+				day_type_id: dayType._id,
+				friday: '',
+				monday: '',
+				name: `${period.name} | ${dayType.name}`,
+				saturday: '',
+				sequence_number: exportedRows + 1,
+				sunday: '',
+				thursday: '',
+				tuesday: '',
+				wednesday: '',
+			};
 
-	for (const dayType of DAY_TYPES) {
-		const dayTypeExt: DayTypesExt = {
-			day_type_id: dayType._id,
-			friday: '',
-			monday: '',
-			name: dayType.name,
-			saturday: '',
-			sequence_number: dayType.index,
-			sunday: '',
-			thursday: '',
-			tuesday: '',
-			wednesday: '',
-		};
-
-		//
-		// Write the day type extension
-
-		await context.writers.day_types_ext.write(dayTypeExt);
-		await yieldToEventLoop(++exportedRows);
+			await context.writers.day_types_ext.write(dayTypeExt);
+			await yieldToEventLoop(++exportedRows);
+		}
 	}
 
 	//
