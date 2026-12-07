@@ -15,6 +15,7 @@ import { useUserLocation } from '@/contexts/UserLocation.context';
 import { useBaseMapDerivedData } from '@/hooks/base-map/useBaseMapDerivedData';
 import { useBaseMapFocusedEntities } from '@/hooks/base-map/useBaseMapFocusedEntities';
 import { type MapLongPressLocation } from '@/hooks/base-map/useMapLongPress';
+import { useFilterStateToggle } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 /* * */
@@ -38,6 +39,7 @@ export function BaseMapLayers(props: BaseMapLayersProps) {
 	const { t } = useTranslation();
 	const routePlannerContext = useRoutePlannerContext();
 	const { data: { activeBaseMapOverlays } } = useMapContext();
+	const { value: alwaysShowVehicles } = useFilterStateToggle('alwaysShowVehicles');
 
 	//
 	// B. Render components
@@ -50,7 +52,7 @@ export function BaseMapLayers(props: BaseMapLayersProps) {
 			/>
 			<MapViewOverlayStopLineBadges visible />
 			<MapViewOverlayVehicles
-				alwaysShowVehicles={props.derivedData.shouldAlwaysShowFilteredVehicles}
+				alwaysShowVehicles={alwaysShowVehicles || props.derivedData.shouldAlwaysShowFilteredVehicles}
 				vehiclesData={props.derivedData.vehiclesMapData}
 				visible={activeBaseMapOverlays.includes('vehicles')}
 			/>
