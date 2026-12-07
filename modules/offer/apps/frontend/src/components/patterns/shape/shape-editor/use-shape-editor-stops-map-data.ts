@@ -2,7 +2,7 @@
 
 /* * */
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PatternsStopListItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -24,7 +24,7 @@ export function useShapeEditorStopsMapData(): UseShapeEditorStopsMapDataReturnTy
 	//
 	// A. Fetch data
 
-	const { data, isLoading } = useSWR<ApiResponse<PatternsStopListItem[]>>(API_ROUTES.offer.PATTERNS_STOPS, {
+	const { data, isLoading } = useSWR<ApiResponse<PatternsStopListItem[]>>(API_REGISTRY.offer.PATTERNS_STOPS, {
 		fetcher: async (url: string) => await fetchApiData<PatternsStopListItem[]>({ url }),
 		refreshInterval: 600_000,
 	});

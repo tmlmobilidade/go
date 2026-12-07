@@ -4,7 +4,7 @@ import { usePatternDetailContext } from '@/components/patterns/detail/PatternDet
 import { buildShapeEditorRouteLineCoordinates } from '@/utils/build-shape-editor-route-line';
 import { guessStopInsertIndex } from '@/utils/guess-stop-insert-index';
 import { buildRoutePreviewModel } from '@/utils/route-preview';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { PatternsDetailPathItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { formatDistanceMeters } from '@tmlmobilidade/go-utils-offer';
 import { type Stop } from '@tmlmobilidade/go-types-infrastructure';
@@ -200,7 +200,7 @@ export function ShapeEditorContent() {
 		if (latitude === undefined || longitude === undefined) return;
 
 		setAddingAccessibleStopId(stopId);
-		const response = await fetchApiData<Stop>({ url: API_ROUTES.offer.PATTERNS_STOPS_DETAIL(stopId) });
+		const response = await fetchApiData<Stop>({ url: API_REGISTRY.offer.PATTERNS_STOPS_DETAIL(stopId) });
 		setAddingAccessibleStopId(null);
 
 		if (response.error || !response.data) {
