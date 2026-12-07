@@ -54,7 +54,7 @@ Keep `checks.go` struct-only during formatting changes too.
 
 ## 5. Sync the rule pages
 
-For a new rule or a change to observable behavior, update the matching Portuguese MDX page under `modules/hub/apps/frontend-docs/content/docs/gtfs/validation-rules/` in GO. Use the user's destination if supplied. Follow [GTFS rule documentation](../go-gtfs-rule-documentation/SKILL.md) for page structure.
+For a new rule or a change to observable behavior, update the matching Portuguese MDX page under `modules/hub/apps/frontend-docs/content/docs/gtfs/validation-rules/` in GO. Use the user's destination if supplied. Follow [GTFS rule documentation](../go-gtfs-rule-documentation/SKILL.md) for page structure. Set the MDX frontmatter title to the exact rule ID.
 
 Derive the description and examples from the resolved method, its helpers, and the runner. Describe what is counted or compared, the exact pass and report conditions, configuration defaults, skipped inputs, and where the report points. For a limit, show a value at the boundary and one beyond it. For example, `agencies_max_entries` counts every data row in `agency.txt` and passes when the total equals the configured maximum.
 
