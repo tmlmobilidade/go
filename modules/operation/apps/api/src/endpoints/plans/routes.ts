@@ -1,7 +1,6 @@
 /* * */
 
 import { authorizationMiddleware, FastifyService } from '@tmlmobilidade/go-clients-fastify';
-import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 
 import { changeOperationGtfsHandler } from './handlers/change-operation-gtfs.js';
 import { controllerReprocessPlanHandler } from './handlers/controller-reprocess-plan.js';
