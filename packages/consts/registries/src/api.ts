@@ -194,6 +194,7 @@ export const API_REGISTRY = Object.freeze({
 		STOPS_UPDATE: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/stops/update/${encodeURIComponent(id)}`,
 		STOPS_UPDATE_COORDINATES: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/stops/update-coordinates/${encodeURIComponent(id)}`,
 		STOPS_UPDATE_NAME: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/stops/update-name/${encodeURIComponent(id)}`,
+		STOPS_UPDATE_POSITION: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/stops/update-stop-position/${encodeURIComponent(id)}`,
 	},
 
 	offer: {
