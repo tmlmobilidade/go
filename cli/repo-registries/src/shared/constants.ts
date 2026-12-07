@@ -18,4 +18,6 @@ export const PAGES_OUTPUT_FILE = path.join(PROJECT_ROOT, 'packages/consts/regist
 
 export const API_OUTPUT_FILE = path.join(PROJECT_ROOT, 'packages/consts/registries/src/api.ts');
 
+export const SQL_OUTPUT_FILE = path.join(PROJECT_ROOT, 'packages/utils/sql/src/registry.generated.ts');
+
 export const SKIP_PUBLIC_ENTRIES = new Set(['files', 'shared']);
