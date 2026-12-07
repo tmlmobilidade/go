@@ -14,7 +14,7 @@ import styles from './styles.module.css';
 interface ShapeEditorMapStopPopupProps {
 	canEdit: boolean
 	isLoading: boolean
-	mode: 'add' | 'sequence'
+	mode: 'add' | 'sequence' | 'view'
 	onAdd?: () => void
 	onRemove?: () => void
 	sequence?: number
@@ -56,7 +56,7 @@ export function ShapeEditorMapStopPopup({ canEdit, isLoading, mode, onAdd, onRem
 					</Text>
 				)}
 				<ShapeEditorStopSelectOption stop={stop} />
-				<Divider />
+				{mode !== 'view' && <Divider />}
 				{mode === 'add' && (
 					<Button
 						disabled={!canEdit || isLoading}
@@ -77,7 +77,7 @@ export function ShapeEditorMapStopPopup({ canEdit, isLoading, mode, onAdd, onRem
 						variant="danger"
 					/>
 				)}
-				{!canEdit && (
+				{!canEdit && mode !== 'view' && (
 					<Text className={styles.hint} size="xs">{t('patterns:shape.ShapeEditorMapStopPopup.shape_not_editable')}</Text>
 				)}
 			</Section>

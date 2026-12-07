@@ -1,6 +1,7 @@
 /* * */
 
 import { usePatternDetailContext } from '@/components/patterns/detail/PatternDetail.context';
+import { buildPathStopsById } from '@/utils/build-path-stops-by-id';
 import { buildShapeEditorRouteLineCoordinates } from '@/utils/build-shape-editor-route-line';
 import { guessStopInsertIndex } from '@/utils/guess-stop-insert-index';
 import { buildRoutePreviewModel } from '@/utils/route-preview';
@@ -160,24 +161,10 @@ export function ShapeEditorContent() {
 		type: 'FeatureCollection' as const,
 	}), [path]);
 
-	const stopsById = useMemo(() => {
-		const entries = stopsMapData.data.map(stop => [String(stop._id), stop] as const);
-		for (const pathItem of path) {
-			if (!pathItem.stop) continue;
-			const stopId = String(pathItem.stop._id);
-			if (!entries.some(([id]) => id === stopId)) {
-				entries.push([stopId, {
-					_id: pathItem.stop._id,
-					flags: pathItem.stop.flags ?? [],
-					latitude: pathItem.stop.latitude,
-					location: pathItem.stop.location,
-					longitude: pathItem.stop.longitude,
-					name: pathItem.stop.name,
-				}]);
-			}
-		}
-		return new Map(entries);
-	}, [path, stopsMapData.data]);
+	const stopsById = useMemo(
+		() => buildPathStopsById(path, stopsMapData.data),
+		[path, stopsMapData.data],
+	);
 
 	const stopsToolbarControl = (
 		<Switch
