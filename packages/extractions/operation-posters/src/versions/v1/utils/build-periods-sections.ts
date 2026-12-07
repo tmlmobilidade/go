@@ -32,19 +32,19 @@ export function buildPeriodSections(services: CalendarService[]): PosterPeriodSe
 		//
 		// Initialize section if it doesn't exist yet
 
-		let section = sections.get(period._id);
+		let section = sections.get(period.code);
 
 		if (!section) {
 			section = {
 				day_types: [...DAY_TYPES].sort((a, b) => a.index - b.index).map(dayType => ({
 					...dayType,
-					_id: `${period._id}|${dayType._id}`,
+					_id: `${period.code}|${dayType._id}`,
 					service_ids: [],
 				})),
 				first_date: firstDate,
 				year_period: period,
 			};
-			sections.set(period._id, section);
+			sections.set(period.code, section);
 		}
 
 		//
@@ -64,7 +64,7 @@ export function buildPeriodSections(services: CalendarService[]): PosterPeriodSe
 	//
 	// Return sorted sections
 
-	const sortedSections = [...sections.values()].sort((a, b) => a.first_date - b.first_date || a.year_period._id.localeCompare(b.year_period._id));
+	const sortedSections = [...sections.values()].sort((a, b) => a.first_date - b.first_date || a.year_period.code.localeCompare(b.year_period.code));
 	Logger.info({ message: `Built ${sortedSections.length} period sections for ${services.length} services.` });
 	return sortedSections;
 }

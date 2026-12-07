@@ -15,24 +15,10 @@ export async function prepareCalendarServices(sqlTables: OperationPostersV1Table
 	//
 
 	//
-	// Get query and period codes
+	// Classify active GTFS dates using the plan agency's holidays
 
-	const query = { agency_ids: { $in: [plan.agency_id] } };
-	const periodCodes = sqlTables._db.databaseInstance
-		.prepare<[], string>('SELECT DISTINCT TRIM(period) FROM calendar_dates')
-		.pluck()
-		.all();
-
-	//
-	// Get holidays and periods
-
-	const holidays = await goDb.dates.holidays.findMany(query);
-	const periods = await goDb.offer.yearPeriods.findMany({ ...query, code: { $in: periodCodes } });
-
-	//
-	// Build dates map
-
-	const dates = buildDatesMap(sqlTables.calendar_dates, plan, periods, holidays);
+	const holidays = await goDb.dates.holidays.findMany({ agency_ids: { $in: [plan.agency_id] } });
+	const dates = buildDatesMap(sqlTables, plan, holidays);
 
 	//
 	// Rebuild calendar services

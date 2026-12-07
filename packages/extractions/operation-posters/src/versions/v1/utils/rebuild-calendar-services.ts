@@ -1,11 +1,10 @@
 /* * */
 
 import { type GtfsStrictV30StopTimes, type GtfsStrictV30Trips } from '@tmlmobilidade/go-types-gtfs-strict';
-import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { type OperationPostersV1Tables } from '../types/context.js';
-import { type CalendarService, type DateGroup, type GtfsDate } from '../types/interfaces.js';
+import { type CalendarService, type DateGroup } from '../types/interfaces.js';
 import { createTripReplacer } from './create-trip-replacer.js';
 import { groupServiceDates } from './group-service-dates.js';
 import { groupTripsByStopTimes } from './group-trips-by-stop-times.js';
@@ -16,11 +15,11 @@ import { yieldToEventLoop } from './yield-to-event-loop.js';
 /**
  * Merge identical trip schedules and rebuild services by plan and day type.
  *
- * @param dates - The dates map.
+ * @param datesByService - Each source service's dates grouped by period and day type.
  * @param tables - The tables to merge.
  * @returns The rebuilt services.
  */
-export async function rebuildCalendarServices(dates: ReadonlyMap<OperationalDateInt, GtfsDate>, tables: OperationPostersV1Tables): Promise<CalendarService[]> {
+export async function rebuildCalendarServices(datesByService: ReadonlyMap<string, ReadonlyMap<string, DateGroup>>, tables: OperationPostersV1Tables): Promise<CalendarService[]> {
 	//
 
 	//
@@ -28,12 +27,18 @@ export async function rebuildCalendarServices(dates: ReadonlyMap<OperationalDate
 
 	const shapeIds = tables.trips.distinct('shape_id').sort();
 	const totalTrips = tables.trips.size;
-	const services = new Map<string, CalendarService>();
-	const datesByService = new Map<string, DateGroup[]>();
 	const database = tables._db.databaseInstance;
+
+	//
+	// Prepare services map and reusable read queries
+
+	const services = new Map<string, CalendarService>();
 	const selectTrips = database.prepare('SELECT * FROM trips WHERE shape_id = ?');
 	const selectStopTimes = database.prepare('SELECT * FROM stop_times WHERE trip_id = ? ORDER BY CAST(stop_sequence AS INTEGER) ASC');
 	const getStopTimes = (tripId: string) => selectStopTimes.all(tripId) as GtfsStrictV30StopTimes[];
+
+	//
+	// Prepare progress tracking
 
 	let processedShapes = 0;
 	let processedTrips = 0;
@@ -48,6 +53,9 @@ export async function rebuildCalendarServices(dates: ReadonlyMap<OperationalDate
 		Logger.info({ message: `Rebuilding poster calendars: ${processedShapes}/${shapeIds.length} shapes, ${processedTrips}/${totalTrips} trips read.` });
 		lastProgressAt = Date.now();
 	};
+
+	//
+	// Callback for trip read
 
 	const onTripRead = async () => {
 		processedTrips++;
@@ -69,8 +77,11 @@ export async function rebuildCalendarServices(dates: ReadonlyMap<OperationalDate
 		if (!trips.length) continue;
 
 		for (const group of await groupTripsByStopTimes(trips, getStopTimes, onTripRead)) {
-			const dateGroups = groupServiceDates(tables.calendar_dates, group.serviceIds, dates, datesByService);
+			const dateGroups = groupServiceDates(group.serviceIds, datesByService);
 			if (!dateGroups.length) continue;
+
+			//
+			// Replace trips and update progress
 
 			replaceTrips(group, dateGroups);
 			processedGroups++;
@@ -78,6 +89,9 @@ export async function rebuildCalendarServices(dates: ReadonlyMap<OperationalDate
 
 			await yieldToEventLoop(processedGroups);
 		}
+
+		//
+		// Update progress
 
 		processedShapes++;
 		logProgress();

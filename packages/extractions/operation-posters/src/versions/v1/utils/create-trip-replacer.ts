@@ -35,12 +35,14 @@ export function createTripReplacer(tables: OperationPostersV1Tables, services: M
 
 		for (const dateGroup of dateGroups) {
 			const dates = [...dateGroup.dates].sort((a, b) => a - b);
-			const key = `${dateGroup.year_period._id}|${dateGroup.day_type}|${dates.join('|')}`;
+			const key = `${dateGroup.year_period.code}|${dateGroup.day_type}|${dates.join('|')}`;
+
 			let service = services.get(key);
 			if (!service) {
 				service = { _id: generateRandomString({ length: 6 }), dates, day_type: dateGroup.day_type, year_period: dateGroup.year_period };
 				services.set(key, service);
 			}
+
 			const tripId = `${group.trip.trip_id}|${service._id}`;
 			tables.trips.write({ ...group.trip, service_id: service._id, trip_id: tripId });
 			for (const stopTime of group.stopTimes) tables.stop_times.write({ ...stopTime, trip_id: tripId });

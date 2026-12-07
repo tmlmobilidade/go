@@ -1,7 +1,6 @@
 /* * */
 
 import { type GtfsStrictV30StopTimes, type GtfsStrictV30Trips } from '@tmlmobilidade/go-types-gtfs-strict';
-import { type YearPeriod } from '@tmlmobilidade/go-types-offer';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 
 /**
@@ -22,16 +21,11 @@ export interface TokenResponse {
 }
 
 /**
- * A year period configuration.
- * */
-export type PosterYearPeriod = Pick<YearPeriod, '_id' | 'name'>;
-
-/**
  * A GTFS date configuration.
  * */
 export interface GtfsDate {
 	day_type: '1' | '2' | '3'
-	year_period: PosterYearPeriod
+	year_period: YearPeriodCMConfig
 }
 
 /**
@@ -58,7 +52,7 @@ export interface YearPeriodCMConfig {
 export interface PosterPeriodSection {
 	day_types: (DayTypeConfig & { service_ids: string[] })[]
 	first_date: OperationalDateInt
-	year_period: PosterYearPeriod
+	year_period: YearPeriodCMConfig
 }
 
 /**
