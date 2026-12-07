@@ -2,7 +2,7 @@
 
 import { getModuleConfig } from '@tmlmobilidade/go-consts-configs';
 import { ASSET_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { getCurrentEnvironment } from '@tmlmobilidade/go-types-shared';
+import { getNormalizedEnvironment } from '@tmlmobilidade/go-types-shared';
 import { type Metadata } from 'next';
 
 /**
@@ -17,7 +17,7 @@ export function getPageMetadata(pageName: string = ''): Metadata {
 	// Metadata values depend on the current environment,
 	// so we need to get the current environment.
 
-	const currentEnv = getCurrentEnvironment();
+	const currentEnv = getNormalizedEnvironment();
 
 	//
 	// For the given page name, compose the title
@@ -35,9 +35,9 @@ export function getPageMetadata(pageName: string = ''): Metadata {
 
 	let iconUrl = `${process.env.NEXT_PUBLIC_BASE_PATH}/`;
 
-	if (currentEnv === 'dev') iconUrl += ASSET_REGISTRY.shared.METADATA_ICONS_FAVICON_DEV;
-	else if (currentEnv === 'stg') iconUrl += ASSET_REGISTRY.shared.METADATA_ICONS_FAVICON_STG;
-	else if (currentEnv === 'prd') iconUrl += ASSET_REGISTRY.shared.METADATA_ICONS_FAVICON_PRD;
+	if (currentEnv === 'prd') iconUrl += ASSET_REGISTRY.shared.METADATA_ICONS_FAVICON_PRD;
+	else if (currentEnv === 'dev') iconUrl += ASSET_REGISTRY.shared.METADATA_ICONS_FAVICON_DEV;
+	else iconUrl += ASSET_REGISTRY.shared.METADATA_ICONS_FAVICON_STG;
 
 	//
 	// Compose the open graph image URL based on the current environment.
