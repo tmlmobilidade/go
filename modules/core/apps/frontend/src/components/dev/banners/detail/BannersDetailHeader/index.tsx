@@ -1,6 +1,6 @@
 'use client';
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { BannerSchema } from '@tmlmobilidade/go-types-core';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { BannerNotice, Button, CloseButton, DeleteButton, HasPermission, IdTag, keepUrlParams, openModal, PublishStatusDisplay, Spacer, Toolbar, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
@@ -33,7 +33,7 @@ export function BannersDetailHeader() {
 	//
 	// B. Handle actions
 
-	const handleClose = () => router.push(keepUrlParams(PAGE_ROUTES.core.DEV_BANNERS_LIST));
+	const handleClose = () => router.push(keepUrlParams(PAGE_REGISTRY.core.DEV_BANNERS_LIST));
 
 	const handlePreview = () => {
 		if (!preview.success) return;

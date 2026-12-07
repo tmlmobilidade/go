@@ -3,7 +3,7 @@
 /* * */
 
 import { IconFileZip, IconUpload, IconX } from '@tabler/icons-react';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Dropzone, Text, useToast } from '@tmlmobilidade/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -34,7 +34,7 @@ export function GtfsStepDropzone({ onNext }: GtfsStepDropzoneProps) {
 			setIsUploading(true);
 			const formData = new FormData();
 			formData.append('file', files[0]);
-			const res = await fetch(API_ROUTES.offer.GTFS_PARSE, { body: formData, credentials: 'include', method: 'POST' });
+			const res = await fetch(API_REGISTRY.offer.GTFS_PARSE, { body: formData, credentials: 'include', method: 'POST' });
 			const data = await res.json();
 			const parsed: GtfsTrip[] = [];
 			for (const route of (data.data as GtfsRoute[])) {

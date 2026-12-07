@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type CreateHolidayDto, CreateHolidaySchema, type Holiday } from '@tmlmobilidade/go-types-dates';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -57,13 +57,13 @@ export function HolidaysCreateFormContextProvider({ children }: PropsWithChildre
 	// C. Handle actions
 
 	const { action: handleCreateRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async (data: CreateHolidayDto) => await fetchApiData<Holiday>({ body: data, method: 'POST', url: API_ROUTES.dates.HOLIDAYS_CREATE }),
+		fetchFn: async (data: CreateHolidayDto) => await fetchApiData<Holiday>({ body: data, method: 'POST', url: API_REGISTRY.dates.HOLIDAYS_CREATE }),
 		onSuccess: (response) => {
 			form.reset();
 			unblock();
 			listMutate();
 			closeCreateHolidayModal();
-			if (response.data) router.push(keepUrlParams(PAGE_ROUTES.dates.HOLIDAYS_DETAIL(response.data._id)));
+			if (response.data) router.push(keepUrlParams(PAGE_REGISTRY.dates.HOLIDAYS_DETAIL(response.data._id)));
 		},
 	});
 

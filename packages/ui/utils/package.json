@@ -1,0 +1,40 @@
+{
+	"name": "@tmlmobilidade/go-ui-utils",
+	"description": "UI components for Transportes Metropolitanos de Lisboa (TML) web applications.",
+	"version": "1.0.0",
+	"author": {
+		"email": "iso@tmlmobilidade.pt",
+		"name": "TML-ISO"
+	},
+	"license": "AGPL-3.0-or-later",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./src/index.ts",
+			"default": "./src/index.ts"
+		}
+	},
+	"browserslist": [
+		"chrome >= 123",
+		"edge >= 123",
+		"firefox >= 120",
+		"safari >= 17.5"
+	],
+	"scripts": {
+		"lint": "eslint ./src && tsc --noEmit",
+		"lint:fix": "eslint ./src --fix",
+		"test": "node --import tsx --test tests/*.test.ts"
+	},
+	"dependencies": {
+		"next": "16.5.0",
+		"react": "19.3.1",
+		"react-dom": "19.3.1"
+	},
+	"devDependencies": {
+		"@types/node": "26.6.11",
+		"@types/react": "19.3.3",
+		"@types/react-dom": "19.3.0",
+		"tsx": "4.23.15",
+		"typescript": "6.0.3"
+	}
+}

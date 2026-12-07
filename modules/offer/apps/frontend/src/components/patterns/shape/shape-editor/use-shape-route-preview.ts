@@ -2,7 +2,7 @@
 
 import { buildRoutePreviewModel, buildRoutePreviewRecalculationPlan, composeRoutePreviewResponse, mergeRoutePreviewRange, type RoutePreviewPoint, type RoutePreviewResponse } from '@/utils/route-preview';
 import { applyRouteToPath, type ShapeEditorDraft } from '@/utils/shape-editor-draft';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PatternsDetailPathItem, PatternsResolveZonesResponseSchema, RoutePreviewResponseSchema, ShapesRoutePreviewRequestSchema } from '@tmlmobilidade/go-offer-pckg-types';
 import { populateEmptyPathZones, withSimplifiedPatternShape } from '@tmlmobilidade/go-offer-pckg-utils';
 import { type ShapeAnchor } from '@tmlmobilidade/go-types-offer';
@@ -41,7 +41,7 @@ async function requestRoutePreview(patternId: string, points: RoutePreviewPoint[
 		}),
 		method: 'POST',
 		options: { signal },
-		url: API_ROUTES.offer.SHAPES_ROUTE_PREVIEW,
+		url: API_REGISTRY.offer.SHAPES_ROUTE_PREVIEW,
 	});
 	if (response.error || !response.data) throw new Error(response.error || emptyResponseMessage);
 	return RoutePreviewResponseSchema.parse(response.data);
@@ -54,7 +54,7 @@ async function resolvePathZones(patternId: string, path: PatternsDetailPathItem[
 		body: { stop_ids: stopIds },
 		method: 'POST',
 		options: { signal },
-		url: API_ROUTES.offer.PATTERNS_DETAIL_RESOLVE_ZONES(patternId),
+		url: API_REGISTRY.offer.PATTERNS_DETAIL_RESOLVE_ZONES(patternId),
 	});
 	if (response.error || !response.data) throw new Error(response.error || errorMessage);
 	return populateEmptyPathZones(path, PatternsResolveZonesResponseSchema.parse(response.data));

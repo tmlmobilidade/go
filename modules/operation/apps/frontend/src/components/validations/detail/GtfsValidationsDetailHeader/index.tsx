@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { type ProcessingStatus } from '@tmlmobilidade/go-types-shared';
 import { AgencyTag, Button, CloseButton, HasPermission, IdTag, ProcessingStatusDisplay, Spacer, Toolbar, useMeContext, ValidityStatusDisplay } from '@tmlmobilidade/ui';
@@ -57,7 +57,7 @@ export function GtfsValidationsDetailHeader() {
 	};
 
 	const handleClose = () => {
-		router.push(keepUrlParams(PAGE_ROUTES.operation.GTFS_VALIDATIONS_LIST));
+		router.push(keepUrlParams(PAGE_REGISTRY.operation.GTFS_VALIDATIONS_LIST));
 	};
 
 	//

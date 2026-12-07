@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Agency } from '@tmlmobilidade/go-types-core';
 import { filterPermissionResourceValues, type PermissionsRegistry } from '@tmlmobilidade/go-types-permissions';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
@@ -41,7 +41,7 @@ export function useAgenciesData({ permissions }: UseAgenciesDataProps = {}): Use
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Agency[]>>(API_ROUTES.offer.AGENCIES_LIST, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Agency[]>>(API_REGISTRY.offer.AGENCIES_LIST, {
 		fetcher: async (url: string) => await fetchApiData<Agency[]>({ url }),
 		refreshInterval: 10_000, // 10 seconds
 	});

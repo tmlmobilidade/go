@@ -1,0 +1,14 @@
+/* * */
+/* GRID */
+
+.grid {
+	display: flex;
+	flex-direction: column;
+	flex-wrap: wrap;
+}
+
+@media (max-width: 800px) {
+	.grid {
+		display: none;
+	}
+}

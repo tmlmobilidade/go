@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type UsersUpdateItemRequest, UsersUpdateItemRequestSchema, type UsersUpdateItemResponse } from '@tmlmobilidade/go-core-pckg-types';
 import { hasPermission } from '@tmlmobilidade/go-types-permissions';
 import { type StandardFormContextValue, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
@@ -52,7 +52,7 @@ export function UsersDetailFormContextProvider({ children }: PropsWithChildren) 
 	// D. Handle actions
 
 	const { action: handleUpdate, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<UsersUpdateItemResponse>({ body: form.getValues(), method: 'PUT', url: API_ROUTES.core.USERS_UPDATE(userId) }),
+		fetchFn: async () => await fetchApiData<UsersUpdateItemResponse>({ body: form.getValues(), method: 'PUT', url: API_REGISTRY.core.USERS_UPDATE(userId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			usersDetailMutate(response);
@@ -61,15 +61,15 @@ export function UsersDetailFormContextProvider({ children }: PropsWithChildren) 
 	});
 
 	const { action: handleDelete, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.core.USERS_DELETE(userId) }),
+		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.core.USERS_DELETE(userId) }),
 		onSuccess: () => {
 			usersListMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.core.USERS_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.USERS_LIST));
 		},
 	});
 
 	const { action: handleLock, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<undefined>({ method: 'PUT', url: API_ROUTES.core.USERS_LOCK(userId) }),
+		fetchFn: async () => await fetchApiData<undefined>({ method: 'PUT', url: API_REGISTRY.core.USERS_LOCK(userId) }),
 		onSuccess: () => {
 			usersListMutate();
 		},

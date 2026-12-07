@@ -1,7 +1,7 @@
 'use client';
 
 import { useStopsListData } from '@/components/stops/list/use-stops-list-data';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { keepUrlParams, MapOverlayMultipleStops, type MapOverlayMultipleStopsDataProps, MapOverlayPolygon, MapView, Pane } from '@tmlmobilidade/ui';
 import { circle, featureCollection } from '@turf/turf';
 import { type FeatureCollection, type Point } from 'geojson';
@@ -59,7 +59,7 @@ export function StopsListMap() {
 	// C. Handle actions
 
 	const handleStopClick = (value: MapOverlayMultipleStopsDataProps) => {
-		router.push(keepUrlParams(PAGE_ROUTES.infrastructure.STOPS_DETAIL(String(value.id))));
+		router.push(keepUrlParams(PAGE_REGISTRY.infrastructure.STOPS_DETAIL(String(value.id))));
 	};
 
 	//

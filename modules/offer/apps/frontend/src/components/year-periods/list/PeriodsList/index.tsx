@@ -2,7 +2,7 @@
 
 import { PeriodsListCellAgency } from '@/components/year-periods/list/PeriodsListCellAgency';
 import { PeriodsListHeader } from '@/components/year-periods/list/PeriodsListHeader';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type YearPeriod } from '@tmlmobilidade/go-types-offer';
 import { ColorSwatch, DataTable, type DataTableColumn, ErrorDisplay, IdTag, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
@@ -58,7 +58,7 @@ export function PeriodsList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: YearPeriod) => {
-		const destUrl = keepUrlParams(PAGE_ROUTES.offer.YEAR_PERIODS_DETAIL(item._id));
+		const destUrl = keepUrlParams(PAGE_REGISTRY.offer.YEAR_PERIODS_DETAIL(item._id));
 		router.push(destUrl);
 	};
 

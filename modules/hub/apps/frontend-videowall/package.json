@@ -30,7 +30,6 @@
 		"swr": "2.5.1"
 	},
 	"devDependencies": {
-		"@tmlmobilidade/eslint": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/geojson": "7946.0.16",
 		"@types/node": "26.6.11",
