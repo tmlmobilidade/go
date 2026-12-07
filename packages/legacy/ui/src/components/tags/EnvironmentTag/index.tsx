@@ -18,11 +18,11 @@ export function EnvironmentTag() {
 	// B. Render components
 
 	if (currentEnvironment === 'prd') {
-		return <Tag label="prd" variant="danger" />;
+		return <Tag label="prd" variant="primary" filled />;
 	}
 
 	if (currentEnvironment === 'dev') {
-		return <Tag label="dev" variant="success" />;
+		return <Tag label="dev" variant="success" filled />;
 	}
 
 	return <Tag label={currentEnvironment} variant="warning" />;

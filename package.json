@@ -195,7 +195,7 @@
 		"repo:lint:fix": "turbo lint:fix",
 		"repo:load-env-prd": "ENVIRONMENT=dev npx --yes @dotenv-run/cli -v -f ./environments/prd/.env.prd --",
 		"repo:load-env-stg": "ENVIRONMENT=dev npx --yes @dotenv-run/cli -v -f ./environments/stg/.env.stg --",
-		"repo:registries": "turbo run build --filter=@tmlmobilidade/repo-registries && node ./cli/repo-registries/dist/index.js && turbo run build --filter=@tmlmobilidade/repo-registries",
+		"repo:registries": "turbo run build --filter=@tmlmobilidade/repo-registries && node ./cli/repo-registries/dist/index.js && turbo run build --filter=@tmlmobilidade/go-consts-registries",
 		"repo:rinse": "npx --yes @tmlmobilidade/repo-rinse",
 		"repo:validator-binary": "bash packages/golang/validator/compile.sh",
 		"repo:validator-rules": "bash ./scripts/generate-validator-rules.sh"
