@@ -1,6 +1,6 @@
 'use client';
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type StopsPatternsResponse } from '@tmlmobilidade/go-infrastructure-pckg-types';
 import { MenuItem } from '@tmlmobilidade/ui';
 
@@ -10,7 +10,7 @@ export function StopsDetailPatternsMenuItem({ item: pattern }: { item: StopsPatt
 	return (
 		<MenuItem
 			description={pattern.headsign}
-			href={PAGE_ROUTES.offer.PATTERN_DETAIL(pattern.line_id, pattern._id, pattern.route_id)}
+			href={PAGE_REGISTRY.offer.PATTERN_DETAIL(pattern.line_id, pattern.route_id, pattern._id)}
 			rel="noopener noreferrer"
 			target="_blank"
 			title={pattern.code}

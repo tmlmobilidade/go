@@ -4,7 +4,7 @@ import { usePatternDetailContext } from '@/components/patterns/detail/PatternDet
 import { RuleTimepointCount } from '@/components/patterns/rules/shared/RuleTimepointCount';
 import { RuleLabelTag } from '@/components/shared/rules/RuleLabelTag';
 import { IconCalendarCancel, IconCalendarCheck, IconCopy, IconDots, IconPencil, IconTrash } from '@tabler/icons-react';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type ManualRule, type ScheduleRule } from '@tmlmobilidade/go-types-offer';
 import { DayPeriodsTimepoints, Menu, MenuDivider, MenuItem, openConfirmModal, Section, Tag, Text } from '@tmlmobilidade/ui';
 import Link from 'next/link';
@@ -91,7 +91,7 @@ export default function RulesListViewCard({ rule }: RulesListViewCardProps) {
 						{isEventRule ? (
 							<Link
 								className={styles.eventName}
-								href={PAGE_ROUTES.offer.EVENTS_DETAIL(rule.event_id)}
+								href={PAGE_REGISTRY.offer.EVENTS_DETAIL(rule.event_id)}
 								onClick={event => event.stopPropagation()}
 								rel="noopener noreferrer"
 								target="_blank"

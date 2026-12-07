@@ -1,7 +1,7 @@
 'use client';
 
 import { AgenciesListHeader } from '@/components/agencies/list/AgenciesListHeader';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type AgenciesListItem } from '@tmlmobilidade/go-core-pckg-types';
 import { IdTag, keepUrlParams, TagGroup } from '@tmlmobilidade/ui';
 import { DataTable, type DataTableColumn, ErrorDisplay, Pane } from '@tmlmobilidade/ui';
@@ -71,7 +71,7 @@ export function AgenciesList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: AgenciesListItem) => {
-		router.push(keepUrlParams(PAGE_ROUTES.core.AGENCIES_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.core.AGENCIES_DETAIL(item._id)));
 	};
 
 	//

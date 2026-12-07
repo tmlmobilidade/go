@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type UsersDetailItemResponse } from '@tmlmobilidade/go-core-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -33,7 +33,7 @@ export function useUsersDetailData(): UseUsersDetailDataReturnType {
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR(API_ROUTES.core.USERS_DETAIL(userId), {
+	const { data, error, isLoading, isValidating, mutate } = useSWR(API_REGISTRY.core.USERS_DETAIL(userId), {
 		fetcher: async (url: string) => await fetchApiData<UsersDetailItemResponse>({ url }),
 		refreshInterval: 10_000, // 10 seconds
 	});

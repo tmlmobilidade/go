@@ -2,10 +2,11 @@
 
 import { usePlansAgenciesData } from '@/components/plans/shared/use-plans-agencies-data';
 import { usePlansExtractListData } from '@/components/plans/shared/use-plans-extract-list-data';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PlansListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type Extraction, type OperationPostersV1ExtractionCreate, type OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
-import { fetchApiData, type SelectDataItem, useForm, type UseFormReturnType, useToast } from '@tmlmobilidade/ui';
+import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
+import { fetchApiData, openExtractionsListModal, type SelectDataItem, useForm, type UseFormReturnType, useToast } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 import { closePlanPostersExtractModal } from './PlanPostersExtract.modal';
@@ -21,6 +22,7 @@ interface PlanPostersExtractFormContextState {
 		setContent: (value: OperationPostersV1ExtractionProperties['content']) => void
 		setFilterMode: (value: NonNullable<OperationPostersV1ExtractionProperties['filter_mode']>) => void
 		setPlanId: (agencyId: string, value: null | string) => void
+		setStartDate: (value: null | OperationalDateInt) => void
 		setStopIds: (value: string[]) => void
 	}
 	data: {
@@ -32,6 +34,7 @@ interface PlanPostersExtractFormContextState {
 		form: UseFormReturnType<OperationPostersV1ExtractionProperties>
 		planIds: string[]
 		plans: PlansListItem[]
+		startDate: OperationalDateInt
 		stopIds: string[]
 		stopOptions: SelectDataItem[]
 	}
@@ -72,11 +75,20 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 			canvas_profile: 'auto',
 			content: 'all',
 			plan_ids: [],
+			start_date: null,
 		},
 		mode: 'controlled',
 	});
 	const { setFieldValue, setValues } = form;
-	const { agency_ids: agencyIds, canvas_profile: canvasProfile, content: contentMode, filter_mode: filterMode = 'include', plan_ids: planIds, stop_ids: stopIds = [] } = form.values;
+	const {
+		agency_ids: agencyIds,
+		canvas_profile: canvasProfile,
+		content: contentMode,
+		filter_mode: filterMode = 'include',
+		plan_ids: planIds,
+		start_date: startDate,
+		stop_ids: stopIds = [],
+	} = form.values;
 
 	//
 	// B. Fetch data
@@ -88,6 +100,10 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 
 	//
 	// C. Handle selections
+
+	const setStartDate = useCallback((value: null | OperationalDateInt) => {
+		setFieldValue('start_date', value);
+	}, [setFieldValue]);
 
 	const setAgencyIds = useCallback((value: string[]) => {
 		setValues(current => ({
@@ -180,13 +196,14 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 			const extraction = await fetchApiData<Extraction[], OperationPostersV1ExtractionCreate>({
 				body: extractionDto,
 				method: 'POST',
-				url: API_ROUTES.core.EXTRACTIONS_CREATE,
+				url: API_REGISTRY.core.EXTRACTIONS_CREATE,
 			});
 			if (extraction.error || !extraction.data) {
 				throw new Error(extraction.error ?? 'Erro ao iniciar a exportação dos PDFs');
 			}
 			useToast.success({ message: 'A exportação dos PDFs foi iniciada', title: 'Sucesso' });
 			closePlanPostersExtractModal();
+			openExtractionsListModal();
 		} catch (error) {
 			useToast.error({ message: error instanceof Error ? error.message : 'Erro ao iniciar a exportação dos PDFs', title: 'Erro' });
 		} finally {
@@ -198,7 +215,16 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 	// F. Define context value
 
 	const contextValue: PlanPostersExtractFormContextState = useMemo(() => ({
-		actions: { exportPosters, setAgencyIds, setCanvasProfile, setContent, setFilterMode, setPlanId, setStopIds },
+		actions: {
+			exportPosters,
+			setAgencyIds,
+			setCanvasProfile,
+			setContent,
+			setFilterMode,
+			setPlanId,
+			setStartDate,
+			setStopIds,
+		},
 		data: {
 			agencyIds,
 			agencyOptions,
@@ -208,11 +234,12 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 			form,
 			planIds,
 			plans: plansData.data,
+			startDate,
 			stopIds,
 			stopOptions: stopsData.options,
 		},
 		flags: { canSave, has_error: !!plansData.error, has_stops_error: stopsData.hasError, is_loading_stops: stopsData.isLoading, loading },
-	}), [agencyIds, agencyOptions, canSave, canvasProfile, contentMode, exportPosters, filterMode, form, loading, planIds, plansData.data, plansData.error, setAgencyIds, setCanvasProfile, setContent, setFilterMode, setPlanId, setStopIds, stopIds, stopsData.hasError, stopsData.isLoading, stopsData.options]);
+	}), [agencyIds, agencyOptions, canSave, canvasProfile, contentMode, exportPosters, filterMode, form, loading, planIds, plansData.data, plansData.error, setAgencyIds, setCanvasProfile, setContent, setFilterMode, setPlanId, setStartDate, setStopIds, startDate, stopIds, stopsData.hasError, stopsData.isLoading, stopsData.options]);
 
 	//
 	// G. Render components

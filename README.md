@@ -45,9 +45,7 @@ It was built for Carris Metropolitana but applies to any public transport operat
 go/
 ├── modules/          ← domain modules (apps, workers, helpers)
 ├── packages/         ← shared libraries (@tmlmobilidade/*)
-├── packages-new/     ← newer shared packages (types, clients, interfaces)
 ├── cli/              ← operational CLI tools
-├── infra/            ← infrastructure configuration
 ├── assets/           ← fonts, map tiles, email templates
 └── scripts/          ← monorepo-level scripts
 ```
@@ -87,7 +85,7 @@ npm run build:packages
 ```
 
 > [!IMPORTANT]
-> Run `npm run build:packages` after pulling changes that touch `packages/` or `packages-new/`, before starting a module.
+> Run `npm run repo:build` after pulling changes that touch `packages/` before starting a module.
 
 ### Run a module
 

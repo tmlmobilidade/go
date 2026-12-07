@@ -1,92 +1,69 @@
-# # #
+# syntax=docker/dockerfile:1
 
-FROM golang:1.26 AS golang
+# CI supplies a digest. Local builds can override this tag with a locally built toolchain.
+ARG TOOLCHAIN_IMAGE=ghcr.io/tmlmobilidade/go-nodejs-toolchain:prd
 
-FROM node:lts-slim AS base
+# -----------------------------------------------------------------------------
+# App workspace selection
+# -----------------------------------------------------------------------------
 
-
-# # #
-# MODULE CONFIGURATION
-
-ARG ENVIRONMENT
+FROM ${TOOLCHAIN_IMAGE} AS pruner
 ARG MODULE
 ARG APP
 
-ENV ENVIRONMENT=${ENVIRONMENT}
-ENV MODULE=${MODULE}
-ENV APP=${APP}
-
-
-# # #
-# GLOBAL DEPENDENCIES
-
-RUN npm install -g turbo@^2
-
-
-# # #
-# PRUNER STAGE
-# Copy all files and run turbo prune to create a minimal monorepo
-# with only the necessary files for building the specified module/app.
-
-FROM base AS pruner
-
-WORKDIR /app
-
-COPY . .
-
-RUN turbo prune --docker @tmlmobilidade/go-${MODULE}-${APP}
-
-
-# # #
-# BUILDER STAGE
-# Build the app in the pruned monorepo.
-# First install dependencies, as they change less often.
-
-FROM base AS builder
-
-COPY --from=golang /usr/local/go /usr/local/go
-ENV PATH="/usr/local/go/bin:${PATH}"
-
-WORKDIR /app
-
-RUN apt-get update
-RUN apt-get install -y python3 build-essential
-RUN rm -rf /var/lib/apt/lists/*
-
-COPY --from=pruner /app/out/json/ .
-COPY .github/templates/docker/scripts /app/.docker/scripts
-
-RUN npm ci --foreground-scripts --verbose
-
-COPY --from=pruner /app/out/full/ .
-
-RUN npx @tmlmobilidade/repo-version --output=/app/modules/${MODULE}/apps/${APP}/package.json
-
-RUN turbo run build --filter=@tmlmobilidade/go-${MODULE}-${APP}
-
-RUN npm prune
-
-RUN node /app/.docker/scripts/trim-node-modules.js /app/node_modules
-RUN node /app/.docker/scripts/trim-workspaces.js /app/packages /app/modules /app/packages-new
-
-# SQL files under `modules/<module>/sql` are plain assets, not workspace packages,
-# so `turbo prune` never includes them and `trim-workspaces.js` never sees them.
-# Copy this module's SQL from the pruner stage, which still holds the full source
-# tree. Apps that read another module's SQL must extend this copy, otherwise
-# `sqlPath()` throws at startup with the list of paths it searched.
-RUN --mount=type=bind,from=pruner,source=/app,target=/ctx \
-    if [ -d "/ctx/modules/${MODULE}/sql" ]; then \
-      mkdir -p "/app/modules/${MODULE}"; \
-      cp -a "/ctx/modules/${MODULE}/sql" "/app/modules/${MODULE}/"; \
-    else \
-      echo "No SQL directory for module ${MODULE}, skipping."; \
+# Keep the full checkout out of the exported layers. SQL lives outside the
+# workspace graph, so collect it separately from Turbo's build inputs.
+RUN --mount=type=bind,target=/app \
+    turbo prune --docker "@tmlmobilidade/go-${MODULE}-${APP}" --out-dir=/out && \
+    mkdir -p "/assets/modules/${MODULE}" && \
+    if [ -d "modules/${MODULE}/sql" ]; then \
+        cp -a "modules/${MODULE}/sql" "/assets/modules/${MODULE}/"; \
     fi
 
+# -----------------------------------------------------------------------------
+# Dependency installation and compilation
+# -----------------------------------------------------------------------------
 
-# # #
-# RUNNER STAGE
-# Copy only what's needed for runtime: node_modules, workspace
-# packages (trimmed to package.json + dist), and the app's dist.
+FROM ${TOOLCHAIN_IMAGE} AS builder
+
+# Turbo puts workspace manifests and the pruned lockfile in out/json. Copying
+# these first lets source-only changes reuse the complete npm install layer.
+COPY --from=pruner /out/json/ ./
+RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
+
+# Bring in sources and build arguments only after dependency installation.
+COPY --from=pruner /out/full/ ./
+ARG MODULE
+ARG APP
+ARG ENVIRONMENT
+
+# Persist downloaded Go modules and compiled objects on the current builder.
+RUN --mount=type=cache,target=/root/go/pkg/mod \
+    --mount=type=cache,target=/root/.cache/go-build \
+    turbo run build --filter="@tmlmobilidade/go-${MODULE}-${APP}"
+
+# Trim the installed dependency tree and built workspaces before packaging.
+# Turbo prune only keeps workspace roots the app needs.
+RUN --mount=type=bind,source=.github/templates/docker/scripts,target=/scripts \
+    --mount=type=cache,target=/root/.npm \
+    npm prune --no-audit --no-fund && \
+    node /scripts/trim-node-modules.js /app/node_modules && \
+    node /scripts/trim-workspaces.js /app/packages /app/modules
+
+# -----------------------------------------------------------------------------
+# Deployment version
+# -----------------------------------------------------------------------------
+
+# Stamp the runtime manifest after compilation. CI refreshes this stage on
+# every run so an unchanged app still gets its deployment timestamp.
+FROM builder AS version
+
+RUN --mount=type=cache,target=/root/.npm \
+    npx @tmlmobilidade/repo-version --output="/app/modules/${MODULE}/apps/${APP}/package.json"
+
+# -----------------------------------------------------------------------------
+# Production image
+# -----------------------------------------------------------------------------
 
 FROM gcr.io/distroless/nodejs24-debian13 AS runner
 
@@ -101,11 +78,16 @@ ENV MODULE=${MODULE}
 ENV APP=${APP}
 ENV NODE_ENV=production
 
-COPY --from=builder /app/modules/${MODULE}/apps/${APP}/package.json ./package.json
+# Place the stamped manifest at the application root for the Node entry point.
+COPY --from=version /app/modules/${MODULE}/apps/${APP}/package.json ./package.json
+
+# Preserve workspace paths so npm symlinks resolve inside the runtime image.
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/packages ./packages
-COPY --from=builder /app/packages-new ./packages-new
-COPY --from=builder /app/modules ./modules
+COPY --from=version /app/modules ./modules
+
+# Restore module SQL assets and place the selected app at the entry point.
+COPY --from=pruner /assets/ ./
 COPY --from=builder /app/modules/${MODULE}/apps/${APP}/dist ./dist
 
 CMD ["./dist/index.js"]

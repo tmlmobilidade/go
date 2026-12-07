@@ -1,7 +1,7 @@
 'use client';
 
 import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { Divider, MultiSelect, Section, SegmentedControl, Select } from '@tmlmobilidade/ui';
+import { DateInput, Divider, MultiSelect, Section, SegmentedControl, Select } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -86,6 +86,22 @@ export function PlanPostersExtractBody() {
 			)}
 
 			{context.data.planIds.length > 0 && (
+				<>
+					<Section gap="md">
+						<DateInput
+							description={t('default:posterExport.PlanPostersExtractBody.startDateDescription')}
+							label={t('default:posterExport.PlanPostersExtractBody.startDateLabel')}
+							onChange={context.actions.setStartDate}
+							value={context.data.startDate}
+							w="100%"
+							clearable
+						/>
+					</Section>
+					<Divider />
+				</>
+			)}
+
+			{context.data.startDate && (
 				<Section gap="md">
 					<SegmentedControl
 						fullWidth={true}

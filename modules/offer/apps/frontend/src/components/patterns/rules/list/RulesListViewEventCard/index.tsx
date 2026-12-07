@@ -3,7 +3,7 @@
 import { RuleEventEffect } from '@/components/shared/rules/RuleEventEffect';
 import { usePeriodsContext } from '@/contexts/Periods.context';
 import { IconCalendar, IconCalendarCancel, IconCalendarRepeat, IconPencil } from '@tabler/icons-react';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { EventReplacementRule, EventRestrictionRule } from '@tmlmobilidade/go-types-offer';
 import { buildRuleSummary, formatRuleDates } from '@tmlmobilidade/go-utils-offer';
 import { IconButton, Text, useLocaleContext } from '@tmlmobilidade/ui';
@@ -32,7 +32,7 @@ export default function RulesListViewEventCard({ rule }: RulesListViewEventCardP
 
 	const isRestriction = rule.kind === 'event_restriction';
 	const name = rule.event.title || t('default:scheduling.copy.unnamedRule');
-	const eventUrl = PAGE_ROUTES.offer.EVENTS_DETAIL(rule.event.id);
+	const eventUrl = PAGE_REGISTRY.offer.EVENTS_DETAIL(rule.event.id);
 
 	const summary = buildRuleSummary(rule, { locale, periods: periodsContext.data.raw, t });
 

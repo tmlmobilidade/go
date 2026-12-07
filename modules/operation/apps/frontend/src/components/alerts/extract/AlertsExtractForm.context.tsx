@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Extraction, type OperationAlertsV1ExtractionCreate, OperationAlertsV1ExtractionCreateSchema, OperationAlertsV1ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions';
 import { type AlertReferenceType } from '@tmlmobilidade/go-types-operation';
 import { filterPermissionResourceValues, hasPermission, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
@@ -99,7 +99,7 @@ export function AlertsExtractFormContextProvider({ children }: PropsWithChildren
 		fetchFn: async (body: OperationAlertsV1ExtractionCreate) => await fetchApiData<Extraction[], OperationAlertsV1ExtractionCreate>({
 			body,
 			method: 'POST',
-			url: API_ROUTES.core.EXTRACTIONS_CREATE,
+			url: API_REGISTRY.core.EXTRACTIONS_CREATE,
 		}),
 		labels: {
 			error_title: t('alerts:extract.AlertsExtract.action.error_title'),

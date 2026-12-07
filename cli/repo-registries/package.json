@@ -1,0 +1,31 @@
+{
+	"name": "@tmlmobilidade/repo-registries",
+	"description": "Generate ASSET_REGISTRY, PAGE_REGISTRY and API_REGISTRY, and mount shared frontend assets.",
+	"version": "1.0.0",
+	"author": {
+		"email": "iso@tmlmobilidade.pt",
+		"name": "TML-ISO"
+	},
+	"license": "AGPL-3.0-or-later",
+	"type": "module",
+	"files": [
+		"dist"
+	],
+	"main": "./dist/index.js",
+	"bin": {
+		"repo-registries": "dist/index.js"
+	},
+	"types": "./dist/index.d.ts",
+	"scripts": {
+		"build": "tsc && resolve-tspaths",
+		"lint": "eslint ./src/ && tsc --noEmit",
+		"lint:fix": "eslint ./src/ --fix",
+		"start": "tsc && resolve-tspaths && node dist/index.js"
+	},
+	"devDependencies": {
+		"@tmlmobilidade/go-utils-tsconfig": "*",
+		"@types/node": "26.6.11",
+		"resolve-tspaths": "0.8.23",
+		"typescript": "6.0.3"
+	}
+}

@@ -11,6 +11,10 @@ on:
         description: "JSON object mapping modules to their apps"
         required: true
         type: string
+      node-toolchain-image:
+        description: "Digest-pinned Node backend toolchain image"
+        required: true
+        type: string
       image-tag:
         description: "Docker image tag"
         required: true
@@ -79,23 +83,30 @@ jobs:
             echo "path=.github/templates/docker/nodejs.dockerfile" >> $GITHUB_OUTPUT
           fi
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: package-lock
 
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: docker/build-push-action@v6
+      - uses: docker/setup-buildx-action@v4
+        if: steps.dockerfile.outputs.path == '.github/templates/docker/nodejs.dockerfile'
+
+      - uses: docker/build-push-action@v7
         with:
           push: true
           context: .
           file: ${{ steps.dockerfile.outputs.path }}
+          cache-from: ${{ steps.dockerfile.outputs.path == '.github/templates/docker/nodejs.dockerfile' && format('type=gha,scope=node-{0}-{1}', inputs.module, matrix.app) || '' }}
+          cache-to: ${{ steps.dockerfile.outputs.path == '.github/templates/docker/nodejs.dockerfile' && format('type=gha,scope=node-{0}-{1},mode=max,ignore-error=true', inputs.module, matrix.app) || '' }}
+          no-cache-filters: ${{ steps.dockerfile.outputs.path == '.github/templates/docker/nodejs.dockerfile' && 'version' || '' }}
           tags: ghcr.io/tmlmobilidade/go-${{ inputs.module }}-${{ matrix.app }}:${{ inputs.image-tag }}
           build-args: |
+            ${{ steps.dockerfile.outputs.path == '.github/templates/docker/nodejs.dockerfile' && format('TOOLCHAIN_IMAGE={0}', inputs.node-toolchain-image) || '' }}
             ENVIRONMENT=${{ inputs.environment }}
             MODULE=${{ inputs.module }}
             APP=${{ matrix.app }}
@@ -114,6 +125,10 @@ jobs:
           echo "$APPS" | jq -r '.[]' | while read -r app; do
             echo "${MODULE}-${app}" >> "$OUT"
           done
+          # Preview overlays: apps built outside this monorepo but required in PR env
+          if [ "$MODULE" = "hub" ]; then
+            echo "hub-docs" >> "$OUT"
+          fi
           cat "$OUT"
 
       - uses: actions/upload-artifact@v4

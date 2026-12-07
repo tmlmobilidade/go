@@ -2,7 +2,7 @@
 
 import { OfferBreadcrumbs } from '@/components/common/OfferBreadcrumbs';
 import { useRouteDetailContext } from '@/components/routes/detail/RouteDetail.context';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { CloseButton, DeleteButton, HasPermission, keepUrlParams, LockButton, Section, Toolbar, UpdateButton } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -24,7 +24,7 @@ export function RouteDetailHeader() {
 	// B. Handle actions
 
 	const handleGoBack = () => {
-		router.push(keepUrlParams(PAGE_ROUTES.offer.LINES_DETAIL(routeDetailContext.data.route.line_id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.offer.LINES_DETAIL(routeDetailContext.data.route.line_id)));
 	};
 
 	//

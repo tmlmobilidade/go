@@ -44,9 +44,6 @@
 				"passengers_observed": {
 					"label": "Pax"
 				},
-				"seen_last_at": {
-					"label": ""
-				},
 				"start_time_observed": {
 					"label": "Observado"
 				},
@@ -119,7 +116,7 @@
 			},
 			"PlansListHeaderMenu": {
 				"extract": "Exportar",
-				"extractPDFs": "Exportar PDFs"
+				"extractPDFs": "Exportar horários PDF"
 			}
 		}
 	},
@@ -138,16 +135,14 @@
 			"contentModeLabel": "Conteúdo a exportar",
 			"contentModeStops": "Paragens",
 			"filterModeExclude": "Todas exceto selecionadas",
-			"filterModeInclude": "Apenas selecionadas",
-			"stop_filter_label": "Filtro de paragens",
-			"stops_empty": "Nenhuma paragem encontrada",
-			"stops_error": "Não foi possível carregar as paragens dos planos selecionados.",
-			"stops_loading": "A carregar paragens…",
-			"stops_placeholder": "Pesquisar por ID da paragem, ID da paragem no operador ou nome"
+			"filterModeInclude": "Apenas as selecionadas",
+			"startDateDescription": "Selecione a data a partir da qual os horários são válidos.",
+			"startDateLabel": "Data de início de validade",
+			"stop_filter_label": "Filtro de paragens"
 		},
 		"PlanPostersExtractHeader": {
-			"exportButtonLabel": "Gerar PDFs",
-			"title": "Gerar PDFs"
+			"exportButtonLabel": "Gerar",
+			"title": "Gerar horários"
 		},
 		"agenciesDescription": "Selecione os operadores e escolha um plano por operador.",
 		"agenciesLabel": "Selecionar operadores",

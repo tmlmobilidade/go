@@ -1,0 +1,1034 @@
+{
+	"agencies_max_entries": {
+		"description": "O ficheiro agency.txt excede o máximo de {maximum} registos.",
+		"message": "O ficheiro agency.txt contém {count} registos. O máximo é {maximum}."
+	},
+	"agency_email_exists": {
+		"description": "Falta o campo obrigatório agency_email.",
+		"message": "O campo obrigatório agency_email está em falta ou vazio."
+	},
+	"agency_email_valid": {
+		"description": "O campo agency_email contém um endereço de correio eletrónico inválido.",
+		"message": "O endereço de correio eletrónico “{value}” é inválido."
+	},
+	"agency_fare_url_exists": {
+		"description": "Falta o campo obrigatório agency_fare_url.",
+		"message": "O campo obrigatório agency_fare_url está em falta ou vazio."
+	},
+	"agency_fare_url_valid": {
+		"description": "O campo agency_fare_url contém um URL HTTP ou HTTPS inválido.",
+		"message": "O valor “{value}” do campo agency_fare_url é inválido."
+	},
+	"agency_file_exists": {
+		"description": "As definições de validação determinam se o ficheiro agency.txt tem de estar presente.",
+		"message": "A presença ou ausência do ficheiro agency.txt não corresponde às definições de validação."
+	},
+	"agency_id_exists": {
+		"description": "Falta o campo obrigatório agency_id.",
+		"message": "O campo obrigatório agency_id está em falta ou vazio."
+	},
+	"agency_id_matched_with_agency_name": {
+		"description": "A combinação de identificador e nome do operador não consta dos pares configurados.",
+		"message": "O identificador de operador “{id}” está associado ao nome inesperado “{name}”."
+	},
+	"agency_id_unique": {
+		"description": "O campo agency_id contém valores duplicados.",
+		"message": "O valor “{value}” de agency_id é usado em várias linhas."
+	},
+	"agency_id_valid": {
+		"description": "O campo agency_id contém um valor que não está entre as opções configuradas.",
+		"message": "O valor “{value}” do campo agency_id é inválido."
+	},
+	"agency_lang_exists": {
+		"description": "Falta o campo obrigatório agency_lang.",
+		"message": "O campo obrigatório agency_lang está em falta ou vazio."
+	},
+	"agency_lang_valid": {
+		"description": "O campo agency_lang contém uma etiqueta de idioma BCP 47 inválida.",
+		"message": "O valor “{value}” do campo agency_lang é inválido."
+	},
+	"agency_name_exists": {
+		"description": "Falta o campo obrigatório agency_name.",
+		"message": "O campo obrigatório agency_name está em falta ou vazio."
+	},
+	"agency_name_valid": {
+		"description": "O campo agency_name contém um nome diferente do configurado.",
+		"message": "O valor “{value}” do campo agency_name é inválido."
+	},
+	"agency_phone_exists": {
+		"description": "Falta o campo obrigatório agency_phone.",
+		"message": "O campo obrigatório agency_phone está em falta ou vazio."
+	},
+	"agency_phone_valid": {
+		"description": "O campo agency_phone contém um número de telefone inválido.",
+		"message": "O valor “{value}” do campo agency_phone é inválido."
+	},
+	"agency_timezone_exists": {
+		"description": "Falta o campo obrigatório agency_timezone.",
+		"message": "O campo obrigatório agency_timezone está em falta ou vazio."
+	},
+	"agency_timezone_same_all_entries": {
+		"description": "Todos os operadores do feed têm de usar o mesmo fuso horário.",
+		"message": "Todos os operadores do feed têm de usar o mesmo fuso horário."
+	},
+	"agency_timezone_valid": {
+		"description": "Os fusos horários dos operadores têm de ser nomes de fusos horários IANA válidos.",
+		"message": "O fuso horário IANA “{value}” é inválido."
+	},
+	"agency_url_exists": {
+		"description": "Falta o campo obrigatório agency_url.",
+		"message": "O campo obrigatório agency_url está em falta ou vazio."
+	},
+	"agency_url_valid": {
+		"description": "O campo agency_url contém um URL HTTP ou HTTPS inválido.",
+		"message": "O valor “{value}” do campo agency_url é inválido."
+	},
+	"calendar_dates_date_exists": {
+		"description": "Falta o campo obrigatório date.",
+		"message": "O campo obrigatório date está em falta ou vazio."
+	},
+	"calendar_dates_date_unique_per_service_id": {
+		"description": "A data tem de ser única para cada service_id.",
+		"message": "A data “{date}” aparece várias vezes para o service_id “{service_id}”."
+	},
+	"calendar_dates_date_valid": {
+		"description": "O campo date tem de conter uma data válida no formato YYYYMMDD. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo date não é permitido."
+	},
+	"calendar_dates_day_type_exists": {
+		"description": "As definições de validação determinam se o campo day_type é obrigatório ou tem de estar vazio.",
+		"message": "O campo day_type está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"calendar_dates_day_type_valid": {
+		"description": "O campo day_type tem de conter um dos valores 1, 2, 3 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo day_type não é permitido."
+	},
+	"calendar_dates_exception_type_exists": {
+		"description": "Falta o campo obrigatório exception_type.",
+		"message": "O campo obrigatório exception_type está em falta ou vazio."
+	},
+	"calendar_dates_exception_type_valid": {
+		"description": "O campo exception_type tem de conter um dos valores 1, 2 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo exception_type não é permitido."
+	},
+	"calendar_dates_file_exists": {
+		"description": "As definições de validação determinam se o ficheiro calendar_dates.txt tem de estar presente.",
+		"message": "A presença ou ausência do ficheiro calendar_dates.txt não corresponde às definições de validação."
+	},
+	"calendar_dates_period_exists": {
+		"description": "As definições de validação determinam se o campo period é obrigatório ou tem de estar vazio.",
+		"message": "O campo period está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"calendar_dates_period_valid": {
+		"description": "O campo period tem de conter um valor permitido pelas definições de validação.",
+		"message": "O valor “{value}” do campo period não é permitido."
+	},
+	"calendar_dates_service_id_exists": {
+		"description": "Falta o campo obrigatório service_id.",
+		"message": "O campo obrigatório service_id está em falta ou vazio."
+	},
+	"calendar_end_date_exists": {
+		"description": "Falta o campo obrigatório end_date.",
+		"message": "O campo obrigatório end_date está em falta ou vazio."
+	},
+	"calendar_end_date_valid": {
+		"description": "O campo end_date tem de conter uma data válida no formato YYYYMMDD. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo end_date não é permitido."
+	},
+	"calendar_file_exists": {
+		"description": "As definições de validação determinam se o ficheiro calendar.txt tem de estar presente.",
+		"message": "A presença ou ausência do ficheiro calendar.txt não corresponde às definições de validação."
+	},
+	"calendar_friday_exists": {
+		"description": "Falta o campo obrigatório friday.",
+		"message": "O campo obrigatório friday está em falta ou vazio."
+	},
+	"calendar_friday_valid": {
+		"description": "O campo friday tem de conter um dos valores 0, 1 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo friday não é permitido."
+	},
+	"calendar_monday_exists": {
+		"description": "Falta o campo obrigatório monday.",
+		"message": "O campo obrigatório monday está em falta ou vazio."
+	},
+	"calendar_monday_valid": {
+		"description": "O campo monday tem de conter um dos valores 0, 1 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo monday não é permitido."
+	},
+	"calendar_saturday_exists": {
+		"description": "Falta o campo obrigatório saturday.",
+		"message": "O campo obrigatório saturday está em falta ou vazio."
+	},
+	"calendar_saturday_valid": {
+		"description": "O campo saturday tem de conter um dos valores 0, 1 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo saturday não é permitido."
+	},
+	"calendar_service_id_exists": {
+		"description": "Falta o campo obrigatório service_id.",
+		"message": "O campo obrigatório service_id está em falta ou vazio."
+	},
+	"calendar_service_id_unique": {
+		"description": "O campo service_id contém valores duplicados.",
+		"message": "O valor “{value}” de service_id é usado em várias linhas."
+	},
+	"calendar_start_date_before_end_date": {
+		"description": "A start_date tem de ser igual ou anterior à end_date.",
+		"message": "A start_date “{start}” é posterior à end_date “{end}”."
+	},
+	"calendar_start_date_exists": {
+		"description": "Falta o campo obrigatório start_date.",
+		"message": "O campo obrigatório start_date está em falta ou vazio."
+	},
+	"calendar_start_date_valid": {
+		"description": "O campo start_date tem de conter uma data válida no formato YYYYMMDD. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo start_date não é permitido."
+	},
+	"calendar_sunday_exists": {
+		"description": "Falta o campo obrigatório sunday.",
+		"message": "O campo obrigatório sunday está em falta ou vazio."
+	},
+	"calendar_sunday_valid": {
+		"description": "O campo sunday tem de conter um dos valores 0, 1 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo sunday não é permitido."
+	},
+	"calendar_thursday_exists": {
+		"description": "Falta o campo obrigatório thursday.",
+		"message": "O campo obrigatório thursday está em falta ou vazio."
+	},
+	"calendar_thursday_valid": {
+		"description": "O campo thursday tem de conter um dos valores 0, 1 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo thursday não é permitido."
+	},
+	"calendar_tuesday_exists": {
+		"description": "Falta o campo obrigatório tuesday.",
+		"message": "O campo obrigatório tuesday está em falta ou vazio."
+	},
+	"calendar_tuesday_valid": {
+		"description": "O campo tuesday tem de conter um dos valores 0, 1 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo tuesday não é permitido."
+	},
+	"calendar_wednesday_exists": {
+		"description": "Falta o campo obrigatório wednesday.",
+		"message": "O campo obrigatório wednesday está em falta ou vazio."
+	},
+	"calendar_wednesday_valid": {
+		"description": "O campo wednesday tem de conter um dos valores 0, 1 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo wednesday não é permitido."
+	},
+	"fare_attributes_agency_id_exists": {
+		"description": "As definições de validação determinam se o campo agency_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo agency_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"fare_attributes_agency_id_foreign_key_exists": {
+		"description": "O campo agency_id faz referência a um valor inexistente em agency.agency_id.",
+		"message": "O valor “{value}” de agency_id não existe em agency.txt."
+	},
+	"fare_attributes_currency_type_exists": {
+		"description": "As definições de validação determinam se o campo currency_type é obrigatório ou tem de estar vazio.",
+		"message": "O campo currency_type está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"fare_attributes_currency_type_valid": {
+		"description": "O campo currency_type tem de conter um código de moeda ISO 4217. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo currency_type não é permitido."
+	},
+	"fare_attributes_fare_id_exists": {
+		"description": "As definições de validação determinam se o campo fare_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo fare_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"fare_attributes_fare_id_unique": {
+		"description": "O campo fare_id contém valores duplicados.",
+		"message": "O valor “{value}” de fare_id é usado em várias linhas."
+	},
+	"fare_attributes_file_exists": {
+		"description": "As definições de validação determinam se o ficheiro fare_attributes.txt tem de estar presente.",
+		"message": "A presença ou ausência do ficheiro fare_attributes.txt não corresponde às definições de validação."
+	},
+	"fare_attributes_payment_method_exists": {
+		"description": "As definições de validação determinam se o campo payment_method é obrigatório ou tem de estar vazio.",
+		"message": "O campo payment_method está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"fare_attributes_payment_method_valid": {
+		"description": "O campo payment_method tem de conter um dos valores 0, 1 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo payment_method não é permitido."
+	},
+	"fare_attributes_price_exists": {
+		"description": "As definições de validação determinam se o campo price é obrigatório ou tem de estar vazio.",
+		"message": "O campo price está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"fare_attributes_price_valid": {
+		"description": "O campo price tem de conter um preço finito e não negativo. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo price não é permitido."
+	},
+	"fare_attributes_transfer_duration_exists": {
+		"description": "As definições de validação determinam se o campo transfer_duration é obrigatório ou tem de estar vazio.",
+		"message": "O campo transfer_duration está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"fare_attributes_transfer_duration_valid": {
+		"description": "O campo transfer_duration tem de conter um número inteiro não negativo em base 10. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo transfer_duration não é permitido."
+	},
+	"fare_attributes_transfers_exists": {
+		"description": "A coluna transfers é obrigatória, salvo se as definições de validação proibirem o seu preenchimento.",
+		"message": "A coluna transfers está em falta ou contém um valor quando devia estar vazia."
+	},
+	"fare_attributes_transfers_valid": {
+		"description": "O campo transfers tem de conter um dos valores 0, 1, 2 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo transfers não é permitido."
+	},
+	"fare_rules_contains_id_exists": {
+		"description": "As definições de validação determinam se o campo contains_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo contains_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"fare_rules_contains_id_foreign_key_exists": {
+		"description": "O campo contains_id faz referência a um valor inexistente em stops.zone_id.",
+		"message": "O valor “{value}” de zone_id não existe em stops.txt."
+	},
+	"fare_rules_destination_id_exists": {
+		"description": "As definições de validação determinam se o campo destination_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo destination_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"fare_rules_destination_id_foreign_key_exists": {
+		"description": "O campo destination_id faz referência a um valor inexistente em stops.zone_id.",
+		"message": "O valor “{value}” de zone_id não existe em stops.txt."
+	},
+	"fare_rules_fare_id_exists": {
+		"description": "As definições de validação determinam se o campo fare_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo fare_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"fare_rules_fare_id_foreign_key_exists": {
+		"description": "O campo fare_id faz referência a um valor inexistente em fare_attributes.fare_id.",
+		"message": "O valor “{value}” de fare_id não existe em fare_attributes.txt."
+	},
+	"fare_rules_file_exists": {
+		"description": "As definições de validação determinam se o ficheiro fare_rules.txt tem de estar presente.",
+		"message": "A presença ou ausência do ficheiro fare_rules.txt não corresponde às definições de validação."
+	},
+	"fare_rules_origin_id_exists": {
+		"description": "As definições de validação determinam se o campo origin_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo origin_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"fare_rules_origin_id_foreign_key_exists": {
+		"description": "O campo origin_id faz referência a um valor inexistente em stops.zone_id.",
+		"message": "O valor “{value}” de zone_id não existe em stops.txt."
+	},
+	"fare_rules_route_id_exists": {
+		"description": "As definições de validação determinam se o campo route_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo route_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"fare_rules_route_id_foreign_key_exists": {
+		"description": "O campo route_id faz referência a um valor inexistente em routes.route_id.",
+		"message": "O valor “{value}” de route_id não existe em routes.txt."
+	},
+	"feed_info_default_lang_exists": {
+		"description": "As definições de validação determinam se o campo default_lang é obrigatório ou tem de estar vazio.",
+		"message": "O campo default_lang está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"feed_info_default_lang_valid": {
+		"description": "O campo default_lang tem de conter uma etiqueta de idioma BCP 47 válida. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo default_lang não é permitido."
+	},
+	"feed_info_feed_contact_email_exists": {
+		"description": "As definições de validação determinam se o campo feed_contact_email é obrigatório ou tem de estar vazio.",
+		"message": "O campo feed_contact_email está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"feed_info_feed_contact_email_valid": {
+		"description": "O campo feed_contact_email tem de conter um endereço de correio eletrónico válido. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo feed_contact_email não é permitido."
+	},
+	"feed_info_feed_contact_url_exists": {
+		"description": "As definições de validação determinam se o campo feed_contact_url é obrigatório ou tem de estar vazio.",
+		"message": "O campo feed_contact_url está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"feed_info_feed_contact_url_valid": {
+		"description": "O campo feed_contact_url tem de conter um URL HTTP ou HTTPS completo. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo feed_contact_url não é permitido."
+	},
+	"feed_info_feed_end_date_exists": {
+		"description": "As definições de validação determinam se o campo feed_end_date é obrigatório ou tem de estar vazio.",
+		"message": "O campo feed_end_date está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"feed_info_feed_end_date_valid": {
+		"description": "O campo feed_end_date tem de conter uma data válida no formato YYYYMMDD. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo feed_end_date não é permitido."
+	},
+	"feed_info_feed_lang_exists": {
+		"description": "As definições de validação determinam se o campo feed_lang é obrigatório ou tem de estar vazio.",
+		"message": "O campo feed_lang está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"feed_info_feed_lang_valid": {
+		"description": "O campo feed_lang tem de conter uma etiqueta de idioma BCP 47 válida. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo feed_lang não é permitido."
+	},
+	"feed_info_feed_publisher_name_exists": {
+		"description": "As definições de validação determinam se o campo feed_publisher_name é obrigatório ou tem de estar vazio.",
+		"message": "O campo feed_publisher_name está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"feed_info_feed_publisher_url_exists": {
+		"description": "As definições de validação determinam se o campo feed_publisher_url é obrigatório ou tem de estar vazio.",
+		"message": "O campo feed_publisher_url está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"feed_info_feed_publisher_url_valid": {
+		"description": "O campo feed_publisher_url tem de conter um URL HTTP ou HTTPS completo. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo feed_publisher_url não é permitido."
+	},
+	"feed_info_feed_start_date_exists": {
+		"description": "As definições de validação determinam se o campo feed_start_date é obrigatório ou tem de estar vazio.",
+		"message": "O campo feed_start_date está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"feed_info_feed_start_date_valid": {
+		"description": "O campo feed_start_date tem de conter uma data válida no formato YYYYMMDD. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo feed_start_date não é permitido."
+	},
+	"feed_info_feed_version_exists": {
+		"description": "As definições de validação determinam se o campo feed_version é obrigatório ou tem de estar vazio.",
+		"message": "O campo feed_version está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"feed_info_file_exists": {
+		"description": "As definições de validação determinam se o ficheiro feed_info.txt tem de estar presente.",
+		"message": "A presença ou ausência do ficheiro feed_info.txt não corresponde às definições de validação."
+	},
+	"feed_info_start_date_before_end_date": {
+		"description": "A feed_start_date tem de ser igual ou anterior à feed_end_date.",
+		"message": "A feed_start_date “{start}” é posterior à feed_end_date “{end}”."
+	},
+	"pattern_same_shape_id": {
+		"description": "As viagens com o mesmo route_id e direction_id têm de partilhar o mesmo shape_id.",
+		"message": "A linha “{route_id}” com direction_id “{direction_id}” tem identificadores de traçado diferentes: {values}."
+	},
+	"pattern_same_stop_dist_traveled": {
+		"description": "As viagens com o mesmo route_id e direction_id têm de ter a mesma lista de valores de shape_dist_traveled.",
+		"message": "As viagens “{reference}” e “{candidate}” da linha “{route_id}”, no sentido “{direction_id}”, têm listas de shape_dist_traveled diferentes."
+	},
+	"pattern_same_stop_sequence": {
+		"description": "As viagens com o mesmo route_id e direction_id têm de ter a mesma sequência de paragens.",
+		"message": "As viagens “{reference}” e “{candidate}” da linha “{route_id}”, no sentido “{direction_id}”, têm sequências de paragens diferentes."
+	},
+	"pattern_same_trip_headsign": {
+		"description": "As viagens com o mesmo route_id e direction_id têm de partilhar o mesmo trip_headsign.",
+		"message": "A linha “{route_id}” com direction_id “{direction_id}” tem valores diferentes de trip_headsign: {values}."
+	},
+	"routes_agency_id_exists": {
+		"description": "As definições de validação determinam se o campo agency_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo agency_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"routes_agency_id_foreign_key_exists": {
+		"description": "O campo agency_id faz referência a um valor inexistente em agency.agency_id.",
+		"message": "O valor “{value}” de agency_id não existe em agency.txt."
+	},
+	"routes_cemv_support_exists": {
+		"description": "As definições de validação determinam se o campo cemv_support é obrigatório ou tem de estar vazio.",
+		"message": "O campo cemv_support está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"routes_cemv_support_valid": {
+		"description": "O campo cemv_support tem de conter um dos valores 0, 1, 2 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo cemv_support não é permitido."
+	},
+	"routes_continuous_drop_off_exists": {
+		"description": "As definições de validação determinam se o campo continuous_drop_off é obrigatório ou tem de estar vazio.",
+		"message": "O campo continuous_drop_off está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"routes_continuous_drop_off_valid": {
+		"description": "O campo continuous_drop_off tem de conter um dos valores 0, 1, 2, 3 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo continuous_drop_off não é permitido."
+	},
+	"routes_continuous_pickup_exists": {
+		"description": "As definições de validação determinam se o campo continuous_pickup é obrigatório ou tem de estar vazio.",
+		"message": "O campo continuous_pickup está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"routes_continuous_pickup_valid": {
+		"description": "O campo continuous_pickup tem de conter um dos valores 0, 1, 2, 3 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo continuous_pickup não é permitido."
+	},
+	"routes_file_exists": {
+		"description": "As definições de validação determinam se o ficheiro routes.txt tem de estar presente.",
+		"message": "A presença ou ausência do ficheiro routes.txt não corresponde às definições de validação."
+	},
+	"routes_route_color_exists": {
+		"description": "As definições de validação determinam se o campo route_color é obrigatório ou tem de estar vazio.",
+		"message": "O campo route_color está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"routes_route_color_route_text_color_contrast": {
+		"description": "As cores do texto e do fundo da linha têm de ter um contraste mínimo de 4,5:1.",
+		"message": "O contraste entre route_text_color “{text}” e route_color “{background}” é de {contrast}:1."
+	},
+	"routes_route_color_valid": {
+		"description": "O campo route_color tem de conter uma cor hexadecimal de seis dígitos, sem o prefixo #. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo route_color não é permitido."
+	},
+	"routes_route_desc_different_from_route_long_name": {
+		"description": "A descrição da linha tem de ser diferente do nome longo.",
+		"message": "O valor “{value}” de route_desc é igual ao route_long_name."
+	},
+	"routes_route_desc_different_from_route_short_name": {
+		"description": "A descrição da linha tem de ser diferente do nome curto.",
+		"message": "O valor “{value}” de route_desc é igual ao route_short_name."
+	},
+	"routes_route_desc_exists": {
+		"description": "As definições de validação determinam se o campo route_desc é obrigatório ou tem de estar vazio.",
+		"message": "O campo route_desc está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"routes_route_id_exists": {
+		"description": "As definições de validação determinam se o campo route_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo route_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"routes_route_id_unique": {
+		"description": "O campo route_id contém valores duplicados.",
+		"message": "O valor “{value}” de route_id é usado em várias linhas."
+	},
+	"routes_route_long_name_exists": {
+		"description": "As definições de validação determinam se o campo route_long_name é obrigatório ou tem de estar vazio.",
+		"message": "O campo route_long_name está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"routes_route_short_name_exists": {
+		"description": "As definições de validação determinam se o campo route_short_name é obrigatório ou tem de estar vazio.",
+		"message": "O campo route_short_name está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"routes_route_sort_order_exists": {
+		"description": "As definições de validação determinam se o campo route_sort_order é obrigatório ou tem de estar vazio.",
+		"message": "O campo route_sort_order está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"routes_route_sort_order_valid": {
+		"description": "O campo route_sort_order tem de conter um número inteiro não negativo em base 10. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo route_sort_order não é permitido."
+	},
+	"routes_route_text_color_exists": {
+		"description": "As definições de validação determinam se o campo route_text_color é obrigatório ou tem de estar vazio.",
+		"message": "O campo route_text_color está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"routes_route_text_color_valid": {
+		"description": "O campo route_text_color tem de conter uma cor hexadecimal de seis dígitos, sem o prefixo #. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo route_text_color não é permitido."
+	},
+	"routes_route_type_exists": {
+		"description": "As definições de validação determinam se o campo route_type é obrigatório ou tem de estar vazio.",
+		"message": "O campo route_type está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"routes_route_type_valid": {
+		"description": "O campo route_type tem de conter um dos valores 0, 1, 2, 3, 4, 5, 6, 7, 11, 12 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo route_type não é permitido."
+	},
+	"routes_route_url_different_from_agency_url": {
+		"description": "O URL da linha tem de ser diferente do URL do operador.",
+		"message": "O valor “{value}” de route_url é igual ao agency_url do operador."
+	},
+	"routes_route_url_exists": {
+		"description": "As definições de validação determinam se o campo route_url é obrigatório ou tem de estar vazio.",
+		"message": "O campo route_url está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"routes_route_url_valid": {
+		"description": "O campo route_url tem de conter um URL HTTP ou HTTPS completo. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo route_url não é permitido."
+	},
+	"shapes_file_exists": {
+		"description": "As definições de validação determinam se o ficheiro shapes.txt tem de estar presente.",
+		"message": "A presença ou ausência do ficheiro shapes.txt não corresponde às definições de validação."
+	},
+	"shapes_shape_dist_traveled_equals_geo_length": {
+		"description": "O valor máximo de shape_dist_traveled pode diferir, no máximo, 10 m do comprimento geográfico do traçado.",
+		"message": "O traçado “{shape_id}” declara {declared} m, mede {measured} m e tem uma diferença de {difference} m."
+	},
+	"shapes_shape_dist_traveled_exists": {
+		"description": "As definições de validação determinam se o campo shape_dist_traveled é obrigatório ou tem de estar vazio.",
+		"message": "O campo shape_dist_traveled está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"shapes_shape_dist_traveled_segment_max_geo_length": {
+		"description": "A distância entre pontos consecutivos do traçado excede o limite configurado.",
+		"message": "O traçado “{shape_id}” tem um segmento de {distance} m entre as posições {previous} e {current}. O máximo é {limit} m."
+	},
+	"shapes_shape_dist_traveled_strictly_increasing": {
+		"description": "O valor de shape_dist_traveled tem de ser estritamente crescente em cada traçado.",
+		"message": "No traçado “{shape_id}”, a distância na posição {current_sequence} é {current_distance}, depois de {previous_distance} na posição {previous_sequence}."
+	},
+	"shapes_shape_dist_traveled_valid": {
+		"description": "O campo shape_dist_traveled tem de conter um número decimal finito e não negativo. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo shape_dist_traveled não é permitido."
+	},
+	"shapes_shape_id_exists": {
+		"description": "As definições de validação determinam se o campo shape_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo shape_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"shapes_shape_pt_lat_exists": {
+		"description": "As definições de validação determinam se o campo shape_pt_lat é obrigatório ou tem de estar vazio.",
+		"message": "O campo shape_pt_lat está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"shapes_shape_pt_lat_valid": {
+		"description": "O campo shape_pt_lat tem de conter uma latitude entre -90 e 90 graus. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo shape_pt_lat não é permitido."
+	},
+	"shapes_shape_pt_lon_exists": {
+		"description": "As definições de validação determinam se o campo shape_pt_lon é obrigatório ou tem de estar vazio.",
+		"message": "O campo shape_pt_lon está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"shapes_shape_pt_lon_valid": {
+		"description": "O campo shape_pt_lon tem de conter uma longitude entre -180 e 180 graus. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo shape_pt_lon não é permitido."
+	},
+	"shapes_shape_pt_sequence_exists": {
+		"description": "As definições de validação determinam se o campo shape_pt_sequence é obrigatório ou tem de estar vazio.",
+		"message": "O campo shape_pt_sequence está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"shapes_shape_pt_sequence_strictly_increasing": {
+		"description": "O valor de shape_pt_sequence tem de ser estritamente crescente em cada traçado.",
+		"message": "O traçado “{shape_id}” usa o valor {sequence} de shape_pt_sequence mais de uma vez."
+	},
+	"shapes_shape_pt_sequence_valid": {
+		"description": "O campo shape_pt_sequence tem de conter um número inteiro não negativo em base 10. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo shape_pt_sequence não é permitido."
+	},
+	"stop_times_arrival_time_before_departure_time": {
+		"description": "A arrival_time tem de ser igual ou anterior à departure_time.",
+		"message": "A arrival_time “{arrival}” é posterior à departure_time “{departure}”."
+	},
+	"stop_times_arrival_time_exists": {
+		"description": "Falta o campo obrigatório arrival_time.",
+		"message": "O campo obrigatório arrival_time está em falta ou vazio."
+	},
+	"stop_times_arrival_time_valid": {
+		"description": "O campo arrival_time tem de conter uma hora do dia de serviço no formato H:MM:SS ou HH:MM:SS, incluindo horas após a meia-noite. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo arrival_time não é permitido."
+	},
+	"stop_times_continuous_drop_off_exists": {
+		"description": "Falta o campo obrigatório continuous_drop_off.",
+		"message": "O campo obrigatório continuous_drop_off está em falta ou vazio."
+	},
+	"stop_times_continuous_drop_off_valid": {
+		"description": "O campo continuous_drop_off tem de conter um dos valores 0, 1, 2, 3 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo continuous_drop_off não é permitido."
+	},
+	"stop_times_continuous_pickup_exists": {
+		"description": "Falta o campo obrigatório continuous_pickup.",
+		"message": "O campo obrigatório continuous_pickup está em falta ou vazio."
+	},
+	"stop_times_continuous_pickup_valid": {
+		"description": "O campo continuous_pickup tem de conter um dos valores 0, 1, 2, 3 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo continuous_pickup não é permitido."
+	},
+	"stop_times_departure_time_exists": {
+		"description": "Falta o campo obrigatório departure_time.",
+		"message": "O campo obrigatório departure_time está em falta ou vazio."
+	},
+	"stop_times_departure_time_valid": {
+		"description": "O campo departure_time tem de conter uma hora do dia de serviço no formato H:MM:SS ou HH:MM:SS, incluindo horas após a meia-noite. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo departure_time não é permitido."
+	},
+	"stop_times_drop_off_type_exists": {
+		"description": "Falta o campo obrigatório drop_off_type.",
+		"message": "O campo obrigatório drop_off_type está em falta ou vazio."
+	},
+	"stop_times_drop_off_type_minimum_exitable": {
+		"description": "Cada viagem tem de ter o número mínimo de paragens onde é permitido desembarcar.",
+		"message": "Na viagem “{trip_id}” é permitido desembarcar em {count} paragens. O mínimo é {minimum}."
+	},
+	"stop_times_drop_off_type_valid": {
+		"description": "O campo drop_off_type tem de conter um dos valores 0, 1, 2, 3 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo drop_off_type não é permitido."
+	},
+	"stop_times_end_pickup_drop_off_window_exists": {
+		"description": "Falta o campo obrigatório end_pickup_drop_off_window.",
+		"message": "O campo obrigatório end_pickup_drop_off_window está em falta ou vazio."
+	},
+	"stop_times_end_pickup_drop_off_window_valid": {
+		"description": "O campo end_pickup_drop_off_window tem de conter uma hora do dia de serviço no formato H:MM:SS ou HH:MM:SS, incluindo horas após a meia-noite. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo end_pickup_drop_off_window não é permitido."
+	},
+	"stop_times_file_exists": {
+		"description": "As definições de validação determinam se o ficheiro stop_times.txt tem de estar presente.",
+		"message": "A presença ou ausência do ficheiro stop_times.txt não corresponde às definições de validação."
+	},
+	"stop_times_increasing_arrival_time": {
+		"description": "A arrival_time não pode diminuir ao longo da viagem.",
+		"message": "Na viagem “{trip_id}”, a arrival_time é “{current}” na posição {current_sequence} de stop_sequence, depois de “{previous}” na posição {previous_sequence}."
+	},
+	"stop_times_increasing_departure_time": {
+		"description": "A departure_time não pode diminuir ao longo da viagem.",
+		"message": "Na viagem “{trip_id}”, a departure_time é “{current}” na posição {current_sequence} de stop_sequence, depois de “{previous}” na posição {previous_sequence}."
+	},
+	"stop_times_increasing_shape_dist_traveled": {
+		"description": "O valor de shape_dist_traveled tem de ser estritamente crescente em cada viagem.",
+		"message": "Na viagem “{trip_id}”, a distância na posição {current_sequence} é {current_distance}, depois de {previous_distance} na posição {previous_sequence}."
+	},
+	"stop_times_increasing_stop_sequence": {
+		"description": "O valor de stop_sequence tem de ser estritamente crescente em cada viagem.",
+		"message": "A viagem “{trip_id}” usa o valor {sequence} de stop_sequence mais de uma vez."
+	},
+	"stop_times_no_consecutive_stops": {
+		"description": "Os registos consecutivos em stop_times de uma viagem têm de usar identificadores de paragem diferentes.",
+		"message": "A viagem “{trip_id}” repete o stop_id “{stop_id}” nos valores consecutivos {previous_sequence} e {current_sequence} de stop_sequence."
+	},
+	"stop_times_pickup_type_exists": {
+		"description": "Falta o campo obrigatório pickup_type.",
+		"message": "O campo obrigatório pickup_type está em falta ou vazio."
+	},
+	"stop_times_pickup_type_minimum_boardable": {
+		"description": "Cada viagem tem de ter o número mínimo de paragens onde é permitido embarcar.",
+		"message": "Na viagem “{trip_id}” é permitido embarcar em {count} paragens. O mínimo é {minimum}."
+	},
+	"stop_times_pickup_type_valid": {
+		"description": "O campo pickup_type tem de conter um dos valores 0, 1, 2, 3 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo pickup_type não é permitido."
+	},
+	"stop_times_shape_dist_traveled_exists": {
+		"description": "Falta o campo obrigatório shape_dist_traveled.",
+		"message": "O campo obrigatório shape_dist_traveled está em falta ou vazio."
+	},
+	"stop_times_shape_dist_traveled_valid": {
+		"description": "O campo shape_dist_traveled tem de conter um número decimal finito e não negativo. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo shape_dist_traveled não é permitido."
+	},
+	"stop_times_stop_headsign_exists": {
+		"description": "Falta o campo obrigatório stop_headsign.",
+		"message": "O campo obrigatório stop_headsign está em falta ou vazio."
+	},
+	"stop_times_stop_headsign_not_equals_stop_name": {
+		"description": "O stop_headsign tem de ser diferente do stop_name da paragem referenciada.",
+		"message": "O stop_headsign “{stop_headsign}” coincide com o stop_name da paragem “{stop_id}”."
+	},
+	"stop_times_stop_id_exists": {
+		"description": "Falta o campo obrigatório stop_id.",
+		"message": "O campo obrigatório stop_id está em falta ou vazio."
+	},
+	"stop_times_stop_id_foreign_key_exists": {
+		"description": "O campo stop_id faz referência a um valor inexistente de stop_id.",
+		"message": "O valor “{value}” de stop_id é desconhecido."
+	},
+	"stop_times_stop_sequence_exists": {
+		"description": "As definições de validação determinam se o campo stop_sequence é obrigatório ou tem de estar vazio.",
+		"message": "O campo stop_sequence está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"stop_times_stop_sequence_valid": {
+		"description": "O campo stop_sequence tem de conter um número inteiro não negativo em base 10. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo stop_sequence não é permitido."
+	},
+	"stop_times_timepoint_exists": {
+		"description": "Falta o campo obrigatório timepoint.",
+		"message": "O campo obrigatório timepoint está em falta ou vazio."
+	},
+	"stop_times_timepoint_valid": {
+		"description": "O campo timepoint tem de conter um dos valores 0, 1 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo timepoint não é permitido."
+	},
+	"stop_times_trip_id_exists": {
+		"description": "Falta o campo obrigatório trip_id.",
+		"message": "O campo obrigatório trip_id está em falta ou vazio."
+	},
+	"stop_times_trip_id_foreign_key_exists": {
+		"description": "O campo trip_id faz referência a um valor inexistente de trip_id.",
+		"message": "O valor “{value}” de trip_id é desconhecido."
+	},
+	"stop_too_far_from_shape": {
+		"description": "As paragens têm de estar a, no máximo, {limit} m dos traçados das viagens que as servem.",
+		"message": "A paragem “{stop_id}” está a {distance} m do traçado “{shape_id}” na linha “{route_id}” com direction_id {direction_id}."
+	},
+	"stops_file_exists": {
+		"description": "As definições de validação determinam se o ficheiro stops.txt tem de estar presente.",
+		"message": "A presença ou ausência do ficheiro stops.txt não corresponde às definições de validação."
+	},
+	"stops_id_matches_database": {
+		"description": "O campo id tem de corresponder ao valor na base de dados de paragens.",
+		"message": "O campo id não corresponde ao valor na base de dados de paragens."
+	},
+	"stops_lat_matches_database": {
+		"description": "O campo lat tem de corresponder ao valor na base de dados de paragens.",
+		"message": "O campo lat não corresponde ao valor na base de dados de paragens."
+	},
+	"stops_location_type_exists": {
+		"description": "As definições de validação determinam se o campo location_type é obrigatório ou tem de estar vazio.",
+		"message": "O campo location_type está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"stops_location_type_valid": {
+		"description": "O campo location_type tem de conter um dos valores 0, 1, 2, 3, 4 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo location_type não é permitido."
+	},
+	"stops_lon_matches_database": {
+		"description": "O campo lon tem de corresponder ao valor na base de dados de paragens.",
+		"message": "O campo lon não corresponde ao valor na base de dados de paragens."
+	},
+	"stops_name_matches_database": {
+		"description": "O campo name tem de corresponder ao valor na base de dados de paragens.",
+		"message": "O campo name não corresponde ao valor na base de dados de paragens."
+	},
+	"stops_parent_station_exists": {
+		"description": "As definições de validação determinam se o campo parent_station é obrigatório ou tem de estar vazio.",
+		"message": "O campo parent_station está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"stops_parent_station_foreign_key_exists": {
+		"description": "O campo parent_station faz referência a um valor inexistente em stops.stop_id.",
+		"message": "O valor “{value}” de stop_id não existe em stops.txt."
+	},
+	"stops_platform_code_exists": {
+		"description": "As definições de validação determinam se o campo platform_code é obrigatório ou tem de estar vazio.",
+		"message": "O campo platform_code está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"stops_stop_code_equals_stop_id": {
+		"description": "O stop_code tem de coincidir com o stop_id.",
+		"message": "O stop_code “{code}” é diferente do stop_id “{id}”."
+	},
+	"stops_stop_code_exists": {
+		"description": "As definições de validação determinam se o campo stop_code é obrigatório ou tem de estar vazio.",
+		"message": "O campo stop_code está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"stops_stop_code_unique": {
+		"description": "O campo stop_code contém valores duplicados.",
+		"message": "O valor “{value}” de stop_code é usado em várias linhas."
+	},
+	"stops_stop_id_exists": {
+		"description": "As definições de validação determinam se o campo stop_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo stop_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"stops_stop_id_unique": {
+		"description": "O campo stop_id contém valores duplicados.",
+		"message": "O valor “{value}” de stop_id é usado em várias linhas."
+	},
+	"stops_stop_lat_exists": {
+		"description": "As definições de validação determinam se o campo stop_lat é obrigatório ou tem de estar vazio.",
+		"message": "O campo stop_lat está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"stops_stop_lat_valid": {
+		"description": "O campo stop_lat tem de conter uma latitude entre -90 e 90 graus. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo stop_lat não é permitido."
+	},
+	"stops_stop_lon_exists": {
+		"description": "As definições de validação determinam se o campo stop_lon é obrigatório ou tem de estar vazio.",
+		"message": "O campo stop_lon está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"stops_stop_lon_valid": {
+		"description": "O campo stop_lon tem de conter uma longitude entre -180 e 180 graus. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo stop_lon não é permitido."
+	},
+	"stops_stop_name_exists": {
+		"description": "As definições de validação determinam se o campo stop_name é obrigatório ou tem de estar vazio.",
+		"message": "O campo stop_name está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"stops_stop_timezone_exists": {
+		"description": "As definições de validação determinam se o campo stop_timezone é obrigatório ou tem de estar vazio.",
+		"message": "O campo stop_timezone está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"stops_stop_timezone_valid": {
+		"description": "O campo stop_timezone tem de conter um fuso horário IANA válido. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo stop_timezone não é permitido."
+	},
+	"stops_stop_url_exists": {
+		"description": "As definições de validação determinam se o campo stop_url é obrigatório ou tem de estar vazio.",
+		"message": "O campo stop_url está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"stops_stop_url_valid": {
+		"description": "O campo stop_url tem de conter um URL HTTP ou HTTPS completo. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo stop_url não é permitido."
+	},
+	"stops_wheelchair_boarding_exists": {
+		"description": "As definições de validação determinam se o campo wheelchair_boarding é obrigatório ou tem de estar vazio.",
+		"message": "O campo wheelchair_boarding está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"stops_wheelchair_boarding_valid": {
+		"description": "O campo wheelchair_boarding tem de conter um dos valores 0, 1, 2 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo wheelchair_boarding não é permitido."
+	},
+	"stops_zone_id_exists": {
+		"description": "As definições de validação determinam se o campo zone_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo zone_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"stops_zone_id_foreign_key_exists": {
+		"description": "O campo zone_id faz referência a um valor inexistente em zones.zone_id.",
+		"message": "O valor “{value}” de zone_id não existe em zones.txt."
+	},
+	"system_error_generic": {
+		"description": "Ocorreu um erro inesperado durante a validação. Tenta novamente ou entra em contacto connosco.",
+		"message": "Ocorreu um erro inesperado durante a validação. Tenta novamente ou entra em contacto connosco."
+	},
+	"system_error_max_attempts_reached": {
+		"description": "Foi atingido o número máximo de tentativas de validação. Verifica o ficheiro e tenta novamente.",
+		"message": "Foi atingido o número máximo de tentativas de validação. Verifica o ficheiro e tenta novamente."
+	},
+	"trips_bikes_allowed_exists": {
+		"description": "As definições de validação determinam se o campo bikes_allowed é obrigatório ou tem de estar vazio.",
+		"message": "O campo bikes_allowed está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"trips_bikes_allowed_valid": {
+		"description": "O campo bikes_allowed tem de conter um dos valores 0, 1, 2 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo bikes_allowed não é permitido."
+	},
+	"trips_block_id_exists": {
+		"description": "As definições de validação determinam se o campo block_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo block_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"trips_direction_id_exists": {
+		"description": "As definições de validação determinam se o campo direction_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo direction_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"trips_direction_id_valid": {
+		"description": "O campo direction_id tem de conter um dos valores 0, 1 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo direction_id não é permitido."
+	},
+	"trips_file_exists": {
+		"description": "As definições de validação determinam se o ficheiro trips.txt tem de estar presente.",
+		"message": "A presença ou ausência do ficheiro trips.txt não corresponde às definições de validação."
+	},
+	"trips_route_id_exists": {
+		"description": "As definições de validação determinam se o campo route_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo route_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"trips_route_id_foreign_key_exists": {
+		"description": "O campo route_id faz referência a um valor inexistente de route_id.",
+		"message": "O valor “{value}” de route_id é desconhecido."
+	},
+	"trips_service_id_exists": {
+		"description": "As definições de validação determinam se o campo service_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo service_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"trips_service_id_foreign_key_exists": {
+		"description": "O campo service_id faz referência a um valor inexistente de service_id.",
+		"message": "O valor “{value}” de service_id é desconhecido."
+	},
+	"trips_shape_id_exists": {
+		"description": "A necessidade de preencher shape_id depende do embarque ou desembarque contínuo e das definições de validação.",
+		"message": "O campo shape_id está em falta quando é obrigatório ou preenchido quando devia estar vazio."
+	},
+	"trips_shape_id_foreign_key_exists": {
+		"description": "O campo shape_id faz referência a um valor inexistente de shape_id.",
+		"message": "O valor “{value}” de shape_id é desconhecido."
+	},
+	"trips_shape_id_max_two_per_route": {
+		"description": "Uma linha pode ter, no máximo, dois valores distintos de {field}.",
+		"message": "A linha “{route_id}” tem {count} valores distintos de {field}."
+	},
+	"trips_shape_id_uses_direction_id": {
+		"description": "O sufixo de shape_id tem de corresponder ao direction_id.",
+		"message": "O identificador de traçado “{shape_id}” tem de terminar em “{suffix}” para direction_id {direction_id}."
+	},
+	"trips_shape_no_reuse_per_route_direction": {
+		"description": "Um traçado só pode ser usado para um par de linha e sentido.",
+		"message": "O traçado “{shape_id}” é usado por {count} pares de linha e sentido."
+	},
+	"trips_trip_headsign_exists": {
+		"description": "As definições de validação determinam se o campo trip_headsign é obrigatório ou tem de estar vazio.",
+		"message": "O campo trip_headsign está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"trips_trip_headsign_max_two_per_route": {
+		"description": "Uma linha pode ter, no máximo, dois valores distintos de {field}.",
+		"message": "A linha “{route_id}” tem {count} valores distintos de {field}."
+	},
+	"trips_trip_id_exists": {
+		"description": "As definições de validação determinam se o campo trip_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo trip_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"trips_trip_id_max_length": {
+		"description": "O trip_id pode ter, no máximo, 36 bytes.",
+		"message": "O valor “{value}” do campo trip_id é inválido."
+	},
+	"trips_trip_id_unique": {
+		"description": "O campo trip_id contém valores duplicados.",
+		"message": "O valor “{value}” de trip_id é usado em várias linhas."
+	},
+	"trips_wheelchair_accessible_exists": {
+		"description": "As definições de validação determinam se o campo wheelchair_accessible é obrigatório ou tem de estar vazio.",
+		"message": "O campo wheelchair_accessible está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"trips_wheelchair_accessible_valid": {
+		"description": "O campo wheelchair_accessible tem de conter um dos valores 0, 1, 2 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo wheelchair_accessible não é permitido."
+	},
+	"vehicles_agency_id_exists": {
+		"description": "As definições de validação determinam se o campo agency_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo agency_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"vehicles_agency_id_foreign_key_exists": {
+		"description": "O campo agency_id faz referência a um valor inexistente em agency.agency_id.",
+		"message": "O valor “{value}” de agency_id não existe em agency.txt."
+	},
+	"vehicles_bicycle_capacity_exists": {
+		"description": "As definições de validação determinam se o campo bicycles_capacity é obrigatório ou tem de estar vazio.",
+		"message": "O campo bicycles_capacity está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"vehicles_bicycle_capacity_valid": {
+		"description": "O campo bicycles_capacity tem de conter um número inteiro não negativo em base 10. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo bicycles_capacity não é permitido."
+	},
+	"vehicles_car_capacity_exists": {
+		"description": "As definições de validação determinam se o campo car_capacity é obrigatório ou tem de estar vazio.",
+		"message": "O campo car_capacity está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"vehicles_car_capacity_valid": {
+		"description": "O campo car_capacity tem de conter um número inteiro não negativo em base 10. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo car_capacity não é permitido."
+	},
+	"vehicles_emission_exists": {
+		"description": "As definições de validação determinam se o campo emission é obrigatório ou tem de estar vazio.",
+		"message": "O campo emission está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"vehicles_emission_valid": {
+		"description": "O campo emission tem de conter um dos valores Euro I, Euro II, Euro III, Euro IV, Euro V, Euro VI, Euro VII, N/A e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo emission não é permitido."
+	},
+	"vehicles_file_exists": {
+		"description": "As definições de validação determinam se o ficheiro vehicles.txt tem de estar presente.",
+		"message": "A presença ou ausência do ficheiro vehicles.txt não corresponde às definições de validação."
+	},
+	"vehicles_make_exists": {
+		"description": "As definições de validação determinam se o campo make é obrigatório ou tem de estar vazio.",
+		"message": "O campo make está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"vehicles_model_exists": {
+		"description": "As definições de validação determinam se o campo model é obrigatório ou tem de estar vazio.",
+		"message": "O campo model está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"vehicles_propulsion_exists": {
+		"description": "As definições de validação determinam se o campo propulsion é obrigatório ou tem de estar vazio.",
+		"message": "O campo propulsion está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"vehicles_propulsion_valid": {
+		"description": "O campo propulsion tem de conter um dos valores 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 101, 102, 103, 104, 105, 106 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo propulsion não é permitido."
+	},
+	"vehicles_registration_date_exists": {
+		"description": "As definições de validação determinam se o campo registration_date é obrigatório ou tem de estar vazio.",
+		"message": "O campo registration_date está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"vehicles_registration_date_valid": {
+		"description": "O campo registration_date tem de conter uma data válida no formato YYYYMMDD. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo registration_date não é permitido."
+	},
+	"vehicles_seating_capacity_exists": {
+		"description": "As definições de validação determinam se o campo seating_capacity é obrigatório ou tem de estar vazio.",
+		"message": "O campo seating_capacity está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"vehicles_seating_capacity_valid": {
+		"description": "O campo seating_capacity tem de conter um número inteiro não negativo em base 10. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo seating_capacity não é permitido."
+	},
+	"vehicles_standing_capacity_exists": {
+		"description": "As definições de validação determinam se o campo standing_capacity é obrigatório ou tem de estar vazio.",
+		"message": "O campo standing_capacity está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"vehicles_standing_capacity_valid": {
+		"description": "O campo standing_capacity tem de conter um número inteiro não negativo em base 10. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo standing_capacity não é permitido."
+	},
+	"vehicles_vehicle_code_exists": {
+		"description": "As definições de validação determinam se o campo vehicle_code é obrigatório ou tem de estar vazio.",
+		"message": "O campo vehicle_code está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"vehicles_vehicle_id_exists": {
+		"description": "As definições de validação determinam se o campo vehicle_id é obrigatório ou tem de estar vazio.",
+		"message": "O campo vehicle_id está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"vehicles_vehicle_id_unique": {
+		"description": "O campo vehicle_id contém valores duplicados.",
+		"message": "O valor “{value}” de vehicle_id é usado em várias linhas."
+	},
+	"vehicles_vehicle_type_exists": {
+		"description": "As definições de validação determinam se o campo vehicle_type é obrigatório ou tem de estar vazio.",
+		"message": "O campo vehicle_type está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"vehicles_vehicle_type_valid": {
+		"description": "O campo vehicle_type tem de conter um dos valores 0, 1, 2, 3, 4, 5, 6, 7, 11, 12 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo vehicle_type não é permitido."
+	},
+	"vehicles_wheelchair_accessible_exists": {
+		"description": "As definições de validação determinam se o campo wheelchair_accessible é obrigatório ou tem de estar vazio.",
+		"message": "O campo wheelchair_accessible está em falta, vazio ou preenchido quando devia estar vazio."
+	},
+	"vehicles_wheelchair_accessible_valid": {
+		"description": "O campo wheelchair_accessible tem de conter um dos valores 0, 1, 2 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
+		"message": "O valor “{value}” do campo wheelchair_accessible não é permitido."
+	}
+}

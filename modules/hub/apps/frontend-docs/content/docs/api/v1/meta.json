@@ -1,0 +1,17 @@
+{
+	"pages": [
+		"organizations",
+		"agencies",
+		"plans",
+		"network",
+		"alerts",
+		"vehicles",
+		"eta",
+		"metrics",
+		"equipment",
+		"debug",
+		"feedback",
+		"motis"
+	],
+	"title": "Hub API v1"
+}

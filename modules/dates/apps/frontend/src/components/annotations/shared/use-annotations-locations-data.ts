@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type LocationItem, type LocationTreeNode, LocationTreeNodeSchema } from '@tmlmobilidade/go-types-locations';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -28,7 +28,7 @@ export function useAnnotationsLocationsData(): UseAnnotationsLocationsDataReturn
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<LocationTreeNode[]>>(API_ROUTES.dates.ANNOTATIONS_LIST_LOCATIONS, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<LocationTreeNode[]>>(API_REGISTRY.dates.ANNOTATIONS_LIST_LOCATIONS, {
 		fetcher: async (url: string) => {
 			const response = await fetchApiData<LocationTreeNode[]>({ url });
 			if (response.status_code !== '200' && response.status_code !== '201' && response.status_code !== '204') return response;
