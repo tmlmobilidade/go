@@ -40,7 +40,7 @@ server.register(
 
 		instance.get('/:id', { preHandler: authorizationMiddleware('plans', ['read']) }, getPlanHandler);
 
-		instance.get('/:id/stops', { preHandler: authorizationMiddleware(PermissionCatalog.all.plans.scope, [PermissionCatalog.all.plans.actions.read]) }, listPlanStopsHandler);
+		instance.get('/:id/stops', { preHandler: authorizationMiddleware('plans', ['read']) }, listPlanStopsHandler);
 
 		instance.put('/:id', { preHandler: authorizationMiddleware('plans', ['update']) }, updatePlanHandler);
 
