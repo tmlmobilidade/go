@@ -390,6 +390,7 @@ export function ShapeEditorContent() {
 							data={accessibleStopsData}
 							id="accessible-stops"
 							includeInAutoZoom={false}
+							interactionReserve={{ points: pathStopPositions, radiusPx: 28 }}
 							renderPopup={renderAccessibleStopPopup}
 							size="small"
 							visible={showStops}

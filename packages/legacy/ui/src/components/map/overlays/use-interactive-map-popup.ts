@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 
 /* * */
 
-const HOVER_CLOSE_DELAY_MS = 320;
+const HOVER_CLOSE_DELAY_MS = 120;
 
 export function useInteractiveMapPopup<T>() {
 	const [activeFeature, setActiveFeature] = useState<null | T>(null);
@@ -19,9 +19,12 @@ export function useInteractiveMapPopup<T>() {
 		}
 	}, []);
 
-	const scheduleClose = useCallback(() => {
+	const scheduleClose = useCallback((resetTimer = true) => {
+		if (!resetTimer && closeTimerRef.current !== null) return;
+
 		clearCloseTimer();
 		closeTimerRef.current = setTimeout(() => {
+			closeTimerRef.current = null;
 			if (!dropdownHoveredRef.current) setActiveFeature(null);
 		}, HOVER_CLOSE_DELAY_MS);
 	}, [clearCloseTimer]);
@@ -32,7 +35,7 @@ export function useInteractiveMapPopup<T>() {
 	}, [clearCloseTimer]);
 
 	const handleMapMiss = useCallback(() => {
-		scheduleClose();
+		scheduleClose(false);
 	}, [scheduleClose]);
 
 	const dropdownPointerHandlers = {

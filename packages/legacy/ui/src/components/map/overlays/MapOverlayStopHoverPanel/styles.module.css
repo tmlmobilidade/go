@@ -1,18 +1,8 @@
+/* Invisible anchor: map layers already render the stop; this only positions the popover. */
 .target {
-	width: 16px;
-	height: 16px;
-	background: var(--color-primary);
-	border: 2px solid var(--color-secondary);
-	border-radius: 50%;
-	box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
-	opacity: 0.85;
-	transition: transform 100ms ease, box-shadow 100ms ease, opacity 100ms ease;
-}
-
-.target[data-open] {
-	opacity: 1;
-	box-shadow: 0 3px 12px rgb(0 0 0 / 35%);
-	transform: scale(1.15);
+	width: 1px;
+	height: 1px;
+	pointer-events: none;
 }
 
 .dropdown {

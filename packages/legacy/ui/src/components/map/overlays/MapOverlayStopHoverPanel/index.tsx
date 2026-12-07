@@ -29,11 +29,12 @@ export function MapOverlayStopHoverPanel(props: MapOverlayStopHoverPanelProps) {
 				position="top"
 				shadow="md"
 				trapFocus={false}
+				transitionProps={{ duration: 80, exitDuration: 0 }}
 				width={320}
 				withArrow
 			>
 				<Popover.Target>
-					<div className={styles.target} data-open={props.open || undefined} />
+					<div className={styles.target} />
 				</Popover.Target>
 				<Popover.Dropdown
 					className={styles.dropdown}

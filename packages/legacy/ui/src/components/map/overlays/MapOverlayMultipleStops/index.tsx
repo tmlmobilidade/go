@@ -23,16 +23,31 @@ export interface MapOverlayMultipleStopsDataProps {
 
 /* * */
 
+export interface MapOverlayMultipleStopsInteractionReserve {
+	points: ReadonlyArray<{ latitude: number, longitude: number }>
+	radiusPx: number
+}
+
 interface MapOverlayMultipleStopsProps {
 	anchoredPopup?: boolean
 	data?: FeatureCollection<Point, MapOverlayMultipleStopsDataProps> | null
 	id: string
 	includeInAutoZoom?: boolean
+	interactionReserve?: MapOverlayMultipleStopsInteractionReserve
 	onClick?: (value: MapOverlayMultipleStopsDataProps) => void
 	pinPopupOnClick?: boolean
 	renderPopup?: (feature: Feature<Point, MapOverlayMultipleStopsDataProps>) => ReactNode
 	size?: 'default' | 'small'
 	visible: boolean
+}
+
+function isWithinInteractionReserve(event: MapMouseEvent, reserve?: MapOverlayMultipleStopsInteractionReserve) {
+	if (!reserve?.points.length) return false;
+
+	return reserve.points.some((point) => {
+		const projected = event.target.project([point.longitude, point.latitude]);
+		return Math.hypot(projected.x - event.point.x, projected.y - event.point.y) <= reserve.radiusPx;
+	});
 }
 
 /* * */
@@ -44,6 +59,7 @@ export function MapOverlayMultipleStops({
 	includeInAutoZoom = true,
 	onClick,
 	pinPopupOnClick = false,
+	interactionReserve,
 	renderPopup,
 	size = 'default',
 	visible = true,
@@ -78,6 +94,7 @@ export function MapOverlayMultipleStops({
 
 	const handleClickEvent = useCallback((event: MapMouseEvent) => {
 		if (useHoverPanel) return;
+		if (isWithinInteractionReserve(event, interactionReserve)) return;
 
 		const relevantFeature = event.target
 			.queryRenderedFeatures(event.point)
@@ -91,9 +108,16 @@ export function MapOverlayMultipleStops({
 			setPinnedFeature(relevantFeature as unknown as Feature<Point, MapOverlayMultipleStopsDataProps>);
 		}
 		if (onClick) onClick(relevantFeature.properties as MapOverlayMultipleStopsDataProps);
-	}, [interactiveLayerIds, onClick, pinPopupOnClick, useHoverPanel]);
+	}, [interactionReserve, interactiveLayerIds, onClick, pinPopupOnClick, useHoverPanel]);
 
 	const handleMouseOverEvent = useCallback((event: MapMouseEvent) => {
+		if (isWithinInteractionReserve(event, interactionReserve)) {
+			if (useHoverPanel) interactivePopup.handleMapMiss();
+			else setHoveredFeature(null);
+			mapViewContext.actions.toggleCursor('auto');
+			return;
+		}
+
 		const relevantFeature = event.target
 			.queryRenderedFeatures(event.point)
 			.find(feature => interactiveLayerIds.includes(feature.layer.id));
@@ -117,7 +141,7 @@ export function MapOverlayMultipleStops({
 			return;
 		}
 		setHoveredFeature(feature);
-	}, [interactiveLayerIds, interactivePopup, mapViewContext.actions, onClick, pinPopupOnClick, renderPopup, useHoverPanel]);
+	}, [interactionReserve, interactiveLayerIds, interactivePopup, mapViewContext.actions, onClick, pinPopupOnClick, renderPopup, useHoverPanel]);
 
 	useEffect(() => {
 		const map = mapViewContext.ref.map.current;

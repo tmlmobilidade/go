@@ -484,13 +484,26 @@ export function MapOverlayPatternShape({
 
 			const existingInteractiveLayerIds = getExistingLayerIds(interactiveLayerIds);
 
-			const relevantFeature = existingInteractiveLayerIds.length > 0
-				? event.target
-					.queryRenderedFeatures(event.point, {
-						layers: existingInteractiveLayerIds,
-					})
-					.at(0)
-				: undefined;
+			const interactiveHits = existingInteractiveLayerIds.length > 0
+				? event.target.queryRenderedFeatures(event.point, {
+					layers: existingInteractiveLayerIds,
+				})
+				: [];
+
+			let relevantFeature = interactiveHits.at(0);
+
+			// ponytail: stops share the route hitbox — prefer stop layers when both hit
+			if (
+				renderStopPopup
+				&& relevantFeature?.layer.id === anchorPreviewLayerId
+			) {
+				const stopHit = interactiveHits.find(
+					feature =>
+						feature.layer.id === `${id}:pattern-shape:layer:stops-circle`
+						|| feature.layer.id === `${id}:pattern-shape:layer:stops-labels`,
+				);
+				if (stopHit) relevantFeature = stopHit;
+			}
 
 			if (!relevantFeature) {
 				if (renderStopPopup) {
@@ -510,6 +523,15 @@ export function MapOverlayPatternShape({
 				enableAnchorPreview &&
 				relevantFeature.layer.id === anchorPreviewLayerId
 			) {
+				if (
+					renderStopPopup
+					&& (interactiveStopPopup.activeFeature || interactiveStopPopup.dropdownHovered)
+				) {
+					setDraftAnchor(null);
+					setHoveredAnchorId(null);
+					return;
+				}
+
 				clearStopHoverState();
 				setHoveredFeature(null);
 
@@ -555,13 +577,16 @@ export function MapOverlayPatternShape({
 
 			// Must be a stop feature.
 			setDraftAnchor(null);
-			setMapCursor('anchor');
+			setMapCursor(renderStopPopup ? '' : 'anchor');
 			const stopFeature = relevantFeature as unknown as Feature<
 				Point,
 				MapOverlayPatternShapeStopsDataProps
 			>;
 			setHoveredFeature(stopFeature);
-			if (renderStopPopup) interactiveStopPopup.showFeature(stopFeature);
+			if (renderStopPopup) {
+				interactiveStopPopup.showFeature(stopFeature);
+				return;
+			}
 
 			const featureId =
 				typeof relevantFeature.id === 'number' ? relevantFeature.id : null;
@@ -575,7 +600,7 @@ export function MapOverlayPatternShape({
 				prevHoveredStopIdRef.current = featureId;
 			}
 		},
-		[anchorPreviewLayerId, anchorsData, clearStopHoverState, draggingAnchorId, draftAnchor?.mode, draftAnchor?.segment, enableAnchorPreview, getAnchorSnapTolerancePx, getExistingLayerIds, getSnappedAnchor, getSnappedBaseRoadAnchor, interactiveLayerIds, interactiveStopPopup, onAnchorDragPreview, renderStopPopup, setMapCursor, stopsSourceId],
+		[anchorPreviewLayerId, anchorsData, clearStopHoverState, draggingAnchorId, draftAnchor?.mode, draftAnchor?.segment, enableAnchorPreview, getAnchorSnapTolerancePx, getExistingLayerIds, getSnappedAnchor, getSnappedBaseRoadAnchor, id, interactiveLayerIds, interactiveStopPopup, onAnchorDragPreview, renderStopPopup, setMapCursor, stopsSourceId],
 	);
 
 	useEffect(() => {
@@ -585,6 +610,13 @@ export function MapOverlayPatternShape({
 			setHoveredFeature(null);
 		}
 	}, [clearStopHoverState, interactiveStopPopup.activeFeature, interactiveStopPopup.dropdownHovered, renderStopPopup]);
+
+	useEffect(() => {
+		if (!renderStopPopup) return;
+		if (!interactiveStopPopup.activeFeature && !interactiveStopPopup.dropdownHovered) return;
+		setDraftAnchor(null);
+		setHoveredAnchorId(null);
+	}, [interactiveStopPopup.activeFeature, interactiveStopPopup.dropdownHovered, renderStopPopup]);
 
 	const handleMouseDownEvent = useCallback(
 		(event: MapMouseEvent) => {
@@ -769,7 +801,10 @@ export function MapOverlayPatternShape({
 				</MapOverlayStopHoverPanel>
 			)}
 
-			{enableAnchorPreview && draftAnchor && (
+			{enableAnchorPreview && draftAnchor && !(
+				renderStopPopup
+				&& (interactiveStopPopup.activeFeature || interactiveStopPopup.dropdownHovered)
+			) && (
 				<Marker
 					anchor="center"
 					latitude={draftAnchor.lat}
