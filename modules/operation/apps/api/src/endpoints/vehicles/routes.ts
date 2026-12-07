@@ -1,7 +1,6 @@
 /* * */
 
 import { authorizationMiddleware, FastifyService } from '@tmlmobilidade/go-clients-fastify';
-import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 
 import { createVehicleHandler } from './handlers/create-vehicle.js';
 import { deleteVehicleHandler } from './handlers/delete-vehicle.js';
@@ -24,53 +23,21 @@ server.register(
 	(instance, opts, next) => {
 		//
 
-		instance.post(
-			'/list',
-			{ preHandler: authorizationMiddleware(PermissionCatalog.all.vehicles.scope, [PermissionCatalog.all.vehicles.actions.read]) },
-			listVehiclesHandler,
-		);
+		instance.post('/list', { preHandler: authorizationMiddleware('vehicles', ['read']) }, listVehiclesHandler);
 
-		instance.post(
-			'/list-agencies',
-			{ preHandler: authorizationMiddleware(PermissionCatalog.all.vehicles.scope, [PermissionCatalog.all.vehicles.actions.read]) },
-			listAgenciesHandler,
-		);
+		instance.post('/list-agencies', { preHandler: authorizationMiddleware('vehicles', ['read']) }, listAgenciesHandler);
 
-		instance.get(
-			'/:id',
-			{ preHandler: authorizationMiddleware(PermissionCatalog.all.vehicles.scope, [PermissionCatalog.all.vehicles.actions.read]) },
-			getVehicleHandler,
-		);
+		instance.get('/:id', { preHandler: authorizationMiddleware('vehicles', ['read']) }, getVehicleHandler);
 
-		instance.post(
-			'/create',
-			{ preHandler: authorizationMiddleware(PermissionCatalog.all.vehicles.scope, [PermissionCatalog.all.vehicles.actions.create]) },
-			createVehicleHandler,
-		);
+		instance.post('/create', { preHandler: authorizationMiddleware('vehicles', ['create']) }, createVehicleHandler);
 
-		instance.put(
-			'/:id',
-			{ preHandler: authorizationMiddleware(PermissionCatalog.all.vehicles.scope, [PermissionCatalog.all.vehicles.actions.update]) },
-			updateVehicleHandler,
-		);
+		instance.put('/:id', { preHandler: authorizationMiddleware('vehicles', ['update']) }, updateVehicleHandler);
 
-		instance.get(
-			'/:id/lock',
-			{ preHandler: authorizationMiddleware(PermissionCatalog.all.vehicles.scope, [PermissionCatalog.all.vehicles.actions.lock]) },
-			lockVehicleHandler,
-		);
+		instance.get('/:id/lock', { preHandler: authorizationMiddleware('vehicles', ['lock']) }, lockVehicleHandler);
 
-		instance.get(
-			'/:id/last-event',
-			{ preHandler: authorizationMiddleware(PermissionCatalog.all.vehicles.scope, [PermissionCatalog.all.vehicles.actions.read]) },
-			getLastVehicleEventHandler,
-		);
+		instance.get('/:id/last-event', { preHandler: authorizationMiddleware('vehicles', ['read']) }, getLastVehicleEventHandler);
 
-		instance.delete(
-			'/:id',
-			{ preHandler: authorizationMiddleware(PermissionCatalog.all.vehicles.scope, [PermissionCatalog.all.vehicles.actions.delete]) },
-			deleteVehicleHandler,
-		);
+		instance.delete('/:id', { preHandler: authorizationMiddleware('vehicles', ['delete']) }, deleteVehicleHandler);
 
 		next();
 	},
