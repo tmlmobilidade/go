@@ -19,7 +19,7 @@ import (
 
 Unimplemented. Compare the supplied stop name with the configured database record. This placeholder always passes.
 
-[stops.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/stops
+[stops.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/stops
 */
 func (StopContentChecks) StopsNameMatchesDatabase(context.Context, *sql.DB, types.Rule) (bool, []types.Finding, error) {
 

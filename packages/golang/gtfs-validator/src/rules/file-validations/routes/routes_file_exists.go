@@ -20,7 +20,7 @@ import (
 Checks that the imported routes table exists. Forbidden severity requires its absence.
 At ignore severity, an absent table blocks dependent rules without a finding.
 
-[routes.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes
+[routes.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/routes
 */
 func (RoutesChecks) RoutesFileExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

@@ -22,7 +22,7 @@ import (
 Checks that each supplied route_url is a fully qualified HTTP or HTTPS URL.
 Missing or blank values are handled by the presence rule. Forbidden severity rejects supplied values.
 
-[routes.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes
+[routes.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/routes
 */
 func (RoutesChecks) RoutesRouteURLValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

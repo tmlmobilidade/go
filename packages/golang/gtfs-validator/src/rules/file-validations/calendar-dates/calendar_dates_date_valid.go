@@ -22,7 +22,7 @@ import (
 Checks that each supplied date is a real calendar date in YYYYMMDD format.
 Missing or blank values are handled by the presence rule. Forbidden severity rejects supplied values.
 
-[calendar_dates.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/calendar-dates
+[calendar_dates.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/calendar-dates
 */
 func (CalendarDatesChecks) CalendarDatesDateValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

@@ -21,7 +21,7 @@ import (
 Checks each supplied parent_station against stops.stop_id.
 Missing or blank source values are handled by the presence rule.
 
-[stops.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/stops
+[stops.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/stops
 */
 func (StopsChecks) StopsParentStationForeignKeyExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

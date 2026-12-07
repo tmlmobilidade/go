@@ -23,7 +23,7 @@ import (
 Checks that each supplied shape_dist_traveled is a finite non-negative decimal.
 Missing or blank values are handled by the presence rule. Forbidden severity rejects supplied values.
 
-[stop_times.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/stop-times
+[stop_times.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/stop-times
 */
 func (StopTimesChecks) StopTimesShapeDistTraveledValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

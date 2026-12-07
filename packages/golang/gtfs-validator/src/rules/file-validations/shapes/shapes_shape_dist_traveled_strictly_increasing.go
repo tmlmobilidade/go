@@ -32,7 +32,7 @@ skips points with missing shape IDs or invalid sequences, skips comparisons
 that involve missing or invalid distances, and skips shapes with repeated
 sequences because their point order is ambiguous.
 
-[shapes.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/shapes
+[shapes.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/shapes
 */
 func (ShapesChecks) ShapesShapeDistTraveledStrictlyIncreasing(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

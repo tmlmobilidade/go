@@ -25,7 +25,7 @@ The start date must be on or before the end date. Equal dates define a
 single-day interval because the end date is inclusive. This check skips rows
 with missing or invalid dates, which the presence and format rules handle.
 
-[calendar.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/calendar
+[calendar.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/calendar
 */
 func (CalendarChecks) CalendarStartDateBeforeEndDate(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

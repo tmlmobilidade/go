@@ -20,7 +20,7 @@ import (
 Checks that the imported calendar_dates table exists. Forbidden severity requires its absence.
 At ignore severity, an absent table blocks dependent rules without a finding.
 
-[calendar_dates.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/calendar-dates
+[calendar_dates.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/calendar-dates
 */
 func (CalendarDatesChecks) CalendarDatesFileExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

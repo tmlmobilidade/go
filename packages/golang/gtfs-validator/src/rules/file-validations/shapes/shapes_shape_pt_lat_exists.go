@@ -21,7 +21,7 @@ import (
 Requires the shape_pt_lat column and a nonblank value on each row.
 A missing table is handled by the file presence rule. Forbidden severity rejects supplied values.
 
-[shapes.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/shapes
+[shapes.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/shapes
 */
 func (ShapesChecks) ShapesShapePtLatExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

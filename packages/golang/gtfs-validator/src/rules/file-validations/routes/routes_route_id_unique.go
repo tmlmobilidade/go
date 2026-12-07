@@ -22,7 +22,7 @@ Reports each duplicate nonblank route_id value with all its source rows.
 Values are compared exactly. Missing tables, missing columns, and blank values
 are handled by the presence rules.
 
-[routes.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes
+[routes.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/routes
 */
 func (RoutesChecks) RoutesRouteIDUnique(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
