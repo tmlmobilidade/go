@@ -27,6 +27,7 @@
 	},
 	"dependencies": {
 		"@tmlmobilidade/go-consts-configs": "*",
+		"@tmlmobilidade/go-consts-environment": "*",
 		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-types-shared": "*",
 		"next": "16.5.0",

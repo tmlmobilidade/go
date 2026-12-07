@@ -1,8 +1,8 @@
 /* * */
 
 import { getModuleConfig } from '@tmlmobilidade/go-consts-configs';
+import { getNormalizedEnvironment } from '@tmlmobilidade/go-consts-environment';
 import { ASSET_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { getNormalizedEnvironment } from '@tmlmobilidade/go-types-shared';
 import { type Metadata } from 'next';
 
 /**

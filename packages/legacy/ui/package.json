@@ -41,6 +41,7 @@
 		"@tabler/icons-react": "3.55.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/geo": "*",
+		"@tmlmobilidade/go-consts-environment": "*",
 		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-types-core": "*",
 		"@tmlmobilidade/go-types-dates": "*",
