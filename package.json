@@ -190,7 +190,7 @@
 		"repo:build": "turbo build --filter=./packages/**/* && turbo build --filter=./modules/**/packages/**/* && turbo build --filter=./cli/**/*",
 		"repo:deps": "turbo run build --filter=@tmlmobilidade/repo-deps && node ./cli/repo-deps/dist/index.js",
 		"repo:docs": "npm run edit -w @tmlmobilidade/go-hub-frontend-docs",
-		"repo:init": "npm i && npm run repo:registries && npm run repo:sql && npm run repo:validator-binary && npm run repo:validator-rules && npm run repo:build",
+		"repo:init": "npm i && npm run repo:build && npm run repo:registries && npm run repo:sql && npm run repo:validator-rules && npm run repo:build",
 		"repo:lint": "turbo lint",
 		"repo:lint:fix": "turbo lint:fix",
 		"repo:load-env-prd": "ENVIRONMENT=dev npx --yes @dotenv-run/cli -v -f ./environments/prd/.env.prd --",
