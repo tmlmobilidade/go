@@ -138,14 +138,6 @@ export function PlanPostersExtractBody() {
 							onChange={context.actions.setStopIds}
 							value={context.data.stopIds}
 							w="100%"
-							filter={({ limit, options, search }) => {
-								const query = search.trim().toLowerCase();
-								if (!query) return options.slice(0, limit);
-								return options.filter((option) => {
-									if (!('label' in option)) return false;
-									return `${option.label} ${option.value}`.toLowerCase().includes(query);
-								}).slice(0, limit);
-							}}
 							placeholder={context.flags.is_loading_stops
 								? t('default:posterExport.PlanPostersExtractBody.stops_loading')
 								: t('default:posterExport.PlanPostersExtractBody.stops_placeholder')}
