@@ -34,7 +34,7 @@ interface ShapeEditorContextState {
 		redo: () => void
 		removeShapeAnchor: (anchorId: string) => Promise<void>
 		removeStop: (index: number) => Promise<void>
-		reorderStops: (path: PatternsDetailPathItem[]) => Promise<void>
+		reorderStops: (path: PatternsDetailPathItem[]) => void
 		requestRecalculation: () => void
 		revertPath: () => void
 		submit: () => void
@@ -97,8 +97,14 @@ export function ShapeEditorContextProvider({ children, onClose }: PropsWithChild
 		path: pattern.data.path,
 		shape: pattern.data.shape ?? undefined,
 	}));
-	const { canRedo, canUndo, data: draftData, hasUnsavedChanges, push: pushDraft, redo: redoDraft, revert: revertDraft, undo: undoDraft } = useShapeEditorDraft(initialValues);
-	const { cancelPending, dispose, isLoading, preview: requestPreview, recompute: recomputeRoute, routeData } = useShapeRoutePreview({ draft: draftData, editEnabled: pattern.capabilities.editEnabled, onApply: pushDraft, patternId: pattern.data.id });
+	const { canRedo, canUndo, data: draftData, hasUnsavedChanges, mergeCurrent: mergeDraft, push: pushDraft, redo: redoDraft, revert: revertDraft, undo: undoDraft } = useShapeEditorDraft(initialValues);
+	const { cancelPending, dispose, isLoading, preview: requestPreview, recompute: recomputeRoute, routeData } = useShapeRoutePreview({
+		draft: draftData,
+		editEnabled: pattern.capabilities.editEnabled,
+		onApply: pushDraft,
+		onMergeApply: mergeDraft,
+		patternId: pattern.data.id,
+	});
 	const access = useRef(pattern.capabilities.editEnabled);
 	access.current = pattern.capabilities.editEnabled;
 	const closed = useRef(false);
@@ -189,10 +195,11 @@ export function ShapeEditorContextProvider({ children, onClose }: PropsWithChild
 		await recomputeRoute(nextPath, resolveShapeAnchors(nextPath, anchors).anchors);
 	}, [ensureEditableShape, path, anchors, pushToHistory, recomputeRoute]);
 
-	const reorderStops = useCallback(async (nextPath: PatternsDetailPathItem[]) => {
+	const reorderStops = useCallback((nextPath: PatternsDetailPathItem[]) => {
 		if (!ensureEditableShape()) return;
-		await recomputeRoute(nextPath, resolveShapeAnchors(nextPath, anchors).anchors);
-	}, [ensureEditableShape, anchors, recomputeRoute]);
+		pushDraft(nextPath, shape);
+		void recomputeRoute(nextPath, resolveShapeAnchors(nextPath, anchors).anchors, false, 'merge');
+	}, [ensureEditableShape, anchors, pushDraft, recomputeRoute, shape]);
 
 	const removeShapeAnchor = useCallback(async (anchorId: string) => {
 		if (!ensureEditableShape()) return;

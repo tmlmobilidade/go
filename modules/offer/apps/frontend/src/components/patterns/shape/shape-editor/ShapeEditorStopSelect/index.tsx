@@ -3,13 +3,14 @@
 /* * */
 
 import { API_ROUTES } from '@tmlmobilidade/consts';
-import { type PatternsStopSearchItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { type Stop, type StopId } from '@tmlmobilidade/go-types-infrastructure';
 import { fetchApiData, Select, useToast } from '@tmlmobilidade/ui';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { createStopOptions } from './stop-options';
+import { ShapeEditorStopSelectOption } from '../ShapeEditorStopSelectOption';
+import { useShapeEditorStopsMapData } from '../use-shape-editor-stops-map-data';
+import { createStopOptions, filterStopSearchResults } from './stop-options';
 
 /* * */
 
@@ -24,7 +25,6 @@ interface ShapeEditorStopSelectProps {
 /* * */
 
 const MIN_SEARCH_LENGTH = 2;
-const SEARCH_DEBOUNCE_MS = 300;
 
 export function ShapeEditorStopSelect({ disabled, excludeStopIds = [], label, onChange, value }: ShapeEditorStopSelectProps) {
 	//
@@ -34,48 +34,24 @@ export function ShapeEditorStopSelect({ disabled, excludeStopIds = [], label, on
 
 	const { t } = useTranslation();
 	const [isLoading, setIsLoading] = useState(false);
-	const [results, setResults] = useState<PatternsStopSearchItem[]>([]);
 	const [searchValue, setSearchValue] = useState('');
+	const stopsMapData = useShapeEditorStopsMapData();
 
 	//
-	// B. Fetch data
+	// B. Transform data
 
-	useEffect(() => {
-		const query = searchValue.trim();
-		if (query.length < MIN_SEARCH_LENGTH) {
-			setResults([]);
-			setIsLoading(false);
-			return;
-		}
-
-		const abortController = new AbortController();
-		const timeout = window.setTimeout(() => {
-			setIsLoading(true);
-
-			const url = new URL(API_ROUTES.offer.PATTERNS_STOPS);
-			url.searchParams.set('query', query);
-
-			void fetchApiData<PatternsStopSearchItem[]>({ options: { signal: abortController.signal }, url: url.toString() }).then((response) => {
-				if (abortController.signal.aborted) return;
-				setResults(response.data ?? []);
-			}).finally(() => {
-				if (!abortController.signal.aborted) setIsLoading(false);
-			});
-		}, SEARCH_DEBOUNCE_MS);
-
-		return () => {
-			abortController.abort();
-			window.clearTimeout(timeout);
-		};
-	}, [searchValue]);
+	const results = useMemo(() => filterStopSearchResults(stopsMapData.data, searchValue), [searchValue, stopsMapData.data]);
+	const options = useMemo(() => createStopOptions({
+		excludeStopIds,
+		results,
+		value: value ? { _id: value._id, name: value.name } : null,
+	}), [excludeStopIds, results, value]);
+	const stopsById = useMemo(() => new Map(
+		[...stopsMapData.data, ...(value ? [value] : [])].map(stop => [String(stop._id), stop]),
+	), [stopsMapData.data, value]);
 
 	//
-	// C. Transform data
-
-	const options = useMemo(() => createStopOptions({ excludeStopIds, results, value }), [excludeStopIds, results, value]);
-
-	//
-	// D. Handle actions
+	// C. Handle actions
 
 	const handleChange = async (stopId: null | string) => {
 		if (!stopId) {
@@ -96,18 +72,25 @@ export function ShapeEditorStopSelect({ disabled, excludeStopIds = [], label, on
 	};
 
 	//
-	// E. Render component
+	// D. Render component
 
 	return (
 		<Select
 			data={options}
 			disabled={disabled}
+			filter={({ options }) => options}
 			label={label}
-			loading={isLoading}
-			nothingFoundMessage={searchValue.trim().length < MIN_SEARCH_LENGTH ? 'Escreva pelo menos 2 caracteres' : 'Nenhuma paragem encontrada'}
+			loading={isLoading || stopsMapData.isLoading}
+			nothingFoundMessage={searchValue.trim().length < MIN_SEARCH_LENGTH
+				? t('patterns:shape.ShapeEditorStopSelect.min_search_hint')
+				: t('patterns:shape.ShapeEditorStopSelect.no_results')}
 			onChange={stopId => void handleChange(stopId)}
 			onSearchChange={setSearchValue}
 			placeholder={t('patterns:shape.ShapeEditorStopSelect.search_stop')}
+			renderOption={({ option }) => {
+				const stop = stopsById.get(option.value);
+				return stop ? <ShapeEditorStopSelectOption stop={stop} /> : option.label;
+			}}
 			searchValue={searchValue}
 			value={value ? String(value._id) : null}
 			w="100%"

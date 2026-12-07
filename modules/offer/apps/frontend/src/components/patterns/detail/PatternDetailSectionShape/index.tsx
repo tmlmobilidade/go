@@ -7,6 +7,7 @@ import { openGtfsImportModal } from '@/components/patterns/detail/PatternDetailS
 import { ShapeEditorModal } from '@/components/patterns/shape/shape-editor/ShapeEditor.modal';
 import { IconFileZip, IconShape } from '@tabler/icons-react';
 import { type PatternsDetail } from '@tmlmobilidade/go-offer-pckg-types';
+import { formatDistanceMeters } from '@tmlmobilidade/go-utils-offer';
 import { Button, Collapsible, Grid, MapOverlayPatternShape, MapView, Section, useToast } from '@tmlmobilidade/ui';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -30,8 +31,7 @@ export function PatternDetailSectionShape() {
 
 	const shapeExtensionCardValue = useMemo(() => {
 		if (!patternDetailContext.data.shape?.extension) return null;
-		if (patternDetailContext.data.shape?.extension > 1000) return `${(patternDetailContext.data.shape.extension / 1000).toFixed(3)} km`;
-		else return `${patternDetailContext.data.shape.extension} m`;
+		return formatDistanceMeters(patternDetailContext.data.shape.extension, { kmFractionDigits: 3 });
 	}, [patternDetailContext.data]);
 
 	const agencyData = useMemo(() => {

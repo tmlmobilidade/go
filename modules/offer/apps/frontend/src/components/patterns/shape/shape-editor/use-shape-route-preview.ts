@@ -12,10 +12,13 @@ import { useTranslation } from 'react-i18next';
 
 /* * */
 
+type RoutePreviewApplyMode = 'merge' | 'push';
+
 interface UseShapeRoutePreviewOptions {
 	draft: ShapeEditorDraft
 	editEnabled: boolean
 	onApply: (path: PatternsDetailPathItem[], shape: NonNullable<ShapeEditorDraft['shape']>) => void
+	onMergeApply?: (path: PatternsDetailPathItem[], shape: NonNullable<ShapeEditorDraft['shape']>) => void
 	patternId: string
 }
 
@@ -24,7 +27,7 @@ interface UseShapeRoutePreviewReturnType {
 	dispose: () => void
 	isLoading: boolean
 	preview: (path: PatternsDetailPathItem[], anchors: ShapeAnchor[]) => Promise<void>
-	recompute: (path: PatternsDetailPathItem[], anchors: ShapeAnchor[], forceFull?: boolean) => Promise<void>
+	recompute: (path: PatternsDetailPathItem[], anchors: ShapeAnchor[], forceFull?: boolean, applyMode?: RoutePreviewApplyMode) => Promise<void>
 	routeData: null | RoutePreviewResponse
 }
 
@@ -119,9 +122,13 @@ export function useShapeRoutePreview(options: UseShapeRoutePreviewOptions): UseS
 		return { points, response: composeRoutePreviewResponse(plan.legs) };
 	}, [t]);
 
-	const recompute = useCallback(async (path: PatternsDetailPathItem[], anchors: ShapeAnchor[], forceFull = false) => {
+	const recompute = useCallback(async (path: PatternsDetailPathItem[], anchors: ShapeAnchor[], forceFull = false, applyMode: RoutePreviewApplyMode = 'push') => {
 		if (!mounted.current || closed.current || !latest.current.editEnabled) return;
-		cancelPending();
+		calculation.current?.abort();
+		previewRequest.current?.abort();
+		calculation.current = null;
+		previewRequest.current = null;
+		revision.current++;
 		const controller = new AbortController();
 		calculation.current = controller;
 		const currentRevision = revision.current;
@@ -140,7 +147,11 @@ export function useShapeRoutePreview(options: UseShapeRoutePreviewOptions): UseS
 				geojson: response.geojson,
 				legs: response.legs,
 			});
-			latest.current.onApply(applyRouteToPath(populatedPath, response, points), shape);
+			const nextPath = applyRouteToPath(populatedPath, response, points);
+			const applyResult = applyMode === 'merge'
+				? (latest.current.onMergeApply ?? latest.current.onApply)
+				: latest.current.onApply;
+			applyResult(nextPath, shape);
 			setRouteData(response);
 		} catch (error) {
 			const reportError = !controller.signal.aborted && mounted.current && !closed.current && currentRevision === revision.current;

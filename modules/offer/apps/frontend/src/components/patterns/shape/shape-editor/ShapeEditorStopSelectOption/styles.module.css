@@ -1,0 +1,29 @@
+.option {
+	width: 100%;
+}
+
+.titleRow {
+	width: 100%;
+}
+
+.name {
+	flex: 1;
+	min-width: 0;
+}
+
+.mainId {
+	color: var(--color-system-text-100);
+	flex-shrink: 0;
+	font-family: var(--font-family-monospace);
+	font-weight: 600;
+}
+
+.id {
+	color: var(--color-system-text-300);
+	flex-shrink: 0;
+	font-family: var(--font-family-monospace);
+}
+
+.location {
+	color: var(--color-system-text-200);
+}

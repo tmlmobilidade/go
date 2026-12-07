@@ -4,6 +4,7 @@
 
 import { IconCirclePlus, IconX } from '@tabler/icons-react';
 import { PatternsDetailPathItem } from '@tmlmobilidade/go-offer-pckg-types';
+import { formatDistanceMeters } from '@tmlmobilidade/go-utils-offer';
 import { type Stop } from '@tmlmobilidade/go-types-infrastructure';
 import { IconButton, Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
@@ -26,7 +27,7 @@ function SegmentInfo({ afterPathItemId, beforePathItemId, distance }: { afterPat
 	return (
 		<>
 			<Text className={styles.info} data-loading={isLoading}>
-				{distance} m
+				{formatDistanceMeters(distance)}
 			</Text>
 
 			{anchorCount > 0 && (
