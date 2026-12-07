@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PlanStop } from '@tmlmobilidade/go-operation-pckg-types';
 import { fetchApiData, type SelectDataItem } from '@tmlmobilidade/ui';
 import useSWR from 'swr';
@@ -20,20 +20,27 @@ export function usePlanPostersStopsData(planIds: string[]): UsePlanPostersStopsD
 		planIds.length ? ['poster-stops', planIds] as const : null,
 		async ([, ids]) => {
 			const results = await Promise.all(ids.map(async (id) => {
-				const response = await fetchApiData<PlanStop[]>({ url: API_ROUTES.operation.PLANS_DETAIL_STOPS(id) });
+				const response = await fetchApiData<PlanStop[]>({ url: API_REGISTRY.operation.PLANS_DETAIL_STOPS(id) });
 				if (response.error || !response.data) throw new Error(response.error ?? 'Could not load plan stops.');
 				return response.data;
 			}));
 
-			const stops = new Map<string, SelectDataItem>();
+			const stops = new Map<string, { name: string, references: Set<string> }>();
 			for (const rows of results) {
 				for (const stop of rows) {
-					const option = stops.get(stop.stop_id) ?? { label: `[${stop.stop_id}] ${stop.stop_name}`, value: stop.stop_id };
-					option.keywords = [option.keywords, ...(stop.flag_stop_ids ?? [])].filter(Boolean).join(' ');
-					stops.set(stop.stop_id, option);
+					const references = (stop.flag_stop_ids ?? []).filter(Boolean);
+					if (!references.length) continue;
+
+					const entry = stops.get(stop.stop_id) ?? { name: stop.stop_name, references: new Set<string>() };
+					for (const reference of references) entry.references.add(reference);
+					stops.set(stop.stop_id, entry);
 				}
 			}
-			return Array.from(stops.values()).sort((a, b) => a.value.localeCompare(b.value));
+
+			return Array.from(stops, ([id, stop]) => ({
+				label: `${id} - ${stop.name}`,
+				value: id,
+			})).sort((a, b) => a.label.localeCompare(b.label));
 		},
 	);
 

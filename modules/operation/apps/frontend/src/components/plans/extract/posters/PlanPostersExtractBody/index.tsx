@@ -143,8 +143,7 @@ export function PlanPostersExtractBody() {
 								if (!query) return options.slice(0, limit);
 								return options.filter((option) => {
 									if (!('label' in option)) return false;
-									const flagIds = 'keywords' in option ? option.keywords : '';
-									return `${option.label} ${flagIds}`.toLowerCase().includes(query);
+									return `${option.label} ${option.value}`.toLowerCase().includes(query);
 								}).slice(0, limit);
 							}}
 							placeholder={context.flags.is_loading_stops
