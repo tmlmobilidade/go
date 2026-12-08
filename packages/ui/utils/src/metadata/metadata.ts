@@ -53,14 +53,29 @@ export function getPageMetadata(pageName: string = ''): Metadata {
 	// Return the final metadata object
 
 	return {
+		alternates: {
+			canonical: getModuleConfig('root', 'frontend_url'),
+		},
+		applicationName: 'GO',
 		description: 'Gestão Inteligente da Mobilidade',
 		icons: iconUrl,
 		metadataBase: getModuleConfig(process.env.NEXT_PUBLIC_MODULE_TAG, 'frontend_url'),
 		openGraph: {
-			images: [
-				openGraphImageUrl,
-			],
+			alternateLocale: ['en', 'es'],
+			description: 'O GO é uma plataforma aberta que permite as autoridades de transporte gerir as redes de forma mais ágil e disponibilizar ao público informação atualizada e em tempo real.',
+			images: [{
+				alt: 'GO • Gestão Inteligente da Mobilidade',
+				height: 900,
+				url: openGraphImageUrl,
+				width: 1200,
+			}],
+			locale: 'pt_PT',
+			siteName: 'GO',
+			title: 'GO • Gestão Inteligente da Mobilidade',
+			type: 'website',
+			url: getModuleConfig('root', 'frontend_url'),
 		},
+		publisher: 'ISO/TML',
 		title: composedTitle,
 	};
 };
