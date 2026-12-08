@@ -1,6 +1,5 @@
 {
 	"pages": [
-		"index",
 		"stops_id_matches_database",
 		"stops_lat_matches_database",
 		"stops_lon_matches_database",
