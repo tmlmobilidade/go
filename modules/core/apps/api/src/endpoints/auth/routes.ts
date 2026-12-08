@@ -1,7 +1,7 @@
 /* * */
 
-import { getModuleConfig } from '@tmlmobilidade/consts';
 import { FastifyService, sendErrorApiResponse } from '@tmlmobilidade/go-clients-fastify';
+import { getModuleConfig } from '@tmlmobilidade/go-consts-configs';
 
 import { changePasswordHandler } from './handlers/change-password.js';
 import { loginHandler } from './handlers/login.js';
@@ -21,10 +21,23 @@ server.register(
 		//
 
 		instance.addHook('onRequest', async (request, reply) => {
+			// Skip trusted origin check if request method is GET, HEAD, or OPTIONS
 			if (['GET', 'HEAD', 'OPTIONS'].includes(request.method)) return;
-			const trustedOrigin = new URL(getModuleConfig('core', 'frontend_url')!).origin;
+			// Retrieve the core module frontend URL
+			const coreFrontendUrl = getModuleConfig('core', 'frontend_url');
+			if (!coreFrontendUrl) {
+				return sendErrorApiResponse(reply, {
+					error: 'Core module frontend URL is not configured',
+					status_code: '500',
+				});
+			}
+			// Check if request origin matches the trusted origin
+			const trustedOrigin = new URL(coreFrontendUrl).origin;
 			if (request.headers.origin !== trustedOrigin) {
-				return sendErrorApiResponse(reply, { error: 'Untrusted request origin', status_code: '403' });
+				return sendErrorApiResponse(reply, {
+					error: 'Untrusted request origin',
+					status_code: '403',
+				});
 			}
 		});
 
