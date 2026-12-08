@@ -1,6 +1,6 @@
 /* * */
 
-import { type Environment } from '@tmlmobilidade/go-types-shared';
+import { type NormalizedEnvironment } from '@tmlmobilidade/go-consts-environment';
 
 import { ModuleConfigGroup } from './types.js';
 
@@ -18,7 +18,7 @@ const DEFAULT_STG_CONFIG: Omit<ModuleConfigGroup, 'api_url' | 'frontend_url'> = 
 	frontend_port: 3000,
 };
 
-export const MODULE_CONFIGS: Record<string, Record<Environment, ModuleConfigGroup>> = {
+export const MODULE_CONFIGS: Record<string, Record<NormalizedEnvironment, ModuleConfigGroup>> = {
 
 	core: {
 		dev: {
@@ -206,4 +206,4 @@ export const MODULE_CONFIGS: Record<string, Record<Environment, ModuleConfigGrou
 			...DEFAULT_STG_CONFIG,
 		},
 	},
-} as const satisfies Record<string, Record<Environment, ModuleConfigGroup>>;
+} as const satisfies Record<string, Record<NormalizedEnvironment, ModuleConfigGroup>>;

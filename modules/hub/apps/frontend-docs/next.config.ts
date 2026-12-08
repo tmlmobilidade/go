@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
 	env: {
 		NEXT_PUBLIC_BASE_PATH: '/hub/docs',
 		NEXT_PUBLIC_ENVIRONMENT: process.env.ENVIRONMENT,
+		NEXT_PUBLIC_MODULE_TAG: 'hub',
 	},
 	images: {
 		remotePatterns: [

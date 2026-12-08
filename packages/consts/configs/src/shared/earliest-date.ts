@@ -1,6 +1,7 @@
 /* * */
 
-import { getCurrentEnvironment, OperationalDateIntSchema } from '@tmlmobilidade/go-types-shared';
+import { getNormalizedEnvironment } from '@tmlmobilidade/go-consts-environment';
+import { OperationalDateIntSchema } from '@tmlmobilidade/go-types-shared';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 
 /**
@@ -15,7 +16,7 @@ export function getEarliestDate(): Dates {
 	// In production, return the fixed date of
 	// 1 January 2024, in the Europe/Lisbon timezone.
 
-	if (getCurrentEnvironment() === 'prd') {
+	if (getNormalizedEnvironment() === 'prd') {
 		return Dates
 			.fromOperationalDateInt(OperationalDateIntSchema.parse(20240101), 'Europe/Lisbon')
 			.set({ hour: 4, millisecond: 0, minute: 0, second: 0 });

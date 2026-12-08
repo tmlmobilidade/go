@@ -1,5 +1,6 @@
 /* * */
 
+import { ASSET_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type MetadataRoute } from 'next';
 
 /**
@@ -15,12 +16,12 @@ export function defaultManifest(): MetadataRoute.Manifest {
 		icons: [
 			{
 				sizes: '192x192',
-				src: 'shared/pwa/192x192.png',
+				src: `${process.env.NEXT_PUBLIC_BASE_PATH}/${ASSET_REGISTRY.shared.METADATA_PWA_192X192}`,
 				type: 'image/png',
 			},
 			{
 				sizes: '512x512',
-				src: 'shared/pwa/512x512.png',
+				src: `${process.env.NEXT_PUBLIC_BASE_PATH}/${ASSET_REGISTRY.shared.METADATA_PWA_512X512}`,
 				type: 'image/png',
 			},
 		],

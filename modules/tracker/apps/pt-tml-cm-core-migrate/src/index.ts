@@ -1,9 +1,9 @@
 /* * */
 
 import { getEarliestDate } from '@tmlmobilidade/go-consts-configs';
+import { getNormalizedEnvironment } from '@tmlmobilidade/go-consts-environment';
 import { rawDb } from '@tmlmobilidade/go-interfaces-rawdb';
 import { transformPcgiVehicleEventCore } from '@tmlmobilidade/go-tracker-pckg-shared';
-import { getCurrentEnvironment } from '@tmlmobilidade/go-types-shared';
 import { runOnInterval } from '@tmlmobilidade/go-utils-exec';
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 import { ObjectId } from 'mongodb';
@@ -28,7 +28,7 @@ async function main() {
 
 	const fetchCoordinatorTimer = new Timer();
 
-	const currentEnvironment = getCurrentEnvironment();
+	const currentEnvironment = getNormalizedEnvironment();
 	let coordinatorUrl: string;
 	if (currentEnvironment === 'dev') coordinatorUrl = `http://localhost:5050/core-vehicle-events`;
 	else coordinatorUrl = `http://${currentEnvironment}-tracker-pt-tml-cm-core-migrate-coordinator.${currentEnvironment}-tracker.svc.cluster.local/core-vehicle-events`;

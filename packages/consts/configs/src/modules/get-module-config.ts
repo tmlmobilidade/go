@@ -1,6 +1,6 @@
 /* * */
 
-import { type Environment, getCurrentEnvironment } from '@tmlmobilidade/go-types-shared';
+import { type EnvironmentValue, getEnvironmentValue, type NormalizedEnvironment } from '@tmlmobilidade/go-consts-environment';
 
 import { MODULE_CONFIGS } from './module-configs.js';
 import { ModuleConfigGroup } from './types.js';
@@ -12,13 +12,13 @@ import { ModuleConfigGroup } from './types.js';
  * @param environment The environment to get the property for. If not provided, it will use the ENVIRONMENT environment variable.
  * @returns The value of the specified property for the given module and environment.
  */
-export function getModuleConfig<Prop extends keyof ModuleConfigGroup>(module: keyof typeof MODULE_CONFIGS, property: Prop, environment?: Environment): ModuleConfigGroup[Prop] {
+export function getModuleConfig<Prop extends keyof ModuleConfigGroup>(module: keyof typeof MODULE_CONFIGS, property: Prop, environment?: EnvironmentValue | NormalizedEnvironment): ModuleConfigGroup[Prop] {
 	// Get the desired module object
 	const moduleObject = MODULE_CONFIGS[module];
 	if (!moduleObject) throw new Error(`[@core/lib] Module Config Object for "${module}" module not found. Available modules: ${Object.keys(MODULE_CONFIGS).join(', ')}`);
 	// Extract the current module environment either from the parameter
 	// or automatically from the set environment variable.
-	const currentEnvironment = environment || getCurrentEnvironment();
+	const currentEnvironment = environment || getEnvironmentValue();
 	// Get the config group for the current environment
 	const configGroupForEnvironment = moduleObject[currentEnvironment] || moduleObject['stg'];
 	// Get the property value from the config group
