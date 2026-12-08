@@ -1,0 +1,27 @@
+:root {
+	--theme-ocean-color-primary: light-dark(#005ADC, #2864B9);
+	--theme-ocean-color-secondary: light-dark(#0041A0, #1E4B96);
+	--theme-ocean-color-background: light-dark(#E6F0FF, #1E283C);
+	--theme-ocean-color-contrast: light-dark(#FFF, #CDE1FF);
+	--theme-ocean-color-shadow: light-dark(#000A5040, #00083D40);
+	--theme-ocean-chart-color-1: light-dark(#005ADC, #2864B9);
+	--theme-ocean-chart-color-2: light-dark(#1A6FE6, #3975C3);
+	--theme-ocean-chart-color-3: light-dark(#3384F0, #4A86CD);
+	--theme-ocean-chart-color-4: light-dark(#0041A0, #1E4B96);
+	--theme-ocean-chart-color-5: light-dark(#002B6B, #143373);
+}
+
+/* * */
+
+:root[data-theme="ocean"] {
+	--color-primary: var(--theme-ocean-color-primary);
+	--color-secondary: var(--theme-ocean-color-secondary);
+	--color-background: var(--theme-ocean-color-background);
+	--color-contrast: var(--theme-ocean-color-contrast);
+	--color-shadow: var(--theme-ocean-color-shadow);
+	--chart-color-1: var(--theme-ocean-chart-color-1);
+	--chart-color-2: var(--theme-ocean-chart-color-2);
+	--chart-color-3: var(--theme-ocean-chart-color-3);
+	--chart-color-4: var(--theme-ocean-chart-color-4);
+	--chart-color-5: var(--theme-ocean-chart-color-5);
+}

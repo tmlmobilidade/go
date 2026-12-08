@@ -1,0 +1,36 @@
+---
+title: "trips_shape_id_max_two_per_route"
+description: "Verifica se cada linha usa no máximo dois valores distintos de `shape_id`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `trips_shape_id_max_two_per_route` |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `route_id`, `shape_id` |
+| Tipo de dado | Identificadores |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+## Como funciona
+
+Agrupa as viagens por `route_id`, ignora valores vazios de rota ou de `shape_id` e conta os traçados distintos. Mais de dois traçados numa linha gera um finding com as linhas que contêm esses valores. Se `trips.txt` não estiver disponível, a regra não gera findings. Com severidade `ignore`, a regra é ignorada.
+
+## Como se relacionam
+
+Compara `shape_id` entre as viagens associadas ao mesmo `route_id`. A regra não exige que um `shape_id` exista em `shapes.txt`; essa referência é verificada pela regra de chave estrangeira.
+
+## Exemplos
+
+| `route_id` | Valores não vazios de `shape_id` | Resultado |
+|---|---|---|
+| `R1` | `S1`, `S2` | Passa. |
+| `R1` | `S1`, `S2`, `S3` | Reporta as linhas da rota. |
+| vazio | Qualquer | A linha é ignorada. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Mais de dois traçados | Reveja os `shape_id` das viagens da linha reportada e mantenha no máximo dois valores distintos. |

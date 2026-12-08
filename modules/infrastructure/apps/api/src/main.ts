@@ -1,6 +1,6 @@
 /* * */
 
-import { getModuleConfig } from '@tmlmobilidade/consts';
+import { getModuleConfig } from '@tmlmobilidade/go-consts-configs';
 import { FastifyService } from '@tmlmobilidade/go-clients-fastify';
 
 /* * */

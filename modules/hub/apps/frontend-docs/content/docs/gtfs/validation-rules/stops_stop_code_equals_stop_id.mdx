@@ -1,0 +1,34 @@
+---
+title: "stops_stop_code_equals_stop_id"
+description: "Verifica se `stop_code` e `stop_id` coincidem quando ambos estão preenchidos."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stops_stop_code_equals_stop_id` |
+| Ficheiro(s) | `stops.txt` |
+| Campo(s) | `stop_code`, `stop_id` |
+| Tipo de dado | Identificadores (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `stops.txt`](/reference/gtfs/schedule/stops).
+
+## Como funciona
+
+A regra compara `stop_code` e `stop_id` na mesma linha de `stops.txt`, preservando maiúsculas, espaços e zeros iniciais. Reporta a linha se os dois valores preenchidos forem diferentes. Se um dos valores estiver ausente ou em branco, a comparação é ignorada.
+
+## Exemplos
+
+| Valores comparados | Resultado |
+| --- | --- |
+| `001`, `001` | Passa. |
+| `001`, `1` | Reporta a linha. |
+| Em branco, `1` | A comparação é ignorada. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Código diferente do identificador | Ajuste `stop_code` para coincidir com `stop_id`. |

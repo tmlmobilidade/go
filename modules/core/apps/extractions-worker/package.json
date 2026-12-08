@@ -18,10 +18,14 @@
 		"start": "node dist/index.js"
 	},
 	"dependencies": {
+		"@tmlmobilidade/go-consts-environment": "*",
 		"@tmlmobilidade/go-core-pckg-types": "*",
 		"@tmlmobilidade/go-core-pckg-utils": "*",
+		"@tmlmobilidade/go-extractions-dates-annotations": "*",
 		"@tmlmobilidade/go-extractions-infrastructure-stops": "*",
 		"@tmlmobilidade/go-extractions-offer-gtfs": "*",
+		"@tmlmobilidade/go-extractions-operation-alerts": "*",
+		"@tmlmobilidade/go-extractions-operation-posters": "*",
 		"@tmlmobilidade/go-extractions-operation-rides": "*",
 		"@tmlmobilidade/go-interfaces-godb": "*",
 		"@tmlmobilidade/go-providers-storage": "*",
@@ -34,7 +38,7 @@
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
-		"@types/node": "26.6.5",
+		"@types/node": "26.6.11",
 		"resolve-tspaths": "0.8.23",
 		"tsx": "4.23.15",
 		"typescript": "6.0.3"

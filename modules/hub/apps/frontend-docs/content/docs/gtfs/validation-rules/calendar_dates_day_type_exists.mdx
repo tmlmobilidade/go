@@ -1,0 +1,37 @@
+---
+title: "calendar_dates_day_type_exists"
+description: "Verifica quando a coluna `day_type` é exigida em `calendar_dates.txt`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `calendar_dates_day_type_exists` |
+| Ficheiro(s) | `calendar_dates.txt` |
+| Campo(s) | `day_type` |
+| Tipo de dado | Enumeração |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `calendar_dates.txt`](/reference/gtfs/schedule/calendar-dates).
+
+## Como funciona
+
+A coluna tem de existir e estar preenchida em todas as linhas aplicáveis com severidade `error`, `warning` ou `info`. Valores vazios ou só com espaços contam como não preenchidos. Com `forbidden`, a regra aceita a ausência da coluna e assinala cada linha em que `day_type` esteja preenchido. Com `calendar_dates.txt` ausente, a verificação é ignorada.
+
+## Exemplos
+
+| Configuração | Estado de `day_type` | Resultado |
+| --- | --- | --- |
+| `warning` | Coluna presente e preenchida | Passa. |
+| `warning` | Coluna ausente | Reporta a coluna em falta. |
+| `warning` | Valor vazio ou só com espaços | Reporta a linha. |
+| `forbidden` | Valor preenchido | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Coluna em falta | Acrescente `day_type` ao cabeçalho de `calendar_dates.txt`. |
+| Valor em branco | Preencha `day_type` nas linhas reportadas. |
+| Valor proibido | Deixe `day_type` em branco nas linhas reportadas. |

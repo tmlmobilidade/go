@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type HubV1ApiPattern } from '@tmlmobilidade/go-types-hub';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -23,7 +23,7 @@ export function useVehiclePatternData(patternId: null | string | undefined): Use
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading } = useSWR<ApiResponse<HubV1ApiPattern[]>>(patternId ? API_ROUTES.hub.NETWORK_PATTERNS(patternId) : null, {
+	const { data, error, isLoading } = useSWR<ApiResponse<HubV1ApiPattern[]>>(patternId ? API_REGISTRY.hub.NETWORK_PATTERNS('0XJC9', patternId) : null, {
 		fetcher: async url => await fetchApiData<HubV1ApiPattern[]>({ options: { credentials: 'omit' }, url }),
 	});
 

@@ -22,9 +22,8 @@
 		"csv-parse": "7.0.3"
 	},
 	"devDependencies": {
-		"@tmlmobilidade/eslint": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
-		"@types/node": "26.6.5",
+		"@types/node": "26.6.11",
 		"tsx": "4.23.15",
 		"typescript": "6.0.3"
 	}

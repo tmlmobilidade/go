@@ -28,6 +28,11 @@
 						"label": "Nome do Operador",
 						"placeholder": "Alsa Todi"
 					},
+					"organizations": {
+						"empty": "Não pertence a nenhuma organização",
+						"label": "Organizações",
+						"loading": "A carregar organizações..."
+					},
 					"phone": {
 						"label": "Contacto Telefónico",
 						"placeholder": "912345678"
@@ -137,59 +142,22 @@
 				},
 				"title": "Planos"
 			},
-			"SectionValidationRules": {
-				"description": "Ficheiro de regras de validação do GTFS",
-				"fields": {
-					"Rules": {
-						"label": "Regras"
-					},
-					"Severity": {
-						"label": "Severidade"
-					},
-					"file": {
-						"button": "Carregar regras",
-						"label": "Inserir regras de validação do GTFS"
-					},
-					"file_content": {
-						"button": "Transferir regras",
-						"label": "Download regras de validação do GTFS",
-						"no_content": "Nenhuma regra de validação definida"
-					}
-				},
-				"title": {
-					"GTFS_validation_rules": {
-						"title": "Regras de validação do GTFS"
-					}
-				},
-
-				"toasts": {
-					"error": {
-						"message": "Não foi possível ler o ficheiro JSON. Verifique o conteúdo.",
-						"title": "Erro ao processar ficheiro."
-					},
-					"file_type": {
-						"message": "O ficheiro submetido excede o limite permitido.",
-						"title": "Tipo de ficheiro inválido."
-					},
-					"max_size": {
-						"message": "O ficheiro submetido excede o limite permitido.",
-						"title": "Ficheiro demasiado grande."
-					},
-					"read_only": {
-						"message": "O documento está em modo de visualização.",
-						"title": "Não é possível atualizar as regras de validação."
-					},
-					"success": {
-						"message": "O ficheiro submetido foi aceite. Guarde as alterações para ativar.",
-						"title": "Regras carregadas."
-					}
-				}
+			"ValidationRules": {
+				"description": "Configure a severidade e os parâmetros de cada regra.",
+				"invalid": "Não é possível guardar as regras:",
+				"invalidSeverities": "Severidades inválidas nas regras indicadas.",
+				"title": "Regras de validação do GTFS"
 			},
 			"header": {
 				"save": "Guardar"
-			}
+			},
+			"validationError": "Não é possível guardar o operador."
 		},
 		"list": {
+			"FiltersBar": {
+				"label": "Filtrar por",
+				"organizations": "Organizações"
+			},
 			"Header": {
 				"title": "Operadores"
 			},
@@ -198,7 +166,9 @@
 					"code": "Código",
 					"id": "#ID",
 					"name": "Nome",
-					"pta_name": "Nome da Autoridade"
+					"organizations": "Organizações",
+					"pta_name": "Nome da Autoridade",
+					"short_name": "Nome curto"
 				}
 			}
 		}
@@ -229,6 +199,106 @@
 			}
 		}
 	},
+	"dev": {
+		"actions": {
+			"addChange": {
+				"bug_fix": "Adicionar correção",
+				"improvement": "Adicionar melhoria",
+				"new_feature": "Adicionar novidade"
+			},
+			"cancel": "Cancelar",
+			"delete": "Eliminar",
+			"down": "Mover para baixo",
+			"preview": "Pré-visualizar",
+			"remove": "Remover alteração",
+			"up": "Mover para cima"
+		},
+		"banners": {
+			"archive": "Arquivar",
+			"create": "Novo aviso",
+			"detail": {
+				"BannersDetailHeader": {
+					"deleteConfirmationMessage": "Este aviso será eliminado permanentemente. Esta ação é irreversível.",
+					"deleteConfirmationTitle": "Eliminar aviso"
+				}
+			},
+			"publish": "Ativar",
+			"select": "Selecione um aviso",
+			"title": "Avisos operacionais",
+			"unpublish": "Desativar"
+		},
+		"changelog": {
+			"archive": "Arquivar",
+			"create": "Nova publicação",
+			"detail": {
+				"ChangelogDetailHeader": {
+					"deleteConfirmationMessage": "Estas notas de versão serão eliminadas permanentemente. Esta ação é irreversível.",
+					"deleteConfirmationTitle": "Eliminar notas de versão"
+				}
+			},
+			"publish": "Publicar",
+			"select": "Selecione uma publicação",
+			"title": "Notas de versão",
+			"unpublish": "Retirar publicação"
+		},
+		"confirm": {
+			"archive": "Este conteúdo será arquivado e deixará de estar disponível para os utilizadores.",
+			"publish": "O conteúdo guardado ficará disponível para os utilizadores de acordo com o respetivo âmbito e agendamento.",
+			"unpublish": "Este conteúdo deixará de estar disponível para os utilizadores."
+		},
+		"fields": {
+			"activity": "Atividade",
+			"changes": "Alterações",
+			"description": "Descrição",
+			"dismissible": "Permitir que os utilizadores ocultem este aviso",
+			"ends_at": "Fim",
+			"id": "#ID",
+			"kind": "Tipo de aviso",
+			"link_label": "Texto da ligação",
+			"link_url": "URL da ligação",
+			"message": "Mensagem",
+			"modules": "Módulos",
+			"publication": "Publicação",
+			"schedule": "Agendamento",
+			"scope": "Âmbito",
+			"severity": "Gravidade",
+			"starts_at": "Início",
+			"status": "Estado",
+			"summary": "Resumo",
+			"title": "Título"
+		},
+		"hints": {
+			"emptyChanges": "Adicione pelo menos uma alteração antes de publicar.",
+			"incomplete": "Preencha os campos obrigatórios antes de publicar."
+		},
+		"kinds": {
+			"announcement": "Comunicado",
+			"incident": "Incidente",
+			"maintenance": "Manutenção"
+		},
+		"noAccess": "Não tem acesso a esta área.",
+		"scope": {
+			"modules": "Módulos específicos",
+			"platform": "Toda a plataforma"
+		},
+		"sections": {
+			"content": "Conteúdo"
+		},
+		"severities": {
+			"critical": "Crítico",
+			"info": "Informação",
+			"warning": "Aviso"
+		},
+		"statuses": {
+			"active": "Ativo",
+			"archived": "Arquivado",
+			"draft": "Rascunho",
+			"expired": "Expirado",
+			"published": "Publicado",
+			"scheduled": "Agendado"
+		},
+		"untitled": "Rascunho sem título"
+	},
 	"home": {
 		"Wiki": {
 			"list": {
@@ -256,9 +326,16 @@
 			},
 			"SectionBasicInfo": {
 				"fields": {
+					"agency_ids": {
+						"label": "Operadores",
+						"placeholder": "Selecione os operadores da organização"
+					},
 					"long_name": {
 						"label": "Nome da organização",
 						"placeholder": "Carris Metropolitana"
+					},
+					"open_data_enabled": {
+						"label": "Publicar GTFS da organização"
 					},
 					"short_name": {
 						"label": "Sigla",
@@ -328,6 +405,10 @@
 			"SectionBasicInfo": {
 				"description": "Detalhes como nome, sigla, logótipo, links da página inicial.",
 				"fields": {
+					"agency_ids": {
+						"label": "Operadores",
+						"placeholder": "Selecione os operadores da organização"
+					},
 					"logo_dark": {
 						"label": "Logótipo em Modo Escuro"
 					},
@@ -344,6 +425,15 @@
 					}
 				},
 				"title": "Informações gerais"
+			},
+			"SectionOpenData": {
+				"description": "Publicar o GTFS combinado dos operadores da organização.",
+				"fields": {
+					"enabled": {
+						"label": "Publicar GTFS da organização"
+					}
+				},
+				"title": "Dados abertos"
 			}
 		},
 		"list": {
@@ -355,6 +445,9 @@
 			},
 			"table": {
 				"columns": {
+					"gtfs_published": {
+						"label": "GTFS"
+					},
 					"id": {
 						"label": "#ID"
 					},
@@ -370,7 +463,6 @@
 			"all": "Todas as agências",
 			"description": "Operadores ao qual o utilizador tem acesso para esta acção.",
 			"label": "Operadores"
-
 		},
 		"AlertReferenceTypePermissionMultiselect": {
 			"alertReferenceTypeOptionsWithAllowAll": {
@@ -745,6 +837,20 @@
 			}
 		},
 		"detail": {
+			"Analytics": {
+				"description": "Opções de recolha de dados de utilização da plataforma para este utilizador.",
+				"fields": {
+					"session_replay_enabled": {
+						"description": "Grava as sessões deste utilizador na plataforma para análise de utilização.",
+						"label": "Gravação de sessões"
+					}
+				},
+				"notifications": {
+					"session_replay_disabled": "Gravação de sessões desativada",
+					"session_replay_enabled": "Gravação de sessões ativada"
+				},
+				"title": "Permissões de analíticas"
+			},
 			"BasicInfo": {
 				"description": "Informação básica do utilizador",
 				"fields": {

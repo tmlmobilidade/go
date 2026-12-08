@@ -1,0 +1,34 @@
+---
+title: "agency_lang_valid"
+description: "Em `agency.txt`, a regra verifica se o valor é uma etiqueta de idioma BCP 47 sem sublinhados."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `agency_lang_valid` |
+| Ficheiro(s) | `agency.txt` |
+| Campo(s) | `agency_lang` |
+| Tipo de dado | Código de idioma (BCP 47) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `agency.txt`](/reference/gtfs/schedule/agency).
+
+## Como funciona
+
+Para cada valor preenchido de `agency_lang`, verifica se o valor é uma etiqueta de idioma BCP 47 sem sublinhados. A regra retira os espaços exteriores antes de verificar. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha.
+
+## Exemplos
+
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `pt-PT` | — | Passa. |
+| `pt_PT` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `agency_lang`, use um valor no formato aceite, como `pt-PT`. |

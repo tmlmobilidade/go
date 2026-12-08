@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Zone } from '@tmlmobilidade/go-types-offer';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -26,7 +26,7 @@ export function useZonesData(): UseZonesDataReturnType {
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Zone[]>>(API_ROUTES.offer.ZONES_LIST, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Zone[]>>(API_REGISTRY.offer.ZONES_LIST, {
 		fetcher: async (url: string) => await fetchApiData<Zone[]>({ url }),
 	});
 

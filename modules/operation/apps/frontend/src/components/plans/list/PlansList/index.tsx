@@ -4,7 +4,7 @@ import { PlansListFiltersBar } from '@/components/plans/list/filters/PlansListFi
 import { PlansListHeader } from '@/components/plans/list/PlansListHeader';
 import { PlansListCellFeedDates } from '@/components/plans/list/table/PlansListCellFeedDates';
 import { usePlansAgenciesData } from '@/components/plans/shared/use-plans-agencies-data';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PlansListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { AgencyTag, DataTable, type DataTableColumn, ErrorDisplay, IdTag, Pane, ProcessingStatusDisplay } from '@tmlmobilidade/ui';
@@ -76,20 +76,6 @@ export function PlansList() {
 			width: 135,
 		},
 		{
-			accessor: 'apps.hub_publish_gtfs_cm',
-			render: item => (
-				<ProcessingStatusDisplay
-					value={item.apps?.hub_publish_gtfs_cm?.status}
-					tooltip={item.apps?.hub_publish_gtfs_cm?.timestamp && Dates
-						.fromUnixMilliseconds(item.apps?.hub_publish_gtfs_cm?.timestamp)
-						.setZone('Europe/Lisbon', 'offset_only')
-						.toFormat('\'Atualizado a\' yyyy-LL-dd \'às\' HH:mm')}
-				/>
-			),
-			title: 'GTFS CM',
-			width: 135,
-		},
-		{
 			accessor: 'apps.hub_publish_gtfs',
 			render: item => (
 				<ProcessingStatusDisplay
@@ -100,7 +86,7 @@ export function PlansList() {
 						.toFormat('\'Atualizado a\' yyyy-LL-dd \'às\' HH:mm')}
 				/>
 			),
-			title: 'GTFS AML',
+			title: 'GTFS',
 			width: 135,
 		},
 		{
@@ -123,7 +109,7 @@ export function PlansList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: PlansListItem) => {
-		router.push(keepUrlParams(PAGE_ROUTES.operation.PLANS_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.operation.PLANS_DETAIL(item._id)));
 	};
 
 	//

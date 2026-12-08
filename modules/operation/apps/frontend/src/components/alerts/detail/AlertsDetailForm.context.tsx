@@ -1,9 +1,9 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Alert, type UpdateAlertDto, UpdateAlertSchema } from '@tmlmobilidade/go-types-operation';
 import { hasPermissionResource } from '@tmlmobilidade/go-types-permissions';
-import { fetchApiMultipart, type StandardFormContextValue, useMeData, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
+import { fetchApiMultipart, type StandardFormContextValue, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
 import { fetchApiData, useHandleAction } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
@@ -46,7 +46,7 @@ export function AlertsDetailFormContextProvider({ children }: PropsWithChildren)
 
 	const { alertId } = useAlertsDetailAlertId();
 
-	const { data: meData } = useMeData();
+	const { data: mePermissions } = useMePermissions();
 
 	const { mutate: alertsListMutate } = useAlertsListData();
 
@@ -67,7 +67,7 @@ export function AlertsDetailFormContextProvider({ children }: PropsWithChildren)
 	// C. Handle actions
 
 	const { action: handleUpdate, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Alert>({ body: form.getValues(), method: 'PUT', url: API_ROUTES.operation.ALERTS_DETAIL_UPDATE(alertId) }),
+		fetchFn: async () => await fetchApiData<Alert>({ body: form.getValues(), method: 'PUT', url: API_REGISTRY.operation.ALERTS_DETAIL_UPDATE(alertId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			alertsDetailMutate(response);
@@ -76,22 +76,22 @@ export function AlertsDetailFormContextProvider({ children }: PropsWithChildren)
 	});
 
 	const { action: handleDuplicate, isLoading: isDuplicating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Alert>({ body: form.getValues(), method: 'POST', url: API_ROUTES.operation.ALERTS_DETAIL_DUPLICATE(alertId) }),
+		fetchFn: async () => await fetchApiData<Alert>({ body: form.getValues(), method: 'POST', url: API_REGISTRY.operation.ALERTS_DETAIL_DUPLICATE(alertId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			unblock();
 			alertsDetailMutate(response);
 			alertsListMutate();
-			router.push(PAGE_ROUTES.operation.ALERTS_DETAIL(response.data._id));
+			router.push(PAGE_REGISTRY.operation.ALERTS_DETAIL(response.data._id));
 		},
 	});
 
 	const { action: handleDelete, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Alert>({ body: form.getValues(), method: 'DELETE', url: API_ROUTES.operation.ALERTS_DETAIL_DELETE(alertId) }),
+		fetchFn: async () => await fetchApiData<Alert>({ body: form.getValues(), method: 'DELETE', url: API_REGISTRY.operation.ALERTS_DETAIL_DELETE(alertId) }),
 		onSuccess: () => {
 			unblock();
 			alertsListMutate();
-			router.push(PAGE_ROUTES.operation.ALERTS_LIST);
+			router.push(PAGE_REGISTRY.operation.ALERTS_LIST);
 		},
 	});
 
@@ -99,7 +99,7 @@ export function AlertsDetailFormContextProvider({ children }: PropsWithChildren)
 		fetchFn: async (imageFile: File) => {
 			const formData = new FormData();
 			formData.append('file', imageFile);
-			return await fetchApiMultipart<Alert>(API_ROUTES.operation.ALERTS_DETAIL_UPDATE_IMAGE(alertId), formData);
+			return await fetchApiMultipart<Alert>(API_REGISTRY.operation.ALERTS_DETAIL_UPDATE_IMAGE(alertId), formData);
 		},
 		onSuccess: () => {
 			alertImageMutate();
@@ -107,7 +107,7 @@ export function AlertsDetailFormContextProvider({ children }: PropsWithChildren)
 	});
 
 	const { action: handleDeleteImage, isLoading: isDeletingImage } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Alert>({ method: 'DELETE', url: API_ROUTES.operation.ALERTS_DETAIL_DELETE_IMAGE(alertId) }),
+		fetchFn: async () => await fetchApiData<Alert>({ method: 'DELETE', url: API_REGISTRY.operation.ALERTS_DETAIL_DELETE_IMAGE(alertId) }),
 		onSuccess: () => {
 			alertImageMutate();
 		},
@@ -117,46 +117,46 @@ export function AlertsDetailFormContextProvider({ children }: PropsWithChildren)
 	// D. Setup flags
 
 	const hasUpdatePermission = useMemo(() => {
-		const hasPermissionAgencyId = hasPermissionResource(meData?.permissions, {
+		const hasPermissionAgencyId = hasPermissionResource(mePermissions, {
 			requiredPermission: { action: 'update', scope: 'alerts' },
 			requiredValue: alertData?.agency_id,
 			resourceKey: 'agency_ids',
 		});
-		const hasPermissionReferenceType = hasPermissionResource(meData?.permissions, {
+		const hasPermissionReferenceType = hasPermissionResource(mePermissions, {
 			requiredPermission: { action: 'update', scope: 'alerts' },
 			requiredValue: alertData?.reference_type,
 			resourceKey: 'reference_types',
 		});
 		return hasPermissionAgencyId && hasPermissionReferenceType;
-	}, [alertData?.agency_id, alertData?.reference_type, meData?.permissions]);
+	}, [alertData?.agency_id, alertData?.reference_type, mePermissions]);
 
 	const hasDuplicatePermission = useMemo(() => {
-		const hasPermissionAgencyId = hasPermissionResource(meData?.permissions, {
+		const hasPermissionAgencyId = hasPermissionResource(mePermissions, {
 			requiredPermission: { action: 'create', scope: 'alerts' },
 			requiredValue: alertData?.agency_id,
 			resourceKey: 'agency_ids',
 		});
-		const hasPermissionReferenceType = hasPermissionResource(meData?.permissions, {
+		const hasPermissionReferenceType = hasPermissionResource(mePermissions, {
 			requiredPermission: { action: 'create', scope: 'alerts' },
 			requiredValue: alertData?.reference_type,
 			resourceKey: 'reference_types',
 		});
 		return hasPermissionAgencyId && hasPermissionReferenceType;
-	}, [alertData?.agency_id, alertData?.reference_type, meData?.permissions]);
+	}, [alertData?.agency_id, alertData?.reference_type, mePermissions]);
 
 	const hasDeletePermission = useMemo(() => {
-		const hasPermissionAgencyId = hasPermissionResource(meData?.permissions, {
+		const hasPermissionAgencyId = hasPermissionResource(mePermissions, {
 			requiredPermission: { action: 'delete', scope: 'alerts' },
 			requiredValue: alertData?.agency_id,
 			resourceKey: 'agency_ids',
 		});
-		const hasPermissionReferenceType = hasPermissionResource(meData?.permissions, {
+		const hasPermissionReferenceType = hasPermissionResource(mePermissions, {
 			requiredPermission: { action: 'delete', scope: 'alerts' },
 			requiredValue: alertData?.reference_type,
 			resourceKey: 'reference_types',
 		});
 		return hasPermissionAgencyId && hasPermissionReferenceType;
-	}, [alertData?.agency_id, alertData?.reference_type, meData?.permissions]);
+	}, [alertData?.agency_id, alertData?.reference_type, mePermissions]);
 
 	const { deleteEnabled, duplicateEnabled, editEnabled, updateEnabled } = useStandardFormCapabilities({
 		delete: {

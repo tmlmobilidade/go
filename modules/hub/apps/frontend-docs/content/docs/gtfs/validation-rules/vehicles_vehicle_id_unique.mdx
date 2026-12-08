@@ -1,0 +1,34 @@
+---
+title: "vehicles_vehicle_id_unique"
+description: "Assinala valores repetidos de `vehicle_id` em `vehicles.txt`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `vehicles_vehicle_id_unique` |
+| Ficheiro(s) | `vehicles.txt` |
+| Campo(s) | `vehicle_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `vehicles.txt`](/reference/gtfs/schedule/vehicles).
+
+## Como funciona
+
+A regra agrupa os registos de `vehicles.txt` pelo valor exato de `vehicle_id`, incluindo maiúsculas, espaços e zeros iniciais. Ignora células vazias ou só com espaços e a ausência do ficheiro ou da coluna. Cada valor repetido origina um problema com todas as linhas em que aparece.
+
+## Exemplos
+
+| Valores no ficheiro | Resultado |
+| --- | --- |
+| `A1`, `A2` | Passa. |
+| `A1`, `A1` | Reporta ambas as linhas. |
+| `A1`, `a1` | Passa, porque os valores são distintos. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Valor repetido | Use valores distintos de `vehicle_id` ou corrija os registos duplicados. |

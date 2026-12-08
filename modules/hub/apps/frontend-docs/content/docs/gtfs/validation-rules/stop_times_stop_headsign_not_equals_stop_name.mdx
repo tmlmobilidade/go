@@ -1,0 +1,38 @@
+---
+title: "stop_times_stop_headsign_not_equals_stop_name"
+description: "Assinala um `stop_headsign` que coincide com o nome da paragem desse horário."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stop_times_stop_headsign_not_equals_stop_name` |
+| Ficheiro(s) | `stop_times.txt`, `stops.txt` |
+| Campo(s) | `stop_id`, `stop_headsign`, `stop_name` |
+| Tipo de dado | Identificador e texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `stop_times.txt`](/reference/gtfs/schedule/stop-times).
+
+## Como funciona
+
+A regra compara `stop_headsign` com o `stop_name` da paragem referenciada e reporta a linha de `stop_times.txt` se os textos preenchidos forem idênticos. Preserva maiúsculas e espaços. Ignora valores em branco e referências a paragens desconhecidas ou ambíguas.
+
+## Como se relacionam
+
+O `stop_id` em `stop_times.txt` tem de identificar um único registo em `stops.txt` para a comparação ser feita.
+
+## Exemplos
+
+| Valores comparados | Resultado |
+| --- | --- |
+| `Estação`, `Jardim` | Passa. |
+| `Jardim`, `Jardim` | Reporta a linha de horário. |
+| Nome de paragem indisponível | A comparação é ignorada. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Destino igual ao nome da paragem | Use em `stop_headsign` o texto que identifica o destino apresentado aos passageiros nesse ponto. |
