@@ -3,13 +3,15 @@
 import { useStopsDetailFormContext } from '@/components/stops/detail/StopsDetailForm.context';
 import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-data';
 import { useStopsDetailStopId } from '@/components/stops/detail/use-stops-detail-stop-id';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { locationSlotOsmIds } from '@tmlmobilidade/go-types-locations';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { type LifecycleStatus } from '@tmlmobilidade/go-types-shared';
 import { CloseButton, DeleteButton, HasPermission, IdTag, keepUrlParams, LifecycleStatusDisplay, LockButton, Spacer, Tag, Text, Toolbar, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
+
+import { StopsDetailPatternsMenu } from '../StopsDetailPatternsMenu';
 
 /* * */
 
@@ -37,7 +39,7 @@ export function StopsDetailHeader() {
 	};
 
 	const handleClose = () => {
-		router.push(keepUrlParams(PAGE_ROUTES.infrastructure.STOPS_LIST));
+		router.push(keepUrlParams(PAGE_REGISTRY.infrastructure.STOPS_LIST));
 	};
 
 	//
@@ -60,6 +62,8 @@ export function StopsDetailHeader() {
 			<Text size="base" weight="semibold">{nameValue}</Text>
 
 			<Spacer />
+
+			<StopsDetailPatternsMenu />
 
 			<HasPermission
 				action={PermissionCatalog.all.stops.actions.update}

@@ -1,0 +1,36 @@
+---
+title: "stop_times_departure_time_valid"
+description: "Em `stop_times.txt`, a regra verifica se a hora do dia de serviço tem uma ou mais casas para a hora e dois algarismos para minutos e segundos, cada um entre `00` e `59`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stop_times_departure_time_valid` |
+| Ficheiro(s) | `stop_times.txt` |
+| Campo(s) | `departure_time` |
+| Tipo de dado | Hora (`H:MM:SS`) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `stop_times.txt`](/reference/gtfs/schedule/stop-times).
+
+## Como funciona
+
+Para cada valor preenchido de `departure_time`, verifica se a hora do dia de serviço tem uma ou mais casas para a hora e dois algarismos para minutos e segundos, cada um entre `00` e `59`. A regra retira os espaços exteriores antes de verificar. São aceites horas a partir de `24` para serviços após a meia-noite. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
+
+## Exemplos
+
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `25:05:00` | — | Passa. |
+| `08:60:00` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `25:05:00` | `forbidden` | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `departure_time`, use um valor no formato aceite, como `25:05:00`. |
+| Valor proibido | Deixe `departure_time` em branco na linha reportada. |

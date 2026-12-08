@@ -1,0 +1,53 @@
+{
+	"name": "@tmlmobilidade/go-hub-frontend-docs",
+	"version": "1.0.0",
+	"author": {
+		"email": "iso@tmlmobilidade.pt",
+		"name": "TML-ISO"
+	},
+	"license": "AGPL-3.0-or-later",
+	"private": true,
+	"scripts": {
+		"build": "next build",
+		"dev": "next dev -p 51100",
+		"edit": "npm run link-assets && npx --yes @fumadocs-editor/studio",
+		"link-assets": "bash ./scripts/link-studio-assets.sh",
+		"lint": "eslint ./src && tsc --noEmit",
+		"lint:fix": "eslint --fix ./src",
+		"types:check": "next typegen && tsc --noEmit"
+	},
+	"browserslist": [
+		"chrome >= 123",
+		"edge >= 123",
+		"firefox >= 120",
+		"safari >= 17.5"
+	],
+	"dependencies": {
+		"@fumadocs-editor/studio": "latest",
+		"@tabler/icons-react": "3.55.0",
+		"@tmlmobilidade/consts": "*",
+		"@tmlmobilidade/go-consts-registries": "*",
+		"@tmlmobilidade/go-ui-styles": "*",
+		"@tmlmobilidade/go-ui-utils": "*",
+		"fumadocs-core": "16.19.11",
+		"fumadocs-mdx": "15.6.6",
+		"fumadocs-ui": "16.19.11",
+		"katex": "0.19.1",
+		"next": "16.5.0",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"rehype-katex": "7.0.1",
+		"remark-math": "6.0.0"
+	},
+	"devDependencies": {
+		"@tailwindcss/postcss": "4.3.5",
+		"@tmlmobilidade/go-utils-tsconfig": "*",
+		"@types/mdx": "2.0.14",
+		"@types/node": "26.6.11",
+		"@types/react": "19.3.3",
+		"@types/react-dom": "19.3.0",
+		"postcss": "8.5.34",
+		"tailwindcss": "4.3.5",
+		"typescript": "6.0.3"
+	}
+}

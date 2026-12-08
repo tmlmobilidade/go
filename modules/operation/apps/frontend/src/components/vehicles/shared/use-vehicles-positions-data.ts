@@ -1,10 +1,10 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { getBaseGeoJsonFeatureCollection, transformVehicleDataIntoGeoJsonFeature } from '@tmlmobilidade/geo';
 import { type HubV1ApiVehiclePosition } from '@tmlmobilidade/go-types-hub';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
-import { fetchApiData } from '@tmlmobilidade/ui';
+import { fetchApiData, useMeUser } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import useSWR from 'swr';
 
@@ -26,15 +26,20 @@ export function useVehiclesPositionsData(): UseVehiclesPositionsDataReturnType {
 	//
 
 	//
-	// A. Fetch data
+	// A. Setup variables
 
-	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<HubV1ApiVehiclePosition[]>>(API_ROUTES.hub.VEHICLES_POSITIONS, {
+	const { data: meData } = useMeUser();
+
+	//
+	// B. Fetch data
+
+	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<HubV1ApiVehiclePosition[]>>(meData?.organization_id ? API_REGISTRY.hub.VEHICLES_POSITIONS(meData.organization_id) : null, {
 		fetcher: async (url: string) => await fetchApiData<HubV1ApiVehiclePosition[]>({ credentials: 'omit', url }),
 		refreshInterval: 5_000,
 	});
 
 	//
-	// B. Transform data
+	// C. Transform data
 
 	const geoJson = useMemo(() => {
 		const collection = getBaseGeoJsonFeatureCollection<GeoJSON.Point, GeoJSON.GeoJsonProperties>();
@@ -43,7 +48,7 @@ export function useVehiclesPositionsData(): UseVehiclesPositionsDataReturnType {
 	}, [data?.data]);
 
 	//
-	// C. Return value
+	// D. Return value
 
 	return useMemo(() => ({
 		data: data?.data,

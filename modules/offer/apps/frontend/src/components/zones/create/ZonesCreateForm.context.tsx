@@ -1,8 +1,8 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type CreateZoneDto, CreateZoneSchema, type Zone } from '@tmlmobilidade/go-types-offer';
-import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMeData, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { createContext, type PropsWithChildren, useCallback, useContext, useMemo } from 'react';
 
@@ -32,7 +32,7 @@ export function ZonesCreateFormContextProvider({ children }: PropsWithChildren) 
 
 	const router = useRouter();
 
-	const { data: me, error: meError, isLoading: meLoading } = useMeData();
+	const { data: mePermissions, error: mePermissionsError, isLoading: mePermissionsLoading } = useMePermissions();
 
 	const { mutate: listMutate } = useZonesData();
 
@@ -55,13 +55,13 @@ export function ZonesCreateFormContextProvider({ children }: PropsWithChildren) 
 	// C. Handle actions
 
 	const { action: handleCreateRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async (data: CreateZoneDto) => await fetchApiData<Zone>({ body: data, method: 'POST', url: API_ROUTES.offer.ZONES_CREATE }),
+		fetchFn: async (data: CreateZoneDto) => await fetchApiData<Zone>({ body: data, method: 'POST', url: API_REGISTRY.offer.ZONES_CREATE }),
 		onSuccess: (response) => {
 			form.reset();
 			unblock();
 			listMutate();
 			closeCreateZoneModal();
-			if (response.data) router.push(keepUrlParams(PAGE_ROUTES.offer.ZONES_DETAIL(response.data._id)));
+			if (response.data) router.push(keepUrlParams(PAGE_REGISTRY.offer.ZONES_DETAIL(response.data._id)));
 		},
 	});
 
@@ -70,7 +70,7 @@ export function ZonesCreateFormContextProvider({ children }: PropsWithChildren) 
 
 	const permissions = getZonesPermissions({
 		selectedAgencyIds: values.agency_ids ?? [],
-		userPermissions: me?.permissions,
+		userPermissions: mePermissions,
 	});
 
 	//
@@ -78,8 +78,8 @@ export function ZonesCreateFormContextProvider({ children }: PropsWithChildren) 
 
 	const { createEnabled, editEnabled: formEditEnabled } = useStandardFormCapabilities({
 		create: {
-			hasPermission: permissions.create && !meError,
-			isCreating: isCreating || meLoading,
+			hasPermission: permissions.create && !mePermissionsError,
+			isCreating: isCreating || mePermissionsLoading,
 		},
 		form: {
 			isDirty,
@@ -87,7 +87,7 @@ export function ZonesCreateFormContextProvider({ children }: PropsWithChildren) 
 		},
 	});
 
-	const editEnabled = formEditEnabled && permissions.create && !meLoading && !meError;
+	const editEnabled = formEditEnabled && permissions.create && !mePermissionsLoading && !mePermissionsError;
 
 	const handleCreate = useCallback(async () => {
 		if (!createEnabled) return;

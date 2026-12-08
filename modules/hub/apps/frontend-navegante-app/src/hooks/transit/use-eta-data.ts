@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
@@ -35,7 +35,7 @@ export function useEtaData(): UseEtaDataReturnType {
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<PreparedTripUpdate[]>>(API_ROUTES.hub.ETA_LIST, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<PreparedTripUpdate[]>>(API_REGISTRY.hub.ETA_LIST('0XJC9'), {
 		fetcher: async url => await fetchApiData<PreparedTripUpdate[]>({ options: { credentials: 'omit' }, url }),
 		refreshInterval: 5_000,
 	});

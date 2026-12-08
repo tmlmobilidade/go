@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
 	env: {
 		NEXT_PUBLIC_BASE_PATH: '/hub/navegante-app',
 		NEXT_PUBLIC_ENVIRONMENT: process.env.ENVIRONMENT,
+		NEXT_PUBLIC_MODULE_TAG: 'hub',
 	},
 	experimental: {
 		optimizePackageImports: ['@tmlmobilidade/ui'],

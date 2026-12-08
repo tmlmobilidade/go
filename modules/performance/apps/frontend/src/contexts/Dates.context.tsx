@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { useTranslations } from 'next-intl';
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
@@ -70,7 +70,7 @@ export const DatesContextProvider = ({ children }: { children: React.ReactNode }
 
 	const fetchCalendarData = async (): Promise<CalendarEntry[]> => {
 		try {
-			const response = await fetch(API_ROUTES.performance.DATES_LIST, { credentials: 'include' });
+			const response = await fetch(API_REGISTRY.performance.DATES_LIST, { credentials: 'include' });
 			if (!response.ok) return [];
 			const body = await response.json();
 			return (body?.data ?? body) as CalendarEntry[];

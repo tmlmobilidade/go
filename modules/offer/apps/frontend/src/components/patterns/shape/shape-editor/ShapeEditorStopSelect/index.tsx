@@ -2,11 +2,12 @@
 
 /* * */
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PatternsStopSearchItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { type Stop, type StopId } from '@tmlmobilidade/go-types-infrastructure';
 import { fetchApiData, Select, useToast } from '@tmlmobilidade/ui';
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { createStopOptions } from './stop-options';
 
@@ -31,6 +32,7 @@ export function ShapeEditorStopSelect({ disabled, excludeStopIds = [], label, on
 	//
 	// A. Setup variables
 
+	const { t } = useTranslation();
 	const [isLoading, setIsLoading] = useState(false);
 	const [results, setResults] = useState<PatternsStopSearchItem[]>([]);
 	const [searchValue, setSearchValue] = useState('');
@@ -50,7 +52,7 @@ export function ShapeEditorStopSelect({ disabled, excludeStopIds = [], label, on
 		const timeout = window.setTimeout(() => {
 			setIsLoading(true);
 
-			const url = new URL(API_ROUTES.offer.PATTERNS_STOPS);
+			const url = new URL(API_REGISTRY.offer.PATTERNS_STOPS);
 			url.searchParams.set('query', query);
 
 			void fetchApiData<PatternsStopSearchItem[]>({ options: { signal: abortController.signal }, url: url.toString() }).then((response) => {
@@ -82,11 +84,11 @@ export function ShapeEditorStopSelect({ disabled, excludeStopIds = [], label, on
 		}
 
 		setIsLoading(true);
-		const response = await fetchApiData<Stop>({ url: API_ROUTES.offer.PATTERNS_STOPS_DETAIL(stopId) });
+		const response = await fetchApiData<Stop>({ url: API_REGISTRY.offer.PATTERNS_STOPS_DETAIL(stopId) });
 		setIsLoading(false);
 
 		if (response.error || !response.data) {
-			useToast.error({ message: response.error ?? 'Erro ao carregar paragem', title: 'Erro ao carregar paragem' });
+			useToast.error({ message: response.error ?? t('patterns:shape.ShapeEditorStopSelect.load_stop_error'), title: t('patterns:shape.ShapeEditorStopSelect.load_stop_error') });
 			return;
 		}
 
@@ -105,7 +107,7 @@ export function ShapeEditorStopSelect({ disabled, excludeStopIds = [], label, on
 			nothingFoundMessage={searchValue.trim().length < MIN_SEARCH_LENGTH ? 'Escreva pelo menos 2 caracteres' : 'Nenhuma paragem encontrada'}
 			onChange={stopId => void handleChange(stopId)}
 			onSearchChange={setSearchValue}
-			placeholder="Pesquisar paragem..."
+			placeholder={t('patterns:shape.ShapeEditorStopSelect.search_stop')}
 			searchValue={searchValue}
 			value={value ? String(value._id) : null}
 			w="100%"

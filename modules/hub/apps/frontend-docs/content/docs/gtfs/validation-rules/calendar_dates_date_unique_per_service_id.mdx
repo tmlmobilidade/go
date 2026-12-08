@@ -1,0 +1,34 @@
+---
+title: "calendar_dates_date_unique_per_service_id"
+description: "Verifica se cada combinação de `service_id` e `date` aparece uma única vez."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `calendar_dates_date_unique_per_service_id` |
+| Ficheiro(s) | `calendar_dates.txt` |
+| Campo(s) | `service_id`, `date` |
+| Tipo de dado | Identificador e data (`AAAAMMDD`) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `calendar_dates.txt`](/reference/gtfs/schedule/calendar-dates).
+
+## Como funciona
+
+Em `calendar_dates.txt`, cada data válida pode ocorrer uma vez por `service_id`, mesmo que os valores de `exception_type` sejam diferentes. A regra compara os identificadores exatamente como escritos e retira os espaços exteriores de `date`. Ignora linhas sem identificador ou com data inválida e reporta todas as linhas de cada par repetido.
+
+## Exemplos
+
+| Valores comparados | Resultado |
+| --- | --- |
+| Serviço `A` em `20261207` e `20261208` | Passa. |
+| Serviço `A` duas vezes em `20261207` | Reporta as duas linhas. |
+| Serviços `A` e `B` em `20261207` | Passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Data repetida para o mesmo serviço | Mantenha uma única exceção em `calendar_dates.txt` para cada par de serviço e data. |

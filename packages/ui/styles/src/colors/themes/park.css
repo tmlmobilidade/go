@@ -1,0 +1,27 @@
+:root {
+	--theme-park-color-primary: light-dark(#7dcd7d, #509b50);
+	--theme-park-color-secondary: light-dark(#50b450, #2d8c2d);
+	--theme-park-color-background: light-dark(#e6ffe6, #233223);
+	--theme-park-color-contrast: light-dark(#fff, #e6ffdc);
+	--theme-park-color-shadow: light-dark(#1e3c1e40, #1e3c1e40);
+	--theme-park-chart-color-1: light-dark(#7dcd7d, #509b50);
+	--theme-park-chart-color-2: light-dark(#8DD78D, #60A560);
+	--theme-park-chart-color-3: light-dark(#9DE19D, #70AF70);
+	--theme-park-chart-color-4: light-dark(#50b450, #2d8c2d);
+	--theme-park-chart-color-5: light-dark(#3A8C3A, #1F6B1F);
+}
+
+/* * */
+
+:root[data-theme="park"] {
+	--color-primary: var(--theme-park-color-primary);
+	--color-secondary: var(--theme-park-color-secondary);
+	--color-background: var(--theme-park-color-background);
+	--color-contrast: var(--theme-park-color-contrast);
+	--color-shadow: var(--theme-park-color-shadow);
+	--chart-color-1: var(--theme-park-chart-color-1);
+	--chart-color-2: var(--theme-park-chart-color-2);
+	--chart-color-3: var(--theme-park-chart-color-3);
+	--chart-color-4: var(--theme-park-chart-color-4);
+	--chart-color-5: var(--theme-park-chart-color-5);
+}

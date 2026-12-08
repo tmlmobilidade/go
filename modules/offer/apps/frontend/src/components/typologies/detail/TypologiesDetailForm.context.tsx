@@ -1,8 +1,8 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Typology, type UpdateTypologyDto, UpdateTypologySchema } from '@tmlmobilidade/go-types-offer';
-import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMeData, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { createContext, type PropsWithChildren, useCallback, useContext, useMemo } from 'react';
 
@@ -33,7 +33,7 @@ export function TypologiesDetailFormContextProvider({ children }: PropsWithChild
 
 	const router = useRouter();
 
-	const { data: me, error: meError, isLoading: meLoading } = useMeData();
+	const { data: mePermissions, error: mePermissionsError, isLoading: mePermissionsLoading } = useMePermissions();
 
 	const { mutate: listMutate } = useTypologiesData();
 	const { typologyId } = useTypologiesDetailTypologyId();
@@ -54,7 +54,7 @@ export function TypologiesDetailFormContextProvider({ children }: PropsWithChild
 	// C. Handle actions
 
 	const { action: handleUpdateRequest, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async (data: UpdateTypologyDto) => await fetchApiData<Typology>({ body: UpdateTypologySchema.parse(data), method: 'PUT', url: API_ROUTES.offer.TYPOLOGIES_DETAIL(typologyId) }),
+		fetchFn: async (data: UpdateTypologyDto) => await fetchApiData<Typology>({ body: UpdateTypologySchema.parse(data), method: 'PUT', url: API_REGISTRY.offer.TYPOLOGIES_DETAIL(typologyId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response, { revalidate: false });
@@ -62,7 +62,7 @@ export function TypologiesDetailFormContextProvider({ children }: PropsWithChild
 		},
 	});
 	const { action: handleLockRequest, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Typology>({ url: API_ROUTES.offer.TYPOLOGIES_DETAIL_LOCK(typologyId) }),
+		fetchFn: async () => await fetchApiData<Typology>({ url: API_REGISTRY.offer.TYPOLOGIES_DETAIL_LOCK(typologyId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response, { revalidate: false });
@@ -70,12 +70,12 @@ export function TypologiesDetailFormContextProvider({ children }: PropsWithChild
 		},
 	});
 	const { action: handleDeleteRequest, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.offer.TYPOLOGIES_DETAIL(typologyId) }),
+		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.offer.TYPOLOGIES_DETAIL(typologyId) }),
 		onSuccess: () => {
 			form.reset();
 			unblock();
 			listMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.offer.TYPOLOGIES_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.offer.TYPOLOGIES_LIST));
 		},
 	});
 
@@ -85,14 +85,14 @@ export function TypologiesDetailFormContextProvider({ children }: PropsWithChild
 	const permissions = getTypologiesPermissions({
 		currentAgencyIds: typology?.agency_ids ?? [],
 		selectedAgencyIds: values.agency_ids ?? [],
-		userPermissions: me?.permissions,
+		userPermissions: mePermissions,
 	});
 
 	//
 	// E. Setup capabilities and handlers
 
 	const busy = isUpdating || isLocking || isDeleting;
-	const loading = isLoading || meLoading || !typology || !!error || !!meError;
+	const loading = isLoading || mePermissionsLoading || !typology || !!error || !!mePermissionsError;
 
 	const standardCapabilities = useStandardFormCapabilities({
 		delete: {

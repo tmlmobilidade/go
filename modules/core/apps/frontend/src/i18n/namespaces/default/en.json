@@ -28,6 +28,11 @@
 						"label": "Agency Name",
 						"placeholder": "Alsa Todi"
 					},
+					"organizations": {
+						"empty": "Does not belong to any organization",
+						"label": "Organizations",
+						"loading": "Loading organizations..."
+					},
 					"phone": {
 						"label": "Phone Number",
 						"placeholder": "912345678"
@@ -184,11 +189,21 @@
 					}
 				}
 			},
+			"ValidationRules": {
+				"description": "Set the severity and parameters for each rule.",
+				"invalidSeverities": "Invalid severities in the listed rules.",
+				"title": "GTFS validation rules"
+			},
 			"header": {
 				"save": "Save"
-			}
+			},
+			"validationError": "Unable to save the agency."
 		},
 		"list": {
+			"FiltersBar": {
+				"label": "Filter by",
+				"organizations": "Organizations"
+			},
 			"Header": {
 				"title": "Agencies"
 			},
@@ -197,7 +212,8 @@
 					"code": "Code",
 					"id": "#ID",
 					"name": "Name",
-					"pta_name": "Authority Name"
+					"pta_name": "Authority Name",
+					"short_name": "Short Name"
 				}
 			}
 		}
@@ -228,6 +244,106 @@
 			}
 		}
 	},
+	"dev": {
+		"actions": {
+			"addChange": {
+				"bug_fix": "Add fix",
+				"improvement": "Add improvement",
+				"new_feature": "Add new feature"
+			},
+			"cancel": "Cancel",
+			"delete": "Delete",
+			"down": "Move down",
+			"preview": "Preview",
+			"remove": "Remove change",
+			"up": "Move up"
+		},
+		"banners": {
+			"archive": "Archive",
+			"create": "New banner",
+			"detail": {
+				"BannersDetailHeader": {
+					"deleteConfirmationMessage": "This banner will be permanently deleted. This action cannot be undone.",
+					"deleteConfirmationTitle": "Delete banner"
+				}
+			},
+			"publish": "Activate",
+			"select": "Select a banner",
+			"title": "Operational banners",
+			"unpublish": "Deactivate"
+		},
+		"changelog": {
+			"archive": "Archive",
+			"create": "New release",
+			"detail": {
+				"ChangelogDetailHeader": {
+					"deleteConfirmationMessage": "This changelog will be permanently deleted. This action cannot be undone.",
+					"deleteConfirmationTitle": "Delete changelog"
+				}
+			},
+			"publish": "Publish",
+			"select": "Select a release",
+			"title": "Changelog releases",
+			"unpublish": "Unpublish"
+		},
+		"confirm": {
+			"archive": "This content will be archived and will no longer be available to users.",
+			"publish": "Saved content will become available to users according to its scope and schedule.",
+			"unpublish": "This content will no longer be available to users."
+		},
+		"fields": {
+			"activity": "Activity",
+			"changes": "Changes",
+			"description": "Description",
+			"dismissible": "Allow users to dismiss this notice",
+			"ends_at": "Ends at",
+			"id": "#ID",
+			"kind": "Notice type",
+			"link_label": "Link label",
+			"link_url": "Link URL",
+			"message": "Message",
+			"modules": "Modules",
+			"publication": "Publication",
+			"schedule": "Schedule",
+			"scope": "Scope",
+			"severity": "Severity",
+			"starts_at": "Starts at",
+			"status": "Status",
+			"summary": "Summary",
+			"title": "Title"
+		},
+		"hints": {
+			"emptyChanges": "Add at least one change before publishing.",
+			"incomplete": "Fill in the required fields before publishing."
+		},
+		"kinds": {
+			"announcement": "Announcement",
+			"incident": "Incident",
+			"maintenance": "Maintenance"
+		},
+		"noAccess": "You do not have access to this area.",
+		"scope": {
+			"modules": "Specific modules",
+			"platform": "Entire platform"
+		},
+		"sections": {
+			"content": "Content"
+		},
+		"severities": {
+			"critical": "Critical",
+			"info": "Information",
+			"warning": "Warning"
+		},
+		"statuses": {
+			"active": "Active",
+			"archived": "Archived",
+			"draft": "Draft",
+			"expired": "Expired",
+			"published": "Published",
+			"scheduled": "Scheduled"
+		},
+		"untitled": "Untitled draft"
+	},
 	"home": {
 		"Wiki": {
 			"list": {
@@ -255,9 +371,16 @@
 			},
 			"SectionBasicInfo": {
 				"fields": {
+					"agency_ids": {
+						"label": "Operators",
+						"placeholder": "Select the organization operators"
+					},
 					"long_name": {
 						"label": "Organization name",
 						"placeholder": "Carris Metropolitana"
+					},
+					"open_data_enabled": {
+						"label": "Publish organization GTFS"
 					},
 					"short_name": {
 						"label": "Abbreviation",
@@ -327,6 +450,10 @@
 			"SectionBasicInfo": {
 				"description": "Details such as name, abbreviation, logo, and home page links.",
 				"fields": {
+					"agency_ids": {
+						"label": "Operators",
+						"placeholder": "Select the organization operators"
+					},
 					"logo_dark": {
 						"label": "Dark Mode Logo"
 					},
@@ -343,6 +470,15 @@
 					}
 				},
 				"title": "General information"
+			},
+			"SectionOpenData": {
+				"description": "Publish the combined GTFS of the organization operators.",
+				"fields": {
+					"enabled": {
+						"label": "Publish organization GTFS"
+					}
+				},
+				"title": "Open data"
 			}
 		},
 		"list": {
@@ -354,6 +490,9 @@
 			},
 			"table": {
 				"columns": {
+					"gtfs_published": {
+						"label": "GTFS"
+					},
 					"id": {
 						"label": "#ID"
 					},
@@ -743,6 +882,20 @@
 			}
 		},
 		"detail": {
+			"Analytics": {
+				"description": "Platform usage data collection options for this user.",
+				"fields": {
+					"session_replay_enabled": {
+						"description": "Records this user's sessions on the platform for usage analysis.",
+						"label": "Session recording"
+					}
+				},
+				"notifications": {
+					"session_replay_disabled": "Session recording disabled",
+					"session_replay_enabled": "Session recording enabled"
+				},
+				"title": "Analytics Permissions"
+			},
 			"BasicInfo": {
 				"description": "Basic user information",
 				"fields": {

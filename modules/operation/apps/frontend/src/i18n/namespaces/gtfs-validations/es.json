@@ -1,0 +1,37 @@
+{
+	"detail": {
+		"GtfsValidationsDetailResultsList": {
+			"columns": {
+				"description": "Descripción",
+				"severity": "Severidad"
+			}
+		},
+		"GtfsValidationsDetailResultsListHeader": {
+			"error": "{count, plural, =1 {# Error} other {# Errores}}",
+			"info": "{count, plural, =1 {# Información} other {# Informaciones}}",
+			"search_placeholder": "Buscar por identificador de regla o descripción…",
+			"warning": "{count, plural, =1 {# Aviso} other {# Avisos}}"
+		},
+		"GtfsValidationsDetailSectionResult": {
+			"description": "Información, avisos y errores encontrados en el archivo GTFS",
+			"title": "Resultado de la validación"
+		},
+		"GtfsValidationsDetailSelectedRule": {
+			"columns": {
+				"message": "Mensaje",
+				"rows": "Líneas"
+			},
+			"no_rule_selected": "Selecciona una regla para ver detalles",
+			"open_documentation": "Consultar documentación de esta regla"
+		},
+		"ValidationsDetailResultRows": {
+			"empty": "N/A"
+		},
+		"ValidationsDetailSectionFeedInfo": {
+			"description": "Resumen de los datos extraídos de feed_info.txt",
+			"download_error": "No se pudo descargar el archivo",
+			"no_file": "Ningún archivo seleccionado",
+			"title": "Datos del archivo"
+		}
+	}
+}

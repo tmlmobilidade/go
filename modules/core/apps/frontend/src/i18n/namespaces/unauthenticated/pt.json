@@ -16,14 +16,49 @@
 		"footer": {
 			"label": "Voltar ao login"
 		},
+		"password_requirements": {
+			"excessive_bytes": "A password não é demasiado longa",
+			"min_length": "A password tem pelo menos {value} caracteres",
+			"min_lower_case": "A password tem pelo menos {value} caractere(s) minúsculo(s)",
+			"min_number": "A password tem pelo menos {value} número(s)",
+			"min_special_char": "A password tem pelo menos {value} caractere(s) especial(es)",
+			"min_upper_case": "A password tem pelo menos {value} caractere(s) maiúsculo(s)",
+			"mismatch": "As passwords coincidem",
+			"not_common_passwords": "A password não é uma palavra-passe comum"
+		},
 		"submit": {
 			"label": "Confirmar"
 		},
 		"success": {
-			"description": "Password alterada com sucesso.",
-			"title": "Sucesso"
+			"description": "Já a pode utilizar para entrar na sua conta.",
+			"footnote": "Será automaticamente redirecionado para a página de login dentro de momentos...",
+			"title": "A sua password foi alterada com sucesso"
 		},
 		"title": "Alterar password"
+	},
+	"LandingPage": {
+		"description": "O GO é uma plataforma que responde às necessidades das autoridades e dos operadores de transporte, de forma ágil e intuitiva.",
+		"explore": "Explorar",
+		"hero": {
+			"label": "Mapa de transportes públicos em Lisboa"
+		},
+		"login": "Login",
+		"modules": {
+			"description": "O GO está organizado em 4 módulos essenciais que completam o ciclo de responsabilidades de uma autoridade de transportes.",
+			"play_video": "Reproduzir vídeo de apresentação",
+			"title": "Desenvolvido de forma modular — usa só o que precisas.",
+			"video_title": "Vídeo de apresentação do GO"
+		},
+		"quick_links": {
+			"apex": "Sistema APEX",
+			"documentation": "Documentação",
+			"gtfs": "Standard GTFS",
+			"label": "Menu rápido",
+			"login": "Login",
+			"open_data": "API Dados Abertos",
+			"open_services": "Serviços Abertos"
+		},
+		"title": "Uma nova forma de trabalhar transportes públicos em Portugal."
 	},
 	"LoginForm": {
 		"description": "Procuramos simplificar a gestão dos transportes públicos com ferramentas digitais estáveis e intuitivas.",
@@ -69,8 +104,8 @@
 			"label": "Enviar email"
 		},
 		"success": {
-			"description": "Email de recuperação enviado com sucesso",
-			"title": "Sucesso"
+			"description": "Utilize o link que foi enviado para o seu email para definir uma nova password.",
+			"title": "Verifique o seu email"
 		},
 		"title": "Recuperar Password"
 	}
