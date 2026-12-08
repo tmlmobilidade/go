@@ -1,15 +1,15 @@
 /* * */
 
 import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
+import { type UsersDetailItemResponse, UsersDetailItemResponseSchema } from '@tmlmobilidade/go-core-pckg-types';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
-import { type User } from '@tmlmobilidade/go-types-core';
 
 /**
  * Retrieve a user by their unique identifier.
  * @param request The request object.
  * @param reply The reply object.
  */
-export async function getUserHandler(request: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply<User>) {
+export async function getUserHandler(request: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply<UsersDetailItemResponse>) {
 	//
 
 	//
@@ -24,5 +24,7 @@ export async function getUserHandler(request: FastifyRequest<{ Params: { id: str
 		});
 	}
 
-	return sendSuccessApiResponse(reply, foundUser);
+	const validatedUser = UsersDetailItemResponseSchema.parse(foundUser);
+
+	return sendSuccessApiResponse(reply, validatedUser);
 }
