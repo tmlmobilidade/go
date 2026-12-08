@@ -7,7 +7,7 @@ import { useStopsData } from '@/components/stops/use-stops-data';
 import { useOperationalDate } from '@/hooks/transit/useOperationalDate';
 import { fetchPatterns } from '@/utils/transit/fetch-patterns';
 import { filterAlertsForLine } from '@/utils/transit/filter-entity-alerts';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type HubV1ApiAlert, type HubV1ApiLine, type HubV1ApiPattern, type HubV1ApiRoute, type HubV1ApiStop } from '@tmlmobilidade/go-types-hub';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 import { useMemo } from 'react';
@@ -42,7 +42,7 @@ export function useLineDetailData(lineId: null | string): UseLineDetailDataRetur
 
 	const line = useMemo(() => lines.find(item => item._id === lineId), [lineId, lines]);
 	const patternIds = line?.pattern_ids ?? [];
-	const patternsKey = line ? [API_ROUTES.hub.NETWORK_PATTERNS(line._id), ...patternIds] : null;
+	const patternsKey = line ? [API_REGISTRY.hub.NETWORK_PATTERNS('0XJC9', line._id), ...patternIds] : null;
 	const { data: fetchedPatterns, error: patternsError, isLoading: isPatternsLoading } = useSWR<HubV1ApiPattern[][]>(patternsKey, async () => await fetchPatterns(patternIds));
 
 	//

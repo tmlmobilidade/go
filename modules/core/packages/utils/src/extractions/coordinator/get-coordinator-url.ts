@@ -1,6 +1,6 @@
 /* * */
 
-import { getCurrentEnvironment } from '@tmlmobilidade/go-types-shared';
+import { getNormalizedEnvironment } from '@tmlmobilidade/go-consts-environment';
 
 /**
  * Get the coordinator URL for the given endpoint.
@@ -10,7 +10,7 @@ import { getCurrentEnvironment } from '@tmlmobilidade/go-types-shared';
 export function getExtractionsCoordinatorUrl(endpoint: 'extractions'): string {
 	//
 
-	const currentEnvironment = getCurrentEnvironment();
+	const currentEnvironment = getNormalizedEnvironment();
 
 	if (currentEnvironment === 'dev') return `http://localhost:5050/${endpoint}`;
 

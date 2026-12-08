@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type HubV1ApiStop } from '@tmlmobilidade/go-types-hub';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -26,7 +26,7 @@ export function useStopsData(): UseStopsDataReturnType {
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<HubV1ApiStop[]>>(API_ROUTES.hub.NETWORK_STOPS, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<HubV1ApiStop[]>>(API_REGISTRY.hub.NETWORK_STOPS('0XJC9'), {
 		fetcher: async url => await fetchApiData<HubV1ApiStop[]>({ options: { credentials: 'omit' }, url }),
 	});
 

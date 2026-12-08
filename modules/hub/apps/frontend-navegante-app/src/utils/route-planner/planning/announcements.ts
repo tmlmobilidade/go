@@ -3,14 +3,11 @@ import { getItineraryWalkMinutes } from '@/utils/route-planner/planning/results'
 import { formatMotisPlanDuration, formatMotisPlanTime } from '@/utils/route-planner/presentation/format';
 import { getRoutePlannerTransitLegLabel, isMotisWalkingLeg } from '@/utils/route-planner/presentation/modes';
 import { type MotisItinerary } from '@tmlmobilidade/go-types-motis';
+import { type TFunction } from 'i18next';
 
 /* * */
 
-type RoutePlannerStatusTranslate = (key: string, defaultValue: string, options?: Record<string, unknown>) => string;
-
-/* * */
-
-export function getRoutePlannerItineraryStatusSummary(itinerary: MotisItinerary, translate: RoutePlannerStatusTranslate) {
+export function getRoutePlannerItineraryStatusSummary(itinerary: MotisItinerary, translate: TFunction) {
 	const modeLabels = itinerary.legs
 		.filter(leg => !isMotisWalkingLeg(leg))
 		.map(leg => getRoutePlannerTransitLegLabel(leg, mode => translate(`default:routes.RoutePlanner.results.mode_labels.${mode}`, '')))

@@ -7,21 +7,28 @@
 	},
 	"license": "AGPL-3.0-or-later",
 	"type": "module",
-	"files": ["dist"],
+	"files": [
+		"dist"
+	],
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
 		"dev": "tsx watch src/index.ts",
-		"lint": "eslint . --fix && tsc --noEmit",
+		"lint": "eslint ./src && tsc --noEmit",
 		"lint:fix": "eslint ./src --fix",
-		"start": "node dist/index.js"
+		"start": "node dist/index.js",
+		"test": "node --experimental-test-module-mocks --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {
-		"@fastify/multipart": "10.1.6",
-		"@tmlmobilidade/consts": "*",
+		"@fastify/multipart": "10.1.9",
 		"@tmlmobilidade/go-clients-fastify": "*",
+		"@tmlmobilidade/go-clients-mongo": "*",
+		"@tmlmobilidade/go-consts-configs": "*",
+		"@tmlmobilidade/go-consts-environment": "*",
+		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-core-pckg-types": "*",
+		"@tmlmobilidade/go-core-pckg-utils": "*",
 		"@tmlmobilidade/go-interfaces-godb": "*",
 		"@tmlmobilidade/go-providers-auth": "*",
 		"@tmlmobilidade/go-providers-emails": "*",
@@ -34,11 +41,12 @@
 		"@tmlmobilidade/go-types-shared": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-telemetry": "*",
-		"@tmlmobilidade/strings": "*"
+		"@tmlmobilidade/strings": "*",
+		"bcryptjs": "3.0.3"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
-		"@types/node": "26.6.5",
+		"@types/node": "26.6.11",
 		"resolve-tspaths": "0.8.23",
 		"tsx": "4.23.15",
 		"typescript": "6.0.3"

@@ -65,11 +65,11 @@ interface AlertDetailContextState extends DetailContextStateTemplate<UpdateAlert
 Use SWR with routes from `@tmlmobilidade/consts`:
 
 ```tsx
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import useSWR from 'swr';
 
 const { data, error, isLoading, mutate } = useSWR<Alert>(
-  API_ROUTES.operation.ALERTS_DETAIL(alertId)
+  API_REGISTRY.operation.ALERTS_DETAIL(alertId)
 );
 ```
 
@@ -162,7 +162,7 @@ import { fetchData } from '@tmlmobilidade/utils';
 
 const { action: handleSave, isLoading: isSaving } = useHandleAction({
   fetchFn: async () => await fetchData<Alert>(
-    API_ROUTES.operation.ALERTS_DETAIL(alertId),
+    API_REGISTRY.operation.ALERTS_DETAIL(alertId),
     'PUT',
     form.getValues()
   ),
@@ -211,12 +211,12 @@ return (
 Page routes come from `@tmlmobilidade/consts`. Use `keepUrlParams` from `@tmlmobilidade/ui` when navigating to preserve active filters.
 
 ```tsx
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { keepUrlParams } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 
 const router = useRouter();
-router.push(keepUrlParams(PAGE_ROUTES.operation.ALERTS_LIST));
+router.push(keepUrlParams(PAGE_REGISTRY.operation.ALERTS_LIST));
 ```
 
 ---

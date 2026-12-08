@@ -1,7 +1,7 @@
 'use client';
 
 import { UsersListHeader } from '@/components/users/list/UsersListHeader';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type UsersListItem } from '@tmlmobilidade/go-core-pckg-types';
 import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, keepUrlParams, Pane, UnixMillisecondsDisplay } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -64,7 +64,7 @@ export function UsersList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: UsersListItem) => {
-		router.push(keepUrlParams(PAGE_ROUTES.core.USERS_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.core.USERS_DETAIL(item._id)));
 	};
 
 	//

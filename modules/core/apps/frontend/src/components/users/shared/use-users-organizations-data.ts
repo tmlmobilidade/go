@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type UsersOrganizationItem } from '@tmlmobilidade/go-core-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData, SelectDataItem } from '@tmlmobilidade/ui';
@@ -27,7 +27,7 @@ export function useUsersOrganizationsData(): UseUsersOrganizationsDataReturnType
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<UsersOrganizationItem[]>>(API_ROUTES.core.USERS_LIST_ORGANIZATIONS, {
+	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<UsersOrganizationItem[]>>(API_REGISTRY.core.USERS_LIST_ORGANIZATIONS, {
 		fetcher: async (url: string) => await fetchApiData<UsersOrganizationItem[]>({ url }),
 		refreshInterval: 10_000, // 10 seconds
 	});

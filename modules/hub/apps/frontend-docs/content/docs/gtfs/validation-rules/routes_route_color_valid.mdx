@@ -1,0 +1,36 @@
+---
+title: "routes_route_color_valid"
+description: "Em `routes.txt`, a regra verifica se a cor contém exatamente seis algarismos hexadecimais, em maiúsculas ou minúsculas."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `routes_route_color_valid` |
+| Ficheiro(s) | `routes.txt` |
+| Campo(s) | `route_color` |
+| Tipo de dado | Cor hexadecimal |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `routes.txt`](/reference/gtfs/schedule/routes).
+
+## Como funciona
+
+Para cada valor preenchido de `route_color`, verifica se a cor contém exatamente seis algarismos hexadecimais, em maiúsculas ou minúsculas. Envie a sequência sem `#` e sem espaços exteriores. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
+
+## Exemplos
+
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `00aaff` | — | Passa. |
+| `#00aaff` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `00aaff` | `forbidden` | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `route_color`, use um valor no formato aceite, como `00aaff`. |
+| Valor proibido | Deixe `route_color` em branco na linha reportada. |

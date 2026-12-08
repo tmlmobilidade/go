@@ -1,7 +1,7 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
-import { type Holiday } from '@tmlmobilidade/go-types-offer';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type Holiday } from '@tmlmobilidade/go-types-dates';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
@@ -35,7 +35,7 @@ export const HolidaysContextProvider = ({ agencyId, children }: PropsWithChildre
 	//
 	// A. Fetch data
 
-	const { data: holidaysData } = useSWR<ApiResponse<Holiday[]>>(API_ROUTES.dates.HOLIDAYS_LIST, {
+	const { data: holidaysData } = useSWR<ApiResponse<Holiday[]>>(API_REGISTRY.dates.HOLIDAYS_LIST, {
 		fetcher: async url => await fetchApiData<Holiday[]>({ url }),
 	});
 

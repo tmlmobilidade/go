@@ -1,0 +1,36 @@
+---
+title: "trips_shape_id_uses_direction_id"
+description: "Verifica se o final de `shape_id` corresponde ao `direction_id` da viagem."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `trips_shape_id_uses_direction_id` |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `shape_id`, `direction_id` |
+| Tipo de dado | Identificador e enumeração |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+## Como funciona
+
+Para cada viagem, verifica se `shape_id` termina em `_0` quando `direction_id` é `0`, ou em `_1` quando é `1`. A regra lê `direction_id` como inteiro depois de retirar espaços. Compara o sufixo de `shape_id` sem remover espaços exteriores. Valores vazios de `shape_id` e sentidos ausentes ou fora de `0`/`1` são ignorados nesta regra e tratados pelas regras de preenchimento ou validade. Cada divergência gera um finding na linha de `trips.txt`. Com severidade `ignore`, a regra é ignorada.
+
+## Como se relacionam
+
+A comparação usa os campos da mesma linha de `trips.txt`; não consulta `shapes.txt`.
+
+## Exemplos
+
+| `direction_id` | `shape_id` | Resultado |
+|---|---|---|
+| `0` | `linha_0` | Passa. |
+| `1` | `linha_0` | Reporta a linha: esperava o sufixo `_1`. |
+| `2` ou vazio | `linha_2` | A regra ignora o valor. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Sufixo incompatível | Altere `shape_id` para terminar em `_0` ou `_1`, de acordo com `direction_id`. |

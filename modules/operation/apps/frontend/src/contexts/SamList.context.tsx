@@ -2,7 +2,7 @@
 
 import { useSamsFavoritesContext } from '@/contexts/SamFavorites.context';
 import { getSamSystemStatus } from '@/lib/sam-status';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Sam } from '@tmlmobilidade/go-types-operation';
 import { type SystemStatus, SystemStatusValues, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { useFilterStateList, type UseFilterStateListReturnType, useFilterStateText, type UseFilterStateTextReturnType } from '@tmlmobilidade/ui';
@@ -113,13 +113,14 @@ export function SamsListContextProvider({ children }: PropsWithChildren) {
 
 	const samsFavoritesContext = useSamsFavoritesContext();
 
-	// const { filtered: agenciesData, filteredIds: agencyIdsOrdered, isLoading: agenciesLoading } = useDataAgencies(API_ROUTES.core.AGENCIES_LIST);
+	// const { filtered: agenciesData, filteredIds: agencyIdsOrdered, isLoading: agenciesLoading } = useDataAgencies(API_REGISTRY.core.AGENCIES_LIST);
 
 	const agencyOptions = useMemo(() =>
 		[].map(item => ({
 			checked: false,
 			disabled: false,
 			label: `${item._id} - ${item.name}`,
+			sortLabel: `${item.code} - ${item.name}`,
 			value: item._id,
 		})),
 	[]);
@@ -142,7 +143,7 @@ export function SamsListContextProvider({ children }: PropsWithChildren) {
 
 	const apexVersionsUrl = useMemo(() => {
 		// if (agenciesLoading) return null;
-		const base = `${API_ROUTES.operation.SAMS_LIST}/apex-versions`;
+		const base = `${API_REGISTRY.operation.SAMS_LIST}/apex-versions`;
 		return baseQueryString ? `${base}?${baseQueryString}` : base;
 	}, [baseQueryString]);
 
@@ -201,7 +202,7 @@ export function SamsListContextProvider({ children }: PropsWithChildren) {
 
 	const samsListUrl = useMemo(() => {
 		// if (agenciesLoading) return null;
-		const base = API_ROUTES.operation.SAMS_BASE;
+		const base = API_REGISTRY.operation.SAMS_BASE;
 		return samsListQueryString ? `${base}?${samsListQueryString}` : base;
 	}, [samsListQueryString]);
 
@@ -230,7 +231,7 @@ export function SamsListContextProvider({ children }: PropsWithChildren) {
 
 		try {
 			const summaryResponse = await fetchData<SamTimelineSummaryListItem[]>(
-				API_ROUTES.operation.SAMS_TIMELINE_SUMMARY,
+				API_REGISTRY.operation.SAMS_TIMELINE_SUMMARY,
 				'POST',
 				{ ids: samIds },
 			);
