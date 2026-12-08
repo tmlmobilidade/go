@@ -22,7 +22,7 @@ import (
 Checks that each supplied route_sort_order is a non-negative base-ten integer.
 Missing or blank values are handled by the presence rule. Forbidden severity rejects supplied values.
 
-[routes.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes
+[routes.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/routes
 */
 func (RoutesChecks) RoutesRouteSortOrderValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

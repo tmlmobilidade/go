@@ -1,47 +1,38 @@
 ---
-title: "Valores válidos — acessibilidade da viagem"
-description: "A regra verifica os valores admitidos para este campo."
+title: "trips_wheelchair_accessible_valid"
+description: "Em `trips.txt`, a regra verifica se o código pertence ao conjunto `0`, `1`, `2` e às opções configuradas."
 ---
 
 ## Propriedades da regra
 
 | Propriedade | Valor |
-|---|---|
+| --- | --- |
 | Rule ID | `trips_wheelchair_accessible_valid` |
-| Ficheiro | `trips.txt` |
-| Campo | `wheelchair_accessible` |
-| Tipo | Valor enumerado |
-| Severidade | Opcional |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `wheelchair_accessible` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `options` com a lista de textos em `values`. |
 
-**Descrição do campo:** indica a acessibilidade: `0` ou vazio significa informação indisponível, `1` permite pelo menos um passageiro em cadeira de rodas e `2` não permite.
-
-Mais informação em [trips.txt](/reference/gtfs/schedule/trips).
+Consulte a [definição dos campos de `trips.txt`](/reference/gtfs/schedule/trips).
 
 ## Como funciona
 
-A regra verifica os valores admitidos para este campo. Não consulta uma lista de opções da configuração da regra.
-
-A regra avalia cada linha do `trips.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
-
-| # | Pergunta | Se sim | Se não |
-|---|---|---|---|
-| 1 | O texto corresponde exatamente a `0`, `1`, `2`? | ✅ Passa | Assinala valor inválido |
-
-Os espaços não são removidos. As comparações de texto distinguem maiúsculas e minúsculas. O vazio também é assinalado, apesar de a definição do campo permitir ausência de informação.
-
-O resultado depende da configuração da regra: obrigatório reprova; recomendado passa com aviso; informativo passa com informação. O aviso antecipa uma futura exigência, mas só reprova quando a configuração passar a obrigatório. Os exemplos de reprovação pressupõem configuração obrigatória. As condições de execução e as dependências configuradas têm de estar cumpridas.
+Para cada valor preenchido de `wheelchair_accessible`, verifica se o código pertence ao conjunto `0`, `1`, `2` e às opções configuradas. A regra retira os espaços exteriores e normaliza os inteiros para a sua representação decimal (por exemplo, `00` é comparado como `0`). Omitir o modificador ou incluir `all_options` em `values` mantém todos os códigos da regra disponíveis. Uma lista vazia rejeita todos os valores preenchidos. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor | Resultado | Porquê |
-|---|---|---|
-| `0` | ✅ Passa | Valor admitido |
-| `1` | ✅ Passa | Valor admitido |
-| `3` | ❌ Reprova | Valor não admitido |
-| `01` | ❌ Reprova | Texto diferente de `1` |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `0` | Sem modificador | Passa. |
+| `999` | `all_options` | Reporta a linha. |
+| `0` | `values` contém só `1` | Reporta a linha, pois o código foi excluído pela configuração. |
+| Em branco | — | A célula é ignorada. |
+| `0` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
-| Problema | Causa provável | O que fazer |
-|---|---|---|
-| Valor inválido | O texto não corresponde a um valor admitido | Escrever `0`, `1`, `2` em `wheelchair_accessible` de `trips.txt`. |
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Use em `wheelchair_accessible` um dos códigos aceites pela regra e incluídos nas opções configuradas. |
+| Valor proibido | Deixe `wheelchair_accessible` em branco na linha reportada. |

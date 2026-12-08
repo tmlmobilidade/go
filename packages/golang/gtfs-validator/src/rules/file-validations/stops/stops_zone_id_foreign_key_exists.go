@@ -24,7 +24,7 @@ Missing or blank source values are handled by the presence rule.
 The zones table is a feed extension. Standard feeds define zones in stops.txt
 and skip this lookup unless they supply zones.txt.
 
-[stops.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/stops
+[stops.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/stops
 */
 func (StopsChecks) StopsZoneIDForeignKeyExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

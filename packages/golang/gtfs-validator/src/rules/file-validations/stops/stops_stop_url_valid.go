@@ -22,7 +22,7 @@ import (
 Checks that each supplied stop_url is a fully qualified HTTP or HTTPS URL.
 Missing or blank values are handled by the presence rule. Forbidden severity rejects supplied values.
 
-[stops.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/stops
+[stops.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/stops
 */
 func (StopsChecks) StopsStopURLValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

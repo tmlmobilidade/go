@@ -1,46 +1,34 @@
 ---
-title: "Identificador único do operador"
-description: "Verifica se os valores preenchidos de agency_id são únicos em agency.txt."
+title: "agency_id_unique"
+description: "Assinala valores repetidos de `agency_id` em `agency.txt`."
 ---
 
 ## Propriedades da regra
 
 | Propriedade | Valor |
-|---|---|
+| --- | --- |
 | Rule ID | `agency_id_unique` |
-| Ficheiro | `agency.txt` |
-| Campo | `agency_id` |
-| Tipo | Identificador único |
-| Severidade | Condicional (obrigatório quando existem vários operadores; recomendado nos restantes casos) |
+| Ficheiro(s) | `agency.txt` |
+| Campo(s) | `agency_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-**Descrição do campo:** identifica o operador ou a marca de transporte representados na linha. O ficheiro pode incluir vários operadores.
-
-Mais informação em [agency.txt](/reference/gtfs/schedule/agency).
+Consulte a [definição dos campos de `agency.txt`](/reference/gtfs/schedule/agency).
 
 ## Como funciona
 
-Cada identificador preenchido tem de aparecer numa única linha de `agency.txt`. A regra não verifica o formato nem exige o preenchimento do campo.
-
-A regra avalia cada linha do `agency.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
-
-| # | Pergunta | Se sim | Se não |
-|---|---|---|---|
-| 1 | A configuração da regra manda ignorar esta verificação? | A verificação não é executada | Segue para o passo 2 |
-| 2 | O campo está vazio? | Não reporta a ausência nesta regra | Segue para o passo 3 |
-| 3 | O identificador aparece em mais de uma linha? | ❌ Reporta o problema: identificador repetido | ✅ Passa |
-
-A comparação utiliza o texto original. Os espaços e as diferenças entre maiúsculas e minúsculas não são removidos.
+A regra agrupa os registos de `agency.txt` pelo valor exato de `agency_id`, incluindo maiúsculas, espaços e zeros iniciais. Ignora células vazias ou só com espaços e a ausência do ficheiro ou da coluna. Cada valor repetido origina um problema com todas as linhas em que aparece.
 
 ## Exemplos
 
-| Valor | Resultado | Porquê |
-|---|---|---|
-| `A1` numa única linha | ✅ Passa | Identificador único |
-| `A1` e `A2` em linhas diferentes | ✅ Passa | Identificadores distintos |
-| `A1` em duas linhas | ❌ Problema | Identificador repetido |
+| Valores no ficheiro | Resultado |
+| --- | --- |
+| `A1`, `A2` | Passa. |
+| `A1`, `A1` | Reporta ambas as linhas. |
+| `A1`, `a1` | Passa, porque os valores são distintos. |
 
 ## Como corrigir
 
-| Problema | Causa provável | O que fazer |
-|---|---|---|
-| Identificador repetido | Várias linhas usam o mesmo identificador | Atribuir um `agency_id` único a cada linha de `agency.txt` e atualizar as referências nos restantes ficheiros. |
+| Problema | O que fazer |
+| --- | --- |
+| Valor repetido | Use valores distintos de `agency_id` ou corrija os registos duplicados. |

@@ -1,47 +1,38 @@
 ---
-title: "Valores válidos: momento do pagamento"
-description: "Verifica os valores aceites de payment_method em fare_attributes.txt."
+title: "fare_attributes_payment_method_valid"
+description: "Em `fare_attributes.txt`, a regra verifica se o código pertence ao conjunto `0`, `1` e às opções configuradas."
 ---
 
 ## Propriedades da regra
 
 | Propriedade | Valor |
-|---|---|
+| --- | --- |
 | Rule ID | `fare_attributes_payment_method_valid` |
-| Ficheiro | `fare_attributes.txt` |
-| Campo | `payment_method` |
-| Tipo | Valor de uma lista |
-| Severidade | Obrigatório |
+| Ficheiro(s) | `fare_attributes.txt` |
+| Campo(s) | `payment_method` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `options` com a lista de textos em `values`. |
 
-**Descrição do campo:** indica se a tarifa é paga a bordo, com `0`, ou antes do embarque, com `1`.
-
-Mais informação em [fare_attributes.txt](/reference/gtfs/schedule/fare_attributes).
+Consulte a [definição dos campos de `fare_attributes.txt` no GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#fare_attributestxt).
 
 ## Como funciona
 
-O valor preenchido de `payment_method` tem de pertencer ao conjunto aceite pela regra. A regra não verifica o preenchimento nem aplica listas adicionais da configuração da regra.
-
-A regra avalia cada linha do `fare_attributes.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
-
-| # | Pergunta | Se sim | Se não |
-|---|---|---|---|
-| 1 | A configuração da regra está desativada? | A verificação não é executada | Segue para o passo 2 |
-| 2 | O campo está vazio? | Não reporta a ausência nesta regra | Segue para o passo 3 |
-| 3 | O valor representa um número inteiro? | Segue para o passo 4 | ❌ Reporta o problema: valor inválido |
-| 4 | O valor é um dos seguintes: `0`, `1`? | ✅ Passa | ❌ Reporta o problema: valor inválido |
-
-O valor é comparado como número inteiro. Por exemplo, `01` equivale a `1`.
+Para cada valor preenchido de `payment_method`, verifica se o código pertence ao conjunto `0`, `1` e às opções configuradas. A regra retira os espaços exteriores e normaliza os inteiros para a sua representação decimal (por exemplo, `00` é comparado como `0`). Omitir o modificador ou incluir `all_options` em `values` mantém todos os códigos da regra disponíveis. Uma lista vazia rejeita todos os valores preenchidos. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor | Resultado | Porquê |
-|---|---|---|
-| `0` | ✅ Passa | Valor aceite |
-| `999` | ❌ Problema | Fora do conjunto aceite |
-| `abc` | ❌ Problema | Texto inválido |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `0` | Sem modificador | Passa. |
+| `999` | `all_options` | Reporta a linha. |
+| `0` | `values` contém só `1` | Reporta a linha, pois o código foi excluído pela configuração. |
+| Em branco | — | A célula é ignorada. |
+| `0` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
-| Problema | Causa provável | O que fazer |
-|---|---|---|
-| Valor inválido | O valor não pertence ao conjunto aceite | Usar `0`, `1` em `payment_method` em `fare_attributes.txt`. |
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Use em `payment_method` um dos códigos aceites pela regra e incluídos nas opções configuradas. |
+| Valor proibido | Deixe `payment_method` em branco na linha reportada. |

@@ -1,9 +1,9 @@
 /* * */
 
 import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
+import { getNormalizedEnvironment } from '@tmlmobilidade/go-consts-environment';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { type Extraction, type ExtractionCreate, ExtractionCreateSchema } from '@tmlmobilidade/go-types-extractions';
-import { getCurrentEnvironment } from '@tmlmobilidade/go-types-shared';
 
 import { getUserExtractions } from '../utils/get-user-extractions.js';
 
@@ -38,7 +38,7 @@ export async function createExtractionHandler(request: FastifyRequest<{ Body: Ex
 		is_locked: false,
 		processing_status: 'waiting',
 		retries: 0,
-		source_environment: getCurrentEnvironment(),
+		source_environment: getNormalizedEnvironment(),
 	});
 
 	//

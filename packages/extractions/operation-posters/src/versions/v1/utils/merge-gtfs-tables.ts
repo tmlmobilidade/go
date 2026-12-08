@@ -64,9 +64,8 @@ export function mergeGtfsTables(target: OperationPostersV1Tables | undefined, so
 			}
 		})();
 
-		// Calendar rebuilding writes trips and stop times again, so include newly added columns.
+		// Expose newly added columns to the combined file exporters.
 		for (const table of ['routes', 'trips', 'stop_times', 'shapes', 'stops'] as const) target[table].refreshColumns();
-		Object.assign(target.calendar_dates, source.calendar_dates);
 	} finally {
 		//
 		// Detach the source database on success or failure

@@ -1,0 +1,34 @@
+---
+title: "stop_times_increasing_arrival_time"
+description: "Verifica se as horas de chegada nunca diminuem ao longo de uma viagem."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stop_times_increasing_arrival_time` |
+| Ficheiro(s) | `stop_times.txt` |
+| Campo(s) | `trip_id`, `stop_sequence`, `arrival_time` |
+| Tipo de dado | Identificador, inteiro não negativo e hora do dia de serviço |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `stop_times.txt`](/reference/gtfs/schedule/stop-times).
+
+## Como funciona
+
+A regra agrupa por `trip_id`, ordena numericamente por `stop_sequence` e compara `arrival_time` de pares consecutivos. Aceita horas iguais e reporta as duas linhas quando a hora diminui. Exclui linhas sem `trip_id` ou com sequência inválida, ignora pares com horas em falta ou inválidas e ignora viagens com sequências repetidas.
+
+## Exemplos
+
+| Valores comparados | Resultado |
+| --- | --- |
+| `23:58:00`, `24:02:00` | Passa. |
+| `09:00:00`, `08:59:00` | Reporta as duas linhas. |
+| `09:00:00`, `09:00:00` | Passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Hora diminui | Corrija `arrival_time` e confirme a ordem em `stop_sequence` nas linhas da viagem. |

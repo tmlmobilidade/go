@@ -1,46 +1,38 @@
 ---
-title: "Valores válidos: serviço à sexta-feira"
-description: "Verifica os valores aceites de friday em calendar.txt."
+title: "calendar_friday_valid"
+description: "Em `calendar.txt`, a regra verifica se o código pertence ao conjunto `0`, `1` e às opções configuradas."
 ---
 
 ## Propriedades da regra
 
 | Propriedade | Valor |
-|---|---|
+| --- | --- |
 | Rule ID | `calendar_friday_valid` |
-| Ficheiro | `calendar.txt` |
-| Campo | `friday` |
-| Tipo | Valor lógico |
-| Severidade | Obrigatório |
+| Ficheiro(s) | `calendar.txt` |
+| Campo(s) | `friday` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `options` com a lista de textos em `values`. |
 
-**Descrição do campo:** indica se existe serviço à sexta-feira.
-
-Mais informação em [calendar.txt](/reference/gtfs/schedule/calendar).
+Consulte a [definição dos campos de `calendar.txt`](/reference/gtfs/schedule/calendar).
 
 ## Como funciona
 
-O valor preenchido de `friday` tem de pertencer ao conjunto aceite pela regra. A regra não verifica o preenchimento nem aplica listas adicionais da configuração da regra.
-
-A regra avalia cada linha do `calendar.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
-
-| # | Pergunta | Se sim | Se não |
-|---|---|---|---|
-| 1 | A configuração da regra está desativada? | A verificação não é executada | Segue para o passo 2 |
-| 2 | O campo está vazio? | Não reporta a ausência nesta regra | Segue para o passo 3 |
-| 3 | O valor é um dos seguintes: `0`, `1`? | ✅ Passa | ❌ Reporta o problema: valor inválido |
-
-A comparação utiliza o texto original. Os espaços e as diferenças entre maiúsculas e minúsculas não são ignorados.
+Para cada valor preenchido de `friday`, verifica se o código pertence ao conjunto `0`, `1` e às opções configuradas. A regra retira os espaços exteriores e normaliza os inteiros para a sua representação decimal (por exemplo, `00` é comparado como `0`). Omitir o modificador ou incluir `all_options` em `values` mantém todos os códigos da regra disponíveis. Uma lista vazia rejeita todos os valores preenchidos. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor | Resultado | Porquê |
-|---|---|---|
-| `0` | ✅ Passa | Valor aceite |
-| `999` | ❌ Problema | Fora do conjunto aceite |
-| `abc` | ❌ Problema | Texto diferente dos valores aceites |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `0` | Sem modificador | Passa. |
+| `999` | `all_options` | Reporta a linha. |
+| `0` | `values` contém só `1` | Reporta a linha, pois o código foi excluído pela configuração. |
+| Em branco | — | A célula é ignorada. |
+| `0` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
-| Problema | Causa provável | O que fazer |
-|---|---|---|
-| Valor inválido | O valor não pertence ao conjunto aceite | Usar `0`, `1` em `friday` em `calendar.txt`. |
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Use em `friday` um dos códigos aceites pela regra e incluídos nas opções configuradas. |
+| Valor proibido | Deixe `friday` em branco na linha reportada. |

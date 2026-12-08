@@ -22,7 +22,7 @@ Reports each duplicate nonblank vehicle_id value with all its source rows.
 Values are compared exactly. Missing tables, missing columns, and blank values
 are handled by the presence rules.
 
-[vehicles.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/vehicles
+[vehicles.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/vehicles
 */
 func (VehiclesChecks) VehiclesVehicleIDUnique(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

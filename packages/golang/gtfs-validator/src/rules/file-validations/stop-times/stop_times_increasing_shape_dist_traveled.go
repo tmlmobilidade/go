@@ -32,7 +32,7 @@ skips stops with missing trip IDs or invalid sequences, skips comparisons
 that involve missing or invalid distances, and skips trips with repeated
 sequences because their stop order is ambiguous.
 
-[stop_times.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/stop-times
+[stop_times.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/stop-times
 */
 func (StopTimesChecks) StopTimesIncreasingShapeDistTraveled(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

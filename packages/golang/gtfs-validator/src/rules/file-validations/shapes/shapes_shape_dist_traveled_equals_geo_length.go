@@ -36,7 +36,7 @@ The check skips shapes with fewer than two points, invalid coordinates,
 missing or invalid sequences, repeated sequences, or no valid declared
 distance. Each finding points to the rows that declare the maximum distance.
 
-[shapes.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/shapes
+[shapes.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/shapes
 */
 func (ShapesChecks) ShapesShapeDistTraveledEqualsGeoLength(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

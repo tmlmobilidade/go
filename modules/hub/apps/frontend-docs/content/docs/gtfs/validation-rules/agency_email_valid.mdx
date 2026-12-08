@@ -1,47 +1,34 @@
 ---
-title: "Formato do correio eletrónico"
-description: "Verifica o formato do endereço de correio eletrónico em agency_email de agency.txt."
+title: "agency_email_valid"
+description: "Em `agency.txt`, a regra verifica a sintaxe de um endereço de correio eletrónico individual."
 ---
 
 ## Propriedades da regra
 
 | Propriedade | Valor |
-|---|---|
+| --- | --- |
 | Rule ID | `agency_email_valid` |
-| Ficheiro | `agency.txt` |
-| Campo | `agency_email` |
-| Tipo | Correio eletrónico |
-| Severidade | Opcional |
+| Ficheiro(s) | `agency.txt` |
+| Campo(s) | `agency_email` |
+| Tipo de dado | Endereço de correio eletrónico |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-**Descrição do campo:** endereço de correio eletrónico monitorizado pelo serviço de apoio ao cliente do operador, para contactos diretos dos passageiros.
-
-Mais informação em [agency.txt](/reference/gtfs/schedule/agency).
+Consulte a [definição dos campos de `agency.txt`](/reference/gtfs/schedule/agency).
 
 ## Como funciona
 
-Um endereço preenchido tem de ter um formato de correio eletrónico aceite. A regra não confirma a existência da caixa de correio nem aplica listas de endereços permitidos.
-
-A regra avalia cada linha do `agency.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
-
-| # | Pergunta | Se sim | Se não |
-|---|---|---|---|
-| 1 | A configuração da regra manda ignorar esta verificação? | A verificação não é executada | Segue para o passo 2 |
-| 2 | O campo está vazio? | Não reporta a ausência nesta regra | Segue para o passo 3 |
-| 3 | O texto fica vazio depois de ignorar os espaços exteriores? | ❌ Reporta o problema: formato inválido | Segue para o passo 4 |
-| 4 | O texto é aceite como endereço de correio eletrónico? | ✅ Passa | ❌ Reporta o problema: formato inválido |
-
-Os espaços no início e no fim são ignorados na verificação do formato. Também pode ser aceite um nome acompanhado do endereço, como `Operador <apoio@operador.pt>`.
+Para cada valor preenchido de `agency_email`, verifica a sintaxe de um endereço de correio eletrónico individual. A regra retira os espaços exteriores antes de verificar. A regra também aceita um nome de apresentação, como `Apoio <apoio@example.org>`. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha.
 
 ## Exemplos
 
-| Valor | Resultado | Porquê |
-|---|---|---|
-| `apoio@operador.pt` | ✅ Passa | Endereço bem escrito |
-| `apoio-operador.pt` | ❌ Problema | Falta a `@` |
-| `apoio@` | ❌ Problema | Falta o domínio |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `apoio@example.org` | — | Passa. |
+| `apoio.example.org` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
 
 ## Como corrigir
 
-| Problema | Causa provável | O que fazer |
-|---|---|---|
-| Formato inválido | O texto não corresponde a um endereço aceite | Escrever um endereço completo em `agency_email` de `agency.txt`, por exemplo `apoio@operador.pt`. |
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `agency_email`, use um valor no formato aceite, como `apoio@example.org`. |

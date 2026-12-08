@@ -23,7 +23,7 @@ configured options when an options list is set. all_options accepts any supplied
 code. Missing or blank values are handled by the presence rule. Forbidden
 severity rejects supplied values.
 
-[calendar_dates.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/calendar-dates
+[calendar_dates.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/calendar-dates
 */
 func (CalendarDatesChecks) CalendarDatesPeriodValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

@@ -25,7 +25,7 @@ Point sequence values must be distinct within each shape. Numeric sequence
 defines point order, so CSV row order and gaps in the sequence are allowed.
 Missing shape IDs and missing or invalid sequences are handled by the field checks.
 
-[shapes.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/shapes
+[shapes.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/shapes
 */
 func (ShapesChecks) ShapesShapePtSequenceStrictlyIncreasing(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

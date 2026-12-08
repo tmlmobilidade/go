@@ -36,7 +36,7 @@ export function GtfsValidationsDetailSelectedRule() {
 	// B. Handle actions
 
 	const handleOpenDocumentation = () => {
-		const baseUrl = 'https://go.tmlmobilidade.pt/reference/gtfs/validation-rules';
+		const baseUrl = 'https://go.tmlmobilidade.pt/hub/docs/gtfs/validation-rules';
 		const ruleDocumentationUrl = `${baseUrl}/${data.selected?.ruleId}`;
 		window.open(ruleDocumentationUrl, '_blank');
 	};

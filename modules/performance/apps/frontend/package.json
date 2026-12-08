@@ -19,6 +19,7 @@
 		"@mantine/dates": "9.9.0",
 		"@tabler/icons-react": "3.55.0",
 		"@tmlmobilidade/consts": "*",
+		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-types-core": "*",
 		"@tmlmobilidade/go-types-performance": "*",
 		"@tmlmobilidade/go-types-shared": "*",

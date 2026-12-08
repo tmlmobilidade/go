@@ -25,7 +25,7 @@ Stop sequence values must be distinct within each trip. Numeric sequence
 defines stop order, so CSV row order and gaps in the sequence are allowed.
 The check skips rows with blank trip IDs or missing or invalid sequences.
 
-[stop_times.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/stop-times
+[stop_times.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/stop-times
 */
 func (StopTimesChecks) StopTimesIncreasingStopSequence(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

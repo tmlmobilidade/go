@@ -22,7 +22,7 @@ Reports each duplicate nonblank service_id value with all its source rows.
 Values are compared exactly. Missing tables, missing columns, and blank values
 are handled by the presence rules.
 
-[calendar.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/calendar
+[calendar.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/calendar
 */
 func (CalendarChecks) CalendarServiceIDUnique(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

@@ -1,46 +1,36 @@
 ---
-title: "Formato: página da linha"
-description: "Verifica o formato de route_url em routes.txt."
+title: "routes_route_url_valid"
+description: "Em `routes.txt`, a regra verifica se o valor é um URL absoluto `http` ou `https` com um nome de anfitrião e escapes válidos."
 ---
 
 ## Propriedades da regra
 
 | Propriedade | Valor |
-|---|---|
+| --- | --- |
 | Rule ID | `routes_route_url_valid` |
-| Ficheiro | `routes.txt` |
-| Campo | `route_url` |
-| Tipo | Não documentado |
-| Severidade | Não documentada |
+| Ficheiro(s) | `routes.txt` |
+| Campo(s) | `route_url` |
+| Tipo de dado | URL |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-**Descrição do campo:** endereço da página específica da linha.
-
-Mais informação em [routes.txt](/reference/gtfs/schedule/routes).
+Consulte a [definição dos campos de `routes.txt`](/reference/gtfs/schedule/routes).
 
 ## Como funciona
 
-O valor preenchido de `route_url` tem de cumprir o formato verificado por esta regra. A regra não visita a página nem confirma que esta existe.
-
-A regra avalia cada linha do `routes.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
-
-| # | Pergunta | Se sim | Se não |
-|---|---|---|---|
-| 1 | A configuração da regra está desativada? | A verificação não é executada | Segue para o passo 2 |
-| 2 | O campo está vazio? | Não reporta a ausência nesta regra | Segue para o passo 3 |
-| 3 | O endereço usa `http` ou `https`, tem um servidor e não contém texto ou codificações inválidas? | ✅ Passa | ❌ Reporta o problema: formato inválido |
-
-Os espaços no início e no fim são ignorados na verificação do formato.
+Para cada valor preenchido de `route_url`, verifica se o valor é um URL absoluto `http` ou `https` com um nome de anfitrião e escapes válidos. A regra retira os espaços exteriores antes de verificar. São rejeitados espaços e outros caracteres reservados sem codificação. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor | Resultado | Porquê |
-|---|---|---|
-| `https://operador.pt/info` | ✅ Passa | Endereço aceite |
-| `operador.pt/info` | ❌ Problema | Falta o protocolo |
-| `https://operador.pt/a b` | ❌ Problema | Espaço no endereço |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `https://example.org/horarios` | — | Passa. |
+| `/horarios` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `https://example.org/horarios` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
-| Problema | Causa provável | O que fazer |
-|---|---|---|
-| Formato inválido | O valor não cumpre o formato verificado | Escrever um endereço completo com `http` ou `https` em `route_url` em `routes.txt`. |
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `route_url`, use um valor no formato aceite, como `https://example.org/horarios`. |
+| Valor proibido | Deixe `route_url` em branco na linha reportada. |

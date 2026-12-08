@@ -22,7 +22,7 @@ Accepted values include 0, 1.
 Configured options may narrow that list. all_options bypasses the configured list.
 Missing or blank values are handled by the presence rule. Forbidden severity rejects supplied values.
 
-[calendar.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/calendar
+[calendar.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/calendar
 */
 func (CalendarChecks) CalendarSundayValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

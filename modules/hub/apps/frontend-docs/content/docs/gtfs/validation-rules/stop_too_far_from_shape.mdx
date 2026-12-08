@@ -1,0 +1,39 @@
+---
+title: "stop_too_far_from_shape"
+description: "Verifica se cada paragem está dentro da distância configurada dos traçados das viagens que a servem."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stop_too_far_from_shape` |
+| Ficheiro(s) | `stops.txt`, `trips.txt`, `stop_times.txt`, `shapes.txt` |
+| Campo(s) | `stop_id`, `trip_id`, `stop_lat`, `stop_lon`, `route_id`, `direction_id`, `shape_id`, `shape_pt_lat`, `shape_pt_lon`, `shape_pt_sequence` |
+| Tipo de dado | Coordenadas, identificadores, sequência numérica |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `options` com exatamente uma distância finita e não negativa, em metros, em `values`. |
+
+## Como funciona
+
+Para cada grupo de `route_id` e `direction_id`, a regra verifica se cada par de coordenadas de paragem está à distância configurada ou menos de cada traçado usado por uma viagem que serve essa paragem. Mede a distância ao segmento mais próximo da forma esférica, usando os pontos do traçado por `shape_pt_sequence` numérico. Viagens repetidas para a mesma paragem e traçado no grupo geram apenas um finding na linha de `stops.txt`.
+
+A regra exige `trips.txt`, `stop_times.txt`, `stops.txt` e `shapes.txt`. Ignora dados em falta, referências não resolvidas ou ambíguas, coordenadas inválidas, viagens sem rota/sentido válido e formas com menos de dois pontos ou coordenadas/sequências inválidas ou duplicadas. O modificador é obrigatório, por exemplo `["20"]` em `values`. Se faltar ou for inválido, a regra devolve um erro de configuração. Com severidade `ignore`, a regra é ignorada.
+
+## Como se relacionam
+
+`trips.txt` relaciona viagens com `route_id`, `direction_id` e `shape_id`; `stop_times.txt` liga as viagens às paragens; `stops.txt` fornece as coordenadas; `shapes.txt` fornece os pontos do traçado. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#stopstxt).
+
+## Exemplos
+
+| Distância configurada | Estado | Resultado |
+|---|---|---|
+| `20` metros | Paragem a 12 m de todos os traçados relevantes | Passa. |
+| `20` metros | Paragem a 24 m de um traçado relevante | A linha da paragem é reportada. |
+| `20` metros | Traçado com um ponto ou com coordenadas inválidas | O traçado é ignorado. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Paragem afastada | Confirme as coordenadas em `stops.txt` e os pontos e a ordem do traçado em `shapes.txt`; ajuste os dados para que a distância não exceda o limite configurado. |

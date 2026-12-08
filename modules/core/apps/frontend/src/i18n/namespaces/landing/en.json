@@ -47,14 +47,14 @@
 		"hub": {
 			"open_data": {
 				"description": "Up-to-date, real-time public information, with no usage limits. Publishing the service offer in an open and interoperable way is essential to increase passenger trust and satisfaction in the transport system.",
-				"subtitle": "Quality open data",
+				"subtitle": "Quality open data.",
 				"title": "Hub"
 			}
 		},
 		"infrastructure": {
 			"stops": {
 				"description": "A unified stop database for every operator, with the essential features to keep it organised and always up to date.",
-				"subtitle": "Keep your stop database up to date"
+				"subtitle": "Keep your stop database up to date."
 			},
 			"title": "Infrastructure"
 		},
@@ -79,22 +79,22 @@
 		"operation": {
 			"alerts": {
 				"description": "Communicate with passengers in real time to avoid surprises when there are unexpected changes to what was planned. Increase passenger satisfaction and trust in your operation.",
-				"subtitle": "Stay close to your passengers in unexpected situations"
+				"subtitle": "Stay close to your passengers in unexpected situations."
 			},
 			"plans": {
 				"description": "A clear approval flow for operation plans (GTFS), automatic error validation, and a historical record of every change made, to ensure traceability and transparency.",
-				"subtitle": "Keep a history of changes to your operation"
+				"subtitle": "Keep a history of changes to your operation."
 			},
 			"rides": {
 				"description": "Each ride is monitored and analysed individually and in real time, so failures to deliver the planned service can be identified and corrected. Export detailed reports for analysis and decision-making.",
-				"subtitle": "Follow every trip with ease"
+				"subtitle": "Follow every trip with ease."
 			},
 			"title": "Operation"
 		},
 		"performance": {
 			"performance": {
 				"description": "GO lets you track the performance of your operation with detailed reports on service adherence, cost and revenue, and trend analysis for decision-making.",
-				"subtitle": "Automatic performance KPIs for your operation"
+				"subtitle": "Automatic performance KPIs for your operation."
 			},
 			"title": "Performance"
 		}
