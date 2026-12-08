@@ -62,9 +62,9 @@ export function getPageMetadata(pageName: string = ''): Metadata {
 		metadataBase: getModuleConfig(process.env.NEXT_PUBLIC_MODULE_TAG, 'frontend_url'),
 		openGraph: {
 			alternateLocale: ['en', 'es'],
-			description: 'O GO é uma plataforma aberta para gerir redes de transporte público de forma mais ágil e disponibilizar aos passageiros informação atualizada e em tempo real.',
+			description: 'O GO é uma plataforma aberta para gerir redes de transporte público de forma ágil e disponibilizar aos passageiros informação atualizada e em tempo real.',
 			images: [{
-				alt: 'GO • Gestão Inteligente da Mobilidade',
+				alt: 'Gestão Inteligente da Mobilidade',
 				height: 900,
 				url: openGraphImageUrl,
 				width: 1200,
