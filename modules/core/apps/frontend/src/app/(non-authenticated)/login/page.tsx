@@ -11,22 +11,22 @@ export default async function Page() {
 	//
 
 	//
-	// A. Setup variables
+	// Fetch session token from cookies
 
 	const sessionCookies = await cookies();
-	const sessionToken = sessionCookies.get('session_token');
+	const sessionToken = sessionCookies.get('session_token')?.value;
 
 	//
-	// B. Handle actions
+	// Check if the user is authenticated by making a request
+	// to the /me/user endpoint. This will fail if the user
+	// is not authenticated.
 
-	if (sessionToken.value) {
+	if (sessionToken) {
 		try {
-			// Check if the user is authenticated by making a request
-			// to the /me/user endpoint. This will fail if the user is not authenticated.
 			const response = await fetch(API_REGISTRY.core.ME_LIST_ME_USER, {
 				cache: 'no-store',
 				headers: {
-					Cookie: `session_token=${encodeURIComponent(sessionToken.value)}`,
+					Cookie: `session_token=${encodeURIComponent(sessionToken)}`,
 				},
 				signal: AbortSignal.timeout(5_000),
 			});
