@@ -25,7 +25,7 @@ At forbidden severity, rejects supplied values.
 
 [trips.txt]: https://gtfs.org/schedule/reference/#trips
 */
-func (TripsChecks) TripsTripRouteIDExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
+func (TripsChecks) TripsRouteIDExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 
 	//
 	// 1. Reject supplied values when the field is forbidden

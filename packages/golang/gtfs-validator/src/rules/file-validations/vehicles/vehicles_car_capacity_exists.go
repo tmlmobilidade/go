@@ -21,7 +21,7 @@ import (
 Requires the car_capacity column and a nonblank value on each row at error severity.
 A missing table is handled by the file presence rule. Forbidden severity rejects supplied values.
 
-[vehicles.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/vehicles
+[vehicles.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/vehicles
 */
 func (VehiclesChecks) VehiclesCarCapacityExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

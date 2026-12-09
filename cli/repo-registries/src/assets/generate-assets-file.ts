@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { ASSETS_OUTPUT_FILE, SHARED_ASSETS_DIR, SKIP_PUBLIC_ENTRIES } from '../shared/constants.js';
+import { filterGitIgnored } from '../shared/filter-git-ignored.js';
 import { type FrontendApp } from '../shared/types.js';
 import { collectAssetEntries } from './collect-asset-entries.js';
 import { emitGroup } from './emit-group.js';
@@ -21,6 +22,7 @@ export async function generateAssetsFile(apps: FrontendApp[]) {
 
 		const localEntries = new Map<string, string>();
 		const publicEntries = await fs.promises.readdir(app.publicDir, { withFileTypes: true });
+		const localFiles: string[] = [];
 
 		for (const entry of publicEntries) {
 			if (SKIP_PUBLIC_ENTRIES.has(entry.name)) continue;
@@ -37,12 +39,17 @@ export async function generateAssetsFile(apps: FrontendApp[]) {
 					localEntries.set(key, url);
 				}
 			} else if (entry.isFile()) {
-				const key = toAssetKey(entry.name);
-				if (localEntries.has(key)) {
-					throw new Error(`Duplicate local asset key "${key}" in ${app.groupKey}`);
-				}
-				localEntries.set(key, `/${entry.name}`);
+				localFiles.push(full);
 			}
+		}
+
+		for (const full of filterGitIgnored(localFiles)) {
+			const name = path.basename(full);
+			const key = toAssetKey(name);
+			if (localEntries.has(key)) {
+				throw new Error(`Duplicate local asset key "${key}" in ${app.groupKey}`);
+			}
+			localEntries.set(key, `/${name}`);
 		}
 
 		if (localEntries.size > 0) {

@@ -1,49 +1,36 @@
 ---
-title: "Capacidade para automóveis"
-description: "A regra verifica se a capacidade preenchida é um número inteiro não negativo."
+title: "vehicles_car_capacity_valid"
+description: "Em `vehicles.txt`, a regra verifica se o valor é um inteiro decimal não negativo representável em 64 bits."
 ---
 
 ## Propriedades da regra
 
 | Propriedade | Valor |
-|---|---|
+| --- | --- |
 | Rule ID | `vehicles_car_capacity_valid` |
-| Ficheiro | `vehicles.txt` |
-| Campo | `car_capacity` |
-| Tipo | Número inteiro não negativo |
-| Severidade | Opcional (obrigatório para operadores que transportam automóveis) |
+| Ficheiro(s) | `vehicles.txt` |
+| Campo(s) | `car_capacity` |
+| Tipo de dado | Inteiro não negativo |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-**Descrição do campo:** número de veículos ligeiros de dimensões normais que podem ser transportados, sobretudo em embarcações. O valor `0` indica que não é permitido o seu embarque.
-
-Mais informação em [vehicles.txt](/reference/gtfs/schedule/vehicles).
+Consulte a [definição dos campos de `vehicles.txt`](/reference/gtfs/schedule/vehicles).
 
 ## Como funciona
 
-A regra verifica se a capacidade preenchida é um número inteiro não negativo. Não confirma a capacidade real do veículo nem compara capacidades entre campos.
-
-A regra avalia cada linha do `vehicles.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
-
-| # | Pergunta | Se sim | Se não |
-|---|---|---|---|
-| 1 | O campo está vazio? | ✅ Passa; o preenchimento é verificado separadamente | Continua |
-| 2 | O texto pode ser lido como um número inteiro? | Continua | Assinala capacidade inválida |
-| 3 | O número é negativo? | Assinala capacidade inválida | ✅ Passa |
-
-Os espaços não são removidos. Zeros iniciais e o sinal `+` são aceites. Valores demasiado grandes para serem lidos como inteiros são rejeitados. A regra não consulta opções configuradas.
-
-O resultado depende da configuração da regra: obrigatório reprova; recomendado passa com aviso; informativo passa com informação. O aviso antecipa uma futura exigência, mas só reprova quando a configuração passar a obrigatório. Os exemplos de reprovação pressupõem configuração obrigatória e condições de execução cumpridas.
+Para cada valor preenchido de `car_capacity`, verifica se o valor é um inteiro decimal não negativo representável em 64 bits. A regra retira os espaços exteriores antes de verificar. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor | Resultado | Porquê |
-|---|---|---|
-| `0` | ✅ Passa | Capacidade nula aceite |
-| `-1` | ❌ Reprova | Número negativo |
-| `1.5` | ❌ Reprova | Número não inteiro |
-| `9999999999999999999999999` | ❌ Reprova | Número demasiado grande |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `0` | — | Passa. |
+| `-1` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `0` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
-| Problema | Causa provável | O que fazer |
-|---|---|---|
-| Capacidade inválida | O valor não é um inteiro não negativo legível | Corrigir `car_capacity` em `vehicles.txt` para um número inteiro igual ou superior a zero. |
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `car_capacity`, use um valor no formato aceite, como `0`. |
+| Valor proibido | Deixe `car_capacity` em branco na linha reportada. |

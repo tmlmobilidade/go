@@ -1,0 +1,34 @@
+---
+title: "stop_times_increasing_stop_sequence"
+description: "Verifica se os valores numéricos de `stop_sequence` são distintos em cada viagem."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stop_times_increasing_stop_sequence` |
+| Ficheiro(s) | `stop_times.txt` |
+| Campo(s) | `trip_id`, `stop_sequence` |
+| Tipo de dado | Identificador e inteiro não negativo |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `stop_times.txt`](/reference/gtfs/schedule/stop-times).
+
+## Como funciona
+
+A regra agrupa os registos por `trip_id` e reporta todas as linhas de cada valor repetido de `stop_sequence`. Compara os valores como inteiros, aceitando saltos na numeração e qualquer ordem física das linhas no CSV. Ignora linhas sem `trip_id` ou sem sequência inteira não negativa.
+
+## Exemplos
+
+| Valores comparados | Resultado |
+| --- | --- |
+| `5`, `1`, `3` | Passa. |
+| `1`, `01` | Reporta ambas as linhas. |
+| A mesma sequência em grupos diferentes | Passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Sequência repetida | Atribua valores numéricos distintos de `stop_sequence` no mesmo `trip_id`, seguindo a ordem real do viagem. |

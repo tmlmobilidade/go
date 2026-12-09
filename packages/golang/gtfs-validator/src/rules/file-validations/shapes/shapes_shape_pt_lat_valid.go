@@ -22,7 +22,7 @@ import (
 Checks that each supplied shape_pt_lat is a latitude between -90 and 90 degrees.
 Missing or blank values are handled by the presence rule. Forbidden severity rejects supplied values.
 
-[shapes.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/shapes
+[shapes.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/shapes
 */
 func (ShapesChecks) ShapesShapePtLatValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

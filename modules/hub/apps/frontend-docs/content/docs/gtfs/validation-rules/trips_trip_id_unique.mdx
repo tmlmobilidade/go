@@ -1,46 +1,34 @@
 ---
-title: "Identificador único da viagem"
-description: "A regra procura identificadores repetidos em `trips.txt`."
+title: "trips_trip_id_unique"
+description: "Assinala valores repetidos de `trip_id` em `trips.txt`."
 ---
 
 ## Propriedades da regra
 
 | Propriedade | Valor |
-|---|---|
+| --- | --- |
 | Rule ID | `trips_trip_id_unique` |
-| Ficheiro | `trips.txt` |
-| Campo | `trip_id` |
-| Tipo | Identificador único |
-| Severidade | Obrigatório |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `trip_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-**Descrição do campo:** identifica uma viagem.
-
-Mais informação em [trips.txt](/reference/gtfs/schedule/trips).
+Consulte a [definição dos campos de `trips.txt`](/reference/gtfs/schedule/trips).
 
 ## Como funciona
 
-A regra procura identificadores repetidos em `trips.txt`. Não verifica o comprimento nem o preenchimento.
-
-A regra avalia cada linha do `trips.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
-
-| # | Pergunta | Se sim | Se não |
-|---|---|---|---|
-| 1 | O mesmo valor aparece em mais de uma linha? | Assinala identificador repetido | ✅ Passa |
-
-Os espaços não são removidos. As comparações de texto distinguem maiúsculas e minúsculas. 
-
-O resultado depende da configuração da regra: obrigatório reprova; recomendado passa com aviso; informativo passa com informação. O aviso antecipa uma futura exigência, mas só reprova quando a configuração passar a obrigatório. Os exemplos de reprovação pressupõem configuração obrigatória. As condições de execução e as dependências configuradas têm de estar cumpridas.
+A regra agrupa os registos de `trips.txt` pelo valor exato de `trip_id`, incluindo maiúsculas, espaços e zeros iniciais. Ignora células vazias ou só com espaços e a ausência do ficheiro ou da coluna. Cada valor repetido origina um problema com todas as linhas em que aparece.
 
 ## Exemplos
 
-| Valor | Resultado | Porquê |
-|---|---|---|
-| `T1` (uma linha) | ✅ Passa | Identificador único |
-| `T1` (duas linhas) | ❌ Reprova | Identificador repetido |
-| `T1` e `t1` | ✅ Passa | Textos diferentes |
+| Valores no ficheiro | Resultado |
+| --- | --- |
+| `A1`, `A2` | Passa. |
+| `A1`, `A1` | Reporta ambas as linhas. |
+| `A1`, `a1` | Passa, porque os valores são distintos. |
 
 ## Como corrigir
 
-| Problema | Causa provável | O que fazer |
-|---|---|---|
-| Identificador repetido | Várias linhas usam o mesmo identificador | Atribuir um `trip_id` único a cada viagem em `trips.txt` e atualizar as referências em `stop_times.txt`. |
+| Problema | O que fazer |
+| --- | --- |
+| Valor repetido | Use valores distintos de `trip_id` ou corrija os registos duplicados. |

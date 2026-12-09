@@ -22,7 +22,7 @@ Reports each duplicate nonblank stop_code value with all its source rows.
 Values are compared exactly. Missing tables, missing columns, and blank values
 are handled by the presence rules.
 
-[stops.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/stops
+[stops.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/stops
 */
 func (StopsChecks) StopsStopCodeUnique(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

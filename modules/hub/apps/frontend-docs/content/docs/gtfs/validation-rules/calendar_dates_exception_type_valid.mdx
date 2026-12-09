@@ -1,46 +1,38 @@
 ---
-title: "Tipo de exceção do serviço"
-description: "Verifica se o tipo de exceção representa o número inteiro 1 ou 2."
+title: "calendar_dates_exception_type_valid"
+description: "Em `calendar_dates.txt`, a regra verifica se o código pertence ao conjunto `1`, `2` e às opções configuradas."
 ---
 
 ## Propriedades da regra
 
 | Propriedade | Valor |
-|---|---|
+| --- | --- |
 | Rule ID | `calendar_dates_exception_type_valid` |
-| Ficheiro | `calendar_dates.txt` |
-| Campo | `exception_type` |
-| Tipo | Valor de uma lista |
-| Severidade | Obrigatório |
+| Ficheiro(s) | `calendar_dates.txt` |
+| Campo(s) | `exception_type` |
+| Tipo de dado | Enumeração |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `options` com a lista de textos em `values`. |
 
-**Descrição do campo:** indica se o serviço é acrescentado ou retirado na data indicada em `date`.
-
-Mais informação em [calendar_dates.txt](/reference/gtfs/schedule/calendar_dates).
+Consulte a [definição dos campos de `calendar_dates.txt`](/reference/gtfs/schedule/calendar-dates).
 
 ## Como funciona
 
-Verifica se o tipo de exceção representa o número inteiro 1 ou 2. A regra não verifica o preenchimento nem a existência do serviço ou da data.
-
-A regra avalia cada linha do `calendar_dates.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
-
-| # | Pergunta | Se sim | Se não |
-|---|---|---|---|
-| 1 | A configuração da regra está desativada? | A verificação não é executada | Segue para o passo 2 |
-| 2 | O campo está vazio? | Não reporta a ausência nesta regra | Segue para o passo 3 |
-| 3 | O valor representa um número inteiro igual a `1` ou `2`? | ✅ Passa | ❌ Reporta o problema: tipo de exceção inválido |
-
-O valor é comparado como número inteiro; `01` equivale a `1`. Os espaços não são removidos.
+Para cada valor preenchido de `exception_type`, verifica se o código pertence ao conjunto `1`, `2` e às opções configuradas. A regra retira os espaços exteriores e normaliza os inteiros para a sua representação decimal (por exemplo, `00` é comparado como `0`). Omitir o modificador ou incluir `all_options` em `values` mantém todos os códigos da regra disponíveis. Uma lista vazia rejeita todos os valores preenchidos. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor | Resultado | Porquê |
-|---|---|---|
-| `1` | ✅ Passa | Tipo de exceção aceite |
-| `3` | ❌ Problema | Tipo fora do conjunto aceite |
-| `abc` | ❌ Problema | Texto em vez de número inteiro |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `1` | Sem modificador | Passa. |
+| `999` | `all_options` | Reporta a linha. |
+| `1` | `values` contém só `2` | Reporta a linha, pois o código foi excluído pela configuração. |
+| Em branco | — | A célula é ignorada. |
+| `1` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
-| Problema | Causa provável | O que fazer |
-|---|---|---|
-| Tipo de exceção inválido | O valor não representa um ou dois | Usar `1` para acrescentar serviço ou `2` para retirar serviço em `exception_type` de `calendar_dates.txt`. |
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Use em `exception_type` um dos códigos aceites pela regra e incluídos nas opções configuradas. |
+| Valor proibido | Deixe `exception_type` em branco na linha reportada. |

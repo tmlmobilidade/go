@@ -23,7 +23,7 @@ import (
 Arrival must be on or before departure at the same stop. Equal times are
 valid. Rows with missing or malformed times are handled by the field checks.
 
-[stop_times.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/stop-times
+[stop_times.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/stop-times
 */
 func (StopTimesChecks) StopTimesArrivalTimeBeforeDepartureTime(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

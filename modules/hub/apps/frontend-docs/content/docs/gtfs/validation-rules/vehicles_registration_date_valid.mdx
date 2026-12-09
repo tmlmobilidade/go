@@ -1,49 +1,36 @@
 ---
-title: "Data válida da primeira matrícula"
-description: "A regra verifica o formato e a existência da data no calendário."
+title: "vehicles_registration_date_valid"
+description: "Em `vehicles.txt`, a regra verifica se a data existe no calendário e segue o formato `AAAAMMDD`, com ano superior a zero."
 ---
 
 ## Propriedades da regra
 
 | Propriedade | Valor |
-|---|---|
+| --- | --- |
 | Rule ID | `vehicles_registration_date_valid` |
-| Ficheiro | `vehicles.txt` |
-| Campo | `registration_date` |
-| Tipo | Data |
-| Severidade | Obrigatório |
+| Ficheiro(s) | `vehicles.txt` |
+| Campo(s) | `registration_date` |
+| Tipo de dado | Data (`AAAAMMDD`) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-**Descrição do campo:** data em que o veículo foi matriculado pela primeira vez, em qualquer local. Permite determinar a idade do veículo e usa o formato `AAAAMMDD`.
-
-Mais informação em [vehicles.txt](/reference/gtfs/schedule/vehicles).
+Consulte a [definição dos campos de `vehicles.txt`](/reference/gtfs/schedule/vehicles).
 
 ## Como funciona
 
-A regra verifica o formato e a existência da data no calendário. Não confirma a data real de matrícula nem rejeita datas futuras.
-
-A regra avalia cada linha do `vehicles.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
-
-| # | Pergunta | Se sim | Se não |
-|---|---|---|---|
-| 1 | O campo está vazio? | ✅ Passa; o preenchimento é verificado separadamente | Continua |
-| 2 | O texto tem oito posições? | Continua | Assinala data inválida |
-| 3 | O texto representa uma data válida no formato ano, mês e dia? | ✅ Passa | Assinala data inválida |
-
-Os espaços não são removidos. O formato esperado é `AAAAMMDD`, sem separadores. A regra considera os anos bissextos e não consulta opções configuradas.
-
-O resultado depende da configuração da regra: obrigatório reprova; recomendado passa com aviso; informativo passa com informação. O aviso antecipa uma futura exigência, mas só reprova quando a configuração passar a obrigatório. Os exemplos de reprovação pressupõem configuração obrigatória e condições de execução cumpridas.
+Para cada valor preenchido de `registration_date`, verifica se a data existe no calendário e segue o formato `AAAAMMDD`, com ano superior a zero. A regra retira os espaços exteriores antes de verificar. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor | Resultado | Porquê |
-|---|---|---|
-| `20240229` | ✅ Passa | Data válida num ano bissexto |
-| `20230229` | ❌ Reprova | Dia inexistente |
-| `20241301` | ❌ Reprova | Mês inexistente |
-| `2024-02-29` | ❌ Reprova | Formato com separadores |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `20240229` | — | Passa. |
+| `20230229` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `20240229` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
-| Problema | Causa provável | O que fazer |
-|---|---|---|
-| Data inválida | Formato incorreto ou data inexistente | Corrigir `registration_date` em `vehicles.txt` para a data da primeira matrícula no formato `AAAAMMDD`. |
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `registration_date`, use um valor no formato aceite, como `20240229`. |
+| Valor proibido | Deixe `registration_date` em branco na linha reportada. |

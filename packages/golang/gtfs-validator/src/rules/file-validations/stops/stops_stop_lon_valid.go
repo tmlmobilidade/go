@@ -22,7 +22,7 @@ import (
 Checks that each supplied stop_lon is a longitude between -180 and 180 degrees.
 Missing or blank values are handled by the presence rule. Forbidden severity rejects supplied values.
 
-[stops.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/stops
+[stops.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/stops
 */
 func (StopsChecks) StopsStopLonValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

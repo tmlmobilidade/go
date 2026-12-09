@@ -24,6 +24,8 @@ import { exportStopsToCanvasExtFile } from './exports/stops_to_canvas_ext.js';
 import { exportTripsFile } from './exports/trips.js';
 import { type OperationPostersV1Tables } from './types/context.js';
 import { type ExportHitouchConfig, type ExportHitouchOptions } from './types/export-hitouch-config.js';
+import { type CalendarService } from './types/interfaces.js';
+import { buildPeriodSections } from './utils/build-periods-sections.js';
 import { buildShapeExtensions } from './utils/build-shape-extensions.js';
 import { initContext } from './utils/init-context.js';
 import { mergeGtfsTables } from './utils/merge-gtfs-tables.js';
@@ -111,13 +113,7 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 					}
 				}
 				sqlGtfs = mergeGtfsTables(sqlGtfs, importedGtfs);
-
-				//
-				// Preserve service ownership before cleaning up the imported database.
-				// Calendar export uses the source plan to classify operating dates later.
-				for (const serviceId of Object.keys(importedGtfs.calendar_dates)) {
-					plansByService.set(serviceId, plan);
-				}
+				for (const service of planServices) services.push(service);
 
 				Logger.info({ message: `Imported plan ${plan._id} into the combined poster database.` });
 			} finally {
@@ -136,8 +132,7 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 		Logger.info({ message: `Exporting ${plans.length} plans to one HiTouch GTFS...` });
 		const exportTimer = new Timer();
 
-		// Rebuild services once: every exporter must use the final trip and stop-time IDs.
-		const services = await prepareCalendarServices(sqlGtfs, plansByService);
+		const sections = buildPeriodSections(services);
 		const shapeExtensions = buildShapeExtensions(sqlGtfs.trips.all());
 
 		const routeIds = await exportRoutesFile(context, sqlGtfs);
@@ -146,7 +141,7 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 		const results = await Promise.allSettled([
 			exportCalendarFile(context, services, exportConfig),
 			exportCalendarDatesFile(context, services),
-			exportCalendarAssignmentsExtFile(context, services),
+			exportCalendarAssignmentsExtFile(context, sections),
 			exportRoutesToCanvasExtFile(context, sqlGtfs, exportConfig, routeIds),
 			exportTripsFile(context, sqlGtfs, routeIds),
 			exportStopTimesFile(context, sqlGtfs),
@@ -158,7 +153,7 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 				// Keep writes to the shared agency file in plan order.
 				for (const plan of plans) await exportAgencyFile(context, plan);
 			})(),
-			exportDayTypesFile(context),
+			exportDayTypesFile(context, sections),
 		]);
 
 		const failedExport = results.find(result => result.status === 'rejected');

@@ -30,7 +30,7 @@ stop_sequence order. Equal times are valid. The check skips rows without a
 trip ID or valid sequence, comparisons involving missing or malformed times,
 and trips with repeated sequences because their stop order is ambiguous.
 
-[stop_times.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/stop-times
+[stop_times.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/stop-times
 */
 func (StopTimesChecks) StopTimesIncreasingArrivalTime(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

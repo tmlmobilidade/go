@@ -21,7 +21,7 @@ import (
 Requires the day_type column and a nonblank value on each row.
 A missing table is handled by the file presence rule. Forbidden severity rejects supplied values.
 
-[calendar_dates.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/calendar-dates
+[calendar_dates.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/calendar-dates
 */
 func (CalendarDatesChecks) CalendarDatesDayTypeExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

@@ -23,7 +23,7 @@ Requires an agency ID on each row when agency.txt defines multiple agencies
 or when this rule has error severity. Forbidden severity rejects supplied values.
 The file presence rules handle missing tables.
 
-[routes.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes
+[routes.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/routes
 */
 func (RoutesChecks) RoutesAgencyIDExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

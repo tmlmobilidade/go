@@ -21,7 +21,7 @@ import (
 Requires the feed_publisher_name column and a nonblank value on each row at error severity.
 A missing table is handled by the file presence rule. Forbidden severity rejects supplied values.
 
-[feed_info.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/feed-info
+[feed_info.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/feed-info
 */
 func (FeedInfoChecks) FeedInfoFeedPublisherNameExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

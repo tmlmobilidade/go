@@ -25,7 +25,7 @@ The start date must be on or before the end date. Equal dates define a
 single-day feed validity interval because the end date is inclusive. This check skips rows
 with missing or invalid dates, which the presence and format rules handle.
 
-[feed_info.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/feed-info
+[feed_info.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/feed-info
 */
 func (FeedInfoChecks) FeedInfoStartDateBeforeEndDate(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

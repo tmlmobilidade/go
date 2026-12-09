@@ -1,55 +1,40 @@
 /* * */
 
-import { OperationalDateIntSchema } from '@tmlmobilidade/go-types-shared';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Tables } from '../types/context.js';
 import { type DateGroup } from '../types/interfaces.js';
-import { type GtfsCalendar, type GtfsDate } from '../types/interfaces.js';
 
 /* * */
 
-export function groupServiceDates(tables: OperationPostersV1Tables, serviceIds: Set<string>, calendar: GtfsCalendar, datesByService: Map<string, DateGroup[]>): DateGroup[] {
+export function groupServiceDates(serviceIds: Set<string>, datesByService: ReadonlyMap<string, ReadonlyMap<string, DateGroup>>): DateGroup[] {
 	//
 
 	//
-	// Prepare date groups for each day type
+	// Prepare date groups for each period and day type
 
-	const groups = new Map<GtfsDate['day_type'], DateGroup>();
+	const groups = new Map<string, DateGroup>();
 
 	//
-	// Classify each source service once per plan calendar, then reuse its date groups
+	// Merge the source services' dates within each period and day type
 
 	for (const serviceId of serviceIds) {
-		let serviceGroups = datesByService.get(serviceId);
-		if (!serviceGroups) {
-			const serviceDates = new Map<GtfsDate['day_type'], DateGroup>();
-			for (const gtfsDate of tables.calendar_dates[serviceId]) {
-				const date = OperationalDateIntSchema.parse(gtfsDate);
-				const metadata = calendar.dates.get(date);
-				if (!metadata) throw new Error(`Date ${date} for service_id ${serviceId} has no generated date metadata.`);
-				let group = serviceDates.get(metadata.day_type);
-				if (!group) {
-					group = { dates: new Set(), day_type: metadata.day_type };
-					serviceDates.set(metadata.day_type, group);
-				}
-				group.dates.add(date);
-			}
-			serviceGroups = [...serviceDates.values()];
-			datesByService.set(serviceId, serviceGroups);
-		}
+		const serviceGroups = datesByService.get(serviceId);
+		if (!serviceGroups) throw new Error(`No active calendar dates for service_id ${serviceId}.`);
 
-		for (const serviceGroup of serviceGroups) {
-			let group = groups.get(serviceGroup.day_type);
+		for (const [key, serviceGroup] of serviceGroups) {
+			let group = groups.get(key);
 			if (!group) {
-				group = { dates: new Set(), day_type: serviceGroup.day_type };
-				groups.set(serviceGroup.day_type, group);
+				group = { ...serviceGroup, dates: new Set() };
+				groups.set(key, group);
 			}
 			for (const date of serviceGroup.dates) group.dates.add(date);
 		}
 	}
 
 	//
-	// Return the date groups
+	// Return date groups
 
-	return [...groups.values()];
+	const dateGroups = [...groups.values()];
+	Logger.info({ message: `Grouped ${dateGroups.length} date groups for ${serviceIds.size} services.` });
+	return dateGroups;
 }

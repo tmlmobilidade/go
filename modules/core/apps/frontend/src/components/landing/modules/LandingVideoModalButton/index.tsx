@@ -26,7 +26,7 @@ export function LandingVideoModalButton({ videoId }: LandingVideoModalButtonProp
 			<Image
 				className={styles.image}
 				fallbackSrc="/images/landing/video-modal-button.png"
-				src={`${process.env.NEXT_PUBLIC_BASE_PATH}/shared/landing/modules/${videoId}/${videoId}-thumbnail.jpg`}
+				src={`${process.env.NEXT_PUBLIC_BASE_PATH}/landing/modules/${videoId}/${videoId}-thumbnail.jpg`}
 			/>
 		</div>
 	);

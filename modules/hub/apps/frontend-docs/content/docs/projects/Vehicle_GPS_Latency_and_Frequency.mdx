@@ -19,11 +19,15 @@ Cada posição GPS foi associada a uma **grelha espacial H3** de resolução 8 (
 
 - **Latência da telemetria**: o atraso de transmissão entre a criação da posição no veículo e a sua receção no servidor, em segundos:
 
-  $$\Delta t = t_{\text{received}} - t_{\text{created}}$$
+  $$
+  \Delta t = t_{\text{received}} - t_{\text{created}}
+  $$
 
 - **Frequência de amostragem**: a cadência de envio, medida em cada percurso de um veículo (viagem) dentro de cada célula, em posições por segundo:
 
-  $$f = \frac{N_{\text{eventos}} - 1}{\Delta t_{\text{intervalo}}}$$
+  $$
+  f = \frac{N_{\text{eventos}} - 1}{\Delta t_{\text{intervalo}}}
+  $$
 
 As agregações cobrem cada operador individualmente e dois conjuntos:
 

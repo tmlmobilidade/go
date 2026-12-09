@@ -47,14 +47,14 @@
 		"hub": {
 			"open_data": {
 				"description": "Informação ao público atualizada e em tempo real, sem limites de utilização. Publicar a oferta de forma aberta e interoperável é essencial para aumentar a confiança e satisfação dos passageiros no sistema de transportes.",
-				"subtitle": "Dados abertos de qualidade",
+				"subtitle": "Dados abertos de qualidade.",
 				"title": "Hub"
 			}
 		},
 		"infrastructure": {
 			"stops": {
 				"description": "Uma base de paragens unificada para todos os operadores, com funcionalidades essenciais para a manter organizada e sempre atualizada.",
-				"subtitle": "Mantém a tua base de paragens em dia"
+				"subtitle": "Mantém a tua base de paragens em dia."
 			},
 			"title": "Infraestrutura"
 		},
@@ -79,22 +79,22 @@
 		"operation": {
 			"alerts": {
 				"description": "Comunica com os passageiros em tempo real para evitar surpresas quando há alterações inesperadas ao que estava planeado. Aumenta a satisfação dos passageiros e a confiança na tua operação.",
-				"subtitle": "Aproxima os teus passageiros em situações inesperadas"
+				"subtitle": "Aproxima os teus passageiros em situações inesperadas."
 			},
 			"plans": {
 				"description": "Fluxo claro de aprovação de planos de operação (GTFS), validação automática de erros e um registo histórico de todas as alterações realizadas para garantir a rastreabilidade e a transparência.",
-				"subtitle": "Mantém um histórico de alterações da tua operação"
+				"subtitle": "Mantém um histórico de alterações da tua operação."
 			},
 			"rides": {
 				"description": "Cada circulação é acompanhada e analisada individualmente e em tempo real para que seja possível identificar e corrigir falhas no cumprimento do serviço planeado. Exporta relatórios detalhados para análise e tomada de decisão.",
-				"subtitle": "Observa todas as viagens com agilidade"
+				"subtitle": "Observa todas as viagens com agilidade."
 			},
 			"title": "Operação"
 		},
 		"performance": {
 			"performance": {
 				"description": "O GO permite acompanhar a performance da tua operação com relatórios detalhados sobre o cumprimento do serviço, custo e receita, e análise de tendências para tomada de decisão.",
-				"subtitle": "KPIs de performance automáticos para a tua operação"
+				"subtitle": "KPIs de performance automáticos para a tua operação."
 			},
 			"title": "Performance"
 		}

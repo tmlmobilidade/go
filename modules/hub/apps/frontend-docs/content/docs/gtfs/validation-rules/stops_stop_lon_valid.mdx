@@ -1,48 +1,36 @@
 ---
-title: "Longitude"
-description: "Verifica stop_lon em stops.txt."
+title: "stops_stop_lon_valid"
+description: "Em `stops.txt`, a regra verifica se a longitude é um número decimal entre `-180` e `180` graus, inclusive."
 ---
 
 ## Propriedades da regra
 
 | Propriedade | Valor |
-|---|---|
+| --- | --- |
 | Rule ID | `stops_stop_lon_valid` |
-| Ficheiro | `stops.txt` |
-| Campo | `stop_lon` |
-| Tipo | Longitude |
-| Severidade | Condicional (obrigatório para location_type 0, 1 ou 2) |
+| Ficheiro(s) | `stops.txt` |
+| Campo(s) | `stop_lon` |
+| Tipo de dado | Longitude |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-**Descrição do campo:** longitude do local de embarque. 
-
-Mais informação em [stops.txt](/reference/gtfs/schedule/stops).
+Consulte a [definição dos campos de `stops.txt`](/reference/gtfs/schedule/stops).
 
 ## Como funciona
 
-O número tem de estar dentro dos limites da coordenada. A regra não confirma que o ponto corresponde ao local real.
-
-A regra avalia cada linha do `stops.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
-
-| # | Pergunta | Se sim | Se não |
-|---|---|---|---|
-| 1 | O texto pode ser lido como número? | Segue para o passo 2 | Interrompe a verificação e comunica um problema técnico |
-| 2 | O número está entre `-180` e `180`, incluindo os limites? | ✅ Passa | ❌ Reprova: coordenada inválida |
-
-Os espaços não são removidos. Vazio e texto ilegível produzem um problema técnico no executor. `NaN` e infinito são rejeitados pelos limites.
-
-O resultado segue a configuração da regra: obrigatório reprova; recomendado passa com aviso; informativo passa com informação. O aviso antecipa uma futura exigência, mas só reprova quando a configuração passar a obrigatório. Os exemplos de reprovação pressupõem configuração obrigatória.
+Para cada valor preenchido de `stop_lon`, verifica se a longitude é um número decimal entre `-180` e `180` graus, inclusive. A regra retira os espaços exteriores antes de verificar. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor | Resultado | Porquê |
-|---|---|---|
-| `-9.14` | ✅ Passa | Coordenada dentro dos limites |
-| `180.01` | ❌ Reprova | Acima do limite |
-| `NaN` | ❌ Reprova | Não representa uma coordenada |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `-180` | — | Passa. |
+| `-180.1` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `-180` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
-| Problema | Causa provável | O que fazer |
-|---|---|---|
-| Coordenada inválida | O número está fora dos limites | Corrigir `stop_lon` em `stops.txt` para a coordenada real entre `-180` e `180`. |
-| Valor não legível | O campo não pode ser lido como número | Escrever `stop_lon` em `stops.txt` com ponto decimal e sem espaços. |
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `stop_lon`, use um valor no formato aceite, como `-180`. |
+| Valor proibido | Deixe `stop_lon` em branco na linha reportada. |
