@@ -102,7 +102,7 @@ export function PlanPostersExtractBody() {
 				</>
 			)}
 
-			{context.data.startDate && (
+			{context.data.startDate && context.data.planIds.length > 0 && (
 				<Section gap="md">
 					<SegmentedControl
 						fullWidth={true}
