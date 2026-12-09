@@ -1,0 +1,65 @@
+/* * */
+
+import { goDb } from '@tmlmobilidade/go-interfaces-godb';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
+import { randomUUID } from 'node:crypto';
+
+import { attemptArrivalDelivery } from './attempt-arrival-delivery.js';
+
+/* * */
+
+const CLAIM_MS = 30_000;
+const SEND_CONCURRENCY = 4;
+const BATCH_SIZE_PER_SENDER = 10;
+
+export async function deliverArrivals(): Promise<void> {
+	const collection = await goDb.hub.arrivalDeliveries.getCollection();
+
+	const expired = await collection.updateMany(
+		{ expires_at: { $lte: Date.now() }, status: 'pending' },
+		{ $set: { status: 'expired' }, $unset: { lease_id: '', lease_until: '' } },
+	);
+	if (expired.modifiedCount) Logger.info({ attributes: { count: expired.modifiedCount }, message: 'Arrival alert deliveries expired' });
+
+	async function sendBatch() {
+		for (let attempt = 0; attempt < BATCH_SIZE_PER_SENDER; attempt++) {
+			const now = Date.now();
+			const leaseId = randomUUID();
+			const delivery = await collection.findOneAndUpdate({
+				$or: [{ lease_until: { $exists: false } }, { lease_until: { $lte: now } }],
+				expires_at: { $gt: now },
+				next_attempt_at: { $lte: now },
+				status: 'pending',
+			}, {
+				$inc: { attempts: 1 },
+				$set: { lease_id: leaseId, lease_until: now + CLAIM_MS },
+			}, {
+				returnDocument: 'after',
+				sort: { next_attempt_at: 1 },
+			});
+			if (!delivery) return;
+
+			const destination = await goDb.hub.arrivalWebhookDestinations.findById(delivery.destination_id);
+			// Leave time for the five-second request to finish within the claim.
+			if (Date.now() >= now + CLAIM_MS - 5_000) continue;
+
+			const outcome = await attemptArrivalDelivery(delivery, destination);
+			const result = await collection.updateOne(
+				{ _id: delivery._id, lease_id: leaseId, status: 'pending' },
+				{ $set: outcome, $unset: { lease_id: '', lease_until: '' } },
+			);
+			if (result.modifiedCount) {
+				Logger.info({
+					attributes: { attempt: delivery.attempts, event_id: delivery._id, outcome: outcome.status },
+					message: 'Arrival alert webhook attempt completed',
+				});
+			}
+		}
+	}
+
+	// Wait for every lane even if one database operation fails so successive polls never overlap.
+	const results = await Promise.allSettled(Array.from({ length: SEND_CONCURRENCY }, () => sendBatch()));
+	for (const result of results) {
+		if (result.status === 'rejected') Logger.error({ error: result.reason, message: 'Arrival alert webhook delivery failed' });
+	}
+}

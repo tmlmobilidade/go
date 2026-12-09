@@ -1,7 +1,9 @@
 /* * */
 
+import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { runOnInterval } from '@tmlmobilidade/go-utils-exec';
 
+import { deliverArrivals } from './tasks/deliver-arrivals.js';
 import { matchArrivals } from './tasks/match-arrivals.js';
 
 /* * */
@@ -17,4 +19,13 @@ function readPositiveMilliseconds(name: string, defaultValue: number): number {
 const matchIntervalMs = readPositiveMilliseconds('HUB_ARRIVAL_ALERT_MATCH_INTERVAL_MS', 15_000);
 const gpsMaxAgeMs = readPositiveMilliseconds('HUB_ARRIVAL_ALERT_MAX_GPS_AGE_MS', 90_000);
 
-await runOnInterval(() => matchArrivals(gpsMaxAgeMs), { intervalMs: matchIntervalMs });
+const deliveries = await goDb.hub.arrivalDeliveries.getCollection();
+await deliveries.createIndexes([
+	{ key: { next_attempt_at: 1, status: 1 } },
+	{ key: { expires_at: 1, status: 1 } },
+]);
+
+await Promise.all([
+	runOnInterval(() => matchArrivals(gpsMaxAgeMs), { intervalMs: matchIntervalMs }),
+	runOnInterval(deliverArrivals, { intervalMs: '1s' }),
+]);

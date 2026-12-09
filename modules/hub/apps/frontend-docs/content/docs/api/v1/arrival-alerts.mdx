@@ -37,3 +37,33 @@ Envia um objeto JSON com o campo `url`. Usa uma origem HTTPS aprovada, a porta p
 | `lead_time_seconds` | Antecedência máxima, em segundos inteiros entre 1 e 3600. |
 
 O Hub aplica o dia da semana e a janela à **hora prevista de chegada**, no fuso horário da agência. Uma chegada às 09:03 pode gerar um alerta às 08:58 para uma janela das 09:00 às 10:00 e uma antecedência de 300 segundos. A regra repete-se nos dias escolhidos até ser pausada ou eliminada. Para alterar a janela, o percurso ou o destino, cria uma nova subscrição e elimina a anterior.
+
+## Receber um webhook
+
+O Hub envia um pedido HTTPS POST com `Content-Type: application/json`. O pedido contém os seguintes campos.
+
+| Campo | Valor |
+| --- | --- |
+| `type` | `arrival.predicted` |
+| `event_id` | ID estável do alerta, partilhado por todas as tentativas de entrega. |
+| `subscription_id` | ID da subscrição associada ao passageiro na aplicação externa. |
+| `agency_id` | ID da agência. |
+| `ride_id` | ID da viagem datada no GO. |
+| `pattern_id` | ID qualificado do percurso. |
+| `stop_id` e `stop_sequence` | ID e sequência da visita à paragem. |
+| `predicted_arrival` | Hora prevista de chegada em milissegundos Unix, fixada quando o alerta é criado. |
+
+### Verificar a assinatura
+
+1. Lê o valor de `X-Go-Webhook-Timestamp`, em segundos Unix. Rejeita pedidos cujo timestamp esteja fora da tolerância do teu serviço, por exemplo, cinco minutos.
+2. Concatena o valor do cabeçalho, um ponto e os bytes originais do corpo do pedido. Usa o corpo recebido antes de o converter em JSON.
+3. Calcula HMAC-SHA256 sobre esse conteúdo. Usa como chave os bytes obtidos ao descodificar o `signing_secret` hexadecimal do destino.
+4. Codifica o resultado em hexadecimal, acrescenta o prefixo `sha256=` e compara-o em tempo constante com `X-Go-Webhook-Signature`.
+
+### Confirmar a entrega
+
+Regista o `event_id` de forma durável quando aceitas um alerta. Devolve HTTP 2xx após o registo e sempre que voltares a receber o mesmo evento. Uma perda de ligação depois do registo pode levar o Hub a repetir o pedido.
+
+Erros de ligação e respostas HTTP 408, 429 e 5xx permitem uma nova tentativa, com intervalos de 1, 2, 4, 8 e 16 segundos, limitados a 30 segundos a partir daí. Cada tentativa tem um limite de cinco segundos, encurtado quando a chegada se aproxima. O Hub deixa de tentar na hora prevista de chegada registada no evento. Outras respostas HTTP terminam a entrega e o Hub não segue redirecionamentos.
+
+O Hub cria até um evento por subscrição e por viagem datada. Uma pausa ou eliminação impede novas correspondências. Os eventos já registados mantêm o seu prazo de entrega.

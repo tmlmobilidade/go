@@ -25,7 +25,8 @@
 		"@tmlmobilidade/go-types-hub": "*",
 		"@tmlmobilidade/go-utils-exec": "*",
 		"@tmlmobilidade/go-utils-sql": "*",
-		"@tmlmobilidade/go-utils-telemetry": "*"
+		"@tmlmobilidade/go-utils-telemetry": "*",
+		"ipaddr.js": "2.5.0"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",

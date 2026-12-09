@@ -41,9 +41,8 @@ export function matchArrivalPredictions(
 	const matches = new Map<string, ArrivalDelivery>();
 	const oldest = now - gpsMaxAgeMs;
 	const ordered = [...predictions].sort((a, b) => {
-		return a.predicted_arrival - b.predicted_arrival
-			|| a.ride_id.localeCompare(b.ride_id)
-			|| a.stop_sequence - b.stop_sequence;
+		const byArrival = a.predicted_arrival - b.predicted_arrival;
+		return byArrival || a.ride_id.localeCompare(b.ride_id) || a.stop_sequence - b.stop_sequence;
 	});
 
 	for (const prediction of ordered) {
