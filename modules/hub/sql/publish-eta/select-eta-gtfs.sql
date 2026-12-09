@@ -13,12 +13,24 @@ WITH trip_summary AS (
     GROUP BY hashed_trip_id
 ),
 
+latest_ride_predictions AS (
+    SELECT *
+    FROM eta.pred_trip_stop_etas FINAL
+    WHERE agency_id = {agency_id:String}
+    -- Public IDs carry the plan and source trip but do not distinguish service
+    -- dates. Keep one dated ride so its stop updates and delays stay coherent.
+    QUALIFY ride_id = first_value(ride_id) OVER (
+        PARTITION BY agency_id, plan_id, trip_id
+        ORDER BY position_created_at DESC, ride_id DESC
+    )
+),
+
 stops AS (
     SELECT
         if(
-            empty(r._id),
+            empty(e.plan_id),
             e.trip_id,
-            concat('[', r.plan_id, ']', '[', r.agency_id, ']', e.trip_id)
+            concat('[', e.plan_id, ']', '[', e.agency_id, ']', e.trip_id)
         )                                                                        AS trip_id,
         e.vehicle_id                                                             AS vehicle_id,
         e.stop_id                                                                AS stop_id,
@@ -36,7 +48,7 @@ stops AS (
 
         -- Scheduled arrival (Unix seconds): ride start + (stop_arrival - first_stop_arrival)
         if(
-            length(w.arrival_time) = 0 OR length(ts.first_arrival_time) = 0,
+            empty(r._id) OR empty(w.arrival_time) OR empty(ts.first_arrival_time),
             NULL,
             toNullable(
                 toInt64(intDiv(r.start_time_scheduled, 1000))
@@ -50,17 +62,16 @@ stops AS (
                 )
             )
         )                                                                        AS scheduled_arrival_unix
-    FROM eta.pred_trip_stop_etas AS e FINAL
+    FROM latest_ride_predictions AS e
     LEFT JOIN eta.curr_waypoints_snapped AS w
         ON w.hashed_trip_id = e.hashed_trip_id AND w.stop_sequence = e.stop_sequence
-    LEFT JOIN eta.curr_rides AS r
-        ON r.trip_id = e.trip_id
+    LEFT JOIN eta.curr_rides AS r FINAL
+        ON r._id = e.ride_id
     LEFT JOIN trip_summary AS ts
         ON ts.hashed_trip_id = e.hashed_trip_id
     WHERE estimated_arrival_unix IS NOT NULL
-      AND e.agency_id = {agency_id:String}
-    ORDER BY trip_id, stop_sequence, stop_id
-    LIMIT 1 BY trip_id, stop_id
+    ORDER BY trip_id, stop_sequence, position_unix DESC
+    LIMIT 1 BY trip_id, stop_sequence
 ),
 
 trip_agg AS (

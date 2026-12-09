@@ -9,6 +9,8 @@ import { isIP } from 'node:net';
 
 /* * */
 
+export const WEBHOOK_TIMEOUT_MS = 5_000;
+
 export interface WebhookRequest {
 	body: string
 	headers: Record<string, string>
@@ -89,7 +91,7 @@ export async function attemptArrivalDelivery(
 			'X-Go-Webhook-Signature': `sha256=${signature}`,
 			'X-Go-Webhook-Timestamp': timestamp,
 		},
-		timeoutMs: Math.min(5_000, delivery.expires_at - now),
+		timeoutMs: Math.min(WEBHOOK_TIMEOUT_MS, delivery.expires_at - now),
 		url: new URL(destination.url),
 	});
 	if (status !== 'blocked' && status >= 200 && status < 300) return { status: 'delivered' };

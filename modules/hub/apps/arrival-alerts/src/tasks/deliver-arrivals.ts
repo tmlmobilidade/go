@@ -4,7 +4,7 @@ import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { randomUUID } from 'node:crypto';
 
-import { attemptArrivalDelivery } from './attempt-arrival-delivery.js';
+import { attemptArrivalDelivery, WEBHOOK_TIMEOUT_MS } from './attempt-arrival-delivery.js';
 
 /* * */
 
@@ -15,10 +15,12 @@ const BATCH_SIZE_PER_SENDER = 10;
 export async function deliverArrivals(): Promise<void> {
 	const collection = await goDb.hub.arrivalDeliveries.getCollection();
 
-	const expired = await collection.updateMany(
-		{ expires_at: { $lte: Date.now() }, status: 'pending' },
-		{ $set: { status: 'expired' }, $unset: { lease_id: '', lease_until: '' } },
-	);
+	const expiryCheckAt = Date.now();
+	const expired = await collection.updateMany({
+		$or: [{ lease_until: { $exists: false } }, { lease_until: { $lte: expiryCheckAt } }],
+		expires_at: { $lte: expiryCheckAt },
+		status: 'pending',
+	}, { $set: { status: 'expired' }, $unset: { lease_id: '', lease_until: '' } });
 	if (expired.modifiedCount) Logger.info({ attributes: { count: expired.modifiedCount }, message: 'Arrival alert deliveries expired' });
 
 	async function sendBatch() {
@@ -41,7 +43,7 @@ export async function deliverArrivals(): Promise<void> {
 
 			const destination = await goDb.hub.arrivalWebhookDestinations.findById(delivery.destination_id);
 			// Leave time for the five-second request to finish within the claim.
-			if (Date.now() >= now + CLAIM_MS - 5_000) continue;
+			if (Date.now() >= now + CLAIM_MS - WEBHOOK_TIMEOUT_MS) continue;
 
 			const outcome = await attemptArrivalDelivery(delivery, destination);
 			const result = await collection.updateOne(

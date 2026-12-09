@@ -38,24 +38,38 @@ REFRESH EVERY 30 SECOND
 TO eta.pred_trip_stop_etas
 AS
 WITH
-    -- Newest GPS fix per (trip, vehicle): anchors the clock and the shape.
-    latest_fix AS (
+    -- Find the latest GPS fix per ride and vehicle, including its raw trip key.
+    latest_fix_by_vehicle AS (
         SELECT
             ride_id,
+            agency_id,
+            trip_id,
             vehicle_id,
             argMax(hashed_shape_id, created_at) AS hashed_shape_id,
-            max(created_at)                     AS position_created_at
+            max(created_at) AS position_created_at
         FROM eta.curr_vehicle_events
         WHERE ride_id != ''
           AND created_at >= toUnixTimestamp64Milli(now64(3)) - 30 * 60 * 1000
-        GROUP BY ride_id, vehicle_id
+        GROUP BY ride_id, agency_id, trip_id, vehicle_id
+    ),
+    latest_fix AS (
+        SELECT
+            f.ride_id AS ride_id,
+            f.vehicle_id AS vehicle_id,
+            f.hashed_shape_id AS hashed_shape_id,
+            f.position_created_at AS position_created_at
+        FROM latest_fix_by_vehicle AS f
+        INNER JOIN eta.live_ride_windows AS r
+            ON f.agency_id = r.agency_id AND f.trip_id = r.trip_id
+        WHERE f.position_created_at BETWEEN r.window_start AND r.window_end
+        GROUP BY f.ride_id, f.vehicle_id, f.hashed_shape_id, f.position_created_at
+        -- The loader can add a competing ride after the GPS fix was snapped.
+        HAVING uniqExact(r.ride_id) = 1 AND any(r.ride_id) = f.ride_id
         ORDER BY position_created_at DESC, vehicle_id
         LIMIT 1 BY ride_id
     ),
-    -- Current node = furthest-forward node observed in the last 2 minutes before
-    -- the newest fix. Using the max progress (instead of a single argMax sample)
-    -- stops a noisy/backward-snapped latest GPS point from dragging the position
-    -- behind the vehicle's true realtime location.
+    -- Keep forward progress for this dated ride and shape across refreshes.
+    -- Restrict it to observations through the latest GPS fix.
     latest_pos AS (
         SELECT
             lf.ride_id             AS ride_id,
@@ -67,8 +81,8 @@ WITH
         INNER JOIN eta.curr_vehicle_events AS e
             ON e.ride_id = lf.ride_id
            AND e.vehicle_id = lf.vehicle_id
-        WHERE e.created_at BETWEEN lf.position_created_at - 2 * 60 * 1000
-                               AND lf.position_created_at
+           AND e.hashed_shape_id = lf.hashed_shape_id
+        WHERE e.created_at <= lf.position_created_at
         GROUP BY
             lf.ride_id,
             lf.vehicle_id,
@@ -90,7 +104,7 @@ WITH
             -- Local time: period_of_day / weekday must match the aggregation's Europe/Lisbon buckets.
             fromUnixTimestamp64Milli(lp.position_created_at, 'Europe/Lisbon') AS pos_dt
         FROM latest_pos AS lp
-        INNER JOIN eta.curr_rides AS d FINAL ON lp.ride_id = d._id
+        INNER JOIN eta.curr_rides AS d FINAL ON lp.ride_id = d._id AND lp.hashed_shape_id = d.hashed_shape_id
         LEFT JOIN eta.hist_shape_nodes AS cn
             ON cn.hashed_shape_id = lp.hashed_shape_id
            AND cn.node_index = lp.current_node_index

@@ -21,6 +21,7 @@ export const ArrivalWebhookDestinationSchema = CreateArrivalWebhookDestinationSc
 });
 
 export const ArrivalSubscriptionStateSchema = z.enum(['active', 'paused']);
+export type ArrivalSubscriptionState = z.infer<typeof ArrivalSubscriptionStateSchema>;
 
 const LocalTimeSchema = z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/);
 

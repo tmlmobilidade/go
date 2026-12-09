@@ -82,3 +82,9 @@ test('treats a redirect or a removed destination as a terminal failure', async (
 	assert.deepEqual(await attemptArrivalDelivery(delivery, destination, async () => 302, () => now), { status: 'failed' });
 	assert.deepEqual(await attemptArrivalDelivery(delivery, null, async () => assert.fail('Unknown destination sent'), () => now), { status: 'failed' });
 });
+
+test('does not send to private IP literals even when a destination is already stored', async () => {
+	for (const url of ['https://127.0.0.1/arrival', 'https://[::ffff:127.0.0.1]/arrival']) {
+		assert.deepEqual(await attemptArrivalDelivery(delivery, { ...destination, url }, undefined, () => now), { status: 'failed' });
+	}
+});

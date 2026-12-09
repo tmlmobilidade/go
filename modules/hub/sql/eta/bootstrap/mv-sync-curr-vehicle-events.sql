@@ -24,6 +24,18 @@ TTL toDateTime(intDiv(created_at, 1000), 'UTC') + INTERVAL 2 HOUR;
 
 ALTER TABLE eta.curr_vehicle_events ADD COLUMN IF NOT EXISTS ride_id String;
 
+-- An observation's operational day can differ from the GTFS service date.
+-- Use absolute schedule bounds with room for early tracking and late running.
+CREATE OR REPLACE VIEW eta.live_ride_windows AS
+SELECT
+    _id AS ride_id,
+    agency_id,
+    trip_id,
+    hashed_shape_id,
+    start_time_scheduled - 20 * 60 * 1000 AS window_start,
+    end_time_scheduled + 2 * 60 * 60 * 1000 AS window_end
+FROM eta.curr_rides FINAL;
+
 -- Snaps each ingested vehicle event to the closest shape node of its trip's
 -- shape (trip -> shape from curr_rides).
 --
@@ -56,76 +68,91 @@ WITH
             _id,
             agency_id,
             trip_id,
-            operational_date,
             vehicle_id,
             latitude,
             longitude,
             speed,
             bearing,
             created_at,
-            received_at,
-            arrayJoin(
-                geohashesInBox(
-                    toFloat32(longitude - bbox_deg),
-                    toFloat32(latitude  - bbox_deg),
-                    toFloat32(longitude + bbox_deg),
-                    toFloat32(latitude  + bbox_deg),
-                    6
-                )
-            ) AS cell
+            received_at
         FROM operation.simplified_vehicle_events
-        -- operational_date is in the partition/primary key: prunes the scan to the current day(s).
+        -- operational_date is only for partition pruning.
         WHERE operational_date >= toYYYYMMDD(today() - 1)
           AND received_at > (SELECT ms FROM since)
           AND _id NOT IN (SELECT _id FROM eta.curr_vehicle_events WHERE received_at > (SELECT ms FROM since))
     ),
-    -- A source trip ID is only meaningful within an agency and service day.
-    -- Collapse repeated loader inserts, but discard conflicting plans/rides.
     dated_rides AS (
         SELECT
-            agency_id,
-            operational_date,
-            trip_id,
-            any(_id) AS ride_id,
-            argMax(hashed_shape_id, updated_at) AS hashed_shape_id
-        FROM eta.curr_rides
-        WHERE (agency_id, operational_date, trip_id) IN (
-            SELECT agency_id, operational_date, trip_id FROM fresh_events
-        )
-        GROUP BY agency_id, operational_date, trip_id
-        HAVING uniqExact(_id) = 1
+            s._id AS event_id,
+            any(d.ride_id) AS ride_id,
+            any(d.hashed_shape_id) AS hashed_shape_id
+        FROM fresh_events AS s
+        INNER JOIN eta.live_ride_windows AS d
+            ON s.agency_id = d.agency_id AND s.trip_id = d.trip_id
+        WHERE s.created_at BETWEEN d.window_start AND d.window_end
+        GROUP BY s._id
+        HAVING uniqExact(d.ride_id) = 1
+    ),
+    positioned_events AS (
+        SELECT
+            s.*,
+            d.ride_id AS ride_id,
+            d.hashed_shape_id AS hashed_shape_id,
+            arrayJoin(
+                geohashesInBox(
+                    toFloat32(s.longitude - bbox_deg),
+                    toFloat32(s.latitude  - bbox_deg),
+                    toFloat32(s.longitude + bbox_deg),
+                    toFloat32(s.latitude  + bbox_deg),
+                    6
+                )
+            ) AS cell
+        FROM fresh_events AS s
+        INNER JOIN dated_rides AS d ON s._id = d.event_id
+    ),
+    prior_progress AS (
+        SELECT ride_id, vehicle_id, hashed_shape_id, max(node_index) AS furthest_node
+        FROM eta.curr_vehicle_events
+        WHERE ride_id IN (SELECT ride_id FROM dated_rides)
+        GROUP BY ride_id, vehicle_id, hashed_shape_id
     )
 SELECT
     s._id AS _id,
     s.agency_id AS agency_id,
     s.trip_id AS trip_id,
     s.vehicle_id AS vehicle_id,
-    d.hashed_shape_id AS hashed_shape_id,
-    argMin(n.node_index, greatCircleDistance(s.longitude, s.latitude, n.longitude, n.latitude)) AS node_index,
+    s.hashed_shape_id AS hashed_shape_id,
+    -- Within GPS tolerance, prefer the nearest forward node along the ride.
+    -- A later visit on an overlapping segment must not snap back to its first visit.
+    argMin(n.node_index, tuple(
+        greatest(greatCircleDistance(s.longitude, s.latitude, n.longitude, n.latitude) - 15, 0),
+        n.node_index < p.furthest_node,
+        abs(toInt64(n.node_index) - p.furthest_node),
+        greatCircleDistance(s.longitude, s.latitude, n.longitude, n.latitude),
+        n.node_index
+    )) AS node_index,
     s.latitude AS latitude,
     s.longitude AS longitude,
     s.speed AS speed,
     s.bearing AS bearing,
     s.created_at AS created_at,
     s.received_at AS received_at,
-    d.ride_id AS ride_id
-FROM fresh_events AS s
-INNER JOIN dated_rides AS d
-    ON s.agency_id = d.agency_id
-   AND s.operational_date = d.operational_date
-   AND s.trip_id = d.trip_id
+    s.ride_id AS ride_id
+FROM positioned_events AS s
 INNER JOIN eta.hist_shape_nodes AS n
-    ON  d.hashed_shape_id = n.hashed_shape_id
+    ON  s.hashed_shape_id = n.hashed_shape_id
     AND s.cell            = n.geohash
     AND n.latitude  BETWEEN s.latitude  - bbox_deg AND s.latitude  + bbox_deg
     AND n.longitude BETWEEN s.longitude - bbox_deg AND s.longitude + bbox_deg
+LEFT JOIN prior_progress AS p
+    ON s.ride_id = p.ride_id AND s.vehicle_id = p.vehicle_id AND s.hashed_shape_id = p.hashed_shape_id
 GROUP BY
     s._id,
     s.agency_id,
     s.trip_id,
     s.vehicle_id,
-    d.hashed_shape_id,
-    d.ride_id,
+    s.hashed_shape_id,
+    s.ride_id,
     s.latitude,
     s.longitude,
     s.speed,

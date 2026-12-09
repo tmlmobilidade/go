@@ -13,12 +13,7 @@ export async function updateSubscriptionHandler(request: FastifyRequest<{ Params
 	const body = UpdateArrivalSubscriptionSchema.safeParse(request.body);
 	if (!body.success) return sendErrorApiResponse(reply, { error: body.error.message, status_code: '400' });
 
-	const collection = await goDb.hub.arrivalSubscriptions.getCollection();
-	const subscription = await collection.findOneAndUpdate(
-		{ _id: request.params.id, client_id: clientId },
-		{ $set: body.data },
-		{ projection: { client_id: 0, match_revision: 0 }, returnDocument: 'after' },
-	);
+	const subscription = await goDb.hub.setArrivalSubscriptionState(request.params.id, clientId, body.data.state);
 	if (!subscription) return sendErrorApiResponse(reply, { error: 'Subscription not found', status_code: '404' });
 	return sendSuccessApiResponse(reply, subscription);
 }

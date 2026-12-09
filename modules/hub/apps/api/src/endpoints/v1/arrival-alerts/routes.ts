@@ -19,7 +19,7 @@ const clients = loadArrivalAlertClients(process.env.HUB_ARRIVAL_ALERT_CLIENTS ??
 
 server.register(
 	(instance, opts, next) => {
-		instance.addHook('onRequest', authenticateArrivalAlertClient(clients));
+		instance.addHook('preHandler', authenticateArrivalAlertClient(clients));
 
 		instance.post('/destinations', createDestinationHandler);
 		instance.post('/subscriptions', createSubscriptionHandler);

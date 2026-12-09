@@ -20,9 +20,9 @@ const matchIntervalMs = readPositiveMilliseconds('HUB_ARRIVAL_ALERT_MATCH_INTERV
 const gpsMaxAgeMs = readPositiveMilliseconds('HUB_ARRIVAL_ALERT_MAX_GPS_AGE_MS', 90_000);
 
 const deliveries = await goDb.hub.arrivalDeliveries.getCollection();
-await deliveries.createIndexes([
-	{ key: { next_attempt_at: 1, status: 1 } },
-	{ key: { expires_at: 1, status: 1 } },
+await Promise.all([
+	deliveries.createIndex([['status', 1], ['next_attempt_at', 1]]),
+	deliveries.createIndex([['status', 1], ['expires_at', 1]]),
 ]);
 
 await Promise.all([

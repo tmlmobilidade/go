@@ -1,7 +1,7 @@
 /* * */
 
 import { type MongoClient, withTransaction } from '@tmlmobilidade/go-clients-mongo';
-import { type ArrivalDelivery, ArrivalDeliverySchema, type ArrivalSubscription, ArrivalSubscriptionSchema, type ArrivalWebhookDestination, ArrivalWebhookDestinationSchema } from '@tmlmobilidade/go-types-hub';
+import { type ArrivalDelivery, ArrivalDeliverySchema, type ArrivalSubscription, ArrivalSubscriptionSchema, type ArrivalSubscriptionState, type ArrivalWebhookDestination, ArrivalWebhookDestinationSchema } from '@tmlmobilidade/go-types-hub';
 
 import { createGoDbCollection } from '../factory/create-godb-collection.js';
 import { type GoDbCollection } from '../factory/types/godb-collection.type.js';
@@ -35,6 +35,16 @@ export class HubDatabase {
 			indexDescription: null,
 			schema: ArrivalWebhookDestinationSchema,
 		});
+	}
+
+	/** Change the state of a subscription owned by the authenticated client. */
+	public async setArrivalSubscriptionState(subscriptionId: string, clientId: string, state: ArrivalSubscriptionState): Promise<null | Omit<ArrivalSubscription, 'client_id' | 'match_revision'>> {
+		const collection = await this.arrivalSubscriptions.getCollection();
+		return await collection.findOneAndUpdate(
+			{ _id: subscriptionId, client_id: clientId },
+			{ $set: { state } },
+			{ projection: { client_id: 0, match_revision: 0 }, returnDocument: 'after' },
+		);
 	}
 
 	/** Atomically record new events while the subscription is still active. */

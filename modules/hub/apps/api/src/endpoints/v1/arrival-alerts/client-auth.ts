@@ -7,11 +7,16 @@ import { z } from 'zod';
 
 /* * */
 
+const WebhookOriginSchema = WebhookUrlSchema.refine((value) => {
+	const url = new URL(value);
+	return url.pathname === '/' && !url.search;
+}, 'Use an HTTPS origin without a path or query').transform(value => new URL(value).origin);
+
 const ClientSchema = z.strictObject({
 	agency_ids: z.array(z.string().min(1)).min(1),
 	client_id: z.string().min(1),
 	token_sha256: z.string().regex(/^[0-9a-f]{64}$/),
-	webhook_origins: z.array(WebhookUrlSchema.transform(value => new URL(value).origin)).min(1),
+	webhook_origins: z.array(WebhookOriginSchema).min(1),
 });
 
 export function loadArrivalAlertClients(config: string) {
