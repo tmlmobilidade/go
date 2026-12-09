@@ -14,7 +14,7 @@ import { getOperationGtfsNormalizedHandler } from './handlers/get-operation-gtfs
 import { getOperationGtfsHandler } from './handlers/get-operation-gtfs.js';
 import { getPlanHandler } from './handlers/get-plan.js';
 import { listAgenciesHandler } from './handlers/list-agencies.js';
-import { listPlanStopsHandler } from './handlers/list-plan-stops.js';
+import { listAgencyStopsHandler } from './handlers/list-agency-stops.js';
 import { listPlansHandler } from './handlers/list-plans.js';
 import { lockPlanHandler } from './handlers/lock-plan.js';
 import { sendApexNotificationHandler } from './handlers/send-apex-notification.js';
@@ -37,9 +37,9 @@ server.register(
 
 		instance.get('/list-agencies', { preHandler: authorizationMiddleware('plans', ['read']) }, listAgenciesHandler);
 
-		instance.get('/:id', { preHandler: authorizationMiddleware('plans', ['read']) }, getPlanHandler);
+		instance.post('/list-stops', { preHandler: authorizationMiddleware('plans', ['read']) }, listAgencyStopsHandler);
 
-		instance.get('/:id/stops', { preHandler: authorizationMiddleware('plans', ['read']) }, listPlanStopsHandler);
+		instance.get('/:id', { preHandler: authorizationMiddleware('plans', ['read']) }, getPlanHandler);
 
 		instance.put('/:id', { preHandler: authorizationMiddleware('plans', ['update']) }, updatePlanHandler);
 

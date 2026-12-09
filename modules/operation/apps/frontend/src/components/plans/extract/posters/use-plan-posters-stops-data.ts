@@ -1,8 +1,9 @@
 'use client';
 
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { type PlanStop } from '@tmlmobilidade/go-operation-pckg-types';
+import { type PlanAgencyStop, type PlanStopsFilters } from '@tmlmobilidade/go-operation-pckg-types';
 import { fetchApiData, type SelectDataItem } from '@tmlmobilidade/ui';
+import { useMemo } from 'react';
 import useSWR from 'swr';
 
 /* * */
@@ -15,53 +16,39 @@ interface UsePlanPostersStopsDataReturnType {
 
 /* * */
 
-export function usePlanPostersStopsData(planIds: string[]): UsePlanPostersStopsDataReturnType {
+export function usePlanPostersStopsData(availableAgencyIds: string[], selectedAgencyIds: string[]): UsePlanPostersStopsDataReturnType {
 	//
 
 	//
-	// Get stops data by plan IDs
+	// Load the stops when the modal receives its available agencies
 
 	const { data, error, isLoading } = useSWR(
-		planIds.length ? ['poster-stops', planIds] as const : null,
-
-		async ([, ids]) => {
-			//
-			// Get stops data for each plan ID
-
-			const results = await Promise.all(ids.map(async (id) => {
-				const response = await fetchApiData<PlanStop[]>({ url: API_REGISTRY.operation.PLANS_DETAIL_STOPS(id) });
-				if (response.error || !response.data) throw new Error(response.error ?? 'Could not load plan stops.');
-				return response.data;
-			}));
-
-			//
-			// Build stops data
-
-			const stops = new Map<string, { name: string, references: Set<string> }>();
-			for (const rows of results) {
-				for (const stop of rows) {
-					const references = (stop.flag_stop_ids ?? []).filter(Boolean);
-					if (!references.length) continue;
-
-					const entry = stops.get(stop.stop_id) ?? { name: stop.stop_name, references: new Set<string>() };
-					for (const reference of references) entry.references.add(reference);
-					stops.set(stop.stop_id, entry);
-				}
-			}
-
-			//
-			// Build stops data for the select component
-
-			return Array.from(stops, ([id, stop]) => {
-				const aliases = Array.from(stop.references).filter(reference => reference !== id).sort();
-				const label = `${id} - ${stop.name}`;
-				return { label: aliases.length ? `${label} (${aliases.join(', ')})` : label, value: id };
-			}).sort((a, b) => a.label.localeCompare(b.label));
+		availableAgencyIds.length ? [API_REGISTRY.operation.PLANS_LIST_STOPS, availableAgencyIds] as const : null,
+		async ([url, ids]) => {
+			const response = await fetchApiData<PlanAgencyStop[], PlanStopsFilters>({ body: { agency_ids: ids }, method: 'POST', url });
+			if (response.error || !response.data) throw new Error(response.error ?? 'Could not load plan stops.');
+			return response.data;
 		},
 	);
 
 	//
-	// Return stops data
+	// Show only the stop references for the selected agencies
 
-	return { hasError: !!error, isLoading, options: data ?? [] };
+	const options = useMemo(() => {
+		if (!data || !selectedAgencyIds.length) return [];
+
+		return data.flatMap((stop) => {
+			const references = stop.flags.filter(flag => flag.stop_id && flag.agency_ids.some(id => selectedAgencyIds.includes(id))).map(flag => flag.stop_id);
+			if (!references.length) return [];
+
+			const aliases = Array.from(new Set(references)).filter(id => id !== stop._id).sort();
+			const label = `${stop._id} - ${stop.name}`;
+			return [{ label: aliases.length ? `${label} (${aliases.join(', ')})` : label, value: stop._id }];
+		}).sort((a, b) => a.label.localeCompare(b.label));
+	}, [data, selectedAgencyIds]);
+
+	//
+	// Return the data
+
+	return { hasError: !!error, isLoading, options };
 }

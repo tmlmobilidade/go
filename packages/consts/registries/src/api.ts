@@ -325,6 +325,7 @@ export const API_REGISTRY = Object.freeze({
 		PLANS_DETAIL_STOPS: (id: string) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id)}/stops`,
 		PLANS_LIST: `${getModuleConfig('operation', 'api_url')}/plans/list`,
 		PLANS_LIST_AGENCIES: `${getModuleConfig('operation', 'api_url')}/plans/list-agencies`,
+		PLANS_LIST_STOPS: `${getModuleConfig('operation', 'api_url')}/plans/list-stops`,
 
 		// RIDE-ACCEPTANCES
 		RIDE_ACCEPTANCES_CHANGE_STATUS: (id: string) => `${getModuleConfig('operation', 'api_url')}/ride-acceptances/${encodeURIComponent(id)}/change-status`,

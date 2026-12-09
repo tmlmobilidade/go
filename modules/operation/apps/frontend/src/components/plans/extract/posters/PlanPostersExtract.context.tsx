@@ -93,10 +93,10 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 	//
 	// B. Fetch data
 
-	const { options: agencyOptions } = usePlansAgenciesData();
+	const { ids: availableAgencyIds, options: agencyOptions } = usePlansAgenciesData();
 	const plansData = usePlansExtractListData(agencyIds);
-	const selectedPlans = plansData.data.filter(plan => planIds.includes(plan._id) && agencyIds.includes(plan.agency_id));
-	const stopsData = usePlanPostersStopsData(contentMode === 'stops' ? planIds : []);
+	const selectedPlans = useMemo(() => plansData.data.filter(plan => planIds.includes(plan._id) && agencyIds.includes(plan.agency_id)), [agencyIds, planIds, plansData.data]);
+	const stopsData = usePlanPostersStopsData(availableAgencyIds, agencyIds);
 
 	//
 	// C. Handle selections
@@ -123,7 +123,6 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 				...current.plan_ids.filter(id => plansData.data.some(plan => plan._id === id && plan.agency_id !== agencyId && agencyIds.includes(plan.agency_id))),
 				...(selectedPlan ? [selectedPlan._id] : []),
 			],
-			stop_ids: [],
 		}));
 	}, [agencyIds, plansData.data, setValues]);
 
@@ -147,11 +146,11 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 	//
 
 	useEffect(() => {
-		const availableAgencyIds = agencyIds.filter(id => agencyOptions.some(option => option.value === id));
+		const validAgencyIds = agencyIds.filter(id => agencyOptions.some(option => option.value === id));
 		if (agencyOptions.length === 1 && (agencyIds.length !== 1 || agencyIds[0] !== agencyOptions[0].value)) {
 			setAgencyIds([agencyOptions[0].value]);
-		} else if (agencyOptions.length > 1 && availableAgencyIds.length !== agencyIds.length) {
-			setAgencyIds(availableAgencyIds);
+		} else if (agencyOptions.length > 1 && validAgencyIds.length !== agencyIds.length) {
+			setAgencyIds(validAgencyIds);
 		}
 	}, [agencyIds, agencyOptions, setAgencyIds]);
 
