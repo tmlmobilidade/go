@@ -878,12 +878,6 @@
 				"add_flag_button": {
 					"label": "Añadir otro código de operador"
 				},
-				"fields": {
-					"vehicle_id": {
-						"label": "Código del vehículo",
-						"placeholder": "Introduzca el código del vehículo"
-					}
-				},
 				"title": "Códigos de operador"
 			},
 			"VehiclesCreateHeader": {
@@ -900,6 +894,10 @@
 					},
 					"registration_date": {
 						"label": "Fecha de registro del vehículo"
+					},
+					"vehicle_id": {
+						"label": "Código del vehículo",
+						"placeholder": "Introduzca el código del vehículo"
 					}
 				},
 				"title": "Identificación"

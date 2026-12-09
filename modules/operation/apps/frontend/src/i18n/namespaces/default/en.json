@@ -964,12 +964,6 @@
 				"add_flag_button": {
 					"label": "Add another operator code"
 				},
-				"fields": {
-					"vehicle_id": {
-						"label": "Vehicle code",
-						"placeholder": "Enter the vehicle code"
-					}
-				},
 				"title": "Operator codes"
 			},
 			"VehiclesCreateHeader": {
@@ -986,6 +980,10 @@
 					},
 					"registration_date": {
 						"label": "Vehicle registration date"
+					},
+					"vehicle_id": {
+						"label": "Vehicle code",
+						"placeholder": "Enter the vehicle code"
 					}
 				},
 				"title": "Identification"

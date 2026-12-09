@@ -38,7 +38,7 @@ export function VehiclesCreateInfos() {
 	return (
 		<Collapsible title={t('title')} defaultOpen>
 			{flags.map((_, index) => (
-				<Section key={index}>
+				<Section key={index} gap="sm">
 					<Grid columns="ab" gap="md">
 						<StandardFormController
 							control={form.control}
@@ -88,6 +88,23 @@ export function VehiclesCreateInfos() {
 								onChange={field.onChange}
 								value={field.value ?? []}
 								w="100%"
+								withAsterisk
+							/>
+						)}
+					/>
+					<StandardFormController
+						control={form.control}
+						name={`flags.${index}.vehicle_id`}
+						render={({ field, fieldState }) => (
+							<TextInput
+								ref={field.ref}
+								error={fieldState.error?.message}
+								label={t('fields.vehicle_id.label')}
+								onBlur={field.onBlur}
+								onChange={event => field.onChange(event.currentTarget.value)}
+								placeholder={t('fields.vehicle_id.placeholder')}
+								readOnly={!capabilities.editEnabled}
+								value={field.value ?? ''}
 								withAsterisk
 							/>
 						)}

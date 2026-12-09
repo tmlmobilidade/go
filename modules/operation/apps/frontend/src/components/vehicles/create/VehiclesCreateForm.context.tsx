@@ -49,10 +49,12 @@ export function VehiclesCreateFormContextProvider({ children }: PropsWithChildre
 	//
 	// B. Setup form
 
-	const { form, isDirty, isValid, unblock } = useStandardForm<VehiclesCreateFormValues, typeof VehiclesCreateFormSchema>({
+	const { form, isDirty, unblock } = useStandardForm<VehiclesCreateFormValues, typeof VehiclesCreateFormSchema>({
 		defaultValues: { flags: [{ agency_ids: [], vehicle_id: '' }] },
 		schema: VehiclesCreateFormSchema,
 	});
+
+	const { isValid } = form.formState;
 
 	//
 	// C. Handle actions
