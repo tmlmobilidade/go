@@ -82,11 +82,11 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 	}
 
 	//
-	// Initialize the context and track each service's source plan
+	// Initialize the context and collect calendar services and route agencies across plans
 
 	const context = initContext(runId, exportConfig.workdir);
-	const plansByService = new Map<string, Plan>();
 	const agencyByRoute = new Map<string, string>();
+	const services: CalendarService[] = [];
 
 	try {
 		for (const plan of plans) {
@@ -106,6 +106,8 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 			// Merge the GTFS tables with the combined database
 
 			try {
+				const planServices = await prepareCalendarServices(importedGtfs, plan);
+
 				// Stop flag IDs belong to the agency that supplied each source route.
 				if (exportConfig.content === 'stops') {
 					for (const route of importedGtfs.routes.query<{ route_id: string }>('SELECT route_id FROM routes')) {
