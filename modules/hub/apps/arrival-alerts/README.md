@@ -12,7 +12,7 @@ The worker matches recurring subscriptions against native ClickHouse ETAs and de
 ## Staging walkthrough
 
 1. Set up a test HTTPS receiver on an approved public origin. Verify the raw-body signature and store each accepted event ID once. Configure it to return HTTP 503 after recording the first request for a test event, then HTTP 204 when that ID arrives again.
-2. Register the destination through the Hub API. Create a subscription for a known native ETA agency, a published pattern and stop with active service, the current local arrival window, and a lead time of a few minutes.
+2. Register the destination through the Hub API with the test pattern ID. Create a subscription for a known native ETA agency, a published pattern and stop with active service, the current local arrival window, and a lead time of a few minutes.
 3. Observe the source GPS timestamp, prediction refresh timestamp, and match timestamp for the qualifying ride. Check how often upcoming predictions cross the 90-second age cutoff, and whether the 15-second polling interval leaves enough lead time under actual feed conditions.
 4. Check for a single delivery record for the subscription and dated ride, and the same event ID on both signed requests. Confirm the receiver recorded the event once and the delivery is marked `delivered`. Worker logs report match counts, attempt outcomes and expiry counts.
 5. For a recovery check, restart the worker after a delivery has been claimed. If the receiver did accept the request but the worker could not record the result, the receiver may see the same event ID again once the 30-second claim expires. For an expiry check, keep returning HTTP 503 through the captured arrival and confirm the worker stops sending.

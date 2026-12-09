@@ -1,19 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { type ArrivalSubscription } from '@tmlmobilidade/go-types-hub';
+import { type ArrivalSubscription, CreateArrivalSubscriptionSchema } from '@tmlmobilidade/go-types-hub';
 
 import { type LiveArrivalPrediction, matchArrivalPredictions } from '../src/tasks/match-arrival-predictions.js';
 
 const now = Date.parse('2026-07-06T07:58:00Z');
-const subscription: ArrivalSubscription = {
+const subscription: ArrivalSubscription & { destination_id: string } = {
 	_id: 'cf92b7a9-226c-4c64-bb19-5ee43a6d7f44',
-	agency_id: 'agency',
 	arrival_window: { end: '10:00', start: '09:00' },
 	client_id: 'client',
 	created_at: now - 60_000,
 	destination_id: 'ff500c75-cd0c-4fb9-9091-b0f22174aea4',
-	lead_time_seconds: 300,
+	measure: { type: 'lead_time_seconds', value: 300 },
 	pattern_id: '[agency]pattern',
 	state: 'active',
 	stop_id: 'stop',
@@ -22,6 +21,7 @@ const subscription: ArrivalSubscription = {
 };
 const prediction: LiveArrivalPrediction = {
 	agency_id: 'agency',
+	distance_meters: 500,
 	gps_observed_at: now - 90_000,
 	pattern_id: '[agency]pattern',
 	predicted_arrival: Date.parse('2026-07-06T08:03:00Z'),
@@ -76,4 +76,30 @@ test('uses the arrival weekday and excludes the end of the arrival window', () =
 	assert.deepEqual(matchArrivalPredictions([subscription], [{
 		...prediction, gps_observed_at: tuesday - 1, predicted_arrival: tuesday + 60_000, prediction_refreshed_at: tuesday,
 	}], tuesday, 90_000), []);
+});
+
+test('matches a distance rule at the threshold independently of the ETA lead time', () => {
+	const rule = { ...subscription, measure: { type: 'distance_meters' as const, value: 500 } };
+	const later = { ...prediction, predicted_arrival: prediction.predicted_arrival + 60_000 };
+
+	assert.equal(matchArrivalPredictions([rule], [later], now, 90_000).length, 1);
+	assert.deepEqual(matchArrivalPredictions([subscription], [later], now, 90_000), []);
+	assert.deepEqual(matchArrivalPredictions([rule], [{ ...later, distance_meters: 501 }], now, 90_000), []);
+	assert.deepEqual(matchArrivalPredictions([rule], [{ ...later, distance_meters: 0 }], now, 90_000), []);
+});
+
+test('accepts both measures using a qualified pattern ID and rejects invalid inputs', () => {
+	const body = {
+		arrival_window: subscription.arrival_window,
+		measure: subscription.measure,
+		pattern_id: '[IA2N9]B_0_1',
+		stop_id: subscription.stop_id,
+		weekdays: subscription.weekdays,
+	};
+	assert.equal(CreateArrivalSubscriptionSchema.safeParse(body).success, true);
+	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, measure: { type: 'distance_meters', value: 500 } }).success, true);
+	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, pattern_id: 'B_0_1' }).success, false);
+	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, measure: { type: 'lead_time_seconds', value: 3601 } }).success, false);
+	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, measure: { type: 'distance_meters', value: 0 } }).success, false);
+	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, agency_id: 'IA2N9', destination_id: subscription.destination_id }).success, false);
 });

@@ -4,6 +4,9 @@ import { z } from 'zod';
 
 /* * */
 
+/**
+ * Stored arrival event and its delivery state.
+ */
 export const ArrivalDeliverySchema = z.object({
 	_id: z.string().regex(/^[0-9a-f]{64}$/),
 	agency_id: z.string(),

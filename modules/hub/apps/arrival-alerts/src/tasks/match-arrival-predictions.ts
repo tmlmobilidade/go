@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 
 export interface LiveArrivalPrediction {
 	agency_id: string
+	distance_meters: number
 	gps_observed_at: null | number
 	pattern_id: string
 	predicted_arrival: number
@@ -18,17 +19,17 @@ export interface LiveArrivalPrediction {
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-const matchKey = ({ agency_id: agencyId, pattern_id: patternId, stop_id: stopId }: Pick<LiveArrivalPrediction, 'agency_id' | 'pattern_id' | 'stop_id'>) =>
-	JSON.stringify([agencyId, patternId, stopId]);
+type MatchableSubscription = ArrivalSubscription & { destination_id: string };
+
+const matchKey = ({ pattern_id: patternId, stop_id: stopId }: Pick<LiveArrivalPrediction, 'pattern_id' | 'stop_id'>) =>
+	JSON.stringify([patternId, stopId]);
 
 /** Select the earliest eligible stop visit for each subscription and dated ride. */
-export function matchArrivalPredictions(
-	subscriptions: ArrivalSubscription[],
-	predictions: LiveArrivalPrediction[],
-	now: number,
-	gpsMaxAgeMs: number,
-): ArrivalDelivery[] {
-	const rulesByStop = new Map<string, ArrivalSubscription[]>();
+export function matchArrivalPredictions(subscriptions: MatchableSubscription[], predictions: LiveArrivalPrediction[], now: number, gpsMaxAgeMs: number): ArrivalDelivery[] {
+	//
+	// Index active rules by their pattern and stop
+
+	const rulesByStop = new Map<string, MatchableSubscription[]>();
 	for (const rule of subscriptions) {
 		if (rule.state !== 'active') continue;
 		const key = matchKey(rule);
@@ -36,6 +37,9 @@ export function matchArrivalPredictions(
 		rules.push(rule);
 		rulesByStop.set(key, rules);
 	}
+
+	//
+	// Order predictions so the first eligible visit wins
 
 	const formatters = new Map<string, Intl.DateTimeFormat>();
 	const matches = new Map<string, ArrivalDelivery>();
@@ -46,11 +50,14 @@ export function matchArrivalPredictions(
 	});
 
 	for (const prediction of ordered) {
-		const { gps_observed_at: observedAt, predicted_arrival: arrival, prediction_refreshed_at: refreshedAt } = prediction;
+		const { distance_meters: distance, gps_observed_at: observedAt, predicted_arrival: arrival, prediction_refreshed_at: refreshedAt } = prediction;
+		if (!prediction.pattern_id.startsWith(`[${prediction.agency_id}]`)) continue;
 		if (observedAt === null || observedAt < oldest || observedAt > refreshedAt || refreshedAt > now || arrival <= now) continue;
 
 		for (const rule of rulesByStop.get(matchKey(prediction)) ?? []) {
-			if (arrival - now > rule.lead_time_seconds * 1_000) continue;
+			const measure = rule.measure;
+			const value = measure.type === 'lead_time_seconds' ? (arrival - now) / 1_000 : distance;
+			if (!(value > 0 && value <= measure.value)) continue;
 			const eventId = createHash('sha256').update(JSON.stringify([rule._id, prediction.ride_id])).digest('hex');
 			if (matches.has(eventId)) continue;
 
@@ -65,14 +72,20 @@ export function matchArrivalPredictions(
 			if (!rule.weekdays.includes(weekday) || localTime < rule.arrival_window.start || localTime >= rule.arrival_window.end) continue;
 
 			matches.set(eventId, {
-				...prediction,
 				_id: eventId,
+				agency_id: prediction.agency_id,
 				created_at: now,
 				destination_id: rule.destination_id,
 				expires_at: arrival,
 				gps_observed_at: observedAt,
 				next_attempt_at: now,
+				pattern_id: prediction.pattern_id,
+				predicted_arrival: arrival,
+				prediction_refreshed_at: refreshedAt,
+				ride_id: prediction.ride_id,
 				status: 'pending',
+				stop_id: prediction.stop_id,
+				stop_sequence: prediction.stop_sequence,
 				subscription_id: rule._id,
 			});
 		}

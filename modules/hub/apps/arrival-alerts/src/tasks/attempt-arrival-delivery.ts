@@ -65,9 +65,16 @@ export async function attemptArrivalDelivery(
 	send: (request: WebhookRequest) => Promise<WebhookStatus> = postWebhook,
 	clock: () => number = Date.now,
 ): Promise<DeliveryOutcome> {
+
+	//
+	// Check the destination and the remaining delivery window
+
 	const now = clock();
 	if (delivery.expires_at <= now) return { status: 'expired' };
 	if (!destination || !WebhookUrlSchema.safeParse(destination.url).success) return { status: 'failed' };
+
+	//
+	// Sign the outgoing event
 
 	const body = JSON.stringify({
 		agency_id: delivery.agency_id,
@@ -82,6 +89,9 @@ export async function attemptArrivalDelivery(
 	});
 	const timestamp = Math.floor(now / 1_000).toString();
 	const signature = createHmac('sha256', Buffer.from(destination.signing_secret, 'hex')).update(`${timestamp}.${body}`).digest('hex');
+
+	//
+	// Send the webhook and determine whether to retry
 
 	const status = await send({
 		body,

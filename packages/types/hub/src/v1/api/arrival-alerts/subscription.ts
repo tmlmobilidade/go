@@ -1,37 +1,63 @@
 /* * */
 
+import { TimezoneIdentifiedSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
 /* * */
 
 export const ArrivalSubscriptionStateSchema = z.enum(['active', 'paused']);
+/**
+ * Supported subscription lifecycle states.
+ */
 export type ArrivalSubscriptionState = z.infer<typeof ArrivalSubscriptionStateSchema>;
 
 const LocalTimeSchema = z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/);
 
+export const QualifiedArrivalPatternIdSchema = z.string().regex(/^\[[^[\]\s]+\]\S+$/);
+
+const CreateArrivalSubscriptionTimeMeasureSchema = z.strictObject({
+	type: z.literal('lead_time_seconds'),
+	value: z.number().int().min(1).max(3600),
+});
+
+const CreateArrivalSubscriptionDistanceMeasureSchema = z.strictObject({
+	type: z.literal('distance_meters'),
+	value: z.number().int().min(1),
+});
+
+/**
+ * Fields accepted when creating a subscription.
+ */
 export const CreateArrivalSubscriptionSchema = z.strictObject({
-	agency_id: z.string().min(1),
 	arrival_window: z.strictObject({
 		end: LocalTimeSchema,
 		start: LocalTimeSchema,
 	}).refine(window => window.start < window.end, 'Start must be before end on the same local day'),
-	destination_id: z.uuid(),
-	lead_time_seconds: z.number().int().min(1).max(3600),
-	pattern_id: z.string().min(1),
+	measure: z.union([
+		CreateArrivalSubscriptionTimeMeasureSchema,
+		CreateArrivalSubscriptionDistanceMeasureSchema,
+	]),
+	pattern_id: QualifiedArrivalPatternIdSchema,
 	stop_id: z.string().min(1),
 	weekdays: z.array(z.number().int().min(1).max(7)).min(1).max(7)
 		.refine(days => new Set(days).size === days.length, 'Weekdays must be distinct'),
 });
 
+/**
+ * Subscription data shared by the Hub API and worker.
+ */
 export const ArrivalSubscriptionSchema = CreateArrivalSubscriptionSchema.extend({
 	_id: z.uuid(),
 	client_id: z.string(),
 	created_at: z.number().int(),
 	match_revision: z.number().int().optional(),
 	state: ArrivalSubscriptionStateSchema,
-	timezone: z.string(),
+	timezone: TimezoneIdentifiedSchema,
 });
 
+/**
+ * Fields accepted when pausing or resuming a subscription.
+ */
 export const UpdateArrivalSubscriptionSchema = z.strictObject({
 	state: ArrivalSubscriptionStateSchema,
 });

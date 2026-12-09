@@ -1,5 +1,6 @@
 /* * */
 
+import { ETA_SHAPE_NODE_CHUNK_METERS } from '@tmlmobilidade/go-hub-pckg-utils';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { labDb } from '@tmlmobilidade/go-interfaces-labdb';
 import { type ArrivalDelivery } from '@tmlmobilidade/go-types-hub';
@@ -11,26 +12,42 @@ import { type LiveArrivalPrediction, matchArrivalPredictions } from './match-arr
 /* * */
 
 export async function matchArrivals(gpsMaxAgeMs: number): Promise<void> {
-	const subscriptions = await goDb.hub.arrivalSubscriptions.findMany({ state: 'active' });
+	//
+	// Load active subscriptions
+
+	const subscriptions = await goDb.hub.getActiveArrivalSubscriptions();
 	if (!subscriptions.length) return;
 
-	const stopsByAgency = new Map<string, Set<string>>();
+	//
+	// Group subscribed stops and determine the prediction horizon
+
+	const stopsByPattern = new Map<string, Set<string>>();
 	let maxLeadTimeMs = 0;
+	let hasDistanceRules = false;
 	for (const subscription of subscriptions) {
-		const stops = stopsByAgency.get(subscription.agency_id) ?? new Set<string>();
+		const stops = stopsByPattern.get(subscription.pattern_id) ?? new Set<string>();
 		stops.add(subscription.stop_id);
-		stopsByAgency.set(subscription.agency_id, stops);
-		maxLeadTimeMs = Math.max(maxLeadTimeMs, subscription.lead_time_seconds * 1_000);
+		stopsByPattern.set(subscription.pattern_id, stops);
+		if (subscription.measure.type === 'lead_time_seconds') {
+			maxLeadTimeMs = Math.max(maxLeadTimeMs, subscription.measure.value * 1_000);
+		} else {
+			hasDistanceRules = true;
+		}
 	}
-	const stops = [...stopsByAgency].flatMap(([agencyId, ids]) => [...ids].map(stopId => ({ agencyId, stopId })));
+	const stops = [...stopsByPattern].flatMap(([patternId, ids]) => [...ids].map(stopId => ({ patternId, stopId })));
 	const now = Date.now();
 	const predictions = await labDb.queryFromFile<LiveArrivalPrediction>(sqlPath('hub', 'arrival-alerts/select-live-predictions.sql'), {
-		agency_ids: stops.map(stop => stop.agencyId),
+		include_distance_rules: Number(hasDistanceRules),
 		latest_arrival_ms: now + maxLeadTimeMs,
 		now_ms: now,
 		oldest_gps_ms: now - gpsMaxAgeMs,
+		pattern_ids: stops.map(stop => stop.patternId),
+		shape_node_chunk_meters: ETA_SHAPE_NODE_CHUNK_METERS,
 		stop_ids: stops.map(stop => stop.stopId),
 	});
+
+	//
+	// Group eligible deliveries by subscription for recording
 
 	const bySubscription = new Map<string, ArrivalDelivery[]>();
 	for (const delivery of matchArrivalPredictions(subscriptions, predictions, Date.now(), gpsMaxAgeMs)) {

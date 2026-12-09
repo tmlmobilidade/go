@@ -13,6 +13,9 @@ const SEND_CONCURRENCY = 4;
 const BATCH_SIZE_PER_SENDER = 10;
 
 export async function deliverArrivals(): Promise<void> {
+	//
+	// Expire pending deliveries whose leases have ended
+
 	const collection = await goDb.hub.arrivalDeliveries.getCollection();
 
 	const expiryCheckAt = Date.now();
@@ -22,6 +25,9 @@ export async function deliverArrivals(): Promise<void> {
 		status: 'pending',
 	}, { $set: { status: 'expired' }, $unset: { lease_id: '', lease_until: '' } });
 	if (expired.modifiedCount) Logger.info({ attributes: { count: expired.modifiedCount }, message: 'Arrival alert deliveries expired' });
+
+	//
+	// Claim and send a batch of due deliveries
 
 	async function sendBatch() {
 		for (let attempt = 0; attempt < BATCH_SIZE_PER_SENDER; attempt++) {

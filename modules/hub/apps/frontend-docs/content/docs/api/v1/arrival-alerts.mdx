@@ -22,21 +22,19 @@ As respostas JSON usam o [formato comum do Hub](/reference/hub/responses). Um pe
 
 ## Registar um destino
 
-Envia um objeto JSON com o campo `url`. Usa uma origem HTTPS aprovada, a porta predefinida e um URL sem credenciais nem fragmento. Guarda o `signing_secret` devolvido na criação. Várias subscrições podem usar o mesmo `destination_id`.
+Envia um objeto JSON com `pattern_id` e `url`. Usa uma origem HTTPS aprovada, a porta predefinida e um URL sem credenciais nem fragmento. Guarda o `signing_secret` devolvido na criação. As novas subscrições usam o destino mais recente que o cliente registou para esse percurso. Cada subscrição mantém o destino escolhido na sua criação.
 
 ## Criar uma subscrição
 
 | Campo | Valor |
 | --- | --- |
-| `agency_id` | ID de uma agência autorizada com estimativas nativas do Hub. |
-| `pattern_id` | ID qualificado do percurso publicado na [rede do Hub](/reference/hub/v1/network). |
+| `pattern_id` | ID qualificado do percurso de uma agência autorizada com estimativas nativas, por exemplo `[IA2N9]B_0_1`. Usa a [rede do Hub](/reference/hub/v1/network). |
 | `stop_id` | ID de uma paragem servida pelo percurso. |
-| `destination_id` | ID de um destino registado pelo cliente. |
 | `weekdays` | Um a sete dias distintos, de 1 para segunda-feira a 7 para domingo. |
 | `arrival_window` | Objeto com `start` e `end` no formato `HH:mm`. O início é incluído e o fim é excluído. Ambos pertencem ao mesmo dia local. |
-| `lead_time_seconds` | Antecedência máxima, em segundos inteiros entre 1 e 3600. |
+| `measure` | Objeto com `type` e `value`. Usa `lead_time_seconds` para uma antecedência de 1 a 3600 segundos ou `distance_meters` para uma distância inteira positiva. |
 
-O Hub aplica o dia da semana e a janela à **hora prevista de chegada**, no fuso horário da agência. Uma chegada às 09:03 pode gerar um alerta às 08:58 para uma janela das 09:00 às 10:00 e uma antecedência de 300 segundos. A regra repete-se nos dias escolhidos até ser pausada ou eliminada. Para alterar a janela, o percurso ou o destino, cria uma nova subscrição e elimina a anterior.
+O Hub aplica o dia da semana e a janela à **hora prevista de chegada**, no fuso horário da agência. Uma chegada às 09:03 pode gerar um alerta às 08:58 para uma janela das 09:00 às 10:00 e uma antecedência de 300 segundos. Para `distance_meters`, o Hub estima a distância restante ao longo do percurso, com nós espaçados a 25 metros. Ambos os tipos de regra exigem uma previsão de chegada em tempo real. A regra repete-se nos dias escolhidos até ser pausada ou eliminada. Para alterar a janela, o percurso ou o destino, cria uma nova subscrição e elimina a anterior.
 
 ## Receber um webhook
 
