@@ -5,10 +5,11 @@ import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-d
 import { IconBrandGoogleMaps, IconPencil } from '@tabler/icons-react';
 import { locationSlotOsmIds } from '@tmlmobilidade/go-types-locations';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { IconButton, Label, Section, Surface, Text, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Divider, IconButton, Label, Section, Surface, Text, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { StopsDetailPosition } from '../../position/StopsDetailPosition';
 import { openStopsDetailUpdateCoordinatesModal } from '../StopsDetailUpdateCoordinates.modal';
 
 /* * */
@@ -91,6 +92,8 @@ export function StopsDetailUpdateCoordinates() {
 					/>
 				</Section>
 			</Section>
+			<Divider />
+			<StopsDetailPosition />
 		</Surface>
 	);
 }
