@@ -58,6 +58,7 @@ export function PlanPostersExtractBody() {
 				<MultiSelect
 					data={context.data.agencyOptions}
 					description={t('default:posterExport.agenciesDescription')}
+					disabled={context.flags.is_loading_agencies}
 					label={t('default:posterExport.agenciesLabel')}
 					onChange={context.actions.setAgencyIds}
 					value={context.data.agencyIds}

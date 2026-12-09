@@ -6,7 +6,7 @@ import { type PlanAgencyStop, type PlanStopsFilters, PlanStopsFiltersSchema } fr
 import { filterPermissionResourceValues, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 
 /**
- * List Infrastructure stops and flag references for agencies the user can read.
+ * List stops and flag references for agencies where the user can export posters.
  * @param request The Fastify request object.
  * @param reply The Fastify reply object.
  */
@@ -20,7 +20,7 @@ export async function listAgencyStopsHandler(request: FastifyRequest<{ Body: Pla
 	if (!filters.success) return sendErrorApiResponse(reply, { error: filters.error, status_code: '400' });
 
 	const agencyIds = filterPermissionResourceValues<string>({
-		action: PermissionCatalog.all.plans.actions.read,
+		action: PermissionCatalog.all.plans.actions.generate_pdf_posters,
 		permissions: request.permissions,
 		resourceKey: 'agency_ids',
 		scope: PermissionCatalog.all.plans.scope,

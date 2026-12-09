@@ -37,7 +37,7 @@ server.register(
 
 		instance.get('/list-agencies', { preHandler: authorizationMiddleware('plans', ['read']) }, listAgenciesHandler);
 
-		instance.post('/list-stops', { preHandler: authorizationMiddleware('plans', ['read']) }, listAgencyStopsHandler);
+		instance.post('/list-stops', { preHandler: authorizationMiddleware('plans', ['generate_pdf_posters']) }, listAgencyStopsHandler);
 
 		instance.get('/:id', { preHandler: authorizationMiddleware('plans', ['read']) }, getPlanHandler);
 
