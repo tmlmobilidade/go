@@ -22,12 +22,18 @@ async function main() {
 
 	Logger.init();
 
+	Logger.info({ message: 'globalTimer ...' });
+
 	const globalTimer = new Timer();
 
 	//
 	// Ask the coordinator for a new Extraction ID to process
 
+	Logger.info({ message: 'fetchCoordinatorTimer ...' });
+
 	const fetchCoordinatorTimer = new Timer();
+
+	Logger.info({ message: 'extractionId ...' });
 
 	const extractionId = await fetch(getExtractionsCoordinatorUrl('extractions'))
 		.then(response => response.json())
@@ -44,6 +50,8 @@ async function main() {
 	//
 	// Retrieve the extraction from the database
 
+	Logger.info({ message: 'currentExtraction ...' });
+
 	const currentExtraction = await goDb.core.extractions.findById(extractionId);
 
 	if (!currentExtraction) {
@@ -55,8 +63,15 @@ async function main() {
 	// Only run extractions from this worker's environment, including local development.
 	// Legacy extractions without a source environment belong to production.
 
+	Logger.info({ message: 'currentEnvironment ...' });
+
 	const currentEnvironment = getNormalizedEnvironment();
+
+	Logger.info({ message: 'sourceEnvironment ...' });
+
 	const sourceEnvironment = currentExtraction.source_environment === undefined ? 'prd' : currentExtraction.source_environment;
+
+	Logger.info({ message: 'sourceEnvironment !== currentEnvironment ...' });
 
 	if (sourceEnvironment !== currentEnvironment) {
 		Logger.warning({ message: `Skipping extraction ${extractionId}: source environment "${sourceEnvironment}" does not match worker environment "${currentEnvironment}".` });
@@ -66,6 +81,8 @@ async function main() {
 	//
 	// Run the extraction job.
 	// Set a heartbeat to keep the job alive.
+
+	Logger.info({ message: 'heartbeat ...' });
 
 	const heartbeat = startHeartbeat({
 		intervalMs: 30_000,
@@ -77,7 +94,11 @@ async function main() {
 	//
 	// Initialize the extraction context
 
+	Logger.info({ message: 'temporaryDirectory ...' });
+
 	const temporaryDirectory = fs.mkdtempDisposableSync(`extraction-${extractionId}-`);
+
+	Logger.info({ message: 'context ...' });
 
 	const context: ExtractionTaskContext = {
 		attachment_name: `extraction-${extractionId}.zip`,
