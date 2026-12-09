@@ -30,6 +30,7 @@ export function VehiclesCreateFlags() {
 	const agenciesOptions = options.filter(option => allowedAgencyIds.has(option.value));
 
 	const flags = useStandardFormWatch({ control: form.control, name: 'flags' });
+	const vehicleId = useStandardFormWatch({ control: form.control, name: '_id' });
 
 	//
 	// B. Render components
@@ -57,23 +58,11 @@ export function VehiclesCreateFlags() {
 								/>
 							)}
 						/>
-						<StandardFormController
-							control={form.control}
-							name={`flags.${index}.vehicle_id`}
-							render={({ field, fieldState }) => (
-								<TextInput
-									ref={field.ref}
-									error={fieldState.error?.message}
-									label={t('fields.vehicle_id.label')}
-									onBlur={field.onBlur}
-									onChange={event => field.onChange(event.currentTarget.value)}
-									placeholder={t('fields.vehicle_id.placeholder')}
-									readOnly={!capabilities.editEnabled}
-									value={field.value ?? ''}
-									w="100%"
-									withAsterisk
-								/>
-							)}
+						<TextInput
+							label={t('fields.vehicle_id.label')}
+							placeholder={t('fields.vehicle_id.placeholder')}
+							value={vehicleId ?? ''}
+							readOnly
 						/>
 					</Section>
 				</Section>

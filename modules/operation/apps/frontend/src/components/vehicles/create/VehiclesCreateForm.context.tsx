@@ -14,9 +14,8 @@ import { closeVehiclesCreateModal } from './VehiclesCreate.modal';
 
 const VehiclesCreateFormSchema = CreateVehicleSchema.omit({ created_by: true, is_locked: true, updated_by: true }).extend({
 	_id: CreateVehicleSchema.shape._id.trim().min(1),
-	flags: VehicleFlagSchema.extend({
+	flags: VehicleFlagSchema.omit({ vehicle_id: true }).extend({
 		agency_ids: VehicleFlagSchema.shape.agency_ids.unwrap().min(1),
-		vehicle_id: VehicleFlagSchema.shape.vehicle_id.trim().min(1),
 	}).array().min(1),
 	make: CreateVehicleSchema.shape.make.trim().min(1),
 	model: CreateVehicleSchema.shape.model.trim().min(1),
@@ -50,7 +49,7 @@ export function VehiclesCreateFormContextProvider({ children }: PropsWithChildre
 	// B. Setup form
 
 	const { form, isDirty, unblock } = useStandardForm<VehiclesCreateFormValues, typeof VehiclesCreateFormSchema>({
-		defaultValues: { flags: [{ agency_ids: [], vehicle_id: '' }] },
+		defaultValues: { flags: [{ agency_ids: [] }] },
 		schema: VehiclesCreateFormSchema,
 	});
 
@@ -60,7 +59,14 @@ export function VehiclesCreateFormContextProvider({ children }: PropsWithChildre
 	// C. Handle actions
 
 	const { action: handleCreate, isLoading: isCreating } = useHandleAction({
-		fetchFn: async (body: VehiclesCreateFormValues) => await fetchApiData<Vehicle>({ body, method: 'POST', url: API_REGISTRY.operation.VEHICLES_CREATE }),
+		fetchFn: async (values: VehiclesCreateFormValues) => await fetchApiData<Vehicle>({
+			body: {
+				...values,
+				flags: values.flags.map(flag => ({ ...flag, vehicle_id: values._id })),
+			},
+			method: 'POST',
+			url: API_REGISTRY.operation.VEHICLES_CREATE,
+		}),
 		onSuccess: ({ data }) => {
 			closeVehiclesCreateModal();
 			form.reset();
