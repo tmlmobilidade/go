@@ -24,7 +24,7 @@ Reports routes whose description exactly matches their long name.
 The comparison is case-sensitive and preserves whitespace. Missing or blank
 descriptions and names are handled by their presence rules.
 
-[routes.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes
+[routes.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/routes
 */
 func (RoutesChecks) RoutesRouteDescDifferentFromRouteLongName(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

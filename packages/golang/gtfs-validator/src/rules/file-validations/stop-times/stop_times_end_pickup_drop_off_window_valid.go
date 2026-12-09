@@ -22,7 +22,7 @@ import (
 Checks that each supplied end_pickup_drop_off_window is an H:MM:SS or HH:MM:SS service-day time, including hours beyond midnight.
 Missing or blank values are handled by the presence rule. Forbidden severity rejects supplied values.
 
-[stop_times.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/stop-times
+[stop_times.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/stop-times
 */
 func (StopTimesChecks) StopTimesEndPickupDropOffWindowValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

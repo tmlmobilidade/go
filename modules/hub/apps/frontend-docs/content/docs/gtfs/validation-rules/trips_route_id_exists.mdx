@@ -1,0 +1,36 @@
+---
+title: "trips_route_id_exists"
+description: "O validador emite um aviso ao executar esta regra porque o identificador registado não corresponde ao método de validação."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `trips_route_id_exists` |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `route_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). O aviso de sistema tem severidade `warning`. |
+
+Consulte a [definição dos campos de `trips.txt`](/reference/gtfs/schedule/trips).
+
+## Como funciona
+
+Quando chega a esta regra, o validador procura um método com o nome correspondente a `trips_route_id_exists`. O método existente tem um nome diferente. A regra termina com um aviso de sistema sem consultar `trips.txt`, mesmo com severidade `ignore`. O resultado bloqueia as regras que dependem desta.
+
+O método de validação existente exige a coluna `route_id` e o preenchimento em cada viagem. Com severidade `forbidden`, assinala os valores preenchidos.
+
+## Exemplos
+
+| Configuração | Estado de `route_id` | Resultado atual |
+| --- | --- | --- |
+| `error` | Todas as viagens têm `route_id` | Apresenta um aviso de sistema. |
+| `error` | Uma viagem tem `route_id` em branco | Apresenta o mesmo aviso de sistema. |
+| `ignore` | A coluna está ausente | Apresenta o mesmo aviso de sistema. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Aviso de regra sem implementação | A equipa que mantém o validador tem de alinhar o nome do método com o ID registado antes de a regra verificar o feed. |

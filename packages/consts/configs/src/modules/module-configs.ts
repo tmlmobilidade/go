@@ -1,6 +1,6 @@
 /* * */
 
-import { type Environment } from '@tmlmobilidade/go-types-shared';
+import { type NormalizedEnvironment } from '@tmlmobilidade/go-consts-environment';
 
 import { ModuleConfigGroup } from './types.js';
 
@@ -8,17 +8,17 @@ import { ModuleConfigGroup } from './types.js';
 
 const DEFAULT_PRD_CONFIG: Omit<ModuleConfigGroup, 'api_url' | 'frontend_url'> = {
 	api_port: 5050,
-	cors_origin: new RegExp(`https://go.tmlmobilidade.pt$`),
+	cors_origin: /^https:\/\/go\.tmlmobilidade\.pt$/,
 	frontend_port: 3000,
 };
 
 const DEFAULT_STG_CONFIG: Omit<ModuleConfigGroup, 'api_url' | 'frontend_url'> = {
 	api_port: 5050,
-	cors_origin: new RegExp(`https://*.go-stg.tmlmobilidade.pt$`),
+	cors_origin: /^https:\/\/[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.go-stg\.tmlmobilidade\.pt$/,
 	frontend_port: 3000,
 };
 
-export const MODULE_CONFIGS: Record<string, Record<Environment, ModuleConfigGroup>> = {
+export const MODULE_CONFIGS: Record<string, Record<NormalizedEnvironment, ModuleConfigGroup>> = {
 
 	core: {
 		dev: {
@@ -52,13 +52,11 @@ export const MODULE_CONFIGS: Record<string, Record<Environment, ModuleConfigGrou
 			api_url: 'https://go.tmlmobilidade.pt/dates/api',
 			frontend_url: 'https://go.tmlmobilidade.pt/dates',
 			...DEFAULT_PRD_CONFIG,
-			cors_origin: true,
 		},
 		stg: {
 			api_url: `https://${process.env.ENVIRONMENT || process.env.NEXT_PUBLIC_ENVIRONMENT}.go-stg.tmlmobilidade.pt/dates/api`,
 			frontend_url: `https://${process.env.ENVIRONMENT || process.env.NEXT_PUBLIC_ENVIRONMENT}.go-stg.tmlmobilidade.pt/dates`,
 			...DEFAULT_STG_CONFIG,
-			cors_origin: true,
 		},
 	},
 
@@ -206,4 +204,4 @@ export const MODULE_CONFIGS: Record<string, Record<Environment, ModuleConfigGrou
 			...DEFAULT_STG_CONFIG,
 		},
 	},
-} as const satisfies Record<string, Record<Environment, ModuleConfigGroup>>;
+} as const satisfies Record<string, Record<NormalizedEnvironment, ModuleConfigGroup>>;

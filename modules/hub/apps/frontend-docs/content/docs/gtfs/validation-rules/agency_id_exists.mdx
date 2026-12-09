@@ -1,0 +1,37 @@
+---
+title: "agency_id_exists"
+description: "Verifica quando a coluna `agency_id` é exigida em `agency.txt`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `agency_id_exists` |
+| Ficheiro(s) | `agency.txt` |
+| Campo(s) | `agency_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `agency.txt`](/reference/gtfs/schedule/agency).
+
+## Como funciona
+
+A coluna tem de existir e estar preenchida em todas as linhas aplicáveis sempre que existem pelo menos dois registos em `agency.txt` ou a severidade é `error`. Valores vazios ou só com espaços contam como não preenchidos. Com `agency.txt` ausente, a verificação é ignorada.
+
+## Exemplos
+
+| Configuração | Estado de `agency_id` | Resultado |
+| --- | --- | --- |
+| `warning` e dois registos em `agency.txt` | Coluna presente e preenchida | Passa. |
+| `warning` e dois registos em `agency.txt` | Coluna ausente | Reporta a coluna em falta. |
+| `warning` e dois registos em `agency.txt` | Valor em branco | Reporta a linha. |
+| `warning` e um registo em `agency.txt` | Coluna ausente | Passa sem exigir o campo. |
+| `error` e um registo em `agency.txt` | Valor em branco | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Coluna em falta | Acrescente `agency_id` ao cabeçalho de `agency.txt`. |
+| Valor em branco | Preencha `agency_id` nas linhas reportadas. |

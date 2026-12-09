@@ -1,0 +1,36 @@
+---
+title: "pattern_same_shape_id"
+description: "Verifica se as viagens da mesma linha e sentido usam o mesmo `shape_id`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `pattern_same_shape_id` |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `shape_id`, `route_id`, `direction_id` |
+| Tipo de dado | Identificador do traçado, identificadores |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+## Como funciona
+
+A regra agrupa as linhas de `trips.txt` por `route_id` e `direction_id`. Se o grupo usar mais de um `shape_id` distinto dentro do mesmo par de `route_id` e `direction_id`, gera um problema que inclui todas as linhas comparadas. Linhas com `route_id`, `direction_id` ou `shape_id` em falta ou só com espaços são ignoradas; a regra também passa sem problemas quando o ficheiro não está disponível. Com severidade `ignore`, a regra é ignorada.
+
+## Como se relacionam
+
+Cada viagem associa uma linha (`route_id`) e um sentido (`direction_id`) a `shape_id`. A comparação ocorre dentro de cada combinação linha/sentido. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#tripstxt).
+
+## Exemplos
+
+| `route_id` e `direction_id` | `shape_id` entre viagens do grupo | Resultado |
+|---|---|---|
+| `R1`, `0` | linhas iguais, sentido igual, mesmo traçado | A regra passa. |
+| `R1`, `0` | linhas iguais, sentido igual, `shape_id` diferentes | São reportadas as linhas do grupo. |
+| `R1`, em branco | Qualquer valor | A viagem é ignorada. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Inconsistência | Corrija o `shape_id` nas viagens reportadas para que todas as viagens com o mesmo `route_id` e `direction_id` apontem para o mesmo traçado. |

@@ -21,7 +21,7 @@ import (
 Requires the route_text_color column and a nonblank value on each row.
 A missing table is handled by the file presence rule. Forbidden severity rejects supplied values.
 
-[routes.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes
+[routes.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/routes
 */
 func (RoutesChecks) RoutesRouteTextColorExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

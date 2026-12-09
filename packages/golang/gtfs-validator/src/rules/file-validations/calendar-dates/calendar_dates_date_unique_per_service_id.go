@@ -26,7 +26,7 @@ type. Different services may use the same date. Service IDs are compared
 exactly and dates are compared after trimming whitespace. The presence and
 format rules handle missing values and invalid dates.
 
-[calendar_dates.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/calendar-dates
+[calendar_dates.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/calendar-dates
 */
 func (CalendarDatesChecks) CalendarDatesDateUniquePerServiceID(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

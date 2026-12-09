@@ -22,7 +22,7 @@ import (
 Checks that each supplied standing_capacity is a non-negative base-ten integer.
 Missing or blank values are handled by the presence rule. Forbidden severity rejects supplied values.
 
-[vehicles.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/vehicles
+[vehicles.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/vehicles
 */
 func (VehiclesChecks) VehiclesStandingCapacityValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

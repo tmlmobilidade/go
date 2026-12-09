@@ -20,7 +20,7 @@ import (
 Checks that the imported shapes table exists. Forbidden severity requires its absence.
 At ignore severity, an absent table blocks dependent rules without a finding.
 
-[shapes.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/shapes
+[shapes.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/shapes
 */
 func (ShapesChecks) ShapesFileExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

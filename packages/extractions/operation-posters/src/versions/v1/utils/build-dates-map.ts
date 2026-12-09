@@ -1,62 +1,79 @@
 /* * */
 
 import { type Holiday } from '@tmlmobilidade/go-types-dates';
-import { type OperationalDateInt, OperationalDateIntSchema } from '@tmlmobilidade/go-types-shared';
-import { Dates, getOperationalDatesFromRange } from '@tmlmobilidade/go-utils-dates';
+import { type Plan } from '@tmlmobilidade/go-types-operation';
+import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
+import { Dates } from '@tmlmobilidade/go-utils-dates';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type GtfsDate } from '../types/interfaces.js';
-
-/* * */
+import { type OperationPostersV1Tables } from '../types/context.js';
+import { type DateGroup, type GtfsDate } from '../types/interfaces.js';
+import { YEAR_PERIODS_CM } from '../year-period.js';
 
 /**
- * Build a map of dates to GtfsDate objects.
- * @param dateRange - The date range to build the map for.
- * @param holidays - The holidays to build the map for.
- * @returns A map of dates to GtfsDate objects.
+ * Group each service's active calendar dates by its GTFS period code and day type.
  */
-export function buildDatesMap(dateRange: { end: OperationalDateInt, start: OperationalDateInt }, holidays: Holiday[]): Map<OperationalDateInt, GtfsDate> {
+export function buildDatesMap(tables: OperationPostersV1Tables, plan: Pick<Plan, '_id'>, holidays: Pick<Holiday, 'dates'>[]) {
 	//
 
 	//
-	// Collect holiday names by operating date
+	// Resolve periods per service row and calculate each date's day type once per plan.
 
-	const holidayByDate = new Map<OperationalDateInt, string[]>();
+	const periodsByCode = new Map(YEAR_PERIODS_CM.map(period => [period.code, period]));
+	const holidayDates = new Set(holidays.flatMap(holiday => holiday.dates));
+	const dayTypes = new Map<OperationalDateInt, GtfsDate['day_type']>();
+	const datesByService = new Map<string, Map<string, DateGroup>>();
 
-	for (const holiday of holidays) {
-		for (const date of holiday.dates) {
-			const holidayNames = holidayByDate.get(date) ?? [];
-			holidayNames.push(holiday.title);
-			holidayByDate.set(date, holidayNames);
+	//
+	// Prepare query
+
+	const rows = tables._db.databaseInstance.prepare<[], { date: OperationalDateInt, period: null | string, service_id: string }>(`
+		SELECT service_id, CAST(date AS INTEGER) AS date, TRIM(period) AS period
+		FROM calendar_dates
+		WHERE exception_type = '1'
+	`);
+
+	//
+	// Iterate over rows
+
+	for (const { date, period, service_id: serviceId } of rows.iterate()) {
+		//
+		// Get year period
+
+		const yearPeriod = period && periodsByCode.get(period);
+		if (!yearPeriod) throw new Error(`Unknown year period "${period}" for plan ${plan._id}, service ${serviceId} on ${date}.`);
+
+		//
+		// Get day type
+
+		let dayType = dayTypes.get(date);
+		if (!dayType) {
+			const weekday = Dates.fromOperationalDateInt(date, 'Europe/Lisbon').toFormat('c');
+			dayType = holidayDates.has(date) || weekday === '7' ? '3' : weekday === '6' ? '2' : '1';
+			dayTypes.set(date, dayType);
 		}
+
+		//
+		// Group date by year period and day type
+
+		let groups = datesByService.get(serviceId);
+		if (!groups) {
+			groups = new Map();
+			datesByService.set(serviceId, groups);
+		}
+
+		//
+		// Add date to group
+
+		const key = `${yearPeriod.code}|${dayType}`;
+		const group = groups.get(key);
+		if (group) group.dates.add(date);
+		else groups.set(key, { dates: new Set([date]), day_type: dayType, year_period: yearPeriod });
 	}
 
 	//
-	// Classify dates as weekdays, Saturdays or Sundays and holidays
+	// Return dates by service
 
-	const datesMap = new Map<OperationalDateInt, GtfsDate>();
-
-	for (const dateInt of getOperationalDatesFromRange(OperationalDateIntSchema.parse(dateRange.start), OperationalDateIntSchema.parse(dateRange.end))) {
-		const date = OperationalDateIntSchema.parse(dateInt);
-		const holidayNames = holidayByDate.get(date) ?? [];
-		const holiday = holidayNames.length > 0;
-		const weekday = Dates.fromOperationalDateInt(date, 'Europe/Lisbon').toFormat('c');
-
-		const dayType: GtfsDate['day_type'] = holiday || weekday === '7'
-			? '3'
-			: weekday === '6'
-				? '2'
-				: '1';
-
-		datesMap.set(date, {
-			date,
-			day_type: dayType,
-			holiday: holiday ? '1' : '0',
-			notes: holidayNames.join(' / '),
-		});
-	}
-
-	//
-	// Return the dates map
-
-	return datesMap;
+	Logger.info({ message: `Grouped active dates for ${datesByService.size} services in plan ${plan._id}.` });
+	return datesByService;
 }

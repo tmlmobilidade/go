@@ -25,7 +25,7 @@ Checks that the route text and background colors have a WCAG 2.2 contrast
 ratio of at least 4.5:1, the minimum for normal text. Missing or malformed
 colors are handled by the presence and format rules.
 
-[routes.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/routes
+[routes.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/routes
 
 [WCAG 2.2]: https://www.w3.org/TR/WCAG22/#contrast-minimum
 */

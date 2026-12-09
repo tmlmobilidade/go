@@ -20,7 +20,7 @@ import (
 Checks that the imported stops table exists. Forbidden severity requires its absence.
 At ignore severity, an absent table blocks dependent rules without a finding.
 
-[stops.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/stops
+[stops.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/stops
 */
 func (StopsChecks) StopsFileExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

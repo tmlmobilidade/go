@@ -22,7 +22,7 @@ import (
 Checks that each supplied feed_end_date is a real calendar date in YYYYMMDD format.
 Missing or blank values are handled by the presence rule. Forbidden severity rejects supplied values.
 
-[feed_info.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/feed-info
+[feed_info.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/feed-info
 */
 func (FeedInfoChecks) FeedInfoFeedEndDateValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

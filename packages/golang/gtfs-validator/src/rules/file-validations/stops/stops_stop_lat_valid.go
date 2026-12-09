@@ -22,7 +22,7 @@ import (
 Checks that each supplied stop_lat is a latitude between -90 and 90 degrees.
 Missing or blank values are handled by the presence rule. Forbidden severity rejects supplied values.
 
-[stops.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/stops
+[stops.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/stops
 */
 func (StopsChecks) StopsStopLatValid(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

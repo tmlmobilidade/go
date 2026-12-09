@@ -78,7 +78,7 @@ export default function UnsuccessfulGtfsValidationTemplate({ firstName, gtfsVali
 			)}
 			<Paragraph>
 				Se tiveres dúvidas sobre alguma regra
-				<Anchor href="https://go.tmlmobilidade.pt/reference" spaceAfter spaceBefore text="explora a documentação" />
+				<Anchor href="https://go.tmlmobilidade.pt/hub/docs" spaceAfter spaceBefore text="explora a documentação" />
 				ou entra em contacto connosco.
 			</Paragraph>
 			<Paragraph bold size="md">Erros formais impedem a publicação do GTFS e devem ser corrigidos para prosseguir com a aprovação.</Paragraph>

@@ -34,7 +34,7 @@ equal to the maximum passes.
 The check skips shapes with fewer than two points, invalid coordinates, or
 missing, invalid, or repeated sequences. Each finding includes both endpoint rows.
 
-[shapes.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/shapes
+[shapes.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/shapes
 */
 func (ShapesChecks) ShapesShapeDistTraveledSegmentMaxGeoLength(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

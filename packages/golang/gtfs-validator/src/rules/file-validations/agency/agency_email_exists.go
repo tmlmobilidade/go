@@ -23,7 +23,7 @@ for riders to contact customer service.
 
 Presence and type follow [GTFS Standard].
 
-[agency.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/agency
+[agency.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/agency
 [GTFS Standard]: https://gtfs.org/documentation/schedule/reference/#agencytxt
 */
 func (AgencyChecks) AgencyEmailExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {

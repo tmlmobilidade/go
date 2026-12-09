@@ -1,6 +1,6 @@
 {
 	"name": "@tmlmobilidade/repo-registries",
-	"description": "Generate ASSET_REGISTRY, PAGE_REGISTRY and API_REGISTRY, and mount shared frontend assets.",
+	"description": "Generate ASSET_REGISTRY, PAGE_REGISTRY, API_REGISTRY and SQL_FILES, and mount shared frontend assets.",
 	"version": "1.0.0",
 	"author": {
 		"email": "iso@tmlmobilidade.pt",

@@ -1,7 +1,7 @@
 /* * */
 
+import { getPageMetadata } from '@tmlmobilidade/go-ui-utils';
 import { RootProvider } from 'fumadocs-ui/provider/next';
-import { type Metadata } from 'next';
 import { type PropsWithChildren } from 'react';
 
 import 'katex/dist/katex.css';
@@ -12,10 +12,7 @@ import '@tmlmobilidade/go-ui-styles/fonts';
 
 /* * */
 
-export const metadata: Metadata = {
-	description: 'APIs, links, guias e recursos para a rede de transportes públicos da Área Metropolitana de Lisboa.',
-	title: 'TML | GO',
-};
+export const metadata = getPageMetadata();
 
 /* * */
 

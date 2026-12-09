@@ -1,0 +1,37 @@
+---
+title: "shapes_shape_id_exists"
+description: "Verifica quando a coluna `shape_id` é exigida em `shapes.txt`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `shapes_shape_id_exists` |
+| Ficheiro(s) | `shapes.txt` |
+| Campo(s) | `shape_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `shapes.txt`](/reference/gtfs/schedule/shapes).
+
+## Como funciona
+
+A coluna tem de existir e estar preenchida em todas as linhas aplicáveis com severidade `error`, `warning` ou `info`. Valores vazios ou só com espaços contam como não preenchidos. Com `forbidden`, a regra aceita a ausência da coluna e assinala cada linha em que `shape_id` esteja preenchido. Com `shapes.txt` ausente, a verificação é ignorada.
+
+## Exemplos
+
+| Configuração | Estado de `shape_id` | Resultado |
+| --- | --- | --- |
+| `warning` | Coluna presente e preenchida | Passa. |
+| `warning` | Coluna ausente | Reporta a coluna em falta. |
+| `warning` | Valor vazio ou só com espaços | Reporta a linha. |
+| `forbidden` | Valor preenchido | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Coluna em falta | Acrescente `shape_id` ao cabeçalho de `shapes.txt`. |
+| Valor em branco | Preencha `shape_id` nas linhas reportadas. |
+| Valor proibido | Deixe `shape_id` em branco nas linhas reportadas. |

@@ -24,7 +24,7 @@ The stop_code must exactly match the stop_id on the same row. The comparison
 preserves case, whitespace, and leading zeros. Presence rules handle missing
 or blank values.
 
-[stops.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/stops
+[stops.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/stops
 */
 func (StopsChecks) StopsStopCodeEqualsStopID(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

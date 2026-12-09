@@ -1,46 +1,38 @@
 ---
-title: "Precisão do horário"
-description: "Verifica timepoint em stop_times.txt."
+title: "stop_times_timepoint_valid"
+description: "Em `stop_times.txt`, a regra verifica se o código pertence ao conjunto `0`, `1` e às opções configuradas."
 ---
 
 ## Propriedades da regra
 
 | Propriedade | Valor |
-|---|---|
+| --- | --- |
 | Rule ID | `stop_times_timepoint_valid` |
-| Ficheiro | `stop_times.txt` |
-| Campo | `timepoint` |
-| Tipo | Enumeração |
-| Severidade | Opcional |
+| Ficheiro(s) | `stop_times.txt` |
+| Campo(s) | `timepoint` |
+| Tipo de dado | Hora (`HH:MM:SS`) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `options` com a lista de textos em `values`. |
 
-**Descrição do campo:** indica se o horário é aproximado (`0`) ou exato (`1`).
-
-Mais informação em [stop_times.txt](/reference/gtfs/schedule/stop_times).
+Consulte a [definição dos campos de `stop_times.txt`](/reference/gtfs/schedule/stop-times).
 
 ## Como funciona
 
-O texto tem de ser exatamente `0` ou `1`. A regra não confirma a precisão real dos horários.
-
-A regra avalia cada linha do `stop_times.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
-
-| # | Pergunta | Se sim | Se não |
-|---|---|---|---|
-| 1 | O valor é exatamente `0` ou `1`? | ✅ Passa | ❌ Reprova: valor inválido |
-
-Não há remoção de espaços nem normalização numérica. O vazio também é rejeitado.
-
-O resultado depende da configuração da regra: obrigatório reprova; recomendado passa com aviso; informativo passa com informação. O aviso antecipa uma futura exigência, mas só reprova quando a configuração passar a obrigatório. Os exemplos de reprovação pressupõem configuração obrigatória, salvo indicação contrária.
+Para cada valor preenchido de `timepoint`, verifica se o código pertence ao conjunto `0`, `1` e às opções configuradas. A regra retira os espaços exteriores e normaliza os inteiros para a sua representação decimal (por exemplo, `00` é comparado como `0`). Omitir o modificador ou incluir `all_options` em `values` mantém todos os códigos da regra disponíveis. Uma lista vazia rejeita todos os valores preenchidos. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
 
 ## Exemplos
 
-| Valor | Resultado | Porquê |
-|---|---|---|
-| `1` | ✅ Passa | Valor aceite |
-| `2` | ❌ Reprova | Valor não aceite |
-| `01` | ❌ Reprova | Texto diferente de `1` |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `0` | Sem modificador | Passa. |
+| `999` | `all_options` | Reporta a linha. |
+| `0` | `values` contém só `1` | Reporta a linha, pois o código foi excluído pela configuração. |
+| Em branco | — | A célula é ignorada. |
+| `0` | `forbidden` | Reporta a linha. |
 
 ## Como corrigir
 
-| Problema | Causa provável | O que fazer |
-|---|---|---|
-| Valor inválido | O texto difere de 0 e 1 | Indicar `0` ou `1` em `timepoint` de `stop_times.txt`, conforme a precisão do horário. |
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Use em `timepoint` um dos códigos aceites pela regra e incluídos nas opções configuradas. |
+| Valor proibido | Deixe `timepoint` em branco na linha reportada. |

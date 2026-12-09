@@ -1,48 +1,38 @@
 ---
-title: "Valores permitidos para o nome do operador"
-description: "Verifica os valores permitidos de agency_name em agency.txt."
+title: "agency_name_valid"
+description: "Em `agency.txt`, a regra compara `agency_name` com o nome esperado ou com a lista de nomes configurada."
 ---
 
 ## Propriedades da regra
 
 | Propriedade | Valor |
-|---|---|
+| --- | --- |
 | Rule ID | `agency_name_valid` |
-| Ficheiro | `agency.txt` |
-| Campo | `agency_name` |
-| Tipo | Texto |
-| Severidade | Obrigatório |
+| Ficheiro(s) | `agency.txt` |
+| Campo(s) | `agency_name` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `string` com o nome esperado em `value` ou o tipo `options` com a lista de nomes em `values`. |
 
-**Descrição do campo:** nome público completo do operador de transporte.
-
-Mais informação em [agency.txt](/reference/gtfs/schedule/agency).
+Consulte a [definição dos campos de `agency.txt`](/reference/gtfs/schedule/agency).
 
 ## Como funciona
 
-Um valor preenchido tem de constar da lista definida na configuração da regra, quando essa lista existe. A regra não verifica o formato nem exige o preenchimento.
-
-A regra avalia cada linha do `agency.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
-
-| # | Pergunta | Se sim | Se não |
-|---|---|---|---|
-| 1 | A configuração da regra manda ignorar esta verificação? | A verificação não é executada | Segue para o passo 2 |
-| 2 | O campo está vazio? | Não reporta a ausência nesta regra | Segue para o passo 3 |
-| 3 | A configuração da regra define uma lista de valores permitidos? | Segue para o passo 4 | ✅ Passa |
-| 4 | A lista aceita qualquer valor? | ✅ Passa | Segue para o passo 5 |
-| 5 | O texto consta exatamente da lista? | ✅ Passa | ❌ Reporta o problema: valor não permitido |
-
-A comparação utiliza o texto original, incluindo espaços e maiúsculas. Uma lista definida mas vazia rejeita todos os valores preenchidos.
+Para cada valor preenchido de `agency_name`, compara `agency_name` com o nome esperado ou com a lista de nomes configurada. Com `string`, o valor tem de ser exatamente igual ao nome esperado. Com `options`, tem de corresponder a um dos nomes da lista. A comparação conserva maiúsculas, espaços e zeros iniciais. Sem modificador, a regra aceita qualquer nome. Com `options`, `all_options` aceita qualquer nome e uma lista vazia rejeita todos os valores preenchidos. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha.
 
 ## Exemplos
 
-| Valor | Resultado | Porquê |
-|---|---|---|
-| `Operador Exemplo`; lista: `Operador Exemplo` | ✅ Passa | Valor incluído na lista |
-| `Outro Operador`; lista: `Operador Exemplo` | ❌ Problema | Valor fora da lista |
-| `Operador Exemplo`; lista vazia | ❌ Problema | Nenhum valor permitido |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `A` | `values` contém só `A` | Passa. |
+| `B` | `values` contém só `A` | Reporta a linha. |
+| `A` | `values` vazio | Reporta a linha. |
+| `Operador A` | Tipo `string`, com `Operador A` em `value` | Passa. |
+| `Operador B` | Tipo `string`, com `Operador A` em `value` | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
 
 ## Como corrigir
 
-| Problema | Causa provável | O que fazer |
-|---|---|---|
-| Valor não permitido | O texto não consta da lista da configuração da regra | Usar em `agency_name` de `agency.txt` um valor permitido pela configuração da regra. |
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Use em `agency_name` um valor que corresponda exatamente à configuração. |

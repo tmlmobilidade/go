@@ -56,7 +56,7 @@ export default function SucessfulGtfsValidationTemplate({ firstName, gtfsValidat
 			)}
 			<Paragraph>
 				Se tiveres dúvidas sobre alguma regra
-				<Anchor href="https://go.tmlmobilidade.pt/reference" spaceAfter spaceBefore text="explora a documentação" />
+				<Anchor href="https://go.tmlmobilidade.pt/hub/docs" spaceAfter spaceBefore text="explora a documentação" />
 				ou entra em contacto connosco.
 			</Paragraph>
 			<Paragraph>A validação pode agora ser aprovada para plano.</Paragraph>

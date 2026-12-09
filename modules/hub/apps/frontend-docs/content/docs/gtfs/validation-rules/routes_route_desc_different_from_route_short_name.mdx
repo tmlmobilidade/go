@@ -1,0 +1,34 @@
+---
+title: "routes_route_desc_different_from_route_short_name"
+description: "Assinala linhas em que `route_desc` é igual a `route_short_name`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `routes_route_desc_different_from_route_short_name` |
+| Ficheiro(s) | `routes.txt` |
+| Campo(s) | `route_desc`, `route_short_name` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `routes.txt`](/reference/gtfs/schedule/routes).
+
+## Como funciona
+
+A regra compara a descrição da linha com o seu nome curto na mesma linha de `routes.txt`. A comparação é literal e conserva maiúsculas e espaços. Descrições em branco são ignoradas. Cada igualdade é reportada na respetiva linha.
+
+## Exemplos
+
+| Valores comparados | Resultado |
+| --- | --- |
+| `Via Hospital`, `Centro` | Passa. |
+| `Centro`, `Centro` | Reporta a linha. |
+| `centro`, `Centro` | Passa, porque os textos diferem. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Descrição repete o nome | Use `route_desc` para dar informação adicional à que já consta em `route_short_name`. |

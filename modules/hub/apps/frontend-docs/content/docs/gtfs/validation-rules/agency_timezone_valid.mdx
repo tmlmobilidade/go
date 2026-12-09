@@ -1,46 +1,34 @@
 ---
-title: "Fuso horário reconhecido"
-description: "Verifica se agency_timezone de agency.txt corresponde a um fuso horário reconhecido."
+title: "agency_timezone_valid"
+description: "Em `agency.txt`, a regra verifica se o valor é um fuso horário reconhecido pela base IANA."
 ---
 
 ## Propriedades da regra
 
 | Propriedade | Valor |
-|---|---|
+| --- | --- |
 | Rule ID | `agency_timezone_valid` |
-| Ficheiro | `agency.txt` |
-| Campo | `agency_timezone` |
-| Tipo | Fuso horário |
-| Severidade | Obrigatório |
+| Ficheiro(s) | `agency.txt` |
+| Campo(s) | `agency_timezone` |
+| Tipo de dado | Fuso horário IANA |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
-**Descrição do campo:** fuso horário utilizado pelo operador. A descrição do campo exige o mesmo fuso horário para todos os operadores do conjunto de dados.
-
-Mais informação em [agency.txt](/reference/gtfs/schedule/agency).
+Consulte a [definição dos campos de `agency.txt`](/reference/gtfs/schedule/agency).
 
 ## Como funciona
 
-Um valor preenchido tem de corresponder a um fuso horário reconhecido. A regra não compara os fusos horários dos diferentes operadores.
-
-A regra avalia cada linha do `agency.txt`, seguindo os passos abaixo por ordem, até um deles dar o resultado.
-
-| # | Pergunta | Se sim | Se não |
-|---|---|---|---|
-| 1 | A configuração da regra manda ignorar esta verificação? | A verificação não é executada | Segue para o passo 2 |
-| 2 | O campo está vazio? | Não reporta a ausência nesta regra | Segue para o passo 3 |
-| 3 | O fuso horário é reconhecido no ambiente de execução? | ✅ Passa | ❌ Reporta o problema: fuso horário inválido |
-
-Os espaços no início e no fim não são removidos. O reconhecimento depende dos fusos horários disponíveis no ambiente de execução.
+Para cada valor preenchido de `agency_timezone`, verifica se o valor é um fuso horário reconhecido pela base IANA. A regra retira os espaços exteriores antes de verificar. Os valores especiais `Local` e `localtime` são rejeitados. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha.
 
 ## Exemplos
 
-| Valor | Resultado | Porquê |
-|---|---|---|
-| `Europe/Lisbon` | ✅ Passa | Fuso horário reconhecido |
-| `Europe/Nowhere` | ❌ Problema | Fuso horário desconhecido |
-| ` Europe/Lisbon ` | ❌ Problema | Espaços não removidos |
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `Europe/Lisbon` | — | Passa. |
+| `Local` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
 
 ## Como corrigir
 
-| Problema | Causa provável | O que fazer |
-|---|---|---|
-| Fuso horário inválido | O nome está incorreto ou não está disponível | Corrigir `agency_timezone` em `agency.txt`, por exemplo para `Europe/Lisbon`. |
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `agency_timezone`, use um valor no formato aceite, como `Europe/Lisbon`. |

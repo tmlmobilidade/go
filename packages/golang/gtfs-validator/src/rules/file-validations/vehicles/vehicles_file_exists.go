@@ -20,7 +20,7 @@ import (
 Checks that the imported vehicles table exists. Forbidden severity requires its absence.
 At ignore severity, an absent table blocks dependent rules without a finding.
 
-[vehicles.txt]: https://go.tmlmobilidade.pt/reference/gtfs/schedule/vehicles
+[vehicles.txt]: https://go.tmlmobilidade.pt/hub/docs/gtfs/schedule/vehicles
 */
 func (VehiclesChecks) VehiclesFileExists(ctx context.Context, db *sql.DB, config types.Rule) (bool, []types.Finding, error) {
 

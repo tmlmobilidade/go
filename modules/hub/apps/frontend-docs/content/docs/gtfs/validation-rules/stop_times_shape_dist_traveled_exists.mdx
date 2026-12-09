@@ -1,0 +1,36 @@
+---
+title: "stop_times_shape_dist_traveled_exists"
+description: "Verifica quando a coluna `shape_dist_traveled` é exigida em `stop_times.txt`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stop_times_shape_dist_traveled_exists` |
+| Ficheiro(s) | `stop_times.txt` |
+| Campo(s) | `shape_dist_traveled` |
+| Tipo de dado | Número |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `stop_times.txt`](/reference/gtfs/schedule/stop-times).
+
+## Como funciona
+
+A coluna tem de existir e estar preenchida em todas as linhas aplicáveis sempre que a severidade é `error`. Valores vazios ou só com espaços contam como não preenchidos. Com `stop_times.txt` ausente, a verificação é ignorada.
+
+## Exemplos
+
+| Configuração | Estado de `shape_dist_traveled` | Resultado |
+| --- | --- | --- |
+| `error` | Coluna presente e preenchida | Passa. |
+| `error` | Coluna ausente | Reporta a coluna em falta. |
+| `error` | Valor vazio ou só com espaços | Reporta a linha. |
+| `warning` | Coluna ausente | Passa sem exigir o campo. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Coluna em falta | Acrescente `shape_dist_traveled` ao cabeçalho de `stop_times.txt`. |
+| Valor em branco | Preencha `shape_dist_traveled` nas linhas reportadas. |
