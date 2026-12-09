@@ -1,5 +1,6 @@
 export * from './agencies/index.js';
 export * from './alerts/index.js';
+export * from './arrival-alerts/index.js';
 export * from './eta/index.js';
 export * from './feedback/index.js';
 export * from './lines/index.js';
