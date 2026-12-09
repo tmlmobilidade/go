@@ -20,7 +20,23 @@ function forApp(pushUrl: string): Record<NormalizedEnvironment, UptimeConfigGrou
 
 export const UPTIME_CONFIGS = {
 
-	apex: {},
+	apex: {
+
+		// STREAM
+		'pcgi-stream': forApp('https://uptime.go.tmlmobilidade.pt/api/push/5sc6hQrKBYBLABRrWDppa8Nk1TXhgTxq?status=up&msg=OK&ping='),
+		'raw-stream': forApp('https://uptime.go.tmlmobilidade.pt/api/push/YJsqnmVjOtx0gu0eCEeobSzF8LZ5OxxK?status=up&msg=OK&ping='),
+
+		// SYNC
+		'pcgi-sync': forApp('https://uptime.go.tmlmobilidade.pt/api/push/wZtXY56qiY8LUHOIGc9Zd9lZD7EH1zPk?status=up&msg=OK&ping='),
+		'raw-sync-banking-taps': forApp('https://uptime.go.tmlmobilidade.pt/api/push/4duuykDmOaiZ4njvvHGuDo4ZTkI4MM8E?status=up&msg=OK&ping='),
+		'raw-sync-inspection-decisions': forApp('https://uptime.go.tmlmobilidade.pt/api/push/eFUBxsn65bTW4ObWMuPwKLNfGycMMqUf?status=up&msg=OK&ping='),
+		'raw-sync-inspections': forApp('https://uptime.go.tmlmobilidade.pt/api/push/vXeJWN4iMUpCj2ulGYZngEQID4O4Zya4?status=up&msg=OK&ping='),
+		'raw-sync-locations': forApp('https://uptime.go.tmlmobilidade.pt/api/push/3SFaDm47YNMe8BjG1Qf0t1RNon5sj6ke?status=up&msg=OK&ping='),
+		'raw-sync-refunds': forApp('https://uptime.go.tmlmobilidade.pt/api/push/P6fjOyICJ5jIDMTtazVWxrQi1HrAJH3o?status=up&msg=OK&ping='),
+		'raw-sync-sales': forApp('https://uptime.go.tmlmobilidade.pt/api/push/CeGwAUaCTGsgnMOq0hwAowNAKS8EWb3i?status=up&msg=OK&ping='),
+		'raw-sync-validations': forApp('https://uptime.go.tmlmobilidade.pt/api/push/cS460nypPBFD4TTyXWcTkVRLrXaVCDeK?status=up&msg=OK&ping='),
+
+	},
 
 	tracker: {
 
