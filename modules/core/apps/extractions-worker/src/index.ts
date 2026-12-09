@@ -56,7 +56,6 @@ async function main() {
 	// Legacy extractions without a source environment belong to production.
 
 	const currentEnvironment = getNormalizedEnvironment();
-
 	const sourceEnvironment = currentExtraction.source_environment === undefined ? 'prd' : currentExtraction.source_environment;
 
 	if (sourceEnvironment !== currentEnvironment) {
