@@ -1,6 +1,6 @@
 /* * */
 
-import { type Environment, getCurrentEnvironment } from '@tmlmobilidade/go-types-shared';
+import { type EnvironmentValue, getEnvironmentValue, type NormalizedEnvironment } from '@tmlmobilidade/go-consts-environment';
 
 /* * */
 
@@ -8,7 +8,7 @@ export type UptimeConfigGroup = {
 	push_url: string
 };
 
-function forApp(pushUrl: string): Record<Environment, UptimeConfigGroup> {
+function forApp(pushUrl: string): Record<NormalizedEnvironment, UptimeConfigGroup> {
 	return {
 		dev: { push_url: '' },
 		prd: { push_url: pushUrl },
@@ -74,7 +74,7 @@ export const UPTIME_CONFIGS = {
 
 	},
 
-} as const satisfies Record<string, Record<string, Record<Environment, UptimeConfigGroup>>>;
+} as const satisfies Record<string, Record<string, Record<NormalizedEnvironment, UptimeConfigGroup>>>;
 
 export type UptimeModule = keyof typeof UPTIME_CONFIGS;
 export type UptimeApp<Mod extends UptimeModule = UptimeModule> = keyof typeof UPTIME_CONFIGS[Mod];
@@ -94,20 +94,20 @@ export function getUptimeConfig<
 	module: Mod,
 	app: App,
 	property: Prop,
-	environment?: Environment,
+	environment?: EnvironmentValue | NormalizedEnvironment,
 ): UptimeConfigGroup[Prop] {
 	const moduleObject = UPTIME_CONFIGS[module];
 	if (!moduleObject) {
 		throw new Error(`[@telemetry/uptime] Uptime config for module "${String(module)}" not found. Available modules: ${Object.keys(UPTIME_CONFIGS).join(', ')}`);
 	}
 
-	const appObject = moduleObject[app as keyof typeof moduleObject] as Record<Environment, UptimeConfigGroup> | undefined;
+	const appObject = moduleObject[app as keyof typeof moduleObject] as Record<NormalizedEnvironment, UptimeConfigGroup> | undefined;
 	if (!appObject) {
 		throw new Error(`[@telemetry/uptime] Uptime config for "${String(module)}/${String(app)}" not found. Available apps: ${Object.keys(moduleObject).join(', ')}`);
 	}
 
-	const currentEnvironment = environment || getCurrentEnvironment();
-	const configGroupForEnvironment = appObject[currentEnvironment] || appObject.stg;
+	const currentEnvironment = environment || getEnvironmentValue();
+	const configGroupForEnvironment = appObject[currentEnvironment as NormalizedEnvironment] || appObject.stg;
 	const propertyValue = configGroupForEnvironment[property];
 
 	if (propertyValue === undefined) {

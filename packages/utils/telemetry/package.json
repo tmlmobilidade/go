@@ -38,7 +38,7 @@
 	},
 	"dependencies": {
 		"@prometheus-io/client": "0.16.1",
-		"@tmlmobilidade/go-types-shared": "*"
+		"@tmlmobilidade/go-consts-environment": "*"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
