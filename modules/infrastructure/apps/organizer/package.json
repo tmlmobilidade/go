@@ -17,11 +17,15 @@
 		"lint:fix": "eslint --fix ./src"
 	},
 	"dependencies": {
+		"@tmlmobilidade/go-clients-mongo": "*",
 		"@tmlmobilidade/go-interfaces-godb": "*",
 		"@tmlmobilidade/go-interfaces-labdb": "*",
 		"@tmlmobilidade/go-providers-locations": "*",
+		"@tmlmobilidade/go-types-geo": "*",
 		"@tmlmobilidade/go-types-infrastructure": "*",
+		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-exec": "*",
+		"@tmlmobilidade/go-utils-geo": "*",
 		"@tmlmobilidade/go-utils-telemetry": "*"
 	},
 	"devDependencies": {
