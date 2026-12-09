@@ -1,0 +1,20 @@
+/* * */
+
+import { runOnInterval } from '@tmlmobilidade/go-utils-exec';
+
+import { matchArrivals } from './tasks/match-arrivals.js';
+
+/* * */
+
+function readPositiveMilliseconds(name: string, defaultValue: number): number {
+	const value = Number(process.env[name] ?? defaultValue);
+	if (!Number.isSafeInteger(value) || value < 1 || value > 2_147_483_647) {
+		throw new Error(`${name} must be a positive timer interval in milliseconds`);
+	}
+	return value;
+}
+
+const matchIntervalMs = readPositiveMilliseconds('HUB_ARRIVAL_ALERT_MATCH_INTERVAL_MS', 15_000);
+const gpsMaxAgeMs = readPositiveMilliseconds('HUB_ARRIVAL_ALERT_MAX_GPS_AGE_MS', 90_000);
+
+await runOnInterval(() => matchArrivals(gpsMaxAgeMs), { intervalMs: matchIntervalMs });

@@ -76,6 +76,7 @@
 		"dev:go-import-gtfs": "turbo run dev --filter=@tmlmobilidade/go-golang-import-gtfs",
 		"dev:hub": "npm run build:hub:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-hub-*",
 		"dev:hub:api": "npm run build:hub:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-hub-api",
+		"dev:hub:arrival-alerts": "npm run build:hub:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-hub-arrival-alerts",
 		"dev:hub:enable-app": "npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-hub-enable-app",
 		"dev:hub:eta": "npm run build:hub:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-hub-eta",
 		"dev:hub:publish-alerts": "npm run build:hub:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-hub-publish-alerts",

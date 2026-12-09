@@ -42,6 +42,7 @@ export const ArrivalSubscriptionSchema = CreateArrivalSubscriptionSchema.extend(
 	_id: z.uuid(),
 	client_id: z.string(),
 	created_at: z.number().int(),
+	match_revision: z.number().int().optional(),
 	state: ArrivalSubscriptionStateSchema,
 	timezone: z.string(),
 });
@@ -52,3 +53,23 @@ export const UpdateArrivalSubscriptionSchema = z.strictObject({
 
 export type ArrivalWebhookDestination = z.infer<typeof ArrivalWebhookDestinationSchema>;
 export type ArrivalSubscription = z.infer<typeof ArrivalSubscriptionSchema>;
+
+export const ArrivalDeliverySchema = z.object({
+	_id: z.string().regex(/^[0-9a-f]{64}$/),
+	agency_id: z.string(),
+	created_at: z.number().int(),
+	destination_id: z.uuid(),
+	expires_at: z.number().int(),
+	gps_observed_at: z.number().int(),
+	next_attempt_at: z.number().int(),
+	pattern_id: z.string(),
+	predicted_arrival: z.number().int(),
+	prediction_refreshed_at: z.number().int(),
+	ride_id: z.string(),
+	status: z.literal('pending'),
+	stop_id: z.string(),
+	stop_sequence: z.number().int(),
+	subscription_id: z.uuid(),
+});
+
+export type ArrivalDelivery = z.infer<typeof ArrivalDeliverySchema>;
