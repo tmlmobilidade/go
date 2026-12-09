@@ -97,6 +97,6 @@ async function main() {
 
 /* * */
 
-startUptime('pt-tmp-unir-ut2-rawdb-sync');
+startUptime('tracker', 'pt-tmp-unir-ut2-rawdb-sync');
 
 await runOnInterval(main, { intervalMs: '30m' });

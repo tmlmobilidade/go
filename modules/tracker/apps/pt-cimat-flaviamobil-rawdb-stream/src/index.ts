@@ -25,7 +25,7 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 (async function init() {
 	//
 
-	startUptime('pt-cimat-flaviamobil-rawdb-stream');
+	startUptime('tracker', 'pt-cimat-flaviamobil-rawdb-stream');
 
 	//
 	// Watch for new AMI FLAVIAMOBIL raw vehicle events

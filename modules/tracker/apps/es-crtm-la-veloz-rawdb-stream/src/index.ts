@@ -25,7 +25,7 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 (async function init() {
 	//
 
-	startUptime('es-crtm-la-veloz-rawdb-stream');
+	startUptime('tracker', 'es-crtm-la-veloz-rawdb-stream');
 
 	//
 	// Watch for changes to the rawVehicleEventsNew collection

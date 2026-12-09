@@ -25,7 +25,7 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 (async function init() {
 	//
 
-	startUptime('pt-tml-fertagus-rawdb-stream');
+	startUptime('tracker', 'pt-tml-fertagus-rawdb-stream');
 
 	//
 	// Watch for changes to the raw Fertagus collection

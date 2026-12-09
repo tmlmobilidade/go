@@ -97,6 +97,6 @@ async function main() {
 
 /* * */
 
-startUptime('pt-tml-cm-alsa-rawdb-sync');
+startUptime('tracker', 'pt-tml-cm-alsa-rawdb-sync');
 
 await runOnInterval(main, { intervalMs: '30m' });

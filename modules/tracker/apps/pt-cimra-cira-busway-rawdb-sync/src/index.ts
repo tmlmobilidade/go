@@ -97,6 +97,6 @@ async function main() {
 
 /* * */
 
-startUptime('pt-cimra-cira-busway-rawdb-sync');
+startUptime('tracker', 'pt-cimra-cira-busway-rawdb-sync');
 
 await runOnInterval(main, { intervalMs: '30m' });

@@ -97,6 +97,6 @@ async function main() {
 
 /* * */
 
-startUptime('es-crtm-aisa-rawdb-sync');
+startUptime('tracker', 'es-crtm-aisa-rawdb-sync');
 
 await runOnInterval(main, { intervalMs: '30m' });

@@ -25,7 +25,7 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 (async function init() {
 	//
 
-	startUptime('pt-cimrc-sit-rawdb-stream');
+	startUptime('tracker', 'pt-cimrc-sit-rawdb-stream');
 
 	//
 	// Watch for changes to the rawVehicleEventsNew collection

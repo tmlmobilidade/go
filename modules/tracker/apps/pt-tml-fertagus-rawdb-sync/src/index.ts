@@ -97,6 +97,6 @@ async function main() {
 
 /* * */
 
-startUptime('pt-tml-fertagus-rawdb-sync');
+startUptime('tracker', 'pt-tml-fertagus-rawdb-sync');
 
 await runOnInterval(main, { intervalMs: '30m' });

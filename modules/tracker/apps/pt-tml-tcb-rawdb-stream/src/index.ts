@@ -25,7 +25,7 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 (async function init() {
 	//
 
-	startUptime('pt-tml-tcb-rawdb-stream');
+	startUptime('tracker', 'pt-tml-tcb-rawdb-stream');
 
 	//
 	// Watch for changes to the rawVehicleEventsNew collection

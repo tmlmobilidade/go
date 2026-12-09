@@ -1,7 +1,7 @@
 /* * */
 
 import { pushUptime } from './push.js';
-import { type UptimeApp } from './uptime-configs.js';
+import { type UptimeApp, type UptimeModule } from './uptime-configs.js';
 
 export type StartUptimeOptions = {
 	/** Heartbeat interval. Default 60s. */
@@ -17,7 +17,11 @@ export type StartUptimeHandle = {
  * Push `up` to Uptime Kuma on an interval for the life of the process.
  * No-ops when the URL is empty.
  */
-export function startUptime(app: UptimeApp, options: StartUptimeOptions = {}): StartUptimeHandle {
+export function startUptime<Mod extends UptimeModule>(
+	module: Mod,
+	app: UptimeApp<Mod>,
+	options: StartUptimeOptions = {},
+): StartUptimeHandle {
 	const intervalMs = options.intervalMs ?? 60_000;
 	const msg = options.msg ?? 'OK';
 
@@ -26,7 +30,7 @@ export function startUptime(app: UptimeApp, options: StartUptimeOptions = {}): S
 
 	const tick = async () => {
 		if (stopped) return;
-		await pushUptime(app, { msg, status: 'up' });
+		await pushUptime(module, app, { msg, status: 'up' });
 		if (!stopped) timer = setTimeout(tick, intervalMs);
 	};
 

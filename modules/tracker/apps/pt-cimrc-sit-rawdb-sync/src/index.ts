@@ -97,6 +97,6 @@ async function main() {
 
 /* * */
 
-startUptime('pt-cimrc-sit-rawdb-sync');
+startUptime('tracker', 'pt-cimrc-sit-rawdb-sync');
 
 await runOnInterval(main, { intervalMs: '30m' });

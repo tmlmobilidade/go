@@ -97,6 +97,6 @@ async function main() {
 
 /* * */
 
-startUptime('es-crtm-la-veloz-rawdb-sync');
+startUptime('tracker', 'es-crtm-la-veloz-rawdb-sync');
 
 await runOnInterval(main, { intervalMs: '30m' });

@@ -97,6 +97,6 @@ async function main() {
 
 /* * */
 
-startUptime('pt-cimat-flaviamobil-rawdb-sync');
+startUptime('tracker', 'pt-cimat-flaviamobil-rawdb-sync');
 
 await runOnInterval(main, { intervalMs: '30m' });

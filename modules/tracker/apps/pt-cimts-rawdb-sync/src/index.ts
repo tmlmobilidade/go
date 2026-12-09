@@ -98,6 +98,6 @@ async function main() {
 
 /* * */
 
-startUptime('pt-cimts-rawdb-sync');
+startUptime('tracker', 'pt-cimts-rawdb-sync');
 
 await runOnInterval(main, { intervalMs: '30m' });

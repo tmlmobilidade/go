@@ -1,6 +1,6 @@
 /* * */
 
-import { getUptimeConfig, type UptimeApp } from './uptime-configs.js';
+import { getUptimeConfig, type UptimeApp, type UptimeModule } from './uptime-configs.js';
 
 export type UptimeStatus = 'up' | 'down';
 
@@ -26,8 +26,12 @@ function basePushUrl(raw: string): string {
  * Send one heartbeat to an Uptime Kuma Push monitor.
  * No-ops when the URL is empty. Never throws — monitoring must not kill the worker.
  */
-export async function pushUptime(app: UptimeApp, options: PushUptimeOptions = {}): Promise<void> {
-	const pushUrl = basePushUrl(getUptimeConfig(app, 'push_url'));
+export async function pushUptime<Mod extends UptimeModule>(
+	module: Mod,
+	app: UptimeApp<Mod>,
+	options: PushUptimeOptions = {},
+): Promise<void> {
+	const pushUrl = basePushUrl(getUptimeConfig(module, app, 'push_url'));
 	if (!pushUrl) return;
 
 	const url = new URL(pushUrl);
