@@ -22,6 +22,8 @@ ORDER BY (created_at, vehicle_id, trip_id, _id)
 -- engine age rows out instead of deleting them by mutation every cycle.
 TTL toDateTime(intDiv(created_at, 1000), 'UTC') + INTERVAL 2 HOUR;
 
+ALTER TABLE eta.curr_vehicle_events ADD COLUMN IF NOT EXISTS ride_id String;
+
 -- Snaps each ingested vehicle event to the closest shape node of its trip's
 -- shape (trip -> shape from curr_rides).
 --
@@ -54,6 +56,7 @@ WITH
             _id,
             agency_id,
             trip_id,
+            operational_date,
             vehicle_id,
             latitude,
             longitude,
@@ -75,6 +78,22 @@ WITH
         WHERE operational_date >= toYYYYMMDD(today() - 1)
           AND received_at > (SELECT ms FROM since)
           AND _id NOT IN (SELECT _id FROM eta.curr_vehicle_events WHERE received_at > (SELECT ms FROM since))
+    ),
+    -- A source trip ID is only meaningful within an agency and service day.
+    -- Collapse repeated loader inserts, but discard conflicting plans/rides.
+    dated_rides AS (
+        SELECT
+            agency_id,
+            operational_date,
+            trip_id,
+            any(_id) AS ride_id,
+            argMax(hashed_shape_id, updated_at) AS hashed_shape_id
+        FROM eta.curr_rides
+        WHERE (agency_id, operational_date, trip_id) IN (
+            SELECT agency_id, operational_date, trip_id FROM fresh_events
+        )
+        GROUP BY agency_id, operational_date, trip_id
+        HAVING uniqExact(_id) = 1
     )
 SELECT
     s._id AS _id,
@@ -88,9 +107,13 @@ SELECT
     s.speed AS speed,
     s.bearing AS bearing,
     s.created_at AS created_at,
-    s.received_at AS received_at
+    s.received_at AS received_at,
+    d.ride_id AS ride_id
 FROM fresh_events AS s
-INNER JOIN eta.curr_rides AS d ON s.trip_id = d.trip_id
+INNER JOIN dated_rides AS d
+    ON s.agency_id = d.agency_id
+   AND s.operational_date = d.operational_date
+   AND s.trip_id = d.trip_id
 INNER JOIN eta.hist_shape_nodes AS n
     ON  d.hashed_shape_id = n.hashed_shape_id
     AND s.cell            = n.geohash
@@ -102,6 +125,7 @@ GROUP BY
     s.trip_id,
     s.vehicle_id,
     d.hashed_shape_id,
+    d.ride_id,
     s.latitude,
     s.longitude,
     s.speed,
