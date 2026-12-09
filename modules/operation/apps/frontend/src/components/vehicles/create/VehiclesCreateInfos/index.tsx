@@ -2,7 +2,7 @@
 
 import { filterPermissionResourceValues, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
-import { Collapsible, DateInput, Grid, MultiSelect, Section, StandardFormController, TextInput, useAgenciesData, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { DateInput, Grid, MultiSelect, Section, StandardFormController, TextInput, useAgenciesData, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useVehiclesCreateFormContext } from '../VehiclesCreateForm.context';
@@ -37,7 +37,7 @@ export function VehiclesCreateInfos() {
 	// B. Render components
 
 	return (
-		<Collapsible title={t('title')} defaultOpen>
+		<>
 			{flags.map((_, index) => (
 				<Section key={index} gap="sm">
 					<Grid columns="ab" gap="md">
@@ -101,6 +101,6 @@ export function VehiclesCreateInfos() {
 					/>
 				</Section>
 			))}
-		</Collapsible>
+		</>
 	);
 }

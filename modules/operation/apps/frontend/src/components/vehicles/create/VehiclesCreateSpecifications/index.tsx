@@ -1,7 +1,7 @@
 'use client';
 
 import { VehicleEmissionValues, VehiclePropulsionValues, VehicleTypeValues } from '@tmlmobilidade/go-types-operation';
-import { Collapsible, Grid, NumberInput, Section, Select, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { Grid, NumberInput, Section, Select, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useVehiclesCreateFormContext } from '../VehiclesCreateForm.context';
@@ -31,7 +31,7 @@ export function VehiclesCreateSpecifications() {
 	// B. Render components
 
 	return (
-		<Collapsible title={t('default:vehicles.create.VehiclesCreateSpecifications.title')} defaultOpen>
+		<>
 			<Section>
 				<Grid columns="ab" gap="md">
 					{(['make', 'model'] as const).map(name => (
@@ -98,6 +98,6 @@ export function VehiclesCreateSpecifications() {
 					))}
 				</Grid>
 			</Section>
-		</Collapsible>
+		</>
 	);
 }
