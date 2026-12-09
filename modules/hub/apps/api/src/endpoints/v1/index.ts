@@ -1,5 +1,6 @@
 import './agencies/routes.js';
 import './alerts/routes.js';
+import './arrival-alerts/routes.js';
 import './debug/routes.js';
 import './eta/routes.js';
 import './network/routes.js';

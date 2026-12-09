@@ -1,0 +1,39 @@
+---
+title: Alertas de chegada
+description: Gerir subscrições recorrentes para receber estimativas de chegada em tempo real por webhook.
+---
+
+Uma aplicação externa pode criar alertas de chegada sem criar uma conta GO para cada passageiro. A aplicação guarda a associação entre o passageiro e o ID da subscrição e decide como apresentar a notificação.
+
+## Autenticação
+
+Pede à equipa do Hub uma credencial de cliente, acesso às agências pretendidas e aprovação para as origens HTTPS que recebem os webhooks. Envia `Authorization: Bearer <token>` em todos os pedidos. Mantém a credencial no servidor da aplicação.
+
+## Endpoints
+
+| Método | Caminho relativo a `/hub/api` | Resultado |
+| --- | --- | --- |
+| POST | `/v1/arrival-alerts/destinations` | Regista um destino e devolve HTTP 201 com o seu `_id` e `signing_secret`. |
+| POST | `/v1/arrival-alerts/subscriptions` | Cria uma subscrição ativa e devolve HTTP 201 com a regra, o seu `_id` e o fuso horário aplicado. |
+| PATCH | `/v1/arrival-alerts/subscriptions/:id` | Recebe `state` com o valor `paused` ou `active` e devolve a regra atualizada. |
+| DELETE | `/v1/arrival-alerts/subscriptions/:id` | Elimina a subscrição e devolve HTTP 204. |
+
+As respostas JSON usam o [formato comum do Hub](/reference/hub/responses). Um pedido sem credencial válida devolve HTTP 401. Um pedido fora das agências ou origens autorizadas devolve HTTP 403. Uma subscrição ou um destino de outro cliente devolve HTTP 404.
+
+## Registar um destino
+
+Envia um objeto JSON com o campo `url`. Usa uma origem HTTPS aprovada, a porta predefinida e um URL sem credenciais nem fragmento. Guarda o `signing_secret` devolvido na criação. Várias subscrições podem usar o mesmo `destination_id`.
+
+## Criar uma subscrição
+
+| Campo | Valor |
+| --- | --- |
+| `agency_id` | ID de uma agência autorizada com estimativas nativas do Hub. |
+| `pattern_id` | ID qualificado do percurso publicado na [rede do Hub](/reference/hub/v1/network). |
+| `stop_id` | ID de uma paragem servida pelo percurso. |
+| `destination_id` | ID de um destino registado pelo cliente. |
+| `weekdays` | Um a sete dias distintos, de 1 para segunda-feira a 7 para domingo. |
+| `arrival_window` | Objeto com `start` e `end` no formato `HH:mm`. O início é incluído e o fim é excluído. Ambos pertencem ao mesmo dia local. |
+| `lead_time_seconds` | Antecedência máxima, em segundos inteiros entre 1 e 3600. |
+
+O Hub aplica o dia da semana e a janela à **hora prevista de chegada**, no fuso horário da agência. Uma chegada às 09:03 pode gerar um alerta às 08:58 para uma janela das 09:00 às 10:00 e uma antecedência de 300 segundos. A regra repete-se nos dias escolhidos até ser pausada ou eliminada. Para alterar a janela, o percurso ou o destino, cria uma nova subscrição e elimina a anterior.
