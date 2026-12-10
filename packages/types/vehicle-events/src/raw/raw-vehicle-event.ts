@@ -3,6 +3,7 @@
 import { RawVehicleEventEsCrtmAisaV1Schema } from '@/raw/es/crtm/aisa/v1.js';
 import { RawVehicleEventEsCrtmLaVelozV1Schema } from '@/raw/es/crtm/la-veloz/v1.js';
 import { RawVehicleEventPtCimatFlaviamobilV1Schema } from '@/raw/pt/cimat/flaviamobil/v1.js';
+import { RawVehicleEventPtCimbalV1Schema } from '@/raw/pt/cimbal/v1.js';
 import { RawVehicleEventPtCimraCiraBuswayV1Schema } from '@/raw/pt/cimra/cira/busway/v1.js';
 import { RawVehicleEventPtCimrcSitV1Schema } from '@/raw/pt/cimrc/sit/v1.js';
 import { RawVehicleEventPtCimtsV1Schema } from '@/raw/pt/cimts/v1.js';
@@ -30,6 +31,7 @@ import { z } from 'zod';
 export const RawVehicleEventSchema = z.discriminatedUnion('version', [
 	RawVehicleEventEsCrtmAisaV1Schema,
 	RawVehicleEventEsCrtmLaVelozV1Schema,
+	RawVehicleEventPtCimbalV1Schema,
 	RawVehicleEventPtCimatFlaviamobilV1Schema,
 	RawVehicleEventPtCimrcSitV1Schema,
 	RawVehicleEventPtCimraCiraBuswayV1Schema,
