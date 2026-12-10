@@ -28,7 +28,7 @@ export async function createSubscriptionHandler(request: FastifyRequest, reply: 
 	}
 
 	//
-	// Resolve the agency, destination and published pattern
+	// Resolve the agency, webhook signing credentials and published pattern
 
 	const [agency, destination, entries] = await Promise.all([
 		goDb.core.agencies.findOne({ '_id': agencyId, 'open_data.services.eta_enabled': true }),
@@ -36,7 +36,17 @@ export async function createSubscriptionHandler(request: FastifyRequest, reply: 
 		readAgencyCache<HubV1ApiPattern[]>([agencyId], `network:patterns:${patternId}`),
 	]);
 	if (!agency) return sendErrorApiResponse(reply, { error: 'Agency has no native ETA service', status_code: '400' });
-	if (!destination) return sendErrorApiResponse(reply, { error: 'No webhook destination provisioned for this client', status_code: '404' });
+	if (!destination) return sendErrorApiResponse(reply, { error: 'No webhook signing credentials provisioned for this client', status_code: '404' });
+
+	//
+	// Limit the requested webhook URL to an origin approved for this client
+
+	const webhookUrl = new URL(body.data.webhook_url);
+	const previousOrigin = destination.url && URL.parse(destination.url)?.origin;
+	const allowedOrigins = client.webhook_origins ?? [previousOrigin];
+	if (!allowedOrigins.includes(webhookUrl.origin)) {
+		return sendErrorApiResponse(reply, { error: 'Webhook origin is not approved for this client', status_code: '403' });
+	}
 
 	const servesStop = entries.some(entry => entry.data.some(pattern =>
 		pattern._id === patternId && pattern.agency_id === agencyId && pattern.path.some(waypoint => waypoint.stop_id === stopId)));
@@ -51,6 +61,7 @@ export async function createSubscriptionHandler(request: FastifyRequest, reply: 
 		created_at: Date.now(),
 		state: 'active' as const,
 		timezone: agency.timezone,
+		webhook_url: webhookUrl.href,
 	};
 	await goDb.hub.arrivalSubscriptions.insertOneUnsafe({ ...subscription, client_id: client.client_id, destination_id: destination._id });
 	return sendSuccessApiResponse(reply, subscription, { status_code: '201' });

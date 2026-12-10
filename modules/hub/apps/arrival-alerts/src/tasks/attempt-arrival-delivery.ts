@@ -65,13 +65,13 @@ export async function attemptArrivalDelivery(
 	send: (request: WebhookRequest) => Promise<WebhookStatus> = postWebhook,
 	clock: () => number = Date.now,
 ): Promise<DeliveryOutcome> {
-
 	//
 	// Check the destination and the remaining delivery window
 
 	const now = clock();
 	if (delivery.expires_at <= now) return { status: 'expired' };
-	if (!destination || !WebhookUrlSchema.safeParse(destination.url).success) return { status: 'failed' };
+	const webhookUrl = WebhookUrlSchema.safeParse(delivery.webhook_url ?? destination?.url);
+	if (!destination || !webhookUrl.success) return { status: 'failed' };
 
 	//
 	// Sign the outgoing event
@@ -102,7 +102,7 @@ export async function attemptArrivalDelivery(
 			'X-Go-Webhook-Timestamp': timestamp,
 		},
 		timeoutMs: Math.min(WEBHOOK_TIMEOUT_MS, delivery.expires_at - now),
-		url: new URL(destination.url),
+		url: new URL(webhookUrl.data),
 	});
 	if (status !== 'blocked' && status >= 200 && status < 300) return { status: 'delivered' };
 	if (status === 'blocked' || (status > 0 && status < 500 && status !== 408 && status !== 429)) return { status: 'failed' };

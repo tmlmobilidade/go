@@ -16,7 +16,7 @@ const ClientSchema = z.strictObject({
 	agency_ids: z.array(z.string().min(1)).min(1),
 	client_id: z.string().min(1),
 	token_sha256: z.string().regex(/^[0-9a-f]{64}$/),
-	// Accept the previous configuration shape during rollout.
+	// Older clients can use the origin of their provisioned webhook URL.
 	webhook_origins: z.array(WebhookOriginSchema).min(1).optional(),
 });
 

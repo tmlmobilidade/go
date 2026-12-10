@@ -87,6 +87,7 @@ export function matchArrivalPredictions(subscriptions: MatchableSubscription[], 
 				stop_id: prediction.stop_id,
 				stop_sequence: prediction.stop_sequence,
 				subscription_id: rule._id,
+				...(rule.webhook_url && { webhook_url: rule.webhook_url }),
 			});
 		}
 	}

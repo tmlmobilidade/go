@@ -88,16 +88,26 @@ test('matches a distance rule at the threshold independently of the ETA lead tim
 	assert.deepEqual(matchArrivalPredictions([rule], [{ ...later, distance_meters: 0 }], now, 90_000), []);
 });
 
+test('copies the subscription webhook URL into the delivery record', () => {
+	const webhookUrl = 'https://receiver.example/rider-alerts';
+	const [event] = matchArrivalPredictions([{ ...subscription, webhook_url: webhookUrl }], [prediction], now, 90_000);
+
+	assert.equal(event.webhook_url, webhookUrl);
+});
+
 test('accepts both measures using a qualified pattern ID and rejects invalid inputs', () => {
 	const body = {
 		arrival_window: subscription.arrival_window,
 		measure: subscription.measure,
 		pattern_id: '[IA2N9]B_0_1',
 		stop_id: subscription.stop_id,
+		webhook_url: 'https://receiver.example/events',
 		weekdays: subscription.weekdays,
 	};
 	assert.equal(CreateArrivalSubscriptionSchema.safeParse(body).success, true);
 	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, measure: { type: 'distance_meters', value: 500 } }).success, true);
+	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, webhook_url: undefined }).success, false);
+	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, webhook_url: 'http://receiver.example/events' }).success, false);
 	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, pattern_id: 'B_0_1' }).success, false);
 	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, measure: { type: 'lead_time_seconds', value: 3601 } }).success, false);
 	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, measure: { type: 'distance_meters', value: 0 } }).success, false);

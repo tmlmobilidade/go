@@ -2,6 +2,8 @@
 
 import { z } from 'zod';
 
+import { WebhookUrlSchema } from './webhook-destination.js';
+
 /* * */
 
 /**
@@ -26,6 +28,7 @@ export const ArrivalDeliverySchema = z.object({
 	stop_id: z.string(),
 	stop_sequence: z.number().int(),
 	subscription_id: z.uuid(),
+	webhook_url: WebhookUrlSchema.optional(),
 });
 
 export type ArrivalDelivery = z.infer<typeof ArrivalDeliverySchema>;

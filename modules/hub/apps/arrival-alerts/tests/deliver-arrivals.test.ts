@@ -66,6 +66,22 @@ test('retries an unavailable webhook with a verifiable signature and the same lo
 	assert.notEqual(captured[0].headers['X-Go-Webhook-Timestamp'], captured[1].headers['X-Go-Webhook-Timestamp']);
 });
 
+test('sends and retries at the subscription URL using the provisioned signing secret', async () => {
+	const webhookUrl = 'https://receiver.example/arrival-callback?channel=test';
+	const sentTo: string[] = [];
+	const event = { ...delivery, webhook_url: webhookUrl };
+
+	for (const [attempts, responseCode] of [[1, 503], [2, 204]]) {
+		const outcome = await attemptArrivalDelivery({ ...event, attempts }, destination, async (request) => {
+			sentTo.push(request.url.href);
+			assert.equal('webhook_url' in JSON.parse(request.body), false);
+			return responseCode;
+		}, () => now);
+		assert.equal(outcome.status, responseCode === 503 ? 'pending' : 'delivered');
+	}
+	assert.deepEqual(sentTo, [webhookUrl, webhookUrl]);
+});
+
 test('bounds the request timeout and retry schedule by the captured arrival', async () => {
 	const almostExpired = delivery.expires_at - 200;
 	const result = await attemptArrivalDelivery({ ...delivery, attempts: 10 }, destination, async (request) => {
@@ -85,6 +101,6 @@ test('treats a redirect or a removed destination as a terminal failure', async (
 
 test('does not send to private IP literals even when a destination is already stored', async () => {
 	for (const url of ['https://127.0.0.1/arrival', 'https://[::ffff:127.0.0.1]/arrival']) {
-		assert.deepEqual(await attemptArrivalDelivery(delivery, { ...destination, url }, undefined, () => now), { status: 'failed' });
+		assert.deepEqual(await attemptArrivalDelivery({ ...delivery, webhook_url: url }, destination, undefined, () => now), { status: 'failed' });
 	}
 });

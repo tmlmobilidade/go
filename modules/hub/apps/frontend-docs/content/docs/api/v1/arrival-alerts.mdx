@@ -7,7 +7,7 @@ Uma aplicação externa pode criar alertas de chegada sem criar uma conta GO par
 
 ## Autenticação
 
-Pede à equipa do Hub uma credencial de cliente, acesso às agências pretendidas e a configuração do destino HTTPS e do segredo de assinatura. Envia `Authorization: Bearer <token>` em todos os pedidos. Mantém a credencial no servidor da aplicação.
+Pede à equipa do Hub uma credencial de cliente, acesso às agências pretendidas e a aprovação das origens HTTPS dos webhooks e um segredo de assinatura. Envia `Authorization: Bearer <token>` em todos os pedidos. Mantém a credencial no servidor da aplicação.
 
 ## Endpoints
 
@@ -17,11 +17,11 @@ Pede à equipa do Hub uma credencial de cliente, acesso às agências pretendida
 | PATCH | `/v1/arrival-alerts/subscriptions/:id` | Recebe `state` com o valor `paused` ou `active` e devolve a regra atualizada. |
 | DELETE | `/v1/arrival-alerts/subscriptions/:id` | Elimina a subscrição e devolve HTTP 204. |
 
-As respostas JSON usam o [formato comum do Hub](/reference/hub/responses). Um pedido sem credencial válida devolve HTTP 401. Um pedido fora das agências ou origens autorizadas devolve HTTP 403. Uma subscrição de outro cliente devolve HTTP 404. A criação de uma subscrição também devolve HTTP 404 se o cliente ainda não tiver um webhook configurado.
+As respostas JSON usam o [formato comum do Hub](/reference/hub/responses). Um pedido sem credencial válida devolve HTTP 401. Um pedido fora das agências ou origens autorizadas devolve HTTP 403. Uma subscrição de outro cliente devolve HTTP 404. A criação de uma subscrição também devolve HTTP 404 se o cliente ainda não tiver um segredo de assinatura configurado.
 
 ## Destino dos webhooks
 
-O mesmo destino pode receber alertas de vários percursos. As novas subscrições usam o destino mais recente configurado para o cliente. Cada subscrição mantém o destino atribuído na sua criação.
+Indica o URL do webhook ao criar a subscrição. Podes usar o mesmo URL para vários percursos ou indicar um URL diferente para cada subscrição. Hub usa esse URL em todas as tentativas de entrega da subscrição e assina os eventos com o segredo configurado para o cliente.
 
 ## Criar uma subscrição
 
@@ -29,6 +29,7 @@ O mesmo destino pode receber alertas de vários percursos. As novas subscriçõe
 | --- | --- |
 | `pattern_id` | ID qualificado do percurso de uma agência autorizada com estimativas nativas, por exemplo `[IA2N9]B_0_1`. Usa a [rede do Hub](/reference/hub/v1/network). |
 | `stop_id` | ID de uma paragem servida pelo percurso. |
+| `webhook_url` | URL HTTPS completo do endpoint que recebe os eventos. Usa uma origem aprovada para o cliente, a porta predefinida e um URL sem credenciais nem fragmento. |
 | `weekdays` | Um a sete dias distintos, de 1 para segunda-feira a 7 para domingo. |
 | `arrival_window` | Objeto com `start` e `end` no formato `HH:mm`. O início é incluído e o fim é excluído. Ambos pertencem ao mesmo dia local. |
 | `measure` | Objeto com `type` e `value`. Usa `lead_time_seconds` para uma antecedência de 1 a 3600 segundos ou `distance_meters` para uma distância inteira positiva. |

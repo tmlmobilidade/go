@@ -3,6 +3,8 @@
 import { TimezoneIdentifiedSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
+import { WebhookUrlSchema } from './webhook-destination.js';
+
 /* * */
 
 export const ArrivalSubscriptionStateSchema = z.enum(['active', 'paused']);
@@ -39,14 +41,16 @@ export const CreateArrivalSubscriptionSchema = z.strictObject({
 	]),
 	pattern_id: QualifiedArrivalPatternIdSchema,
 	stop_id: z.string().min(1),
+	webhook_url: WebhookUrlSchema,
 	weekdays: z.array(z.number().int().min(1).max(7)).min(1).max(7)
 		.refine(days => new Set(days).size === days.length, 'Weekdays must be distinct'),
 });
 
 /**
- * Subscription data shared by the Hub API and worker.
+ * Subscription data shared by the Hub API and worker. Subscriptions created
+ * before webhook URLs were accepted use their provisioned destination.
  */
-export const ArrivalSubscriptionSchema = CreateArrivalSubscriptionSchema.extend({
+export const ArrivalSubscriptionSchema = CreateArrivalSubscriptionSchema.partial({ webhook_url: true }).extend({
 	_id: z.uuid(),
 	client_id: z.string(),
 	created_at: z.number().int(),
