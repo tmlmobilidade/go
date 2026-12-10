@@ -1,34 +1,11 @@
 'use client';
 
-import { CreateVehicleSchema, VehicleEmissionValues, VehiclePropulsionValues, VehicleTypeValues } from '@tmlmobilidade/go-types-operation';
+import { filterPermissionResourceValues, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
-import { Checkbox, DateInput, NumberInput, Section, Select, Spacer, StandardFormController, TextInput, useAgenciesData } from '@tmlmobilidade/ui';
+import { DateInput, Grid, MultiSelect, Section, StandardFormController, TextInput, useAgenciesData, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useVehiclesCreateFormContext } from '../VehiclesCreateForm.context';
-
-/* * */
-
-const FUNCTIONALITY_FIELDS = [
-	'bicycles',
-	'contactless',
-	'passenger_counting',
-	'climatization',
-	'wheelchair',
-	'corridor',
-	'lowered_floor',
-	'ramp',
-	'folding_system',
-	'kneeling',
-	'static_information',
-	'onboard_monitor',
-	'front_display',
-	'rear_display',
-	'side_display',
-	'internal_sound',
-	'external_sound',
-	'consumption_meter',
-] as const;
 
 /* * */
 
@@ -38,255 +15,92 @@ export function VehiclesCreateInfos() {
 	//
 	// A. Setup variables
 
-	const { t } = useTranslation();
-
+	const { t } = useTranslation('default', { keyPrefix: 'vehicles.create.VehiclesCreateInfos' });
 	const { capabilities, form } = useVehiclesCreateFormContext();
 
-	const { options: agencyOptions } = useAgenciesData();
+	const { data: mePermissions } = useMePermissions();
+	const { ids, isLoading, options } = useAgenciesData();
+
+	const allowedAgencyIds = new Set(filterPermissionResourceValues({
+		action: PermissionCatalog.all.vehicles.actions.create,
+		permissions: mePermissions,
+		resourceKey: 'agency_ids',
+		scope: PermissionCatalog.all.vehicles.scope,
+		values: ids,
+	}));
+	const agenciesOptions = options.filter(option => allowedAgencyIds.has(option.value));
+
+	const flags = useStandardFormWatch({ control: form.control, name: 'flags' });
+	const vehicleId = useStandardFormWatch({ control: form.control, name: '_id' });
 
 	//
 	// B. Render components
 
 	return (
-		<Section gap="md">
-			<StandardFormController
-				control={form.control}
-				name="_id"
-				render={({ field, fieldState }) => (
-					<NumberInput
-						error={fieldState.error?.message}
-						label={t('default:vehicles.create.VehiclesCreateInfos.fields._id.label')}
-						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields._id.placeholder')}
-						readOnly={!capabilities.editEnabled}
-						value={field.value ? Number(field.value) : undefined}
-						withAsterisk={!CreateVehicleSchema.shape._id.isOptional()}
-						onChange={(value) => {
-							const next = value?.toString() ?? '';
-							field.onChange(next);
-							form.setValue('vehicle_id', next);
-						}}
-					/>
-				)}
-			/>
-
-			<StandardFormController
-				control={form.control}
-				name="owner"
-				render={({ field, fieldState }) => (
-					<TextInput
-						error={fieldState.error?.message}
-						label={t('default:vehicles.create.VehiclesCreateInfos.fields.owner.label')}
-						onChange={e => field.onChange(e.currentTarget.value)}
-						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.owner.placeholder')}
-						readOnly={!capabilities.editEnabled}
-						value={field.value ?? ''}
-						withAsterisk={!CreateVehicleSchema.shape.owner.isOptional()}
-					/>
-				)}
-			/>
-
-			<StandardFormController
-				control={form.control}
-				name="agency_id"
-				render={({ field, fieldState }) => (
-					<Select
-						data={agencyOptions}
-						error={fieldState.error?.message}
-						label={t('default:vehicles.create.VehiclesCreateInfos.fields.agency_id.label')}
-						onChange={field.onChange}
-						readOnly={!capabilities.editEnabled}
-						value={field.value}
-						withAsterisk={!CreateVehicleSchema.shape.agency_id.isOptional()}
-					/>
-				)}
-			/>
-
-			<Spacer size="md" />
-
-			<StandardFormController
-				control={form.control}
-				name="registration_date"
-				render={({ field, fieldState }) => (
-					<DateInput
-						error={fieldState.error?.message}
-						label={t('default:vehicles.create.VehiclesCreateInfos.fields.registration_date.label')}
-						onChange={value => field.onChange(value != null ? String(value) : value)}
-						readOnly={!capabilities.editEnabled}
-						value={field.value != null ? Number(field.value) as OperationalDateInt : null}
-					/>
-				)}
-			/>
-
-			<StandardFormController
-				control={form.control}
-				name="start_date"
-				render={({ field, fieldState }) => (
-					<DateInput
-						error={fieldState.error?.message}
-						label={t('default:vehicles.create.VehiclesCreateInfos.fields.start_date.label')}
-						onChange={value => field.onChange(value != null ? String(value) : value)}
-						readOnly={!capabilities.editEnabled}
-						value={field.value != null ? Number(field.value) as OperationalDateInt : null}
-						withAsterisk={!CreateVehicleSchema.shape.start_date.isOptional()}
-					/>
-				)}
-			/>
-
-			<StandardFormController
-				control={form.control}
-				name="license_plate"
-				render={({ field, fieldState }) => (
-					<TextInput
-						error={fieldState.error?.message}
-						label={t('default:vehicles.create.VehiclesCreateInfos.fields.license_plate.label')}
-						maxLength={6}
-						onChange={e => field.onChange(e.currentTarget.value.toUpperCase())}
-						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.license_plate.placeholder')}
-						readOnly={!capabilities.editEnabled}
-						value={field.value ?? ''}
-						withAsterisk={!CreateVehicleSchema.shape.license_plate.isOptional()}
-					/>
-				)}
-			/>
-
-			<StandardFormController
-				control={form.control}
-				name="make"
-				render={({ field, fieldState }) => (
-					<TextInput
-						error={fieldState.error?.message}
-						label={t('default:vehicles.create.VehiclesCreateInfos.fields.make.label')}
-						onChange={e => field.onChange(e.currentTarget.value)}
-						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.make.placeholder')}
-						readOnly={!capabilities.editEnabled}
-						value={field.value ?? ''}
-						withAsterisk={!CreateVehicleSchema.shape.make.isOptional()}
-					/>
-				)}
-			/>
-
-			<StandardFormController
-				control={form.control}
-				name="model"
-				render={({ field, fieldState }) => (
-					<TextInput
-						error={fieldState.error?.message}
-						label={t('default:vehicles.create.VehiclesCreateInfos.fields.model.label')}
-						onChange={e => field.onChange(e.currentTarget.value)}
-						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.model.placeholder')}
-						readOnly={!capabilities.editEnabled}
-						value={field.value ?? ''}
-						withAsterisk={!CreateVehicleSchema.shape.model.isOptional()}
-					/>
-				)}
-			/>
-
-			<StandardFormController
-				control={form.control}
-				name="available_seats"
-				render={({ field, fieldState }) => (
-					<NumberInput
-						error={fieldState.error?.message}
-						label={t('default:vehicles.create.VehiclesCreateInfos.fields.available_seats.label')}
-						onChange={field.onChange}
-						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.available_seats.placeholder')}
-						readOnly={!capabilities.editEnabled}
-						value={field.value ?? undefined}
-					/>
-				)}
-			/>
-
-			<StandardFormController
-				control={form.control}
-				name="available_standing"
-				render={({ field, fieldState }) => (
-					<NumberInput
-						error={fieldState.error?.message}
-						label={t('default:vehicles.create.VehiclesCreateInfos.fields.available_standing.label')}
-						onChange={field.onChange}
-						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.available_standing.placeholder')}
-						readOnly={!capabilities.editEnabled}
-						value={field.value ?? undefined}
-					/>
-				)}
-			/>
-
-			<Spacer size="sm" />
-
-			{FUNCTIONALITY_FIELDS.map(fieldName => (
-				<StandardFormController
-					key={fieldName}
-					control={form.control}
-					name={fieldName}
-					render={({ field }) => (
-						<Checkbox
-							checked={!!field.value}
-							disabled={!capabilities.editEnabled}
-							label={t(`default:vehicles.detail.VehiclesDetailFunctionalities.fields.${fieldName}.label`)}
-							onChange={event => field.onChange(event.currentTarget.checked)}
+		<>
+			{flags.map((_, index) => (
+				<Section key={index} gap="sm">
+					<Grid columns="ab" gap="md">
+						<StandardFormController
+							control={form.control}
+							name="_id"
+							render={({ field, fieldState }) => (
+								<TextInput
+									ref={field.ref}
+									error={fieldState.error?.message}
+									label={t('fields._id.label')}
+									onBlur={field.onBlur}
+									onChange={event => field.onChange(event.currentTarget.value)}
+									placeholder={t('fields._id.placeholder')}
+									readOnly={!capabilities.editEnabled}
+									value={field.value ?? ''}
+									withAsterisk
+								/>
+							)}
 						/>
-					)}
-				/>
+						<StandardFormController
+							control={form.control}
+							name="registration_date"
+							render={({ field, fieldState }) => (
+								<DateInput
+									ref={field.ref}
+									error={fieldState.error?.message}
+									label={t('fields.registration_date.label')}
+									onBlur={field.onBlur}
+									onChange={value => field.onChange(value == null ? '' : String(value))}
+									readOnly={!capabilities.editEnabled}
+									value={field.value ? Number(field.value) as OperationalDateInt : null}
+									withAsterisk
+								/>
+							)}
+						/>
+					</Grid>
+					<StandardFormController
+						control={form.control}
+						name={`flags.${index}.agency_ids`}
+						render={({ field, fieldState }) => (
+							<MultiSelect
+								ref={field.ref}
+								data={agenciesOptions}
+								disabled={isLoading || !capabilities.editEnabled}
+								error={fieldState.error?.message}
+								label={t('fields.agency_ids.label')}
+								onBlur={field.onBlur}
+								onChange={field.onChange}
+								value={field.value ?? []}
+								w="100%"
+								withAsterisk
+							/>
+						)}
+					/>
+					<TextInput
+						label={t('fields.vehicle_id.label')}
+						placeholder={t('fields.vehicle_id.placeholder')}
+						value={vehicleId ?? ''}
+						readOnly
+					/>
+				</Section>
 			))}
-
-			<Spacer size="sm" />
-
-			<StandardFormController
-				control={form.control}
-				name="typology"
-				render={({ field, fieldState }) => (
-					<Select
-						error={fieldState.error?.message}
-						label={t('default:vehicles.create.VehiclesCreateInfos.fields.typology.label')}
-						onChange={field.onChange}
-						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.typology.placeholder')}
-						readOnly={!capabilities.editEnabled}
-						value={field.value}
-						data={VehicleTypeValues.map(value => ({
-							label: t(`default:vehicles.shared.typology.${value}`),
-							value,
-						}))}
-					/>
-				)}
-			/>
-
-			<StandardFormController
-				control={form.control}
-				name="propulsion"
-				render={({ field, fieldState }) => (
-					<Select
-						error={fieldState.error?.message}
-						label={t('default:vehicles.create.VehiclesCreateInfos.fields.propulsion.label')}
-						onChange={field.onChange}
-						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.propulsion.placeholder')}
-						readOnly={!capabilities.editEnabled}
-						value={field.value}
-						data={VehiclePropulsionValues.map(value => ({
-							label: t(`default:vehicles.shared.propulsion.${value}`),
-							value,
-						}))}
-					/>
-				)}
-			/>
-
-			<StandardFormController
-				control={form.control}
-				name="emission"
-				render={({ field, fieldState }) => (
-					<Select
-						error={fieldState.error?.message}
-						label={t('default:vehicles.create.VehiclesCreateInfos.fields.emission.label')}
-						onChange={field.onChange}
-						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.emission.placeholder')}
-						readOnly={!capabilities.editEnabled}
-						value={field.value}
-						data={VehicleEmissionValues.map(value => ({
-							label: t(`default:vehicles.shared.emission.${value}`),
-							value,
-						}))}
-					/>
-				)}
-			/>
-		</Section>
+		</>
 	);
 }

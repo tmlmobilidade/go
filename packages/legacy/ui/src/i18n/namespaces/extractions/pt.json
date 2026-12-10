@@ -60,6 +60,9 @@
 		},
 		"operation-rides-v3": {
 			"title": "Circulações (v3)"
+		},
+		"operation-vehicles-v1": {
+			"title": "Veículos (v1)"
 		}
 	}
 }

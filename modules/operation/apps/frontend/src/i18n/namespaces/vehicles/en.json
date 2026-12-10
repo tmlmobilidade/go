@@ -1,0 +1,31 @@
+{
+	"list": {
+		"VehiclesListExport": {
+			"toast": {
+				"error": {
+					"title": "Error"
+				},
+				"success": {
+					"message": "The export has started",
+					"title": "Success"
+				}
+			}
+		},
+		"VehiclesListExportBody": {
+			"agencies": "Agencies",
+			"no_agencies_found": "No agencies found",
+			"select_agencies": "Select agencies"
+		},
+		"VehiclesListExportHeader": {
+			"cancel": "Cancel",
+			"counting": "Counting vehicles…",
+			"submit": "Export {count, plural, one {# vehicle} other {# vehicles}}",
+			"title": "Export vehicles"
+		},
+		"VehiclesListHeaderMenu": {
+			"create": "New vehicle",
+			"export": "Export vehicles",
+			"import": "Import vehicle"
+		}
+	}
+}

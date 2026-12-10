@@ -1,7 +1,7 @@
 'use client';
 
 import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { type CreateVehicleDto, CreateVehicleSchema, type Vehicle } from '@tmlmobilidade/go-types-operation';
+import { CreateVehicleSchema, type Vehicle, VehicleFlagSchema } from '@tmlmobilidade/go-types-operation';
 import { hasPermission, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -12,7 +12,18 @@ import { closeVehiclesCreateModal } from './VehiclesCreate.modal';
 
 /* * */
 
-const VehiclesCreateFormContext = createContext<StandardFormContextValue<CreateVehicleDto> | undefined>(undefined);
+const VehiclesCreateFormSchema = CreateVehicleSchema.omit({ created_by: true, is_locked: true, updated_by: true }).extend({
+	_id: CreateVehicleSchema.shape._id.trim().min(1),
+	flags: VehicleFlagSchema.omit({ vehicle_id: true }).extend({
+		agency_ids: VehicleFlagSchema.shape.agency_ids.unwrap().min(1),
+	}).array().min(1),
+	make: CreateVehicleSchema.shape.make.trim().min(1),
+	model: CreateVehicleSchema.shape.model.trim().min(1),
+});
+
+type VehiclesCreateFormValues = ReturnType<typeof VehiclesCreateFormSchema.parse>;
+
+const VehiclesCreateFormContext = createContext<StandardFormContextValue<VehiclesCreateFormValues> | undefined>(undefined);
 
 export function useVehiclesCreateFormContext() {
 	const context = useContext(VehiclesCreateFormContext);
@@ -37,15 +48,25 @@ export function VehiclesCreateFormContextProvider({ children }: PropsWithChildre
 	//
 	// B. Setup form
 
-	const { form, isDirty, isValid, unblock } = useStandardForm<CreateVehicleDto, typeof CreateVehicleSchema>({
-		schema: CreateVehicleSchema,
+	const { form, isDirty, unblock } = useStandardForm<VehiclesCreateFormValues, typeof VehiclesCreateFormSchema>({
+		defaultValues: { flags: [{ agency_ids: [] }] },
+		schema: VehiclesCreateFormSchema,
 	});
+
+	const { isValid } = form.formState;
 
 	//
 	// C. Handle actions
 
 	const { action: handleCreate, isLoading: isCreating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Vehicle>({ body: form.getValues(), method: 'POST', url: API_REGISTRY.operation.VEHICLES_CREATE }),
+		fetchFn: async (values: VehiclesCreateFormValues) => await fetchApiData<Vehicle>({
+			body: {
+				...values,
+				flags: values.flags.map(flag => ({ ...flag, vehicle_id: values._id })),
+			},
+			method: 'POST',
+			url: API_REGISTRY.operation.VEHICLES_CREATE,
+		}),
 		onSuccess: ({ data }) => {
 			closeVehiclesCreateModal();
 			form.reset();
@@ -80,9 +101,9 @@ export function VehiclesCreateFormContextProvider({ children }: PropsWithChildre
 	//
 	// E. Return context value
 
-	const stateValue: StandardFormContextValue<CreateVehicleDto> = useMemo(() => ({
+	const stateValue: StandardFormContextValue<VehiclesCreateFormValues> = useMemo(() => ({
 		actions: {
-			create: handleCreate,
+			create: form.handleSubmit(handleCreate),
 		},
 		capabilities: {
 			createEnabled,

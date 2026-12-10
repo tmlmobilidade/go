@@ -960,6 +960,12 @@
 			"text": "Selecione um Veículo"
 		},
 		"create": {
+			"VehiclesCreateFlags": {
+				"add_flag_button": {
+					"label": "Adicionar outro código de operador"
+				},
+				"title": "Códigos de operador"
+			},
 			"VehiclesCreateHeader": {
 				"title": "Novo Veículo"
 			},
@@ -969,24 +975,30 @@
 						"label": "ID do veículo",
 						"placeholder": "Introduza o ID do veículo"
 					},
-					"agency_id": {
-						"label": "Operador do veículo"
+					"agency_ids": {
+						"label": "Operadores"
 					},
-					"available_seats": {
-						"label": "Capacidade de assentos",
-						"placeholder": "Introduza a capacidade de assentos"
+					"registration_date": {
+						"label": "Data de registro do veículo"
 					},
-					"available_standing": {
-						"label": "Capacidade de pé",
-						"placeholder": "Introduza a capacidade de pé"
+					"vehicle_id": {
+						"label": "Código do veículo",
+						"placeholder": "Introduza o código do veículo"
+					}
+				},
+				"title": "Identificação"
+			},
+			"VehiclesCreateSpecifications": {
+				"fields": {
+					"bicycles_capacity": {
+						"label": "Capacidade para bicicletas"
+					},
+					"car_capacity": {
+						"label": "Capacidade para automóveis"
 					},
 					"emission": {
 						"label": "Classe de emissão",
 						"placeholder": "Selecione a classe de emissão do veículo"
-					},
-					"license_plate": {
-						"label": "Matrícula do veículo",
-						"placeholder": "AA00AA"
 					},
 					"make": {
 						"label": "Marca do veículo",
@@ -996,28 +1008,37 @@
 						"label": "Modelo do veículo",
 						"placeholder": "Introduza o modelo do veículo"
 					},
-					"owner": {
-						"label": "Dono do veículo",
-						"placeholder": "Introduza o dono do veículo"
-					},
 					"propulsion": {
 						"label": "Propulsão",
 						"placeholder": "Selecione a propulsão do veículo"
 					},
-					"registration_date": {
-						"label": "Data de registro do veículo"
+					"total_capacity": {
+						"label": "Capacidade total"
 					},
-					"start_date": {
-						"label": "Data de início de operação"
+					"vehicle_type": {
+						"label": "Tipo de veículo",
+						"placeholder": "Selecione o tipo de veículo"
 					},
-					"typology": {
-						"label": "Tipologia",
-						"placeholder": "Selecione a tipologia do veículo"
+					"wheelchair_accessible": {
+						"label": "Acessibilidade para cadeiras de rodas"
 					}
-				}
+				},
+				"title": "Especificações"
 			}
 		},
 		"detail": {
+			"VehiclesDetailFlags": {
+				"fields": {
+					"agency_ids": {
+						"label": "Operadores"
+					},
+					"vehicle_id": {
+						"label": "Código do veículo",
+						"placeholder": "Introduza o código do veículo"
+					}
+				},
+				"title": "Flags"
+			},
 			"VehiclesDetailFunctionalities": {
 				"description": "Funcionalidades do veículo, como aceitação de bicicletas, pagamento com contactless, contagem de passageiros, etc...",
 				"fields": {
@@ -1087,25 +1108,16 @@
 				}
 			},
 			"VehiclesDetailIdentification": {
+				"add_flag_button": {
+					"label": "Adicionar outro código de operador"
+				},
 				"description": "Identificadores do veículo, dono e operador.",
 				"fields": {
 					"_id": {
 						"label": "ID do veículo"
 					},
-					"agency_id": {
-						"label": "Operador do veículo"
-					},
-					"license_plate": {
-						"label": "Placa do veículo"
-					},
-					"owner": {
-						"label": "Dono do veículo"
-					},
 					"registration_date": {
 						"label": "Data de registro do veículo"
-					},
-					"start_date": {
-						"label": "Data de início de operação"
 					}
 				},
 				"title": "Identificação"
@@ -1117,12 +1129,6 @@
 			"VehiclesDetailSpecifications": {
 				"description": "Especificações do veículo, como marca, modelo, capacidade de assentos, etc...",
 				"fields": {
-					"available_seats": {
-						"label": "Capacidade de assentos"
-					},
-					"available_standing": {
-						"label": "Capacidade de pé"
-					},
 					"emission": {
 						"label": "Classe de emissão"
 					},
@@ -1135,73 +1141,73 @@
 					"propulsion": {
 						"label": "Propulsão"
 					},
-					"typology": {
-						"label": "Tipologia"
+					"vehicle_type": {
+						"label": "Tipo de veículo"
 					}
 				},
 				"title": "Especificações"
 			}
 		},
 		"import": {
+			"ImportPreview": {
+				"description": "Apenas os veículos novos serão adicionados.",
+				"duplicate_rows": "Os veículos repetidos neste ficheiro serão ignorados.",
+				"nothing_description": "Não existem veículos novos para adicionar neste ficheiro.",
+				"nothing_to_create": "Nenhum veículo será criado",
+				"will_create": "{count, plural, =1 {Será criado # veículo} other {Serão criados # veículos}}"
+			},
 			"VehiclesImportFile": {
 				"cancel": "Cancelar",
-				"fileLabel": "Selecione um arquivo válido para criar ou atualizar um veículo",
+				"fileLabel": "Selecione um ficheiro válido para criar novos veículos",
 				"submit": "Criar veículos",
 				"unknownError": "Erro desconhecido.",
 				"uploadLabel": "Arquivo de importação de veículos"
 			},
 			"VehiclesImportHeader": {
-				"title": "Importar Veículo"
+				"create": "Criar {count, plural, =1 {# veículo} other {# veículos}}",
+				"create_empty": "Criar veículos",
+				"title": "Importar veículos"
 			}
 		},
 		"list": {
 			"VehiclesList": {
 				"columns": {
-					"agency_id": {
-						"label": "Operador"
+					"emission": {
+						"label": "Classe de emissão"
 					},
 					"id": {
 						"label": "#ID"
 					},
-					"license_plate": {
-						"label": "Matrícula"
+					"propulsion": {
+						"label": "Propulsão"
 					},
 					"registration_date": {
 						"label": "Data de Registo"
-					}
-				}
-			},
-			"VehiclesListExport": {
-				"activeFilters": "Filtros ativos na lista",
-				"cancel": "Cancelar",
-				"filters": {
-					"agency": "Operadores",
-					"search": "Pesquisa"
-				},
-				"noFilters": "Sem filtros ativos. A exportação irá usar todos os veículos da lista atual.",
-				"submit": "Exportar",
-				"title": "Exportar veículos",
-				"toast": {
-					"error": {
-						"message": "Erro ao iniciar a exportação",
-						"title": "Erro"
 					},
-					"success": {
-						"message": "A exportação foi iniciada",
-						"title": "Sucesso"
+					"vehicle_type": {
+						"label": "Tipo de veículo"
 					}
 				}
 			},
 			"VehiclesListFilterAgency": {
 				"label": "Operadores"
 			},
+			"VehiclesListFilterEmission": {
+				"label": "Classe de emissão"
+			},
+			"VehiclesListFilterPropulsion": {
+				"label": "Propulsão"
+			},
+			"VehiclesListFilterRegistrationDate": {
+				"end_date": "Data de fim",
+				"label": "Data de registo",
+				"start_date": "Data de início"
+			},
+			"VehiclesListFilterType": {
+				"label": "Tipo de veículo"
+			},
 			"VehiclesListHeader": {
 				"title": "Veículos"
-			},
-			"VehiclesListHeaderMenu": {
-				"create": "Novo veículo",
-				"export": "Exportar veículos",
-				"import": "Importar veículo"
 			}
 		},
 		"shared": {
