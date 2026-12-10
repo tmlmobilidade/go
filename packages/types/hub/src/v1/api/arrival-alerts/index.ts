@@ -1,3 +1,3 @@
 export * from './delivery.js';
+export * from './event.js';
 export * from './subscription.js';
-export * from './webhook-destination.js';

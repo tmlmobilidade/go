@@ -1,11 +1,12 @@
 /* * */
 
-import { type ArrivalDelivery, type ArrivalWebhookDestination, WebhookUrlSchema } from '@tmlmobilidade/go-types-hub';
+import { type WebhookDelivery } from '@tmlmobilidade/go-types-webhooks';
 import ipaddr from 'ipaddr.js';
-import { createHmac } from 'node:crypto';
 import { lookup } from 'node:dns';
 import { request } from 'node:https';
 import { isIP } from 'node:net';
+
+import { signWebhook } from './signatures.js';
 
 /* * */
 
@@ -59,9 +60,8 @@ async function postWebhook(webhook: WebhookRequest): Promise<WebhookStatus> {
 }
 
 /** Sign and attempt one webhook delivery, then determine its next state. */
-export async function attemptArrivalDelivery(
-	delivery: ArrivalDelivery,
-	destination: ArrivalWebhookDestination | null,
+export async function attemptWebhookDelivery(
+	delivery: WebhookDelivery,
 	send: (request: WebhookRequest) => Promise<WebhookStatus> = postWebhook,
 	clock: () => number = Date.now,
 ): Promise<DeliveryOutcome> {
@@ -70,25 +70,8 @@ export async function attemptArrivalDelivery(
 
 	const now = clock();
 	if (delivery.expires_at <= now) return { status: 'expired' };
-	const webhookUrl = WebhookUrlSchema.safeParse(delivery.webhook_url ?? destination?.url);
-	if (!destination || !webhookUrl.success) return { status: 'failed' };
-
-	//
-	// Sign the outgoing event
-
-	const body = JSON.stringify({
-		agency_id: delivery.agency_id,
-		event_id: delivery._id,
-		pattern_id: delivery.pattern_id,
-		predicted_arrival: delivery.predicted_arrival,
-		ride_id: delivery.ride_id,
-		stop_id: delivery.stop_id,
-		stop_sequence: delivery.stop_sequence,
-		subscription_id: delivery.subscription_id,
-		type: 'arrival.predicted',
-	});
-	const timestamp = Math.floor(now / 1_000).toString();
-	const signature = createHmac('sha256', Buffer.from(destination.signing_secret, 'hex')).update(`${timestamp}.${body}`).digest('hex');
+	const body = JSON.stringify(delivery.event);
+	const headers = signWebhook(delivery.event.id, body, delivery.signing_secret, now);
 
 	//
 	// Send the webhook and determine whether to retry
@@ -98,11 +81,10 @@ export async function attemptArrivalDelivery(
 		headers: {
 			'Content-Length': Buffer.byteLength(body).toString(),
 			'Content-Type': 'application/json',
-			'X-Go-Webhook-Signature': `sha256=${signature}`,
-			'X-Go-Webhook-Timestamp': timestamp,
+			...headers,
 		},
 		timeoutMs: Math.min(WEBHOOK_TIMEOUT_MS, delivery.expires_at - now),
-		url: new URL(webhookUrl.data),
+		url: new URL(delivery.webhook_url),
 	});
 	if (status !== 'blocked' && status >= 200 && status < 300) return { status: 'delivered' };
 	if (status === 'blocked' || (status > 0 && status < 500 && status !== 408 && status !== 429)) return { status: 'failed' };

@@ -1,6 +1,6 @@
 /* * */
 
-import { ETA_SHAPE_NODE_CHUNK_METERS } from '@tmlmobilidade/go-hub-pckg-utils';
+import { arrivalWebhookCredentials, canAccessArrivalPattern, ETA_SHAPE_NODE_CHUNK_METERS } from '@tmlmobilidade/go-hub-pckg-utils';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { labDb } from '@tmlmobilidade/go-interfaces-labdb';
 import { type ArrivalDelivery } from '@tmlmobilidade/go-types-hub';
@@ -15,7 +15,10 @@ export async function matchArrivals(gpsMaxAgeMs: number): Promise<void> {
 	//
 	// Load active subscriptions
 
-	const subscriptions = await goDb.hub.getActiveArrivalSubscriptions();
+	const active = await goDb.hub.arrivalSubscriptions.findMany({ state: 'active' });
+	const accounts = new Map(await Promise.all([...new Set(active.map(rule => rule.service_account_id))].map(async id =>
+		[id, await arrivalWebhookCredentials.getServiceAccount(id)] as const)));
+	const subscriptions = active.filter(rule => canAccessArrivalPattern(accounts.get(rule.service_account_id) ?? null, 'read', rule.pattern_id));
 	if (!subscriptions.length) return;
 
 	//
@@ -51,9 +54,9 @@ export async function matchArrivals(gpsMaxAgeMs: number): Promise<void> {
 
 	const bySubscription = new Map<string, ArrivalDelivery[]>();
 	for (const delivery of matchArrivalPredictions(subscriptions, predictions, Date.now(), gpsMaxAgeMs)) {
-		const matches = bySubscription.get(delivery.subscription_id) ?? [];
+		const matches = bySubscription.get(delivery.event.subscription_id) ?? [];
 		matches.push(delivery);
-		bySubscription.set(delivery.subscription_id, matches);
+		bySubscription.set(delivery.event.subscription_id, matches);
 	}
 
 	let recorded = 0;

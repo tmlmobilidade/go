@@ -1,17 +1,10 @@
 /* * */
 
 import { TimezoneIdentifiedSchema } from '@tmlmobilidade/go-types-shared';
+import { CreateWebhookSubscriptionSchema, StoredWebhookSubscriptionSchema, UpdateWebhookSubscriptionSchema, WebhookSubscriptionSchema } from '@tmlmobilidade/go-types-webhooks';
 import { z } from 'zod';
 
-import { WebhookUrlSchema } from './webhook-destination.js';
-
 /* * */
-
-export const ArrivalSubscriptionStateSchema = z.enum(['active', 'paused']);
-/**
- * Supported subscription lifecycle states.
- */
-export type ArrivalSubscriptionState = z.infer<typeof ArrivalSubscriptionStateSchema>;
 
 const LocalTimeSchema = z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/);
 
@@ -30,7 +23,7 @@ const CreateArrivalSubscriptionDistanceMeasureSchema = z.strictObject({
 /**
  * Fields accepted when creating a subscription.
  */
-export const CreateArrivalSubscriptionSchema = z.strictObject({
+export const CreateArrivalSubscriptionSchema = CreateWebhookSubscriptionSchema.extend({
 	arrival_window: z.strictObject({
 		end: LocalTimeSchema,
 		start: LocalTimeSchema,
@@ -41,29 +34,23 @@ export const CreateArrivalSubscriptionSchema = z.strictObject({
 	]),
 	pattern_id: QualifiedArrivalPatternIdSchema,
 	stop_id: z.string().min(1),
-	webhook_url: WebhookUrlSchema,
 	weekdays: z.array(z.number().int().min(1).max(7)).min(1).max(7)
 		.refine(days => new Set(days).size === days.length, 'Weekdays must be distinct'),
 });
 
 /**
- * Subscription data shared by the Hub API and worker. Subscriptions created
- * before webhook URLs were accepted use their provisioned destination.
+ * Public arrival subscription fields.
  */
-export const ArrivalSubscriptionSchema = CreateArrivalSubscriptionSchema.partial({ webhook_url: true }).extend({
-	_id: z.uuid(),
-	client_id: z.string(),
-	created_at: z.number().int(),
-	match_revision: z.number().int().optional(),
-	state: ArrivalSubscriptionStateSchema,
+export const ArrivalSubscriptionSchema = WebhookSubscriptionSchema.extend({
+	...CreateArrivalSubscriptionSchema.shape,
 	timezone: TimezoneIdentifiedSchema,
 });
 
-/**
- * Fields accepted when pausing or resuming a subscription.
- */
-export const UpdateArrivalSubscriptionSchema = z.strictObject({
-	state: ArrivalSubscriptionStateSchema,
+export const StoredArrivalSubscriptionSchema = ArrivalSubscriptionSchema.extend({
+	...StoredWebhookSubscriptionSchema.pick({ match_revision: true, signing_secret: true }).shape,
 });
 
+export const UpdateArrivalSubscriptionSchema = UpdateWebhookSubscriptionSchema;
+
 export type ArrivalSubscription = z.infer<typeof ArrivalSubscriptionSchema>;
+export type StoredArrivalSubscription = z.infer<typeof StoredArrivalSubscriptionSchema>;

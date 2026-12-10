@@ -24,7 +24,9 @@
 		"access": "public"
 	},
 	"type": "module",
-	"files": ["dist"],
+	"files": [
+		"dist"
+	],
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
 	"scripts": {
@@ -41,6 +43,7 @@
 		"@tmlmobilidade/go-types-motis": "*",
 		"@tmlmobilidade/go-types-operation": "*",
 		"@tmlmobilidade/go-types-shared": "*",
+		"@tmlmobilidade/go-types-webhooks": "*",
 		"@tmlmobilidade/go-utils-validation": "*",
 		"zod": "4.6.7"
 	},

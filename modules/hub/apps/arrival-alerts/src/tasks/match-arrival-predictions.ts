@@ -1,6 +1,7 @@
 /* * */
 
-import { type ArrivalDelivery, type ArrivalSubscription } from '@tmlmobilidade/go-types-hub';
+import { createWebhookDelivery } from '@tmlmobilidade/go-providers-webhooks';
+import { type ArrivalDelivery, ArrivalDeliverySchema, type StoredArrivalSubscription } from '@tmlmobilidade/go-types-hub';
 import { createHash } from 'node:crypto';
 
 /* * */
@@ -19,7 +20,7 @@ export interface LiveArrivalPrediction {
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-type MatchableSubscription = ArrivalSubscription & { destination_id: string };
+type MatchableSubscription = StoredArrivalSubscription;
 
 const matchKey = ({ pattern_id: patternId, stop_id: stopId }: Pick<LiveArrivalPrediction, 'pattern_id' | 'stop_id'>) =>
 	JSON.stringify([patternId, stopId]);
@@ -71,24 +72,23 @@ export function matchArrivalPredictions(subscriptions: MatchableSubscription[], 
 			const localTime = `${parts.find(part => part.type === 'hour')?.value}:${parts.find(part => part.type === 'minute')?.value}`;
 			if (!rule.weekdays.includes(weekday) || localTime < rule.arrival_window.start || localTime >= rule.arrival_window.end) continue;
 
-			matches.set(eventId, {
-				_id: eventId,
-				agency_id: prediction.agency_id,
+			const delivery = createWebhookDelivery(rule, {
 				created_at: now,
-				destination_id: rule.destination_id,
-				expires_at: arrival,
-				gps_observed_at: observedAt,
-				next_attempt_at: now,
-				pattern_id: prediction.pattern_id,
-				predicted_arrival: arrival,
-				prediction_refreshed_at: refreshedAt,
-				ride_id: prediction.ride_id,
-				status: 'pending',
-				stop_id: prediction.stop_id,
-				stop_sequence: prediction.stop_sequence,
+				data: {
+					agency_id: prediction.agency_id,
+					gps_observed_at: observedAt,
+					pattern_id: prediction.pattern_id,
+					predicted_arrival: arrival,
+					prediction_refreshed_at: refreshedAt,
+					ride_id: prediction.ride_id,
+					stop_id: prediction.stop_id,
+					stop_sequence: prediction.stop_sequence,
+				},
+				id: eventId,
 				subscription_id: rule._id,
-				...(rule.webhook_url && { webhook_url: rule.webhook_url }),
-			});
+				type: 'arrival.predicted',
+			}, arrival);
+			matches.set(eventId, ArrivalDeliverySchema.parse(delivery));
 		}
 	}
 	return [...matches.values()];

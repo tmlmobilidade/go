@@ -1,17 +1,19 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { type ArrivalSubscription, CreateArrivalSubscriptionSchema } from '@tmlmobilidade/go-types-hub';
+import { type StoredArrivalSubscription, CreateArrivalSubscriptionSchema } from '@tmlmobilidade/go-types-hub';
 
 import { type LiveArrivalPrediction, matchArrivalPredictions } from '../src/tasks/match-arrival-predictions.js';
 
 const now = Date.parse('2026-07-06T07:58:00Z');
-const subscription: ArrivalSubscription & { destination_id: string } = {
+const subscription: StoredArrivalSubscription = {
 	_id: 'cf92b7a9-226c-4c64-bb19-5ee43a6d7f44',
 	arrival_window: { end: '10:00', start: '09:00' },
-	client_id: 'client',
+	service_account_id: 'account',
 	created_at: now - 60_000,
-	destination_id: 'ff500c75-cd0c-4fb9-9091-b0f22174aea4',
+	match_revision: 0,
+	signing_secret: 'whsec_' + Buffer.alloc(32, 1).toString('base64'),
+	webhook_url: 'https://receiver.example/events',
 	measure: { type: 'lead_time_seconds', value: 300 },
 	pattern_id: '[agency]pattern',
 	state: 'active',
@@ -39,7 +41,7 @@ test('matches each dated ride once, using the local arrival time even before the
 		{ ...prediction, ride_id: 'ride-3' },
 	], now, 90_000);
 
-	assert.deepEqual(events.map(event => [event.ride_id, event.stop_sequence]), [['ride-1', 4], ['ride-2', 4], ['ride-3', 4]]);
+	assert.deepEqual(events.map(event => [event.event.data.ride_id, event.event.data.stop_sequence]), [['ride-1', 4], ['ride-2', 4], ['ride-3', 4]]);
 	assert.equal(new Set(events.map(event => event._id)).size, 3);
 	assert.equal(events[0].expires_at, prediction.predicted_arrival);
 	const [later] = matchArrivalPredictions([subscription], [
@@ -111,5 +113,5 @@ test('accepts both measures using a qualified pattern ID and rejects invalid inp
 	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, pattern_id: 'B_0_1' }).success, false);
 	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, measure: { type: 'lead_time_seconds', value: 3601 } }).success, false);
 	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, measure: { type: 'distance_meters', value: 0 } }).success, false);
-	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, agency_id: 'IA2N9', destination_id: subscription.destination_id }).success, false);
+	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, agency_id: 'IA2N9', service_account_id: 'forged-owner', signing_secret: 'forged-secret' }).success, false);
 });
