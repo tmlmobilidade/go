@@ -5,6 +5,7 @@ import { MongoInterfaceTemplate } from '@/interface.template.js';
 import { type Db, type MongoClient } from '@tmlmobilidade/go-clients-mongo';
 import { type RawVehicleEventEsCrtmAisa, RawVehicleEventEsCrtmAisaSchema } from '@tmlmobilidade/go-types-vehicle-events';
 import { type RawVehicleEventEsCrtmLaVeloz, RawVehicleEventEsCrtmLaVelozSchema } from '@tmlmobilidade/go-types-vehicle-events';
+import { type RawVehicleEventPtCimbalV1, RawVehicleEventPtCimbalV1Schema } from '@tmlmobilidade/go-types-vehicle-events';
 import { type RawVehicleEventPtCimrcSit, RawVehicleEventPtCimrcSitSchema } from '@tmlmobilidade/go-types-vehicle-events';
 import { type RawVehicleEventPtCimraCiraBusway, RawVehicleEventPtCimraCiraBuswaySchema } from '@tmlmobilidade/go-types-vehicle-events';
 import { type RawVehicleEventPtCimatFlaviamobil, RawVehicleEventPtCimatFlaviamobilSchema } from '@tmlmobilidade/go-types-vehicle-events';
@@ -35,6 +36,7 @@ export class VehicleEventsDatabase {
 	public readonly esCrtmAisa: MongoInterfaceTemplate<RawVehicleEventEsCrtmAisa, RawVehicleEventEsCrtmAisa>;
 	public readonly esCrtmLaVeloz: MongoInterfaceTemplate<RawVehicleEventEsCrtmLaVeloz, RawVehicleEventEsCrtmLaVeloz>;
 	public readonly ptCimatFlaviamobil: MongoInterfaceTemplate<RawVehicleEventPtCimatFlaviamobil, RawVehicleEventPtCimatFlaviamobil>;
+	public readonly ptCimbal: MongoInterfaceTemplate<RawVehicleEventPtCimbalV1, RawVehicleEventPtCimbalV1>;
 	public readonly ptCimraCiraBusway: MongoInterfaceTemplate<RawVehicleEventPtCimraCiraBusway, RawVehicleEventPtCimraCiraBusway>;
 	public readonly ptCimrcSit: MongoInterfaceTemplate<RawVehicleEventPtCimrcSit, RawVehicleEventPtCimrcSit>;
 	public readonly ptCimtsHtoaw: MongoInterfaceTemplate<RawVehicleEventPtCimtsV1, RawVehicleEventPtCimtsV1>;
@@ -68,6 +70,7 @@ export class VehicleEventsDatabase {
 		// Create collection interfaces
 		this.esCrtmAisa = new MongoInterfaceTemplate<RawVehicleEventEsCrtmAisa, RawVehicleEventEsCrtmAisa>('es-crtm-aisa', this.database, RawVehicleEventEsCrtmAisaSchema, vehicleEventsIndexes);
 		this.esCrtmLaVeloz = new MongoInterfaceTemplate<RawVehicleEventEsCrtmLaVeloz, RawVehicleEventEsCrtmLaVeloz>('es-crtm-la-veloz', this.database, RawVehicleEventEsCrtmLaVelozSchema, vehicleEventsIndexes);
+		this.ptCimbal = new MongoInterfaceTemplate<RawVehicleEventPtCimbalV1, RawVehicleEventPtCimbalV1>('pt-cimbal', this.database, RawVehicleEventPtCimbalV1Schema, vehicleEventsIndexes);
 		this.ptCimrcSit = new MongoInterfaceTemplate<RawVehicleEventPtCimrcSit, RawVehicleEventPtCimrcSit>('pt-cimrc-sit', this.database, RawVehicleEventPtCimrcSitSchema, vehicleEventsIndexes);
 		this.ptCimraCiraBusway = new MongoInterfaceTemplate<RawVehicleEventPtCimraCiraBusway, RawVehicleEventPtCimraCiraBusway>('pt-cimra-cira-busway', this.database, RawVehicleEventPtCimraCiraBuswaySchema, vehicleEventsIndexes);
 		this.ptCimatFlaviamobil = new MongoInterfaceTemplate<RawVehicleEventPtCimatFlaviamobil, RawVehicleEventPtCimatFlaviamobil>('pt-cimat-flaviamobil', this.database, RawVehicleEventPtCimatFlaviamobilSchema, vehicleEventsIndexes);
