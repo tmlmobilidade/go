@@ -1,7 +1,7 @@
 /* * */
 
 import { type Collection } from '@tmlmobilidade/go-clients-mongo';
-import { type WebhookDelivery } from '@tmlmobilidade/go-types-webhooks';
+import { type WebhookDelivery, type WebhookEvent } from '@tmlmobilidade/go-types-webhooks';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { randomUUID } from 'node:crypto';
 
@@ -13,9 +13,9 @@ const CLAIM_MS = 30_000;
 const SEND_CONCURRENCY = 4;
 const BATCH_SIZE_PER_SENDER = 10;
 
-export async function deliverWebhookBatch(
-	collection: Collection<WebhookDelivery>,
-	canDeliver: (delivery: WebhookDelivery) => Promise<boolean>,
+export async function deliverWebhookBatch<TEvent extends WebhookEvent>(
+	collection: Collection<WebhookDelivery<TEvent>>,
+	canDeliver: (delivery: WebhookDelivery<TEvent>) => Promise<boolean>,
 ): Promise<void> {
 	//
 	// Expire pending deliveries whose leases have ended

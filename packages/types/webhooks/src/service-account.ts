@@ -18,6 +18,7 @@ export const WebhookApiKeySchema = z.strictObject({
 	service_account_id: z.string().min(1),
 });
 
+export type WebhookApiKey = z.infer<typeof WebhookApiKeySchema>;
 export type WebhookServiceAccount = z.infer<typeof WebhookServiceAccountSchema>;
 
 /** Replace the mock implementation when managed service accounts become available. */

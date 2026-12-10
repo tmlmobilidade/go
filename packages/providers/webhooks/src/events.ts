@@ -21,10 +21,10 @@ export function createWebhookDelivery(subscription: StoredWebhookSubscription, e
 }
 
 /** Record events atomically with the module's active-subscription write. */
-export async function recordWebhookDeliveries(
+export async function recordWebhookDeliveries<TEvent extends WebhookEvent>(
 	client: MongoClient,
-	collection: Collection<WebhookDelivery>,
-	deliveries: WebhookDelivery[],
+	collection: Collection<WebhookDelivery<TEvent>>,
+	deliveries: WebhookDelivery<TEvent>[],
 	lockActiveSubscription: (session: ClientSession) => Promise<boolean>,
 ): Promise<number> {
 	if (deliveries.some(delivery => delivery._id !== delivery.event.id)) throw new Error('Webhook delivery ID must equal its event ID');
@@ -33,7 +33,9 @@ export async function recordWebhookDeliveries(
 		const existing = new Set(await collection.distinct('_id', { _id: { $in: uniqueDeliveries.map(delivery => delivery._id) } }, { session }));
 		const missing = uniqueDeliveries.filter(delivery => !existing.has(delivery._id) && delivery.expires_at > Date.now());
 		if (!missing.length || !await lockActiveSubscription(session)) return 0;
-		const result = await collection.insertMany(missing.map(delivery => WebhookDeliverySchema.parse(delivery)), { session });
+		// Validate the common contract while retaining each module's typed event fields.
+		for (const delivery of missing) WebhookDeliverySchema.parse(delivery);
+		const result = await collection.insertMany(missing, { session });
 		return result.insertedCount;
 	});
 }

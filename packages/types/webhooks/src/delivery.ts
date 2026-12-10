@@ -2,7 +2,7 @@
 
 import { z } from 'zod';
 
-import { WebhookEventSchema } from './event.js';
+import { type WebhookEvent, WebhookEventSchema } from './event.js';
 import { WebhookSigningSecretSchema, WebhookUrlSchema } from './subscription.js';
 
 /* * */
@@ -22,4 +22,5 @@ export const WebhookDeliverySchema = z.strictObject({
 	webhook_url: WebhookUrlSchema,
 });
 
-export type WebhookDelivery = z.infer<typeof WebhookDeliverySchema>;
+export type WebhookDelivery<TEvent extends WebhookEvent = WebhookEvent> =
+	Omit<z.infer<typeof WebhookDeliverySchema>, 'event'> & { event: TEvent };

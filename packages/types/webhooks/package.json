@@ -32,8 +32,7 @@
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
 		"lint": "eslint ./src && tsc --noEmit",
-		"lint:fix": "eslint ./src --fix",
-		"test": "node --import tsx --test tests/*.test.ts"
+		"lint:fix": "eslint ./src --fix"
 	},
 	"dependencies": {
 		"@tmlmobilidade/go-types-permissions": "*",
@@ -43,7 +42,6 @@
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.11",
 		"resolve-tspaths": "0.8.23",
-		"tsc-watch": "7.2.1",
 		"typescript": "6.0.3"
 	}
 }

@@ -22,3 +22,10 @@ test('authenticates event ID, timestamp and exact body bytes with Standard Webho
 	assert.equal(verifyWebhook(body, headers, secret, { now, toleranceSeconds: 0 }), false);
 	assert.equal(verifyWebhook(body, { ...headers, 'webhook-signature': 'v2,invalid ' + headers['webhook-signature'] }, secret, { now }), true);
 });
+
+test('rejects missing and malformed signature headers without throwing', () => {
+	const headers = signWebhook('evt_example', body, secret, now);
+	assert.equal(verifyWebhook(body, {}, secret, { now }), false);
+	assert.equal(verifyWebhook(body, { ...headers, 'webhook-signature': undefined }, secret, { now }), false);
+	assert.equal(verifyWebhook(body, { ...headers, 'webhook-signature': ['forged'] }, secret, { now }), false);
+});

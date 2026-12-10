@@ -6,8 +6,8 @@ import { z } from 'zod';
 
 export const WebhookUrlSchema = z.url({ protocol: /^https$/ }).refine((value) => {
 	const url = new URL(value);
-	return !url.username && !url.password && !url.hash && !url.port;
-}, 'Use an HTTPS URL on the default port without credentials or a fragment');
+	return !url.username && !url.password && !url.hash;
+}, 'Use an HTTPS URL without credentials or a fragment');
 
 export const WebhookSigningSecretSchema = z.string().regex(/^whsec_[A-Za-z0-9+/]{43}=$/);
 

@@ -31,12 +31,15 @@ export function verifyWebhook(
 	const now = options.now ?? Date.now();
 	const tolerance = options.toleranceSeconds ?? 300;
 	const timestamp = headers['webhook-timestamp'];
+	const id = headers['webhook-id'];
+	const signatureHeader = headers['webhook-signature'];
+	if (typeof timestamp !== 'string' || typeof id !== 'string' || typeof signatureHeader !== 'string') return false;
 	if (!Number.isFinite(tolerance) || tolerance <= 0 || !/^\d+$/.test(timestamp)) return false;
 	if (Math.abs(now / 1_000 - Number(timestamp)) > tolerance) return false;
-	if (!WebhookSigningSecretSchema.safeParse(secret).success || !headers['webhook-id'] || headers['webhook-id'].includes('.')) return false;
+	if (!WebhookSigningSecretSchema.safeParse(secret).success || !id || id.includes('.')) return false;
 	const expected = createHmac('sha256', Buffer.from(secret.slice(6), 'base64'))
-		.update(`${headers['webhook-id']}.${timestamp}.${body}`).digest();
-	return headers['webhook-signature'].split(' ').some((entry) => {
+		.update(`${id}.${timestamp}.${body}`).digest();
+	return signatureHeader.split(' ').some((entry) => {
 		const [version, signature] = entry.split(',');
 		if (version !== 'v1' || !signature) return false;
 		const received = Buffer.from(signature, 'base64');

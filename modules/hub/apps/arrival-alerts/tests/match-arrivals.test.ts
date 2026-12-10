@@ -107,6 +107,7 @@ test('accepts both measures using a qualified pattern ID and rejects invalid inp
 		weekdays: subscription.weekdays,
 	};
 	assert.equal(CreateArrivalSubscriptionSchema.safeParse(body).success, true);
+	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, webhook_url: 'https://receiver.example:8443/events' }).success, true);
 	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, measure: { type: 'distance_meters', value: 500 } }).success, true);
 	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, webhook_url: undefined }).success, false);
 	assert.equal(CreateArrivalSubscriptionSchema.safeParse({ ...body, webhook_url: 'http://receiver.example/events' }).success, false);

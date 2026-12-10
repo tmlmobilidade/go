@@ -2,8 +2,7 @@
 
 import { type MongoClient } from '@tmlmobilidade/go-clients-mongo';
 import { publicWebhookSubscription, recordWebhookDeliveries } from '@tmlmobilidade/go-providers-webhooks';
-import { ArrivalDeliverySchema, type StoredArrivalSubscription, StoredArrivalSubscriptionSchema } from '@tmlmobilidade/go-types-hub';
-import { type WebhookDelivery } from '@tmlmobilidade/go-types-webhooks';
+import { type ArrivalDelivery, ArrivalDeliverySchema, type StoredArrivalSubscription, StoredArrivalSubscriptionSchema } from '@tmlmobilidade/go-types-hub';
 
 import { createGoDbCollection } from '../factory/create-godb-collection.js';
 import { type GoDbCollection } from '../factory/types/godb-collection.type.js';
@@ -13,12 +12,12 @@ import { type GoDbCollection } from '../factory/types/godb-collection.type.js';
 export class HubDatabase {
 	//
 
-	public readonly arrivalDeliveries: GoDbCollection<WebhookDelivery>;
+	public readonly arrivalDeliveries: GoDbCollection<ArrivalDelivery>;
 	public readonly arrivalSubscriptions: GoDbCollection<StoredArrivalSubscription>;
 
 	public constructor(private readonly client: MongoClient) {
 		const database = client.db('hub');
-		this.arrivalDeliveries = createGoDbCollection<WebhookDelivery>({
+		this.arrivalDeliveries = createGoDbCollection<ArrivalDelivery>({
 			collectionName: 'arrival-deliveries',
 			database,
 			indexDescription: null,
@@ -44,7 +43,7 @@ export class HubDatabase {
 	}
 
 	/** Recording writes the subscription so concurrent pause or deletion causes a retry. */
-	public async recordArrivalDeliveries(subscriptionId: string, deliveries: WebhookDelivery[]) {
+	public async recordArrivalDeliveries(subscriptionId: string, deliveries: ArrivalDelivery[]) {
 		if (deliveries.some(delivery => delivery.event.subscription_id !== subscriptionId)) throw new Error('Mixed webhook subscriptions');
 		const [subscriptions, collection] = await Promise.all([
 			this.arrivalSubscriptions.getCollection(),
