@@ -32,11 +32,11 @@ export async function createSubscriptionHandler(request: FastifyRequest, reply: 
 
 	const [agency, destination, entries] = await Promise.all([
 		goDb.core.agencies.findOne({ '_id': agencyId, 'open_data.services.eta_enabled': true }),
-		goDb.hub.arrivalWebhookDestinations.findOne({ client_id: client.client_id, pattern_id: patternId }, { sort: { _id: -1, created_at: -1 } }),
+		goDb.hub.findArrivalWebhookDestination(client.client_id, patternId),
 		readAgencyCache<HubV1ApiPattern[]>([agencyId], `network:patterns:${patternId}`),
 	]);
 	if (!agency) return sendErrorApiResponse(reply, { error: 'Agency has no native ETA service', status_code: '400' });
-	if (!destination) return sendErrorApiResponse(reply, { error: 'No webhook destination registered for this pattern', status_code: '404' });
+	if (!destination) return sendErrorApiResponse(reply, { error: 'No webhook destination provisioned for this client', status_code: '404' });
 
 	const servesStop = entries.some(entry => entry.data.some(pattern =>
 		pattern._id === patternId && pattern.agency_id === agencyId && pattern.path.some(waypoint => waypoint.stop_id === stopId)));

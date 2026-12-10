@@ -50,6 +50,15 @@ export class HubDatabase {
 		});
 	}
 
+	/** Resolve the newest eligible destination owned by the client. */
+	public async findArrivalWebhookDestination(clientId: string, patternId: string): Promise<ArrivalWebhookDestination | null> {
+		return this.arrivalWebhookDestinations.findOne({
+			// Earlier registrations with a pattern remain scoped to that pattern.
+			$or: [{ pattern_id: { $exists: false } }, { pattern_id: patternId }],
+			client_id: clientId,
+		}, { sort: [['created_at', -1], ['_id', -1]] });
+	}
+
 	public async getActiveArrivalSubscriptions() {
 		const subscriptions = await this.arrivalSubscriptions.findMany({ state: 'active' });
 		return subscriptions.map(subscription => ({ ...subscription, measure: resolveArrivalMeasure(subscription.measure, subscription.lead_time_seconds) }));

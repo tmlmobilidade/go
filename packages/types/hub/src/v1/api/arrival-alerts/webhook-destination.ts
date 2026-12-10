@@ -2,8 +2,6 @@
 
 import { z } from 'zod';
 
-import { QualifiedArrivalPatternIdSchema } from './subscription.js';
-
 /* * */
 
 export const WebhookUrlSchema = z.url({ protocol: /^https$/ }).refine((value) => {
@@ -12,21 +10,14 @@ export const WebhookUrlSchema = z.url({ protocol: /^https$/ }).refine((value) =>
 }, 'Use an HTTPS URL on the default port without credentials or a fragment');
 
 /**
- * Fields accepted when registering a webhook destination.
- */
-export const CreateArrivalWebhookDestinationSchema = z.strictObject({
-	pattern_id: QualifiedArrivalPatternIdSchema,
-	url: WebhookUrlSchema,
-});
-
-/**
  * Stored webhook destination and its signing credentials.
  */
-export const ArrivalWebhookDestinationSchema = CreateArrivalWebhookDestinationSchema.partial({ pattern_id: true }).extend({
+export const ArrivalWebhookDestinationSchema = z.strictObject({
 	_id: z.uuid(),
 	client_id: z.string(),
 	created_at: z.number().int(),
 	signing_secret: z.string(),
+	url: WebhookUrlSchema,
 });
 
 export type ArrivalWebhookDestination = z.infer<typeof ArrivalWebhookDestinationSchema>;

@@ -7,22 +7,21 @@ Uma aplicação externa pode criar alertas de chegada sem criar uma conta GO par
 
 ## Autenticação
 
-Pede à equipa do Hub uma credencial de cliente, acesso às agências pretendidas e aprovação para as origens HTTPS que recebem os webhooks. Envia `Authorization: Bearer <token>` em todos os pedidos. Mantém a credencial no servidor da aplicação.
+Pede à equipa do Hub uma credencial de cliente, acesso às agências pretendidas e a configuração do destino HTTPS e do segredo de assinatura. Envia `Authorization: Bearer <token>` em todos os pedidos. Mantém a credencial no servidor da aplicação.
 
 ## Endpoints
 
 | Método | Caminho relativo a `/hub/api` | Resultado |
 | --- | --- | --- |
-| POST | `/v1/arrival-alerts/destinations` | Regista um destino e devolve HTTP 201 com o seu `_id` e `signing_secret`. |
 | POST | `/v1/arrival-alerts/subscriptions` | Cria uma subscrição ativa e devolve HTTP 201 com a regra, o seu `_id` e o fuso horário aplicado. |
 | PATCH | `/v1/arrival-alerts/subscriptions/:id` | Recebe `state` com o valor `paused` ou `active` e devolve a regra atualizada. |
 | DELETE | `/v1/arrival-alerts/subscriptions/:id` | Elimina a subscrição e devolve HTTP 204. |
 
-As respostas JSON usam o [formato comum do Hub](/reference/hub/responses). Um pedido sem credencial válida devolve HTTP 401. Um pedido fora das agências ou origens autorizadas devolve HTTP 403. Uma subscrição ou um destino de outro cliente devolve HTTP 404.
+As respostas JSON usam o [formato comum do Hub](/reference/hub/responses). Um pedido sem credencial válida devolve HTTP 401. Um pedido fora das agências ou origens autorizadas devolve HTTP 403. Uma subscrição de outro cliente devolve HTTP 404. A criação de uma subscrição também devolve HTTP 404 se o cliente ainda não tiver um webhook configurado.
 
-## Registar um destino
+## Destino dos webhooks
 
-Envia um objeto JSON com `pattern_id` e `url`. Usa uma origem HTTPS aprovada, a porta predefinida e um URL sem credenciais nem fragmento. Guarda o `signing_secret` devolvido na criação. As novas subscrições usam o destino mais recente que o cliente registou para esse percurso. Cada subscrição mantém o destino escolhido na sua criação.
+O mesmo destino pode receber alertas de vários percursos. As novas subscrições usam o destino mais recente configurado para o cliente. Cada subscrição mantém o destino atribuído na sua criação.
 
 ## Criar uma subscrição
 
@@ -55,7 +54,7 @@ O Hub envia um pedido HTTPS POST com `Content-Type: application/json`. O pedido 
 
 1. Lê o valor de `X-Go-Webhook-Timestamp`, em segundos Unix. Rejeita pedidos cujo timestamp esteja fora da tolerância do teu serviço, por exemplo, cinco minutos.
 2. Concatena o valor do cabeçalho, um ponto e os bytes originais do corpo do pedido. Usa o corpo recebido antes de o converter em JSON.
-3. Calcula HMAC-SHA256 sobre esse conteúdo. Usa como chave os bytes obtidos ao descodificar o `signing_secret` hexadecimal do destino.
+3. Calcula HMAC-SHA256 sobre esse conteúdo. Usa como chave os bytes obtidos ao descodificar o `signing_secret` hexadecimal fornecido pela equipa do Hub.
 4. Codifica o resultado em hexadecimal, acrescenta o prefixo `sha256=` e compara-o em tempo constante com `X-Go-Webhook-Signature`.
 
 ### Confirmar a entrega
