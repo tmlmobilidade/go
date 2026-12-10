@@ -123,7 +123,12 @@ export function getUptimeConfig<
 	}
 
 	const currentEnvironment = environment || getEnvironmentValue();
-	const configGroupForEnvironment = appObject[currentEnvironment as NormalizedEnvironment] || appObject.stg;
+	// Only dedicated `prd`. Local `dev` and PR previews (`pr-123`, …) stay off —
+	if (currentEnvironment !== 'prd') {
+		return '' as UptimeConfigGroup[Prop];
+	}
+
+	const configGroupForEnvironment = appObject[currentEnvironment];
 	const propertyValue = configGroupForEnvironment[property];
 
 	if (propertyValue === undefined) {
