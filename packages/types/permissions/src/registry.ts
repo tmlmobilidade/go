@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { AgenciesPermissionRegistrySchema } from './scopes/agencies/registry.js';
 import { AlertsPermissionRegistrySchema } from './scopes/alerts/registry.js';
 import { AnnotationsPermissionRegistrySchema } from './scopes/annotations/registry.js';
+import { ArrivalAlertsPermissionRegistrySchema } from './scopes/arrival-alerts/registry.js';
 import { BannersPermissionRegistrySchema } from './scopes/banners/registry.js';
 import { ChangelogsPermissionRegistrySchema } from './scopes/changelogs/registry.js';
 import { EventsPermissionRegistrySchema } from './scopes/events/registry.js';
@@ -32,6 +33,7 @@ import { ZonesPermissionRegistrySchema } from './scopes/zones/registry.js';
 export const PermissionsRegistrySchema = z.discriminatedUnion('scope', [
 	AgenciesPermissionRegistrySchema,
 	AlertsPermissionRegistrySchema,
+	ArrivalAlertsPermissionRegistrySchema,
 	AnnotationsPermissionRegistrySchema,
 	BannersPermissionRegistrySchema,
 	ChangelogsPermissionRegistrySchema,

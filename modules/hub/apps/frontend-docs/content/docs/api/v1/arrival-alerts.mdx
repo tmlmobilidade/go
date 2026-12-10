@@ -1,0 +1,82 @@
+---
+title: Alertas de chegada
+description: Gerir subscrições recorrentes para receber estimativas de chegada em tempo real por webhook.
+---
+
+Uma aplicação externa pode criar alertas de chegada sem criar uma conta GO para cada passageiro. A aplicação guarda a associação entre o passageiro e o ID da subscrição e decide como apresentar a notificação.
+
+## Autenticação e permissões
+
+Envia `Authorization: Bearer <api-key>` em todos os pedidos. A chave identifica uma conta de serviço com permissões GO no âmbito `arrival_alerts`. Cada ação (`create`, `read`, `update` e `delete`) tem os seus próprios `agency_ids`. Mantém a chave no servidor da aplicação.
+
+O Hub verifica a propriedade da subscrição e as permissões atuais da conta. Também verifica o acesso de leitura à agência antes de gerar ou entregar eventos. A desativação da conta ou remoção dessa permissão impede novas entregas.
+
+## Endpoints
+
+| Método | Caminho relativo a `/hub/api` | Resultado |
+| --- | --- | --- |
+| GET | `/v1/arrival-alerts/subscriptions` | Lista as subscrições da conta de serviço para as agências que pode ler. |
+| GET | `/v1/arrival-alerts/subscriptions/:id` | Devolve os campos públicos da subscrição. |
+| POST | `/v1/arrival-alerts/subscriptions` | Cria uma subscrição ativa e devolve HTTP 201 com a regra e o segredo de assinatura. |
+| PATCH | `/v1/arrival-alerts/subscriptions/:id` | Recebe `state` com `paused` ou `active` e devolve os campos públicos atualizados. |
+| DELETE | `/v1/arrival-alerts/subscriptions/:id` | Elimina a subscrição e devolve HTTP 204. |
+
+As respostas JSON usam o [formato comum do Hub](/reference/hub/responses). Uma chave inválida devolve HTTP 401. A falta de permissão para a ação ou agência na criação devolve HTTP 403. Uma subscrição inexistente, de outra conta ou fora das agências autorizadas para a ação devolve HTTP 404. Uma lista sem subscrições visíveis devolve `data: []`.
+
+## Criar uma subscrição
+
+| Campo | Valor |
+| --- | --- |
+| `pattern_id` | ID qualificado do percurso de uma agência com estimativas nativas, por exemplo `[IA2N9]B_0_1`. Usa a [rede do Hub](/reference/hub/v1/network). |
+| `stop_id` | ID de uma paragem servida pelo percurso. |
+| `webhook_url` | URL HTTPS público do endpoint que recebe os eventos, sem credenciais nem fragmento. |
+| `weekdays` | Um a sete dias distintos, de 1 para segunda-feira a 7 para domingo. |
+| `arrival_window` | Objeto com `start` e `end` no formato `HH:mm`. O início é incluído e o fim é excluído. Ambos pertencem ao mesmo dia local. |
+| `measure` | Objeto com `type` e `value`. Usa `lead_time_seconds` para uma antecedência de 1 a 3600 segundos ou `distance_meters` para uma distância inteira positiva. |
+
+O Hub aplica o dia da semana e a janela à **hora prevista de chegada**, no fuso horário da agência. Uma chegada às 09:03 pode gerar um alerta às 08:58 para uma janela das 09:00 às 10:00 e uma antecedência de 300 segundos. Para `distance_meters`, o Hub estima a distância restante ao longo do percurso, com nós espaçados a 25 metros. Ambos os tipos de regra exigem uma previsão de chegada em tempo real.
+
+A resposta de criação contém `_id`, `created_at`, `service_account_id`, `state`, `timezone`, os campos enviados e `signing_secret`. Guarda o segredo no servidor da aplicação. O segredo começa por `whsec_` e só é devolvido nesta resposta. Cada subscrição recebe o seu próprio segredo, mesmo quando várias usam o mesmo URL.
+
+A regra repete-se até ser pausada ou eliminada. Para alterar a regra ou o URL, cria uma nova subscrição e elimina a anterior.
+
+## Receber um webhook
+
+O Hub envia um pedido HTTPS POST com `Content-Type: application/json`. O corpo usa um envelope comum.
+
+| Campo | Valor |
+| --- | --- |
+| `id` | ID estável do evento, partilhado por todas as tentativas de entrega. |
+| `type` | `arrival.predicted` |
+| `created_at` | Hora de criação do evento em milissegundos Unix. |
+| `subscription_id` | ID da subscrição associada ao passageiro na aplicação externa. |
+| `data` | Dados da chegada, definidos na tabela seguinte. |
+
+| Campo em `data` | Valor |
+| --- | --- |
+| `agency_id` | ID da agência. |
+| `ride_id` | ID da viagem datada no GO. |
+| `pattern_id` | ID qualificado do percurso. |
+| `stop_id` e `stop_sequence` | ID e sequência da visita à paragem. |
+| `predicted_arrival` | Hora prevista de chegada em milissegundos Unix, fixada quando o evento é criado. |
+| `gps_observed_at` | Hora da observação GPS em milissegundos Unix. |
+| `prediction_refreshed_at` | Hora de atualização da previsão em milissegundos Unix. |
+
+### Verificar a assinatura
+
+As entregas seguem o esquema simétrico v1 de Standard Webhooks.
+
+1. Lê `webhook-id`, `webhook-timestamp` e `webhook-signature`. O timestamp é o instante da tentativa em segundos Unix.
+2. Concatena o ID, um ponto, o timestamp, outro ponto e o corpo original do pedido.
+3. Remove o prefixo `whsec_` do segredo e descodifica a parte restante em Base64. Calcula HMAC-SHA256 com essa chave e codifica o resultado em Base64.
+4. Compara o resultado em tempo constante com uma assinatura `v1,<valor>` do cabeçalho. Rejeita timestamps fora da tolerância de cinco minutos e confirma que `webhook-id` corresponde a `id` no corpo.
+
+O pacote `@tmlmobilidade/go-providers-webhooks` exporta `verifyWebhook`. Também podes usar uma biblioteca compatível com [Standard Webhooks](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md).
+
+### Confirmar a entrega
+
+Regista o `id` de forma durável quando aceitas um evento. Devolve HTTP 2xx após o registo e sempre que voltares a receber o mesmo ID. Uma perda de ligação depois do registo pode levar o Hub a repetir o pedido.
+
+Erros de ligação e respostas HTTP 408, 429 e 5xx permitem uma nova tentativa, com intervalos de 1, 2, 4, 8 e 16 segundos, limitados a 30 segundos a partir daí. Cada tentativa tem um limite de cinco segundos, encurtado quando a chegada se aproxima. O Hub deixa de tentar na hora prevista de chegada registada no evento. Outras respostas HTTP terminam a entrega e o Hub não segue redirecionamentos.
+
+O Hub cria até um evento por subscrição e por viagem datada. Uma pausa ou eliminação impede novas correspondências. Os eventos já registados mantêm o URL, o segredo e o prazo de entrega, sujeitos às permissões atuais da conta de serviço.

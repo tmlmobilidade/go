@@ -28,48 +28,70 @@ CREATE TABLE IF NOT EXISTS eta.pred_trip_stop_etas
 ENGINE = ReplacingMergeTree(refreshed_at)
 ORDER BY (trip_id, vehicle_id, stop_sequence);
 
+ALTER TABLE eta.pred_trip_stop_etas
+    ADD COLUMN IF NOT EXISTS ride_id String,
+    ADD COLUMN IF NOT EXISTS pattern_id String,
+    MODIFY ORDER BY (trip_id, vehicle_id, stop_sequence, ride_id);
+
 CREATE OR REPLACE MATERIALIZED VIEW eta.mv_pred_trip_stop_etas
 REFRESH EVERY 30 SECOND
 TO eta.pred_trip_stop_etas
 AS
 WITH
-    -- Newest GPS fix per (trip, vehicle): anchors the clock and the shape.
-    latest_fix AS (
+    -- Find the latest GPS fix per ride and vehicle, including its raw trip key.
+    latest_fix_by_vehicle AS (
         SELECT
+            ride_id,
+            agency_id,
             trip_id,
             vehicle_id,
             argMax(hashed_shape_id, created_at) AS hashed_shape_id,
-            max(created_at)                     AS position_created_at
+            max(created_at) AS position_created_at
         FROM eta.curr_vehicle_events
-        WHERE created_at >= toUnixTimestamp64Milli(now64(3)) - 30 * 60 * 1000
-        GROUP BY trip_id, vehicle_id
+        WHERE ride_id != ''
+          AND created_at >= toUnixTimestamp64Milli(now64(3)) - 30 * 60 * 1000
+        GROUP BY ride_id, agency_id, trip_id, vehicle_id
     ),
-    -- Current node = furthest-forward node observed in the last 2 minutes before
-    -- the newest fix. Using the max progress (instead of a single argMax sample)
-    -- stops a noisy/backward-snapped latest GPS point from dragging the position
-    -- behind the vehicle's true realtime location.
+    latest_fix AS (
+        SELECT
+            f.ride_id AS ride_id,
+            f.vehicle_id AS vehicle_id,
+            f.hashed_shape_id AS hashed_shape_id,
+            f.position_created_at AS position_created_at
+        FROM latest_fix_by_vehicle AS f
+        INNER JOIN eta.live_ride_windows AS r
+            ON f.agency_id = r.agency_id AND f.trip_id = r.trip_id
+        WHERE f.position_created_at BETWEEN r.window_start AND r.window_end
+        GROUP BY f.ride_id, f.vehicle_id, f.hashed_shape_id, f.position_created_at
+        -- The loader can add a competing ride after the GPS fix was snapped.
+        HAVING uniqExact(r.ride_id) = 1 AND any(r.ride_id) = f.ride_id
+        ORDER BY position_created_at DESC, vehicle_id
+        LIMIT 1 BY ride_id
+    ),
+    -- Keep forward progress for this dated ride and shape across refreshes.
+    -- Restrict it to observations through the latest GPS fix.
     latest_pos AS (
         SELECT
-            lf.trip_id             AS trip_id,
+            lf.ride_id             AS ride_id,
             lf.vehicle_id          AS vehicle_id,
             lf.hashed_shape_id     AS hashed_shape_id,
             max(e.node_index)      AS current_node_index,
             lf.position_created_at AS position_created_at
         FROM latest_fix AS lf
         INNER JOIN eta.curr_vehicle_events AS e
-            ON e.trip_id = lf.trip_id
+            ON e.ride_id = lf.ride_id
            AND e.vehicle_id = lf.vehicle_id
-        WHERE e.created_at BETWEEN lf.position_created_at - 2 * 60 * 1000
-                               AND lf.position_created_at
+           AND e.hashed_shape_id = lf.hashed_shape_id
+        WHERE e.created_at <= lf.position_created_at
         GROUP BY
-            lf.trip_id,
+            lf.ride_id,
             lf.vehicle_id,
             lf.hashed_shape_id,
             lf.position_created_at
     ),
     pos_with_trip AS (
         SELECT
-            lp.trip_id                  AS trip_id,
+            lp.ride_id                  AS ride_id,
             lp.vehicle_id               AS vehicle_id,
             lp.hashed_shape_id          AS hashed_shape_id,
             d.agency_id                 AS agency_id,
@@ -82,7 +104,7 @@ WITH
             -- Local time: period_of_day / weekday must match the aggregation's Europe/Lisbon buckets.
             fromUnixTimestamp64Milli(lp.position_created_at, 'Europe/Lisbon') AS pos_dt
         FROM latest_pos AS lp
-        INNER JOIN eta.curr_rides AS d ON lp.trip_id = d.trip_id
+        INNER JOIN eta.curr_rides AS d FINAL ON lp.ride_id = d._id AND lp.hashed_shape_id = d.hashed_shape_id
         LEFT JOIN eta.hist_shape_nodes AS cn
             ON cn.hashed_shape_id = lp.hashed_shape_id
            AND cn.node_index = lp.current_node_index
@@ -124,7 +146,7 @@ WITH
     ),
     recent_events AS (
         SELECT
-            pf.trip_id             AS trip_id,
+            pf.ride_id             AS ride_id,
             pf.vehicle_id          AS vehicle_id,
             pf.hashed_shape_id     AS hashed_shape_id,
             pf.period_of_day       AS period_of_day,
@@ -135,14 +157,14 @@ WITH
             e.created_at           AS created_at
         FROM pos_full AS pf
         INNER JOIN eta.curr_vehicle_events AS e
-            ON e.trip_id = pf.trip_id
+            ON e.ride_id = pf.ride_id
            AND e.vehicle_id = pf.vehicle_id
         WHERE e.created_at BETWEEN pf.position_created_at - 10 * 60 * 1000
                                AND pf.position_created_at
     ),
     event_steps AS (
         SELECT
-            trip_id,
+            ride_id,
             vehicle_id,
             hashed_shape_id,
             period_of_day,
@@ -152,18 +174,18 @@ WITH
             node_index,
             created_at,
             lagInFrame(toNullable(node_index)) OVER (
-                PARTITION BY trip_id, vehicle_id
+                PARTITION BY ride_id, vehicle_id
                 ORDER BY created_at
             ) AS prev_node_index,
             lagInFrame(toNullable(created_at)) OVER (
-                PARTITION BY trip_id, vehicle_id
+                PARTITION BY ride_id, vehicle_id
                 ORDER BY created_at
             ) AS prev_created_at
         FROM recent_events
     ),
     live_observed AS (
         SELECT
-            trip_id,
+            ride_id,
             vehicle_id,
             hashed_shape_id,
             period_of_day,
@@ -199,7 +221,7 @@ WITH
             ) AS end_node_index
         FROM event_steps
         GROUP BY
-            trip_id,
+            ride_id,
             vehicle_id,
             hashed_shape_id,
             period_of_day,
@@ -209,7 +231,7 @@ WITH
     ),
     live_baseline AS (
         SELECT
-            lo.trip_id             AS trip_id,
+            lo.ride_id             AS ride_id,
             lo.vehicle_id          AS vehicle_id,
             lo.position_created_at AS position_created_at,
             lo.move_samples        AS move_samples,
@@ -224,7 +246,7 @@ WITH
            AND p.node_index >  lo.start_node_index
            AND p.node_index <= lo.end_node_index
         GROUP BY
-            lo.trip_id,
+            lo.ride_id,
             lo.vehicle_id,
             lo.position_created_at,
             lo.move_samples,
@@ -232,7 +254,7 @@ WITH
     ),
     live_factor AS (
         SELECT
-            trip_id,
+            ride_id,
             vehicle_id,
             if(
                 move_samples > 0
@@ -261,7 +283,7 @@ WITH
     ),
     upcoming AS (
         SELECT
-            pf.trip_id                  AS trip_id,
+            pf.ride_id                  AS ride_id,
             pf.vehicle_id               AS vehicle_id,
             pf.agency_id                AS agency_id,
             pf.plan_id                  AS plan_id,
@@ -293,7 +315,7 @@ WITH
     -- vehicle instead of once per upcoming stop.
     live_trips AS (
         SELECT DISTINCT
-            trip_id,
+            ride_id,
             vehicle_id,
             hashed_shape_id,
             current_node_index,
@@ -308,7 +330,7 @@ WITH
     -- remaining slice of each shape rather than the whole shape per stop.
     trip_nodes AS (
         SELECT
-            lt.trip_id        AS trip_id,
+            lt.ride_id        AS ride_id,
             lt.vehicle_id     AS vehicle_id,
             p.node_index      AS node_index,
             p.predicted_travel_time_seconds
@@ -321,7 +343,7 @@ WITH
            AND p.day_type        = lt.day_type
            AND p.node_index      > lt.current_node_index
         LEFT JOIN live_factor AS lf
-            ON lf.trip_id    = lt.trip_id
+            ON lf.ride_id    = lt.ride_id
            AND lf.vehicle_id = lt.vehicle_id
     ),
     -- Running cumulative travel time from current_node up to (and including)
@@ -330,16 +352,16 @@ WITH
     -- O(stops x nodes) join into an O(nodes) window scan.
     trip_node_cum AS (
         SELECT
-            trip_id,
+            ride_id,
             vehicle_id,
             node_index,
             sum(coalesce(node_seconds, toFloat64(0))) OVER (
-                PARTITION BY trip_id, vehicle_id
+                PARTITION BY ride_id, vehicle_id
                 ORDER BY node_index
                 ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
             ) AS cum_seconds,
             countIf(node_seconds IS NOT NULL) OVER (
-                PARTITION BY trip_id, vehicle_id
+                PARTITION BY ride_id, vehicle_id
                 ORDER BY node_index
                 ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
             ) AS cum_known_nodes
@@ -353,7 +375,7 @@ WITH
     -- through to 0.
     eta_calc AS (
         SELECT
-            u.trip_id             AS trip_id,
+            u.ride_id             AS ride_id,
             u.vehicle_id          AS vehicle_id,
             u.agency_id           AS agency_id,
             u.plan_id             AS plan_id,
@@ -372,13 +394,13 @@ WITH
             if(c.cum_known_nodes > 0, c.cum_seconds, toFloat64(0)) AS eta_seconds_raw
         FROM upcoming AS u
         ASOF LEFT JOIN trip_node_cum AS c
-            ON c.trip_id     = u.trip_id
+            ON c.ride_id     = u.ride_id
            AND c.vehicle_id  = u.vehicle_id
            AND c.node_index <= u.stop_node_index
     ),
     eta_clean AS (
         SELECT
-            trip_id,
+            ride_id,
             vehicle_id,
             agency_id,
             plan_id,
@@ -426,7 +448,7 @@ WITH
     ),
     eta_resolved AS (
         SELECT
-            ec.trip_id,
+            ec.ride_id,
             ec.agency_id,
             ec.plan_id,
             ec.vehicle_id,
@@ -450,12 +472,12 @@ WITH
            AND gs.source_stop_id = ec.stop_id
     )
 SELECT
-    trip_id,
-    agency_id,
-    plan_id,
+    r.trip_id AS trip_id,
+    e.agency_id AS agency_id,
+    e.plan_id AS plan_id,
     vehicle_id,
-    hashed_trip_id,
-    hashed_shape_id,
+    e.hashed_trip_id AS hashed_trip_id,
+    e.hashed_shape_id AS hashed_shape_id,
     current_node_index,
     current_node_latitude,
     current_node_longitude,
@@ -472,5 +494,9 @@ SELECT
         NULL,
         position_created_at + toInt64(assumeNotNull(eta_seconds)) * 1000
     ) AS eta_at,
-    toUnixTimestamp64Milli(now64(3)) AS refreshed_at
-FROM eta_resolved;
+    toUnixTimestamp64Milli(now64(3)) AS refreshed_at,
+    e.ride_id AS ride_id,
+    concat('[', e.agency_id, ']', r.shape_id) AS pattern_id
+FROM eta_resolved AS e
+INNER JOIN eta.curr_rides AS r FINAL ON e.ride_id = r._id
+WHERE r.shape_id != '';

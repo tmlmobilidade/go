@@ -1,5 +1,6 @@
 /* * */
 
+import { ETA_SHAPE_NODE_CHUNK_METERS } from '@tmlmobilidade/go-hub-pckg-utils';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 
@@ -67,7 +68,7 @@ export async function getAppConfig(): Promise<AppConfig> {
 			geohashPrefixLength: 6,
 			historicalRidesEndTime: now.minus({ hours: Dates.standardWindowHours }).unix_milliseconds,
 			historicalRidesStartTime: now.minus({ days: 30, hours: Dates.standardWindowHours }).unix_milliseconds,
-			shapeNodeChunkLength: 25,
+			shapeNodeChunkLength: ETA_SHAPE_NODE_CHUNK_METERS,
 		},
 		stages: {
 			_1_bootstrap: !IS_PRODUCTION,

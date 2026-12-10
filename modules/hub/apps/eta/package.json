@@ -19,6 +19,7 @@
 		"lint:fix": "eslint ./src --fix"
 	},
 	"dependencies": {
+		"@tmlmobilidade/go-hub-pckg-utils": "*",
 		"@tmlmobilidade/go-clients-clickhouse": "*",
 		"@tmlmobilidade/go-interfaces-godb": "*",
 		"@tmlmobilidade/go-interfaces-labdb": "*",

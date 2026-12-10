@@ -5,6 +5,7 @@ import { asyncSingletonProxy } from '@tmlmobilidade/go-utils-exec';
 
 import { CoreDatabase } from './databases/core.js';
 import { DatesDatabase } from './databases/dates.js';
+import { HubDatabase } from './databases/hub.js';
 import { InfrastructureDatabase } from './databases/infrastructure.js';
 import { OfferDatabase } from './databases/offer.js';
 import { OperationDatabase } from './databases/operation.js';
@@ -19,6 +20,7 @@ class GoDBClass {
 
 	public readonly core: CoreDatabase;
 	public readonly dates: DatesDatabase;
+	public readonly hub: HubDatabase;
 	public readonly infrastructure: InfrastructureDatabase;
 	public readonly offer: OfferDatabase;
 	public readonly operation: OperationDatabase;
@@ -27,6 +29,7 @@ class GoDBClass {
 	private constructor(private readonly mongoClient: MongoClient) {
 		this.core = new CoreDatabase(mongoClient);
 		this.dates = new DatesDatabase(mongoClient);
+		this.hub = new HubDatabase(mongoClient);
 		this.infrastructure = new InfrastructureDatabase(mongoClient);
 		this.offer = new OfferDatabase(mongoClient);
 		this.operation = new OperationDatabase(mongoClient);

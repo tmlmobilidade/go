@@ -9,8 +9,10 @@
 
 export const SQL_FILES = {
 	hub: [
+		'arrival-alerts/select-live-predictions.sql',
 		'eta/bootstrap/create-tables.sql',
 		'eta/bootstrap/migrate-2026-09-eta-loader-p0.sql',
+		'eta/bootstrap/migrate-2026-12-dated-arrivals.sql',
 		'eta/bootstrap/mv-predict-node-etas.sql',
 		'eta/bootstrap/mv-predict-trip-stop-etas.sql',
 		'eta/bootstrap/mv-sync-curr-vehicle-events.sql',

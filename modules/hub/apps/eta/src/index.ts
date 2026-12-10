@@ -117,7 +117,7 @@ async function main() {
 
 	if (stages._7_loadCurrentWaypoints) {
 		Logger.title('7. Loading and snapping current waypoints');
-		await loadCurrentWaypoints();
+		await loadCurrentWaypoints(processing.shapeNodeChunkLength);
 	}
 
 	//
