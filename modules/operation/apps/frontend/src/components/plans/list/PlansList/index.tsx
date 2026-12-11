@@ -4,7 +4,7 @@ import { PlansListFiltersBar } from '@/components/plans/list/filters/PlansListFi
 import { PlansListHeader } from '@/components/plans/list/PlansListHeader';
 import { PlansListCellFeedDates } from '@/components/plans/list/table/PlansListCellFeedDates';
 import { usePlansAgenciesData } from '@/components/plans/shared/use-plans-agencies-data';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PlansListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { AgencyTag, DataTable, type DataTableColumn, ErrorDisplay, IdTag, Pane, ProcessingStatusDisplay } from '@tmlmobilidade/ui';
@@ -130,7 +130,7 @@ export function PlansList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: PlansListItem) => {
-		router.push(keepUrlParams(PAGE_ROUTES.operation.PLANS_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.operation.PLANS_DETAIL(item._id)));
 	};
 
 	//

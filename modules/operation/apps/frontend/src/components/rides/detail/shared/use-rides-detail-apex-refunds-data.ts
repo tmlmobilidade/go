@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type SimplifiedApexOnBoardRefund } from '@tmlmobilidade/go-types-apex';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -32,7 +32,7 @@ export function useRidesDetailApexRefundsData(): UseRidesDetailApexRefundsDataRe
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<SimplifiedApexOnBoardRefund[]>>(rideId && API_ROUTES.operation.RIDES_DETAIL_APEX_REFUNDS(rideId), {
+	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<SimplifiedApexOnBoardRefund[]>>(rideId && API_REGISTRY.operation.RIDES_DETAIL_APEX_REFUNDS(rideId), {
 		fetcher: async (url: string) => await fetchApiData<SimplifiedApexOnBoardRefund[]>({ url }),
 		refreshInterval: 30_000, // 30 seconds
 	});

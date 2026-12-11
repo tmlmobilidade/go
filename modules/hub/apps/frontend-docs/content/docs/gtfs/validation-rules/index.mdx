@@ -1,0 +1,37 @@
+---
+title: "Regras de validação do GTFS"
+description: "O que o validador verifica nos dados da rede e como ler o relatório."
+---
+
+O validador GTFS do GO ajuda a identificar problemas nos dados de paragens, linhas, percursos e horários. Por exemplo, pode assinalar uma viagem associada a uma linha inexistente ou uma paragem demasiado afastada do traçado do percurso que a serve.
+
+## Como funciona
+
+O validador lê os ficheiros do GTFS e aplica as regras selecionadas para a validação. Uma regra só é executada se todas as regras declaradas em `depends_on` passarem. Um problema pode bloquear as regras dependentes mesmo quando aparece como aviso ou informação. As verificações independentes podem decorrer em paralelo.
+
+O relatório identifica a regra que detetou cada problema e, quando aplicável, indica as linhas a consultar. A página de cada regra explica o que foi verificado e como corrigir o problema.
+
+## Severidades
+
+A severidade indica a importância atribuída a um problema e como este aparece no relatório.
+
+| Tipo | Como aparece ou funciona |
+|---|---|
+| <SeverityTag severity="info" /> | Apresenta o problema como informação. |
+| <SeverityTag severity="warning" /> | Apresenta o problema como aviso. |
+| <SeverityTag severity="error" /> | Apresenta o problema como erro. |
+| `forbidden` | Apresenta o problema como erro. Nas regras que tratam esta severidade explicitamente, proíbe o ficheiro ou os valores preenchidos conforme indicado na página. |
+| `ignore` | Omite a verificação. As regras de presença de ficheiros continuam a verificar se o ficheiro existe e, se faltar, bloqueiam as dependentes sem registar um problema. |
+
+## Modificadores
+
+Algumas regras aceitam modificadores para definir os valores que devem ser considerados válidos ou limites a aplicar.
+
+| Tipo em `modifiers.type` | Parâmetro | Exemplo |
+|---|---|---|
+| `options` | `values`, uma lista de textos. | Códigos de tipos de transporte permitidos. |
+| `compare` | `values`, uma lista de pares de textos `key` e `value`. | Identificador e nome de operador. |
+| `integer` | `value`, um inteiro maior ou igual a zero. | Número máximo de registos. |
+| `string` | `value`, um texto. | Nome esperado do operador. |
+
+Cada página de regra indica se aceita modificadores e explica como os aplica.

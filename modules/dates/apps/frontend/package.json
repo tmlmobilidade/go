@@ -16,7 +16,7 @@
 		"test": "node --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {
-		"@tabler/icons-react": "3.49.0",
+		"@tabler/icons-react": "3.55.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-dates-pckg-types": "*",
 		"@tmlmobilidade/go-types-core": "*",
@@ -26,6 +26,7 @@
 		"@tmlmobilidade/go-types-offer": "*",
 		"@tmlmobilidade/go-types-permissions": "*",
 		"@tmlmobilidade/go-types-shared": "*",
+		"@tmlmobilidade/go-ui-utils": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-offer": "*",
 		"@tmlmobilidade/go-utils-validation": "*",
@@ -33,16 +34,16 @@
 		"@tmlmobilidade/ui": "*",
 		"@tmlmobilidade/utils": "*",
 		"dayjs": "1.11.23",
-		"next": "16.4.6",
+		"next": "16.5.0",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
-		"react-i18next": "17.1.8",
+		"react-i18next": "18.0.3",
 		"swr": "2.5.1"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
-		"@types/node": "26.6.5",
-		"@types/react": "19.3.0",
+		"@types/node": "26.6.11",
+		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
 		"tsx": "4.23.15",
 		"typescript": "6.0.3"

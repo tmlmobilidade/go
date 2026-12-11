@@ -13,14 +13,14 @@
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
 	"scripts": {
-		"build": "tsc -p tsconfig.build.json && resolve-tspaths -p tsconfig.build.json",
+		"build": "tsc && resolve-tspaths",
 		"dev": "tsx watch src/index.ts",
 		"lint": "eslint ./src ./tests && tsc --noEmit",
 		"lint:fix": "eslint --fix ./src ./tests",
 		"test": "node --experimental-test-module-mocks --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {
-		"@fastify/multipart": "10.1.6",
+		"@fastify/multipart": "10.1.9",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/geo": "*",
 		"@tmlmobilidade/go-clients-fastify": "*",
@@ -38,12 +38,11 @@
 		"@tmlmobilidade/strings": "*",
 		"@tmlmobilidade/utils": "*",
 		"adm-zip": "0.6.1",
-		"papaparse": "5.7.0",
-		"zod": "4.6.7"
+		"papaparse": "5.7.1"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
-		"@types/node": "26.6.5",
+		"@types/node": "26.6.11",
 		"@types/papaparse": "5.5.2",
 		"resolve-tspaths": "0.8.23",
 		"tsx": "4.23.15",

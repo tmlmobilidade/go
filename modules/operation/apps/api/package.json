@@ -16,13 +16,15 @@
 		"build": "tsc && resolve-tspaths",
 		"dev": "tsx watch src/index.ts",
 		"lint": "eslint ./src && tsc --noEmit",
-		"lint:fix": "eslint --fix ."
+		"lint:fix": "eslint --fix .",
+		"test": "node --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {
-		"@fastify/multipart": "10.1.6",
-		"@fastify/websocket": "11.3.4",
+		"@fastify/multipart": "10.1.9",
+		"@fastify/websocket": "11.3.8",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-clients-fastify": "*",
+		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-interfaces-godb": "*",
 		"@tmlmobilidade/go-interfaces-labdb": "*",
 		"@tmlmobilidade/go-operation-pckg-compose-alert": "*",
@@ -45,7 +47,7 @@
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
-		"@types/node": "26.6.5",
+		"@types/node": "26.6.11",
 		"resolve-tspaths": "0.8.23",
 		"tsx": "4.23.15",
 		"typescript": "6.0.3"

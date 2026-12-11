@@ -1,0 +1,34 @@
+---
+title: "shapes_shape_pt_sequence_strictly_increasing"
+description: "Verifica se os valores numéricos de `shape_pt_sequence` são distintos em cada traçado."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `shapes_shape_pt_sequence_strictly_increasing` |
+| Ficheiro(s) | `shapes.txt` |
+| Campo(s) | `shape_id`, `shape_pt_sequence` |
+| Tipo de dado | Identificador e inteiro não negativo |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `shapes.txt`](/reference/gtfs/schedule/shapes).
+
+## Como funciona
+
+A regra agrupa os registos por `shape_id` e reporta todas as linhas de cada valor repetido de `shape_pt_sequence`. Compara os valores como inteiros, aceitando saltos na numeração e qualquer ordem física das linhas no CSV. Ignora linhas sem `shape_id` ou sem sequência inteira não negativa.
+
+## Exemplos
+
+| Valores comparados | Resultado |
+| --- | --- |
+| `5`, `1`, `3` | Passa. |
+| `1`, `01` | Reporta ambas as linhas. |
+| A mesma sequência em grupos diferentes | Passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Sequência repetida | Atribua valores numéricos distintos de `shape_pt_sequence` no mesmo `shape_id`, seguindo a ordem real do traçado. |

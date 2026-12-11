@@ -1,7 +1,7 @@
 'use client';
 
 import { IconChevronRight } from '@tabler/icons-react';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type RouteSimplified } from '@tmlmobilidade/go-types-offer';
 import { keepUrlParams, Text } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -22,7 +22,7 @@ export default function LineDetailRoute({ lineId, routeData }: { lineId: string,
 	// C. Handle actions
 
 	const handleClick = () => {
-		router.push(keepUrlParams(PAGE_ROUTES.offer.ROUTE_DETAIL(lineId, routeData._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.offer.ROUTE_DETAIL(lineId, routeData._id)));
 	};
 
 	//

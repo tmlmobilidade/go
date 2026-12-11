@@ -6,7 +6,7 @@ import { useLinesListContext } from '@/components/lines/list/LinesList.context';
 import { LinesListCellAgency } from '@/components/lines/list/LinesListCellAgency';
 import { LinesListFiltersBar } from '@/components/lines/list/LinesListFiltersBar';
 import { LinesListHeader } from '@/components/lines/list/LinesListHeader';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Line } from '@tmlmobilidade/go-types-offer';
 import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
@@ -58,7 +58,7 @@ export function LinesList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: Line) => {
-		router.push(keepUrlParams(PAGE_ROUTES.offer.LINES_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.offer.LINES_DETAIL(item._id)));
 	};
 
 	//

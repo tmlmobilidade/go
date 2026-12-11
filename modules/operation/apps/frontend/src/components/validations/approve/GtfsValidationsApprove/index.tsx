@@ -1,6 +1,6 @@
 /* * */
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Plan } from '@tmlmobilidade/go-types-operation';
 import { AgencyTag, Button, Divider, fetchApiData, Grid, Label, ProcessingStatusDisplay, Section, Tooltip, useHandleAction, ValidityStatusDisplay } from '@tmlmobilidade/ui';
 
@@ -28,11 +28,11 @@ export function GtfsValidationsApprove() {
 	// B. Handle actions
 
 	const { action: handleApproveGtfsValidation, isLoading: isLoadingGtfsValidationApprove } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Plan>({ method: 'GET', url: API_ROUTES.operation.GTFS_VALIDATIONS_DETAIL_APPROVE(gtfsValidationData._id) }),
+		fetchFn: async () => await fetchApiData<Plan>({ method: 'GET', url: API_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL_APPROVE(gtfsValidationData._id) }),
 		onSuccess: ({ data }) => {
 			if (!data?._id) return;
 			closeGtfsValidationsApproveModal();
-			window.location.href = PAGE_ROUTES.operation.PLANS_DETAIL(data._id);
+			window.location.href = PAGE_REGISTRY.operation.PLANS_DETAIL(data._id);
 		},
 	});
 

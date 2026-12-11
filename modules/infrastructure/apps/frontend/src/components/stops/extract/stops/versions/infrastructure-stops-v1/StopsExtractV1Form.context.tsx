@@ -6,7 +6,7 @@ import { useStopsListFilterLifecycleStatus } from '@/components/stops/list/filte
 import { useStopsListFilterLocationPrimary } from '@/components/stops/list/filters/StopsListFilterLocationPrimary/use-stops-list-filter-location-primary';
 import { useStopsListFilterLocationSecondary } from '@/components/stops/list/filters/StopsListFilterLocationSecondary/use-stops-list-filter-location-secondary';
 import { useStopsListFilterLocationTertiary } from '@/components/stops/list/filters/StopsListFilterLocationTertiary/use-stops-list-filter-location-tertiary';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Extraction, type InfrastructureStopsV1ExtractionCreate, type InfrastructureStopsV1ExtractionProperties, InfrastructureStopsV1ExtractionPropertiesSchema, InfrastructureStopsV1ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions';
 import { hasPermission } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, openExtractionsListModal, type StandardFormContextValue, useExtractionsListData, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
@@ -72,7 +72,7 @@ export function StopsExtractV1FormContextProvider({ children }: PropsWithChildre
 				version: InfrastructureStopsV1ExtractionVersionValue,
 			},
 			method: 'POST',
-			url: API_ROUTES.core.EXTRACTIONS_CREATE,
+			url: API_REGISTRY.core.EXTRACTIONS_CREATE,
 		}),
 		onSuccess: (response) => {
 			mutate(response);

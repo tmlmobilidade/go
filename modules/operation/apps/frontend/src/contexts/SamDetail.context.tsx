@@ -1,7 +1,7 @@
 'use client';
 
 import { getSamSystemStatus } from '@/lib/sam-status';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Sam } from '@tmlmobilidade/go-types-operation';
 import { type SystemStatus, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { DateTime } from 'luxon';
@@ -59,7 +59,7 @@ export function SamsDetailContextProvider({ children, samId }: PropsWithChildren
 	//
 	// A. Setup variables
 
-	const { data: samData, error: samError, isLoading: samLoading } = useSWR<Sam, Error>(samId && API_ROUTES.operation.SAMS_DETAIL(samId), { refreshInterval: 5000 });
+	const { data: samData, error: samError, isLoading: samLoading } = useSWR<Sam, Error>(samId && API_REGISTRY.operation.SAMS_DETAIL(samId), { refreshInterval: 5000 });
 	const [selectedDayKey, setSelectedDayKey] = useState<null | string>(null);
 	const [analysisFilterStartTime, setAnalysisFilterStartTime] = useState<null | UnixMilliseconds>(null);
 	const [analysisFilterEndTime, setAnalysisFilterEndTime] = useState<null | UnixMilliseconds>(null);

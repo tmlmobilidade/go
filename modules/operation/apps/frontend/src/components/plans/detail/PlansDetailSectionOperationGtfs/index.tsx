@@ -1,7 +1,7 @@
 'use client';
 
 import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Collapsible, FileItem, Grid, Label, NoDataLabel, Section } from '@tmlmobilidade/ui';
 
 /* * */
@@ -18,11 +18,11 @@ export function PlansDetailSectionOperationGtfs() {
 	// B. Handle actions
 
 	const handleDownloadOperationGtfs = async () => {
-		window.open(API_ROUTES.operation.PLANS_DETAIL_OPERATION_GTFS_DOWNLOAD(planDetailContext.data.id), '_blank');
+		window.open(API_REGISTRY.operation.PLANS_DETAIL_OPERATION_GTFS_DOWNLOAD(planDetailContext.data.id), '_blank');
 	};
 
 	const handleDownloadOperationGtfsNormalized = async () => {
-		window.open(API_ROUTES.operation.PLANS_DETAIL_OPERATION_GTFS_NORMALIZED_DOWNLOAD(planDetailContext.data.id), '_blank');
+		window.open(API_REGISTRY.operation.PLANS_DETAIL_OPERATION_GTFS_NORMALIZED_DOWNLOAD(planDetailContext.data.id), '_blank');
 	};
 
 	//

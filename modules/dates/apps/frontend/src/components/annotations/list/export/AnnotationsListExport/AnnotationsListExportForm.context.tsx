@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { AnnotationCategorySchema } from '@tmlmobilidade/go-types-dates';
 import { type DatesAnnotationsV1ExtractionCreate, type DatesAnnotationsV1ExtractionProperties, DatesAnnotationsV1ExtractionPropertiesSchema, DatesAnnotationsV1ExtractionVersionValue, DatesAnnotationsV1WithoutCategoryValue, type Extraction } from '@tmlmobilidade/go-types-extractions';
 import { fetchApiData, openExtractionsListModal, type StandardFormContextValue, useExtractionsListData, useHandleAction, useMeUser, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
@@ -60,7 +60,7 @@ export function AnnotationsListExportFormContextProvider({ children }: PropsWith
 		fetchFn: async (properties: DatesAnnotationsV1ExtractionProperties) => await fetchApiData<Extraction[], DatesAnnotationsV1ExtractionCreate>({
 			body: { properties, send_email_notification: false, version: DatesAnnotationsV1ExtractionVersionValue },
 			method: 'POST',
-			url: API_ROUTES.core.EXTRACTIONS_CREATE,
+			url: API_REGISTRY.core.EXTRACTIONS_CREATE,
 		}),
 		onSuccess: (response) => {
 			mutate(response);

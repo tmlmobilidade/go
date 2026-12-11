@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type LocationTreeNode } from '@tmlmobilidade/go-types-locations';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData, type TreeSelectDataItem } from '@tmlmobilidade/ui';
@@ -36,7 +36,7 @@ export function useUsersLocationsData(): UseUsersLocationsDataReturnType {
 	//
 	// A. Fetch data
 
-	const { data, error } = useSWR<ApiResponse<LocationTreeNode[]>>(API_ROUTES.core.USERS_LIST_LOCATIONS, {
+	const { data, error } = useSWR<ApiResponse<LocationTreeNode[]>>(API_REGISTRY.core.USERS_LIST_LOCATIONS, {
 		fetcher: async (url: string) => await fetchApiData<LocationTreeNode[]>({ url }),
 		refreshInterval: 0,
 		revalidateIfStale: false,

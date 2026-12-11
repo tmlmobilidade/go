@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PeriodsAgencyItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { filterPermissionResourceValues, type PermissionsRegistry } from '@tmlmobilidade/go-types-permissions';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
@@ -48,7 +48,7 @@ export function usePeriodsAgenciesData({ permissions }: UsePeriodsAgenciesDataPr
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<PeriodsAgencyItem[]>>(API_ROUTES.offer.YEAR_PERIODS_LIST_AGENCIES, {
+	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<PeriodsAgencyItem[]>>(API_REGISTRY.offer.YEAR_PERIODS_LIST_AGENCIES, {
 		fetcher: async (url: string) => await fetchApiData<PeriodsAgencyItem[]>({ url }),
 		refreshInterval: 10_000, // 10 seconds
 	});

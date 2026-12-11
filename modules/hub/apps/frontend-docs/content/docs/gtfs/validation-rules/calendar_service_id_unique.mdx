@@ -1,0 +1,34 @@
+---
+title: "calendar_service_id_unique"
+description: "Assinala valores repetidos de `service_id` em `calendar.txt`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `calendar_service_id_unique` |
+| Ficheiro(s) | `calendar.txt` |
+| Campo(s) | `service_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `calendar.txt`](/reference/gtfs/schedule/calendar).
+
+## Como funciona
+
+A regra agrupa os registos de `calendar.txt` pelo valor exato de `service_id`, incluindo maiúsculas, espaços e zeros iniciais. Ignora células vazias ou só com espaços e a ausência do ficheiro ou da coluna. Cada valor repetido origina um problema com todas as linhas em que aparece.
+
+## Exemplos
+
+| Valores no ficheiro | Resultado |
+| --- | --- |
+| `A1`, `A2` | Passa. |
+| `A1`, `A1` | Reporta ambas as linhas. |
+| `A1`, `a1` | Passa, porque os valores são distintos. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Valor repetido | Use valores distintos de `service_id` ou corrija os registos duplicados. |

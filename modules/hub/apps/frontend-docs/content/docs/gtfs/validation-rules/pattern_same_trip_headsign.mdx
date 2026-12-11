@@ -1,0 +1,36 @@
+---
+title: "pattern_same_trip_headsign"
+description: "Verifica se as viagens da mesma linha e sentido partilham o mesmo `trip_headsign`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `pattern_same_trip_headsign` |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `trip_headsign`, `route_id`, `direction_id` |
+| Tipo de dado | Texto, identificadores |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+## Como funciona
+
+A regra agrupa as linhas de `trips.txt` por `route_id` e `direction_id`. Se o grupo usar mais de um valor distinto de `trip_headsign` no mesmo par de `route_id` e `direction_id`, gera um problema que inclui todas as linhas comparadas. Linhas com `route_id`, `direction_id` ou `trip_headsign` em falta ou só com espaços são ignoradas; a regra também passa sem problemas quando o ficheiro não está disponível. Com severidade `ignore`, a regra é ignorada.
+
+## Como se relacionam
+
+Cada viagem associa uma linha (`route_id`) e um sentido (`direction_id`) a `trip_headsign`. A comparação ocorre dentro de cada combinação linha/sentido. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#tripstxt).
+
+## Exemplos
+
+| `route_id` e `direction_id` | `trip_headsign` entre viagens do grupo | Resultado |
+|---|---|---|
+| `R1`, `0` | linhas iguais, sentido igual, destino igual | A regra passa. |
+| `R1`, `0` | linhas iguais, sentido igual, destinos diferentes | São reportadas as linhas do grupo. |
+| `R1`, em branco | Qualquer valor | A viagem é ignorada. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Inconsistência | Corrija o `trip_headsign` das viagens reportadas para apresentar um destino consistente em cada combinação de `route_id` e `direction_id`. |

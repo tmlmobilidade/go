@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type MeUser } from '@tmlmobilidade/go-types-core';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData, useMeUser } from '@tmlmobilidade/ui';
@@ -54,16 +54,16 @@ export function useRidesFavoritesData(): UseRidesFavoritesDataReturnType {
 
 		try {
 			// Optimistic update shared across all consumers via the me SWR cache
-			await globalMutate(API_ROUTES.core.ME_LIST_ME_USER, nextMeResponse, { revalidate: false });
+			await globalMutate(API_REGISTRY.core.ME_LIST_ME_USER, nextMeResponse, { revalidate: false });
 
 			const response = await fetchApiData<MeUser>({
 				body: { key: 'favorite_rides', scope: 'controller', value: nextFavorites },
 				method: 'PUT',
-				url: API_ROUTES.core.ME_UPDATE_PREFERENCES,
+				url: API_REGISTRY.core.ME_UPDATE_PREFERENCES,
 			});
 
 			if (response.data) {
-				await globalMutate(API_ROUTES.core.ME_LIST_ME_USER, {
+				await globalMutate(API_REGISTRY.core.ME_LIST_ME_USER, {
 					...nextMeResponse,
 					data: response.data,
 				} as ApiResponse<MeUser>, { revalidate: false });

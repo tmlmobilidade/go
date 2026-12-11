@@ -1,0 +1,36 @@
+---
+title: "fare_attributes_transfer_duration_valid"
+description: "Em `fare_attributes.txt`, a regra verifica se o valor é um inteiro decimal não negativo representável em 64 bits."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `fare_attributes_transfer_duration_valid` |
+| Ficheiro(s) | `fare_attributes.txt` |
+| Campo(s) | `transfer_duration` |
+| Tipo de dado | Inteiro não negativo |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `fare_attributes.txt` no GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#fare_attributestxt).
+
+## Como funciona
+
+Para cada valor preenchido de `transfer_duration`, verifica se o valor é um inteiro decimal não negativo representável em 64 bits. A regra retira os espaços exteriores antes de verificar. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
+
+## Exemplos
+
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `0` | — | Passa. |
+| `-1` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `0` | `forbidden` | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `transfer_duration`, use um valor no formato aceite, como `0`. |
+| Valor proibido | Deixe `transfer_duration` em branco na linha reportada. |
