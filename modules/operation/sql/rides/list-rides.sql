@@ -54,6 +54,9 @@ WITH
 		SELECT
 			_id,
 			agency_id,
+			apex_banking_taps_qty,
+			apex_sales_qty,
+			apex_validations_qty,
 			driver_ids,
 			end_time_observed,
 			end_time_scheduled,
@@ -72,6 +75,9 @@ WITH
 			SELECT
 				_id,
 				agency_id,
+				apex_banking_taps_qty,
+				apex_sales_qty,
+				apex_validations_qty,
 				driver_ids,
 				end_time_observed,
 				end_time_scheduled,
@@ -98,6 +104,9 @@ WITH
 			SELECT
 				_id,
 				agency_id,
+				apex_banking_taps_qty,
+				apex_sales_qty,
+				apex_validations_qty,
 				driver_ids,
 				end_time_observed,
 				end_time_scheduled,
@@ -293,7 +302,21 @@ WITH
 				THEN 'early'
 
 				ELSE 'ontime'
-			END AS end_delay_status
+			END AS end_delay_status,
+
+			/*
+			 * Ticketing status
+			 */
+			CASE
+				WHEN
+					ifNull(passengers_observed, 0) > 0
+					OR ifNull(apex_validations_qty, 0) > 0
+					OR ifNull(apex_sales_qty, 0) > 0
+					OR ifNull(apex_banking_taps_qty, 0) > 0
+				THEN 'has_ticketing'
+
+				ELSE 'no_ticketing'
+			END AS ticketing_status
 
 		FROM ride_with_analyses
 	),

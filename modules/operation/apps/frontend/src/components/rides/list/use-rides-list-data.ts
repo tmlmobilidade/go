@@ -80,8 +80,8 @@ export function useRidesListData(): UseRidesListDataReturnType {
 		start_delay_statuses: filterStartDelayStatus.value,
 		start_time_scheduled_end: filterDateRange.value_end,
 		start_time_scheduled_start: filterDateRange.value_start,
+		ticketing_statuses: filterTicketingStatus.value,
 		vehicle_ids: filterVehicle.value,
-		// ticketing_statuses: filterTicketingStatus.value,
 	}), [filterAcceptanceStatus.value, filterDriver.value, filterLine.value, filterVehicle.value, filterAgency.value, filterAnalysisAtLeastOneVehicleEventOnLastStop.value, filterAnalysisExpectedApexValidationInterval.value, filterAnalysisSimpleThreeEvents.value, filterAnalysisTransactionSequentiality.value, filterStartDelayStatus.value, filterEndDelayStatus.value, filterOperationalStatus.value, filterSearch.value, filterDateRange.value_end, filterDateRange.value_start, filterTicketingStatus.value]);
 
 	//
