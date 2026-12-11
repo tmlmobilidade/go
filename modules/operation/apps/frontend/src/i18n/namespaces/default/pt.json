@@ -138,7 +138,11 @@
 			"filterModeInclude": "Apenas as selecionadas",
 			"startDateDescription": "Selecione a data a partir da qual os horários são válidos.",
 			"startDateLabel": "Data de início de validade",
-			"stop_filter_label": "Filtro de paragens"
+			"stop_filter_label": "Filtro de paragens",
+			"stops_empty": "Nenhuma paragem encontrada",
+			"stops_error": "Não foi possível carregar as paragens",
+			"stops_loading": "A carregar paragens…",
+			"stops_placeholder": "Pesquisar e selecionar paragens"
 		},
 		"PlanPostersExtractHeader": {
 			"exportButtonLabel": "Gerar",

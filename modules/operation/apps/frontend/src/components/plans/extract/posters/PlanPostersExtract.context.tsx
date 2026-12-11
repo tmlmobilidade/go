@@ -5,11 +5,13 @@ import { usePlansExtractListData } from '@/components/plans/shared/use-plans-ext
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PlansListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type Extraction, type OperationPostersV1ExtractionCreate, type OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
+import { filterPermissionResourceValues, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
-import { fetchApiData, openExtractionsListModal, type SelectDataItem, useForm, type UseFormReturnType, useToast } from '@tmlmobilidade/ui';
+import { fetchApiData, openExtractionsListModal, type SelectDataItem, useForm, type UseFormReturnType, useMePermissions, useToast } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 import { closePlanPostersExtractModal } from './PlanPostersExtract.modal';
+import { usePlanPostersStopsData } from './use-plan-posters-stops-data';
 
 /* * */
 
@@ -35,10 +37,14 @@ interface PlanPostersExtractFormContextState {
 		plans: PlansListItem[]
 		startDate: OperationalDateInt
 		stopIds: string[]
+		stopOptions: SelectDataItem[]
 	}
 	flags: {
 		canSave: boolean
 		has_error: boolean
+		has_stops_error: boolean
+		is_loading_agencies: boolean
+		is_loading_stops: boolean
 		loading: boolean
 	}
 }
@@ -64,6 +70,7 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 	// A. Setup variables
 
 	const [loading, setLoading] = useState(false);
+	const { data: mePermissions, isLoading: permissionsLoading } = useMePermissions();
 
 	const form = useForm<OperationPostersV1ExtractionProperties>({
 		initialValues: {
@@ -82,14 +89,26 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 		content: contentMode,
 		filter_mode: filterMode = 'include',
 		plan_ids: planIds,
-		start_date: startDate, stop_ids: stopIds = [],
+		start_date: startDate,
+		stop_ids: stopIds = [],
 	} = form.values;
 
 	//
 	// B. Fetch data
 
-	const { options: agencyOptions } = usePlansAgenciesData();
+	const { ids, isLoading: agenciesLoading, options } = usePlansAgenciesData();
+	const permittedAgencyIds = useMemo(() => filterPermissionResourceValues<string>({
+		action: PermissionCatalog.all.plans.actions.generate_pdf_posters,
+		permissions: mePermissions,
+		resourceKey: 'agency_ids',
+		scope: PermissionCatalog.all.plans.scope,
+		values: ids,
+	}), [ids, mePermissions]);
+	const agencyOptions = useMemo(() => options.filter(option => permittedAgencyIds.includes(option.value)), [options, permittedAgencyIds]);
+
 	const plansData = usePlansExtractListData(agencyIds);
+	const selectedPlans = useMemo(() => plansData.data.filter(plan => planIds.includes(plan._id) && agencyIds.includes(plan.agency_id)), [agencyIds, planIds, plansData.data]);
+	const stopsData = usePlanPostersStopsData(permittedAgencyIds, agencyIds);
 
 	//
 	// C. Handle selections
@@ -116,7 +135,6 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 				...current.plan_ids.filter(id => plansData.data.some(plan => plan._id === id && plan.agency_id !== agencyId && agencyIds.includes(plan.agency_id))),
 				...(selectedPlan ? [selectedPlan._id] : []),
 			],
-			stop_ids: [],
 		}));
 	}, [agencyIds, plansData.data, setValues]);
 
@@ -140,21 +158,21 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 	//
 
 	useEffect(() => {
-		const availableAgencyIds = agencyIds.filter(id => agencyOptions.some(option => option.value === id));
+		const validAgencyIds = agencyIds.filter(id => agencyOptions.some(option => option.value === id));
 		if (agencyOptions.length === 1 && (agencyIds.length !== 1 || agencyIds[0] !== agencyOptions[0].value)) {
 			setAgencyIds([agencyOptions[0].value]);
-		} else if (agencyOptions.length > 1 && availableAgencyIds.length !== agencyIds.length) {
-			setAgencyIds(availableAgencyIds);
+		} else if (validAgencyIds.length !== agencyIds.length) {
+			setAgencyIds(validAgencyIds);
 		}
 	}, [agencyIds, agencyOptions, setAgencyIds]);
 
 	//
 	// D. Setup flags
 
-	const selectedPlans = plansData.data.filter(plan => planIds.includes(plan._id) && agencyIds.includes(plan.agency_id));
 	const hasOnePlanPerAgency = new Set(selectedPlans.map(plan => plan.agency_id)).size === agencyIds.length && planIds.length === agencyIds.length;
-	const hasSelectedPlans = agencyIds.length > 0 && selectedPlans.length === planIds.length && hasOnePlanPerAgency && selectedPlans.every(plan => !!plan.attachments.operation_gtfs_normalized);
-	const hasSelectedStops = contentMode === 'stops' && stopIds.length > 0;
+	const hasPermittedAgencies = agencyIds.length > 0 && agencyIds.every(id => permittedAgencyIds.includes(id));
+	const hasSelectedPlans = hasPermittedAgencies && selectedPlans.length === planIds.length && hasOnePlanPerAgency && selectedPlans.every(plan => !!plan.attachments.operation_gtfs_normalized);
+	const hasSelectedStops = !stopsData.hasError && stopIds.length > 0 && stopIds.every(id => stopsData.options.some(option => option.value === id));
 	const hasSelectedContent = contentMode === 'all' || hasSelectedStops;
 	const canSave = !plansData.isLoading && !plansData.error && hasSelectedPlans && hasSelectedContent && (contentMode === 'all' || !!canvasProfile);
 
@@ -230,9 +248,10 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 			plans: plansData.data,
 			startDate,
 			stopIds,
+			stopOptions: stopsData.options,
 		},
-		flags: { canSave, has_error: !!plansData.error, loading },
-	}), [startDate, agencyIds, agencyOptions, canSave, canvasProfile, contentMode, exportPosters, filterMode, form, loading, planIds, plansData.data, plansData.error, setAgencyIds, setCanvasProfile, setContent, setFilterMode, setPlanId, setStartDate, setStopIds, stopIds]);
+		flags: { canSave, has_error: !!plansData.error, has_stops_error: stopsData.hasError, is_loading_agencies: agenciesLoading || permissionsLoading, is_loading_stops: stopsData.isLoading, loading },
+	}), [agenciesLoading, agencyIds, agencyOptions, canSave, canvasProfile, contentMode, exportPosters, filterMode, form, loading, permissionsLoading, planIds, plansData.data, plansData.error, setAgencyIds, setCanvasProfile, setContent, setFilterMode, setPlanId, setStartDate, setStopIds, startDate, stopIds, stopsData.hasError, stopsData.isLoading, stopsData.options]);
 
 	//
 	// G. Render components
