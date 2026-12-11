@@ -15,9 +15,23 @@ export async function exportStopsToCanvasExtFile(context: OperationPostersV1Cont
 	//
 	// Prepare the selected stop filter
 
-	const parameters = exportConfig.content === 'stops' ? exportConfig.stop_ids : [];
-	const placeholders = parameters.map(() => '?').join(', ');
-	const canvasFilter = parameters.length ? `WHERE stop_times.stop_id ${exportConfig.filter_mode === 'exclude' ? 'NOT IN' : 'IN'} (${placeholders})` : '';
+	let parameters: string[] = [];
+	let selectedStops = '';
+	if (exportConfig.content === 'stops') {
+		parameters = exportConfig.stop_ids;
+		selectedStops = parameters.map(() => '?').join(', ');
+	} else if (exportConfig.content === 'lines') {
+		parameters = exportConfig.line_ids;
+		if (!parameters.length) throw new Error('Select at least one line to export stop schedules.');
+
+		// Filter the stops first so their posters still cover every serving line and direction.
+		selectedStops = `SELECT st.stop_id
+			FROM routes r
+			JOIN trips t ON t.route_id = r.route_id
+			JOIN stop_times st ON st.trip_id = t.trip_id
+			WHERE r.route_short_name IN (${parameters.map(() => '?').join(', ')})`;
+	}
+	const canvasFilter = selectedStops ? `WHERE stop_times.stop_id ${exportConfig.filter_mode === 'exclude' ? 'NOT IN' : 'IN'} (${selectedStops})` : '';
 
 	//
 	// Find the routes and longest trips serving each stop
@@ -41,6 +55,7 @@ export async function exportStopsToCanvasExtFile(context: OperationPostersV1Cont
 	// Reject filters that leave no stop poster targets
 
 	if (!targets.length) {
+		if (exportConfig.content === 'lines') throw new Error('The selected line filter leaves no stops to export.');
 		if (exportConfig.content === 'stops') {
 			throw new Error('The selected stop filter removes every stop poster target.');
 		}
