@@ -136,9 +136,11 @@
 			},
 			"contentModeAll": "Todos",
 			"contentModeLabel": "Contenido a exportar",
+			"contentModeLines": "Líneas",
 			"contentModeStops": "Paradas",
 			"filterModeExclude": "Todas excepto seleccionadas",
 			"filterModeInclude": "Solo las seleccionadas",
+			"lineFilterLabel": "Filtro de líneas",
 			"startDateDescription": "Seleccione la fecha a partir de la cual los horarios son válidos.",
 			"startDateLabel": "Fecha de inicio de validez",
 			"stop_filter_label": "Filtro de paradas"

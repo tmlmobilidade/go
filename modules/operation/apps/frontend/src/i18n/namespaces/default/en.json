@@ -133,9 +133,11 @@
 			},
 			"contentModeAll": "All",
 			"contentModeLabel": "Content to export",
+			"contentModeLines": "Lines",
 			"contentModeStops": "Stops",
 			"filterModeExclude": "All except selected",
 			"filterModeInclude": "Only the selected",
+			"lineFilterLabel": "Line filter",
 			"startDateDescription": "Select the date from which the schedules are valid.",
 			"startDateLabel": "Start of validity date",
 			"stop_filter_label": "Stops filter"

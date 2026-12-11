@@ -17,6 +17,7 @@ export function PlanPostersExtractBody() {
 
 	const context = usePlanPostersExtractFormContext();
 	const { t } = useTranslation();
+	const isLines = context.data.contentMode === 'lines';
 
 	//
 	// B. Transform data
@@ -46,6 +47,8 @@ export function PlanPostersExtractBody() {
 		}),
 		value: context.data.plans.find(plan => plan.agency_id === agencyId && context.data.planIds.includes(plan._id))?._id ?? null,
 	})), [context.data.agencyIds, context.data.agencyOptions, context.data.planIds, context.data.plans]);
+
+	const filterLabel = isLines ? t('default:posterExport.PlanPostersExtractBody.lineFilterLabel') : t('default:posterExport.PlanPostersExtractBody.stop_filter_label');
 
 	//
 	// C. Render components
@@ -110,6 +113,7 @@ export function PlanPostersExtractBody() {
 						value={context.data.contentMode}
 						data={[
 							{ label: t('default:posterExport.PlanPostersExtractBody.contentModeAll'), value: 'all' },
+							{ label: t('default:posterExport.PlanPostersExtractBody.contentModeLines'), value: 'lines' },
 							{ label: t('default:posterExport.PlanPostersExtractBody.contentModeStops'), value: 'stops' },
 						]}
 					/>
@@ -117,7 +121,7 @@ export function PlanPostersExtractBody() {
 					{context.data.contentMode !== 'all' && (
 						<SegmentedControl
 							fullWidth={true}
-							label={t('default:posterExport.PlanPostersExtractBody.stop_filter_label')}
+							label={filterLabel}
 							onChange={value => context.actions.setFilterMode(value as typeof context.data.filterMode)}
 							value={context.data.filterMode}
 							data={[
@@ -127,14 +131,15 @@ export function PlanPostersExtractBody() {
 						/>
 					)}
 
-					{context.data.contentMode === 'stops' && (
+					{context.data.contentMode !== 'all' && (
 						<TagsInput
+							key={context.data.contentMode}
 							description={t('shared:filters.TagFilter.description')}
-							label={t('default:posterExport.PlanPostersExtractBody.stop_filter_label')}
-							onChange={context.actions.setStopIds}
+							label={filterLabel}
+							onChange={isLines ? context.actions.setLineIds : context.actions.setStopIds}
 							placeholder={t('shared:filters.TagFilter.placeholder')}
 							splitChars={[' ', ',', ';', '|']}
-							value={context.data.stopIds}
+							value={isLines ? context.data.lineIds : context.data.stopIds}
 							w="100%"
 						/>
 					)}
