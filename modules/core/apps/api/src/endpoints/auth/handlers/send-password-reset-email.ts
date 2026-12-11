@@ -1,13 +1,15 @@
 /* * */
 
-import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type AuthSendPasswordResetEmailRequest, AuthSendPasswordResetEmailRequestSchema } from '@tmlmobilidade/go-core-pckg-types';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { hashAuthToken } from '@tmlmobilidade/go-providers-auth';
 import { sendResetPasswordEmail } from '@tmlmobilidade/go-providers-emails';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { generateRandomToken } from '@tmlmobilidade/strings';
+
+import { enforceAuthRateLimit, normalizeEmail } from '../rate-limit.js';
 
 /**
  * Send an email to the user with a password reset link.
@@ -26,6 +28,18 @@ export async function sendPasswordResetEmailHandler(request: FastifyRequest<{ Bo
 			status_code: '400',
 		});
 	}
+
+	//
+	// Apply shared IP and account limits before generating recovery tokens
+
+	const rateLimitError = await enforceAuthRateLimit(
+		'recovery',
+		request.ip,
+		normalizeEmail(validatedRequest.data.email),
+		reply,
+	);
+
+	if (rateLimitError) return sendErrorApiResponse(reply, rateLimitError);
 
 	//
 	// Search user by the email provided in the request body
