@@ -655,6 +655,10 @@
 		"description": "Los registros consecutivos de un viaje en stop_times deben usar identificadores de parada distintos.",
 		"message": "El viaje «{trip_id}» repite el stop_id «{stop_id}» en los valores consecutivos {previous_sequence} y {current_sequence} de stop_sequence."
 	},
+	"stop_times_pickup_type_drop_off_type_serviceable": {
+		"description": "Cada horario de parada debe permitir subir o bajar a los pasajeros.",
+		"message": "Los campos pickup_type y drop_off_type tienen ambos el valor 1, por lo que los pasajeros no pueden ni subir ni bajar en este horario de parada."
+	},
 	"stop_times_pickup_type_exists": {
 		"description": "Falta el campo obligatorio pickup_type.",
 		"message": "El campo obligatorio pickup_type falta o está vacío."
