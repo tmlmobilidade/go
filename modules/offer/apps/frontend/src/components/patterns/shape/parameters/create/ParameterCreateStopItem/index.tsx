@@ -5,6 +5,7 @@
 import { useParameterCreateContext } from '@/components/patterns/shape/parameters/create/ParameterCreate.context';
 import { IconArrowNarrowDown, IconClockPause, IconGauge } from '@tabler/icons-react';
 import { PatternsDetailPathItem } from '@tmlmobilidade/go-offer-pckg-types';
+import { formatDistanceMeters } from '@tmlmobilidade/go-utils-offer';
 import { Divider, NumberInput, StandardFormController, Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -36,7 +37,7 @@ export function ParameterCreateStopItem({ distance, index, isLast, nextPathItem,
 	// B. Transform data
 
 	const distanceLabel = distance != null && distance > 0
-		? (distance >= 1000 ? `${(distance / 1000).toFixed(1)} km` : `${Math.round(distance)} m`)
+		? formatDistanceMeters(distance)
 		: null;
 
 	//

@@ -112,14 +112,28 @@
 		"RuleCreateSchedule": {
 			"timepoint_example": "Ex: 08:30 ou 0830 + Enter"
 		},
+		"ShapeEditorMapStopPopup": {
+			"add_to_route": "Adicionar ao percurso",
+			"remove_from_route": "Remover do percurso",
+			"sequence_position": "Paragem {sequence} de {count}",
+			"shape_not_editable": "Recalcule o percurso antes de editar paragens."
+		},
 		"ShapeEditorContent": {
 			"add_detour_failed": "Não foi possível adicionar desvio",
+			"add_stop_failed": "Não foi possível adicionar a paragem",
+			"add_stop_far_from_route": "A paragem está a cerca de {distance} do shape. A posição foi estimada — use desfazer se estiver errada.",
+			"add_stop_success": "Paragem adicionada à sequência",
 			"detour_error": "Erro ao adicionar desvio",
 			"missing_segment": "Não foi possível identificar o segmento entre paragens.",
-			"not_editable_shape": "Este shape ainda não está preparado para desvios. Recalcule primeiro o percurso."
+			"not_editable_shape": "Este shape ainda não está preparado para desvios. Recalcule primeiro o percurso.",
+			"loading_stops": "A carregar paragens",
+			"show_stops": "Mostrar paragens"
 		},
 		"ShapeEditorStopSelect": {
+			"agencies": "Operadores",
 			"load_stop_error": "Erro ao carregar paragem",
+			"min_search_hint": "Escreva pelo menos 2 caracteres",
+			"no_results": "Nenhuma paragem encontrada",
 			"search_stop": "Pesquisar paragem..."
 		},
 		"ShapeEditorStopsItem": {

@@ -1,14 +1,14 @@
 'use client';
 
-import { type ThemeMode } from '@tmlmobilidade/go-types-shared';
 import { type MapLayerMouseEvent, type MapProps, type ViewStateChangeEvent } from '@vis.gl/react-maplibre';
-import { type CSSProperties, type PropsWithChildren, useState } from 'react';
+import { type CSSProperties, type PropsWithChildren, ReactNode, useState } from 'react';
 
 import styles from './styles.module.css';
 
 import { MapViewBasemap, type MapViewBasemapLayers } from '../MapViewBasemap';
 import { MapViewContextProvider } from '../MapViewContext';
 import { MapViewToolbar } from '../MapViewToolbar';
+import { ThemeMode } from '@tmlmobilidade/go-types-shared';
 
 /* * */
 
@@ -34,14 +34,17 @@ interface MapViewProps {
 	onMouseOver?: (e: MapLayerMouseEvent) => void
 	/** When false, hides the search coordinate pin layer. */
 	showSearchPin?: boolean
+	showSearch?: boolean
+	showZoomControls?: boolean
 	/** Overrides the saved theme mode preference for this map's basemap style. */
 	themeMode?: ThemeMode
 	toolbar?: boolean
+	toolbarChildren?: ReactNode
 }
 
 /* * */
 
-export function MapView({ children, cursor, defaultScrollZoom, height, id, initialViewState, interactiveLayerIds = [], layers, onClick, onDrag, onDragEnd, onDragStart, onMouseDrag, onMouseEnter, onMouseLeave, onMouseMove, onMouseOut, onMouseOver, showSearchPin = true, themeMode, toolbar = true }: PropsWithChildren<MapViewProps>) {
+export function MapView({ children, cursor, defaultScrollZoom, height, id, interactiveLayerIds = [], themeMode, initialViewState, layers, onClick, onDrag, onDragEnd, onDragStart, onMouseDrag, onMouseEnter, onMouseLeave, onMouseMove, onMouseOut, onMouseOver, showSearch = true, showSearchPin = true, showZoomControls = true, toolbar = true, toolbarChildren }: PropsWithChildren<MapViewProps>) {
 	const [scrollZoom, setScrollZoom] = useState(defaultScrollZoom);
 
 	return (
@@ -67,7 +70,7 @@ export function MapView({ children, cursor, defaultScrollZoom, height, id, initi
 					onMouseOut={onMouseOut}
 					onMouseOver={onMouseOver}
 					scrollZoom={scrollZoom}
-					showSearchPin={showSearchPin}
+					showSearchPin={showSearch && showSearchPin}
 					themeMode={themeMode}
 				>
 					{children}
@@ -76,7 +79,11 @@ export function MapView({ children, cursor, defaultScrollZoom, height, id, initi
 					<MapViewToolbar
 						onScrollZoomChange={defaultScrollZoom === undefined ? undefined : setScrollZoom}
 						scrollZoom={scrollZoom}
-					/>
+						showSearch={showSearch}
+						showZoomControls={showZoomControls}
+					>
+						{toolbarChildren}
+					</MapViewToolbar>
 				)}
 			</div>
 		</MapViewContextProvider>
