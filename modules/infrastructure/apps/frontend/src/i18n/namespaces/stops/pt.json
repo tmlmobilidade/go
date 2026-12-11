@@ -187,8 +187,22 @@
 			},
 			"title": "Abrigo"
 		},
+		"StopsDetailPosition": {
+			"edit": "Alterar ponto de passagem",
+			"help": "Indicam o ponto na via por onde passa o autocarro e são usadas para calcular o percurso. Se não forem definidas, o percurso usa as coordenadas da paragem.",
+			"source_manual": "Definida manualmente",
+			"source_osm": "Importada do OpenStreetMap",
+			"title": "Coordenadas de passagem do autocarro",
+			"uses_stop_coordinates": "Alinhado com as coordenadas da paragem"
+		},
+		"StopsDetailPositionModal": {
+			"clear": "Usar o local de espera",
+			"instructions": "Clique na via ou introduza as coordenadas do ponto usado para calcular o percurso.",
+			"save": "Guardar ponto de passagem",
+			"title": "Alterar ponto de passagem"
+		},
 		"StopsDetailUpdateCoordinates": {
-			"coordinates": "Coordenadas",
+			"coordinates": "Coordenadas da paragem",
 			"edit_link": "Editar",
 			"not_available": "N/A",
 			"open_in_google_maps": "Abrir no Google Maps"
