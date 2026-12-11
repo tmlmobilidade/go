@@ -8,7 +8,7 @@ import { processRawApexTransactionRefund } from '@/tasks/refunds.js';
 import { processRawApexTransactionSale } from '@/tasks/sales.js';
 import { processRawApexTransactionValidation } from '@/tasks/validations.js';
 import { rawDb } from '@tmlmobilidade/go-interfaces-rawdb';
-import { Logger } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, startUptime } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */
 
@@ -18,6 +18,8 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 	//
 
 	Logger.init();
+
+	startUptime('apex', 'raw-stream');
 
 	//
 	// Watch for changes to the RawApexTransactions collection

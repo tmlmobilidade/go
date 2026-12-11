@@ -7,6 +7,7 @@ import { setRidesAsWaiting } from '@tmlmobilidade/go-tracker-pckg-callback';
 import { handleStreamRawVehicleEventIntoSimplifiedVehicleEvent } from '@tmlmobilidade/go-tracker-pckg-parsers';
 import { type RawVehicleEventPtCimtsV1, type SimplifiedVehicleEvent } from '@tmlmobilidade/go-types-vehicle-events';
 import { BatchWriter } from '@tmlmobilidade/go-utils-exec';
+import { startUptime } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */
 
@@ -21,6 +22,8 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 });
 
 /* * */
+
+startUptime('tracker', 'pt-cimts-rawdb-stream');
 
 //
 // Connect to the four agency collections in RawDB.

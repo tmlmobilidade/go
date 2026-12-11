@@ -3,7 +3,7 @@
 import { syncApexBankingTaps } from '@/task.js';
 import { getEarliestDate } from '@tmlmobilidade/go-consts-configs';
 import { performInTimeChunks, runOnInterval } from '@tmlmobilidade/go-utils-exec';
-import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, Timer, startUptime } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */
 
@@ -61,5 +61,7 @@ async function main() {
 }
 
 /* * */
+
+startUptime('apex', 'raw-sync-banking-taps');
 
 await runOnInterval(main, { intervalMs: '30m' });

@@ -8,7 +8,7 @@ import { handleSyncRawVehicleEventsIntoSimplifiedVehicleEvents } from '@tmlmobil
 import { PtCimtsAgencyIdSchema, type SimplifiedVehicleEvent } from '@tmlmobilidade/go-types-vehicle-events';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { BatchWriter, performInTimeChunks, type PerformInTimeChunksItem, runOnInterval } from '@tmlmobilidade/go-utils-exec';
-import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, Timer, startUptime } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */
 
@@ -97,5 +97,7 @@ async function main() {
 }
 
 /* * */
+
+startUptime('tracker', 'pt-cimts-rawdb-sync');
 
 await runOnInterval(main, { intervalMs: '30m' });
