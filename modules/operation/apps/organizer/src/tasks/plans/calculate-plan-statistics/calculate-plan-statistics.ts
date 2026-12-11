@@ -115,7 +115,8 @@ export async function calculatePlanStatisticsTask() {
 			Logger.success(`Imported plan "${plan._id}" to ${databasePath}. Trips: ${statistics.trip_count}. Lines: ${statistics.line_count}. VKM: ${vkmLabel} km. Estimated cost: ${costLabel}.`);
 		} catch (error) {
 			Logger.error({ error, message: `Error processing plan "${plan._id}".` });
-			await setPlanStatus(plan._id, 'plans_statistics', 'error');
+			// Store the hash so the plan stays in error until its hash changes or it is manually reprocessed.
+			await setPlanStatus(plan._id, 'plans_statistics', 'error', plan.hash);
 		}
 	}
 }
