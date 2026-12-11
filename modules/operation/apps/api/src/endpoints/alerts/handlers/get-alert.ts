@@ -2,7 +2,8 @@
 
 import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
-import { type Alert } from '@tmlmobilidade/go-types-operation';
+import { type Alert, resolveAlertPublishStatus } from '@tmlmobilidade/go-types-operation';
+import { Dates } from '@tmlmobilidade/go-utils-dates';
 
 /**
  * Returns an Alert by ID.
@@ -21,5 +22,10 @@ export async function getAlertHandler(request: FastifyRequest<{ Params: { id: st
 		});
 	}
 
-	return sendSuccessApiResponse(reply, foundAlert);
+	const resolvedPublishStatus = resolveAlertPublishStatus(foundAlert, Dates.now('utc').unix_milliseconds);
+
+	return sendSuccessApiResponse(
+		reply,
+		resolvedPublishStatus === foundAlert.publish_status ? foundAlert : { ...foundAlert, publish_status: resolvedPublishStatus },
+	);
 }
