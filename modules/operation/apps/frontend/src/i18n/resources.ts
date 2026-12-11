@@ -18,7 +18,9 @@ import namespaceGtfsValidationsRulesPt from '@/i18n/namespaces/gtfs-validations-
 import namespaceGtfsValidationsEn from '@/i18n/namespaces/gtfs-validations/en.json' with { type: 'json' };
 import namespaceGtfsValidationsEs from '@/i18n/namespaces/gtfs-validations/es.json' with { type: 'json' };
 import namespaceGtfsValidationsPt from '@/i18n/namespaces/gtfs-validations/pt.json' with { type: 'json' };
+import namespacePlansEn from '@/i18n/namespaces/plans/en.json' with { type: 'json' };
 import namespacePlansEs from '@/i18n/namespaces/plans/es.json' with { type: 'json' };
+import namespacePlansPt from '@/i18n/namespaces/plans/pt.json' with { type: 'json' };
 import namespaceReferenceTypesEn from '@/i18n/namespaces/reference-types/en.json' with { type: 'json' };
 import namespaceReferenceTypesEs from '@/i18n/namespaces/reference-types/es.json' with { type: 'json' };
 import namespaceReferenceTypesPt from '@/i18n/namespaces/reference-types/pt.json' with { type: 'json' };
@@ -45,6 +47,7 @@ export const i18nResourceKeysPt = {
 	effects: namespaceEffectsPt,
 	gtfs_validations: namespaceGtfsValidationsPt,
 	gtfs_validations_rules: namespaceGtfsValidationsRulesPt,
+	plans: namespacePlansPt,
 	reference_types: namespaceReferenceTypesPt,
 	ride_analysis: namespaceAnalysisPt,
 	ride_status: namespaceStatusPt,
@@ -78,6 +81,7 @@ export const i18nResourceKeysEn = {
 	effects: namespaceEffectsEn,
 	gtfs_validations: namespaceGtfsValidationsEn,
 	gtfs_validations_rules: namespaceGtfsValidationsRulesEn,
+	plans: namespacePlansEn,
 	reference_types: namespaceReferenceTypesEn,
 	ride_analysis: namespaceAnalysisEn,
 	ride_status: namespaceStatusEn,
