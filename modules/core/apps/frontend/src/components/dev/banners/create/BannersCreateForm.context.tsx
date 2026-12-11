@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Banner, type CreateBannerDto, CreateBannerSchema } from '@tmlmobilidade/go-types-core';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
@@ -65,7 +65,7 @@ export function BannersCreateFormContextProvider({ children }: PropsWithChildren
 			fetchApiData<Banner>({
 				body: CreateBannerSchema.parse(form.getValues()),
 				method: 'POST',
-				url: API_ROUTES.core.BANNERS_LIST,
+				url: API_REGISTRY.core.BANNERS_LIST,
 			}),
 		onSuccess: (response) => {
 			if (!response.data) return;
@@ -73,7 +73,7 @@ export function BannersCreateFormContextProvider({ children }: PropsWithChildren
 			unblock();
 			closeBannersCreateModal();
 			mutate();
-			router.push(keepUrlParams(PAGE_ROUTES.core.DEV_BANNERS_DETAIL(response.data._id)));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.DEV_BANNERS_DETAIL(response.data._id)));
 		},
 	});
 	const capabilities = useStandardFormCapabilities({ create: { hasPermission: canCreate, isCreating: isCreating }, form: { isDirty, isValid } });

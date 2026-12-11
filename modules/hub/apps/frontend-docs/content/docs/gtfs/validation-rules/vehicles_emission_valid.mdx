@@ -1,0 +1,38 @@
+---
+title: "vehicles_emission_valid"
+description: "Em `vehicles.txt`, a regra verifica se o código pertence ao conjunto `Euro I`, `Euro II`, `Euro III`, `Euro IV`, `Euro V`, `Euro VI`, `Euro VII`, `N/A` e às opções configuradas."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `vehicles_emission_valid` |
+| Ficheiro(s) | `vehicles.txt` |
+| Campo(s) | `emission` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `options` com a lista de textos em `values`. |
+
+Consulte a [definição dos campos de `vehicles.txt`](/reference/gtfs/schedule/vehicles).
+
+## Como funciona
+
+Para cada valor preenchido de `emission`, verifica se o código pertence ao conjunto `Euro I`, `Euro II`, `Euro III`, `Euro IV`, `Euro V`, `Euro VI`, `Euro VII`, `N/A` e às opções configuradas. A regra retira os espaços exteriores antes de comparar o texto. Omitir o modificador ou incluir `all_options` em `values` mantém todos os códigos da regra disponíveis. Uma lista vazia rejeita todos os valores preenchidos. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
+
+## Exemplos
+
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `Euro I` | Sem modificador | Passa. |
+| `999` | `all_options` | Reporta a linha. |
+| `Euro I` | `values` contém só `Euro II` | Reporta a linha, pois o código foi excluído pela configuração. |
+| Em branco | — | A célula é ignorada. |
+| `Euro I` | `forbidden` | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Use em `emission` um dos códigos aceites pela regra e incluídos nas opções configuradas. |
+| Valor proibido | Deixe `emission` em branco na linha reportada. |

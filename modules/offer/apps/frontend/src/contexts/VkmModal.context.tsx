@@ -1,6 +1,7 @@
 'use client';
 
-import { API_ROUTES, HttpException } from '@tmlmobilidade/consts';
+import { HttpException } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type CalculateVkmDto, type VkmCalculationMethod, type VkmCalculationResult, type VkmExtensionSource } from '@tmlmobilidade/go-types-offer';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 import { useForm } from '@tmlmobilidade/ui';
@@ -97,7 +98,7 @@ export const VkmModalContextProvider = ({ children }: PropsWithChildren) => {
 			setLoading(true);
 			setResult(null);
 
-			const response = await fetchData<VkmCalculationResult>(API_ROUTES.offer.VKM_CALCULATE, 'POST', payload);
+			const response = await fetchData<VkmCalculationResult>(API_REGISTRY.offer.VKM_CALCULATE, 'POST', payload);
 
 			if (response.error || !response.data) {
 				throw new HttpException(response.statusCode, response.error ?? t('lines:vkms.VkmModalContextProvider.calculation_error'));

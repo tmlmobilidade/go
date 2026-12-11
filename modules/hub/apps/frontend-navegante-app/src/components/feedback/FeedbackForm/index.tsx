@@ -12,7 +12,7 @@ import { FeedbackThankYou } from '@/components/feedback/FeedbackForm/components/
 import { useFeedbackCooldown } from '@/components/feedback/use-feedback-cooldown';
 import { useBottomSheet } from '@/hooks/bottom-sheet/useBottomSheet';
 import { type FeedbackSheetView, getFeedbackBackTarget, getFeedbackReasonSelectionTarget, hasFeedbackTarget, shouldShowFeedbackTrigger } from '@/utils/feedback/navigation';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PublicFeedbackV2Reason, type PublicFeedbackV2Submission } from '@tmlmobilidade/go-types-hub';
 import { AlertMessage, fetchApiData } from '@tmlmobilidade/ui';
 import { useEffect, useState } from 'react';
@@ -29,7 +29,7 @@ interface FeedbackFormProps {
 	entityType?: FeedbackEntityType
 }
 
-const FEEDBACK_ENDPOINT = API_ROUTES.hub.FEEDBACK_LIST;
+const FEEDBACK_ENDPOINT = API_REGISTRY.hub.FEEDBACK_LIST;
 
 /* * */
 

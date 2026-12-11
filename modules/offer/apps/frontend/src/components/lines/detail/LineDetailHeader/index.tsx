@@ -2,7 +2,7 @@
 
 import { LineTag } from '@/components/common/LineTag';
 import { useLineDetailContext } from '@/components/lines/detail/LineDetail.context';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { CloseButton, DeleteButton, HasPermission, LockButton, Section, Toolbar, UpdateButton } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
@@ -25,7 +25,7 @@ export function LineDetailHeader() {
 	// B. Handle actions
 
 	const handleClose = () => {
-		router.push(keepUrlParams(PAGE_ROUTES.offer.LINES_LIST));
+		router.push(keepUrlParams(PAGE_REGISTRY.offer.LINES_LIST));
 	};
 
 	//

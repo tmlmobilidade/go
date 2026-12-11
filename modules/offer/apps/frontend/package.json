@@ -16,7 +16,6 @@
 		"test": "node --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {
-		"@mantine/core": "9.8.3",
 		"@tabler/icons-react": "3.55.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/geo": "*",
@@ -29,6 +28,7 @@
 		"@tmlmobilidade/go-types-offer": "*",
 		"@tmlmobilidade/go-types-permissions": "*",
 		"@tmlmobilidade/go-types-shared": "*",
+		"@tmlmobilidade/go-ui-utils": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-offer": "*",
 		"@tmlmobilidade/strings": "*",

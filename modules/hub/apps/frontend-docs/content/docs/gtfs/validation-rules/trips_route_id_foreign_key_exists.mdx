@@ -1,0 +1,38 @@
+---
+title: "trips_route_id_foreign_key_exists"
+description: "Em trips.txt, a regra procura o valor de `route_id` em `routes.txt` no campo `route_id`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `trips_route_id_foreign_key_exists` |
+| Ficheiro(s) | `trips.txt`, `routes.txt` |
+| Campo(s) | `route_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `trips.txt`](/reference/gtfs/schedule/trips).
+
+## Como funciona
+
+A regra procura o valor de `route_id` em `routes.txt` no campo `route_id`. A comparação é exata e distingue maiúsculas de minúsculas, espaços e zeros iniciais. Ignora valores em branco e a ausência do ficheiro ou da coluna de origem. Reporta a linha de origem de cada referência sem correspondência. Um destino sem ficheiro ou coluna é tratado como um conjunto vazio de identificadores.
+
+## Como se relacionam
+
+`trips.txt` → `route_id` referencia `routes.txt` → `route_id`.
+
+## Exemplos
+
+| Valor na origem | Valores no destino | Resultado |
+| --- | --- | --- |
+| `id-1` | `id-1` | Passa. |
+| `id-2` | Apenas `id-1` | Reporta a linha de origem. |
+| `id-1` | Faltam todos os ficheiros de destino | Reporta a linha se faltar correspondência em todos os destinos. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Referência desconhecida | Corrija `route_id` em `trips.txt` ou inclua a referência válida no destino aplicável. |

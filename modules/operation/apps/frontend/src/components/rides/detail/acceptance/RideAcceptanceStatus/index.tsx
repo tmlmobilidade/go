@@ -3,7 +3,7 @@
 import { AcceptanceStatusTag } from '@/components/common/AcceptanceStatusTag';
 import { useRideAcceptanceData } from '@/components/rides/detail/acceptance/use-ride-acceptance-data';
 import { IconCheck, IconClock, IconEdit } from '@tabler/icons-react';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type RideAcceptance, RideAcceptanceStatusSchema } from '@tmlmobilidade/go-types-operation';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, IconButton, Section, Select, Tag, useHandleAction, useMePermissions } from '@tmlmobilidade/ui';
@@ -45,7 +45,7 @@ export function RideAcceptanceStatus({ grade }: { grade: RideAcceptance['accepta
 		fetchFn: async acceptance_status => await fetchApiData<RideAcceptance, { acceptance_status: RideAcceptance['acceptance_status'] }>({
 			body: { acceptance_status },
 			method: 'PUT',
-			url: API_ROUTES.operation.RIDE_ACCEPTANCES_CHANGE_STATUS(rideId),
+			url: API_REGISTRY.operation.RIDE_ACCEPTANCES_CHANGE_STATUS(rideId),
 		}),
 		onSuccess: (response) => {
 			mutate(response);

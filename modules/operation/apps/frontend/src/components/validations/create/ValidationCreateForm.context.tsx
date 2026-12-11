@@ -1,7 +1,7 @@
 'use client';
 
 import { type WorkerMessage } from '@/types/worker';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type ValidationCreateItem, ValidationCreateItemSchema } from '@tmlmobilidade/go-operation-pckg-types';
 import { type GtfsValidation } from '@tmlmobilidade/go-types-operation';
 import { fetchApiMultipart, keepUrlParams, type SelectDataItem, type StandardFormContextValue, toAgencySelectItem, useHandleAction, useStandardForm, useStandardFormCapabilities, useToast } from '@tmlmobilidade/ui';
@@ -127,7 +127,7 @@ export function ValidationCreateContextProvider({ children }: PropsWithChildren)
 			uploadFormData.append('gtfs_agency', JSON.stringify(gtfsAgency));
 			uploadFormData.append('gtfs_feed_info', JSON.stringify(gtfsFeedInfo));
 			uploadFormData.append('file', file);
-			return await fetchApiMultipart<GtfsValidation>(API_ROUTES.operation.GTFS_VALIDATIONS_CREATE, uploadFormData);
+			return await fetchApiMultipart<GtfsValidation>(API_REGISTRY.operation.GTFS_VALIDATIONS_CREATE, uploadFormData);
 		},
 		labels: {
 			error_title: 'Erro ao iniciar Validação',
@@ -140,7 +140,7 @@ export function ValidationCreateContextProvider({ children }: PropsWithChildren)
 			unblock();
 			mutate();
 			if (!data?._id) return;
-			router.push(keepUrlParams(PAGE_ROUTES.operation.GTFS_VALIDATIONS_DETAIL(data._id)));
+			router.push(keepUrlParams(PAGE_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL(data._id)));
 		},
 	});
 

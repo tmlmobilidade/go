@@ -2,7 +2,7 @@
 
 import { organizationColors } from '@/lib/organization-colors';
 import { toOrganizationPolygonPreview } from '@/lib/organization-geojson';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type OrganizationsListItem } from '@tmlmobilidade/go-core-pckg-types';
 import { keepUrlParams, MapOverlayPolygon, MapOverlayTooltip, MapView } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -43,7 +43,7 @@ export function OrganizationsListMap({ organizations }: { organizations: Organiz
 
 	const handleClick: NonNullable<ComponentProps<typeof MapView>['onClick']> = (event) => {
 		const id = event.features?.[0]?.properties?.id;
-		if (typeof id === 'string') router.push(keepUrlParams(PAGE_ROUTES.core.ORGANIZATIONS_DETAIL(id)));
+		if (typeof id === 'string') router.push(keepUrlParams(PAGE_REGISTRY.core.ORGANIZATIONS_DETAIL(id)));
 	};
 
 	const handleMouseMove: NonNullable<ComponentProps<typeof MapView>['onMouseMove']> = (event) => {

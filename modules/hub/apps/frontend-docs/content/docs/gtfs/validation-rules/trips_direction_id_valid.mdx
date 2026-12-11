@@ -1,0 +1,38 @@
+---
+title: "trips_direction_id_valid"
+description: "Em `trips.txt`, a regra verifica se o código pertence ao conjunto `0`, `1` e às opções configuradas."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `trips_direction_id_valid` |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `direction_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `options` com a lista de textos em `values`. |
+
+Consulte a [definição dos campos de `trips.txt`](/reference/gtfs/schedule/trips).
+
+## Como funciona
+
+Para cada valor preenchido de `direction_id`, verifica se o código pertence ao conjunto `0`, `1` e às opções configuradas. A regra retira os espaços exteriores e normaliza os inteiros para a sua representação decimal (por exemplo, `00` é comparado como `0`). Omitir o modificador ou incluir `all_options` em `values` mantém todos os códigos da regra disponíveis. Uma lista vazia rejeita todos os valores preenchidos. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
+
+## Exemplos
+
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `0` | Sem modificador | Passa. |
+| `999` | `all_options` | Reporta a linha. |
+| `0` | `values` contém só `1` | Reporta a linha, pois o código foi excluído pela configuração. |
+| Em branco | — | A célula é ignorada. |
+| `0` | `forbidden` | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Use em `direction_id` um dos códigos aceites pela regra e incluídos nas opções configuradas. |
+| Valor proibido | Deixe `direction_id` em branco na linha reportada. |
