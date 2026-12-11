@@ -15,19 +15,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Set Progress to Stale for inactive Working or Testing issues
+      - name: Label inactive Working or Testing issues stale
         env:
           GH_TOKEN: ${{ secrets.GO_REPO_TOKEN_ISSUES }}
           FIELD_ID: ${{ vars.PROGRESS_FIELD_ID }}
-          STALE_OPTION_ID: ${{ vars.PROGRESS_STALE_OPTION_ID }}
           ORG: tmlmobilidade
+          STALE_LABEL: stale
           INACTIVITY_DAYS: '3'
         shell: bash
         run: |
           set -euo pipefail
 
-          if [[ -z "$FIELD_ID" || -z "$STALE_OPTION_ID" ]]; then
-            echo "Error: Progress field ID or Stale option ID is missing."
+          if [[ -z "$FIELD_ID" ]]; then
+            echo "Error: Progress field ID is missing."
             exit 1
           fi
 
@@ -44,9 +44,15 @@ jobs:
                 pageInfo { hasNextPage endCursor }
                 nodes {
                   ... on Issue {
-                    id
+                    number
                     url
                     createdAt
+                    repository {
+                      nameWithOwner
+                    }
+                    labels(first: 100) {
+                      nodes { name }
+                    }
                     issueFieldValues(first: 50) {
                       nodes {
                         ... on IssueFieldSingleSelectValue {
@@ -89,24 +95,10 @@ jobs:
               }
             }'
 
-          set_stale() {
-            gh api graphql \
-              -H "GraphQL-Features: issue_fields" \
-              -f query='
-                mutation($issueId: ID!, $fieldId: ID!, $optionId: ID!) {
-                  setIssueFieldValue(input: {
-                    issueId: $issueId
-                    issueFields: [{
-                      fieldId: $fieldId
-                      singleSelectOptionId: $optionId
-                    }]
-                  }) {
-                    issue { id title }
-                  }
-                }' \
-              -f issueId="$1" \
-              -f fieldId="$FIELD_ID" \
-              -f optionId="$STALE_OPTION_ID" \
+          add_stale_label() {
+            gh api "repos/${1}/issues/${2}/labels" \
+              --method POST \
+              -f "labels[]=${STALE_LABEL}" \
               >/dev/null
           }
 
@@ -128,7 +120,8 @@ jobs:
             while IFS= read -r issue; do
               [[ -z "$issue" || "$issue" == "null" ]] && continue
 
-              issue_id=$(jq -r '.id' <<<"$issue")
+              issue_number=$(jq -r '.number' <<<"$issue")
+              issue_repo=$(jq -r '.repository.nameWithOwner' <<<"$issue")
               issue_url=$(jq -r '.url' <<<"$issue")
               progress=$(jq -r --arg fieldId "$FIELD_ID" '
                 [ .issueFieldValues.nodes[]?
@@ -137,8 +130,17 @@ jobs:
                 | first // ""
               ' <<<"$issue")
 
-              # Idea, Planned, Done, Stale, Canceled, Duplicate, and unset Progress stay as they are.
+              # Only Working and Testing issues are eligible; all other Progress values stay as they are.
               if [[ "$progress" != "Working" && "$progress" != "Testing" ]]; then
+                skipped=$((skipped + 1))
+                continue
+              fi
+
+              has_stale_label=$(jq -r --arg label "$STALE_LABEL" '
+                any(.labels.nodes[]?; (.name | ascii_downcase) == ($label | ascii_downcase))
+              ' <<<"$issue")
+
+              if [[ "$has_stale_label" == "true" ]]; then
                 skipped=$((skipped + 1))
                 continue
               fi
@@ -165,8 +167,8 @@ jobs:
                 continue
               fi
 
-              if set_stale "$issue_id"; then
-                echo "Stale: $issue_url (last activity $last_activity)"
+              if add_stale_label "$issue_repo" "$issue_number"; then
+                echo "Labeled stale: $issue_url (progress $progress, last activity $last_activity)"
                 marked=$((marked + 1))
               else
                 echo "Failed: $issue_url"
