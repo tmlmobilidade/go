@@ -1,0 +1,35 @@
+---
+title: "stop_times_pickup_type_drop_off_type_serviceable"
+description: "Verifica se cada registo de stop_times.txt permite embarque ou desembarque de passageiros."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stop_times_pickup_type_drop_off_type_serviceable` |
+| Ficheiro(s) | `stop_times.txt` |
+| Campo(s) | `pickup_type`, `drop_off_type` |
+| Tipo de dado | Enumeração |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `stop_times.txt`](/reference/gtfs/schedule/stop-times).
+
+## Como funciona
+
+A regra verifica cada linha de `stop_times.txt` onde ambos os campos `pickup_type` e `drop_off_type` têm o valor inteiro `1` (sem embarque disponível e sem desembarque disponível). Linhas em que pelo menos um dos campos está em falta, vazio, malformado ou tem outro valor passam nesta verificação. Códigos individuais inválidos são verificados pelas regras `stop_times_pickup_type_valid` e `stop_times_drop_off_type_valid`.
+
+## Exemplos
+
+| `pickup_type` | `drop_off_type` | Resultado |
+| --- | --- | --- |
+| `0` | `1` | Passa (permite embarque). |
+| `1` | `0` | Passa (permite desembarque). |
+| `1` | em branco | Passa (valor em falta não é tratado como `1`). |
+| `1` | `1` | Reporta a linha de `stop_times.txt` como não servível. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| `pickup_type` e `drop_off_type` iguais a `1` | Ajuste `pickup_type` ou `drop_off_type` para permitir embarque ou desembarque, ou remova o horário de paragem se a viagem não serve essa paragem. |
