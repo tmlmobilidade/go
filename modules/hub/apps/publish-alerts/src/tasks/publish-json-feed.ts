@@ -4,7 +4,7 @@ import { cacheDb } from '@tmlmobilidade/go-interfaces-cachedb';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { storageProvider } from '@tmlmobilidade/go-providers-storage';
 import { type HubV1ApiAlert, HubV1ApiAlertSchema } from '@tmlmobilidade/go-types-hub';
-import { AlertCauseToGtfsRtCauseMap, AlertEffectToGtfsRtEffectMap, type AlertReference } from '@tmlmobilidade/go-types-operation';
+import { AlertCauseToGtfsRtCauseMap, AlertEffectToGtfsRtEffectMap, type AlertReference, buildPublicAlertsFilter } from '@tmlmobilidade/go-types-operation';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 
@@ -15,7 +15,7 @@ import { transformReferenceTypeStopsIntoJson } from '../transform/json/reference
 
 /* * */
 
-export async function publishJsonFeed(agencyId: string) {
+export async function publishJsonFeed(agencyId: string, now = Dates.now('Europe/Lisbon').unix_milliseconds) {
 	//
 
 	Logger.info({ message: `Starting build of JSON feed` });
@@ -26,21 +26,7 @@ export async function publishJsonFeed(agencyId: string) {
 	// Retrieve active alerts from the database
 
 	const findResult = await goDb.operation.alerts.findMany(
-		{
-			$and: [
-				{
-					$or: [
-						{ publish_end_date: { $gte: Dates.now('Europe/Lisbon').unix_milliseconds } },
-						{ publish_end_date: null },
-						{ publish_end_date: undefined },
-						{ publish_end_date: { $exists: false } },
-					],
-					agency_id: agencyId,
-					publish_start_date: { $lte: Dates.now('Europe/Lisbon').unix_milliseconds },
-					publish_status: 'published',
-				},
-			],
-		},
+		buildPublicAlertsFilter(agencyId, now),
 		{
 			sort: { created_at: -1 },
 		},

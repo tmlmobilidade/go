@@ -3,6 +3,7 @@
 import { cacheDb } from '@tmlmobilidade/go-interfaces-cachedb';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { type GtfsRtFeedEntity, type GtfsRtFeedMessage } from '@tmlmobilidade/go-types-gtfs-rt';
+import { buildPublicAlertsFilter } from '@tmlmobilidade/go-types-operation';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 
@@ -10,7 +11,7 @@ import { transformAlertIntoGtfsRtEntity } from '../transform/gtfs-rt/main.js';
 
 /* * */
 
-export async function publishGtfsRtFeed(agencyId: string) {
+export async function publishGtfsRtFeed(agencyId: string, now = Dates.now('Europe/Lisbon').unix_milliseconds) {
 	//
 
 	Logger.info({ message: `Publishing GTFS-RT feed` });
@@ -21,16 +22,7 @@ export async function publishGtfsRtFeed(agencyId: string) {
 	// Retrieve active alerts from the database
 
 	const findResult = await goDb.operation.alerts.findMany(
-		{
-			$and: [
-				{
-					publish_end_date: { $gte: Dates.now('Europe/Lisbon').unix_milliseconds },
-					publish_start_date: { $lte: Dates.now('Europe/Lisbon').unix_milliseconds },
-					publish_status: 'published',
-				},
-			],
-			agency_id: agencyId,
-		},
+		buildPublicAlertsFilter(agencyId, now),
 		{
 			sort: { created_at: -1 },
 		},

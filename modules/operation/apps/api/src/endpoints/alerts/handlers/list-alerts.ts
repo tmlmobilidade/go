@@ -4,8 +4,9 @@ import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSucce
 import { type AggregationPipeline } from '@tmlmobilidade/go-clients-mongo';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { type AlertsListFilters, AlertsListFiltersSchema, type AlertsListItem, AlertsListItemSchema } from '@tmlmobilidade/go-operation-pckg-types';
-import { type AlertReferenceType } from '@tmlmobilidade/go-types-operation';
+import { type AlertReferenceType, buildEffectiveAlertPublishStatusStage } from '@tmlmobilidade/go-types-operation';
 import { filterPermissionResourceValues } from '@tmlmobilidade/go-types-permissions';
+import { Dates } from '@tmlmobilidade/go-utils-dates';
 
 /**
  * Get alerts by query.
@@ -53,7 +54,6 @@ export async function listAlertsHandler(request: FastifyRequest<{ Body: AlertsLi
 		{
 			$match: {
 				...{ agency_id: { $in: validatedFilters.agency_ids ?? [] } },
-				...{ publish_status: { $in: validatedFilters.publish_status ?? [] } },
 				...{ reference_type: { $in: validatedFilters.reference_type ?? [] } },
 				...{ cause: { $in: validatedFilters.causes ?? [] } },
 				...{ effect: { $in: validatedFilters.effects ?? [] } },
@@ -64,6 +64,12 @@ export async function listAlertsHandler(request: FastifyRequest<{ Body: AlertsLi
 				...(Object.keys(activePeriodFilter).length ? { active_period_start_date: activePeriodFilter } : {}),
 			},
 
+		},
+		buildEffectiveAlertPublishStatusStage(Dates.now('utc').unix_milliseconds),
+		{
+			$match: {
+				publish_status: { $in: validatedFilters.publish_status ?? [] },
+			},
 		},
 		{ $project: Object.fromEntries(Object.keys(AlertsListItemSchema.shape).map(key => [key, 1])) },
 		{ $sort: { created_at: -1 } },

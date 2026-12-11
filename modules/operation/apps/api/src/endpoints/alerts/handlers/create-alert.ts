@@ -2,7 +2,8 @@
 
 import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
-import { type Alert, type CreateAlertDto, CreateAlertSchema } from '@tmlmobilidade/go-types-operation';
+import { type Alert, type CreateAlertDto, CreateAlertSchema, resolveAlertPublishStatus } from '@tmlmobilidade/go-types-operation';
+import { Dates } from '@tmlmobilidade/go-utils-dates';
 
 /**
  * Insert a new scheduled Alert into the database.
@@ -22,6 +23,7 @@ export async function createAlertHandler(request: FastifyRequest<{ Body: CreateA
 	const insertResult = await goDb.operation.alerts.insertOne({
 		...validatedAlert,
 		created_by: request.me._id,
+		publish_status: resolveAlertPublishStatus(validatedAlert, Dates.now('utc').unix_milliseconds),
 		updated_by: request.me._id,
 	});
 

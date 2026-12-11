@@ -3,6 +3,7 @@
 import { runOnInterval } from '@tmlmobilidade/go-utils-exec';
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 
+import { archiveExpiredAlertsTask } from './tasks/alerts/archive-expired-alerts.js';
 import { removeOldGtfsValidationsTask } from './tasks/gtfs-validations/remove-old-gtfs-validations.js';
 import { normalizePlansTask } from './tasks/plans/normalize-plans/normalize-plans.js';
 import { updatePlanHashesTask } from './tasks/plans/update-plan-hashes/update-plan-hashes.js';
@@ -22,6 +23,11 @@ async function reprocessStuckRides() {
 	Logger.init();
 
 	const globalTimer = new Timer();
+
+	/* * */
+	/* ALERTS */
+
+	await archiveExpiredAlertsTask();
 
 	/* * */
 	/* GTFS VALIDATIONS */

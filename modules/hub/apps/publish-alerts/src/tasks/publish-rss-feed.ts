@@ -2,6 +2,7 @@
 
 import { cacheDb } from '@tmlmobilidade/go-interfaces-cachedb';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
+import { buildPublicAlertsFilter } from '@tmlmobilidade/go-types-operation';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 import { createRssFeed, type RssRawItem } from '@tmlmobilidade/rss';
@@ -14,7 +15,7 @@ const RSS_FEED_URL = 'https://www.carrismetropolitana.pt/alerts';
 
 /* * */
 
-export async function publishRssFeed(agencyId: string) {
+export async function publishRssFeed(agencyId: string, now = Dates.now('Europe/Lisbon').unix_milliseconds) {
 	//
 
 	Logger.info({ message: `Starting build of RSS feed` });
@@ -25,21 +26,7 @@ export async function publishRssFeed(agencyId: string) {
 	// Retrieve active alerts from the database
 
 	const findResult = await goDb.operation.alerts.findMany(
-		{
-			$and: [
-				{
-					$or: [
-						{ publish_end_date: { $gte: Dates.now('Europe/Lisbon').unix_milliseconds } },
-						{ publish_end_date: null },
-						{ publish_end_date: undefined },
-						{ publish_end_date: { $exists: false } },
-					],
-					agency_id: agencyId,
-					publish_start_date: { $lte: Dates.now('Europe/Lisbon').unix_milliseconds },
-					publish_status: 'published',
-				},
-			],
-		},
+		buildPublicAlertsFilter(agencyId, now),
 		{
 			sort: { created_at: -1 },
 		},
