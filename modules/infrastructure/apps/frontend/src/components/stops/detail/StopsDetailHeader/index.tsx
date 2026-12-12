@@ -11,6 +11,7 @@ import { CloseButton, DeleteButton, HasPermission, IdTag, keepUrlParams, Lifecyc
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 
+import { StopsDetailExportButton } from '../StopsDetailExportButton';
 import { StopsDetailPatternsMenu } from '../StopsDetailPatternsMenu';
 
 /* * */
@@ -64,6 +65,7 @@ export function StopsDetailHeader() {
 			<Spacer />
 
 			<StopsDetailPatternsMenu />
+			<StopsDetailExportButton />
 
 			<HasPermission
 				action={PermissionCatalog.all.stops.actions.update}
