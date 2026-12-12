@@ -4,7 +4,10 @@ import { Client } from '@stomp/stompjs';
 
 /* * */
 
+//
+
 // Each SAE operator has its own RawDB schema and version despite sharing this broker.
+
 export const SIGA_OPERATORS = [
 	{ agencyId: 'HF', operatorId: 1, version: 'pt-imt-siga-hf-v1' },
 	{ agencyId: 'CAM', operatorId: 2, version: 'pt-imt-siga-cam-v1' },
@@ -19,7 +22,7 @@ export interface SigaSubscription {
 	version: typeof SIGA_OPERATORS[number]['version']
 }
 
-export interface SigaStompOptions {
+export interface SigaStompClientOptions {
 	brokerUrl: URL
 	password: string
 	username: string
@@ -27,14 +30,18 @@ export interface SigaStompOptions {
 
 /* * */
 
-export function createSigaStompClient(options: SigaStompOptions) {
-	const client = new Client({
-		brokerURL: options.brokerUrl.href,
+export function createSigaStompClient(stompOptions: SigaStompClientOptions) {
+	const stompClient = new Client({
+		brokerURL: stompOptions.brokerUrl.href,
+
+		//
+
 		// SAE authenticates this connection through STOMP CONNECT headers.
+
 		connectHeaders: {
 			host: '/',
-			login: options.username,
-			passcode: options.password,
+			login: stompOptions.username,
+			passcode: stompOptions.password,
 		},
 		debug: () => {},
 		heartbeatIncoming: 10_000,
@@ -43,22 +50,26 @@ export function createSigaStompClient(options: SigaStompOptions) {
 	});
 
 	return {
-		client,
+		stompClient,
+
+		//
+
 		// Subscribe to both raw message streams for every configured operator.
-		subscriptions: SIGA_OPERATORS.flatMap(operator => [
+
+		sigaSubscriptions: SIGA_OPERATORS.flatMap(sigaOperator => [
 			{
-				agencyId: operator.agencyId,
-				destination: `/exchange/vehicle.telemetry.op.${operator.operatorId}`,
-				operatorId: operator.operatorId,
+				agencyId: sigaOperator.agencyId,
+				destination: `/exchange/vehicle.telemetry.op.${sigaOperator.operatorId}`,
+				operatorId: sigaOperator.operatorId,
 				stream: 'vehicle_telemetry' as const,
-				version: operator.version,
+				version: sigaOperator.version,
 			},
 			{
-				agencyId: operator.agencyId,
-				destination: `/exchange/vehicle.state.op.${operator.operatorId}`,
-				operatorId: operator.operatorId,
+				agencyId: sigaOperator.agencyId,
+				destination: `/exchange/vehicle.state.op.${sigaOperator.operatorId}`,
+				operatorId: sigaOperator.operatorId,
 				stream: 'vehicle_state' as const,
-				version: operator.version,
+				version: sigaOperator.version,
 			},
 		]) satisfies SigaSubscription[],
 	};

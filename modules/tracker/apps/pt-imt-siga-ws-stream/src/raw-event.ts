@@ -15,7 +15,9 @@ import { type SigaSubscription } from './stomp.js';
 
 /* * */
 
-// This internal union keeps routing concise without merging operator schema definitions.
+//
+// Keep routing concise without merging operator schema definitions.
+
 export type RawSigaVehicleEvent =
   | RawVehicleEventPtImtSigaCamV1
   | RawVehicleEventPtImtSigaHfV1
@@ -23,51 +25,63 @@ export type RawSigaVehicleEvent =
 
 /* * */
 
-function getVehicleNumber(input: unknown) {
-	if (typeof input !== 'object' || input === null || Array.isArray(input)) return null;
+function getVehicleEntityId(sourceVehicleMessage: unknown) {
+	if (typeof sourceVehicleMessage !== 'object' || sourceVehicleMessage === null || Array.isArray(sourceVehicleMessage)) return null;
 
-	const vehicleNumber = (input as Record<string, unknown>).vehicle_number;
+	const sourceVehicleNumber = (sourceVehicleMessage as Record<string, unknown>).vehicle_number;
 
-	return typeof vehicleNumber === 'number' || typeof vehicleNumber === 'string'
-		? String(vehicleNumber)
+	return typeof sourceVehicleNumber === 'number' || typeof sourceVehicleNumber === 'string'
+		? String(sourceVehicleNumber)
 		: null;
 }
 
-function createEvent<T extends RawSigaVehicleEvent>(schema: ZodType<T>, subscription: SigaSubscription, input: unknown, receivedAt: number) {
-	const entityId = getVehicleNumber(input);
-	if (entityId === null) return null;
+function createOperatorRawVehicleEvent<TRawVehicleEvent extends RawSigaVehicleEvent>(rawVehicleEventSchema: ZodType<TRawVehicleEvent>, sigaSubscription: SigaSubscription, sourceVehicleMessage: unknown, receivedAtUnixMilliseconds: number) {
+	//
 
-	const hashable = {
-		agency_id: subscription.agencyId,
-		created_at: receivedAt,
-		entity_id: entityId,
+	const vehicleEntityId = getVehicleEntityId(sourceVehicleMessage);
+	if (vehicleEntityId === null) return null;
+
+	const hashableRawVehicleEvent = {
+		agency_id: sigaSubscription.agencyId,
+		created_at: receivedAtUnixMilliseconds,
+		entity_id: vehicleEntityId,
 		payload: {
-			vehicle_state: subscription.stream === 'vehicle_state' ? input : null,
-			vehicle_telemetry: subscription.stream === 'vehicle_telemetry' ? input : null,
+			vehicle_state: sigaSubscription.stream === 'vehicle_state' ? sourceVehicleMessage : null,
+			vehicle_telemetry: sigaSubscription.stream === 'vehicle_telemetry' ? sourceVehicleMessage : null,
 		},
-		version: subscription.version,
+		version: sigaSubscription.version,
 	};
-	const _id = createHash('sha256')
-		.update(JSON.stringify(hashable))
+
+	const rawVehicleEventId = createHash('sha256')
+		.update(JSON.stringify(hashableRawVehicleEvent))
 		.digest('hex');
+
+	//
 	// Validate the envelope while retaining the untouched broker message under its stream key.
-	const parsed = schema.safeParse({
-		...hashable,
-		_id,
-		received_at: receivedAt,
+
+	const parsedRawVehicleEvent = rawVehicleEventSchema.safeParse({
+		...hashableRawVehicleEvent,
+		_id: rawVehicleEventId,
+		received_at: receivedAtUnixMilliseconds,
 	});
 
-	return parsed.success ? parsed.data : null;
+	return parsedRawVehicleEvent.success ? parsedRawVehicleEvent.data : null;
 }
 
-export function createRawSigaEvent(subscription: SigaSubscription, input: unknown, receivedAt: number): null | RawSigaVehicleEvent {
-	// Operator identity selects the matching versioned schema and RawDB collection.
-	switch (subscription.operatorId) {
+/**
+ * Creates a raw Siga vehicle event from a source vehicle message.
+ * @param sigaSubscription The Siga subscription configuration.
+ * @param sourceVehicleMessage The source vehicle message from the Siga subscription.
+ * @param receivedAtUnixMilliseconds The Unix timestamp in milliseconds when the message was received.
+ * @returns The raw Siga vehicle event or null if the message is invalid.
+ */
+export function createRawSigaVehicleEvent(sigaSubscription: SigaSubscription, sourceVehicleMessage: unknown, receivedAtUnixMilliseconds: number): null | RawSigaVehicleEvent {
+	switch (sigaSubscription.operatorId) {
 		case 1:
-			return createEvent(RawVehicleEventPtImtSigaHfV1Schema, subscription, input, receivedAt);
+			return createOperatorRawVehicleEvent(RawVehicleEventPtImtSigaHfV1Schema, sigaSubscription, sourceVehicleMessage, receivedAtUnixMilliseconds);
 		case 2:
-			return createEvent(RawVehicleEventPtImtSigaCamV1Schema, subscription, input, receivedAt);
+			return createOperatorRawVehicleEvent(RawVehicleEventPtImtSigaCamV1Schema, sigaSubscription, sourceVehicleMessage, receivedAtUnixMilliseconds);
 		case 3:
-			return createEvent(RawVehicleEventPtImtSigaRodoesteV1Schema, subscription, input, receivedAt);
+			return createOperatorRawVehicleEvent(RawVehicleEventPtImtSigaRodoesteV1Schema, sigaSubscription, sourceVehicleMessage, receivedAtUnixMilliseconds);
 	}
 }
