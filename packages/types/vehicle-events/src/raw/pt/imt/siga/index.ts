@@ -1,3 +1,3 @@
-export * from './cam/v1.js';
-export * from './hf/v1.js';
-export * from './rodoeste/v1.js';
+export * from './cam/index.js';
+export * from './hf/index.js';
+export * from './rodoeste/index.js';
