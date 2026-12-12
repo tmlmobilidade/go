@@ -6,7 +6,7 @@ import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import crypto from 'node:crypto';
 
-import { type WebSocketSubscriptionConfig } from '../configs.js';
+import { SIGA_DATE_FORMAT, type WebSocketSubscriptionConfig } from '../configs.js';
 import { messagesCache } from '../utils/messages-cache.js';
 
 /* * */
@@ -43,8 +43,7 @@ export async function handleRodoesteVehicleTelemetryMessage(config: WebSocketSub
 	// and cache the latest messages for this operator and vehicle.
 
 	const createdAtUnixMilliseconds = Dates
-		.fromISO(validatedSourceVehicleMessage.last_message_datetime)
-		.setZone('Europe/Lisbon', 'rebase_utc')
+		.fromFormat(validatedSourceVehicleMessage.last_message_datetime, SIGA_DATE_FORMAT, 'Europe/Lisbon')
 		.unix_milliseconds;
 
 	let cachedVehicleTelemetryMessage = messagesCache.cachedRodoesteVehicleTelemetryMessages.get(validatedSourceVehicleMessage.vehicle_number);

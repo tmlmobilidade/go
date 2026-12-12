@@ -6,7 +6,7 @@ import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import crypto from 'node:crypto';
 
-import { type WebSocketSubscriptionConfig } from '../configs.js';
+import { SIGA_DATE_FORMAT, type WebSocketSubscriptionConfig } from '../configs.js';
 import { messagesCache } from '../utils/messages-cache.js';
 
 /* * */
@@ -39,13 +39,7 @@ export async function handleHfVehicleStateMessage(config: WebSocketSubscriptionC
 	}
 
 	//
-	// Prepare the timestamps for the raw vehicle event
-	// and cache the latest messages for this operator and vehicle.
-
-	const createdAtUnixMilliseconds = Dates
-		.fromISO(validatedSourceVehicleMessage.last_received_event)
-		.setZone('Europe/Lisbon', 'rebase_utc')
-		.unix_milliseconds;
+	// Cache the latest messages for this operator and vehicle.
 
 	let cachedVehicleStateMessage = messagesCache.cachedHfVehicleStateMessages.get(validatedSourceVehicleMessage.vehicle_number);
 
@@ -64,6 +58,13 @@ export async function handleHfVehicleStateMessage(config: WebSocketSubscriptionC
 		Logger.error({ message: `No vehicle telemetry message found for vehicle ${validatedSourceVehicleMessage.vehicle_number}.` });
 		return;
 	}
+
+	//
+	// Prepare the timestamp for the raw vehicle event
+
+	const createdAtUnixMilliseconds = Dates
+		.fromFormat(cachedVehicleTelemetryMessage.last_message_datetime, SIGA_DATE_FORMAT, 'Europe/Lisbon')
+		.unix_milliseconds;
 
 	//
 	// Setup the payload for the raw vehicle event.

@@ -50,7 +50,7 @@ export const RawVehicleEventPtImtSigaHfV1PayloadVehicleStateSchema = z.looseObje
 	seconds_from_last_stop: z.number().nullish(),
 	service_mode: z.string().nullish(),
 	service_mode_sequence: z.string().nullish(),
-	service_mode_timestamp: z.string(),
+	service_mode_timestamp: z.string().nullish(),
 	to_route: z.number().nullish(),
 	travelled: z.number().nullish(),
 	trip_id: z.string().nullish(),

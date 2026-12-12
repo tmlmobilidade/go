@@ -8,6 +8,11 @@ import { handleRodoesteVehicleStateMessage } from './handlers/handle-rodoeste-ve
 import { handleRodoesteVehicleTelemetryMessage } from './handlers/handle-rodoeste-vehicle-telemetry-message.js';
 
 /**
+ * The date format used by the SIGA WebSocket stream.
+ */
+export const SIGA_DATE_FORMAT = 'yyyy-MM-dd\'T\'HH:mm:ss';
+
+/**
  * A subscription definition type for the SIGA WebSocket stream.
  */
 export interface WebSocketSubscriptionConfig {
