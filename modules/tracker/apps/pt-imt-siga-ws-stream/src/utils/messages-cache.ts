@@ -7,10 +7,10 @@ import { type RawVehicleEventPtImtSigaCamV1PayloadVehicleState, type RawVehicleE
  * keyed by vehicle IDs to their message.
  */
 export const messagesCache = {
-	cachedCamVehicleStateMessages: new Map<number, RawVehicleEventPtImtSigaCamV1PayloadVehicleState>(),
-	cachedCamVehicleTelemetryMessages: new Map<number, RawVehicleEventPtImtSigaCamV1PayloadVehicleTelemetry>(),
-	cachedHfVehicleStateMessages: new Map<number, RawVehicleEventPtImtSigaHfV1PayloadVehicleState>(),
-	cachedHfVehicleTelemetryMessages: new Map<number, RawVehicleEventPtImtSigaHfV1PayloadVehicleTelemetry>(),
-	cachedRodoesteVehicleStateMessages: new Map<number, RawVehicleEventPtImtSigaRodoesteV1PayloadVehicleState>(),
-	cachedRodoesteVehicleTelemetryMessages: new Map<number, RawVehicleEventPtImtSigaRodoesteV1PayloadVehicleTelemetry>(),
+	cachedCamStateMessages: new Map<number, RawVehicleEventPtImtSigaCamV1PayloadVehicleState>(),
+	cachedCamTelemetryMessages: new Map<number, RawVehicleEventPtImtSigaCamV1PayloadVehicleTelemetry>(),
+	cachedHfStateMessages: new Map<number, RawVehicleEventPtImtSigaHfV1PayloadVehicleState>(),
+	cachedHfTelemetryMessages: new Map<number, RawVehicleEventPtImtSigaHfV1PayloadVehicleTelemetry>(),
+	cachedRodoesteStateMessages: new Map<number, RawVehicleEventPtImtSigaRodoesteV1PayloadVehicleState>(),
+	cachedRodoesteTelemetryMessages: new Map<number, RawVehicleEventPtImtSigaRodoesteV1PayloadVehicleTelemetry>(),
 };

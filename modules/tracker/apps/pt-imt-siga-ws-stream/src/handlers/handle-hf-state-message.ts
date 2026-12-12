@@ -1,7 +1,7 @@
 /* * */
 
 import { imtSigaHfWriter } from '@/utils/writers.js';
-import { type HashableRawVehicleEvent, type RawVehicleEventPtImtSigaHfV1, type RawVehicleEventPtImtSigaHfV1PayloadVehicleTelemetry, RawVehicleEventPtImtSigaHfV1PayloadVehicleTelemetrySchema, RawVehicleEventPtImtSigaHfV1Schema } from '@tmlmobilidade/go-types-vehicle-events';
+import { type HashableRawVehicleEvent, type RawVehicleEventPtImtSigaHfV1, type RawVehicleEventPtImtSigaHfV1PayloadVehicleState, RawVehicleEventPtImtSigaHfV1PayloadVehicleStateSchema, RawVehicleEventPtImtSigaHfV1Schema } from '@tmlmobilidade/go-types-vehicle-events';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import crypto from 'node:crypto';
@@ -11,16 +11,16 @@ import { messagesCache } from '../utils/messages-cache.js';
 
 /* * */
 
-export async function handleHfVehicleTelemetryMessage(config: WebSocketSubscriptionConfig, stompFrameBody: string) {
+export async function handleHfStateMessage(config: WebSocketSubscriptionConfig, stompFrameBody: string) {
 	//
 
 	//
 	// Receive and decode the provider's JSON message.
 
-	let decodedSourceVehicleMessage: unknown;
+	let decodedStateMessage: unknown;
 
 	try {
-		decodedSourceVehicleMessage = JSON.parse(stompFrameBody);
+		decodedStateMessage = JSON.parse(stompFrameBody);
 	} catch (error) {
 		Logger.error({ error, message: `Received an invalid JSON for ${config.destination}.` });
 		return;
@@ -28,41 +28,35 @@ export async function handleHfVehicleTelemetryMessage(config: WebSocketSubscript
 
 	//
 	// Validate the message against the schema for its operator and subscription.
+	// Cache it if valid, for this operator and vehicle.
 
-	let validatedSourceVehicleMessage: RawVehicleEventPtImtSigaHfV1PayloadVehicleTelemetry;
+	let validatedStateMessage: RawVehicleEventPtImtSigaHfV1PayloadVehicleState;
 
 	try {
-		validatedSourceVehicleMessage = RawVehicleEventPtImtSigaHfV1PayloadVehicleTelemetrySchema.parse(decodedSourceVehicleMessage);
+		validatedStateMessage = RawVehicleEventPtImtSigaHfV1PayloadVehicleStateSchema.parse(decodedStateMessage);
+		messagesCache.cachedHfStateMessages.set(validatedStateMessage.vehicle_number, validatedStateMessage);
 	} catch (error) {
 		Logger.error({ error, message: `Discarded an invalid ${config.subscriptionType} message for operator ${config.operatorId}.` });
 		return;
 	}
 
 	//
-	// Prepare the timestamps for the raw vehicle event
-	// and cache the latest messages for this operator and vehicle.
-
-	const createdAtUnixMilliseconds = Dates
-		.fromFormat(validatedSourceVehicleMessage.last_message_datetime, SIGA_DATE_FORMAT, 'Europe/Lisbon')
-		.unix_milliseconds;
-
-	let cachedVehicleTelemetryMessage = messagesCache.cachedHfVehicleTelemetryMessages.get(validatedSourceVehicleMessage.vehicle_number);
-
-	if (!cachedVehicleTelemetryMessage) {
-		messagesCache.cachedHfVehicleTelemetryMessages.set(validatedSourceVehicleMessage.vehicle_number, validatedSourceVehicleMessage);
-		cachedVehicleTelemetryMessage = validatedSourceVehicleMessage;
-	}
-
-	//
 	// Retrieve the latest vehicle telemetry message for this vehicle.
 	// Exit if no message is found.
 
-	const cachedVehicleStateMessage = messagesCache.cachedHfVehicleStateMessages.get(validatedSourceVehicleMessage.vehicle_number);
+	const cachedTelemetryMessage = messagesCache.cachedHfTelemetryMessages.get(validatedStateMessage.vehicle_number);
 
-	if (!cachedVehicleStateMessage) {
-		Logger.error({ message: `No vehicle state message found for vehicle ${validatedSourceVehicleMessage.vehicle_number}.` });
+	if (!cachedTelemetryMessage) {
+		Logger.error({ message: `No vehicle telemetry message found for vehicle ${validatedStateMessage.vehicle_number}.` });
 		return;
 	}
+
+	//
+	// Prepare the timestamp for the raw vehicle event
+
+	const createdAtUnixMilliseconds = Dates
+		.fromFormat(cachedTelemetryMessage.last_message_datetime, SIGA_DATE_FORMAT, 'Europe/Lisbon')
+		.unix_milliseconds;
 
 	//
 	// Setup the payload for the raw vehicle event.
@@ -70,10 +64,10 @@ export async function handleHfVehicleTelemetryMessage(config: WebSocketSubscript
 	const hashableRawEvent: HashableRawVehicleEvent<RawVehicleEventPtImtSigaHfV1> = {
 		agency_id: 'REUCE',
 		created_at: createdAtUnixMilliseconds,
-		entity_id: String(cachedVehicleTelemetryMessage.vehicle_number),
+		entity_id: String(validatedStateMessage.vehicle_number),
 		payload: {
-			vehicle_state: cachedVehicleStateMessage,
-			vehicle_telemetry: cachedVehicleTelemetryMessage,
+			vehicle_state: validatedStateMessage,
+			vehicle_telemetry: cachedTelemetryMessage,
 		},
 		version: 'pt-imt-siga-hf-v1',
 	};
