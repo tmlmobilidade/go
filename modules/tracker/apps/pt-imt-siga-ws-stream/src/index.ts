@@ -9,6 +9,7 @@ import { createSigaStompClient } from './stomp.js';
 
 /* * */
 
+// Read the broker settings from the environment without exposing credentials in logs.
 function requiredEnv(name: string) {
 	const value = process.env[name];
 	if (!value) throw new Error(`Set ${name}.`);
@@ -19,6 +20,7 @@ const brokerUrl = new URL(requiredEnv('PT_IMT_SIGA_SAE_WS_URL'));
 const username = requiredEnv('PT_IMT_SIGA_SAE_WS_USERNAME');
 const password = requiredEnv('PT_IMT_SIGA_SAE_WS_PASSWORD');
 
+// The broker only supports TLS WebSocket connections.
 if (brokerUrl.protocol !== 'wss:') {
 	throw new Error('PT_IMT_SIGA_SAE_WS_URL must use WSS.');
 }
@@ -31,6 +33,7 @@ const { client, subscriptions } = createSigaStompClient({
 
 /* * */
 
+// Reject malformed frames before they reach the operator-specific raw schemas.
 function parseFrameBody(body: string, subscription: string) {
 	try {
 		return JSON.parse(body) as unknown;
@@ -40,6 +43,7 @@ function parseFrameBody(body: string, subscription: string) {
 	}
 }
 
+// Validate and store each broker message as a separate raw event.
 async function persistEvent(subscription: (typeof subscriptions)[number], input: unknown) {
 	const timer = new Timer();
 	const receivedAt = Dates.now('utc').unix_milliseconds;
@@ -51,6 +55,7 @@ async function persistEvent(subscription: (typeof subscriptions)[number], input:
 	}
 
 	try {
+		// Keep the event schema and MongoDB collection aligned by operator.
 		switch (event.version) {
 			case 'pt-imt-siga-cam-v1':
 				await rawDb.vehicleEvents.ptImtSigaCam.bulkWrite([{
@@ -88,6 +93,7 @@ async function persistEvent(subscription: (typeof subscriptions)[number], input:
 /* * */
 
 client.onConnect = () => {
+	// State and telemetry remain independent events, preserving each source payload.
 	for (const subscription of subscriptions) {
 		client.subscribe(subscription.destination, (frame) => {
 			const input = parseFrameBody(frame.body, subscription.destination);
@@ -103,6 +109,7 @@ client.onConnect = () => {
 	});
 };
 
+// Stop the client after the broker rejects the STOMP connection.
 client.onStompError = (frame) => {
 	const message = frame.headers.message;
 	Logger.error({ message: message ? `SIGA STOMP broker error: ${message}.` : 'SIGA STOMP broker rejected the connection.' });

@@ -105,7 +105,7 @@ export const RawVehicleEventPtImtSigaHfV1PayloadSchema = z.object({
 });
 
 export const RawVehicleEventPtImtSigaHfV1Schema = RawVehicleEventBaseSchema.extend({
-	agency_id: z.literal('HF'),
+	agency_id: z.literal('REUCE'),
 	payload: RawVehicleEventPtImtSigaHfV1PayloadSchema,
 	version: z.literal('pt-imt-siga-hf-v1'),
 });

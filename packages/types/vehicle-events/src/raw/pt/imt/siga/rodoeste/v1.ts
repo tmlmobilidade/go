@@ -105,7 +105,7 @@ export const RawVehicleEventPtImtSigaRodoesteV1PayloadSchema = z.object({
 });
 
 export const RawVehicleEventPtImtSigaRodoesteV1Schema = RawVehicleEventBaseSchema.extend({
-	agency_id: z.literal('RODOESTE'),
+	agency_id: z.literal('4R614'),
 	payload: RawVehicleEventPtImtSigaRodoesteV1PayloadSchema,
 	version: z.literal('pt-imt-siga-rodoeste-v1'),
 });

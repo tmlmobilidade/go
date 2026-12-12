@@ -105,7 +105,7 @@ export const RawVehicleEventPtImtSigaCamV1PayloadSchema = z.object({
 });
 
 export const RawVehicleEventPtImtSigaCamV1Schema = RawVehicleEventBaseSchema.extend({
-	agency_id: z.literal('CAM'),
+	agency_id: z.literal('GFQYB'),
 	payload: RawVehicleEventPtImtSigaCamV1PayloadSchema,
 	version: z.literal('pt-imt-siga-cam-v1'),
 });

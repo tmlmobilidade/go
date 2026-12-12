@@ -15,6 +15,7 @@ import { type SigaSubscription } from './stomp.js';
 
 /* * */
 
+// This internal union keeps routing concise without merging operator schema definitions.
 export type RawSigaVehicleEvent =
   | RawVehicleEventPtImtSigaCamV1
   | RawVehicleEventPtImtSigaHfV1
@@ -49,6 +50,7 @@ function createEvent<T extends RawSigaVehicleEvent>(schema: ZodType<T>, subscrip
 	const _id = createHash('sha256')
 		.update(JSON.stringify(hashable))
 		.digest('hex');
+	// Validate the envelope while retaining the untouched broker message under its stream key.
 	const parsed = schema.safeParse({
 		...hashable,
 		_id,
@@ -59,6 +61,7 @@ function createEvent<T extends RawSigaVehicleEvent>(schema: ZodType<T>, subscrip
 }
 
 export function createRawSigaEvent(subscription: SigaSubscription, input: unknown, receivedAt: number): null | RawSigaVehicleEvent {
+	// Operator identity selects the matching versioned schema and RawDB collection.
 	switch (subscription.operatorId) {
 		case 1:
 			return createEvent(RawVehicleEventPtImtSigaHfV1Schema, subscription, input, receivedAt);

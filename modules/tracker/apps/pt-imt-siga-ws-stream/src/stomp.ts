@@ -4,6 +4,7 @@ import { Client } from '@stomp/stompjs';
 
 /* * */
 
+// Each SAE operator has its own RawDB schema and version despite sharing this broker.
 export const SIGA_OPERATORS = [
 	{ agencyId: 'HF', operatorId: 1, version: 'pt-imt-siga-hf-v1' },
 	{ agencyId: 'CAM', operatorId: 2, version: 'pt-imt-siga-cam-v1' },
@@ -29,6 +30,7 @@ export interface SigaStompOptions {
 export function createSigaStompClient(options: SigaStompOptions) {
 	const client = new Client({
 		brokerURL: options.brokerUrl.href,
+		// SAE authenticates this connection through STOMP CONNECT headers.
 		connectHeaders: {
 			host: '/',
 			login: options.username,
@@ -42,6 +44,7 @@ export function createSigaStompClient(options: SigaStompOptions) {
 
 	return {
 		client,
+		// Subscribe to both raw message streams for every configured operator.
 		subscriptions: SIGA_OPERATORS.flatMap(operator => [
 			{
 				agencyId: operator.agencyId,
