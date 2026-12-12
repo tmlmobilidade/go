@@ -11,16 +11,16 @@ import { messagesCache } from '../utils/messages-cache.js';
 
 /* * */
 
-export async function handleRodoesteVehicleTelemetryMessage(config: WebSocketSubscriptionConfig, stompFrameBody: string) {
+export async function handleRodoesteTelemetryMessage(config: WebSocketSubscriptionConfig, stompFrameBody: string) {
 	//
 
 	//
 	// Receive and decode the provider's JSON message.
 
-	let decodedSourceVehicleMessage: unknown;
+	let decodedTelemetryMessage: unknown;
 
 	try {
-		decodedSourceVehicleMessage = JSON.parse(stompFrameBody);
+		decodedTelemetryMessage = JSON.parse(stompFrameBody);
 	} catch (error) {
 		Logger.error({ error, message: `Received an invalid JSON for ${config.destination}.` });
 		return;
@@ -28,52 +28,43 @@ export async function handleRodoesteVehicleTelemetryMessage(config: WebSocketSub
 
 	//
 	// Validate the message against the schema for its operator and subscription.
+	// Cache it if valid, for this operator and vehicle.
 
-	let validatedSourceVehicleMessage: RawVehicleEventPtImtSigaRodoesteV1PayloadVehicleTelemetry;
+	let validatedTelemetryMessage: RawVehicleEventPtImtSigaRodoesteV1PayloadVehicleTelemetry;
 
 	try {
-		validatedSourceVehicleMessage = RawVehicleEventPtImtSigaRodoesteV1PayloadVehicleTelemetrySchema.parse(decodedSourceVehicleMessage);
+		validatedTelemetryMessage = RawVehicleEventPtImtSigaRodoesteV1PayloadVehicleTelemetrySchema.parse(decodedTelemetryMessage);
+		messagesCache.cachedRodoesteTelemetryMessages.set(validatedTelemetryMessage.vehicle_number, validatedTelemetryMessage);
 	} catch (error) {
 		Logger.error({ error, message: `Discarded an invalid ${config.subscriptionType} message for operator ${config.operatorId}.` });
 		return;
 	}
 
 	//
-	// Prepare the timestamps for the raw vehicle event
-	// and cache the latest messages for this operator and vehicle.
-
-	const createdAtUnixMilliseconds = Dates
-		.fromFormat(validatedSourceVehicleMessage.last_message_datetime, SIGA_DATE_FORMAT, 'Europe/Lisbon')
-		.unix_milliseconds;
-
-	let cachedVehicleTelemetryMessage = messagesCache.cachedRodoesteVehicleTelemetryMessages.get(validatedSourceVehicleMessage.vehicle_number);
-
-	if (!cachedVehicleTelemetryMessage) {
-		messagesCache.cachedRodoesteVehicleTelemetryMessages.set(validatedSourceVehicleMessage.vehicle_number, validatedSourceVehicleMessage);
-		cachedVehicleTelemetryMessage = validatedSourceVehicleMessage;
-	}
-
-	//
-	// Retrieve the latest vehicle telemetry message for this vehicle.
+	// Retrieve the latest vehicle state message for this vehicle.
 	// Exit if no message is found.
 
-	const cachedVehicleStateMessage = messagesCache.cachedRodoesteVehicleStateMessages.get(validatedSourceVehicleMessage.vehicle_number);
+	const cachedStateMessage = messagesCache.cachedRodoesteStateMessages.get(validatedTelemetryMessage.vehicle_number);
 
-	if (!cachedVehicleStateMessage) {
-		Logger.error({ message: `No vehicle state message found for vehicle ${validatedSourceVehicleMessage.vehicle_number}.` });
+	if (!cachedStateMessage) {
+		Logger.error({ message: `No vehicle state message found for vehicle ${validatedTelemetryMessage.vehicle_number}.` });
 		return;
 	}
 
 	//
 	// Setup the payload for the raw vehicle event.
 
+	const createdAtUnixMilliseconds = Dates
+		.fromFormat(validatedTelemetryMessage.last_message_datetime, SIGA_DATE_FORMAT, 'Europe/Lisbon')
+		.unix_milliseconds;
+
 	const hashableRawEvent: HashableRawVehicleEvent<RawVehicleEventPtImtSigaRodoesteV1> = {
 		agency_id: '4R614',
 		created_at: createdAtUnixMilliseconds,
-		entity_id: String(cachedVehicleTelemetryMessage.vehicle_number),
+		entity_id: String(cachedStateMessage.vehicle_number),
 		payload: {
-			vehicle_state: cachedVehicleStateMessage,
-			vehicle_telemetry: cachedVehicleTelemetryMessage,
+			vehicle_state: cachedStateMessage,
+			vehicle_telemetry: validatedTelemetryMessage,
 		},
 		version: 'pt-imt-siga-rodoeste-v1',
 	};

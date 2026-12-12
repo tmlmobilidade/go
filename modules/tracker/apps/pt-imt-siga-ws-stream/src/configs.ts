@@ -1,11 +1,11 @@
 /* * */
 
-import { handleCamVehicleStateMessage } from './handlers/handle-cam-vehicle-state-message.js';
-import { handleCamVehicleTelemetryMessage } from './handlers/handle-cam-vehicle-telemetry-message.js';
+import { handleCamStateMessage } from './handlers/handle-cam-state-message.js';
+import { handleCamTelemetryMessage } from './handlers/handle-cam-telemetry-message.js';
 import { handleHfStateMessage } from './handlers/handle-hf-state-message.js';
 import { handleHfTelemetryMessage } from './handlers/handle-hf-telemetry-message.js';
-import { handleRodoesteVehicleStateMessage } from './handlers/handle-rodoeste-vehicle-state-message.js';
-import { handleRodoesteVehicleTelemetryMessage } from './handlers/handle-rodoeste-vehicle-telemetry-message.js';
+import { handleRodoesteStateMessage } from './handlers/handle-rodoeste-state-message.js';
+import { handleRodoesteTelemetryMessage } from './handlers/handle-rodoeste-telemetry-message.js';
 
 /**
  * The date format used by the SIGA WebSocket stream.
@@ -46,33 +46,33 @@ export const webSocketSubscriptionConfigs: WebSocketSubscriptionConfig[] = [
 	//
 	// For operator 2 (Rodoeste)
 
-	// {
-	// 	destination: '/exchange/vehicle.telemetry.op.2',
-	// 	onMessage: handleRodoesteVehicleTelemetryMessage,
-	// 	operatorId: 2,
-	// 	subscriptionType: 'vehicle_telemetry',
-	// },
-	// {
-	// 	destination: '/exchange/vehicle.state.op.2',
-	// 	onMessage: handleRodoesteVehicleStateMessage,
-	// 	operatorId: 2,
-	// 	subscriptionType: 'vehicle_state',
-	// },
+	{
+		destination: '/exchange/vehicle.telemetry.op.2',
+		onMessage: handleRodoesteTelemetryMessage,
+		operatorId: 2,
+		subscriptionType: 'vehicle_telemetry',
+	},
+	{
+		destination: '/exchange/vehicle.state.op.2',
+		onMessage: handleRodoesteStateMessage,
+		operatorId: 2,
+		subscriptionType: 'vehicle_state',
+	},
 
 	//
 	// For operator 3 (CAM)
 
-	// {
-	// 	destination: '/exchange/vehicle.telemetry.op.3',
-	// 	onMessage: handleCamVehicleTelemetryMessage,
-	// 	operatorId: 3,
-	// 	subscriptionType: 'vehicle_telemetry',
-	// },
-	// {
-	// 	destination: '/exchange/vehicle.state.op.3',
-	// 	onMessage: handleCamVehicleStateMessage,
-	// 	operatorId: 3,
-	// 	subscriptionType: 'vehicle_state',
-	// },
+	{
+		destination: '/exchange/vehicle.telemetry.op.3',
+		onMessage: handleCamTelemetryMessage,
+		operatorId: 3,
+		subscriptionType: 'vehicle_telemetry',
+	},
+	{
+		destination: '/exchange/vehicle.state.op.3',
+		onMessage: handleCamStateMessage,
+		operatorId: 3,
+		subscriptionType: 'vehicle_state',
+	},
 
 ];
