@@ -72,7 +72,7 @@ export async function handleHfVehicleStateMessage(config: WebSocketSubscriptionC
 	const hashableRawEvent: HashableRawVehicleEvent<RawVehicleEventPtImtSigaHfV1> = {
 		agency_id: 'REUCE',
 		created_at: createdAtUnixMilliseconds,
-		entity_id: '',
+		entity_id: String(cachedVehicleStateMessage.vehicle_number),
 		payload: {
 			vehicle_state: cachedVehicleStateMessage,
 			vehicle_telemetry: cachedVehicleTelemetryMessage,

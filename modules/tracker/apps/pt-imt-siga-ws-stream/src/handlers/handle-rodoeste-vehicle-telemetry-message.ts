@@ -70,7 +70,7 @@ export async function handleRodoesteVehicleTelemetryMessage(config: WebSocketSub
 	const hashableRawEvent: HashableRawVehicleEvent<RawVehicleEventPtImtSigaRodoesteV1> = {
 		agency_id: '4R614',
 		created_at: createdAtUnixMilliseconds,
-		entity_id: '',
+		entity_id: String(cachedVehicleTelemetryMessage.vehicle_number),
 		payload: {
 			vehicle_state: cachedVehicleStateMessage,
 			vehicle_telemetry: cachedVehicleTelemetryMessage,

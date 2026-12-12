@@ -70,7 +70,7 @@ export async function handleCamVehicleTelemetryMessage(config: WebSocketSubscrip
 	const hashableRawEvent: HashableRawVehicleEvent<RawVehicleEventPtImtSigaCamV1> = {
 		agency_id: 'GFQYB',
 		created_at: createdAtUnixMilliseconds,
-		entity_id: '',
+		entity_id: String(cachedVehicleTelemetryMessage.vehicle_number),
 		payload: {
 			vehicle_state: cachedVehicleStateMessage,
 			vehicle_telemetry: cachedVehicleTelemetryMessage,
