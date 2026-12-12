@@ -1,13 +1,6 @@
 /* * */
 
-import {
-	type RawVehicleEventPtImtSigaCamV1,
-	RawVehicleEventPtImtSigaCamV1Schema,
-	type RawVehicleEventPtImtSigaHfV1,
-	RawVehicleEventPtImtSigaHfV1Schema,
-	type RawVehicleEventPtImtSigaRodoesteV1,
-	RawVehicleEventPtImtSigaRodoesteV1Schema,
-} from '@tmlmobilidade/go-types-vehicle-events';
+import { type RawVehicleEventPtImtSigaCamV1, RawVehicleEventPtImtSigaCamV1Schema, type RawVehicleEventPtImtSigaHfV1, RawVehicleEventPtImtSigaHfV1Schema, type RawVehicleEventPtImtSigaRodoesteV1, RawVehicleEventPtImtSigaRodoesteV1Schema } from '@tmlmobilidade/go-types-vehicle-events';
 import { createHash } from 'node:crypto';
 import { type ZodType } from 'zod';
 

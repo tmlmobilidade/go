@@ -1,6 +1,6 @@
 # IMT SIGA WebSocket tracker
 
-The worker connects to SAE's STOMP-over-WebSocket broker and subscribes to vehicle-state and vehicle-telemetry streams for all three operators. Each incoming STOMP message is stored as its own raw event; its source object is preserved under `payload.vehicle_state` or `payload.vehicle_telemetry`, with the other sub-object set to `null`.
+The worker connects to SAE's STOMP-over-WebSocket broker and subscribes to vehicle-state and vehicle-telemetry streams for all three operators. Each incoming STOMP message is stored immediately as its own raw event; its source object is preserved under `payload.vehicle_state` or `payload.vehicle_telemetry`, with the other sub-object set to `null`.
 
 The worker sends the configured username and password as STOMP `login` and `passcode` headers over WSS. This is distinct from the browser's OIDC login; the browser's broker authentication headers are not the user's OIDC access token. Do not put credentials in source control; configure them as runtime secrets.
 
