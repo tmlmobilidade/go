@@ -28,8 +28,8 @@ self.addEventListener('message', async (event) => {
 		const agencyRow = parseCsv('agency.txt', await agencyFile.async('string'));
 		const feedInfoRow = parseCsv('feed_info.txt', await feedInfoFile.async('string'));
 		const error = createValidationErrorMap(locale);
-		const agency = GtfsAgencySchema.safeParse(agencyRow, { error });
-		const feedInfo = GtfsFeedInfoSchema.safeParse(feedInfoRow, { error });
+		const agency = GtfsAgencySchema.pick({ agency_id: true, agency_name: true }).safeParse(agencyRow, { error });
+		const feedInfo = GtfsFeedInfoSchema.pick({ feed_end_date: true, feed_start_date: true }).partial().safeParse(feedInfoRow, { error });
 		const errors = [
 			...(!agency.success ? [`agency.txt: ${formatValidationError(agency.error, locale)}`] : []),
 			...(!feedInfo.success ? [`feed_info.txt: ${formatValidationError(feedInfo.error, locale)}`] : []),
