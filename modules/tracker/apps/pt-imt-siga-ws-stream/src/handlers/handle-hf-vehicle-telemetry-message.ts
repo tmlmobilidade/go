@@ -1,7 +1,7 @@
 /* * */
 
 import { imtSigaHfWriter } from '@/utils/writers.js';
-import { type HashableRawVehicleEvent, RawVehicleEventPtImtSigaCamV1PayloadVehicleTelemetrySchema, type RawVehicleEventPtImtSigaHfV1, type RawVehicleEventPtImtSigaHfV1PayloadVehicleTelemetry, RawVehicleEventPtImtSigaHfV1Schema } from '@tmlmobilidade/go-types-vehicle-events';
+import { type HashableRawVehicleEvent, type RawVehicleEventPtImtSigaHfV1, type RawVehicleEventPtImtSigaHfV1PayloadVehicleTelemetry, RawVehicleEventPtImtSigaHfV1PayloadVehicleTelemetrySchema, RawVehicleEventPtImtSigaHfV1Schema } from '@tmlmobilidade/go-types-vehicle-events';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import crypto from 'node:crypto';
@@ -32,7 +32,7 @@ export async function handleHfVehicleTelemetryMessage(config: WebSocketSubscript
 	let validatedSourceVehicleMessage: RawVehicleEventPtImtSigaHfV1PayloadVehicleTelemetry;
 
 	try {
-		validatedSourceVehicleMessage = RawVehicleEventPtImtSigaCamV1PayloadVehicleTelemetrySchema.parse(decodedSourceVehicleMessage);
+		validatedSourceVehicleMessage = RawVehicleEventPtImtSigaHfV1PayloadVehicleTelemetrySchema.parse(decodedSourceVehicleMessage);
 	} catch (error) {
 		Logger.error({ error, message: `Discarded an invalid ${config.subscriptionType} message for operator ${config.operatorId}.` });
 		return;
