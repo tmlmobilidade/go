@@ -98,8 +98,8 @@ export const RawVehicleEventPtImtSigaRodoesteV1VehicleTelemetrySchema = z.looseO
 });
 
 export const RawVehicleEventPtImtSigaRodoesteV1PayloadSchema = z.object({
-	vehicle_state: RawVehicleEventPtImtSigaRodoesteV1VehicleStateSchema.nullable(),
-	vehicle_telemetry: RawVehicleEventPtImtSigaRodoesteV1VehicleTelemetrySchema.nullable(),
+	vehicle_state: RawVehicleEventPtImtSigaRodoesteV1VehicleStateSchema,
+	vehicle_telemetry: RawVehicleEventPtImtSigaRodoesteV1VehicleTelemetrySchema,
 });
 
 export const RawVehicleEventPtImtSigaRodoesteV1Schema = RawVehicleEventBaseSchema.extend({
