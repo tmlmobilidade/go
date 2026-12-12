@@ -37,7 +37,7 @@ self.addEventListener('message', async (event) => {
 		if (errors.length) throw new Error(errors.join('\n'));
 		if (!agency.success || !feedInfo.success) return;
 
-		self.postMessage({ agency: agency.data, error: null, feed_info: feedInfo.data });
+		self.postMessage({ agency: agencyRow, error: null, feed_info: feedInfoRow });
 	} catch (error) {
 		// Plain objects retain the message reliably across the worker boundary.
 		self.postMessage({ error: { message: error instanceof Error ? error.message : 'Unknown error' } });
