@@ -33,6 +33,6 @@ export async function parseRawVehicleEventPtImtSigaRodoesteV1(doc: RawVehicleEve
 		speed: doc.payload.vehicle_telemetry.odo_speed ?? doc.payload.vehicle_telemetry.gps_speed ?? null,
 		stop_id: doc.payload.vehicle_state.current_stop ?? doc.payload.vehicle_state.last_stop_code ?? null,
 		trip_id: doc.payload.vehicle_state.trip_id,
-		vehicle_id: doc.payload.vehicle_telemetry.vehicle_number,
+		vehicle_id: String(doc.payload.vehicle_telemetry.vehicle_number),
 	});
 }
