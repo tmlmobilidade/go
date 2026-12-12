@@ -3,5 +3,8 @@ export * from './cimbal/v1.js';
 export * from './cimra/index.js';
 export * from './cimrc/index.js';
 export * from './cimts/v1.js';
+export * from './imt/siga/cam/v1.js';
+export * from './imt/siga/hf/v1.js';
+export * from './imt/siga/rodoeste/v1.js';
 export * from './tml/index.js';
 export * from './tmp/index.js';

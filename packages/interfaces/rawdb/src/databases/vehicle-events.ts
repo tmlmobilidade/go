@@ -10,6 +10,9 @@ import { type RawVehicleEventPtCimrcSit, RawVehicleEventPtCimrcSitSchema } from 
 import { type RawVehicleEventPtCimraCiraBusway, RawVehicleEventPtCimraCiraBuswaySchema } from '@tmlmobilidade/go-types-vehicle-events';
 import { type RawVehicleEventPtCimatFlaviamobil, RawVehicleEventPtCimatFlaviamobilSchema } from '@tmlmobilidade/go-types-vehicle-events';
 import { type RawVehicleEventPtCimtsV1, RawVehicleEventPtCimtsV1Schema } from '@tmlmobilidade/go-types-vehicle-events';
+import { type RawVehicleEventPtImtSigaCamV1, RawVehicleEventPtImtSigaCamV1Schema } from '@tmlmobilidade/go-types-vehicle-events';
+import { type RawVehicleEventPtImtSigaHfV1, RawVehicleEventPtImtSigaHfV1Schema } from '@tmlmobilidade/go-types-vehicle-events';
+import { type RawVehicleEventPtImtSigaRodoesteV1, RawVehicleEventPtImtSigaRodoesteV1Schema } from '@tmlmobilidade/go-types-vehicle-events';
 import { type RawVehicleEventPtTmlCcfl, RawVehicleEventPtTmlCcflSchema } from '@tmlmobilidade/go-types-vehicle-events';
 import { type RawVehicleEventPtTmlCmAlsa, RawVehicleEventPtTmlCmAlsaSchema } from '@tmlmobilidade/go-types-vehicle-events';
 import { type RawVehicleEventPtTmlCmRl, RawVehicleEventPtTmlCmRlSchema } from '@tmlmobilidade/go-types-vehicle-events';
@@ -43,6 +46,9 @@ export class VehicleEventsDatabase {
 	public readonly ptCimtsPr6ac: MongoInterfaceTemplate<RawVehicleEventPtCimtsV1, RawVehicleEventPtCimtsV1>;
 	public readonly ptCimtsPs9a5: MongoInterfaceTemplate<RawVehicleEventPtCimtsV1, RawVehicleEventPtCimtsV1>;
 	public readonly ptCimtsReiht: MongoInterfaceTemplate<RawVehicleEventPtCimtsV1, RawVehicleEventPtCimtsV1>;
+	public readonly ptImtSigaCam: MongoInterfaceTemplate<RawVehicleEventPtImtSigaCamV1, RawVehicleEventPtImtSigaCamV1>;
+	public readonly ptImtSigaHf: MongoInterfaceTemplate<RawVehicleEventPtImtSigaHfV1, RawVehicleEventPtImtSigaHfV1>;
+	public readonly ptImtSigaRodoeste: MongoInterfaceTemplate<RawVehicleEventPtImtSigaRodoesteV1, RawVehicleEventPtImtSigaRodoesteV1>;
 	public readonly ptTmlCcfl: MongoInterfaceTemplate<RawVehicleEventPtTmlCcfl, RawVehicleEventPtTmlCcfl>;
 	public readonly ptTmlCmAlsa: MongoInterfaceTemplate<RawVehicleEventPtTmlCmAlsa, RawVehicleEventPtTmlCmAlsa>;
 	public readonly ptTmlCmRl: MongoInterfaceTemplate<RawVehicleEventPtTmlCmRl, RawVehicleEventPtTmlCmRl>;
@@ -78,6 +84,9 @@ export class VehicleEventsDatabase {
 		this.ptCimtsPr6ac = new MongoInterfaceTemplate<RawVehicleEventPtCimtsV1, RawVehicleEventPtCimtsV1>('pt-cimts-pr6ac', this.database, RawVehicleEventPtCimtsV1Schema, vehicleEventsIndexes);
 		this.ptCimtsPs9a5 = new MongoInterfaceTemplate<RawVehicleEventPtCimtsV1, RawVehicleEventPtCimtsV1>('pt-cimts-ps9a5', this.database, RawVehicleEventPtCimtsV1Schema, vehicleEventsIndexes);
 		this.ptCimtsReiht = new MongoInterfaceTemplate<RawVehicleEventPtCimtsV1, RawVehicleEventPtCimtsV1>('pt-cimts-reiht', this.database, RawVehicleEventPtCimtsV1Schema, vehicleEventsIndexes);
+		this.ptImtSigaCam = new MongoInterfaceTemplate<RawVehicleEventPtImtSigaCamV1, RawVehicleEventPtImtSigaCamV1>('pt-imt-siga-cam', this.database, RawVehicleEventPtImtSigaCamV1Schema, vehicleEventsIndexes);
+		this.ptImtSigaHf = new MongoInterfaceTemplate<RawVehicleEventPtImtSigaHfV1, RawVehicleEventPtImtSigaHfV1>('pt-imt-siga-hf', this.database, RawVehicleEventPtImtSigaHfV1Schema, vehicleEventsIndexes);
+		this.ptImtSigaRodoeste = new MongoInterfaceTemplate<RawVehicleEventPtImtSigaRodoesteV1, RawVehicleEventPtImtSigaRodoesteV1>('pt-imt-siga-rodoeste', this.database, RawVehicleEventPtImtSigaRodoesteV1Schema, vehicleEventsIndexes);
 		this.ptTmlCcfl = new MongoInterfaceTemplate<RawVehicleEventPtTmlCcfl, RawVehicleEventPtTmlCcfl>('pt-tml-ccfl', this.database, RawVehicleEventPtTmlCcflSchema, vehicleEventsIndexes);
 		this.ptTmlCmAlsa = new MongoInterfaceTemplate<RawVehicleEventPtTmlCmAlsa, RawVehicleEventPtTmlCmAlsa>('pt-tml-cm-alsa', this.database, RawVehicleEventPtTmlCmAlsaSchema, vehicleEventsIndexes);
 		this.ptTmlCmRl = new MongoInterfaceTemplate<RawVehicleEventPtTmlCmRl, RawVehicleEventPtTmlCmRl>('pt-tml-cm-rl', this.database, RawVehicleEventPtTmlCmRlSchema, vehicleEventsIndexes);
