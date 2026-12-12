@@ -44,33 +44,33 @@ export const webSocketSubscriptionConfigs: WebSocketSubscriptionConfig[] = [
 	},
 
 	//
-	// For operator 2 (CAM)
+	// For operator 2 (Rodoeste)
 
 	{
 		destination: '/exchange/vehicle.telemetry.op.2',
-		onMessage: handleCamVehicleTelemetryMessage,
+		onMessage: handleRodoesteVehicleTelemetryMessage,
 		operatorId: 2,
 		subscriptionType: 'vehicle_telemetry',
 	},
 	{
 		destination: '/exchange/vehicle.state.op.2',
-		onMessage: handleCamVehicleStateMessage,
+		onMessage: handleRodoesteVehicleStateMessage,
 		operatorId: 2,
 		subscriptionType: 'vehicle_state',
 	},
 
 	//
-	// For operator 3 (Rodoeste)
+	// For operator 3 (CAM)
 
 	{
 		destination: '/exchange/vehicle.telemetry.op.3',
-		onMessage: handleRodoesteVehicleTelemetryMessage,
+		onMessage: handleCamVehicleTelemetryMessage,
 		operatorId: 3,
 		subscriptionType: 'vehicle_telemetry',
 	},
 	{
 		destination: '/exchange/vehicle.state.op.3',
-		onMessage: handleRodoesteVehicleStateMessage,
+		onMessage: handleCamVehicleStateMessage,
 		operatorId: 3,
 		subscriptionType: 'vehicle_state',
 	},
