@@ -3,9 +3,7 @@
 import { Client } from '@stomp/stompjs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { handleSigaMessage, type SigaSubscription } from './handle-siga-message.js';
-
-/* * */
+import { webSocketSubscriptionConfigs } from './configs.js';
 
 /**
  * Validate the required environment variables before opening the persistent connection.
@@ -18,32 +16,6 @@ function getRequiredEnvironmentVariable(environmentVariableName: string) {
 	if (!environmentVariableValue) throw new Error(`Missing required environment variable: ${environmentVariableName}.`);
 	return environmentVariableValue;
 }
-
-//
-// Validate the transport before opening the persistent connection.
-
-const SIGA_OPERATORS = [
-	{ agencyId: 'REUCE', operatorId: 1, version: 'pt-imt-siga-hf-v1' },
-	{ agencyId: 'GFQYB', operatorId: 2, version: 'pt-imt-siga-cam-v1' },
-	{ agencyId: '4R614', operatorId: 3, version: 'pt-imt-siga-rodoeste-v1' },
-] as const;
-
-const sigaSubscriptions = SIGA_OPERATORS.flatMap(sigaOperator => [
-	{
-		agencyId: sigaOperator.agencyId,
-		destination: `/exchange/vehicle.telemetry.op.${sigaOperator.operatorId}`,
-		operatorId: sigaOperator.operatorId,
-		stream: 'vehicle_telemetry' as const,
-		version: sigaOperator.version,
-	},
-	{
-		agencyId: sigaOperator.agencyId,
-		destination: `/exchange/vehicle.state.op.${sigaOperator.operatorId}`,
-		operatorId: sigaOperator.operatorId,
-		stream: 'vehicle_state' as const,
-		version: sigaOperator.version,
-	},
-]) satisfies SigaSubscription[];
 
 /* * */
 /* STOMP CLIENT */
@@ -73,36 +45,47 @@ const stompClient = new Client({
 
 stompClient.onConnect = () => {
 	// Subscribe to both source streams without joining their messages.
-	for (const sigaSubscription of sigaSubscriptions) {
-		stompClient.subscribe(sigaSubscription.destination, (stompFrame) => {
-			void handleSigaMessage(sigaSubscription, stompFrame.body)
-				.catch(processingError => Logger.error({ error: processingError, message: `SIGA failed to process ${sigaSubscription.destination}.` }));
-		});
+	for (const config of webSocketSubscriptionConfigs) {
+		stompClient.subscribe(config.destination, stompFrame => config.onMessage(config, stompFrame.body));
 	}
-	Logger.info({ message: `SIGA subscribed to state and telemetry streams for operators: ${[...new Set(sigaSubscriptions.map(sigaSubscription => sigaSubscription.operatorId))].join(', ')}.` });
+	Logger.info({ message: 'Subscribed to state and telemetry streams for SIGA WebSocket.' });
 };
 
 /**
  * Close the STOMP connection when the process is stopping.
  * @returns A promise that resolves when the connection is closed.
  */
-
 stompClient.onStompError = (stompFrame) => {
 	const stompErrorMessage = stompFrame.headers.message;
 	Logger.error({ message: stompErrorMessage ? `SIGA STOMP broker error: ${stompErrorMessage}.` : 'SIGA STOMP broker rejected the connection.' });
 	void stompClient.deactivate().catch(shutdownError => Logger.critical({ error: shutdownError, message: 'SIGA shutdown failed after a STOMP error.' }));
 };
 
+/**
+ * Handle WebSocket connection errors.
+ * @returns A promise that resolves when the connection is closed.
+ */
 stompClient.onWebSocketError = () => {
 	Logger.error({ message: 'SIGA WebSocket connection error.' });
 };
 
+/**
+ * Handle SIGINT signal.
+ * @returns A promise that resolves when the connection is closed.
+ */
 process.once('SIGINT', () => {
 	void stompClient.deactivate().catch(shutdownError => Logger.critical({ error: shutdownError, message: 'SIGA shutdown failed.' }));
 });
 
+/**
+ * Handle SIGTERM signal.
+ * @returns A promise that resolves when the connection is closed.
+ */
 process.once('SIGTERM', () => {
 	void stompClient.deactivate().catch(shutdownError => Logger.critical({ error: shutdownError, message: 'SIGA shutdown failed.' }));
 });
 
+/* * */
+
+// Activate the STOMP connection.
 stompClient.activate();
