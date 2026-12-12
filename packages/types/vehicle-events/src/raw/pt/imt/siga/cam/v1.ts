@@ -5,8 +5,6 @@ import { z } from 'zod';
 
 /* * */
 
-/* * */
-
 export const RawVehicleEventPtImtSigaCamV1VehicleStateSchema = z.looseObject({
 	current_delay: z.number().nullish(),
 	current_stop: z.string().nullish(),
