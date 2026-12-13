@@ -38,7 +38,7 @@
 		"@mantine/modals": "9.9.0",
 		"@mantine/notifications": "9.9.0",
 		"@mantine/schedule": "9.9.0",
-		"@tabler/icons-react": "3.55.0",
+		"@tabler/icons-react": "3.58.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/geo": "*",
 		"@tmlmobilidade/go-consts-environment": "*",

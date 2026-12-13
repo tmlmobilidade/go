@@ -16,7 +16,7 @@
 		"test": "node --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {
-		"@tabler/icons-react": "3.55.0",
+		"@tabler/icons-react": "3.58.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-dates-pckg-types": "*",
 		"@tmlmobilidade/go-types-core": "*",
