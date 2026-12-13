@@ -38,13 +38,13 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
 
 	if (!page) notFound();
 
-	const MDX = page.data.body;
+	const { body: MDX, toc } = await page.data.load();
 
 	//
 	// C. Render components
 
 	return (
-		<DocsPage toc={page.data.toc}>
+		<DocsPage toc={toc}>
 			<div>
 				<DocsTitle>{page.data.title}</DocsTitle>
 				<DocsDescription className="text-md mb-4">{page.data.description}</DocsDescription>
