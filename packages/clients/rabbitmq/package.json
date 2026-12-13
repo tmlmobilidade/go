@@ -35,7 +35,7 @@
 	},
 	"dependencies": {
 		"@tmlmobilidade/utils": "*",
-		"amqplib": "2.4.3"
+		"amqplib": "2.4.4"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",

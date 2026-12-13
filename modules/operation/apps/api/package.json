@@ -20,7 +20,7 @@
 		"test": "node --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {
-		"@fastify/multipart": "10.1.9",
+		"@fastify/multipart": "10.1.10",
 		"@fastify/websocket": "11.3.8",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-clients-fastify": "*",

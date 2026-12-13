@@ -49,7 +49,7 @@
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.12",
-		"@types/papaparse": "5.5.2",
+		"@types/papaparse": "5.5.3",
 		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
 		"tsx": "4.23.16",

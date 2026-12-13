@@ -43,8 +43,8 @@
 		"react": "19.x"
 	},
 	"dependencies": {
-		"@amplitude/analytics-browser": "2.52.0",
-		"@amplitude/plugin-session-replay-browser": "1.39.2",
+		"@amplitude/analytics-browser": "2.55.0",
+		"@amplitude/plugin-session-replay-browser": "1.39.5",
 		"@tmlmobilidade/go-types-core": "*"
 	},
 	"devDependencies": {

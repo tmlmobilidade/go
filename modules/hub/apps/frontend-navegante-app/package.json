@@ -17,7 +17,7 @@
 		"test:accessibility": "playwright test"
 	},
 	"dependencies": {
-		"@amplitude/analytics-browser": "2.52.0",
+		"@amplitude/analytics-browser": "2.55.0",
 		"@tabler/icons-react": "3.58.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/geo": "*",
@@ -41,7 +41,7 @@
 		"embla-carousel-wheel-gestures": "8.1.0",
 		"i18next": "27.2.12",
 		"maplibre-gl": "5.24.0",
-		"motion": "15.0.1",
+		"motion": "15.0.2",
 		"next": "16.5.1",
 		"nuqs": "2.10.3",
 		"react": "19.3.1",
@@ -55,7 +55,7 @@
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "4.14.1",
-		"@playwright/test": "1.65.2",
+		"@playwright/test": "1.66.0",
 		"@tmlmobilidade/go-utils-eslint": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/geojson": "7946.0.16",
@@ -63,7 +63,7 @@
 		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
 		"eslint-plugin-jsx-a11y": "6.10.2",
-		"playwright-core": "1.65.2",
+		"playwright-core": "1.66.0",
 		"typescript": "6.0.3"
 	}
 }
