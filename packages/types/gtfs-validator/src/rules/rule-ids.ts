@@ -174,6 +174,7 @@ export const GtfsValidatorRuleIdValues = [
 	'stop_times_increasing_shape_dist_traveled',
 	'stop_times_increasing_stop_sequence',
 	'stop_times_no_consecutive_stops',
+	'stop_times_pickup_type_drop_off_type_serviceable',
 	'stop_times_pickup_type_exists',
 	'stop_times_pickup_type_minimum_boardable',
 	'stop_times_pickup_type_valid',
