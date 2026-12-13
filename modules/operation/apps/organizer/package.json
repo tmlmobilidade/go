@@ -15,7 +15,8 @@
 		"dev": "tsx watch src/index.ts",
 		"lint": "eslint . --fix && tsc --noEmit",
 		"lint:fix": "eslint ./src --fix",
-		"start": "node dist/index.js"
+		"start": "node dist/index.js",
+		"test": "node --import tsx --test tests/*.test.mjs"
 	},
 	"dependencies": {
 		"@tmlmobilidade/go-interfaces-godb": "*",
@@ -30,6 +31,7 @@
 		"@tmlmobilidade/go-utils-exec": "*",
 		"@tmlmobilidade/go-utils-telemetry": "*",
 		"@tmlmobilidade/go-utils-zip": "*",
+		"@turf/turf": "7.5.1",
 		"csv-stringify": "6.9.0",
 		"yazl": "3.3.1"
 	},
