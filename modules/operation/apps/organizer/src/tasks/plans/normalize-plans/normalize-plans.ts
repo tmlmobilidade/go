@@ -105,6 +105,8 @@ export async function normalizePlansTask() {
 
 			await normalizeGtfsDistances(context);
 
+			Logger.info({ message: `[${planData._id}] Recalculated shape and stop distances from GTFS coordinates.` });
+
 			//
 			// Zip the exported GTFS files into a single archive.
 			// YAZL is used here for its focus on performance and low memory usage.
