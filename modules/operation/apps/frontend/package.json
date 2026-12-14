@@ -15,7 +15,7 @@
 		"start": "next start"
 	},
 	"dependencies": {
-		"@tabler/icons-react": "3.55.0",
+		"@tabler/icons-react": "3.58.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/dates": "*",
 		"@tmlmobilidade/geo": "*",
@@ -39,7 +39,7 @@
 		"@tmlmobilidade/ui": "*",
 		"@tmlmobilidade/utils": "*",
 		"jszip": "3.10.2",
-		"next": "16.5.0",
+		"next": "16.5.1",
 		"papaparse": "5.7.1",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
@@ -48,11 +48,11 @@
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
-		"@types/node": "26.6.11",
-		"@types/papaparse": "5.5.2",
+		"@types/node": "26.6.12",
+		"@types/papaparse": "5.5.3",
 		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
-		"tsx": "4.23.15",
+		"tsx": "4.23.16",
 		"typescript": "6.0.3"
 	}
 }

@@ -655,6 +655,10 @@
 		"description": "Consecutive stop times within a trip must use different stop IDs.",
 		"message": "Trip “{trip_id}” repeats stop_id “{stop_id}” at adjacent stop_sequence values {previous_sequence} and {current_sequence}."
 	},
+	"stop_times_pickup_type_drop_off_type_serviceable": {
+		"description": "A stop time must allow either boarding or alighting.",
+		"message": "Both pickup_type and drop_off_type are 1, so passengers can neither board nor alight at this stop time."
+	},
 	"stop_times_pickup_type_exists": {
 		"description": "The required pickup_type is missing.",
 		"message": "The required pickup_type field is missing or blank."
