@@ -141,7 +141,11 @@
 			"filterModeInclude": "Solo las seleccionadas",
 			"startDateDescription": "Seleccione la fecha a partir de la cual los horarios son válidos.",
 			"startDateLabel": "Fecha de inicio de validez",
-			"stop_filter_label": "Filtro de paradas"
+			"stop_filter_label": "Filtro de paradas",
+			"stops_empty": "No se encontraron paradas",
+			"stops_error": "No se pudieron cargar las paradas",
+			"stops_loading": "Cargando paradas…",
+			"stops_placeholder": "Buscar y seleccionar paradas"
 		},
 		"PlanPostersExtractHeader": {
 			"exportButtonLabel": "Generar",

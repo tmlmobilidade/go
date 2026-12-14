@@ -1,7 +1,7 @@
 'use client';
 
 import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { DateInput, Divider, MultiSelect, Section, SegmentedControl, Select, TagsInput } from '@tmlmobilidade/ui';
+import { DateInput, Divider, MultiSelect, Section, SegmentedControl, Select } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -58,6 +58,7 @@ export function PlanPostersExtractBody() {
 				<MultiSelect
 					data={context.data.agencyOptions}
 					description={t('default:posterExport.agenciesDescription')}
+					disabled={context.flags.is_loading_agencies}
 					label={t('default:posterExport.agenciesLabel')}
 					onChange={context.actions.setAgencyIds}
 					value={context.data.agencyIds}
@@ -101,7 +102,7 @@ export function PlanPostersExtractBody() {
 				</>
 			)}
 
-			{context.data.startDate && (
+			{context.data.startDate && context.data.planIds.length > 0 && (
 				<Section gap="md">
 					<SegmentedControl
 						fullWidth={true}
@@ -128,14 +129,19 @@ export function PlanPostersExtractBody() {
 					)}
 
 					{context.data.contentMode === 'stops' && (
-						<TagsInput
-							description={t('shared:filters.TagFilter.description')}
-							label={t('default:posterExport.PlanPostersExtractBody.stop_filter_label')}
+						<MultiSelect
+							data={context.data.stopOptions}
+							disabled={context.flags.is_loading_stops || context.flags.has_stops_error}
+							error={context.flags.has_stops_error && t('default:posterExport.PlanPostersExtractBody.stops_error')}
+							label={t('default:posterExport.PlanPostersExtractBody.contentModeStops')}
+							limit={25}
+							nothingFoundMessage={t('default:posterExport.PlanPostersExtractBody.stops_empty')}
 							onChange={context.actions.setStopIds}
-							placeholder={t('shared:filters.TagFilter.placeholder')}
-							splitChars={[' ', ',', ';', '|']}
 							value={context.data.stopIds}
 							w="100%"
+							placeholder={context.flags.is_loading_stops
+								? t('default:posterExport.PlanPostersExtractBody.stops_loading')
+								: t('default:posterExport.PlanPostersExtractBody.stops_placeholder')}
 						/>
 					)}
 
