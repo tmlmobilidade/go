@@ -24,7 +24,7 @@ export async function pushUptime<Mod extends UptimeModule>(
 	app: UptimeApp<Mod>,
 	options: PushUptimeOptions = {},
 ): Promise<void> {
-	if (getEnvironmentValue() !== 'prd') return;
+	// if (getEnvironmentValue() !== 'prd') return;
 
 	const pushUrl = UPTIME_REGISTRY[module][app];
 	if (!pushUrl) return;
