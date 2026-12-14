@@ -3,7 +3,7 @@
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Extraction, type OfferZonesV1ExtractionCreate, OfferZonesV1ExtractionCreateSchema, OfferZonesV1ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions';
 import { fetchApiData, openExtractionsListModal, type StandardFormContextValue, useExtractionsListData, useHandleAction, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
-import { createContext, type PropsWithChildren, useContext, useEffect, useMemo } from 'react';
+import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useZonesListFilterAgencies } from '../list/filters/ZonesListFilterAgencies/use-zones-list-filter-agencies';
@@ -36,9 +36,9 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 	const filterSearch = useZonesListFilterSearch();
 
 	//
-	// B. Initialize the extraction form without changing the list URL filters
+	// B. Setup form with the active list filters
 
-	const { form, isDirty, unblock } = useStandardForm<OfferZonesV1ExtractionCreate, typeof OfferZonesV1ExtractionCreateSchema>({
+	const { form, isDirty, isValid, unblock } = useStandardForm<OfferZonesV1ExtractionCreate, typeof OfferZonesV1ExtractionCreateSchema>({
 		defaultValues: {
 			properties: {
 				agency_ids: filterAgency.value.filter(id => ids.includes(id)),
@@ -51,11 +51,6 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 	});
 
 	const propertiesValue = useStandardFormWatch({ control: form.control, name: 'properties' });
-	const isValid = form.formState.isValid;
-
-	useEffect(() => {
-		void form.trigger();
-	}, [form, propertiesValue]);
 
 	//
 	// C. Handle actions

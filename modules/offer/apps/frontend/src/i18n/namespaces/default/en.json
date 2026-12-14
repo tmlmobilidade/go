@@ -496,6 +496,9 @@
 					"agency_ids": {
 						"label": "Operators"
 					},
+					"search": {
+						"label": "Search"
+					},
 					"version": {
 						"label": "Version"
 					}
