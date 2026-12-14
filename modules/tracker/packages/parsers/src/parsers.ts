@@ -5,9 +5,13 @@ import { type RawVehicleEvent, type SimplifiedVehicleEvent } from '@tmlmobilidad
 import { parseRawVehicleEventEsCrtmAisaV1 } from './es/crtm/aisa/v1.js';
 import { parseRawVehicleEventEsCrtmLaVelozV1 } from './es/crtm/la-veloz/v1.js';
 import { parseRawVehicleEventPtCimatFlaviamobilV1 } from './pt/cimat/flaviamobil/v1.js';
+import { parseRawVehicleEventPtCimbalV1 } from './pt/cimbal/v1.js';
 import { parseRawVehicleEventPtCimraCiraBuswayV1 } from './pt/cimra/cira/busway/v1.js';
 import { parseRawVehicleEventPtCimrcSitV1 } from './pt/cimrc/sit/v1.js';
 import { parseRawVehicleEventPtCimtsV1 } from './pt/cimts/v1.js';
+import { parseRawVehicleEventPtImtSigaCamV1 } from './pt/imt/siga/cam/v1.js';
+import { parseRawVehicleEventPtImtSigaHfV1 } from './pt/imt/siga/hf/v1.js';
+import { parseRawVehicleEventPtImtSigaRodoesteV1 } from './pt/imt/siga/rodoeste/v1.js';
 import { parseRawVehicleEventPtTmlCcflV1 } from './pt/tml/ccfl/v1.js';
 import { parseRawVehicleEventPtTmlCmAlsaV1 } from './pt/tml/cm/alsa/v1.js';
 import { parseRawVehicleEventPtTmlCmRlV1 } from './pt/tml/cm/rl/v1.js';
@@ -32,9 +36,13 @@ export const PARSER_MAP: Record<RawVehicleEvent['version'], (vehicleEvent: RawVe
 	'es-crtm-aisa-v1': parseRawVehicleEventEsCrtmAisaV1,
 	'es-crtm-la-veloz-v1': parseRawVehicleEventEsCrtmLaVelozV1,
 	'pt-cimat-flaviamobil-v1': parseRawVehicleEventPtCimatFlaviamobilV1,
+	'pt-cimbal-v1': parseRawVehicleEventPtCimbalV1,
 	'pt-cimra-cira-busway-v1': parseRawVehicleEventPtCimraCiraBuswayV1,
 	'pt-cimrc-sit-v1': parseRawVehicleEventPtCimrcSitV1,
 	'pt-cimts-v1': parseRawVehicleEventPtCimtsV1,
+	'pt-imt-siga-cam-v1': parseRawVehicleEventPtImtSigaCamV1,
+	'pt-imt-siga-hf-v1': parseRawVehicleEventPtImtSigaHfV1,
+	'pt-imt-siga-rodoeste-v1': parseRawVehicleEventPtImtSigaRodoesteV1,
 	'pt-tml-ccfl-v1': parseRawVehicleEventPtTmlCcflV1,
 	'pt-tml-cm-alsa-v1': parseRawVehicleEventPtTmlCmAlsaV1,
 	'pt-tml-cm-rl-v1': parseRawVehicleEventPtTmlCmRlV1,

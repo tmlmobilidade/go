@@ -1,5 +1,5 @@
 {
-	"name": "@tmlmobilidade/go-tracker-clickhouse-sync",
+	"name": "@tmlmobilidade/go-tracker-pt-imt-siga-ws-stream",
 	"version": "1.0.0",
 	"author": {
 		"email": "iso@tmlmobilidade.pt",
@@ -7,32 +7,32 @@
 	},
 	"license": "AGPL-3.0-or-later",
 	"type": "module",
-	"files": ["dist"],
+	"files": [
+		"dist"
+	],
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
 		"dev": "tsx watch src/index.ts",
-		"lint": "eslint . --fix && tsc --noEmit",
-		"lint:fix": "eslint . --fix"
+		"lint": "eslint src --fix && tsc --noEmit",
+		"lint:fix": "eslint src --fix",
+		"test": "node --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {
-		"@tmlmobilidade/consts": "*",
-		"@tmlmobilidade/go-interfaces-labdb": "*",
+		"@stomp/stompjs": "7.5.0",
 		"@tmlmobilidade/go-interfaces-rawdb": "*",
-		"@tmlmobilidade/go-tracker-pckg-callback": "*",
-		"@tmlmobilidade/go-tracker-pckg-parsers": "*",
 		"@tmlmobilidade/go-types-vehicle-events": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-exec": "*",
 		"@tmlmobilidade/go-utils-telemetry": "*",
-		"@tmlmobilidade/utils": "*"
+		"zod": "4.6.7"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
-		"@types/node": "26.6.11",
+		"@types/node": "26.6.12",
 		"resolve-tspaths": "0.8.23",
-		"tsx": "4.23.15",
+		"tsx": "4.23.16",
 		"typescript": "6.0.3"
 	}
 }

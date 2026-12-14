@@ -2,8 +2,6 @@
   <img src="./assets/email/go-header-left.png" alt="GO" width="176" />
 </p>
 
-# GO — Gestor de Oferta
-
 [![Production](https://img.shields.io/badge/go.tmlmobilidade.pt-live-0B6E4F?style=flat-square)](https://go.tmlmobilidade.pt)
 [![Docs](https://img.shields.io/badge/Docs-reference-00a3ee?style=flat-square)](https://go.tmlmobilidade.pt/hub/docs)
 [![Node.js](https://img.shields.io/badge/Node.js-24+-3c873a?style=flat-square)](https://nodejs.org)
