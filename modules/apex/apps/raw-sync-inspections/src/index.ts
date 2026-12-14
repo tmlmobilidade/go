@@ -3,7 +3,7 @@
 import { syncApexInspections } from '@/task.js';
 import { getEarliestDate } from '@tmlmobilidade/go-consts-configs';
 import { performInTimeChunks, runOnInterval } from '@tmlmobilidade/go-utils-exec';
-import { Logger, Timer, startUptime } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, Timer, pushUptime } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */
 
@@ -55,14 +55,16 @@ async function main() {
 
 		Logger.terminate(`Run took ${globalTimer.get()}.`);
 
+		await pushUptime('apex', 'raw-sync-inspections', { status: 'up' });
+
 		//
 	} catch (err) {
+		await pushUptime('apex', 'raw-sync-inspections', { msg: 'sync failed', status: 'down' });
 		Logger.critical({ error: err, message: 'An error occurred. Halting execution.' });
 	}
 }
 
 /* * */
 
-startUptime('apex', 'raw-sync-inspections');
 
 await runOnInterval(main, { intervalMs: '30m' });

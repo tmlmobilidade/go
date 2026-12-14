@@ -6,7 +6,7 @@ import { setRidesAsWaiting } from '@tmlmobilidade/go-tracker-pckg-callback';
 import { handleStreamRawVehicleEventIntoSimplifiedVehicleEvent } from '@tmlmobilidade/go-tracker-pckg-parsers';
 import { type SimplifiedVehicleEvent } from '@tmlmobilidade/go-types-vehicle-events';
 import { BatchWriter } from '@tmlmobilidade/go-utils-exec';
-import { Logger, startUptime } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, pushUptime } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */
 
@@ -25,8 +25,6 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 (async function init() {
 	//
 
-	startUptime('tracker', 'pt-tml-cp-rawdb-stream');
-
 	//
 	// Watch for changes to the rawVehicleEventsNew collection
 	// and integrate those documents immediately.
@@ -43,10 +41,16 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 				return;
 			}
 
-			await handleStreamRawVehicleEventIntoSimplifiedVehicleEvent({
-				batchWriter: writer,
-				databaseOperation: change,
-				flushCallback: setRidesAsWaiting,
-			});
+			try {
+				await handleStreamRawVehicleEventIntoSimplifiedVehicleEvent({
+					batchWriter: writer,
+					databaseOperation: change,
+					flushCallback: setRidesAsWaiting,
+				});
+				await pushUptime('tracker', 'pt-tml-cp-rawdb-stream', { status: 'up' });
+			} catch (err) {
+				await pushUptime('tracker', 'pt-tml-cp-rawdb-stream', { msg: 'stream failed', status: 'down' });
+				Logger.error({ error: err, message: '[pt-tml-cp-rawdb-stream] change handler failed' });
+			}
 		});
 })();

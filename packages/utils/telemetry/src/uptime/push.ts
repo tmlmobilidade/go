@@ -1,6 +1,7 @@
 /* * */
 
-import { getUptimeConfig, type UptimeApp, type UptimeModule } from './uptime-configs.js';
+import { getEnvironmentValue } from '@tmlmobilidade/go-consts-environment';
+import { type UptimeApp, type UptimeModule, UPTIME_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 
 export type UptimeStatus = 'up' | 'down';
 
@@ -10,32 +11,34 @@ export type PushUptimeOptions = {
 	pingMs?: number
 };
 
-/** Drop UI query junk (`?status=up&msg=OK&ping=`) so we always set params ourselves. */
-function basePushUrl(raw: string): string {
-	if (!raw) return '';
-	try {
-		const url = new URL(raw);
-		return `${url.origin}${url.pathname}`;
-	}
-	catch {
-		return raw.split('?')[0] ?? '';
-	}
-}
+/** Throttle successful heartbeats so busy streams do not flood Kuma. */
+const UP_THROTTLE_MS = 60_000;
+const lastUpAt = new Map<string, number>();
 
 /**
  * Send one heartbeat to an Uptime Kuma Push monitor.
- * No-ops when the URL is empty. Never throws — monitoring must not kill the worker.
+ * No-ops outside `prd` or when the URL is missing. Never throws.
  */
 export async function pushUptime<Mod extends UptimeModule>(
 	module: Mod,
 	app: UptimeApp<Mod>,
 	options: PushUptimeOptions = {},
 ): Promise<void> {
-	const pushUrl = basePushUrl(getUptimeConfig(module, app, 'push_url'));
+	if (getEnvironmentValue() !== 'prd') return;
+
+	const pushUrl = UPTIME_REGISTRY[module][app];
 	if (!pushUrl) return;
 
+	const status = options.status ?? 'up';
+	if (status === 'up') {
+		const key = `${String(module)}/${String(app)}`;
+		const now = Date.now();
+		if ((lastUpAt.get(key) ?? 0) + UP_THROTTLE_MS > now) return;
+		lastUpAt.set(key, now);
+	}
+
 	const url = new URL(pushUrl);
-	url.searchParams.set('status', options.status ?? 'up');
+	url.searchParams.set('status', status);
 	url.searchParams.set('msg', options.msg ?? 'OK');
 	if (options.pingMs != null) {
 		url.searchParams.set('ping', String(Math.round(options.pingMs)));

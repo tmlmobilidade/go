@@ -8,7 +8,22 @@ import { processRawApexTransactionRefund } from '@/tasks/refunds.js';
 import { processRawApexTransactionSale } from '@/tasks/sales.js';
 import { processRawApexTransactionValidation } from '@/tasks/validations.js';
 import { rawDb } from '@tmlmobilidade/go-interfaces-rawdb';
-import { Logger, startUptime } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, pushUptime } from '@tmlmobilidade/go-utils-telemetry';
+
+/* * */
+
+function withUptime(handler: (change: unknown) => unknown | Promise<unknown>) {
+	return async (change: unknown) => {
+		try {
+			await handler(change);
+			await pushUptime('apex', 'raw-stream', { status: 'up' });
+		}
+		catch (err) {
+			await pushUptime('apex', 'raw-stream', { msg: 'stream failed', status: 'down' });
+			throw err;
+		}
+	};
+}
 
 /* * */
 
@@ -19,8 +34,6 @@ import { Logger, startUptime } from '@tmlmobilidade/go-utils-telemetry';
 
 	Logger.init();
 
-	startUptime('apex', 'raw-stream');
-
 	//
 	// Watch for changes to the RawApexTransactions collection
 	// and process the documents immediately.
@@ -29,31 +42,31 @@ import { Logger, startUptime } from '@tmlmobilidade/go-utils-telemetry';
 
 	rawApexTransactionsCollection
 		.watch([{ $match: { 'fullDocument.version': { $in: ['banking-tap-4.0'] } } }])
-		.on('change', processRawApexTransactionBankingTap);
+		.on('change', withUptime(processRawApexTransactionBankingTap));
 
 	rawApexTransactionsCollection
 		.watch([{ $match: { 'fullDocument.version': { $in: ['inspection-decision-2.0'] } } }])
-		.on('change', processRawApexTransactionInspectionDecision);
+		.on('change', withUptime(processRawApexTransactionInspectionDecision));
 
 	rawApexTransactionsCollection
 		.watch([{ $match: { 'fullDocument.version': { $in: ['inspection-2.0'] } } }])
-		.on('change', processRawApexTransactionInspection);
+		.on('change', withUptime(processRawApexTransactionInspection));
 
 	rawApexTransactionsCollection
 		.watch([{ $match: { 'fullDocument.version': { $in: ['location-3.0'] } } }])
-		.on('change', processRawApexTransactionLocation);
+		.on('change', withUptime(processRawApexTransactionLocation));
 
 	rawApexTransactionsCollection
 		.watch([{ $match: { 'fullDocument.version': { $in: ['refund-3.0'] } } }])
-		.on('change', processRawApexTransactionRefund);
+		.on('change', withUptime(processRawApexTransactionRefund));
 
 	rawApexTransactionsCollection
 		.watch([{ $match: { 'fullDocument.version': { $in: ['sale-3.0'] } } }])
-		.on('change', processRawApexTransactionSale);
+		.on('change', withUptime(processRawApexTransactionSale));
 
 	rawApexTransactionsCollection
 		.watch([{ $match: { 'fullDocument.version': { $in: ['validation-2.0', 'validation-3.0', 'validation-4.0', 'validation-5.0'] } } }])
-		.on('change', processRawApexTransactionValidation);
+		.on('change', withUptime(processRawApexTransactionValidation));
 
 	//
 })();
