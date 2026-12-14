@@ -22,7 +22,14 @@ export const PlanSchema = BaseDocumentSchema.extend({
 			route_long_name: z.string(),
 			route_short_name: z.string(),
 		})),
-	}).optional(),
+		stops: z.array(z.object({
+			stop_id: z.string(),
+			stop_name: z.string(),
+		})),
+	}).default({
+		routes: [],
+		stops: [],
+	}),
 });
 
 export const CreatePlanSchema = PlanSchema.omit({ _id: true, updated_at: true });
