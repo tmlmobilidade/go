@@ -25,10 +25,7 @@ export const PlanSchema = BaseDocumentSchema.extend({
 		stops: z.array(z.object({
 			stop_id: z.string(),
 			stop_name: z.string(),
-		})),
-	}).default({
-		routes: [],
-		stops: [],
+		})).default([]),
 	}),
 });
 
