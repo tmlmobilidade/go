@@ -17,7 +17,6 @@ export function PlanPostersExtractBody() {
 
 	const context = usePlanPostersExtractFormContext();
 	const { t } = useTranslation();
-	const isLines = context.data.contentMode === 'lines';
 
 	//
 	// B. Transform data
@@ -48,7 +47,26 @@ export function PlanPostersExtractBody() {
 		value: context.data.plans.find(plan => plan.agency_id === agencyId && context.data.planIds.includes(plan._id))?._id ?? null,
 	})), [context.data.agencyIds, context.data.agencyOptions, context.data.planIds, context.data.plans]);
 
-	const filterLabel = isLines ? t('default:posterExport.PlanPostersExtractBody.lineFilterLabel') : t('default:posterExport.PlanPostersExtractBody.stop_filter_label');
+	const lineOptions = useMemo(() => {
+		const lines = new Map<string, { label: string, routeIds: string[], value: string }>();
+
+		// Keep every route ID searchable under its public line code.
+		for (const plan of context.data.plans) {
+			if (!context.data.planIds.includes(plan._id)) continue;
+			for (const route of plan.summary?.routes ?? []) {
+				const line = lines.get(route.route_short_name) ?? {
+					label: `${route.route_short_name} - ${route.route_long_name}`,
+					routeIds: [],
+					value: route.route_short_name,
+				};
+				line.routeIds.push(route.route_id.toLowerCase());
+				lines.set(route.route_short_name, line);
+			}
+		}
+
+		return Array.from(lines.values())
+			.sort((a, b) => a.value.localeCompare(b.value, undefined, { numeric: true }));
+	}, [context.data.planIds, context.data.plans]);
 
 	//
 	// C. Render components
@@ -121,7 +139,7 @@ export function PlanPostersExtractBody() {
 					{context.data.contentMode !== 'all' && (
 						<SegmentedControl
 							fullWidth={true}
-							label={filterLabel}
+							label={t('default:posterExport.PlanPostersExtractBody.filterModeLabel')}
 							onChange={value => context.actions.setFilterMode(value as typeof context.data.filterMode)}
 							value={context.data.filterMode}
 							data={[
@@ -131,15 +149,28 @@ export function PlanPostersExtractBody() {
 						/>
 					)}
 
-					{context.data.contentMode !== 'all' && (
+					{context.data.contentMode === 'lines' && (
+						<MultiSelect
+							data={lineOptions}
+							label={t('default:posterExport.PlanPostersExtractBody.lineFilterLabel')}
+							onChange={context.actions.setLineIds}
+							value={context.data.lineIds}
+							w="100%"
+							filter={({ limit, search }) => {
+								const query = search.trim().toLowerCase();
+								return lineOptions.filter(line => line.label.toLowerCase().includes(query) || line.routeIds.some(id => id.includes(query))).slice(0, limit);
+							}}
+						/>
+					)}
+
+					{context.data.contentMode === 'stops' && (
 						<TagsInput
-							key={context.data.contentMode}
 							description={t('shared:filters.TagFilter.description')}
-							label={filterLabel}
-							onChange={isLines ? context.actions.setLineIds : context.actions.setStopIds}
+							label={t('default:posterExport.PlanPostersExtractBody.stop_filter_label')}
+							onChange={context.actions.setStopIds}
 							placeholder={t('shared:filters.TagFilter.placeholder')}
 							splitChars={[' ', ',', ';', '|']}
-							value={isLines ? context.data.lineIds : context.data.stopIds}
+							value={context.data.stopIds}
 							w="100%"
 						/>
 					)}
