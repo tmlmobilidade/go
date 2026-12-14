@@ -17,11 +17,11 @@ export const PlanSchema = BaseDocumentSchema.extend({
 	hash: z.string(),
 	is_locked: z.boolean().default(false),
 	summary: z.object({
-		routes: z.object({
+		routes: z.array(z.object({
 			route_id: z.string(),
 			route_long_name: z.string(),
 			route_short_name: z.string(),
-		}),
+		})),
 	}).optional(),
 });
 
