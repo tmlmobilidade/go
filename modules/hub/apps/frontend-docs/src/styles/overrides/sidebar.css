@@ -18,3 +18,15 @@ aside#nd-sidebar {
 	font-weight: 600;
 	text-transform: uppercase;
 }
+
+/*
+ * The mobile docs bar (#nd-subnav) is a fixed-height flex row: logo, search,
+ * and the sidebar trigger. Keep the controls from shrinking into the logo.
+ */
+@media (width <= 767px) {
+	#nd-subnav > div {
+		display: flex;
+		align-items: center;
+		min-width: 0;
+	}
+}
