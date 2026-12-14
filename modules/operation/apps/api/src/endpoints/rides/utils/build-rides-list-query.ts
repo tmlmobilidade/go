@@ -120,6 +120,22 @@ export function buildRidesListQuery(
 	}
 
 	//
+	// Daily departure window, in each ride's local timezone.
+	// HH:mm compares in order, so the bounds are inclusive. A start later
+	// than the end matches nothing.
+
+	const localDepartureTime = 'formatDateTime(fromUnixTimestamp64Milli(toInt64(start_time_scheduled)), \'%H:%i\', if(empty(timezone), \'Europe/Lisbon\', timezone))';
+	const departureTime = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+
+	if (validatedFilters.departure_time_start && departureTime.test(validatedFilters.departure_time_start)) {
+		rideConditions.push(`${localDepartureTime} >= ${addParam(validatedFilters.departure_time_start)}`);
+	}
+
+	if (validatedFilters.departure_time_end && departureTime.test(validatedFilters.departure_time_end)) {
+		rideConditions.push(`${localDepartureTime} <= ${addParam(validatedFilters.departure_time_end)}`);
+	}
+
+	//
 	// Driver IDs (filter UI + `d:` search tag)
 
 	const driverIds = [

@@ -151,3 +151,54 @@ describe('rides list ticketing status filter', () => {
 		assertAllPlaceholdersMatchParams(emptyQuery.sql, emptyQuery.params);
 	});
 });
+
+describe('rides list daily departure time filter', () => {
+	const localTime = 'formatDateTime(fromUnixTimestamp64Milli(toInt64(start_time_scheduled)), \'%H:%i\', if(empty(timezone), \'Europe/Lisbon\', timezone))';
+
+	test('leaves the query unchanged when no departure time is set', () => {
+		const query = buildRidesListQuery(baseFilters, queryTemplate);
+
+		assert.ok(query);
+		assert.equal(query.sql.includes('formatDateTime'), false);
+		assertAllPlaceholdersMatchParams(query.sql, query.params);
+	});
+
+	test('keeps rides at or after a start time on each day', () => {
+		const query = buildRidesListQuery({
+			...baseFilters,
+			departure_time_start: '09:00',
+		}, queryTemplate);
+
+		assert.ok(query);
+		assert.match(query.sql, new RegExp(`${localTime.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} >= \\$5`));
+		assert.equal(query.params[5], '09:00');
+		assertAllPlaceholdersMatchParams(query.sql, query.params);
+	});
+
+	test('keeps rides at or before an end time on each day', () => {
+		const query = buildRidesListQuery({
+			...baseFilters,
+			departure_time_end: '11:00',
+		}, queryTemplate);
+
+		assert.ok(query);
+		assert.match(query.sql, new RegExp(`${localTime.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} <= \\$5`));
+		assert.equal(query.params[5], '11:00');
+		assertAllPlaceholdersMatchParams(query.sql, query.params);
+	});
+
+	test('keeps rides between both times, inclusive', () => {
+		const query = buildRidesListQuery({
+			...baseFilters,
+			departure_time_end: '11:00',
+			departure_time_start: '09:00',
+		}, queryTemplate);
+
+		assert.ok(query);
+		assert.match(query.sql, /%H:%i.*>= \$5/);
+		assert.match(query.sql, /%H:%i.*<= \$6/);
+		assert.equal(query.params[5], '09:00');
+		assert.equal(query.params[6], '11:00');
+		assertAllPlaceholdersMatchParams(query.sql, query.params);
+	});
+});
