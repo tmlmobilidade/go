@@ -12,6 +12,7 @@ import { ZipFile } from 'yazl';
 import { initNormalizePlansTaskContext } from './context/init-context.js';
 import { updateAgencyTxtContents } from './steps/agency.js';
 import { updateFeedInfoTxtContents } from './steps/feed-info.js';
+import { getPlanSummaryRoutes } from './steps/routes.js';
 import { rewriteShapeIdsToPatternIds } from './steps/shapes.js';
 
 /**
@@ -90,6 +91,8 @@ export async function normalizePlansTask() {
 
 			updateFeedInfoTxtContents(context);
 
+			const routes = await getPlanSummaryRoutes(context);
+
 			//
 			// Align the shape_id values of trips.txt and shapes.txt with the pattern_id
 			// of each trip. Both files are streamed through a temporary working directory,
@@ -154,7 +157,10 @@ export async function normalizePlansTask() {
 						const plansCollection = await goDb.operation.plans.getCollection();
 						await plansCollection.updateOne(
 							{ _id: planData._id },
-							{ $set: { 'attachments.operation_gtfs_normalized': result._id } },
+							{ $set: {
+								'attachments.operation_gtfs_normalized': result._id,
+								'summary.routes': routes,
+							} },
 							{ session },
 						);
 					},
