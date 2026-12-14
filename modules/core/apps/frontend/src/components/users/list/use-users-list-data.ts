@@ -7,12 +7,14 @@ import { fetchApiData, useSearch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import useSWR from 'swr';
 
+import { filterUsersByOrganization } from './filter-users-by-organization';
+import { useUsersListFilterOrganization } from './UsersListFilterOrganization/use-users-list-filter-organization';
 import { useUsersListFilterSearch } from './UsersListFilterSearch/use-users-list-filter-search';
 
 /* * */
 
 interface UseUsersListDataReturnType {
-	data: UsersListItem[]
+	data: undefined | UsersListItem[]
 	error: null | string
 	isLoading: boolean
 	isValidating: boolean
@@ -29,6 +31,7 @@ export function useUsersListData(): UseUsersListDataReturnType {
 	// A. Setup variables
 
 	const filterSearch = useUsersListFilterSearch();
+	const filterOrganization = useUsersListFilterOrganization();
 
 	//
 	// B. Fetch data
@@ -47,15 +50,21 @@ export function useUsersListData(): UseUsersListDataReturnType {
 		query: filterSearch.value,
 	});
 
+	const filteredUsersData = useMemo(() => filterUsersByOrganization(
+		searchResultsData,
+		filterOrganization.value,
+		filterOrganization.isActive,
+	), [filterOrganization.isActive, filterOrganization.value, searchResultsData]);
+
 	//
 	// D. Return data
 
 	return useMemo(() => ({
-		data: searchResultsData,
+		data: filteredUsersData,
 		error: error?.error,
 		isLoading,
 		isValidating,
 		mutate,
 		timestamp: data?.timestamp,
-	}), [searchResultsData, data?.timestamp, error, isLoading, isValidating, mutate]);
+	}), [filteredUsersData, data?.timestamp, error, isLoading, isValidating, mutate]);
 };
