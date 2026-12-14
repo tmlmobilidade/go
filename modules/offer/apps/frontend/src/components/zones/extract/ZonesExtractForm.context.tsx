@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Extraction, type OfferZonesV1ExtractionCreate, OfferZonesV1ExtractionCreateSchema, OfferZonesV1ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions';
 import { fetchApiData, openExtractionsListModal, type StandardFormContextValue, useExtractionsListData, useHandleAction, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useContext, useEffect, useMemo } from 'react';
@@ -58,13 +58,13 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 	}, [form, propertiesValue]);
 
 	//
-	// C. Create the task through the existing extraction endpoint
+	// C. Handle actions
 
 	const { action: handleExtract, isLoading: isExtracting } = useHandleAction({
-		fetchFn: async (body: OfferZonesV1ExtractionCreate) => await fetchApiData<Extraction[], OfferZonesV1ExtractionCreate>({
-			body,
+		fetchFn: async () => await fetchApiData<Extraction[], OfferZonesV1ExtractionCreate>({
+			body: form.getValues(),
 			method: 'POST',
-			url: API_ROUTES.core.EXTRACTIONS_CREATE,
+			url: API_REGISTRY.core.EXTRACTIONS_CREATE,
 		}),
 		labels: {
 			error_title: t('default:zones.extract.ZonesExtract.action.error_title'),
@@ -79,13 +79,21 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 	});
 
 	//
-	// D. Require a non-empty selection within the current agency access
+	// D. Setup flags
 
-	const hasExtractPermission = hasReadPermission && !error && !!propertiesValue?.agency_ids?.length && propertiesValue.agency_ids.every(id => ids.includes(id));
+	const hasExtractPermission = useMemo(() => {
+		if (!hasReadPermission || error) return false;
+		return (propertiesValue?.agency_ids ?? []).every(id => ids.includes(id));
+	}, [error, hasReadPermission, ids, propertiesValue?.agency_ids]);
 
 	const { createEnabled, editEnabled } = useStandardFormCapabilities({
 		create: { hasPermission: hasExtractPermission, isCreating: isExtracting },
-		form: { isDirty, isValid },
+		form: {
+			isDirty,
+			// The extraction query matches zones by agency,
+			// so an empty selection would always produce an empty file.
+			isValid: isValid && !!propertiesValue?.agency_ids?.length,
+		},
 		loading: { isLoading },
 	});
 
@@ -94,10 +102,7 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 
 	const stateValue: StandardFormContextValue<OfferZonesV1ExtractionCreate> = useMemo(() => ({
 		actions: {
-			create: () => {
-				if (!createEnabled) return;
-				void form.handleSubmit(handleExtract)();
-			},
+			create: handleExtract,
 		},
 		capabilities: { createEnabled, editEnabled },
 		form,
