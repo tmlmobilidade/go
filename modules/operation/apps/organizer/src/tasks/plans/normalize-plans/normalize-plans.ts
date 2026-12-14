@@ -14,6 +14,7 @@ import { updateAgencyTxtContents } from './steps/agency.js';
 import { updateFeedInfoTxtContents } from './steps/feed-info.js';
 import { getPlanSummaryRoutes } from './steps/routes.js';
 import { rewriteShapeIdsToPatternIds } from './steps/shapes.js';
+import { getPlanSummaryStops } from './steps/stops.js';
 
 /**
  * This task makes sure the associated GTFS files of plan documents have the correct
@@ -91,7 +92,11 @@ export async function normalizePlansTask() {
 
 			updateFeedInfoTxtContents(context);
 
+			//
+			// Get the plan summary routes and stops
+
 			const routes = await getPlanSummaryRoutes(context);
+			const stops = await getPlanSummaryStops(context);
 
 			//
 			// Align the shape_id values of trips.txt and shapes.txt with the pattern_id
@@ -160,6 +165,7 @@ export async function normalizePlansTask() {
 							{ $set: {
 								'attachments.operation_gtfs_normalized': result._id,
 								'summary.routes': routes,
+								'summary.stops': stops,
 							} },
 							{ session },
 						);
