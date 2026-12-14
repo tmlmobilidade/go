@@ -34,7 +34,7 @@ export function LandingFooter() {
 		<LandingSection>
 			<Section className={styles.section}>
 				<footer className={styles.footer}>
-					<a className={styles.logoLink} href="https://tmlmobilidade.pt" rel="noreferrer" target="_blank">
+					<a href="https://tmlmobilidade.pt" target="_blank">
 						<WhenMode
 							dark={<Image alt="TML Mobilidade" className={styles.tmlmobilidade} src={`${process.env.NEXT_PUBLIC_BASE_PATH}${ASSET_REGISTRY.core.BRAND_TMLMOBILIDADE_DARK}`} />}
 							light={<Image alt="TML Mobilidade" className={styles.tmlmobilidade} src={`${process.env.NEXT_PUBLIC_BASE_PATH}${ASSET_REGISTRY.core.BRAND_TMLMOBILIDADE_LIGHT}`} />}
