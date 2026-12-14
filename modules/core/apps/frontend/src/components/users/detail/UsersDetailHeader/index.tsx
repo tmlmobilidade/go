@@ -1,6 +1,6 @@
 'use client';
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { DeleteButton, HasPermission, IdTag, keepUrlParams, Label, LockButton, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { CloseButton, Spacer, Toolbar } from '@tmlmobilidade/ui';
@@ -32,7 +32,7 @@ export function UsersDetailHeader() {
 	// B. Handle actions
 
 	const handleClose = () => {
-		router.push(keepUrlParams(PAGE_ROUTES.core.USERS_LIST));
+		router.push(keepUrlParams(PAGE_REGISTRY.core.USERS_LIST));
 	};
 
 	//

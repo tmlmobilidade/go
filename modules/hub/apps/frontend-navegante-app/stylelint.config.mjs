@@ -2,7 +2,7 @@
 
 /* * */
 
-import { css } from '@tmlmobilidade/eslint'
+import { css } from '@tmlmobilidade/go-utils-eslint'
 
 /* * */
 

@@ -1,0 +1,38 @@
+---
+title: "vehicles_agency_id_foreign_key_exists"
+description: "Em vehicles.txt, a regra procura o valor de `agency_id` em `agency.txt` no campo `agency_id`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `vehicles_agency_id_foreign_key_exists` |
+| Ficheiro(s) | `vehicles.txt`, `agency.txt` |
+| Campo(s) | `agency_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `vehicles.txt`](/reference/gtfs/schedule/vehicles).
+
+## Como funciona
+
+A regra procura o valor de `agency_id` em `agency.txt` no campo `agency_id`. A comparação é exata e distingue maiúsculas de minúsculas, espaços e zeros iniciais. Ignora valores em branco e a ausência do ficheiro ou da coluna de origem. Reporta a linha de origem de cada referência sem correspondência. Um destino sem ficheiro ou coluna é tratado como um conjunto vazio de identificadores.
+
+## Como se relacionam
+
+`vehicles.txt` → `agency_id` referencia `agency.txt` → `agency_id`.
+
+## Exemplos
+
+| Valor na origem | Valores no destino | Resultado |
+| --- | --- | --- |
+| `id-1` | `id-1` | Passa. |
+| `id-2` | Apenas `id-1` | Reporta a linha de origem. |
+| `id-1` | Faltam todos os ficheiros de destino | Reporta a linha se faltar correspondência em todos os destinos. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Referência desconhecida | Corrija `agency_id` em `vehicles.txt` ou inclua a referência válida no destino aplicável. |

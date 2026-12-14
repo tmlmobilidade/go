@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type UsersCreateItemRequest, UsersCreateItemRequestSchema, type UsersCreateItemResponse } from '@tmlmobilidade/go-core-pckg-types';
 import { hasPermission } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
@@ -45,14 +45,14 @@ export function UsersCreateFormContextProvider({ children }: PropsWithChildren) 
 	// C. Handle actions
 
 	const { action: handleCreate, isLoading: isCreating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<UsersCreateItemResponse>({ body: form.getValues(), method: 'POST', url: API_ROUTES.core.USERS_CREATE }),
+		fetchFn: async () => await fetchApiData<UsersCreateItemResponse>({ body: form.getValues(), method: 'POST', url: API_REGISTRY.core.USERS_CREATE }),
 		onSuccess: ({ data }) => {
 			closeUsersCreateModal();
 			form.reset();
 			unblock();
 			mutate();
 			if (!data?.user_id) return;
-			router.push(keepUrlParams(PAGE_ROUTES.core.USERS_DETAIL(data.user_id)));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.USERS_DETAIL(data.user_id)));
 		},
 	});
 

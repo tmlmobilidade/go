@@ -1,0 +1,36 @@
+---
+title: "calendar_dates_date_valid"
+description: "Em `calendar_dates.txt`, a regra verifica se a data existe no calendário e segue o formato `AAAAMMDD`, com ano superior a zero."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `calendar_dates_date_valid` |
+| Ficheiro(s) | `calendar_dates.txt` |
+| Campo(s) | `date` |
+| Tipo de dado | Data (`AAAAMMDD`) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `calendar_dates.txt`](/reference/gtfs/schedule/calendar-dates).
+
+## Como funciona
+
+Para cada valor preenchido de `date`, verifica se a data existe no calendário e segue o formato `AAAAMMDD`, com ano superior a zero. A regra retira os espaços exteriores antes de verificar. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
+
+## Exemplos
+
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `20240229` | — | Passa. |
+| `20230229` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `20240229` | `forbidden` | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `date`, use um valor no formato aceite, como `20240229`. |
+| Valor proibido | Deixe `date` em branco na linha reportada. |

@@ -1,6 +1,6 @@
 /* * */
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 
 /**
  * Get the safe redirect to URL.
@@ -14,7 +14,7 @@ export function getSafeRedirectToUrl(value: null | string): string {
 	//
 	// Set the fallback URL.
 
-	const fallbackUrl = PAGE_ROUTES.core.HOME_LIST;
+	const fallbackUrl = PAGE_REGISTRY.core.HOME_LIST;
 
 	//
 	// If the value is not a valid URL, return the home page.

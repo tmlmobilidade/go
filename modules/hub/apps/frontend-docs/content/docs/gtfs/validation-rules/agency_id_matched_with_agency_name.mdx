@@ -1,0 +1,36 @@
+---
+title: "agency_id_matched_with_agency_name"
+description: "Verifica se cada par de `agency_id` e `agency_name` coincide com um dos pares configurados."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `agency_id_matched_with_agency_name` |
+| Ficheiro(s) | `agency.txt` |
+| Campo(s) | `agency_id`, `agency_name` |
+| Tipo de dado | Identificadores e texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `compare` com uma lista de pares em `values`. Cada par indica `agency_id` em `key` e `agency_name` em `value`. |
+
+Consulte a [definição dos campos de `agency.txt`](/reference/gtfs/schedule/agency).
+
+## Como funciona
+
+Se o modificador for omitido ou se faltar `agency.txt`, a comparação é ignorada. Quando a lista é fornecida, a regra compara o par exato em todas as linhas, incluindo células ou colunas em falta, representadas por texto vazio. Uma lista vazia rejeita todos os pares. Cada par sem correspondência é reportado na respetiva linha, em `agency_id`.
+
+## Exemplos
+
+| Pares configurados | Par em `agency.txt` | Resultado |
+| --- | --- | --- |
+| `A` → `Operador A` | `A`, `Operador A` | Passa. |
+| `A` → `Operador A` | `A`, `Operador B` | Reporta a linha. |
+| Lista vazia | `A`, `Operador A` | Reporta a linha. |
+| Modificador omitido | Qualquer par | A comparação é ignorada. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Par sem correspondência | Corrija `agency_id` ou `agency_name` para corresponder ao par previsto na configuração. |

@@ -1,0 +1,38 @@
+---
+title: "calendar_dates_period_valid"
+description: "Em `calendar_dates.txt`, a regra compara `period` com a lista de valores configurados."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `calendar_dates_period_valid` |
+| Ficheiro(s) | `calendar_dates.txt` |
+| Campo(s) | `period` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `options` com a lista de textos em `values`. |
+
+Consulte a [definição dos campos de `calendar_dates.txt`](/reference/gtfs/schedule/calendar-dates).
+
+## Como funciona
+
+Para cada valor preenchido de `period`, compara `period` com a lista de valores configurados. A comparação conserva maiúsculas, espaços e zeros iniciais. Omitir o modificador ou incluir `all_options` em `values` dispensa a comparação. Uma lista vazia rejeita todos os valores preenchidos. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
+
+## Exemplos
+
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `A` | `values` contém só `A` | Passa. |
+| `B` | `values` contém só `A` | Reporta a linha. |
+| `A` | `values` vazio | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `A` | `forbidden` | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Use em `period` um valor que corresponda exatamente à configuração. |
+| Valor proibido | Deixe `period` em branco na linha reportada. |

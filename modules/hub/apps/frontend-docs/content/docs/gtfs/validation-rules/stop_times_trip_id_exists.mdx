@@ -1,0 +1,35 @@
+---
+title: "stop_times_trip_id_exists"
+description: "Verifica quando a coluna `trip_id` é exigida em `stop_times.txt`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stop_times_trip_id_exists` |
+| Ficheiro(s) | `stop_times.txt` |
+| Campo(s) | `trip_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `stop_times.txt`](/reference/gtfs/schedule/stop-times).
+
+## Como funciona
+
+A coluna tem de existir e estar preenchida em todas as linhas aplicáveis quando a regra é executada. Valores vazios ou só com espaços contam como não preenchidos. Com `stop_times.txt` ausente, a verificação é ignorada.
+
+## Exemplos
+
+| Configuração | Estado de `trip_id` | Resultado |
+| --- | --- | --- |
+| `warning` | Coluna presente e preenchida | Passa. |
+| `warning` | Coluna ausente | Reporta a coluna em falta. |
+| `warning` | Valor vazio ou só com espaços | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Coluna em falta | Acrescente `trip_id` ao cabeçalho de `stop_times.txt`. |
+| Valor em branco | Preencha `trip_id` nas linhas reportadas. |

@@ -1,0 +1,51 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.460
+El módulo de planes es la puerta de entrada
+a la operación en la plataforma.
+
+00:00:04.200 --> 00:00:06.580
+Todo comienza con la importación
+de un archivo GTFS,
+
+00:00:06.960 --> 00:00:09.200
+que contiene toda la información
+de la operación.
+
+00:00:09.520 --> 00:00:12.600
+Esta validación es esencial para garantizar
+que la información sea correcta,
+
+00:00:13.000 --> 00:00:14.520
+coherente y uniforme.
+
+00:00:14.720 --> 00:00:16.600
+Si se detectan errores o advertencias,
+
+00:00:16.720 --> 00:00:19.260
+GO los presenta
+de forma clara y organizada
+
+00:00:19.480 --> 00:00:22.920
+y proporciona documentación de apoyo,
+facilitando su corrección.
+
+00:00:23.440 --> 00:00:26.400
+En la lista de planes, es posible consultar
+el plan actual vigente,
+
+00:00:26.400 --> 00:00:27.800
+la oferta programada,
+
+00:00:28.080 --> 00:00:31.040
+así como todo el historial de cambios
+realizados en la operación.
+
+00:00:31.400 --> 00:00:33.320
+Además de apoyar la gestión de la operación,
+
+00:00:33.480 --> 00:00:35.820
+contribuye también a una movilidad más fiable,
+
+00:00:36.000 --> 00:00:38.100
+mediante datos uniformes y de calidad.

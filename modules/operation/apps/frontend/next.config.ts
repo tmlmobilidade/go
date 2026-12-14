@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
 	env: {
 		NEXT_PUBLIC_BASE_PATH: '/operation',
 		NEXT_PUBLIC_ENVIRONMENT: process.env.ENVIRONMENT,
+		NEXT_PUBLIC_MODULE_TAG: 'operation',
 	},
 	experimental: {
 		optimizePackageImports: ['@tmlmobilidade/ui'],

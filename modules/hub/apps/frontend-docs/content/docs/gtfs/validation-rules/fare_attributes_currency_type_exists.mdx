@@ -1,0 +1,37 @@
+---
+title: "fare_attributes_currency_type_exists"
+description: "Verifica quando a coluna `currency_type` é exigida em `fare_attributes.txt`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `fare_attributes_currency_type_exists` |
+| Ficheiro(s) | `fare_attributes.txt` |
+| Campo(s) | `currency_type` |
+| Tipo de dado | Enumeração |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `fare_attributes.txt` no GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#fare_attributestxt).
+
+## Como funciona
+
+A coluna tem de existir e estar preenchida em todas as linhas aplicáveis com severidade `error`, `warning` ou `info`. Valores vazios ou só com espaços contam como não preenchidos. Com `forbidden`, a regra aceita a ausência da coluna e assinala cada linha em que `currency_type` esteja preenchido. Com `fare_attributes.txt` ausente, a verificação é ignorada.
+
+## Exemplos
+
+| Configuração | Estado de `currency_type` | Resultado |
+| --- | --- | --- |
+| `warning` | Coluna presente e preenchida | Passa. |
+| `warning` | Coluna ausente | Reporta a coluna em falta. |
+| `warning` | Valor vazio ou só com espaços | Reporta a linha. |
+| `forbidden` | Valor preenchido | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Coluna em falta | Acrescente `currency_type` ao cabeçalho de `fare_attributes.txt`. |
+| Valor em branco | Preencha `currency_type` nas linhas reportadas. |
+| Valor proibido | Deixe `currency_type` em branco nas linhas reportadas. |

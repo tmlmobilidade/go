@@ -3,7 +3,7 @@
 import { closeVehiclesImportModal } from '@/components/vehicles/import/VehiclesImport.modal';
 import { type VehicleImportPreview } from '@/types/preview';
 import { parseTxtFile } from '@/utils/parseTxtFile';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type VehiclesListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type CreateVehicleDto, type Vehicle } from '@tmlmobilidade/go-types-operation';
 import { hasPermissionResource, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
@@ -103,7 +103,7 @@ export function VehiclesImportContextProvider({ children }: PropsWithChildren) {
 			const existingResponse = await fetchApiData<VehiclesListItem[]>({
 				body: { agency_ids: agenciesData?.map(agency => agency._id) ?? [] },
 				method: 'POST',
-				url: API_ROUTES.operation.VEHICLES_LIST,
+				url: API_REGISTRY.operation.VEHICLES_LIST,
 			});
 
 			if (vehiclesFromFile.length === 0) {
@@ -187,7 +187,7 @@ export function VehiclesImportContextProvider({ children }: PropsWithChildren) {
 				.map(item => item.vehicle);
 
 			for (const vehicle of vehiclesToCreate) {
-				const response = await fetchApiData<Vehicle>({ body: vehicle, method: 'POST', url: API_ROUTES.operation.VEHICLES_CREATE });
+				const response = await fetchApiData<Vehicle>({ body: vehicle, method: 'POST', url: API_REGISTRY.operation.VEHICLES_CREATE });
 				if (response.error) {
 					setError(new Error(response.error));
 					return;
@@ -202,7 +202,7 @@ export function VehiclesImportContextProvider({ children }: PropsWithChildren) {
 			}
 
 			for (const vehicle of vehiclesToUpdate) {
-				const response = await fetchApiData<Vehicle>({ body: vehicle, method: 'PUT', url: API_ROUTES.operation.VEHICLES_DETAIL(vehicle._id) });
+				const response = await fetchApiData<Vehicle>({ body: vehicle, method: 'PUT', url: API_REGISTRY.operation.VEHICLES_DETAIL(vehicle._id) });
 				if (response.error) {
 					setError(new Error(response.error));
 					return;

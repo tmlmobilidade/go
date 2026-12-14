@@ -1,6 +1,6 @@
 'use client';
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { hasPermissionResource, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { CloseButton, DeleteButton, DuplicateButton, HasPermission, IdTag, keepUrlParams, LockButton, PublishStatusDisplay, Spacer, Toolbar, UpdateButton, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -51,7 +51,7 @@ export function AlertsDetailHeader() {
 	// C. Handle actions
 
 	const handleClose = () => {
-		router.push(keepUrlParams(PAGE_ROUTES.operation.ALERTS_LIST));
+		router.push(keepUrlParams(PAGE_REGISTRY.operation.ALERTS_LIST));
 	};
 
 	//

@@ -3,7 +3,7 @@
 import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-data';
 import { useStopsDetailStopId } from '@/components/stops/detail/use-stops-detail-stop-id';
 import { useStopsListData } from '@/components/stops/list/use-stops-list-data';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type StopsUpdateNameRequest, StopsUpdateNameRequestSchema } from '@tmlmobilidade/go-infrastructure-pckg-types';
 import { type Stop } from '@tmlmobilidade/go-types-infrastructure';
 import { fetchApiData, type StandardFormContextValue, useHandleAction, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
@@ -53,7 +53,7 @@ export function StopsDetailUpdateNameFormContextProvider({ children }: PropsWith
 	// C. Handle actions
 
 	const { action: handleUpdate, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Stop>({ body: form.getValues(), method: 'PUT', url: API_ROUTES.infrastructure.STOPS_UPDATE_NAME(stopId) }),
+		fetchFn: async () => await fetchApiData<Stop>({ body: form.getValues(), method: 'PUT', url: API_REGISTRY.infrastructure.STOPS_UPDATE_NAME(stopId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			stopsDetailMutate(response);

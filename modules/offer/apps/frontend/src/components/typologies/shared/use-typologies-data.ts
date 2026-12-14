@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Typology } from '@tmlmobilidade/go-types-offer';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -26,7 +26,7 @@ export function useTypologiesData(): UseTypologiesDataReturnType {
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Typology[]>>(API_ROUTES.offer.TYPOLOGIES_LIST, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Typology[]>>(API_REGISTRY.offer.TYPOLOGIES_LIST, {
 		fetcher: async (url: string) => await fetchApiData<Typology[]>({ url }),
 	});
 

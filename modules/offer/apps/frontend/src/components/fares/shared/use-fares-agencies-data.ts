@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type FaresAgencyItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { filterPermissionResourceValues, type PermissionsRegistry } from '@tmlmobilidade/go-types-permissions';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
@@ -48,7 +48,7 @@ export function useFaresAgenciesData({ permissions }: UseFaresAgenciesDataProps 
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<FaresAgencyItem[]>>(API_ROUTES.offer.FARES_LIST_AGENCIES, {
+	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<FaresAgencyItem[]>>(API_REGISTRY.offer.FARES_LIST_AGENCIES, {
 		fetcher: async (url: string) => await fetchApiData<FaresAgencyItem[]>({ url }),
 		refreshInterval: 10_000, // 10 seconds
 	});

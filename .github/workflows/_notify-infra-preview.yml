@@ -22,7 +22,7 @@ jobs:
     if: inputs.pr_action == 'build'
     runs-on: ubuntu-24.04-arm
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           pattern: built-apps-*

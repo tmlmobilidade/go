@@ -2,7 +2,7 @@
 
 /* * */
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type HubV1ApiPattern } from '@tmlmobilidade/go-types-hub';
 import { fetchApiData } from '@tmlmobilidade/ui';
 
@@ -13,7 +13,7 @@ import { fetchApiData } from '@tmlmobilidade/ui';
  */
 export async function fetchPatterns(patternIds: string[]): Promise<HubV1ApiPattern[][]> {
 	const fetchPromises = patternIds.map(async (patternId) => {
-		const response = await fetchApiData<HubV1ApiPattern[]>({ credentials: 'omit', url: API_ROUTES.hub.NETWORK_PATTERNS('0XJC9', patternId) });
+		const response = await fetchApiData<HubV1ApiPattern[]>({ credentials: 'omit', url: API_REGISTRY.hub.NETWORK_PATTERNS('0XJC9', patternId) });
 		if (response.error || !Array.isArray(response.data)) return null;
 		return response.data.filter((pattern): pattern is HubV1ApiPattern => pattern !== null && typeof pattern === 'object');
 	});

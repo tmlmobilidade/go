@@ -4,7 +4,7 @@ import { useLinesDetailData } from '@/components/lines/detail/use-lines-detail-d
 import { useLinesListData } from '@/components/lines/list/use-lines-list-data';
 import { closeCreatePatternModal } from '@/components/patterns/create/PatternCreate.modal';
 import { useRoutesDetailData } from '@/components/routes/detail/use-routes-detail-data';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type CreatePatternDto, CreatePatternSchema, type Pattern } from '@tmlmobilidade/go-types-offer';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
@@ -48,7 +48,7 @@ export function PatternCreateContextProvider({ children, lineId, routeId }: Prop
 	// C. Handle requests
 
 	const { action: createRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Pattern>({ body: CreatePatternSchema.parse(form.getValues()), method: 'POST', url: API_ROUTES.offer.PATTERNS_CREATE }),
+		fetchFn: async () => await fetchApiData<Pattern>({ body: CreatePatternSchema.parse(form.getValues()), method: 'POST', url: API_REGISTRY.offer.PATTERNS_CREATE }),
 		onSuccess: ({ data }) => {
 			form.reset();
 			unblock();
@@ -56,7 +56,7 @@ export function PatternCreateContextProvider({ children, lineId, routeId }: Prop
 			lineMutate();
 			routeMutate();
 			closeCreatePatternModal();
-			if (data?._id) router.push(keepUrlParams(PAGE_ROUTES.offer.PATTERN_DETAIL(lineId, data._id, routeId)));
+			if (data?._id) router.push(keepUrlParams(PAGE_REGISTRY.offer.PATTERN_DETAIL(lineId, routeId, data._id)));
 		},
 	});
 

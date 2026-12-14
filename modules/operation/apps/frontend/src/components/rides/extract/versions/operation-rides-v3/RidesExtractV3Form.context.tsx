@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Extraction, type OperationRidesV3ExtractionCreate, type OperationRidesV3ExtractionProperties, OperationRidesV3ExtractionPropertiesSchema, OperationRidesV3ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions';
 import { hasPermission, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, openExtractionsListModal, type StandardFormContextValue, useExtractionsListData, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
@@ -95,7 +95,7 @@ export function RidesExtractV3FormContextProvider({ children }: PropsWithChildre
 				version: OperationRidesV3ExtractionVersionValue,
 			},
 			method: 'POST',
-			url: API_ROUTES.core.EXTRACTIONS_CREATE,
+			url: API_REGISTRY.core.EXTRACTIONS_CREATE,
 		}),
 		onSuccess: (response) => {
 			mutate(response);

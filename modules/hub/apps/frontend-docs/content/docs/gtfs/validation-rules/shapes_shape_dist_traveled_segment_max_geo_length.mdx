@@ -1,0 +1,36 @@
+---
+title: "shapes_shape_dist_traveled_segment_max_geo_length"
+description: "Verifica se a distância geográfica entre pontos consecutivos de um traçado respeita o máximo configurado."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `shapes_shape_dist_traveled_segment_max_geo_length` |
+| Ficheiro(s) | `shapes.txt` |
+| Campo(s) | `shape_id`, `shape_pt_sequence`, `shape_pt_lat`, `shape_pt_lon` |
+| Tipo de dado | Identificador, sequência numérica e coordenadas |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `options` com, no máximo, um valor finito e não negativo em metros em `values`. Sem valor, aplica 1000 metros. |
+
+Consulte a [definição dos campos de `shapes.txt`](/reference/gtfs/schedule/shapes).
+
+## Como funciona
+
+A regra agrupa por `shape_id`, ordena numericamente por `shape_pt_sequence` e calcula a distância esférica, em metros, entre pontos consecutivos pelas suas coordenadas. Se o comprimento superar o máximo, reporta as duas linhas do segmento. A regra ignora traçados com menos de dois pontos, coordenadas inválidas ou sequências ausentes, inválidas ou repetidas.
+
+## Exemplos
+
+| Máximo | Comprimento do segmento | Resultado |
+| --- | --- | --- |
+| 1000 m | 850 m | Passa. |
+| 1000 m | 1200 m | Reporta os dois pontos. |
+| 1000 m | 1000 m | Passa. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Segmento demasiado longo | Confirme as coordenadas e a ordem do traçado. Acrescente pontos intermédios quando a geometria exigir mais detalhe. |
+| Limite inválido | Configure um único valor finito e não negativo em metros ou use o limite predefinido. |

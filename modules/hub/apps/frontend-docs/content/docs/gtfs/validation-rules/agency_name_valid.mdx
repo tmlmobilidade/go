@@ -1,0 +1,38 @@
+---
+title: "agency_name_valid"
+description: "Em `agency.txt`, a regra compara `agency_name` com o nome esperado ou com a lista de nomes configurada."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `agency_name_valid` |
+| Ficheiro(s) | `agency.txt` |
+| Campo(s) | `agency_name` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Em [`modifiers`](/reference/gtfs/validation-rules#modificadores), use o tipo `string` com o nome esperado em `value` ou o tipo `options` com a lista de nomes em `values`. |
+
+Consulte a [definição dos campos de `agency.txt`](/reference/gtfs/schedule/agency).
+
+## Como funciona
+
+Para cada valor preenchido de `agency_name`, compara `agency_name` com o nome esperado ou com a lista de nomes configurada. Com `string`, o valor tem de ser exatamente igual ao nome esperado. Com `options`, tem de corresponder a um dos nomes da lista. A comparação conserva maiúsculas, espaços e zeros iniciais. Sem modificador, a regra aceita qualquer nome. Com `options`, `all_options` aceita qualquer nome e uma lista vazia rejeita todos os valores preenchidos. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha.
+
+## Exemplos
+
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `A` | `values` contém só `A` | Passa. |
+| `B` | `values` contém só `A` | Reporta a linha. |
+| `A` | `values` vazio | Reporta a linha. |
+| `Operador A` | Tipo `string`, com `Operador A` em `value` | Passa. |
+| `Operador B` | Tipo `string`, com `Operador A` em `value` | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Use em `agency_name` um valor que corresponda exatamente à configuração. |

@@ -1,0 +1,36 @@
+---
+title: "pattern_same_stop_dist_traveled"
+description: "Verifica se as viagens da mesma linha e sentido partilham a mesma sequência de `shape_dist_traveled`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `pattern_same_stop_dist_traveled` |
+| Ficheiro(s) | `trips.txt`, `stop_times.txt` |
+| Campo(s) | `route_id`, `direction_id`, `trip_id`, `stop_sequence`, `shape_dist_traveled` |
+| Tipo de dado | Identificadores, inteiro, número finito |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+## Como funciona
+
+A regra ordena as distâncias de cada viagem por `stop_sequence` numérico (em empates, pela distância) e compara as listas dentro do mesmo `route_id` e `direction_id`. As listas numéricas têm de ser idênticas; o finding inclui as linhas de `stop_times.txt` comparadas. A verificação é ignorada se faltar `trips.txt`, `stop_times.txt` ou a coluna `shape_dist_traveled`. A regra exclui viagens sem linha, sentido ou horários, com identificador ambíguo ou com algum horário sem sequência inteira ou distância numérica finita. Com severidade `ignore`, a regra é ignorada.
+
+## Como se relacionam
+
+`trips.txt` associa `trip_id` à linha e ao sentido. `stop_times.txt` associa cada viagem à sequência da paragem e a `shape_dist_traveled`. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#tripstxt).
+
+## Exemplos
+
+| Grupo de viagens | Distâncias ordenadas | Resultado |
+|---|---|---|
+| Mesmo `route_id` e sentido | `0, 120, 250` em ambas | A regra passa. |
+| Mesmo `route_id` e sentido | `0, 120, 250` e `0, 125, 250` | As linhas comparadas são reportadas. |
+| Distância em falta ou não finita | Lista incompleta | A viagem é ignorada. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Listas diferentes | Corrija `shape_dist_traveled` nas linhas indicadas para que as viagens da mesma linha e sentido tenham a mesma lista ordenada. |

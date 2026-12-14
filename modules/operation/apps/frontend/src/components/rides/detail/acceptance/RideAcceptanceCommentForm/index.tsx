@@ -1,7 +1,7 @@
 'use client';
 
 import { IconSend } from '@tabler/icons-react';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type RideAcceptance } from '@tmlmobilidade/go-types-operation';
 import { type NoteComment } from '@tmlmobilidade/go-types-shared';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
@@ -32,7 +32,7 @@ export function RideAcceptanceCommentForm({ isLocked }: { isLocked: boolean }) {
 		fetchFn: async body => await fetchApiData<RideAcceptance, NoteComment>({
 			body,
 			method: 'POST',
-			url: API_ROUTES.operation.RIDE_ACCEPTANCES_COMMENT(rideId),
+			url: API_REGISTRY.operation.RIDE_ACCEPTANCES_COMMENT(rideId),
 		}),
 		onSuccess: (response) => {
 			setComment('');

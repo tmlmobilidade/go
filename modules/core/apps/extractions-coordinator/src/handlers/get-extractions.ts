@@ -1,8 +1,8 @@
 /* * */
 
+import { getNormalizedEnvironment } from '@tmlmobilidade/go-consts-environment';
 import { type ExtractionsCoordinatorResponse } from '@tmlmobilidade/go-core-pckg-types';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
-import { getCurrentEnvironment } from '@tmlmobilidade/go-types-shared';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 
@@ -41,7 +41,7 @@ export async function getExtractionsHandler(): Promise<ExtractionsCoordinatorRes
 		//
 		// Legacy extractions belong to production. Every environment claims only its own jobs.
 
-		const currentEnvironment = getCurrentEnvironment();
+		const currentEnvironment = getNormalizedEnvironment();
 		const environmentFilter = currentEnvironment === 'prd'
 			? { $or: [{ source_environment: 'prd' }, { source_environment: { $exists: false } }] }
 			: { source_environment: currentEnvironment };

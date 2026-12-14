@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type CreateVehicleDto, CreateVehicleSchema, type Vehicle } from '@tmlmobilidade/go-types-operation';
 import { hasPermission, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
@@ -45,14 +45,14 @@ export function VehiclesCreateFormContextProvider({ children }: PropsWithChildre
 	// C. Handle actions
 
 	const { action: handleCreate, isLoading: isCreating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Vehicle>({ body: form.getValues(), method: 'POST', url: API_ROUTES.operation.VEHICLES_CREATE }),
+		fetchFn: async () => await fetchApiData<Vehicle>({ body: form.getValues(), method: 'POST', url: API_REGISTRY.operation.VEHICLES_CREATE }),
 		onSuccess: ({ data }) => {
 			closeVehiclesCreateModal();
 			form.reset();
 			unblock();
 			mutate();
 			if (!data?._id) return;
-			router.push(keepUrlParams(PAGE_ROUTES.operation.VEHICLES_DETAIL(data._id)));
+			router.push(keepUrlParams(PAGE_REGISTRY.operation.VEHICLES_DETAIL(data._id)));
 		},
 	});
 

@@ -1,0 +1,35 @@
+---
+title: "feed_info_start_date_before_end_date"
+description: "Verifica se `feed_start_date` é anterior ou igual a `feed_end_date`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `feed_info_start_date_before_end_date` |
+| Ficheiro(s) | `feed_info.txt` |
+| Campo(s) | `feed_start_date`, `feed_end_date` |
+| Tipo de dado | Datas (`AAAAMMDD`) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `feed_info.txt`](/reference/gtfs/schedule/feed-info).
+
+## Como funciona
+
+Em cada linha, a data de início tem de ser anterior ou igual à data de fim. As duas datas são inclusivas, pelo que a mesma data define um intervalo de um dia. A regra ignora linhas com datas em falta ou inválidas e reporta as linhas em que a data de início é posterior à data de fim.
+
+## Exemplos
+
+| Valores comparados | Resultado |
+| --- | --- |
+| `20260101`, `20260131` | Passa. |
+| `20260131`, `20260101` | Reporta a linha. |
+| `20260101`, `20260101` | Passa. |
+| `20260230`, `20260301` | A comparação é ignorada. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Datas invertidas | Corrija `feed_start_date` e `feed_end_date` de modo a representar o intervalo pretendido. |

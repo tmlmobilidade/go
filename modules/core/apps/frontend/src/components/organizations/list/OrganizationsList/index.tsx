@@ -1,7 +1,7 @@
 'use client';
 
 import { OrganizationsListHeader } from '@/components/organizations/list/OrganizationsListHeader';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { OrganizationsListItem } from '@tmlmobilidade/go-core-pckg-types';
 import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, keepUrlParams, Pane, ProcessingStatusDisplay } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -57,7 +57,7 @@ export function OrganizationsList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: OrganizationsListItem) => {
-		router.push(keepUrlParams(PAGE_ROUTES.core.ORGANIZATIONS_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.core.ORGANIZATIONS_DETAIL(item._id)));
 	};
 
 	//

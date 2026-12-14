@@ -1,0 +1,34 @@
+---
+title: "routes_route_color_route_text_color_contrast"
+description: "Verifica se o contraste entre `route_color` e `route_text_color` é de pelo menos 4,5:1."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `routes_route_color_route_text_color_contrast` |
+| Ficheiro(s) | `routes.txt` |
+| Campo(s) | `route_color`, `route_text_color` |
+| Tipo de dado | Cor hexadecimal |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `routes.txt`](/reference/gtfs/schedule/routes).
+
+## Como funciona
+
+A regra calcula o rácio de contraste WCAG entre o fundo e o texto de cada linha. Só compara cores representadas por seis dígitos hexadecimais, sem prefixo `#` nem espaços exteriores. Um rácio de 4,5:1 passa. Se uma das cores estiver ausente ou tiver formato inválido, a comparação é ignorada.
+
+## Exemplos
+
+| Valores comparados | Resultado |
+| --- | --- |
+| `FFFFFF`, `000000` | Passa. |
+| `FFFFFF`, `EEEEEE` | Reporta a linha. |
+| `FFFFFF`, `#000000` | A comparação é ignorada. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Contraste insuficiente | Escolha uma combinação de cores de fundo e texto com contraste de pelo menos 4,5:1. |

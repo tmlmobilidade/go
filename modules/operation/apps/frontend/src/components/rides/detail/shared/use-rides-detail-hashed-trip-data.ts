@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type HashedTrip } from '@tmlmobilidade/go-types-operation';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -32,7 +32,7 @@ export function useRidesDetailHashedTripData(): UseRidesDetailHashedTripDataRetu
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWRImmutable<ApiResponse<HashedTrip[]>>(rideId && API_ROUTES.operation.RIDES_DETAIL_HASHED_TRIP(rideId), {
+	const { data, error, isLoading, isValidating } = useSWRImmutable<ApiResponse<HashedTrip[]>>(rideId && API_REGISTRY.operation.RIDES_DETAIL_HASHED_TRIP(rideId), {
 		fetcher: async (url: string) => await fetchApiData<HashedTrip[]>({ url }),
 	});
 

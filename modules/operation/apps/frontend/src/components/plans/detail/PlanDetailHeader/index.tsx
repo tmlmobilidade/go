@@ -3,7 +3,7 @@
 import { openPlanChangeModal } from '@/components/plans/change/PlanChange.modal';
 import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context';
 import { IconRefresh } from '@tabler/icons-react';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { AgencyTag, CloseButton, DeleteButton, HasPermission, IconButton, IdTag, LockButton, Spacer, Toolbar, UpdateButton } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
@@ -28,7 +28,7 @@ export function PlanDetailHeader() {
 	// B. Handle actions
 
 	const handleClose = () => {
-		router.push(keepUrlParams(PAGE_ROUTES.operation.PLANS_LIST));
+		router.push(keepUrlParams(PAGE_REGISTRY.operation.PLANS_LIST));
 	};
 
 	//

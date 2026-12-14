@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type HolidaysAgencyItem } from '@tmlmobilidade/go-dates-pckg-types';
 import { filterPermissionResourceValues, type PermissionsRegistry } from '@tmlmobilidade/go-types-permissions';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
@@ -48,7 +48,7 @@ export function useHolidaysAgenciesData({ permissions }: UseHolidaysAgenciesData
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<HolidaysAgencyItem[]>>(API_ROUTES.dates.HOLIDAYS_LIST_AGENCIES, {
+	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<HolidaysAgencyItem[]>>(API_REGISTRY.dates.HOLIDAYS_LIST_AGENCIES, {
 		fetcher: async (url: string) => await fetchApiData<HolidaysAgencyItem[]>({ url }),
 		refreshInterval: 10_000, // 10 seconds
 	});

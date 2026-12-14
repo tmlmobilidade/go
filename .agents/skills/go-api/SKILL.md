@@ -36,7 +36,7 @@ A nested group such as `platform/` has its own `index.ts` re-exporting each chil
 | Sub-resource list | `list-<entities>.ts` inside the parent namespace | `users/handlers/list-organizations.ts` |
 | Route path | REST-shaped | `/`, `/:id`, `/:id/lock`, `/list-agencies` |
 
-`API_ROUTES` is generated from these files: `npm run repo:routes` reads each `routes.ts`'s `NAMESPACE` and `instance.<method>` paths and writes `packages/consts/src/app-routes.ts`. The key name derives from the namespace and path, so choose both with the resulting constant in mind (`/agencies` + `/:id/lock` → `AGENCIES_DETAIL_LOCK(id)`). Older namespaces use verb paths (`/list`, `/:id/update`); new namespaces follow agencies.
+`API_ROUTES` is generated from these files: `npm run repo:registries` reads each `routes.ts`'s `NAMESPACE` and `instance.<method>` paths and writes `packages/consts/registries`. The key name derives from the namespace and path, so choose both with the resulting constant in mind (`/agencies` + `/:id/lock` → `AGENCIES_DETAIL_LOCK(id)`). Older namespaces use verb paths (`/list`, `/:id/update`); new namespaces follow agencies.
 
 ## routes.ts
 
@@ -126,14 +126,14 @@ Rules the exemplar encodes:
 - **Not found**: `findById` returning nothing → `'404'` with `` `Agency with ID ${request.params.id} not found` ``.
 - **Lists**: `findMany()`, then `XListItemSchema.array().parse(found)` so the wire shape is the trimmed list item. An empty collection returns `'404'` with `'No agencies found'`.
 - **Filtered lists** (POST body of filters): narrow resource filters with `PermissionCatalog.filterPermissionResourceValues` against `request.permissions` first, then `FiltersSchema.parse(request.body)`. See `modules/operation/apps/api/src/endpoints/rides/handlers/list-rides.ts`.
-- **Database**: only through `goDb.<module>.<collection>` (`findById`, `findOne`, `findMany`, `insertOne`, `updateById`, `deleteById`, `count`, `aggregate`). A missing collection is added in `packages-new/interfaces/godb/src/databases/<module>.ts`.
+- **Database**: only through `goDb.<module>.<collection>` (`findById`, `findOne`, `findMany`, `insertOne`, `updateById`, `deleteById`, `count`, `aggregate`). A missing collection is added in `packages/interfaces/godb/src/databases/<module>.ts`.
 - **Current user**: `request.me._id`; resolved permissions: `request.permissions`.
 
 ## Types a new endpoint needs
 
 | Type | Package | Location |
 |---|---|---|
-| Entity, `CreateXDto`, `UpdateXDto`, `CreateXSchema`, `UpdateXSchema` | `@tmlmobilidade/go-types-<module>` | `packages-new/types/<module>` |
+| Entity, `CreateXDto`, `UpdateXDto`, `CreateXSchema`, `UpdateXSchema` | `@tmlmobilidade/go-types-<module>` | `packages/types/<module>` |
 | `XListItem`, `XListItemSchema` (`.pick()` of the entity schema, `.transform()` for `*_normalized` search fields) | `@tmlmobilidade/go-<module>-pckg-types` | `modules/<module>/packages/types/src/<feature>/list/` |
 | Filters DTO for POST lists | `@tmlmobilidade/go-<module>-pckg-types` | same package |
 | Scope and actions | `@tmlmobilidade/go-types-permissions` | `PermissionCatalog` |
@@ -157,7 +157,7 @@ Each line names a pattern still present in older namespaces or a tempting shortc
 - **No `console.log` left in a handler.** Errors return through the response helper; the request logger already records the call.
 - **No `throw new error()` or swallowed `try/catch`.** Let unexpected errors propagate to Fastify's error handler, or return a specific `sendErrorApiResponse`.
 - **No business logic in `routes.ts`.** It only maps paths to handlers and permissions.
-- **No hand edits to `packages/consts/src/app-routes.ts`.** It is generated from `routes.ts`; run `npm run repo:routes` after changing a namespace or path.
+- **No hand edits to `packages/consts/registries`.** It is generated from `routes.ts`; run `npm run repo:registries` after changing a namespace or path.
 - **No relative imports without the `.js` extension.** The app runs as ESM.
 - **No `any`, no `@ts-ignore`, no `eslint-disable`.** Fix the type or the rule violation; `npm run lint` must pass unaided.
 
@@ -167,5 +167,5 @@ Each line names a pattern still present in older namespaces or a tempting shortc
 2. Collection in godb if the entity is new.
 3. Handler file in `handlers/`, JSDoc first, then the sectioned body.
 4. Route in `routes.ts` with its `PermissionCatalog` preHandler. A new namespace also gets its line in `endpoints/index.ts`.
-5. `npm run repo:routes` at the repo root so `API_ROUTES` carries the new key, then rebuild `@tmlmobilidade/consts`.
+5. `npm run repo:registries` at the repo root so `API_ROUTES` carries the new key, then rebuild `@tmlmobilidade/consts`.
 6. `npm run lint` in the app directory passes clean (eslint sorts imports and object keys; `tsc --noEmit` type-checks).

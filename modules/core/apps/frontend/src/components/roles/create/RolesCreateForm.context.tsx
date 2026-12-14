@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { CreateRoleDto, CreateRoleSchema, Role } from '@tmlmobilidade/go-types-core';
 import { hasPermission } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
@@ -45,14 +45,14 @@ export function RolesCreateFormContextProvider({ children }: PropsWithChildren) 
 	// C. Handle actions
 
 	const { action: handleCreate, isLoading: isCreating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Role>({ body: form.getValues(), method: 'POST', url: API_ROUTES.core.ROLES_CREATE }),
+		fetchFn: async () => await fetchApiData<Role>({ body: form.getValues(), method: 'POST', url: API_REGISTRY.core.ROLES_CREATE }),
 		onSuccess: ({ data }) => {
 			closeRolesCreateModal();
 			form.reset();
 			unblock();
 			mutate();
 			if (!data?._id) return;
-			router.push(keepUrlParams(PAGE_ROUTES.core.ROLES_DETAIL(data._id)));
+			router.push(keepUrlParams(PAGE_REGISTRY.core.ROLES_DETAIL(data._id)));
 		},
 	});
 

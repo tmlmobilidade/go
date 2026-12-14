@@ -1,6 +1,6 @@
 /* * */
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
 import { type UsersCreateItemRequest, UsersCreateItemRequestSchema, type UsersCreateItemResponse } from '@tmlmobilidade/go-core-pckg-types';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
@@ -36,6 +36,7 @@ export async function createUserHandler(request: FastifyRequest<{ Body: UsersCre
 
 	const newUserData = await goDb.core.users.insertOne({
 		...validatedRequest.data,
+		analytics: null,
 		created_by: request.me._id,
 		dismissed_banners: [],
 		email_verified: null,
@@ -75,7 +76,7 @@ export async function createUserHandler(request: FastifyRequest<{ Body: UsersCre
 	await sendWelcomeEmail({
 		data: {
 			firstName: request.body.first_name,
-			resetPasswordUrl: `${PAGE_ROUTES.core.CHANGE_PASSWORD_LIST}?token=${randomToken}&email=${encodeURIComponent(request.body.email)}`,
+			resetPasswordUrl: `${PAGE_REGISTRY.core.CHANGE_PASSWORD_LIST}?token=${randomToken}&email=${encodeURIComponent(request.body.email)}`,
 		},
 		to: request.body.email,
 	});

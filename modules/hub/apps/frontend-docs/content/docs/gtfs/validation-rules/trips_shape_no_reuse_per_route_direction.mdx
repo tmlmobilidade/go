@@ -1,0 +1,35 @@
+---
+title: "trips_shape_no_reuse_per_route_direction"
+description: "Verifica se um `shape_id` está associado a apenas uma combinação de linha e sentido."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `trips_shape_no_reuse_per_route_direction` |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `shape_id`, `route_id`, `direction_id` |
+| Tipo de dado | Identificadores e enumeração |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+## Como funciona
+
+Agrupa as viagens por `shape_id` e regista os pares distintos `route_id`/`direction_id`, com o sentido interpretado como um inteiro. Um mesmo traçado pode ser usado por várias viagens dentro do mesmo par; se for associado a mais de um par, reporta as linhas que o usam. Ignora valores vazios de traçado/rota e sentidos ausentes ou fora de `0`/`1`. Com severidade `ignore`, a regra é ignorada.
+
+## Como se relacionam
+
+A regra compara o vínculo de `shape_id` com os pares `route_id`/`direction_id` em `trips.txt`. Não exige unicidade por viagem e não valida a existência do traçado em `shapes.txt`.
+
+## Exemplos
+
+| `shape_id` | Pares linha/sentido | Resultado |
+|---|---|---|
+| `S1` | (`R1`, `0`) repetido em várias viagens | Passa. |
+| `S1` | (`R1`, `0`) e (`R2`, `0`) | Reporta as linhas que usam `S1`. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Traçado reutilizado entre pares | Corrija `shape_id` ou os vínculos de linha e sentido nas viagens reportadas para que cada traçado pertença a um único par. |

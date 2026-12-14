@@ -1,0 +1,38 @@
+---
+title: "trips_wheelchair_accessible_exists"
+description: "Verifica quando a coluna `wheelchair_accessible` é exigida em `trips.txt`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `trips_wheelchair_accessible_exists` |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `wheelchair_accessible` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `trips.txt`](/reference/gtfs/schedule/trips).
+
+## Como funciona
+
+A coluna tem de existir e estar preenchida em todas as linhas aplicáveis sempre que a severidade é `error`. Valores vazios ou só com espaços contam como não preenchidos. Com `forbidden`, a regra aceita a ausência da coluna e assinala cada linha em que `wheelchair_accessible` esteja preenchido. Com `trips.txt` ausente, a verificação é ignorada.
+
+## Exemplos
+
+| Configuração | Estado de `wheelchair_accessible` | Resultado |
+| --- | --- | --- |
+| `error` | Coluna presente e preenchida | Passa. |
+| `error` | Coluna ausente | Reporta a coluna em falta. |
+| `error` | Valor vazio ou só com espaços | Reporta a linha. |
+| `warning` | Coluna ausente | Passa sem exigir o campo. |
+| `forbidden` | Valor preenchido | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Coluna em falta | Acrescente `wheelchair_accessible` ao cabeçalho de `trips.txt`. |
+| Valor em branco | Preencha `wheelchair_accessible` nas linhas reportadas. |
+| Valor proibido | Deixe `wheelchair_accessible` em branco nas linhas reportadas. |

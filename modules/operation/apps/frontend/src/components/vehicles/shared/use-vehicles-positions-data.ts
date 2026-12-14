@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { getBaseGeoJsonFeatureCollection, transformVehicleDataIntoGeoJsonFeature } from '@tmlmobilidade/geo';
 import { type HubV1ApiVehiclePosition } from '@tmlmobilidade/go-types-hub';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
@@ -33,7 +33,7 @@ export function useVehiclesPositionsData(): UseVehiclesPositionsDataReturnType {
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<HubV1ApiVehiclePosition[]>>(meData?.organization_id ? API_ROUTES.hub.VEHICLES_POSITIONS(meData.organization_id) : null, {
+	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<HubV1ApiVehiclePosition[]>>(meData?.organization_id ? API_REGISTRY.hub.VEHICLES_POSITIONS(meData.organization_id) : null, {
 		fetcher: async (url: string) => await fetchApiData<HubV1ApiVehiclePosition[]>({ credentials: 'omit', url }),
 		refreshInterval: 5_000,
 	});

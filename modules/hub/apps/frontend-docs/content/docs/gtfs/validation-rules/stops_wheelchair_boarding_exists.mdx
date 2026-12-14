@@ -1,0 +1,37 @@
+---
+title: "stops_wheelchair_boarding_exists"
+description: "Verifica quando a coluna `wheelchair_boarding` é exigida em `stops.txt`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stops_wheelchair_boarding_exists` |
+| Ficheiro(s) | `stops.txt` |
+| Campo(s) | `wheelchair_boarding` |
+| Tipo de dado | Enumeração |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `stops.txt`](/reference/gtfs/schedule/stops).
+
+## Como funciona
+
+A coluna tem de existir e estar preenchida em todas as linhas aplicáveis com severidade `error`, `warning` ou `info`. Valores vazios ou só com espaços contam como não preenchidos. Com `forbidden`, a regra aceita a ausência da coluna e assinala cada linha em que `wheelchair_boarding` esteja preenchido. Com `stops.txt` ausente, a verificação é ignorada.
+
+## Exemplos
+
+| Configuração | Estado de `wheelchair_boarding` | Resultado |
+| --- | --- | --- |
+| `warning` | Coluna presente e preenchida | Passa. |
+| `warning` | Coluna ausente | Reporta a coluna em falta. |
+| `warning` | Valor vazio ou só com espaços | Reporta a linha. |
+| `forbidden` | Valor preenchido | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Coluna em falta | Acrescente `wheelchair_boarding` ao cabeçalho de `stops.txt`. |
+| Valor em branco | Preencha `wheelchair_boarding` nas linhas reportadas. |
+| Valor proibido | Deixe `wheelchair_boarding` em branco nas linhas reportadas. |

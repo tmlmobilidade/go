@@ -1,0 +1,36 @@
+---
+title: "stop_times_stop_headsign_exists"
+description: "Verifica quando a coluna `stop_headsign` é exigida em `stop_times.txt`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stop_times_stop_headsign_exists` |
+| Ficheiro(s) | `stop_times.txt` |
+| Campo(s) | `stop_headsign` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `stop_times.txt`](/reference/gtfs/schedule/stop-times).
+
+## Como funciona
+
+A coluna tem de existir e estar preenchida em todas as linhas aplicáveis sempre que a severidade é `error`. Valores vazios ou só com espaços contam como não preenchidos. Com `stop_times.txt` ausente, a verificação é ignorada.
+
+## Exemplos
+
+| Configuração | Estado de `stop_headsign` | Resultado |
+| --- | --- | --- |
+| `error` | Coluna presente e preenchida | Passa. |
+| `error` | Coluna ausente | Reporta a coluna em falta. |
+| `error` | Valor vazio ou só com espaços | Reporta a linha. |
+| `warning` | Coluna ausente | Passa sem exigir o campo. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Coluna em falta | Acrescente `stop_headsign` ao cabeçalho de `stop_times.txt`. |
+| Valor em branco | Preencha `stop_headsign` nas linhas reportadas. |

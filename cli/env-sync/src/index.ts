@@ -3,7 +3,7 @@
 import type { SyncConfig } from './config/config-loader.js';
 
 import { cancel, isCancel, multiselect, outro, spinner } from '@clack/prompts';
-import { ASCII_TMLMOBILIDADE } from '@tmlmobilidade/consts';
+import { ASCII_TMLMOBILIDADE } from '@tmlmobilidade/go-consts-ascii';
 import chalk from 'chalk';
 
 import { uploadArtifacts } from './artifacts/upload.service.js';

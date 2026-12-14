@@ -1,0 +1,38 @@
+---
+title: "vehicles_car_capacity_exists"
+description: "Verifica quando a coluna `car_capacity` é exigida em `vehicles.txt`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `vehicles_car_capacity_exists` |
+| Ficheiro(s) | `vehicles.txt` |
+| Campo(s) | `car_capacity` |
+| Tipo de dado | Número |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `vehicles.txt`](/reference/gtfs/schedule/vehicles).
+
+## Como funciona
+
+A coluna tem de existir e estar preenchida em todas as linhas aplicáveis sempre que a severidade é `error`. Valores vazios ou só com espaços contam como não preenchidos. Com `forbidden`, a regra aceita a ausência da coluna e assinala cada linha em que `car_capacity` esteja preenchido. Com `vehicles.txt` ausente, a verificação é ignorada.
+
+## Exemplos
+
+| Configuração | Estado de `car_capacity` | Resultado |
+| --- | --- | --- |
+| `error` | Coluna presente e preenchida | Passa. |
+| `error` | Coluna ausente | Reporta a coluna em falta. |
+| `error` | Valor vazio ou só com espaços | Reporta a linha. |
+| `warning` | Coluna ausente | Passa sem exigir o campo. |
+| `forbidden` | Valor preenchido | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Coluna em falta | Acrescente `car_capacity` ao cabeçalho de `vehicles.txt`. |
+| Valor em branco | Preencha `car_capacity` nas linhas reportadas. |
+| Valor proibido | Deixe `car_capacity` em branco nas linhas reportadas. |

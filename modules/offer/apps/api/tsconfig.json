@@ -1,9 +1,12 @@
 {
-	"extends": "./tsconfig.build.json",
+	"extends": "@tmlmobilidade/go-utils-tsconfig/nodejs.json",
 	"compilerOptions": {
-		"noEmit": true,
-		"rootDir": "."
+		"outDir": "dist",
+		"paths": {
+			"@/*": ["./src/*"]
+		},
+		"rootDir": "src"
 	},
-	"include": ["src", "tests"],
+	"include": ["src"],
 	"exclude": ["node_modules", "dist"]
 }

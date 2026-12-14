@@ -1,6 +1,6 @@
 'use client';
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { CloseButton, DeleteButton, HasPermission, IdTag, keepUrlParams, Label, LockButton, Spacer, Toolbar, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -22,7 +22,7 @@ export function ZoneDetailHeader() {
 	const title = useStandardFormWatch({ control: form.control, name: 'name' });
 	const router = useRouter();
 	const { zoneId } = useZonesDetailZoneId();
-	const close = () => router.push(keepUrlParams(PAGE_ROUTES.offer.ZONES_LIST));
+	const close = () => router.push(keepUrlParams(PAGE_REGISTRY.offer.ZONES_LIST));
 
 	//
 	// B. Render components

@@ -1,5 +1,0 @@
-module github.com/tmlmobilidade/go/packages-golang/sqlite
-
-go 1.26.0
-
-require github.com/mattn/go-sqlite3 v1.14.48

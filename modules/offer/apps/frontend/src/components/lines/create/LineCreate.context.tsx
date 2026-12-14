@@ -2,7 +2,7 @@
 
 import { closeCreateLineModal } from '@/components/lines/create/LineCreate.modal';
 import { useLinesListData } from '@/components/lines/list/use-lines-list-data';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PopulatedLine } from '@tmlmobilidade/go-offer-pckg-types';
 import { type CreateLineDto, CreateLineSchema } from '@tmlmobilidade/go-types-offer';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
@@ -46,13 +46,13 @@ export function LineCreateContextProvider({ children }: PropsWithChildren) {
 	// C. Handle requests
 
 	const { action: createRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<PopulatedLine>({ body: CreateLineSchema.parse(form.getValues()), method: 'POST', url: API_ROUTES.offer.LINES_CREATE }),
+		fetchFn: async () => await fetchApiData<PopulatedLine>({ body: CreateLineSchema.parse(form.getValues()), method: 'POST', url: API_REGISTRY.offer.LINES_CREATE }),
 		onSuccess: ({ data }) => {
 			form.reset();
 			unblock();
 			listMutate();
 			closeCreateLineModal();
-			if (data?._id) router.push(keepUrlParams(PAGE_ROUTES.offer.LINES_DETAIL(data._id)));
+			if (data?._id) router.push(keepUrlParams(PAGE_REGISTRY.offer.LINES_DETAIL(data._id)));
 		},
 	});
 

@@ -1,0 +1,32 @@
+---
+title: "stops_name_matches_database"
+description: "Regra ainda não implementada: atualmente passa sempre sem comparar `stop_name`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stops_name_matches_database` |
+| Ficheiro(s) | `stops.txt` |
+| Campo(s) | `stop_name` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+## Como funciona
+
+Esta regra ainda não está implementada. Embora o objetivo previsto seja comparar o nome da paragem com um registo de base de dados configurado, a implementação atual passa sempre e não gera findings, qualquer que seja o valor do campo ou a severidade configurada.
+
+
+
+## Exemplos
+
+| Valor em `stops.txt` | Resultado atual |
+|---|---|
+| Qualquer valor, incluindo vazio ou ausente | A regra passa sem finding. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Não há problema reportado por esta regra | A comparação ainda não existe; esta página descreve o comportamento atual do validador. |

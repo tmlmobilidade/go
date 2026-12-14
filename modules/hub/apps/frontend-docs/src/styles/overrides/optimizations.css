@@ -1,0 +1,13 @@
+/* stylelint-disable selector-class-pattern */
+
+*,
+*::before,
+*::after {
+	transition: background-color 200ms ease,
+				border-color 200ms ease, color 150ms ease;
+}
+
+.contain-content {
+	contain: unset !important;
+	content-visibility: visible !important;
+}

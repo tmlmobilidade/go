@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PlansListFilters, type PlansListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -35,7 +35,7 @@ export function usePlansExtractListData(agencyIds: string[]): UsePlansExtractLis
 	// B. Fetch data
 
 	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<PlansListItem[]>>(
-		query ? [API_ROUTES.operation.PLANS_LIST, query] : null,
+		query ? [API_REGISTRY.operation.PLANS_LIST, query] : null,
 		{
 			fetcher: async ([url, request]: [string, PlansListFilters]) => await fetchApiData<PlansListItem[]>({ body: request, method: 'POST', url }),
 			keepPreviousData: true,

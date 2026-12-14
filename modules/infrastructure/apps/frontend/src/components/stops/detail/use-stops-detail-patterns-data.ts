@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type StopsPatternsResponse } from '@tmlmobilidade/go-infrastructure-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -33,7 +33,7 @@ export function useStopsDetailPatternsData(): UseStopsDetailPatternsDataReturnTy
 	//
 	// B. Fetch data independently of the stop record
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<StopsPatternsResponse>>(stopId ? API_ROUTES.infrastructure.STOPS_DETAIL_PATTERNS(stopId) : null, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<StopsPatternsResponse>>(stopId ? API_REGISTRY.infrastructure.STOPS_DETAIL_PATTERNS(stopId) : null, {
 		fetcher: async (url: string) => await fetchApiData<StopsPatternsResponse>({ url }),
 		refreshInterval: 60_000, // 1 minute
 	});

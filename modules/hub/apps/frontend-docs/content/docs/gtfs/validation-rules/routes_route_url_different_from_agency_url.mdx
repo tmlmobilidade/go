@@ -1,0 +1,38 @@
+---
+title: "routes_route_url_different_from_agency_url"
+description: "Assinala linhas cujo `route_url` coincide com o `agency_url` do operador."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `routes_route_url_different_from_agency_url` |
+| Ficheiro(s) | `routes.txt`, `agency.txt` |
+| Campo(s) | `agency_id`, `route_url`, `agency_url` |
+| Tipo de dado | Identificador e URL |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `routes.txt`](/reference/gtfs/schedule/routes).
+
+## Como funciona
+
+A regra compara os dois URL como texto, incluindo maiúsculas, espaços e barras finais. Só reporta uma igualdade quando o URL da linha está preenchido. Se a referência ao operador for desconhecida ou ambígua, ou se faltar um dos URL, a comparação é ignorada.
+
+## Como se relacionam
+
+A linha é ligada ao operador pelo valor exato de `agency_id`. Se a linha não indicar `agency_id` e existir um único registo em `agency.txt`, a regra usa esse registo.
+
+## Exemplos
+
+| Valores comparados | Resultado |
+| --- | --- |
+| `https://example.org/linha/1`, `https://example.org` | Passa. |
+| `https://example.org` nos dois campos | Reporta a linha de `routes.txt`. |
+| Sem `agency_id` na linha e com mais de um operador | A comparação é ignorada. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| URL repetido | Em `route_url`, use o endereço da página específica da linha. |

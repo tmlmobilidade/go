@@ -1,0 +1,36 @@
+---
+title: "stops_stop_lon_valid"
+description: "Em `stops.txt`, a regra verifica se a longitude é um número decimal entre `-180` e `180` graus, inclusive."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stops_stop_lon_valid` |
+| Ficheiro(s) | `stops.txt` |
+| Campo(s) | `stop_lon` |
+| Tipo de dado | Longitude |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `stops.txt`](/reference/gtfs/schedule/stops).
+
+## Como funciona
+
+Para cada valor preenchido de `stop_lon`, verifica se a longitude é um número decimal entre `-180` e `180` graus, inclusive. A regra retira os espaços exteriores antes de verificar. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
+
+## Exemplos
+
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `-180` | — | Passa. |
+| `-180.1` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `-180` | `forbidden` | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `stop_lon`, use um valor no formato aceite, como `-180`. |
+| Valor proibido | Deixe `stop_lon` em branco na linha reportada. |

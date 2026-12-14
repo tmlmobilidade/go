@@ -1,0 +1,32 @@
+/* stylelint-disable selector-id-pattern */
+/* stylelint-disable selector-class-pattern */
+
+aside#nd-sidebar {
+	width: auto;
+}
+
+#nd-sidebar > div.flex.flex-col.gap-3.p-4.pb-2 > div > button {
+	margin: unset;
+}
+
+#nd-sidebar > div.flex.flex-col.gap-3.p-4.pb-2 > div > a.inline-flex.text-\[0\.9375rem\].items-center.gap-2\.5.font-medium.me-auto {
+	display: none;
+}
+
+#nd-sidebar > div.overflow-hidden.min-h-0.flex-1 > div > div > p {
+	font-size: 13px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+/*
+ * The mobile docs bar (#nd-subnav) is a fixed-height flex row: logo, search,
+ * and the sidebar trigger. Keep the controls from shrinking into the logo.
+ */
+@media (width <= 767px) {
+	#nd-subnav > div {
+		display: flex;
+		align-items: center;
+		min-width: 0;
+	}
+}

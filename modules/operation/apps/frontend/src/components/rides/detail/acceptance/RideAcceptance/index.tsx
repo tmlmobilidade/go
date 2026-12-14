@@ -1,7 +1,7 @@
 'use client';
 
 import { IconLock, IconLockOpen } from '@tabler/icons-react';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type RideAcceptance as RideAcceptanceData } from '@tmlmobilidade/go-types-operation';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
@@ -44,7 +44,7 @@ export function RideAcceptance() {
 		fetchFn: isLocked => fetchApiData<RideAcceptanceData, Pick<RideAcceptanceData, 'is_locked'>>({
 			body: { is_locked: isLocked },
 			method: 'PUT',
-			url: API_ROUTES.operation.RIDE_ACCEPTANCES_LOCK(rideId),
+			url: API_REGISTRY.operation.RIDE_ACCEPTANCES_LOCK(rideId),
 		}),
 		onSuccess: response => mutate(response),
 	});

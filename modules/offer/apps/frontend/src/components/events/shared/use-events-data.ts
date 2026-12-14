@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Event } from '@tmlmobilidade/go-types-offer';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -26,7 +26,7 @@ export function useEventsData(): UseEventsDataReturnType {
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Event[]>>(API_ROUTES.offer.EVENTS_LIST, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Event[]>>(API_REGISTRY.offer.EVENTS_LIST, {
 		fetcher: async (url: string) => await fetchApiData<Event[]>({ url }),
 	});
 

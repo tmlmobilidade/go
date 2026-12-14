@@ -2,7 +2,7 @@
 
 /* * */
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PatternsDetail, PatternsDetailSchema, PatternsImportGtfsRequestSchema } from '@tmlmobilidade/go-offer-pckg-types';
 import { Button, closeModal, Divider, fetchApiData, Grid, Section, Text, useToast } from '@tmlmobilidade/ui';
 import { useEffect, useRef, useState } from 'react';
@@ -54,7 +54,7 @@ export function GtfsStepConfirmation({ currentShapeExtension, currentStopCount, 
 				body: PatternsImportGtfsRequestSchema.parse({ path: selectedTrip.path, shape: selectedTrip.shape.points }),
 				method: 'POST',
 				options: { signal: controller.signal },
-				url: API_ROUTES.offer.PATTERNS_DETAIL_IMPORT_GTFS(patternId),
+				url: API_REGISTRY.offer.PATTERNS_DETAIL_IMPORT_GTFS(patternId),
 			});
 			if (!mounted.current || controller.signal.aborted) return;
 			if (result.error || !result.data) throw new Error(result.error || t('patterns:detail.GtfsStepConfirmation.import_error'));
