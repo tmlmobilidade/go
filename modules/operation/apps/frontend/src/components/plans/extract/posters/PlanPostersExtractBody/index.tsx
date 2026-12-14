@@ -9,6 +9,10 @@ import { usePlanPostersExtractFormContext } from '../PlanPostersExtract.context'
 
 /* * */
 
+const idCollator = new Intl.Collator(undefined, { numeric: true });
+
+/* * */
+
 export function PlanPostersExtractBody() {
 	//
 
@@ -51,8 +55,7 @@ export function PlanPostersExtractBody() {
 		const lines = new Map<string, { label: string, routeIds: string[], value: string }>();
 
 		// Keep every route ID searchable under its public line code.
-		for (const plan of context.data.plans) {
-			if (!context.data.planIds.includes(plan._id)) continue;
+		for (const plan of context.data.selectedPlans) {
 			for (const route of plan.summary?.routes ?? []) {
 				const line = lines.get(route.route_short_name) ?? {
 					label: `${route.route_short_name} - ${route.route_long_name}`,
@@ -64,9 +67,25 @@ export function PlanPostersExtractBody() {
 			}
 		}
 
-		return Array.from(lines.values())
-			.sort((a, b) => a.value.localeCompare(b.value, undefined, { numeric: true }));
-	}, [context.data.planIds, context.data.plans]);
+		return Array.from(lines.values()).sort((a, b) => idCollator.compare(a.value, b.value));
+	}, [context.data.selectedPlans]);
+
+	const stopOptions = useMemo(() => {
+		if (context.data.contentMode !== 'stops') return [];
+		const stops = new Map<string, { label: string, value: string }>();
+
+		for (const plan of context.data.selectedPlans) {
+			for (const stop of plan.summary?.stops ?? []) {
+				if (stops.has(stop.stop_id)) continue;
+				stops.set(stop.stop_id, {
+					label: `${stop.stop_id} - ${stop.stop_name}`,
+					value: stop.stop_id,
+				});
+			}
+		}
+
+		return Array.from(stops.values()).sort((a, b) => idCollator.compare(a.value, b.value));
+	}, [context.data.contentMode, context.data.selectedPlans]);
 
 	//
 	// C. Render components
@@ -79,7 +98,7 @@ export function PlanPostersExtractBody() {
 				<MultiSelect
 					data={context.data.agencyOptions}
 					description={t('default:posterExport.agenciesDescription')}
-					disabled={context.flags.is_loading_agencies}
+					disabled={context.flags.is_loading}
 					label={t('default:posterExport.agenciesLabel')}
 					onChange={context.actions.setAgencyIds}
 					value={context.data.agencyIds}
@@ -166,18 +185,13 @@ export function PlanPostersExtractBody() {
 
 					{context.data.contentMode === 'stops' && (
 						<MultiSelect
-							data={context.data.stopOptions}
-							disabled={context.flags.is_loading_stops || context.flags.has_stops_error}
-							error={context.flags.has_stops_error && t('default:posterExport.PlanPostersExtractBody.stops_error')}
-							label={t('default:posterExport.PlanPostersExtractBody.contentModeStops')}
-							limit={25}
+							data={stopOptions}
+							label={t('default:posterExport.PlanPostersExtractBody.stop_filter_label')}
 							nothingFoundMessage={t('default:posterExport.PlanPostersExtractBody.stops_empty')}
 							onChange={context.actions.setStopIds}
+							placeholder={t('default:posterExport.PlanPostersExtractBody.stops_placeholder')}
 							value={context.data.stopIds}
 							w="100%"
-							placeholder={context.flags.is_loading_stops
-								? t('default:posterExport.PlanPostersExtractBody.stops_loading')
-								: t('default:posterExport.PlanPostersExtractBody.stops_placeholder')}
 						/>
 					)}
 

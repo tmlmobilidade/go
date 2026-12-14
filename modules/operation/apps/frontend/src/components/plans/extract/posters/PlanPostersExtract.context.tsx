@@ -11,7 +11,6 @@ import { fetchApiData, openExtractionsListModal, type SelectDataItem, useForm, t
 import { createContext, type PropsWithChildren, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 import { closePlanPostersExtractModal } from './PlanPostersExtract.modal';
-import { usePlanPostersStopsData } from './use-plan-posters-stops-data';
 
 /* * */
 
@@ -37,17 +36,15 @@ interface PlanPostersExtractFormContextState {
 		lineIds: string[]
 		planIds: string[]
 		plans: PlansListItem[]
+		selectedPlans: PlansListItem[]
 		startDate: OperationalDateInt
 		stopIds: string[]
-		stopOptions: SelectDataItem[]
 	}
 	flags: {
 		canSave: boolean
 		has_error: boolean
-		has_stops_error: boolean
-		is_loading_agencies: boolean
-		is_loading_stops: boolean
-		loading: boolean
+		is_exporting: boolean
+		is_loading: boolean
 	}
 }
 
@@ -111,7 +108,6 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 
 	const plansData = usePlansExtractListData(agencyIds);
 	const selectedPlans = useMemo(() => plansData.data.filter(plan => planIds.includes(plan._id) && agencyIds.includes(plan.agency_id)), [agencyIds, planIds, plansData.data]);
-	const stopsData = usePlanPostersStopsData(permittedAgencyIds, agencyIds);
 
 	//
 	// C. Handle selections
@@ -140,6 +136,7 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 				...current.plan_ids.filter(id => plansData.data.some(plan => plan._id === id && plan.agency_id !== agencyId && agencyIds.includes(plan.agency_id))),
 				...(selectedPlan ? [selectedPlan._id] : []),
 			],
+			stop_ids: [],
 		}));
 	}, [agencyIds, plansData.data, setValues]);
 
@@ -178,7 +175,7 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 	const hasOnePlanPerAgency = new Set(selectedPlans.map(plan => plan.agency_id)).size === agencyIds.length && planIds.length === agencyIds.length;
 	const hasPermittedAgencies = agencyIds.length > 0 && agencyIds.every(id => permittedAgencyIds.includes(id));
 	const hasSelectedPlans = hasPermittedAgencies && selectedPlans.length === planIds.length && hasOnePlanPerAgency && selectedPlans.every(plan => !!plan.attachments.operation_gtfs_normalized);
-	const hasSelectedStops = contentMode === 'stops' && !stopsData.hasError && stopIds.length > 0 && stopIds.every(id => stopsData.options.some(option => option.value === id));
+	const hasSelectedStops = contentMode === 'stops' && stopIds.length > 0;
 	const hasSelectedLines = contentMode === 'lines' && lineIds.length > 0;
 	const hasSelectedContent = contentMode === 'all' || hasSelectedStops || hasSelectedLines;
 	const canSave = !plansData.isLoading && !plansData.error && !!startDate && hasSelectedPlans && hasSelectedContent && (contentMode === 'all' || !!canvasProfile);
@@ -256,12 +253,12 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 			lineIds,
 			planIds,
 			plans: plansData.data,
+			selectedPlans,
 			startDate,
 			stopIds,
-			stopOptions: stopsData.options,
 		},
-		flags: { canSave, has_error: !!plansData.error, has_stops_error: stopsData.hasError, is_loading_agencies: agenciesLoading || permissionsLoading, is_loading_stops: stopsData.isLoading, loading },
-	}), [agenciesLoading, agencyIds, agencyOptions, canSave, canvasProfile, contentMode, exportPosters, filterMode, form, lineIds, loading, permissionsLoading, planIds, plansData.data, plansData.error, setAgencyIds, setCanvasProfile, setContent, setFilterMode, setLineIds, setPlanId, setStartDate, setStopIds, startDate, stopIds, stopsData.hasError, stopsData.isLoading, stopsData.options]);
+		flags: { canSave, has_error: !!plansData.error, is_exporting: loading, is_loading: agenciesLoading || permissionsLoading || plansData.isLoading },
+	}), [agenciesLoading, agencyIds, agencyOptions, canSave, canvasProfile, contentMode, exportPosters, filterMode, form, lineIds, loading, permissionsLoading, planIds, plansData.data, plansData.error, plansData.isLoading, selectedPlans, setAgencyIds, setCanvasProfile, setContent, setFilterMode, setLineIds, setPlanId, setStartDate, setStopIds, startDate, stopIds]);
 
 	//
 	// G. Render components
