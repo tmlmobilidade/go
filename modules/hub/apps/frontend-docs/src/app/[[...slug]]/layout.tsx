@@ -1,4 +1,4 @@
-'use client';
+/* * */
 
 import { GoLogo } from '@/components/GoLogo';
 import { source } from '@/lib/source';

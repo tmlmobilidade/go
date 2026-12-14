@@ -2,8 +2,8 @@
 
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PlansAgencyItem } from '@tmlmobilidade/go-operation-pckg-types';
-import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
-import { fetchApiData, SelectDataItem, toAgencySelectItem } from '@tmlmobilidade/ui';
+import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
+import { fetchApiData, type SelectDataItem, toAgencySelectItem } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import useSWR from 'swr';
 
@@ -29,37 +29,23 @@ export function usePlansAgenciesData(): PlansAgenciesDataReturnType {
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR(API_REGISTRY.operation.PLANS_LIST_AGENCIES, {
+	const { data, error, isLoading } = useSWR<ApiResponse<PlansAgencyItem[]>>(API_REGISTRY.operation.PLANS_LIST_AGENCIES, {
 		fetcher: async (url: string) => await fetchApiData<PlansAgencyItem[]>({ method: 'GET', url: url }),
 		refreshInterval: 300_000, // 5 minutes
 	});
 
 	//
-	// C. Transform data
+	// B. Return agency IDs and selector options
 
-	const idsData = useMemo(() => {
-		// Skip if no data is available
-		if (!data?.data?.length) return [];
-		// Map data to array of IDs
-		return data.data.map(item => item._id);
-	}, [data?.data]);
-
-	const optionsData = useMemo(() => {
-		// Skip if no data is available
-		if (!data?.data?.length) return [];
-		// Map data to SelectDataItem format
-		return data.data.map(toAgencySelectItem);
-	}, [data?.data]);
-
-	//
-	// D. Return value
-
-	return useMemo(() => ({
-		data: data?.data,
-		error: error?.error,
-		ids: idsData,
-		isLoading,
-		options: optionsData,
-		timestamp: data?.timestamp ?? null,
-	}), [data?.data, error?.error, idsData, isLoading, isValidating, optionsData, data?.timestamp]);
+	return useMemo(() => {
+		const agencies = data?.data ?? [];
+		return {
+			data: agencies,
+			error: data?.error ?? error?.message ?? null,
+			ids: agencies.map(agency => agency._id),
+			isLoading,
+			options: agencies.map(toAgencySelectItem),
+			timestamp: data?.timestamp ?? null,
+		};
+	}, [data, error, isLoading]);
 };

@@ -1,7 +1,7 @@
 /* * */
 
 import { LatitudeSchema, LongitudeSchema } from '@tmlmobilidade/go-types-geo';
-import { NonNegativeIntegerSchema, OperationalDateIntSchema, UnixMillisecondsSchema } from '@tmlmobilidade/go-types-shared';
+import { NonNegativeIntegerSchema, OperationalDateIntSchema, StringOrNumberAsStringSchema, UnixMillisecondsSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
 /* * */
@@ -12,8 +12,8 @@ export const SimplifiedVehicleEventSchema = z.object({
 	bearing: NonNegativeIntegerSchema.nullable().default(null),
 	created_at: UnixMillisecondsSchema,
 	current_status: z.enum(['INCOMING_AT', 'STOPPED_AT', 'IN_TRANSIT_TO']).nullable().default(null),
-	driver_id: z.string().nullable().default(null),
-	extra_trip_id: z.string().nullable().default(null),
+	driver_id: StringOrNumberAsStringSchema.nullable().default(null),
+	extra_trip_id: StringOrNumberAsStringSchema.nullable().default(null),
 	geohash: z.string().nullable().default(null),
 	latitude: LatitudeSchema,
 	longitude: LongitudeSchema,
@@ -21,9 +21,9 @@ export const SimplifiedVehicleEventSchema = z.object({
 	operational_date: OperationalDateIntSchema,
 	received_at: UnixMillisecondsSchema,
 	speed: NonNegativeIntegerSchema.nullable().default(null),
-	stop_id: z.string().nullable().default(null),
-	trip_id: z.string(),
-	vehicle_id: z.string(),
+	stop_id: StringOrNumberAsStringSchema.nullable().default(null),
+	trip_id: StringOrNumberAsStringSchema,
+	vehicle_id: StringOrNumberAsStringSchema,
 });
 
 /**

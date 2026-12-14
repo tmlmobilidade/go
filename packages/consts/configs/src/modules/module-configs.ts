@@ -87,6 +87,7 @@ export const MODULE_CONFIGS: Record<string, Record<NormalizedEnvironment, Module
 			cors_origin: true,
 			frontend_navegante_app_url: 'http://localhost:51101/hub',
 			frontend_port: 51100,
+			frontend_url: 'http://localhost:51100/hub',
 			frontend_videowall_url: 'http://localhost:51102/hub',
 		},
 		prd: {
