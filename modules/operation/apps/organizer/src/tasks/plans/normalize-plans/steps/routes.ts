@@ -2,6 +2,7 @@
 
 import { type GtfsStrictV30Routes } from '@tmlmobilidade/go-types-gtfs-strict';
 import { streamCsvFile } from '@tmlmobilidade/go-utils-exec';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import path from 'node:path';
 
 import { type NormalizePlansTaskContext } from '../context/init-context.js';
@@ -25,6 +26,8 @@ export async function getPlanSummaryRoutes(context: NormalizePlansTaskContext): 
 			route_short_name: row.route_short_name,
 		});
 	});
+
+	Logger.info({ message: `Found ${routes.length} routes for plan ${context.data.plan._id}.` });
 
 	return routes;
 }
