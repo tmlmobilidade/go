@@ -58,23 +58,6 @@
 	animation: 8000ms linear infinite pulse;
 }
 
-@media (max-width: 767px) {
-	.text {
-		font-size: 22px;
-	}
-
-	.liveIcon,
-	.ripple {
-		width: 22px;
-		height: 22px;
-	}
-
-	.dot {
-		width: 10px;
-		height: 10px;
-	}
-}
-
 @keyframes pulse {
 	0% {
 		opacity: 1;
