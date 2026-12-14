@@ -16,6 +16,13 @@ export const PlanSchema = BaseDocumentSchema.extend({
 	attachments: PlanAttachmentsSchema,
 	hash: z.string(),
 	is_locked: z.boolean().default(false),
+	summary: z.object({
+		routes: z.object({
+			route_id: z.string(),
+			route_long_name: z.string(),
+			route_short_name: z.string(),
+		}),
+	}).optional(),
 });
 
 export const CreatePlanSchema = PlanSchema.omit({ _id: true, updated_at: true });
