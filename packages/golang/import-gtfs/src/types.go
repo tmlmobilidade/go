@@ -42,6 +42,10 @@ type ImportGtfsConfig struct {
 	// Useful for application-specific extensions such as municipalities.
 	AdditionalTables []string `json:"additional_tables,omitempty"`
 
+	// RecordArchiveFiles records the recognized filenames from this import in
+	// gtfs_archive_files, including files with no CSV header.
+	RecordArchiveFiles bool `json:"-"`
+
 	// Required local archive path or HTTP URL.
 	Source ImportGtfsConfigSource `json:"source"`
 
