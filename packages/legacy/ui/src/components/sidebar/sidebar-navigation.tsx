@@ -155,7 +155,7 @@ export const sidebarNavigationGroups = [
 				_id: 'annotations',
 				href: PAGE_REGISTRY.dates.ANNOTATIONS_LIST,
 				icon: <IconNote />,
-				permissions: [],
+				permissions: [{ action: 'read', resources: { agency_ids: [] }, scope: 'annotations' }],
 			},
 		],
 	},
