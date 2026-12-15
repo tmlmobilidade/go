@@ -3,6 +3,7 @@
 import { getStopIdOptions } from '@/dynamic-options/stops_id_matches_database.js';
 import { getStopLatComparisons } from '@/dynamic-options/stops_lat_matches_database.js';
 import { getStopLonComparisons } from '@/dynamic-options/stops_lon_matches_database.js';
+import { getStopNameComparisons } from '@/dynamic-options/stops_name_matches_database.js';
 import { type GtfsValidationRule, type GtfsValidationRuleModifier } from '@tmlmobilidade/go-types-gtfs-validator';
 
 /* * */
@@ -14,6 +15,7 @@ const optionsByRule: Partial<Record<GtfsValidationRule['rule_id'], (agencyId: st
 	stops_id_matches_database: async agencyId => ({ type: 'options', values: await getStopIdOptions(agencyId) }),
 	stops_lat_matches_database: async agencyId => ({ type: 'compare', values: await getStopLatComparisons(agencyId) }),
 	stops_lon_matches_database: async agencyId => ({ type: 'compare', values: await getStopLonComparisons(agencyId) }),
+	stops_name_matches_database: async agencyId => ({ type: 'compare', values: await getStopNameComparisons(agencyId) }),
 };
 
 /**
