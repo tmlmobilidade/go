@@ -1,7 +1,6 @@
 /* * */
 
-import { getEnvironmentValue } from '@tmlmobilidade/go-consts-environment';
-import { type UptimeApp, type UptimeModule, UPTIME_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type UptimeApp, type UptimeModule, UPTIME_REGISTRY } from './registry.js';
 
 export type UptimeStatus = 'up' | 'down';
 
@@ -24,7 +23,7 @@ export async function pushUptime<Mod extends UptimeModule>(
 	app: UptimeApp<Mod>,
 	options: PushUptimeOptions = {},
 ): Promise<void> {
-	// if (getEnvironmentValue() !== 'prd') return;
+	if ((process.env.ENVIRONMENT ?? process.env.NEXT_PUBLIC_ENVIRONMENT ?? 'dev') !== 'prd') return;
 
 	const pushUrl = UPTIME_REGISTRY[module][app];
 	if (!pushUrl) return;
