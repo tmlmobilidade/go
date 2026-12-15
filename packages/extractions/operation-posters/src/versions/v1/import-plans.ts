@@ -67,7 +67,8 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 			end: validateOperationalDate(String(Math.max(...plans.map(plan => plan.active_until)))),
 			start: validateOperationalDate(String(Math.min(...plans.map(plan => plan.active_from)))),
 		},
-		filter_mode: options?.content === 'stops' ? options.filter_mode ?? 'include' : undefined,
+		filter_mode: options?.content && options.content !== 'all' ? options.filter_mode ?? 'include' : undefined,
+		line_ids: options?.line_ids ?? [],
 		output: 'hitouch-posters.zip',
 		source_has_calendar: true,
 		stop_ids: options?.stop_ids ?? [],
@@ -82,9 +83,10 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 	}
 
 	//
-	// Initialize the context and track each service's source plan
+	// Initialize the context and collect calendar services and route agencies across plans
 
 	const context = initContext(runId, exportConfig.workdir);
+	const agencyByRoute = new Map<string, string>();
 	const services: CalendarService[] = [];
 
 	try {
@@ -106,6 +108,13 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 
 			try {
 				const planServices = await prepareCalendarServices(importedGtfs, plan);
+
+				// Stop flag IDs belong to the agency that supplied each source route.
+				if (exportConfig.content === 'stops') {
+					for (const route of importedGtfs.routes.query<{ route_id: string }>('SELECT route_id FROM routes')) {
+						agencyByRoute.set(route.route_id, plan.agency_id);
+					}
+				}
 				sqlGtfs = mergeGtfsTables(sqlGtfs, importedGtfs);
 				for (const service of planServices) services.push(service);
 
@@ -142,7 +151,7 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 			exportShapesFile(context, sqlGtfs, shapeExtensions),
 			exportShapesExtFile(context, sqlGtfs, shapeExtensions),
 			exportStopsFile(context, sqlGtfs),
-			exportStopsToCanvasExtFile(context, sqlGtfs, exportConfig),
+			exportStopsToCanvasExtFile(context, sqlGtfs, exportConfig, agencyByRoute),
 			(async () => {
 				// Keep writes to the shared agency file in plan order.
 				for (const plan of plans) await exportAgencyFile(context, plan);
