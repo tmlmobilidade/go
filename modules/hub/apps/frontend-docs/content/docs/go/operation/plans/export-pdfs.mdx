@@ -1,42 +1,54 @@
 ---
 title: "Horários das paragens em PDF"
-description: "Como gerar e descarregar os horários das paragens da Carris Metropolitana no GO."
+description: "Como escolher as paragens, gerar os horários da Carris Metropolitana e descarregar os ficheiros no GO."
 ---
 
-O GO permite exportar em PDF os horários das paragens da Carris Metropolitana a partir dos planos dos operadores. Pode gerar os horários de todas as paragens abrangidas pelos planos ou escolher as que pretende exportar.
+Pode gerar os horários de todas as paragens de um ou mais operadores ou escolher apenas as que lhe interessam. O GO usa as horas de passagem e os dias de circulação dos planos que selecionar.
 
-## Configurar a exportação
+## Escolher os planos e a data
 
-1. Em **Operação → Planos**, abra o menu junto à pesquisa e selecione **Exportar PDFs**.
-2. Em **Selecionar operadores**, escolha um ou mais operadores e selecione um plano para cada um. Estão disponíveis para seleção os planos com um ficheiro GTFS de Operação normalizado.
-3. Em **Conteúdo a exportar**, defina quais as paragens a incluir.
-   - **Todos** inclui todas as paragens com serviço nos planos selecionados. O GO escolhe automaticamente o modelo de cada paragem.
-   - **Linhas** permite introduzir códigos de linha separados por vírgulas ou espaços. **Apenas as selecionadas** inclui todas as paragens servidas por essas linhas. **Todas exceto selecionadas** exclui essas paragens. Em cada paragem incluída, o horário apresenta todas as linhas que a servem nos planos selecionados.
-   - **Paragens** permite limitar a exportação através dos códigos de paragem. Em **Filtro de paragens**, escolha **Apenas selecionadas** para incluir os códigos indicados ou **Todas exceto selecionadas** para os excluir. Pode introduzir vários códigos separados por vírgulas ou espaços.
-4. Se escolheu **Linhas** ou **Paragens**, defina o **Modelo do PDF**. Use **Automático** para deixar o GO escolher o modelo por paragem ou selecione **Modelo A**, **Modelo B**, **Modelo C** ou **Modelo F** para aplicar o mesmo modelo a todos os PDFs do pedido.
-5. Selecione **Gerar PDFs** para iniciar a exportação.
+1. Em **Operação → Planos**, abra o menu junto à pesquisa e escolha **Exportar horários PDF**.
+2. Na janela **Gerar horários**, escolha um ou mais operadores. Só aparecem os operadores para os quais tem permissão para gerar horários.
+3. Escolha um plano por operador. Use as datas indicadas junto a cada plano para confirmar que escolheu o período pretendido.
+4. Em **Data de início de validade**, indique a data que deve aparecer nos horários.
 
-## Como são gerados os horários
+## Escolher as paragens
 
-O GO lê no GTFS as viagens, as horas de passagem nas paragens e as datas de circulação dentro do período de vigência de cada plano. Quando seleciona vários operadores, o GO combina os dados dos respetivos planos num só pedido.
+| Conteúdo a exportar | Que paragens inclui? |
+| --- | --- |
+| **Todos** | Todas as paragens com serviço nos planos escolhidos. |
+| **Linhas** | As paragens onde passam as linhas que escolher. |
+| **Paragens** | As paragens que escolher na lista. |
 
-As datas de circulação são agrupadas em **Dias Úteis**, **Sábados** e **Domingos e Feriados**, de acordo com os feriados registados para cada operador. Por exemplo, se uma segunda-feira for feriado para o operador, as viagens previstas para esse dia entram no grupo **Domingos e Feriados**.
+Se escolher **Linhas** ou **Paragens**, siga estes passos.
 
-O GO identifica os sentidos servidos em cada paragem a exportar e usa o mesmo modelo para todos os sentidos dessa paragem. A geração dos PDFs decorre em segundo plano e pode acompanhar o estado do pedido em **Exportações**.
+1. Em **Modo de filtragem**, escolha **Apenas as selecionadas** para incluir só as paragens pretendidas. Para excluir essas paragens e incluir as restantes, escolha **Todas exceto selecionadas**.
+2. Em **Filtro de linhas** ou **Filtro de paragens**, pesquise pelo código ou pelo nome. Selecione uma ou mais opções na lista.
+3. Em **Modelo do PDF**, escolha **Automático** para o GO adaptar o modelo a cada paragem. Se preferir usar o mesmo modelo em todas, escolha **Modelo A**, **Modelo B**, **Modelo C** ou **Modelo F**.
 
-## Como o GO escolhe o modelo
+**O que acontece se duas linhas partilharem uma paragem?**
 
-No modo **Automático**, o GO conta os percursos distintos que servem cada paragem, considerando todos os sentidos. Se houver um único percurso, o modelo depende do número de paragens da viagem com mais paragens entre as que aí passam.
+Imagine que as linhas 1001 e 1002 dos planos escolhidos passam na mesma paragem. Se selecionar apenas a linha 1001, o GO gera horários para as paragens dessa linha. Na paragem partilhada, o horário inclui as duas linhas.
 
-| Percursos que servem a paragem                                  | Modelo do PDF |
-| --------------------------------------------------------------- | ------------- |
-| Uma linha , com até 123 paragens na viagem                      | Modelo A      |
-| Uma linha, com mais de 123 paragens na viagem com mais paragens | Modelo B      |
-| Duas a seis linhas                                              | Modelo C      |
-| Sete ou mais linhas                                             | Modelo F      |
+## Gerar e descarregar os horários
 
-## Descarregar os PDFs
+1. Selecione **Gerar**. A janela **Exportações** abre-se automaticamente. Pode continuar a trabalhar no GO enquanto os horários são preparados.
+2. Procure o pedido **PDFs (v1)**. Quando o estado for **Concluído**, selecione **Download**.
+3. Extraia o ficheiro ZIP que descarregou. Dentro da pasta, extraia o segundo ZIP para aceder aos horários em PDF.
 
-1. Abra **Exportações** na barra lateral do GO e procure o pedido **PDFs (v1)**.
-2. Quando o estado estiver **Concluído**, selecione **Download**.
-3. Extraia o ZIP descarregado e, em seguida, o ZIP que está no seu interior para aceder aos horários em PDF.
+Se fechar a janela, pode voltar a **Exportações** na barra lateral do GO.
+
+## Como ler os horários
+
+Os horários estão organizados por **Dias Úteis**, **Sábados** e **Domingos e Feriados**. Se uma segunda-feira for feriado para o operador, consulte **Domingos e Feriados** para ver as horas de passagem desse dia.
+
+## Como o GO escolhe o modelo do PDF
+
+Se escolher **Todos** ou deixar o modelo em **Automático**, o GO escolhe o modelo de cada paragem de acordo com a tabela abaixo. O modelo é o mesmo para todos os sentidos.
+
+| Linhas que passam na paragem | Modelo |
+| --- | --- |
+| Uma linha, até 123 paragens por viagem | A |
+| Uma linha, mais de 123 paragens em pelo menos uma viagem | B |
+| Duas a seis linhas | C |
+| Sete a vinte linhas | F |
