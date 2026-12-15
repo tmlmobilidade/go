@@ -1,6 +1,6 @@
 ---
 title: "stops_lat_matches_database"
-description: "Regra ainda não implementada: atualmente passa sempre sem comparar `stop_lat`."
+description: "Verifica se a latitude de cada paragem corresponde à latitude de referência associada ao seu identificador."
 ---
 
 ## Propriedades da regra
@@ -9,24 +9,42 @@ description: "Regra ainda não implementada: atualmente passa sempre sem compara
 | --- | --- |
 | Rule ID | `stops_lat_matches_database` |
 | Ficheiro(s) | `stops.txt` |
-| Campo(s) | `stop_lat` |
-| Tipo de dado | Texto |
+| Campo(s) | `stop_lat`, associado por `stop_id` |
+| Tipo de dado | Latitude |
+| Estado | Implementada |
+| Fonte de referência | `latitude` das paragens não eliminadas da agência na base de dados de infraestrutura. |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Pares `key`/`value` do tipo `compare` em [`modifiers`](/reference/gtfs/validation-rules#modificadores). |
+
+O campo `stop_lat` indica a latitude da paragem em graus. [Referência de `stops.txt`](https://gtfs.org/documentation/schedule/reference/#stopstxt)
 
 ## Como funciona
 
-Esta regra ainda não está implementada. Embora o objetivo previsto seja comparar o latitude com um registo de base de dados configurado, a implementação atual passa sempre e não gera findings, qualquer que seja o valor do campo ou a severidade configurada.
+Em cada execução, o serviço preenche `modifiers.values` com pares em que `key` é o `flags.stop_id` associado à agência e `value` é a `latitude` da respetiva paragem, convertida em texto. Apenas são consideradas paragens não eliminadas e flags da agência em validação. Uma falha na consulta da base de dados impede a preparação das opções; não é convertida numa lista vazia.
 
+A regra compara os valores numericamente, sem tolerância: `38.700` e `38.7` são iguais, mas `38.700001` e `38.7` são diferentes. São aceites espaços em torno do número e notação científica. Se existirem várias latitudes de referência para o mesmo identificador, basta corresponder a uma delas. Cada divergência gera um problema no campo `stop_lat` da linha correspondente de `stops.txt`, com a severidade configurada.
 
+A comparação é ignorada quando falta o modificador, o ficheiro ou uma das colunas. Células vazias, identificadores desconhecidos e latitudes GTFS inválidas também são ignorados: a presença, a existência do identificador e a validade da latitude são verificadas pelas respetivas regras. Uma lista `compare` vazia não compara nenhuma paragem. Uma latitude de referência inválida produz um erro de execução, sem gerar problemas atribuídos ao feed.
+
+## Como se relacionam
+
+O valor de `stop_id` é procurado nas chaves `key` do modificador, que correspondem a `flags.stop_id`. Os identificadores são comparados exatamente, incluindo maiúsculas, espaços e zeros iniciais. A latitude da linha é comparada com os valores `value` desse identificador.
 
 ## Exemplos
 
-| Valor em `stops.txt` | Resultado atual |
-|---|---|
-| Qualquer valor, incluindo vazio ou ausente | A regra passa sem finding. |
+Considere pares de referência `001` → `38.7` e `002` → `-90`.
+
+| Valor no GTFS | Valor de referência | Resultado |
+| --- | --- | --- |
+| `stop_id=001`, `stop_lat=38.700` | `001` → `38.7` | A regra aceita a latitude. |
+| `stop_id=001`, `stop_lat=38.700001` | `001` → `38.7` | A regra assinala a linha. |
+| `stop_id=002`, `stop_lat=-90` | `002` → `-90` | A regra aceita o limite de latitude. |
+| `stop_id=001`, `stop_lat` vazio | `001` → `38.7` | A comparação é ignorada. |
+| `stop_id=003`, `stop_lat=38.7` | Identificador ausente | A comparação é ignorada. |
+| `stop_id=001`, `stop_lat=91` | `001` → `38.7` | A comparação é ignorada; a validade cabe à regra do campo. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
 | --- | --- |
-| Não há problema reportado por esta regra | A comparação ainda não existe; esta página descreve o comportamento atual do validador. |
+| Latitude divergente | Confirme a paragem identificada por `stop_id` e corrija `stop_lat` para a latitude de referência. Se a referência estiver incorreta, corrija primeiro a paragem na base de dados de infraestrutura e volte a validar. |

@@ -85,12 +85,12 @@ func TestReportGroupsRepeatedMessages(t *testing.T) {
 		MessageValues: values,
 		Rows:          []int{1},
 	}
-	service.Add("trip_shape_id_uses_direction_id", finding)
+	service.Add("trips_shape_id_matches_route_id_and_direction_id", finding)
 	finding.Rows = []int{0}
 	finding.MessageValues = maps.Clone(values)
-	service.Add("trip_shape_id_uses_direction_id", finding)
+	service.Add("trips_shape_id_matches_route_id_and_direction_id", finding)
 	finding.MessageValues["suffix"] = "_1"
-	service.Add("trip_shape_id_uses_direction_id", finding)
+	service.Add("trips_shape_id_matches_route_id_and_direction_id", finding)
 
 	result := service.Summary().Results[0]
 	want := []types.Message{
