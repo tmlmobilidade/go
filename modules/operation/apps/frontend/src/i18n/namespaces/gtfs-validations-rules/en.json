@@ -728,8 +728,8 @@
 		"message": "The presence of stops.txt does not match the validation settings."
 	},
 	"stops_id_matches_database": {
-		"description": "The id field must match the value in the stop database.",
-		"message": "The id field does not match the value in the stop database."
+		"description": "Each stop_id must exist in the agency's stop database.",
+		"message": "Unknown stop_id “{value}”."
 	},
 	"stops_lat_matches_database": {
 		"description": "The lat field must match the value in the stop database.",
