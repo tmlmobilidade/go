@@ -728,8 +728,8 @@
 		"message": "La presencia o ausencia del archivo stops.txt no coincide con la configuración de validación."
 	},
 	"stops_id_matches_database": {
-		"description": "El campo id debe coincidir con el valor en la base de datos de paradas.",
-		"message": "El campo id no coincide con el valor en la base de datos de paradas."
+		"description": "Cada stop_id debe existir en la base de datos de paradas de la agencia.",
+		"message": "stop_id «{value}» desconocido."
 	},
 	"stops_lat_matches_database": {
 		"description": "El campo lat debe coincidir con el valor en la base de datos de paradas.",

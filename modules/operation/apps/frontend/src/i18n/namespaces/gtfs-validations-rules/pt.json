@@ -728,8 +728,8 @@
 		"message": "A presença ou ausência do ficheiro stops.txt não corresponde às definições de validação."
 	},
 	"stops_id_matches_database": {
-		"description": "O campo id tem de corresponder ao valor na base de dados de paragens.",
-		"message": "O campo id não corresponde ao valor na base de dados de paragens."
+		"description": "Cada stop_id tem de constar da base de dados de paragens da agência.",
+		"message": "stop_id «{value}» desconhecido."
 	},
 	"stops_lat_matches_database": {
 		"description": "O campo lat tem de corresponder ao valor na base de dados de paragens.",
