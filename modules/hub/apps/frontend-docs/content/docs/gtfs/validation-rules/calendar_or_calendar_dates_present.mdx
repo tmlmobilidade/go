@@ -1,0 +1,35 @@
+---
+title: "calendar_or_calendar_dates_present"
+description: "Verifica se o feed GTFS inclui pelo menos um dos ficheiros de calendário."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+|---|---|
+| Rule ID | `calendar_or_calendar_dates_present` |
+| Ficheiro(s) | `calendar.txt`, `calendar_dates.txt` |
+| Severidade configurada | Valor definido em [`severity`](../validation-rules#severidades). |
+
+Consulte os requisitos de presença dos ficheiros na [especificação GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#dataset-files).
+
+## Como funciona
+
+A regra verifica se o ZIP contém pelo menos um dos ficheiros indicados. Se ambos estiverem ausentes, o relatório apresenta um único problema ao nível do feed, sem números de linha. Um ficheiro vazio conta como presente. Com severidade `ignore`, a regra é ignorada.
+
+## Exemplos
+
+Os exemplos assumem a severidade `error`.
+
+| `calendar.txt` presente? | `calendar_dates.txt` presente? | Resultado |
+|---|---|---|
+| Sim | Não | Passa. |
+| Não | Sim | Passa. |
+| Sim | Sim | Passa. |
+| Não | Não | Reporta a ausência dos dois ficheiros. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Ambos os ficheiros estão ausentes | Acrescente `calendar.txt` com os períodos semanais de serviço ou inclua todas as datas de serviço em `calendar_dates.txt`. |

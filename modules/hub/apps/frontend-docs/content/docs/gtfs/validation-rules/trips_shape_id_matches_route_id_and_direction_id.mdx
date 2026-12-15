@@ -1,0 +1,55 @@
+---
+title: "trips_shape_id_matches_route_id_and_direction_id"
+description: "Verifica se `shape_id` é igual a `route_id` seguido de `_` e de `direction_id` da viagem."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `trips_shape_id_matches_route_id_and_direction_id` |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `shape_id`, `route_id`, `direction_id` |
+| Tipo de dado | Identificador e enumeração |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+O campo `shape_id` identifica o traçado de uma viagem, `route_id` identifica a rota e `direction_id` distingue os sentidos de circulação. Consulte as [definições de `trips.txt` no GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#tripstxt).
+
+## Como funciona
+
+Para cada viagem, exige a igualdade completa `shape_id = route_id + "_" + direction_id`. Esta convenção de identificadores é específica desta validação. Um traçado de outra rota é reportado mesmo que o sentido coincida.
+
+A regra lê `direction_id` como inteiro depois de retirar espaços e usa `0` ou `1` no identificador esperado. Por exemplo, `01` é lido como `1`. Os valores de `route_id` e `shape_id` são comparados exatamente, sem remover espaços exteriores.
+
+| Condição | Resultado |
+| --- | --- |
+| Severidade `ignore` | A regra é ignorada. |
+| Ficheiro ou algum dos três campos ausente; `route_id` ou `shape_id` nulo, vazio ou só com espaços | A comparação é ignorada. O preenchimento é tratado pelas regras dos respetivos campos. |
+| `direction_id` ausente, nulo, vazio, não inteiro ou fora de `0`/`1` | A comparação é ignorada. O preenchimento e a validade são tratados pelas regras de `direction_id`. |
+| `shape_id` igual ao identificador esperado | Passa. |
+| `shape_id` diferente do identificador esperado | Reporta cada linha afetada de `trips.txt`, no campo `shape_id`, com o identificador encontrado e o esperado. |
+
+A regra usa a severidade configurada e não tem modificadores.
+
+## Como se relacionam
+
+A comparação usa os campos da mesma linha de `trips.txt`; não consulta `shapes.txt`.
+
+## Exemplos
+
+Os exemplos assumem uma severidade diferente de `ignore`.
+
+| Valores comparados | Resultado |
+| --- | --- |
+| `route_id = 1001_0`, `direction_id = 1`, `shape_id = 1001_0_1` | Passa. |
+| `route_id = 1001_0`, `direction_id = 0`, `shape_id = 1001_0_0` | Passa. |
+| `route_id = 1001_0`, `direction_id = 1`, `shape_id = 1002_0_1` | Reporta a linha: encontrou `1002_0_1`, esperava `1001_0_1`. |
+| `route_id = 1001_0`, `direction_id = 1`, `shape_id = 1001_0_0` | Reporta a linha: encontrou `1001_0_0`, esperava `1001_0_1`. |
+| `route_id = 1001_0`, `direction_id = 01`, `shape_id = 1001_0_1` | Passa: o sentido é lido como `1`. |
+| `route_id` ou `shape_id` vazio, ou `direction_id = 2` | A comparação é ignorada; aplicam-se as regras de preenchimento ou validade. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+|---|---|
+| Identificador incompatível com a rota ou o sentido | Confirme `route_id` e `direction_id` na linha reportada e corrija `shape_id` para o identificador esperado. Mantenha a referência ao traçado correspondente em `shapes.txt`. |

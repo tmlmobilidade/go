@@ -1,6 +1,7 @@
 /* * */
 
 import { SYSTEM_ERROR_MESSAGES } from '@/consts/system-errors.js';
+import { applyDynamicOptions } from '@/dynamic-options/index.js';
 import { SYSTEM_CONTACT_EMAIL } from '@tmlmobilidade/go-consts-configs';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
@@ -59,6 +60,8 @@ export async function processValidation(gtfsValidation: GtfsValidation) {
 		if (!foundAgency) throw new Error(`Agency not found: ${gtfsValidation.agency_id}`);
 		const rules = GtfsValidatorRulesSchema.parse(foundAgency.plans?.validation_rules ?? []);
 		if (!rules.length) throw new Error(`No GTFS validation rules configured for agency: ${gtfsValidation.agency_id}`);
+
+		await applyDynamicOptions(gtfsValidation.agency_id, rules);
 
 		//
 		// Resolve the attachment and let the Go validator import and validate the ZIP.
@@ -161,5 +164,6 @@ async function validateAttachment(url: string, rules: readonly GtfsValidationRul
 	const path = join(directory.path, 'feed.zip');
 	await pipeline(response.body, createWriteStream(path));
 	Logger.info({ message: 'Validating GTFS file...' });
+
 	return await validateGtfs({ concurrency: 4, rules, signal: AbortSignal.timeout(60 * 60 * 1000), source: { path } });
 }

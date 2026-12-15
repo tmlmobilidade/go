@@ -275,7 +275,7 @@ func TestRequestedRulesThroughGraph(t *testing.T) {
 			CREATE TABLE stop_times (trip_id TEXT, stop_sequence TEXT, shape_dist_traveled TEXT);
 			INSERT INTO stop_times VALUES ('a', '1', '0'), ('a', '2', '10'), ('b', '1', '0'), ('b', '2', '11');`,
 			file: "stop_times", field: "shape_dist_traveled", rows: [][]int{{0, 1, 2, 3}}},
-		{name: "content placeholder", rule: "stops_name_matches_database", setup: "CREATE TABLE stops (stop_name TEXT); INSERT INTO stops VALUES ('A')"},
+		{name: "content comparison without modifier", rule: "stops_name_matches_database", setup: "CREATE TABLE stops (stop_name TEXT); INSERT INTO stops VALUES ('A')"},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			severity := test.severity
