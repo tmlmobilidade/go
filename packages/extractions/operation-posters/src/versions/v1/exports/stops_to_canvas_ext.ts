@@ -56,7 +56,8 @@ export async function exportStopsToCanvasExtFile(context: OperationPostersV1Cont
 	if (!targets.length) {
 		if (exportConfig.content === 'lines') throw new Error('The selected line filter leaves no stops to export.');
 		if (exportConfig.content === 'stops') {
-			throw new Error('The selected stop filter removes every stop poster target after matching GTFS stop IDs and agency flag stop IDs.');
+			if (exportConfig.filter_mode === 'exclude') throw new Error('The selected stop filter excludes every served stop.');
+			throw new Error('None of the selected stops are served by trips during the selected plan dates.');
 		}
 		return Logger.info({ message: 'Skipped stopsToCanvasExt.txt file because no stop directions were found.' });
 	}
