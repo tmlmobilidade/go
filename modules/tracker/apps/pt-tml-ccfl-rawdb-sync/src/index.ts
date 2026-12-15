@@ -38,6 +38,8 @@ async function main() {
 		//
 		Logger.init();
 
+		void pushUptime('tracker', 'pt-tml-ccfl-rawdb-sync', { status: 'up' });
+
 		const globalTimer = new Timer();
 
 		//

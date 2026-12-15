@@ -44,7 +44,8 @@ export async function pushUptime<Mod extends UptimeModule>(
 	app: UptimeApp<Mod>,
 	options: PushUptimeOptions = {},
 ): Promise<void> {
-	if ((process.env.ENVIRONMENT ?? process.env.NEXT_PUBLIC_ENVIRONMENT ?? 'dev') !== 'prd') return;
+	// ponytail: prd-only gate disabled for PR uptime testing; restore before merge
+	// if ((process.env.ENVIRONMENT ?? process.env.NEXT_PUBLIC_ENVIRONMENT ?? 'dev') !== 'prd') return;
 
 	const pushUrl = UPTIME_REGISTRY[module][app] as string;
 	if (!pushUrl) return;

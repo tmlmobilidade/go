@@ -26,6 +26,7 @@ async function main() {
 	//
 
 	try {
+		void pushUptime('tracker', 'pt-cimts-rawdb-sync', { status: 'up' });
 		const timer = new Timer();
 
 		//

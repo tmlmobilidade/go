@@ -38,6 +38,8 @@ async function main() {
 		//
 		Logger.init();
 
+		void pushUptime('tracker', 'es-crtm-la-veloz-rawdb-sync', { status: 'up' });
+
 		const globalTimer = new Timer();
 
 		//

@@ -38,6 +38,8 @@ async function main() {
 		//
 		Logger.init();
 
+		void pushUptime('tracker', 'pt-tmp-unir-ut4-rawdb-sync', { status: 'up' });
+
 		const globalTimer = new Timer();
 
 		//
@@ -61,6 +63,7 @@ async function main() {
 						flushCallback: setRidesAsWaiting,
 						timeChunk: chunk,
 					});
+					void pushUptime('tracker', 'pt-tmp-unir-ut4-rawdb-sync', { status: 'up' });
 				} catch (error) {
 					// Verify if the error is related to
 					// the distinct query being too big
@@ -86,8 +89,6 @@ async function main() {
 			order: 'desc',
 			startDate: earliestDate.unix_milliseconds,
 		});
-		void pushUptime('tracker', 'pt-tmp-unir-ut4-rawdb-sync', { status: 'up' });
-
 
 		Logger.terminate(`Run took ${globalTimer.get()}.`);
 		//

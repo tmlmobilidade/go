@@ -35,6 +35,7 @@ const syncChunk = (timeChunk: PerformInTimeChunksItem) => handleSyncRawVehicleEv
 
 async function main() {
 	try {
+		void pushUptime('tracker', 'pt-cimbal-aba-rawdb-sync', { status: 'up' });
 		const timer = new Timer();
 		const endDate = Dates.now('utc').minus({ minutes: 10 }).unix_milliseconds;
 

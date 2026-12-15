@@ -38,6 +38,8 @@ async function main() {
 		//
 		Logger.init();
 
+		void pushUptime('tracker', 'pt-tmp-unir-ut2-rawdb-sync', { status: 'up' });
+
 		const globalTimer = new Timer();
 
 		//

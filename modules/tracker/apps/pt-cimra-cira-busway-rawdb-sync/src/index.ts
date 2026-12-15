@@ -38,6 +38,8 @@ async function main() {
 		//
 		Logger.init();
 
+		void pushUptime('tracker', 'pt-cimra-cira-busway-rawdb-sync', { status: 'up' });
+
 		const globalTimer = new Timer();
 
 		//
