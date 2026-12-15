@@ -5,7 +5,7 @@ import { type GtfsStrictV30Trips } from '@tmlmobilidade/go-types-gtfs-strict';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { getPosterRouteId } from './get-poster-route-id.js';
-import { isBaseShape } from './is-base-shape.js';
+import { isBaseShape } from './helpers/is-base-shape.js';
 
 /* * */
 
@@ -18,64 +18,42 @@ export function buildShapeExtensions(trips: GtfsStrictV30Trips[]): Map<string, S
 	//
 
 	//
-	// start counting variants
-
-	let variantCount: number;
-	let variantIdentifier: string;
-
-	//
 	// Group trips by poster route and direction
 
-	const groups = new Map<string, GtfsStrictV30Trips[]>();
+	const groups = new Map<string, { routeId: string, shapeIds: Set<string> }>();
 	for (const trip of trips) {
-		const key = JSON.stringify([getPosterRouteId(trip.route_id), trip.direction_id]);
-		const group = groups.get(key) ?? [];
-		group.push(trip);
-		groups.set(key, group);
+		const routeId = getPosterRouteId(trip.route_id);
+		const key = JSON.stringify([routeId, trip.direction_id]);
+		let group = groups.get(key);
+		if (!group) {
+			group = { routeId, shapeIds: new Set() };
+			groups.set(key, group);
+		}
+		group.shapeIds.add(trip.shape_id);
 	}
 
 	//
 	// Order each group's patterns and build one extension per shape
 
 	const extensions = new Map<string, ShapesExt>();
-	for (const group of groups.values()) {
+	for (const { routeId, shapeIds } of groups.values()) {
 		//
 		// Place every _0 shape first, followed by the remaining distinct variants
 
-		const baseRouteId = getPosterRouteId(group[0].route_id);
-		const shapeIds = [...new Set(group.map(trip => trip.shape_id))].sort((a, b) =>
-			Number(isBaseShape(b, baseRouteId)) - Number(isBaseShape(a, baseRouteId)) || a.localeCompare(b, undefined, { numeric: true }));
+		const orderedShapes = [...shapeIds].sort((a, b) =>
+			Number(isBaseShape(b, routeId)) - Number(isBaseShape(a, routeId)) || a.localeCompare(b, undefined, { numeric: true }));
 
 		//
 		// Assign sequence, priority and the variant note
 
-		variantCount = 0;
-		for (const [index, shapeId] of shapeIds.entries()) {
-			//
-			// Assign sequence, priority and the variant note
-
+		for (const [index, shapeId] of orderedShapes.entries()) {
 			const sequence = index + 1;
-			const isBase = isBaseShape(shapeId, baseRouteId);
-			variantIdentifier = '';
-
-			//
-			// Build the variant identifier
-
-			if (!isBase) {
-				variantCount++;
-				for (let value = variantCount; value > 0; value = Math.floor((value - 1) / 26)) {
-					variantIdentifier = String.fromCharCode(65 + (value - 1) % 26) + variantIdentifier;
-				}
-			}
-
-			//
-			// Add the extension
-
+			const isBase = isBaseShape(shapeId, routeId);
 			const existing = extensions.get(shapeId);
 			if (existing && existing.sequence_number !== sequence) throw new Error(`Shape ${shapeId} has conflicting variant orders.`);
 			extensions.set(shapeId, {
 				direction_description: '',
-				note: isBase ? '' : `Corresponde a outro percurso da linha ${baseRouteId}`,
+				note: isBase ? '' : `Corresponde a outro percurso da linha ${routeId}`,
 				priority_number: isBase ? 1 : 2,
 				sequence_number: sequence,
 				shape_id: shapeId,
@@ -90,4 +68,3 @@ export function buildShapeExtensions(trips: GtfsStrictV30Trips[]): Map<string, S
 	Logger.info({ message: `Built ${extensions.size} shape extensions for ${trips.length} trips.` });
 	return extensions;
 }
-

@@ -25,11 +25,11 @@ import { exportTripsFile } from './exports/trips.js';
 import { type OperationPostersV1Tables } from './types/context.js';
 import { type ExportHitouchConfig, type ExportHitouchOptions } from './types/export-hitouch-config.js';
 import { type CalendarService } from './types/interfaces.js';
-import { buildPeriodSections } from './utils/build-periods-sections.js';
 import { buildShapeExtensions } from './utils/build-shape-extensions.js';
+import { buildPeriodSections } from './utils/calendar/build-period-sections.js';
+import { prepareCalendarServices } from './utils/calendar/prepare-calendar-services.js';
 import { initContext } from './utils/init-context.js';
 import { mergeGtfsTables } from './utils/merge-gtfs-tables.js';
-import { prepareCalendarServices } from './utils/prepare-calendar-services.js';
 
 /* * */
 
@@ -85,7 +85,7 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 	//
 	// Initialize the context and collect calendar services and route agencies across plans
 
-	const context = initContext(runId, exportConfig.workdir);
+	const context = initContext(exportConfig.workdir);
 	const agencyByRoute = new Map<string, string>();
 	const services: CalendarService[] = [];
 

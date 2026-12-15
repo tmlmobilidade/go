@@ -2,7 +2,7 @@
 
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type DateGroup } from '../types/interfaces.js';
+import { type DateGroup } from '../../types/interfaces.js';
 
 /* * */
 

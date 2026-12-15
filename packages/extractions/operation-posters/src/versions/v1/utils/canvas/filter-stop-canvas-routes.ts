@@ -2,13 +2,13 @@
 
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 
-import { type ExportHitouchConfig } from '../types/export-hitouch-config.js';
-import { type StopRouteDirection } from '../types/interfaces.js';
+import { type ExportHitouchConfig } from '../../types/export-hitouch-config.js';
+import { type StopRouteDirection } from '../../types/interfaces.js';
 
 /* * */
 
-export async function filterStopCanvasRoutes(rows: StopRouteDirection[], config: ExportHitouchConfig, agencyByRoute: ReadonlyMap<string, string>): Promise<StopRouteDirection[]> {
-	if (config.content === 'all') return rows;
+export async function filterStopCanvasRoutes(rows: StopRouteDirection[], config: Pick<ExportHitouchConfig, 'filter_mode' | 'stop_ids'>, agencyByRoute: ReadonlyMap<string, string>): Promise<StopRouteDirection[]> {
+	//
 
 	//
 	// Prefer a direct match anywhere in the combined GTFS
