@@ -1,15 +1,17 @@
 /* * */
 
 import { getStopIdOptions } from '@/dynamic-options/stops_id_matches_database.js';
-import { type GtfsValidationRule } from '@tmlmobilidade/go-types-gtfs-validator';
+import { getStopLatComparisons } from '@/dynamic-options/stops_lat_matches_database.js';
+import { type GtfsValidationRule, type GtfsValidationRuleModifier } from '@tmlmobilidade/go-types-gtfs-validator';
 
 /* * */
 
 /**
  * A map of rule IDs to functions that return the dynamic options for the rule.
  */
-const optionsByRule: Partial<Record<GtfsValidationRule['rule_id'], (agencyId: string) => Promise<string[]>>> = {
-	stops_id_matches_database: getStopIdOptions,
+const optionsByRule: Partial<Record<GtfsValidationRule['rule_id'], (agencyId: string) => Promise<GtfsValidationRuleModifier>>> = {
+	stops_id_matches_database: async agencyId => ({ type: 'options', values: await getStopIdOptions(agencyId) }),
+	stops_lat_matches_database: async agencyId => ({ type: 'compare', values: await getStopLatComparisons(agencyId) }),
 };
 
 /**
@@ -27,6 +29,6 @@ export async function applyDynamicOptions(agencyId: string, rules: readonly Gtfs
 		const getOptions = optionsByRule[rule.rule_id];
 		if (!getOptions || rule.severity === 'ignore') continue;
 
-		rule.modifiers = { type: 'options', values: await getOptions(agencyId) };
+		rule.modifiers = await getOptions(agencyId);
 	}
 }
