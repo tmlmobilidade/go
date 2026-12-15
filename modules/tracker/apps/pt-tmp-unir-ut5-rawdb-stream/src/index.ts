@@ -46,8 +46,8 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 					batchWriter: writer,
 					databaseOperation: change,
 					flushCallback: setRidesAsWaiting,
+					uptimeApp: 'pt-tmp-unir-ut5-rawdb-stream',
 				});
-				await pushUptime('tracker', 'pt-tmp-unir-ut5-rawdb-stream', { status: 'up' });
 			} catch (err) {
 				await pushUptime('tracker', 'pt-tmp-unir-ut5-rawdb-stream', { msg: 'stream failed', status: 'down' });
 				Logger.error({ error: err, message: '[pt-tmp-unir-ut5-rawdb-stream] change handler failed' });

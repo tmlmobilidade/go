@@ -46,8 +46,8 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 					batchWriter: writer,
 					databaseOperation: change,
 					flushCallback: setRidesAsWaiting,
+					uptimeApp: 'pt-cimrc-sit-rawdb-stream',
 				});
-				await pushUptime('tracker', 'pt-cimrc-sit-rawdb-stream', { status: 'up' });
 			} catch (err) {
 				await pushUptime('tracker', 'pt-cimrc-sit-rawdb-stream', { msg: 'stream failed', status: 'down' });
 				Logger.error({ error: err, message: '[pt-cimrc-sit-rawdb-stream] change handler failed' });

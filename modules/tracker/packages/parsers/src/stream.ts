@@ -3,7 +3,7 @@
 import { type ChangeStreamInsertDocument } from '@tmlmobilidade/go-clients-mongo';
 import { type RawVehicleEvent, type SimplifiedVehicleEvent } from '@tmlmobilidade/go-types-vehicle-events';
 import { type BatchWriter } from '@tmlmobilidade/go-utils-exec';
-import { Logger } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, pushUptime, type UptimeApp } from '@tmlmobilidade/go-utils-telemetry';
 
 import { PARSER_MAP } from './parsers.js';
 
@@ -27,6 +27,11 @@ interface HandleStreamRawVehicleEventIntoSimplifiedVehicleEventParams {
 	 * The callback to be called when the SimplifiedVehicleEvent document is flushed.
 	 */
 	flushCallback: (data: SimplifiedVehicleEvent[]) => Promise<void>
+
+	/**
+	 * Tracker app key for Uptime Kuma. Heartbeat only after a successful write.
+	 */
+	uptimeApp?: UptimeApp<'tracker'>
 }
 
 /**
@@ -37,7 +42,7 @@ interface HandleStreamRawVehicleEventIntoSimplifiedVehicleEventParams {
  * @returns A promise that resolves when the RawVehicleEvent document has been
  * parsed into a SimplifiedVehicleEvent document.
  */
-export async function handleStreamRawVehicleEventIntoSimplifiedVehicleEvent({ batchWriter, databaseOperation, flushCallback }: HandleStreamRawVehicleEventIntoSimplifiedVehicleEventParams) {
+export async function handleStreamRawVehicleEventIntoSimplifiedVehicleEvent({ batchWriter, databaseOperation, flushCallback, uptimeApp }: HandleStreamRawVehicleEventIntoSimplifiedVehicleEventParams) {
 	try {
 		//
 
@@ -55,6 +60,8 @@ export async function handleStreamRawVehicleEventIntoSimplifiedVehicleEvent({ ba
 		// Write the new vehicle event document to the SimplifiedVehicleEvents collection
 
 		await batchWriter.write(newSimplifiedVehicleEventDocument, { flushCallback });
+
+		if (uptimeApp) await pushUptime('tracker', uptimeApp, { status: 'up' });
 
 		//
 	} catch (error) {

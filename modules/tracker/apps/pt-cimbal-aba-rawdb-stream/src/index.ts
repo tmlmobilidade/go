@@ -33,8 +33,8 @@ for await (const change of stream) {
 			batchWriter: writer,
 			databaseOperation: change,
 			flushCallback: setRidesAsWaiting,
+			uptimeApp: 'pt-cimbal-aba-rawdb-stream',
 		});
-		await pushUptime('tracker', 'pt-cimbal-aba-rawdb-stream', { status: 'up' });
 	}
 	catch (err) {
 		await pushUptime('tracker', 'pt-cimbal-aba-rawdb-stream', { msg: 'stream failed', status: 'down' });

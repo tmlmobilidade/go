@@ -49,8 +49,8 @@ await Promise.all(collections.map(async (collection) => {
 				batchWriter: writer,
 				databaseOperation: change,
 				flushCallback: setRidesAsWaiting,
+				uptimeApp: 'pt-cimts-rawdb-stream',
 			});
-			await pushUptime('tracker', 'pt-cimts-rawdb-stream', { status: 'up' });
 		}
 		catch (err) {
 			await pushUptime('tracker', 'pt-cimts-rawdb-stream', { msg: 'stream failed', status: 'down' });
