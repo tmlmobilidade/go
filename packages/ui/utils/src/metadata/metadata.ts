@@ -71,7 +71,7 @@ export function getPageMetadata(pageName: string = ''): Metadata {
 			}],
 			locale: 'pt_PT',
 			siteName: 'GO',
-			title: 'GO • Gestão Inteligente da Mobilidade',
+			title: 'Gestão Inteligente da Mobilidade',
 			type: 'website',
 			url: getModuleConfig('root', 'frontend_url'),
 		},

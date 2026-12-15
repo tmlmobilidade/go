@@ -76,6 +76,11 @@
 		"RidesListFilterDateRange": {
 			"label": "Intervalo de datas"
 		},
+		"RidesListFilterDepartureTime": {
+			"end": "Até",
+			"label": "Hora de partida",
+			"start": "Desde"
+		},
 		"RidesListFilterDriver": {
 			"label": "Motorista"
 		},

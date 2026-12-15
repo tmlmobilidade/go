@@ -76,6 +76,11 @@
 		"RidesListFilterDateRange": {
 			"label": "Date Range"
 		},
+		"RidesListFilterDepartureTime": {
+			"end": "Until",
+			"label": "Departure time",
+			"start": "From"
+		},
 		"RidesListFilterDriver": {
 			"label": "Driver"
 		},

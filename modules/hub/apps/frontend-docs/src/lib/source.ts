@@ -9,6 +9,7 @@ import { defineDocs } from 'fumadocs-mdx/macro';
 const docs = defineDocs({
 	dir: 'content/docs',
 	docs: {
+		async: true,
 		postprocess: {
 			includeProcessedMarkdown: true,
 		},
@@ -34,12 +35,8 @@ ${await page.data.getText('processed')}`,
 
 /* * */
 
-export function getPageImage(page: InferPageType<typeof source>) {
-	const segments = [...page.slugs, 'image.png'];
-	return {
-		segments,
-		url: `/og/reference/${segments.join('/')}`,
-	};
+export function getPageImagePath(page: InferPageType<typeof source>) {
+	return `/og/reference/${[...page.slugs, 'image.png'].join('/')}`;
 }
 
 export type Page = InferPageType<typeof source>;
