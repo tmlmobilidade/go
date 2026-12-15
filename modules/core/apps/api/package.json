@@ -21,7 +21,7 @@
 		"test": "node --experimental-test-module-mocks --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {
-		"@fastify/multipart": "10.1.9",
+		"@fastify/multipart": "10.1.10",
 		"@tmlmobilidade/go-clients-fastify": "*",
 		"@tmlmobilidade/go-clients-mongo": "*",
 		"@tmlmobilidade/go-consts-configs": "*",
@@ -46,9 +46,9 @@
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
-		"@types/node": "26.6.11",
+		"@types/node": "26.6.12",
 		"resolve-tspaths": "0.8.23",
-		"tsx": "4.23.15",
+		"tsx": "4.23.16",
 		"typescript": "6.0.3"
 	}
 }
