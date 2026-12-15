@@ -9,10 +9,6 @@ import { usePlanPostersExtractFormContext } from '../PlanPostersExtract.context'
 
 /* * */
 
-const idCollator = new Intl.Collator(undefined, { numeric: true });
-
-/* * */
-
 export function PlanPostersExtractBody() {
 	//
 
@@ -67,7 +63,7 @@ export function PlanPostersExtractBody() {
 			}
 		}
 
-		return Array.from(lines.values()).sort((a, b) => idCollator.compare(a.value, b.value));
+		return Array.from(lines.values());
 	}, [context.data.selectedPlans]);
 
 	const stopOptions = useMemo(() => {
@@ -84,7 +80,7 @@ export function PlanPostersExtractBody() {
 			}
 		}
 
-		return Array.from(stops.values()).sort((a, b) => idCollator.compare(a.value, b.value));
+		return Array.from(stops.values());
 	}, [context.data.contentMode, context.data.selectedPlans]);
 
 	//
