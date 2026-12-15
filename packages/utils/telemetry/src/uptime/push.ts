@@ -10,8 +10,8 @@ export type PushUptimeOptions = {
 	pingMs?: number
 };
 
-/** Throttle successful heartbeats so busy streams do not flood Kuma. */
-const UP_THROTTLE_MS = 60_000;
+/** Keep under Kuma’s typical 60s push window so we do not flap while traffic is continuous. */
+const UP_THROTTLE_MS = 20_000;
 const lastUpAt = new Map<string, number>();
 
 /**
@@ -23,16 +23,16 @@ export async function pushUptime<Mod extends UptimeModule>(
 	app: UptimeApp<Mod>,
 	options: PushUptimeOptions = {},
 ): Promise<void> {
-	// if (getEnvironmentValue() !== 'prd') return;
+	//if ((process.env.ENVIRONMENT ?? process.env.NEXT_PUBLIC_ENVIRONMENT ?? 'dev') !== 'prd') return;
+
 	const pushUrl = UPTIME_REGISTRY[module][app] as string;
 	if (!pushUrl) return;
 
 	const status = options.status ?? 'up';
+	const key = `${String(module)}/${String(app)}`;
 	if (status === 'up') {
-		const key = `${String(module)}/${String(app)}`;
 		const now = Date.now();
 		if ((lastUpAt.get(key) ?? 0) + UP_THROTTLE_MS > now) return;
-		lastUpAt.set(key, now);
 	}
 
 	const url = new URL(pushUrl);
@@ -44,8 +44,9 @@ export async function pushUptime<Mod extends UptimeModule>(
 
 	try {
 		await fetch(url, { method: 'GET', signal: AbortSignal.timeout(5_000) });
+		if (status === 'up') lastUpAt.set(key, Date.now());
 	}
 	catch {
-		// ignore
+		// ignore — do not advance throttle on failed push
 	}
 }
