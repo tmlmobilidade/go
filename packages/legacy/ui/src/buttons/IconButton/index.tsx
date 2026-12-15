@@ -2,7 +2,7 @@
 
 import { ActionIcon, FloatingPosition } from '@mantine/core';
 
-import { Tooltip } from '../../components/common/Tooltip';
+import { Tooltip, type TooltipProps } from '../../components/common/Tooltip';
 
 /* * */
 
@@ -12,7 +12,7 @@ interface LinkProps {
 }
 
 interface ButtonProps {
-	onClick: () => void
+	onClick?: () => void
 	type?: 'button'
 }
 
@@ -23,13 +23,14 @@ type IconButtonProps = (ButtonProps | LinkProps) & {
 	isLoading?: boolean
 	isReadOnly?: boolean
 	tooltip?: string
+	tooltipOptions?: Pick<TooltipProps, 'events' | 'multiline' | 'w'>
 	tooltipOrienation?: FloatingPosition
 	variant?: 'danger' | 'default' | 'disabled' | 'muted' | 'primary' | 'secondary' | 'subtle'
 };
 
 /* * */
 
-export function IconButton({ color, icon, isDisabled, isLoading, isReadOnly, tooltip, tooltipOrienation, variant = 'default', ...props }: IconButtonProps) {
+export function IconButton({ color, icon, isDisabled, isLoading, isReadOnly, tooltip, tooltipOptions, tooltipOrienation, variant = 'default', ...props }: IconButtonProps) {
 	//
 
 	//
@@ -73,7 +74,7 @@ export function IconButton({ color, icon, isDisabled, isLoading, isReadOnly, too
 
 	return (
 		tooltip ? (
-			<Tooltip label={tooltip} position={tooltipOrienation} withArrow>
+			<Tooltip {...tooltipOptions} label={tooltip} position={tooltipOrienation} withArrow>
 				{renderButton()}
 			</Tooltip>
 		) : (
