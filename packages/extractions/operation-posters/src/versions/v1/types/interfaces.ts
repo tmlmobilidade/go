@@ -109,3 +109,31 @@ export interface PosterWriterOptions<T> {
 	newline?: string
 	quotes?: Papa.UnparseConfig['quotes']
 }
+
+/**
+ * Source trip fields used to compare stop order across shapes.
+ */
+export interface DiagnosticTrip {
+	route_id: string
+	shape_id: string
+	stop_times: { stop_id: string, stop_sequence: number }[]
+}
+
+/**
+ * Ordered stops and any sequence issue shared by trips with the same shape.
+ */
+export interface DirectionVariant {
+	id: string
+	reason: string
+	stops: string[]
+}
+
+/**
+ * One row of the direction report for a poster route variant.
+ */
+export interface DirectionDiagnostic {
+	decision: 'reference' | 'reverse_order' | 'review' | 'same_order'
+	proposed_direction_id: 0 | 1
+	route_id: string
+	shared_stops: string
+}
