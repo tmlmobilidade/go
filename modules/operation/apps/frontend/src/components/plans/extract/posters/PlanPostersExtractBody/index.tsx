@@ -47,6 +47,8 @@ export function PlanPostersExtractBody() {
 		value: context.data.plans.find(plan => plan.agency_id === agencyId && context.data.planIds.includes(plan._id))?._id ?? null,
 	})), [context.data.agencyIds, context.data.agencyOptions, context.data.planIds, context.data.plans]);
 
+	//
+
 	const lineOptions = useMemo(() => {
 		const lines = new Map<string, { label: string, routeIds: string[], value: string }>();
 
@@ -65,6 +67,8 @@ export function PlanPostersExtractBody() {
 
 		return Array.from(lines.values());
 	}, [context.data.selectedPlans]);
+
+	//
 
 	const stopOptions = useMemo(() => {
 		if (context.data.contentMode !== 'stops') return [];
