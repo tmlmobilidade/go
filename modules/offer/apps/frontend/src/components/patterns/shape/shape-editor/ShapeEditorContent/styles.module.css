@@ -2,13 +2,42 @@
     display: flex;
     flex-direction: row;
     height: 100%;
+	min-height: 0;
+}
+
+/* * */
+/* MAP COLUMN */
+
+.mapColumn {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 0;
+	min-width: 0;
+	border-left: 1px solid var(--color-system-border-100);
 }
 
 /* * */
 /* MAP WRAPPER */
 
 .mapWrapper {
+	flex: 1;
+	min-height: 0;
 	overflow: hidden;
 	width: 100%;
-	flex: 1;
+}
+
+/* * */
+/* FOOTER */
+
+.footer {
+	flex-shrink: 0;
+	border-top: 1px solid var(--color-system-border-100);
+}
+
+.stopsToolbarStatus {
+	display: flex;
+	gap: var(--size-spacing-xs);
+	align-items: center;
+	min-height: 36px;
 }

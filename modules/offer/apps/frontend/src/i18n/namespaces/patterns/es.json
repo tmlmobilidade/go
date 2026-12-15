@@ -112,14 +112,28 @@
 		"RuleCreateSchedule": {
 			"timepoint_example": "Ej.: 08:30 o 0830 + Intro"
 		},
+		"ShapeEditorMapStopPopup": {
+			"add_to_route": "Añadir al recorrido",
+			"remove_from_route": "Quitar del recorrido",
+			"sequence_position": "Parada {sequence} de {count}",
+			"shape_not_editable": "Recalcule el recorrido antes de editar paradas."
+		},
 		"ShapeEditorContent": {
 			"add_detour_failed": "No se pudo añadir el desvío",
+			"add_stop_failed": "No se pudo añadir la parada",
+			"add_stop_far_from_route": "La parada está a unos {distance} de la geometría. La posición se estimó — use deshacer si no es correcta.",
+			"add_stop_success": "Parada añadida a la secuencia",
 			"detour_error": "Error al añadir el desvío",
 			"missing_segment": "No se pudo identificar el tramo entre paradas.",
-			"not_editable_shape": "Esta geometría aún no permite desvíos. Recalcule primero el recorrido."
+			"not_editable_shape": "Esta geometría aún no permite desvíos. Recalcule primero el recorrido.",
+			"loading_stops": "Cargando paradas",
+			"show_stops": "Mostrar paradas"
 		},
 		"ShapeEditorStopSelect": {
+			"agencies": "Operadores",
 			"load_stop_error": "Error al cargar la parada",
+			"min_search_hint": "Escriba al menos 2 caracteres",
+			"no_results": "Ninguna parada encontrada",
 			"search_stop": "Buscar parada…"
 		},
 		"ShapeEditorStopsItem": {

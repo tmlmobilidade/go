@@ -4,6 +4,7 @@
 
 import { useParameterCreateContext } from '@/components/patterns/shape/parameters/create/ParameterCreate.context';
 import { IconClock, IconGauge, IconMapPin, IconPlayerTrackNext } from '@tabler/icons-react';
+import { formatDistanceMeters } from '@tmlmobilidade/go-utils-offer';
 import { Section, Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -18,11 +19,6 @@ function formatSeconds(seconds: number): string {
 	if (h > 0) return `${h}h ${m}m ${s}s`;
 	if (m > 0) return `${m}m ${s}s`;
 	return `${s}s`;
-}
-
-function formatDistance(meters: number): string {
-	if (meters >= 1000) return `${(meters / 1000).toFixed(1)} km`;
-	return `${Math.round(meters)} m`;
 }
 
 /* * */
@@ -58,7 +54,7 @@ export function ParameterCreateSummaryCard() {
 			<MetricTile
 				icon={<IconMapPin size={18} />}
 				label={t('default:scheduling.copy.totalDistance')}
-				value={totalDistance > 0 ? formatDistance(totalDistance) : '—'}
+				value={totalDistance > 0 ? formatDistanceMeters(totalDistance) : '—'}
 			/>
 
 			<MetricTile
