@@ -86,13 +86,13 @@ async function main() {
 			order: 'desc',
 			startDate: earliestDate.unix_milliseconds,
 		});
-		pushUptime('tracker', 'pt-tmp-unir-ut4-rawdb-sync', { status: 'up' });
+		void pushUptime('tracker', 'pt-tmp-unir-ut4-rawdb-sync', { status: 'up' });
 
 
 		Logger.terminate(`Run took ${globalTimer.get()}.`);
 		//
 	} catch (err) {
-		await pushUptime('tracker', 'pt-tmp-unir-ut4-rawdb-sync', { msg: 'sync failed', status: 'down' });
+		void pushUptime('tracker', 'pt-tmp-unir-ut4-rawdb-sync', { msg: 'sync failed', status: 'down' });
 		Logger.critical({ error: err, message: 'An error occurred. Halting execution.' });
 	}
 }

@@ -49,7 +49,7 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 					uptimeApp: 'pt-cimat-flaviamobil-rawdb-stream',
 				});
 			} catch (err) {
-				await pushUptime('tracker', 'pt-cimat-flaviamobil-rawdb-stream', { msg: 'stream failed', status: 'down' });
+				void pushUptime('tracker', 'pt-cimat-flaviamobil-rawdb-stream', { msg: 'stream failed', status: 'down' });
 				Logger.error({ error: err, message: '[pt-cimat-flaviamobil-rawdb-stream] change handler failed' });
 			}
 		});

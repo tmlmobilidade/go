@@ -54,11 +54,11 @@ async function main() {
 
 		Logger.terminate(`Run took ${globalTimer.get()}.`);
 
-		await pushUptime('apex', 'raw-sync-banking-taps', { status: 'up' });
+		void pushUptime('apex', 'raw-sync-banking-taps', { status: 'up' });
 
 		//
 	} catch (err) {
-		await pushUptime('apex', 'raw-sync-banking-taps', { msg: 'sync failed', status: 'down' });
+		void pushUptime('apex', 'raw-sync-banking-taps', { msg: 'sync failed', status: 'down' });
 		Logger.critical({ error: err, message: 'An error occurred. Halting execution.' });
 	}
 }

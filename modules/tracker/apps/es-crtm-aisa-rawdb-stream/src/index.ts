@@ -49,7 +49,7 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 					uptimeApp: 'es-crtm-aisa-rawdb-stream',
 				});
 			} catch (err) {
-				await pushUptime('tracker', 'es-crtm-aisa-rawdb-stream', { msg: 'stream failed', status: 'down' });
+				void pushUptime('tracker', 'es-crtm-aisa-rawdb-stream', { msg: 'stream failed', status: 'down' });
 				Logger.error({ error: err, message: '[es-crtm-aisa-rawdb-stream] change handler failed' });
 			}
 		});

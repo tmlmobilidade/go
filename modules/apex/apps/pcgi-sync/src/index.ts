@@ -54,11 +54,11 @@ async function main() {
 
 		Logger.terminate(`Run took ${globalTimer.get()}.`);
 
-		await pushUptime('apex', 'pcgi-sync', { status: 'up' });
+		void pushUptime('apex', 'pcgi-sync', { status: 'up' });
 
 		//
 	} catch (err) {
-		await pushUptime('apex', 'pcgi-sync', { msg: 'sync failed', status: 'down' });
+		void pushUptime('apex', 'pcgi-sync', { msg: 'sync failed', status: 'down' });
 		Logger.critical({ error: err, message: 'An error occurred. Halting execution.' });
 	}
 }

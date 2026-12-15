@@ -53,7 +53,7 @@ await Promise.all(collections.map(async (collection) => {
 			});
 		}
 		catch (err) {
-			await pushUptime('tracker', 'pt-cimts-rawdb-stream', { msg: 'stream failed', status: 'down' });
+			void pushUptime('tracker', 'pt-cimts-rawdb-stream', { msg: 'stream failed', status: 'down' });
 			Logger.error({ error: err, message: '[pt-cimts-rawdb-stream] change handler failed' });
 		}
 	}

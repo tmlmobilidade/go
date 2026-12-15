@@ -89,12 +89,12 @@ async function main() {
 
 		Logger.terminate(`Run took ${globalTimer.get()}.`);
 
-		await pushUptime('tracker', 'pt-tml-ttsl-rawdb-sync', { status: 'up' });
+		void pushUptime('tracker', 'pt-tml-ttsl-rawdb-sync', { status: 'up' });
 
 
 		//
 	} catch (err) {
-		await pushUptime('tracker', 'pt-tml-ttsl-rawdb-sync', { msg: 'sync failed', status: 'down' });
+		void pushUptime('tracker', 'pt-tml-ttsl-rawdb-sync', { msg: 'sync failed', status: 'down' });
 		Logger.critical({ error: err, message: 'An error occurred. Halting execution.' });
 	}
 }

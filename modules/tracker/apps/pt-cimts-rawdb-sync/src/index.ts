@@ -94,12 +94,12 @@ async function main() {
 
 		Logger.info({ message: `Tâmega e Sousa recovery sync completed in ${timer.get()}.` });
 
-		await pushUptime('tracker', 'pt-cimts-rawdb-sync', { status: 'up' });
+		void pushUptime('tracker', 'pt-cimts-rawdb-sync', { status: 'up' });
 
 
 		//
 	} catch (err) {
-		await pushUptime('tracker', 'pt-cimts-rawdb-sync', { msg: 'sync failed', status: 'down' });
+		void pushUptime('tracker', 'pt-cimts-rawdb-sync', { msg: 'sync failed', status: 'down' });
 		Logger.critical({ error: err, message: 'An error occurred. Halting execution.' });
 	}
 }

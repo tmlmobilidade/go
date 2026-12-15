@@ -46,9 +46,9 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 				if (!simplified) return;
 
 				await writer.write(simplified, { flushCallback: setRidesAsWaiting });
-				await pushUptime('tracker', 'pt-tml-fertagus-rawdb-stream', { status: 'up' });
+				void pushUptime('tracker', 'pt-tml-fertagus-rawdb-stream', { status: 'up' });
 			} catch (error) {
-				await pushUptime('tracker', 'pt-tml-fertagus-rawdb-stream', { msg: 'stream failed', status: 'down' });
+				void pushUptime('tracker', 'pt-tml-fertagus-rawdb-stream', { msg: 'stream failed', status: 'down' });
 				Logger.error({ error, message: `[pt-tml-fertagus-rawdb-stream] Failed to transform document _id="${change.fullDocument._id}"` });
 			}
 		});

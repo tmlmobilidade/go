@@ -44,7 +44,7 @@ async function main() {
 		});
 
 		if (!firstEvent) {
-			await pushUptime('tracker', 'pt-cimbal-aba-rawdb-sync', { status: 'up' });
+			void pushUptime('tracker', 'pt-cimbal-aba-rawdb-sync', { status: 'up' });
 			return;
 		}
 
@@ -72,10 +72,10 @@ async function main() {
 
 		Logger.info({ message: `CIMBAL recovery sync completed in ${timer.get()}.` });
 
-		await pushUptime('tracker', 'pt-cimbal-aba-rawdb-sync', { status: 'up' });
+		void pushUptime('tracker', 'pt-cimbal-aba-rawdb-sync', { status: 'up' });
 
 	} catch (err) {
-		await pushUptime('tracker', 'pt-cimbal-aba-rawdb-sync', { msg: 'sync failed', status: 'down' });
+		void pushUptime('tracker', 'pt-cimbal-aba-rawdb-sync', { msg: 'sync failed', status: 'down' });
 		Logger.critical({ error: err, message: 'An error occurred. Halting execution.' });
 	}
 }

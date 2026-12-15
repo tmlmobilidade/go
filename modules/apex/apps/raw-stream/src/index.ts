@@ -16,10 +16,10 @@ function withUptime(handler: (change: unknown) => unknown | Promise<unknown>) {
 	return async (change: unknown) => {
 		try {
 			await handler(change);
-			await pushUptime('apex', 'raw-stream', { status: 'up' });
+			void pushUptime('apex', 'raw-stream', { status: 'up' });
 		}
 		catch (err) {
-			await pushUptime('apex', 'raw-stream', { msg: 'stream failed', status: 'down' });
+			void pushUptime('apex', 'raw-stream', { msg: 'stream failed', status: 'down' });
 			throw err;
 		}
 	};

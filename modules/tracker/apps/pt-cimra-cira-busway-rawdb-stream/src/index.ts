@@ -49,7 +49,7 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 					uptimeApp: 'pt-cimra-cira-busway-rawdb-stream',
 				});
 			} catch (err) {
-				await pushUptime('tracker', 'pt-cimra-cira-busway-rawdb-stream', { msg: 'stream failed', status: 'down' });
+				void pushUptime('tracker', 'pt-cimra-cira-busway-rawdb-stream', { msg: 'stream failed', status: 'down' });
 				Logger.error({ error: err, message: '[pt-cimra-cira-busway-rawdb-stream] change handler failed' });
 			}
 		});

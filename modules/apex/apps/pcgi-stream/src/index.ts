@@ -18,9 +18,9 @@ import { pushUptime } from '@tmlmobilidade/go-utils-telemetry';
 	pcgiTransactionEntitiesChangeStream.on('change', async (change) => {
 		try {
 			await processPcgiTransactionEntity(change);
-			await pushUptime('apex', 'pcgi-stream', { status: 'up' });
+			void pushUptime('apex', 'pcgi-stream', { status: 'up' });
 		} catch (err) {
-			await pushUptime('apex', 'pcgi-stream', { msg: 'stream failed', status: 'down' });
+			void pushUptime('apex', 'pcgi-stream', { msg: 'stream failed', status: 'down' });
 			throw err;
 		}
 	});

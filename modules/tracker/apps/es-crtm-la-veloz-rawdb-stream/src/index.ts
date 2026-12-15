@@ -49,7 +49,7 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 					uptimeApp: 'es-crtm-la-veloz-rawdb-stream',
 				});
 			} catch (err) {
-				await pushUptime('tracker', 'es-crtm-la-veloz-rawdb-stream', { msg: 'stream failed', status: 'down' });
+				void pushUptime('tracker', 'es-crtm-la-veloz-rawdb-stream', { msg: 'stream failed', status: 'down' });
 				Logger.error({ error: err, message: '[es-crtm-la-veloz-rawdb-stream] change handler failed' });
 			}
 		});

@@ -37,7 +37,7 @@ for await (const change of stream) {
 		});
 	}
 	catch (err) {
-		await pushUptime('tracker', 'pt-cimbal-aba-rawdb-stream', { msg: 'stream failed', status: 'down' });
+		void pushUptime('tracker', 'pt-cimbal-aba-rawdb-stream', { msg: 'stream failed', status: 'down' });
 		Logger.error({ error: err, message: '[pt-cimbal-aba-rawdb-stream] change handler failed' });
 	}
 }

@@ -52,7 +52,7 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 					uptimeApp: 'pt-tml-cm-rl-rawdb-stream',
 				});
 			} catch (err) {
-				await pushUptime('tracker', 'pt-tml-cm-rl-rawdb-stream', { msg: 'stream failed', status: 'down' });
+				void pushUptime('tracker', 'pt-tml-cm-rl-rawdb-stream', { msg: 'stream failed', status: 'down' });
 				Logger.error({ error: err, message: '[pt-tml-cm-rl-rawdb-stream] change handler failed' });
 			}
 		});

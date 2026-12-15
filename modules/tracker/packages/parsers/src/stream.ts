@@ -61,7 +61,7 @@ export async function handleStreamRawVehicleEventIntoSimplifiedVehicleEvent({ ba
 
 		await batchWriter.write(newSimplifiedVehicleEventDocument, { flushCallback });
 
-		if (uptimeApp) await pushUptime('tracker', uptimeApp, { status: 'up' });
+		if (uptimeApp) void pushUptime('tracker', uptimeApp, { status: 'up' });
 
 		//
 	} catch (error) {

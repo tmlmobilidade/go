@@ -53,11 +53,11 @@ async function main() {
 
 		Logger.terminate(`Run took ${globalTimer.get()}.`);
 
-		await pushUptime('apex', 'raw-sync-inspection-decisions', { status: 'up' });
+		void pushUptime('apex', 'raw-sync-inspection-decisions', { status: 'up' });
 
 		//
 	} catch (err) {
-		await pushUptime('apex', 'raw-sync-inspection-decisions', { msg: 'sync failed', status: 'down' });
+		void pushUptime('apex', 'raw-sync-inspection-decisions', { msg: 'sync failed', status: 'down' });
 		Logger.critical({ error: err, message: 'An error occurred. Halting execution.' });
 	}
 }
