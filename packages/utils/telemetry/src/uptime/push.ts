@@ -10,8 +10,8 @@ export type PushUptimeOptions = {
 	pingMs?: number
 };
 
-/** Under Kuma’s typical 60s push timeout; also the keepalive cadence while healthy. */
-const UP_THROTTLE_MS = 20_000;
+/** Keep well under Kuma’s typical 60s push timeout. */
+const UP_INTERVAL_MS = 15_000;
 const lastUpAt = new Map<string, number>();
 const healthy = new Map<string, boolean>();
 const keepaliveStarted = new Set<string>();
@@ -21,8 +21,8 @@ function monitorKey(module: string, app: string) {
 }
 
 /**
- * While the last successful status was `up`, keep pinging so Kuma does not
- * mark the monitor down between sparse sync/stream work. Stops after `down`.
+ * Keep pinging while the last requested status was `up`, so Kuma does not
+ * mark the monitor down between work. Stops after an explicit `down`.
  */
 function ensureKeepalive<Mod extends UptimeModule>(module: Mod, app: UptimeApp<Mod>) {
 	const key = monitorKey(String(module), String(app));
@@ -31,13 +31,13 @@ function ensureKeepalive<Mod extends UptimeModule>(module: Mod, app: UptimeApp<M
 	setInterval(() => {
 		if (!healthy.get(key)) return;
 		void pushUptime(module, app, { status: 'up' });
-	}, UP_THROTTLE_MS);
+	}, UP_INTERVAL_MS);
 }
 
 /**
  * Send one heartbeat to an Uptime Kuma Push monitor.
- * No-ops outside `prd` or when the URL is missing. Never throws.
- * After a successful `up`, keepalives until an explicit `down`.
+ * No-ops when the URL is missing. Never throws.
+ * `up` starts keepalive immediately; only an explicit `down` stops it.
  */
 export async function pushUptime<Mod extends UptimeModule>(
 	module: Mod,
@@ -57,8 +57,13 @@ export async function pushUptime<Mod extends UptimeModule>(
 		healthy.set(key, false);
 	}
 	else {
+		// Optimistic: keep trying even if this fetch fails (network blip).
+		healthy.set(key, true);
+		ensureKeepalive(module, app);
 		const now = Date.now();
-		if ((lastUpAt.get(key) ?? 0) + UP_THROTTLE_MS > now) return;
+		if ((lastUpAt.get(key) ?? 0) + UP_INTERVAL_MS > now) return;
+		// Reserve the slot before await so concurrent callers do not stampede.
+		lastUpAt.set(key, now);
 	}
 
 	const url = new URL(pushUrl);
@@ -70,13 +75,8 @@ export async function pushUptime<Mod extends UptimeModule>(
 
 	try {
 		await fetch(url, { method: 'GET', signal: AbortSignal.timeout(5_000) });
-		if (status === 'up') {
-			lastUpAt.set(key, Date.now());
-			healthy.set(key, true);
-			ensureKeepalive(module, app);
-		}
 	}
 	catch {
-		// ignore — do not advance throttle on failed push
+		// ignore — keepalive will retry
 	}
 }
