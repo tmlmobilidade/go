@@ -57,8 +57,6 @@ async function main() {
 
 		Logger.terminate(`Run took ${globalTimer.get()}.`);
 
-		void pushUptime('apex', 'raw-sync-sales', { status: 'up' });
-
 		//
 	} catch (err) {
 		void pushUptime('apex', 'raw-sync-sales', { msg: 'sync failed', status: 'down' });

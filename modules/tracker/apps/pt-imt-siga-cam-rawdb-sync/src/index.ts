@@ -91,8 +91,6 @@ async function main() {
 
 		Logger.terminate(`Run took ${globalTimer.get()}.`);
 
-		void pushUptime('tracker', 'pt-imt-siga-cam-rawdb-sync', { status: 'up' });
-
 		//
 	} catch (err) {
 		void pushUptime('tracker', 'pt-imt-siga-cam-rawdb-sync', { msg: 'sync failed', status: 'down' });

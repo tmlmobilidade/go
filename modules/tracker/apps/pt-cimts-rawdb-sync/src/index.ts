@@ -95,8 +95,6 @@ async function main() {
 
 		Logger.info({ message: `Tâmega e Sousa recovery sync completed in ${timer.get()}.` });
 
-		void pushUptime('tracker', 'pt-cimts-rawdb-sync', { status: 'up' });
-
 
 		//
 	} catch (err) {

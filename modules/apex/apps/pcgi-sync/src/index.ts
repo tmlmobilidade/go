@@ -56,8 +56,6 @@ async function main() {
 
 		Logger.terminate(`Run took ${globalTimer.get()}.`);
 
-		void pushUptime('apex', 'pcgi-sync', { status: 'up' });
-
 		//
 	} catch (err) {
 		void pushUptime('apex', 'pcgi-sync', { msg: 'sync failed', status: 'down' });

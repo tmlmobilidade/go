@@ -73,8 +73,6 @@ async function main() {
 
 		Logger.info({ message: `CIMBAL recovery sync completed in ${timer.get()}.` });
 
-		void pushUptime('tracker', 'pt-cimbal-aba-rawdb-sync', { status: 'up' });
-
 	} catch (err) {
 		void pushUptime('tracker', 'pt-cimbal-aba-rawdb-sync', { msg: 'sync failed', status: 'down' });
 		Logger.critical({ error: err, message: 'An error occurred. Halting execution.' });

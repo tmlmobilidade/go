@@ -91,8 +91,6 @@ async function main() {
 
 		Logger.terminate(`Run took ${globalTimer.get()}.`);
 
-		void pushUptime('tracker', 'pt-tmp-unir-ut4-rawdb-sync', { status: 'up' });
-
 		//
 	} catch (err) {
 		void pushUptime('tracker', 'pt-tmp-unir-ut4-rawdb-sync', { msg: 'sync failed', status: 'down' });
