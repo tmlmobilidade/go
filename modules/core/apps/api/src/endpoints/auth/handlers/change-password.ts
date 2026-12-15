@@ -9,6 +9,8 @@ import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import bcrypt from 'bcryptjs';
 
+import { enforceAuthRateLimit, hashRateLimitIdentifier } from '../rate-limit.js';
+
 /**
  * Change user password
  */
@@ -40,6 +42,18 @@ export async function changePasswordHandler(request: FastifyRequest<{ Body: Auth
 			status_code: '400',
 		});
 	}
+
+	//
+	// Apply shared IP and reset-token limits before verifying the token
+
+	const rateLimitError = await enforceAuthRateLimit(
+		'reset',
+		request.ip,
+		hashRateLimitIdentifier(validatedRequest.data.token),
+		reply,
+	);
+
+	if (rateLimitError) return sendErrorApiResponse(reply, rateLimitError);
 
 	//
 	// Check if the verification token is valid
