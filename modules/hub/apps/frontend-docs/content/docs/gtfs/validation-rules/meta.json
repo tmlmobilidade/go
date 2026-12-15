@@ -32,6 +32,7 @@
 		"calendar_friday_valid",
 		"calendar_monday_exists",
 		"calendar_monday_valid",
+		"calendar_or_calendar_dates_present",
 		"calendar_saturday_exists",
 		"calendar_saturday_valid",
 		"calendar_service_id_exists",

@@ -1,6 +1,6 @@
 ---
 title: "stops_id_matches_database"
-description: "Regra ainda não implementada: atualmente passa sempre sem comparar `stop_id`."
+description: "Verifica se cada `stop_id` preenchido em `stops.txt` consta da lista de identificadores da agência."
 ---
 
 ## Propriedades da regra
@@ -10,23 +10,30 @@ description: "Regra ainda não implementada: atualmente passa sempre sem compara
 | Rule ID | `stops_id_matches_database` |
 | Ficheiro(s) | `stops.txt` |
 | Campo(s) | `stop_id` |
-| Tipo de dado | Texto |
+| Tipo de dado | ID único |
+| Fonte de referência | Identificadores `flag.stop_id` das paragens da agência na base de dados de infraestrutura. |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Lista `values` do tipo `options` em [`modifiers`](/reference/gtfs/validation-rules#modificadores). |
+
+O campo `stop_id` identifica um ponto de paragem na rede. [Referência de `stops.txt`](/reference/gtfs/schedule/stops)
 
 ## Como funciona
 
-Esta regra ainda não está implementada. Embora o objetivo previsto seja comparar o identificador da paragem com um registo de base de dados configurado, a implementação atual passa sempre e não gera findings, qualquer que seja o valor do campo ou a severidade configurada.
+Em cada execução, o serviço de validação preenche a lista `values` com os identificadores `flag.stop_id` associados à agência em paragens não eliminadas. A regra compara cada `stop_id` preenchido com os valores exatos dessa lista e assinala a linha de cada identificador desconhecido.
 
-
+A regra ignora células vazias ou só com espaços. Também passa sem comparar quando falta o modificador, o ficheiro `stops.txt` ou a coluna `stop_id`. Uma lista explicitamente vazia faz com que a regra assinale todos os identificadores preenchidos.
 
 ## Exemplos
 
-| Valor em `stops.txt` | Resultado atual |
-|---|---|
-| Qualquer valor, incluindo vazio ou ausente | A regra passa sem finding. |
+| Valor no GTFS | Valor de referência | Resultado |
+| --- | --- | --- |
+| `00123` | `00123` consta da lista | A regra aceita o identificador. |
+| `123` | A lista contém apenas `00123` | A regra assinala a linha de `123`. |
+| Campo vazio | Qualquer lista | A regra ignora a célula. |
+| `00123` | Lista vazia | A regra assinala a linha de `00123`. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
 | --- | --- |
-| Não há problema reportado por esta regra | A comparação ainda não existe; esta página descreve o comportamento atual do validador. |
+| Identificador desconhecido | Confirme o identificador atribuído à paragem para a agência. Se corrigir `stop_id` em `stops.txt`, atualize também as referências a esse identificador no feed. |

@@ -155,6 +155,10 @@
 		"description": "O campo monday tem de conter um dos valores 0, 1 e respeitar as opções configuradas. Se as definições de validação proibirem o preenchimento deste campo, tem de estar vazio.",
 		"message": "O valor “{value}” do campo monday não é permitido."
 	},
+	"calendar_or_calendar_dates_present": {
+		"description": "O feed tem de incluir calendar.txt ou calendar_dates.txt.",
+		"message": "Faltam os ficheiros calendar.txt e calendar_dates.txt."
+	},
 	"calendar_saturday_exists": {
 		"description": "Falta o campo obrigatório saturday.",
 		"message": "O campo obrigatório saturday está em falta ou vazio."
@@ -728,8 +732,8 @@
 		"message": "A presença ou ausência do ficheiro stops.txt não corresponde às definições de validação."
 	},
 	"stops_id_matches_database": {
-		"description": "O campo id tem de corresponder ao valor na base de dados de paragens.",
-		"message": "O campo id não corresponde ao valor na base de dados de paragens."
+		"description": "Cada stop_id tem de constar da base de dados de paragens da agência.",
+		"message": "stop_id «{value}» desconhecido."
 	},
 	"stops_lat_matches_database": {
 		"description": "O campo lat tem de corresponder ao valor na base de dados de paragens.",

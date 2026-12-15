@@ -155,6 +155,10 @@
 		"description": "The monday field must be one of 0, 1 and match the configured options. If the validation settings forbid this field, it must be empty.",
 		"message": "The monday value “{value}” is not allowed."
 	},
+	"calendar_or_calendar_dates_present": {
+		"description": "The feed must include calendar.txt or calendar_dates.txt.",
+		"message": "Both calendar.txt and calendar_dates.txt are missing."
+	},
 	"calendar_saturday_exists": {
 		"description": "The required saturday is missing.",
 		"message": "The required saturday field is missing or blank."
@@ -728,8 +732,8 @@
 		"message": "The presence of stops.txt does not match the validation settings."
 	},
 	"stops_id_matches_database": {
-		"description": "The id field must match the value in the stop database.",
-		"message": "The id field does not match the value in the stop database."
+		"description": "Each stop_id must exist in the agency's stop database.",
+		"message": "Unknown stop_id “{value}”."
 	},
 	"stops_lat_matches_database": {
 		"description": "The lat field must match the value in the stop database.",
