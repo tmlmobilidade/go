@@ -24,6 +24,9 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 /* * */
 
 //
+void pushUptime('tracker', 'pt-cimts-rawdb-stream', { status: 'up' });
+
+//
 // Connect to the four agency collections in RawDB.
 
 const collections: Collection<RawVehicleEventPtCimtsV1>[] = [];

@@ -22,6 +22,8 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 
 /* * */
 
+void pushUptime('tracker', 'pt-cimbal-aba-rawdb-stream', { status: 'up' });
+
 const collection = await rawDb.vehicleEvents.ptCimbal.getCollection();
 const stream = collection.watch([{ $match: { operationType: 'insert' } }]);
 

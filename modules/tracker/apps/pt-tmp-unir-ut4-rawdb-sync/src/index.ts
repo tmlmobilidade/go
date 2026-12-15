@@ -63,7 +63,6 @@ async function main() {
 						flushCallback: setRidesAsWaiting,
 						timeChunk: chunk,
 					});
-					void pushUptime('tracker', 'pt-tmp-unir-ut4-rawdb-sync', { status: 'up' });
 				} catch (error) {
 					// Verify if the error is related to
 					// the distinct query being too big
@@ -91,6 +90,9 @@ async function main() {
 		});
 
 		Logger.terminate(`Run took ${globalTimer.get()}.`);
+
+		void pushUptime('tracker', 'pt-tmp-unir-ut4-rawdb-sync', { status: 'up' });
+
 		//
 	} catch (err) {
 		void pushUptime('tracker', 'pt-tmp-unir-ut4-rawdb-sync', { msg: 'sync failed', status: 'down' });

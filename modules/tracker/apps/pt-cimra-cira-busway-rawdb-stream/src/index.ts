@@ -25,6 +25,8 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 (async function init() {
 	//
 
+	void pushUptime('tracker', 'pt-cimra-cira-busway-rawdb-stream', { status: 'up' });
+
 	//
 	// Watch for changes to the rawVehicleEventsNew collection
 	// and integrate those documents immediately.

@@ -34,6 +34,8 @@ function withUptime(handler: (change: unknown) => unknown | Promise<unknown>) {
 
 	Logger.init();
 
+	void pushUptime('apex', 'raw-stream', { status: 'up' });
+
 	//
 	// Watch for changes to the RawApexTransactions collection
 	// and process the documents immediately.

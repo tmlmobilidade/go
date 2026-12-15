@@ -13,6 +13,8 @@ async function main() {
 		//
 		Logger.init();
 
+		void pushUptime('apex', 'raw-sync-inspection-decisions', { status: 'up' });
+
 		const globalTimer = new Timer();
 
 		//

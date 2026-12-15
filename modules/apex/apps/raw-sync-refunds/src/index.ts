@@ -15,6 +15,8 @@ async function main() {
 
 		Logger.init();
 
+		void pushUptime('apex', 'raw-sync-refunds', { status: 'up' });
+
 		const globalTimer = new Timer();
 
 		//

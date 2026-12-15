@@ -14,6 +14,8 @@ async function main() {
 
 		Logger.init();
 
+		void pushUptime('apex', 'pcgi-sync', { status: 'up' });
+
 		const globalTimer = new Timer();
 
 		//
