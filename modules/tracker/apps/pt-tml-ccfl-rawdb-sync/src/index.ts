@@ -91,6 +91,7 @@ async function main() {
 
 		await pushUptime('tracker', 'pt-tml-ccfl-rawdb-sync', { status: 'up' });
 
+
 		//
 	} catch (err) {
 		await pushUptime('tracker', 'pt-tml-ccfl-rawdb-sync', { msg: 'sync failed', status: 'down' });

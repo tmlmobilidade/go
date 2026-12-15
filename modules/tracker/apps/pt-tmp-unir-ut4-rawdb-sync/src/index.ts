@@ -86,11 +86,10 @@ async function main() {
 			order: 'desc',
 			startDate: earliestDate.unix_milliseconds,
 		});
+		pushUptime('tracker', 'pt-tmp-unir-ut4-rawdb-sync', { status: 'up' });
+
 
 		Logger.terminate(`Run took ${globalTimer.get()}.`);
-
-		await pushUptime('tracker', 'pt-tmp-unir-ut4-rawdb-sync', { status: 'up' });
-
 		//
 	} catch (err) {
 		await pushUptime('tracker', 'pt-tmp-unir-ut4-rawdb-sync', { msg: 'sync failed', status: 'down' });

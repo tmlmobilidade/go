@@ -91,6 +91,7 @@ async function main() {
 
 		await pushUptime('tracker', 'pt-cimat-flaviamobil-rawdb-sync', { status: 'up' });
 
+
 		//
 	} catch (err) {
 		await pushUptime('tracker', 'pt-cimat-flaviamobil-rawdb-sync', { msg: 'sync failed', status: 'down' });

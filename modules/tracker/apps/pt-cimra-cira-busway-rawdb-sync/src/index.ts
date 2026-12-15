@@ -91,6 +91,7 @@ async function main() {
 
 		await pushUptime('tracker', 'pt-cimra-cira-busway-rawdb-sync', { status: 'up' });
 
+
 		//
 	} catch (err) {
 		await pushUptime('tracker', 'pt-cimra-cira-busway-rawdb-sync', { msg: 'sync failed', status: 'down' });
