@@ -32,6 +32,16 @@ export const ControllerRidesListFiltersSchema = z.object({
 		.array(z.union([GradeStatusSchema, z.literal('none')]))
 		.optional(),
 
+	departure_time_end: z
+		.string()
+		.regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/)
+		.optional(),
+
+	departure_time_start: z
+		.string()
+		.regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/)
+		.optional(),
+
 	driver_ids: z
 		.array(z.string())
 		.optional(),

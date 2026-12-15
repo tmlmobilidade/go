@@ -30,6 +30,7 @@ export function ValidationCreateHeader() {
 			<AgencyTag
 				agencyId={validationCreateContext.data.selectedAgencyId}
 				data={agenciesData}
+				showShortName
 			/>
 			<Spacer />
 			<Button
