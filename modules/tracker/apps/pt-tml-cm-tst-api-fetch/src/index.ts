@@ -107,6 +107,7 @@ const main = async () => {
 		//
 		} catch (error) {
 			Logger.error({ error, message: `[${ITERATION}] Error processing vehicle event entity with ID ${entity.id}:` });
+			console.log(entity);
 		}
 	}
 
