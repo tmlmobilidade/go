@@ -28,7 +28,7 @@ export async function importPlanGtfs(fileId: string, startDate: Plan['active_fro
 	// Import into memory, so no temporary files are left on disk.
 	// The date range makes all statistics refer to the plan's active period.
 
-	return importGtfsToDatabase({
+	const gtfs = await importGtfsToDatabase({
 		source: { url },
 		sqlite_config: { memory: true },
 		time_range: {
@@ -38,4 +38,15 @@ export async function importPlanGtfs(fileId: string, startDate: Plan['active_fro
 			},
 		},
 	});
+
+	//
+	// The importer drops its staging indexes, so index the columns used by the VKM lookups.
+	// Without them, each shape and stop_times lookup scans the whole table.
+
+	gtfs._db.databaseInstance.exec(`
+		CREATE INDEX IF NOT EXISTS idx_statistics_shapes_shape_id ON shapes(shape_id);
+		CREATE INDEX IF NOT EXISTS idx_statistics_stop_times_trip_id ON stop_times(trip_id);
+	`);
+
+	return gtfs;
 }

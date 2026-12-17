@@ -3,7 +3,7 @@
 		"PlanDetailSectionStatistics": {
 			"cost": {
 				"invalid_configuration": "Invalid cost per kilometre",
-				"missing_configuration": "NA",
+				"missing_configuration": "Unavailable",
 				"unavailable": "Cost unavailable"
 			},
 			"description": "GTFS totals and planned kilometres during the plan's validity period.",
@@ -25,7 +25,7 @@
 					"label": "Total kilometres"
 				}
 			},
-			"not_available": "NA",
+			"not_available": "Unavailable",
 			"outdated": "The plan has changed. Statistics are awaiting reprocessing.",
 			"title": "Plan statistics",
 			"unavailable": "Statistics for this plan are not available yet."

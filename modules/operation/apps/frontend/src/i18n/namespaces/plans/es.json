@@ -3,7 +3,7 @@
 		"PlanDetailSectionStatistics": {
 			"cost": {
 				"invalid_configuration": "Coste por kilómetro no válido",
-				"missing_configuration": "NA",
+				"missing_configuration": "No disponible",
 				"unavailable": "Coste no disponible"
 			},
 			"description": "Totales del GTFS y kilómetros previstos durante la vigencia del plan.",
@@ -25,7 +25,7 @@
 					"label": "Kilómetros totales"
 				}
 			},
-			"not_available": "NA",
+			"not_available": "No disponible",
 			"outdated": "El plan ha cambiado. Las estadísticas están pendientes de un nuevo procesamiento.",
 			"title": "Estadísticas del plan",
 			"unavailable": "Las estadísticas de este plan aún no están disponibles."
