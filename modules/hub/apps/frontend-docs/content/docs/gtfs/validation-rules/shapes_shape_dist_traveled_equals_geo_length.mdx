@@ -17,18 +17,18 @@ Consulte a [definição dos campos de `shapes.txt`](/reference/gtfs/schedule/sha
 
 ## Como funciona
 
-Por `shape_id`, a regra ordena os pontos numericamente por `shape_pt_sequence` e soma as distâncias esféricas entre pontos consecutivos. Converte o maior valor válido de `shape_dist_traveled` de quilómetros para metros e compara-o com essa soma. Se a diferença absoluta for superior a 10 metros, reporta todas as linhas que declaram o máximo. A regra ignora traçados com menos de dois pontos, coordenadas inválidas ou sequências ausentes, inválidas ou repetidas. Também ignora traçados sem uma distância declarada válida.
+Por `shape_id`, a regra ordena os pontos numericamente por `shape_pt_sequence` e soma as distâncias esféricas entre pontos consecutivos. O maior valor válido de `shape_dist_traveled` deve estar em metros e é comparado diretamente com essa soma. Se a diferença absoluta for superior a 10 metros, reporta todas as linhas que declaram o máximo. A regra ignora traçados com menos de dois pontos, coordenadas inválidas ou sequências ausentes, inválidas ou repetidas. Também ignora traçados sem uma distância declarada válida.
 
 ## Exemplos
 
 | Comprimento geográfico | Maior distância declarada | Resultado |
 | --- | --- | --- |
-| 1000 m | `1.009` km | Passa. |
-| 1000 m | `1.011` km | Reporta as linhas com a distância máxima. |
-| 1000 m | `0.990` km | Passa no limite de 10 m. |
+| 1000 m | `1009` m | Passa. |
+| 1000 m | `1011` m | Reporta as linhas com a distância máxima. |
+| 1000 m | `990` m | Passa no limite de 10 m. |
 
 ## Como corrigir
 
 | Problema | O que fazer |
 | --- | --- |
-| Diferença superior a 10 m | Confirme as coordenadas e a ordem dos pontos e recalcule `shape_dist_traveled` em quilómetros. |
+| Diferença superior a 10 m | Confirme as coordenadas e a ordem dos pontos e recalcule `shape_dist_traveled` em metros. |

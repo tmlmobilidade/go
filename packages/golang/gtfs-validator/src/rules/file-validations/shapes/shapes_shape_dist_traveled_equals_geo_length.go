@@ -28,9 +28,9 @@ import (
 # Description
 
 Compares each shape's maximum valid shape_dist_traveled value, measured in
-kilometres in GO exports, with the sum of great-circle distances between
-consecutive points in numeric shape_pt_sequence order. A difference of up to
-10 metres in either direction is allowed.
+meters, with the sum of great-circle distances between consecutive points in
+numeric shape_pt_sequence order. A difference of up to 10 meters in either
+direction is allowed.
 
 The check skips shapes with fewer than two points, invalid coordinates,
 missing or invalid sequences, repeated sequences, or no valid declared
@@ -53,10 +53,10 @@ func (ShapesChecks) ShapesShapeDistTraveledEqualsGeoLength(ctx context.Context, 
 		position geo.Point
 	}
 	type shape struct {
-		points        []shapePoint
-		maxDistanceKM float64
-		maxRows       []int
-		invalid       bool
+		points            []shapePoint
+		maxDistanceMeters float64
+		maxRows           []int
+		invalid           bool
 	}
 	shapes := make(map[string]*shape)
 	columns := []string{"shape_id", "shape_pt_sequence", "shape_pt_lat", "shape_pt_lon", "shape_dist_traveled"}
@@ -86,11 +86,11 @@ func (ShapesChecks) ShapesShapeDistTraveledEqualsGeoLength(ctx context.Context, 
 		value := strings.TrimSpace(values["shape_dist_traveled"])
 		if validators.ValidateDecimal(value, 0, math.MaxFloat64) {
 			distance, _ := strconv.ParseFloat(value, 64)
-			if distance > group.maxDistanceKM {
-				group.maxDistanceKM = distance
+			if distance > group.maxDistanceMeters {
+				group.maxDistanceMeters = distance
 				group.maxRows = group.maxRows[:0]
 			}
-			if distance == group.maxDistanceKM {
+			if distance == group.maxDistanceMeters {
 				group.maxRows = append(group.maxRows, row)
 			}
 		}
@@ -125,7 +125,7 @@ shapeLoop:
 			}
 			lengthMeters += geo.DistanceMeters(previous.position, current.position)
 		}
-		declaredMeters := group.maxDistanceKM * 1000
+		declaredMeters := group.maxDistanceMeters
 		difference := math.Abs(declaredMeters - lengthMeters)
 		if difference > toleranceMeters {
 			findings = append(findings, types.Finding{
