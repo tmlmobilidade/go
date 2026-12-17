@@ -103,7 +103,8 @@
 				},
 				"vehicle_id": {
 					"label": "Vehicle code",
-					"placeholder": "Enter the vehicle code"
+					"placeholder": "Enter the vehicle code",
+					"use_vehicle_id": "Use vehicle ID"
 				}
 			}
 		},

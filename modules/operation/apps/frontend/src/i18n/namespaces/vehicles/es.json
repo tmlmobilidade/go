@@ -103,7 +103,8 @@
 				},
 				"vehicle_id": {
 					"label": "Código del vehículo",
-					"placeholder": "Introduzca el código del vehículo"
+					"placeholder": "Introduzca el código del vehículo",
+					"use_vehicle_id": "Usar ID del vehículo"
 				}
 			}
 		},

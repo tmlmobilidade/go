@@ -69,14 +69,6 @@ export function VehiclesDetailIdentification() {
 							/>
 						)}
 					/>
-					{capabilities.editEnabled && (
-						<Button
-							classNames={{ label: styles.addFlagLabel, root: styles.addFlag }}
-							label={t('add_flag_button.label')}
-							onClick={handleAddFlag}
-							variant="secondary"
-						/>
-					)}
 				</div>
 				{!!flagsValues?.length && (
 					<div className={styles.flags}>
@@ -84,6 +76,15 @@ export function VehiclesDetailIdentification() {
 							<VehiclesDetailFlags key={`flag-${index}`} index={index} />
 						))}
 					</div>
+				)}
+				{capabilities.editEnabled && (
+					<Button
+						classNames={{ label: styles.addFlagLabel }}
+						label={t('add_flag_button.label')}
+						onClick={handleAddFlag}
+						variant="secondary"
+						fullWidth
+					/>
 				)}
 			</Section>
 		</Collapsible>

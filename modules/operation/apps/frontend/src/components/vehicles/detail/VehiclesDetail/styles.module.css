@@ -32,20 +32,6 @@
 	align-items: start;
 }
 
-.addFlag {
-	grid-column: 1 / -1;
-}
-
-@container (width >= 860px) {
-	.identification {
-		grid-auto-flow: column;
-	}
-
-	.addFlag {
-		grid-column: auto;
-	}
-}
-
 @container (width < 680px) {
 	.specifications > div:last-of-type {
 		grid-column: 1 / -1;
