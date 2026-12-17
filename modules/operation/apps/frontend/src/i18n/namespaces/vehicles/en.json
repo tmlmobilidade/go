@@ -1,4 +1,73 @@
 {
+	"create": {
+		"VehiclesCreateCapacity": {
+			"fields": {
+				"bicycles_capacity": {
+					"label": "Bicycle spaces",
+					"placeholder": "e.g. 2"
+				},
+				"total_capacity": {
+					"label": "Total capacity",
+					"placeholder": "e.g. 80"
+				},
+				"wheelchair_accessible": {
+					"label": "Wheelchair access",
+					"options": {
+						"0": "Unknown",
+						"1": "Accessible",
+						"2": "Not accessible"
+					},
+					"placeholder": "Select accessibility"
+				}
+			},
+			"title": "Capacity and accessibility"
+		},
+		"VehiclesCreateHeader": {
+			"title": "New Vehicle"
+		},
+		"VehiclesCreateInfos": {
+			"fields": {
+				"_id": {
+					"label": "Vehicle ID",
+					"placeholder": "e.g. 01234"
+				},
+				"agency_ids": {
+					"label": "Operators",
+					"placeholder": "Select one or more operators"
+				},
+				"registration_date": {
+					"label": "Registration date",
+					"placeholder": "YYYY-MM-DD"
+				}
+			},
+			"title": "Identification"
+		},
+		"VehiclesCreateSpecifications": {
+			"fields": {
+				"emission": {
+					"label": "Emission class",
+					"placeholder": "Select class"
+				},
+				"make": {
+					"label": "Make",
+					"placeholder": "e.g. Mercedes-Benz"
+				},
+				"model": {
+					"label": "Model",
+					"placeholder": "e.g. Citaro"
+				},
+				"propulsion": {
+					"label": "Propulsion",
+					"placeholder": "Select propulsion"
+				},
+				"vehicle_type": {
+					"label": "Vehicle type",
+					"placeholder": "Select type"
+				}
+			},
+			"title": "Specifications"
+		}
+	},
 	"list": {
 		"VehiclesListExport": {
 			"toast": {

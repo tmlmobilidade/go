@@ -2,8 +2,10 @@
 
 import { filterPermissionResourceValues, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
-import { DateInput, Grid, MultiSelect, Section, StandardFormController, TextInput, useAgenciesData, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { DateInput, Label, MultiSelect, Section, StandardFormController, TextInput, useAgenciesData, useMePermissions } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
+
+import styles from '../VehiclesCreate/styles.module.css';
 
 import { useVehiclesCreateFormContext } from '../VehiclesCreateForm.context';
 
@@ -15,7 +17,7 @@ export function VehiclesCreateInfos() {
 	//
 	// A. Setup variables
 
-	const { t } = useTranslation('default', { keyPrefix: 'vehicles.create.VehiclesCreateInfos' });
+	const { t } = useTranslation('vehicles', { keyPrefix: 'create.VehiclesCreateInfos' });
 	const { capabilities, form } = useVehiclesCreateFormContext();
 
 	const { data: mePermissions } = useMePermissions();
@@ -30,77 +32,68 @@ export function VehiclesCreateInfos() {
 	}));
 	const agenciesOptions = options.filter(option => allowedAgencyIds.has(option.value));
 
-	const flags = useStandardFormWatch({ control: form.control, name: 'flags' });
-	const vehicleId = useStandardFormWatch({ control: form.control, name: '_id' });
-
 	//
 	// B. Render components
 
 	return (
-		<>
-			{flags.map((_, index) => (
-				<Section key={index} gap="sm">
-					<Grid columns="ab" gap="md">
-						<StandardFormController
-							control={form.control}
-							name="_id"
-							render={({ field, fieldState }) => (
-								<TextInput
-									ref={field.ref}
-									error={fieldState.error?.message}
-									label={t('fields._id.label')}
-									onBlur={field.onBlur}
-									onChange={event => field.onChange(event.currentTarget.value)}
-									placeholder={t('fields._id.placeholder')}
-									readOnly={!capabilities.editEnabled}
-									value={field.value ?? ''}
-									withAsterisk
-								/>
-							)}
+		<Section gap="sm" padding="none">
+			<Label variant="muted" caps>{t('title')}</Label>
+			<div className={styles.row}>
+				<StandardFormController
+					control={form.control}
+					name="_id"
+					render={({ field, fieldState }) => (
+						<TextInput
+							ref={field.ref}
+							error={fieldState.error?.message}
+							label={t('fields._id.label')}
+							onBlur={field.onBlur}
+							onChange={event => field.onChange(event.currentTarget.value)}
+							placeholder={t('fields._id.placeholder')}
+							readOnly={!capabilities.editEnabled}
+							value={field.value ?? ''}
+							withAsterisk
 						/>
-						<StandardFormController
-							control={form.control}
-							name="registration_date"
-							render={({ field, fieldState }) => (
-								<DateInput
-									ref={field.ref}
-									error={fieldState.error?.message}
-									label={t('fields.registration_date.label')}
-									onBlur={field.onBlur}
-									onChange={value => field.onChange(value == null ? '' : String(value))}
-									readOnly={!capabilities.editEnabled}
-									value={field.value ? Number(field.value) as OperationalDateInt : null}
-									withAsterisk
-								/>
-							)}
+					)}
+				/>
+				<StandardFormController
+					control={form.control}
+					name="registration_date"
+					render={({ field, fieldState }) => (
+						<DateInput
+							ref={field.ref}
+							error={fieldState.error?.message}
+							label={t('fields.registration_date.label')}
+							onBlur={field.onBlur}
+							onChange={value => field.onChange(value == null ? '' : String(value))}
+							placeholder={t('fields.registration_date.placeholder')}
+							readOnly={!capabilities.editEnabled}
+							value={field.value ? Number(field.value) as OperationalDateInt : null}
+							valueFormat="YYYY-MM-DD"
+							withAsterisk
 						/>
-					</Grid>
-					<StandardFormController
-						control={form.control}
-						name={`flags.${index}.agency_ids`}
-						render={({ field, fieldState }) => (
-							<MultiSelect
-								ref={field.ref}
-								data={agenciesOptions}
-								disabled={isLoading || !capabilities.editEnabled}
-								error={fieldState.error?.message}
-								label={t('fields.agency_ids.label')}
-								onBlur={field.onBlur}
-								onChange={field.onChange}
-								value={field.value ?? []}
-								w="100%"
-								withAsterisk
-							/>
-						)}
+					)}
+				/>
+			</div>
+			<StandardFormController
+				control={form.control}
+				name="flags.0.agency_ids"
+				render={({ field, fieldState }) => (
+					<MultiSelect
+						ref={field.ref}
+						data={agenciesOptions}
+						disabled={isLoading || !capabilities.editEnabled}
+						error={fieldState.error?.message}
+						label={t('fields.agency_ids.label')}
+						onBlur={field.onBlur}
+						onChange={field.onChange}
+						placeholder={t('fields.agency_ids.placeholder')}
+						value={field.value ?? []}
+						w="100%"
+						withAsterisk
 					/>
-					<TextInput
-						label={t('fields.vehicle_id.label')}
-						placeholder={t('fields.vehicle_id.placeholder')}
-						value={vehicleId ?? ''}
-						readOnly
-					/>
-				</Section>
-			))}
-		</>
+				)}
+			/>
+		</Section>
 	);
 }

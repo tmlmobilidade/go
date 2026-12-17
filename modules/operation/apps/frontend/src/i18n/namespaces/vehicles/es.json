@@ -1,4 +1,73 @@
 {
+	"create": {
+		"VehiclesCreateCapacity": {
+			"fields": {
+				"bicycles_capacity": {
+					"label": "Plazas para bicicletas",
+					"placeholder": "Ej. 2"
+				},
+				"total_capacity": {
+					"label": "Capacidad total",
+					"placeholder": "Ej. 80"
+				},
+				"wheelchair_accessible": {
+					"label": "Acceso en silla de ruedas",
+					"options": {
+						"0": "Sin información",
+						"1": "Accesible",
+						"2": "No accesible"
+					},
+					"placeholder": "Seleccione el acceso"
+				}
+			},
+			"title": "Capacidad y accesibilidad"
+		},
+		"VehiclesCreateHeader": {
+			"title": "Nuevo Vehículo"
+		},
+		"VehiclesCreateInfos": {
+			"fields": {
+				"_id": {
+					"label": "ID del vehículo",
+					"placeholder": "Ej. 01234"
+				},
+				"agency_ids": {
+					"label": "Operadores",
+					"placeholder": "Seleccione uno o más operadores"
+				},
+				"registration_date": {
+					"label": "Fecha de registro",
+					"placeholder": "AAAA-MM-DD"
+				}
+			},
+			"title": "Identificación"
+		},
+		"VehiclesCreateSpecifications": {
+			"fields": {
+				"emission": {
+					"label": "Clase de emisión",
+					"placeholder": "Seleccione la clase"
+				},
+				"make": {
+					"label": "Marca",
+					"placeholder": "Ej. Mercedes-Benz"
+				},
+				"model": {
+					"label": "Modelo",
+					"placeholder": "Ej. Citaro"
+				},
+				"propulsion": {
+					"label": "Propulsión",
+					"placeholder": "Seleccione la propulsión"
+				},
+				"vehicle_type": {
+					"label": "Tipo de vehículo",
+					"placeholder": "Seleccione el tipo"
+				}
+			},
+			"title": "Especificaciones"
+		}
+	},
 	"list": {
 		"VehiclesListExport": {
 			"toast": {
