@@ -1,12 +1,32 @@
 /* * */
 
 import { rawDb } from '@tmlmobilidade/go-interfaces-rawdb';
-import { type HashableRawVehicleEvent, type RawVehicleEventPtTmlCmTstV2 } from '@tmlmobilidade/go-types-vehicle-events';
+import { type HashableRawVehicleEvent, type RawVehicleEventPtTmlCmTstV2, RawVehicleEventPtTmlCmTstV2Schema } from '@tmlmobilidade/go-types-vehicle-events';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
+import { BatchWriter } from '@tmlmobilidade/go-utils-exec';
 import { runOnInterval } from '@tmlmobilidade/go-utils-exec';
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 import { decodeGtfsRtFeed } from '@tmlmobilidade/gtfs-rt';
 import crypto from 'node:crypto';
+
+/* * */
+
+export const rawdbWriter = new BatchWriter<RawVehicleEventPtTmlCmTstV2>({
+	batch_size: 500,
+	batch_timeout: 500,
+	idle_timeout: 500,
+	insertFn: async (data) => {
+		const writeOps = data.map(doc => ({
+			updateOne: {
+				filter: { _id: doc._id },
+				update: { $set: doc },
+				upsert: true,
+			},
+		}));
+		await rawDb.vehicleEvents.ptTmlCmTst.bulkWrite(writeOps);
+	},
+	title: 'rawdb|pt-tml-cm-tst-v2',
+});
 
 /* * */
 
@@ -89,18 +109,22 @@ const main = async () => {
 				.digest('hex');
 
 			//
-			// Write the new vehicle event document
-			// to the RawVehicleEvents collection
+			// Validate the final document and write it to the database.
 
-			const alreadyExists = await rawDb.vehicleEvents.ptTmlCmTst.findOne({ _id: hashableRawEventId });
+			let validatedRawVehicleEvent: RawVehicleEventPtTmlCmTstV2;
 
-			if (alreadyExists) continue;
+			try {
+				validatedRawVehicleEvent = RawVehicleEventPtTmlCmTstV2Schema.parse({
+					...hashableRawEvent,
+					_id: hashableRawEventId,
+					received_at: Dates.now('utc').unix_milliseconds,
+				});
+			} catch (error) {
+				Logger.error({ error, message: `Failed to insert document "${hashableRawEventId}" -> ${error.issues.map(issue => `${issue.path.join('.') || '<root>'}: ${issue.message}`).join('; ')}` });
+				return;
+			}
 
-			await rawDb.vehicleEvents.ptTmlCmTst.insertOne({
-				...hashableRawEvent,
-				_id: hashableRawEventId,
-				received_at: Dates.now('Europe/Lisbon').unix_milliseconds,
-			});
+			await rawdbWriter.write(validatedRawVehicleEvent);
 
 			saveCount++;
 
