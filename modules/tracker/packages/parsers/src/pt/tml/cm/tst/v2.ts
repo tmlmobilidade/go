@@ -23,6 +23,6 @@ export async function parseRawVehicleEventPtTmlCmTstV2(doc: RawVehicleEventPtTml
 		speed: doc.payload.vehicle.position.speed,
 		stop_id: doc.payload.vehicle.stop_id ?? null,
 		trip_id: doc.payload.vehicle.trip?.trip_id ?? null,
-		vehicle_id: doc.payload.vehicle.vehicle.id,
+		vehicle_id: doc.payload.vehicle.vehicle.label,
 	});
 }
