@@ -126,6 +126,13 @@ func importGtfsTables(config ImportGtfsConfig, instance *sql.DB, archive *zip.Re
 	// Rollback undoes unfinished work; after a successful commit it has no effect.
 	defer transaction.Rollback()
 
+	if config.RecordArchiveFiles {
+		if _, err := transaction.Exec(`CREATE TABLE IF NOT EXISTS gtfs_archive_files (name TEXT PRIMARY KEY);
+			DELETE FROM gtfs_archive_files;`); err != nil {
+			return fmt.Errorf("prepare GTFS archive file list: %w", err)
+		}
+	}
+
 	// With date filtering, load incoming rows into temporary tables first.
 	// Unique names keep them separate from existing tables in the same database.
 	staged := make(map[string]string)
@@ -136,6 +143,12 @@ func importGtfsTables(config ImportGtfsConfig, instance *sql.DB, archive *zip.Re
 		tableName, found := strings.CutSuffix(fileName, ".txt")
 		if file.FileInfo().IsDir() || !found || (!isGtfsTable(tableName) && !slices.Contains(config.AdditionalTables, tableName)) {
 			continue
+		}
+
+		if config.RecordArchiveFiles {
+			if _, err := transaction.Exec("INSERT INTO gtfs_archive_files (name) VALUES (?) ON CONFLICT (name) DO NOTHING", fileName); err != nil {
+				return fmt.Errorf("record GTFS archive file %s: %w", file.Name, err)
+			}
 		}
 
 		target := tableName
