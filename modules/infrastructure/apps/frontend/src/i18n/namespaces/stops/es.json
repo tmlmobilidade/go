@@ -92,6 +92,9 @@
 		}
 	},
 	"detail": {
+		"StopsDetailExportButton": {
+			"label": "Exportar CSV"
+		},
 		"StopsDetailHeader": {
 			"delete_button": {
 				"confirm_message": "¿Está seguro de que desea eliminar esta parada? La parada quedará indisponible para uso futuro.",
