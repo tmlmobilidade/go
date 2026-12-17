@@ -9,13 +9,24 @@ import { type GtfsSQLTables, importGtfsToDatabase } from '@tmlmobilidade/go-util
 /**
  * Imports one normalized GTFS into an in-memory SQLite database, limited to the given date range.
  * The importer expands calendar.txt, applies calendar_dates.txt exceptions and keeps only
- * the trips, routes, shapes and stop_times with service in the range. The caller must close the connection.
+ * the trips, routes, shapes and stop_times with service in the range.
+ * This is the same import used by the rides-feeder.
+ * @param fileId The ID of the normalized GTFS attachment.
+ * @param startDate The first date to import.
+ * @param endDate The last date to import.
+ * @returns The imported GTFS tables. The caller must close the connection when done.
  */
 export async function importPlanGtfs(fileId: string, startDate: Plan['active_from'], endDate: Plan['active_until']): Promise<GtfsSQLTables> {
 	//
-	// The importer downloads the GTFS using the signed storage URL.
+
+	//
+	// The importer downloads the GTFS using a signed storage URL.
 
 	const url = await storageProvider.getSignedUrl({ fileId });
+
+	//
+	// Import into memory, so no temporary files are left on disk.
+	// The date range makes all statistics refer to the plan's active period.
 
 	return importGtfsToDatabase({
 		source: { url },

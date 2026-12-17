@@ -9,10 +9,22 @@ import { countTrips } from './count-trips.js';
 
 /* * */
 
+/** The statistics that come from the GTFS alone. The cost is added later, with the agency's price per kilometer. */
 export type GtfsStatistics = Pick<PlanStatistics, 'line_count' | 'trip_count' | 'vkm_count'>;
 
-/** Calculates the statistics of a GTFS already limited to the plan's date range by the importer. */
+/* * */
+
+/**
+ * Calculates the trips, lines and VKM of a plan from its imported GTFS.
+ * The importer has already limited the GTFS to the plan's date range,
+ * so all three values refer to the same period.
+ * @param gtfs The GTFS tables imported by importPlanGtfs.
+ * @returns The number of trips, the number of lines and the total VKM.
+ * @throws An error if a required table is missing or the VKM cannot be calculated.
+ */
 export function calculateGtfsStatistics(gtfs: GtfsSQLTables): GtfsStatistics {
+	//
+
 	const tripCount = countTrips(gtfs);
 	const lineCount = countLines(gtfs);
 	const vkmCount = calculateTotalVkms(gtfs);
