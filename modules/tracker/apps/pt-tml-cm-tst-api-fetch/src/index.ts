@@ -40,9 +40,9 @@ const main = async () => {
 	//
 	// Verify if all necessary environment variables are set
 
-	const tstOptibusUrl = process.env.TRACKER_PT_TML_CM_TST_OPTIBUS_GTFS_RT_VEHICLE_EVENTS_URL;
+	const tstOptibusUrl = process.env.TRACKER_PT_TML_CM_TST_OPTIBUS_GTFS_RT_VEHICLE_POSITIONS_URL;
 
-	if (!tstOptibusUrl) throw new Error('TRACKER_PT_TML_CM_TST_OPTIBUS_GTFS_RT_VEHICLE_EVENTS_URL environment variable is not set');
+	if (!tstOptibusUrl) throw new Error('TRACKER_PT_TML_CM_TST_OPTIBUS_GTFS_RT_VEHICLE_POSITIONS_URL environment variable is not set');
 
 	//
 	// Initialize the timer
