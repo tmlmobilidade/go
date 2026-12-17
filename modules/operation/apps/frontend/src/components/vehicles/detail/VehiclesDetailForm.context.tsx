@@ -27,6 +27,18 @@ export function useVehiclesDetailFormContext() {
 
 /* * */
 
+function getVehicleFormValues(vehicle: null | undefined | Vehicle) {
+	if (!vehicle?.flags) return vehicle ?? undefined;
+
+	// Older flags omit the checkbox value. Use the same default for dirty checks and display.
+	return {
+		...vehicle,
+		flags: vehicle.flags.map(flag => ({ ...flag, is_harmonized: flag.is_harmonized ?? false })),
+	};
+}
+
+/* * */
+
 export function VehiclesDetailFormContextProvider({ children }: PropsWithChildren) {
 	//
 
@@ -48,8 +60,10 @@ export function VehiclesDetailFormContextProvider({ children }: PropsWithChildre
 	//
 	// B. Setup form
 
+	const formValues = useMemo(() => getVehicleFormValues(vehicleData), [vehicleData]);
+
 	const { form, isDirty, isValid, unblock } = useStandardForm<UpdateVehicleDto, typeof UpdateVehicleSchema>({
-		apiData: vehicleData,
+		apiData: formValues,
 		schema: UpdateVehicleSchema,
 	});
 
@@ -59,7 +73,7 @@ export function VehiclesDetailFormContextProvider({ children }: PropsWithChildre
 	const { action: handleUpdate, isLoading: isUpdating } = useHandleAction({
 		fetchFn: async (body: UpdateVehicleDto) => await fetchApiData<Vehicle>({ body, method: 'PUT', url: API_REGISTRY.operation.VEHICLES_DETAIL(vehicleId) }),
 		onSuccess: (response) => {
-			form.reset(response.data);
+			form.reset(getVehicleFormValues(response.data));
 			vehiclesDetailMutate(response);
 			vehiclesListMutate();
 		},
@@ -76,7 +90,7 @@ export function VehiclesDetailFormContextProvider({ children }: PropsWithChildre
 	const { action: handleLock, isLoading: isLocking } = useHandleAction({
 		fetchFn: async () => await fetchApiData<Vehicle>({ method: 'GET', url: API_REGISTRY.operation.VEHICLES_DETAIL_LOCK(vehicleId) }),
 		onSuccess: (response) => {
-			form.reset(response.data);
+			form.reset(getVehicleFormValues(response.data));
 			vehiclesDetailMutate(response);
 			vehiclesListMutate();
 		},

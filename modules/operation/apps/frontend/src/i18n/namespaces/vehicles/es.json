@@ -101,10 +101,12 @@
 					"label": "Operadores",
 					"placeholder": "Seleccione uno o más operadores"
 				},
+				"is_harmonized": {
+					"label": "ID del vehículo alineado con los identificadores únicos"
+				},
 				"vehicle_id": {
 					"label": "Código del vehículo",
-					"placeholder": "Introduzca el código del vehículo",
-					"use_vehicle_id": "Usar ID del vehículo"
+					"placeholder": "Introduzca el código del vehículo"
 				}
 			}
 		},
