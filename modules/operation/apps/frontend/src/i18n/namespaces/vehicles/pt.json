@@ -29,7 +29,7 @@
 			"fields": {
 				"_id": {
 					"label": "ID do veículo",
-					"placeholder": "Ex. 01234"
+					"placeholder": "Ex. AB-01-BA"
 				},
 				"agency_ids": {
 					"label": "Operadores",

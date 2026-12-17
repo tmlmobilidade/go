@@ -29,7 +29,7 @@
 			"fields": {
 				"_id": {
 					"label": "Vehicle ID",
-					"placeholder": "e.g. 01234"
+					"placeholder": "e.g. AB-01-BA"
 				},
 				"agency_ids": {
 					"label": "Operators",
