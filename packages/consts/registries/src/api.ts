@@ -130,6 +130,9 @@ export const API_REGISTRY = Object.freeze({
 		ALERTS_LIST: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/alerts`,
 		ALERTS_RSS: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/alerts.rss`,
 
+		// ARRIVAL-SUBSCRIPTIONS
+		ARRIVAL_SUBSCRIPTIONS_LIST: `${getModuleConfig('hub', 'api_url')}/v1/arrival-subscriptions`,
+
 		// CORE
 		CORE_ORGANIZATIONS_LIST: `${getModuleConfig('hub', 'api_url')}/v1/organizations`,
 
