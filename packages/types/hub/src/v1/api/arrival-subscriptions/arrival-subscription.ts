@@ -1,3 +1,4 @@
+import { UnixMillisecondsSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
 import { ArrivalSubscriptionCriteriaSchema } from './arrival-subscription-criteria.js';
@@ -8,13 +9,13 @@ export const ArrivalSubscriptionSchema = z.object({
 
 	/** HTTP endpoint to which the delivery worker sends arrival notifications. */
 	callback_url: z.url({ protocol: /^https?$/ }),
-	created_at: z.string(),
+	created_at: UnixMillisecondsSchema,
 	data: ArrivalSubscriptionCriteriaSchema,
 
 	failure_count: z.number().int().nonnegative(),
-	last_triggered_at: z.string().nullable(),
+	last_triggered_at: UnixMillisecondsSchema.nullable(),
 	status: z.enum(['active', 'inactive']),
-	updated_at: z.string(),
+	updated_at: UnixMillisecondsSchema,
 });
 
 /** Registration input; identifiers, timestamps and delivery state are assigned by the service. */
