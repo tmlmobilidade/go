@@ -50,7 +50,7 @@ export function VehiclesListExportContextProvider({ children }: PropsWithChildre
 	const { t } = useTranslation('vehicles', { keyPrefix: 'list.VehiclesListExport' });
 	const { mutate } = useExtractionsListData();
 	const filterAgency = useVehiclesListFilterAgency();
-	const [selectedAgencyIds, setAgencyIds] = useState(filterAgency.value);
+	const [selectedAgencyIds, setAgencyIds] = useState<string[]>([]);
 
 	//
 	// B. Apply the modal's agency selection and the other active list filters

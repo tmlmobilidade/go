@@ -82,11 +82,13 @@
 		},
 		"VehiclesListExportBody": {
 			"agencies": "Operadores",
+			"clear_selection": "Borrar selección",
 			"no_agencies_found": "No se han encontrado operadores",
-			"select_agencies": "Seleccionar operadores"
+			"select_agencies": "Seleccionar operadores",
+			"select_all": "Seleccionar todos"
 		},
 		"VehiclesListExportHeader": {
-			"cancel": "Cancelar",
+			"close": "Cerrar",
 			"counting": "Contando vehículos…",
 			"submit": "Exportar {count, plural, one {# vehículo} other {# vehículos}}",
 			"title": "Exportar vehículos"

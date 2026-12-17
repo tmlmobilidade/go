@@ -82,11 +82,13 @@
 		},
 		"VehiclesListExportBody": {
 			"agencies": "Agencies",
+			"clear_selection": "Clear selection",
 			"no_agencies_found": "No agencies found",
-			"select_agencies": "Select agencies"
+			"select_agencies": "Select agencies",
+			"select_all": "Select all"
 		},
 		"VehiclesListExportHeader": {
-			"cancel": "Cancel",
+			"close": "Close",
 			"counting": "Counting vehicles…",
 			"submit": "Export {count, plural, one {# vehicle} other {# vehicles}}",
 			"title": "Export vehicles"
