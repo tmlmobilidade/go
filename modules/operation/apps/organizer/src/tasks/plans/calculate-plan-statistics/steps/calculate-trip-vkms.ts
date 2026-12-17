@@ -90,10 +90,10 @@ function calculateStopTimesDistance(stopTimes: GtfsSQLTables['stop_times'], trip
 	const stops = stopTimes.all('WHERE trip_id = ? ORDER BY CAST(stop_sequence AS INTEGER)', [tripId]);
 	if (stops.length < 2) return null;
 
-	// GO feeds record cumulative distances in kilometers. A trip can start partway along a shape.
+	// GO feeds record cumulative distances in meters. A trip can start partway along a shape.
 	const first = Number(String(stops[0].shape_dist_traveled ?? '').trim() || NaN);
 	const last = Number(String(stops[stops.length - 1].shape_dist_traveled ?? '').trim() || NaN);
 	if (!Number.isFinite(first) || !Number.isFinite(last) || first < 0 || last <= first) return null;
 
-	return last - first;
+	return (last - first) / 1000;
 }
