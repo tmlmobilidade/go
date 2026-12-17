@@ -1,10 +1,11 @@
 'use client';
 
 import { OfferZonesV1ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { Grid, MultiSelect, Section, Select, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
-import { useZonesExtractAgenciesData } from '../use-zones-extract-agencies-data';
+import { useZonesAgenciesData } from '../../shared/use-zones-agencies-data';
 import { useZonesExtractFormContext } from '../ZonesExtractForm.context';
 
 /* * */
@@ -17,7 +18,9 @@ export function ZonesExtractProperties() {
 
 	const { t } = useTranslation();
 	const { capabilities, form } = useZonesExtractFormContext();
-	const { isLoading: agenciesLoading, options: agenciesOptions } = useZonesExtractAgenciesData();
+	const { isLoading: agenciesLoading, options: agenciesOptions } = useZonesAgenciesData({
+		permissions: { actions: [PermissionCatalog.all.zones.actions.nav], scope: PermissionCatalog.all.zones.scope },
+	});
 
 	//
 	// B. Render components

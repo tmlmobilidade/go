@@ -2,13 +2,13 @@
 
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Extraction, type OfferZonesV1ExtractionCreate, OfferZonesV1ExtractionCreateSchema, OfferZonesV1ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions';
-import { fetchApiData, openExtractionsListModal, type StandardFormContextValue, useExtractionsListData, useHandleAction, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { filterPermissionResourceValues, hasPermission, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
+import { fetchApiData, openExtractionsListModal, type StandardFormContextValue, useExtractionsListData, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useZonesListFilterAgencies } from '../list/filters/ZonesListFilterAgencies/use-zones-list-filter-agencies';
 import { useZonesListFilterSearch } from '../list/filters/ZonesListFilterSearch/use-zones-list-filter-search';
-import { useZonesExtractAgenciesData } from './use-zones-extract-agencies-data';
 import { closeZonesExtractModal } from './ZonesExtract.modal';
 
 /* * */
@@ -30,8 +30,9 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 	// A. Setup variables
 
 	const { t } = useTranslation();
+	const { data: mePermissions } = useMePermissions();
 	const { mutate } = useExtractionsListData();
-	const { error, hasReadPermission, ids, isLoading } = useZonesExtractAgenciesData();
+
 	const filterAgency = useZonesListFilterAgencies();
 	const filterSearch = useZonesListFilterSearch();
 
@@ -41,7 +42,13 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 	const { form, isDirty, isValid, unblock } = useStandardForm<OfferZonesV1ExtractionCreate, typeof OfferZonesV1ExtractionCreateSchema>({
 		defaultValues: {
 			properties: {
-				agency_ids: filterAgency.value.filter(id => ids.includes(id)),
+				agency_ids: filterPermissionResourceValues<string>({
+					action: PermissionCatalog.all.zones.actions.nav,
+					permissions: mePermissions,
+					resourceKey: 'agency_ids',
+					scope: PermissionCatalog.all.zones.scope,
+					values: filterAgency.value,
+				}),
 				search: filterSearch.value ?? undefined,
 			},
 			send_email_notification: false,
@@ -77,9 +84,25 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 	// D. Setup flags
 
 	const hasExtractPermission = useMemo(() => {
-		if (!hasReadPermission || error) return false;
-		return (propertiesValue?.agency_ids ?? []).every(id => ids.includes(id));
-	}, [error, hasReadPermission, ids, propertiesValue?.agency_ids]);
+		const hasNavZonesPermission = hasPermission(mePermissions, {
+			action: PermissionCatalog.all.zones.actions.nav,
+			scope: PermissionCatalog.all.zones.scope,
+		});
+
+		if (!hasNavZonesPermission) return false;
+
+		const selectedAgencyIds = propertiesValue?.agency_ids ?? [];
+
+		const permittedAgencyIds = filterPermissionResourceValues<string>({
+			action: PermissionCatalog.all.zones.actions.nav,
+			permissions: mePermissions,
+			resourceKey: 'agency_ids',
+			scope: PermissionCatalog.all.zones.scope,
+			values: selectedAgencyIds,
+		});
+
+		return permittedAgencyIds.length === selectedAgencyIds.length;
+	}, [mePermissions, propertiesValue?.agency_ids]);
 
 	const { createEnabled, editEnabled } = useStandardFormCapabilities({
 		create: { hasPermission: hasExtractPermission, isCreating: isExtracting },
@@ -89,7 +112,6 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 			// so an empty selection would always produce an empty file.
 			isValid: isValid && !!propertiesValue?.agency_ids?.length,
 		},
-		loading: { isLoading },
 	});
 
 	//
@@ -103,9 +125,9 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 		form,
 		isDirty,
 		isValid,
-		status: { isCreating: isExtracting, isLoading },
+		status: { isCreating: isExtracting },
 		unblock,
-	}), [createEnabled, editEnabled, form, handleExtract, isDirty, isExtracting, isLoading, isValid, unblock]);
+	}), [createEnabled, editEnabled, form, handleExtract, isDirty, isExtracting, isValid, unblock]);
 
 	return (
 		<ZonesExtractFormContext.Provider value={stateValue}>

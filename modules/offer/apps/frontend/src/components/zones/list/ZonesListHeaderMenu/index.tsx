@@ -7,7 +7,6 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { openCreateZoneModal } from '../../create/ZoneCreate.modal';
-import { useZonesExtractAgenciesData } from '../../extract/use-zones-extract-agencies-data';
 import { openZonesExtractModal } from '../../extract/ZonesExtract.modal';
 import { useZonesListData } from '../use-zones-list-data';
 
@@ -23,7 +22,6 @@ export function ZonesListHeaderMenu() {
 
 	const { data: mePermissions } = useMePermissions();
 	const { data, error, isLoading, isValidating } = useZonesListData();
-	const { error: agenciesError, hasReadPermission, ids, isLoading: agenciesLoading } = useZonesExtractAgenciesData();
 
 	//
 	// B. Transform data
@@ -39,9 +37,9 @@ export function ZonesListHeaderMenu() {
 			});
 		}
 
-		if (hasReadPermission) {
+		if (hasPermission(mePermissions, { action: PermissionCatalog.all.zones.actions.nav, scope: PermissionCatalog.all.zones.scope })) {
 			actions.push({
-				disabled: isLoading || isValidating || agenciesLoading || !!error || !!agenciesError || !data.length || !ids.length,
+				disabled: isLoading || isValidating || !!error || !data.length,
 				icon: <IconFileDownload />,
 				label: t('default:zones.list.actions.extract.label'),
 				onClick: openZonesExtractModal,
@@ -49,7 +47,7 @@ export function ZonesListHeaderMenu() {
 		}
 
 		return actions;
-	}, [agenciesError, agenciesLoading, data.length, error, hasReadPermission, ids.length, isLoading, isValidating, mePermissions, t]);
+	}, [data.length, error, isLoading, isValidating, mePermissions, t]);
 
 	//
 	// C. Render components
