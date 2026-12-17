@@ -39,6 +39,7 @@
 		"@tmlmobilidade/go-types-core": "*",
 		"@tmlmobilidade/go-types-dates": "*",
 		"@tmlmobilidade/go-types-extractions": "*",
+		"@tmlmobilidade/go-types-hub": "*",
 		"@tmlmobilidade/go-types-infrastructure": "*",
 		"@tmlmobilidade/go-types-offer": "*",
 		"@tmlmobilidade/go-types-operation": "*",
