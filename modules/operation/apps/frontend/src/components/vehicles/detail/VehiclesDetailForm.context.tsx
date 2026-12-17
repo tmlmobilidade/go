@@ -2,7 +2,7 @@
 
 import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type UpdateVehicleDto, UpdateVehicleSchema, type Vehicle } from '@tmlmobilidade/go-types-operation';
-import { hasPermission, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
+import { filterPermissionResourceValues, hasPermission, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
@@ -93,11 +93,14 @@ export function VehiclesDetailFormContextProvider({ children }: PropsWithChildre
 	}, [mePermissions]);
 
 	const hasUpdatePermission = useMemo(() => {
-		return hasPermission(mePermissions, {
+		return filterPermissionResourceValues({
 			action: PermissionCatalog.all.vehicles.actions.update,
+			permissions: mePermissions,
+			resourceKey: 'agency_ids',
 			scope: PermissionCatalog.all.vehicles.scope,
-		});
-	}, [mePermissions]);
+			values: agencyIds.length ? agencyIds : [PermissionCatalog.ALLOW_ALL_FLAG],
+		}).length > 0;
+	}, [agencyIds, mePermissions]);
 
 	const hasLockPermission = useMemo(() => {
 		return hasPermission(mePermissions, {
@@ -141,7 +144,7 @@ export function VehiclesDetailFormContextProvider({ children }: PropsWithChildre
 		agencyIds,
 		capabilities: {
 			deleteEnabled,
-			editEnabled,
+			editEnabled: editEnabled && hasUpdatePermission,
 			lockEnabled,
 			updateEnabled,
 		},
@@ -156,7 +159,7 @@ export function VehiclesDetailFormContextProvider({ children }: PropsWithChildre
 			isUpdating,
 		},
 		unblock,
-	}), [agencyIds, deleteEnabled, editEnabled, form, handleDelete, handleLock, handleUpdate, isDeleting, isDirty, isLocking, isUpdating, isValid, lockEnabled, unblock, updateEnabled, vehicleData?.is_locked, vehicleDataLoading]);
+	}), [agencyIds, deleteEnabled, editEnabled, form, handleDelete, handleLock, handleUpdate, hasUpdatePermission, isDeleting, isDirty, isLocking, isUpdating, isValid, lockEnabled, unblock, updateEnabled, vehicleData?.is_locked, vehicleDataLoading]);
 
 	return (
 		<VehiclesDetailFormContext.Provider value={stateValue}>

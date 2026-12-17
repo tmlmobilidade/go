@@ -1,8 +1,10 @@
 'use client';
 
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
-import { Button, Collapsible, DateInput, Grid, Section, StandardFormController, TextInput, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Button, Collapsible, DateInput, Section, StandardFormController, TextInput, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
+
+import styles from '../VehiclesDetail/styles.module.css';
 
 import { useVehiclesDetailFormContext } from '../VehiclesDetailForm.context';
 import { VehiclesDetailFlags } from '../vehiclesDetailsFlags';
@@ -15,11 +17,14 @@ export function VehiclesDetailIdentification() {
 	//
 	// A. Setup variables
 
-	const { t } = useTranslation();
+	const { t } = useTranslation('vehicles', { keyPrefix: 'detail.VehiclesDetailIdentification' });
 
 	const { capabilities, form } = useVehiclesDetailFormContext();
 
 	const flagsValues = useStandardFormWatch({ control: form.control, name: 'flags' });
+
+	//
+	// B. Handle actions
 
 	const handleAddFlag = () => {
 		const latestValues = form.getValues('flags');
@@ -31,23 +36,19 @@ export function VehiclesDetailIdentification() {
 	};
 
 	//
-	// B. Render components
+	// C. Render components
 
 	return (
-		<Collapsible
-			description={t('default:vehicles.detail.VehiclesDetailIdentification.description')}
-			title={t('default:vehicles.detail.VehiclesDetailIdentification.title')}
-		>
-			<Section>
-				<Grid columns="ab" gap="md">
+		<Collapsible title={t('title')} defaultOpen>
+			<Section gap="sm">
+				<div className={styles.identification}>
 					<StandardFormController
 						control={form.control}
 						name="_id"
 						render={({ field, fieldState }) => (
 							<TextInput
 								error={fieldState.error?.message}
-								label={t('default:vehicles.detail.VehiclesDetailIdentification.fields._id.label')}
-								onChange={field.onChange}
+								label={t('fields._id.label')}
 								value={field.value ?? ''}
 								readOnly
 							/>
@@ -59,25 +60,32 @@ export function VehiclesDetailIdentification() {
 						render={({ field, fieldState }) => (
 							<DateInput
 								error={fieldState.error?.message}
-								label={t('default:vehicles.detail.VehiclesDetailIdentification.fields.registration_date.label')}
+								label={t('fields.registration_date.label')}
 								onChange={value => field.onChange(value != null ? String(value) : value)}
 								readOnly={!capabilities.editEnabled}
-								value={field.value != null ? Number(field.value) as OperationalDateInt : null}
+								value={field.value ? Number(field.value) as OperationalDateInt : null}
+								valueFormat="YYYY-MM-DD"
+								withAsterisk
 							/>
 						)}
 					/>
-				</Grid>
+					{capabilities.editEnabled && (
+						<Button
+							classNames={{ label: styles.addFlagLabel, root: styles.addFlag }}
+							label={t('add_flag_button.label')}
+							onClick={handleAddFlag}
+							variant="secondary"
+						/>
+					)}
+				</div>
+				{!!flagsValues?.length && (
+					<div className={styles.flags}>
+						{flagsValues.map((_, index) => (
+							<VehiclesDetailFlags key={`flag-${index}`} index={index} />
+						))}
+					</div>
+				)}
 			</Section>
-
-			<Section gap="md">
-				{flagsValues?.map((_, index) => (
-					<VehiclesDetailFlags key={`flag-${index}`} index={index} />
-				))}
-
-				<Button label={t('default:vehicles.detail.VehiclesDetailIdentification.add_flag_button.label')} onClick={handleAddFlag} />
-
-			</Section>
-
 		</Collapsible>
 	);
 }

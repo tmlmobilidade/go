@@ -3,11 +3,6 @@
 
 .mapWrapper {
 	position: relative;
-	height: 700px;
-}
-
-/* * */
-
-.details, .details * {
-	user-select: text;
+	width: 100%;
+	height: clamp(300px, 45vh, 500px);
 }

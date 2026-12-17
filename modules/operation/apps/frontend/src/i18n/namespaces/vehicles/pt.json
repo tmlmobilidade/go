@@ -68,6 +68,97 @@
 			"title": "Especificações"
 		}
 	},
+	"detail": {
+		"VehiclesDetailCapacity": {
+			"fields": {
+				"bicycles_capacity": {
+					"label": "Lugares para bicicletas",
+					"placeholder": "Ex. 2"
+				},
+				"car_capacity": {
+					"label": "Lugares para automóveis",
+					"placeholder": "Sem informação"
+				},
+				"total_capacity": {
+					"label": "Lotação total",
+					"placeholder": "Ex. 80"
+				},
+				"wheelchair_accessible": {
+					"label": "Acesso em cadeira de rodas",
+					"options": {
+						"0": "Sem informação",
+						"1": "Acessível",
+						"2": "Não acessível"
+					},
+					"placeholder": "Selecione o acesso"
+				}
+			},
+			"title": "Capacidade e acessibilidade"
+		},
+		"VehiclesDetailFlags": {
+			"fields": {
+				"agency_ids": {
+					"label": "Operadores",
+					"placeholder": "Selecione um ou mais operadores"
+				},
+				"vehicle_id": {
+					"label": "Código do veículo",
+					"placeholder": "Introduza o código do veículo"
+				}
+			}
+		},
+		"VehiclesDetailHeader": {
+			"delete_button": {
+				"confirm": {
+					"message": "Tem a certeza que deseja apagar este veículo? Esta ação não pode ser revertida.",
+					"title": "Apagar Veículo"
+				}
+			}
+		},
+		"VehiclesDetailIdentification": {
+			"add_flag_button": {
+				"label": "Adicionar outro código de operador"
+			},
+			"fields": {
+				"_id": {
+					"label": "ID do veículo"
+				},
+				"registration_date": {
+					"label": "Data de registo"
+				}
+			},
+			"title": "Identificação"
+		},
+		"VehiclesDetailMap": {
+			"no_position": "Não há posição disponível para este veículo.",
+			"title": "Última posição registada"
+		},
+		"VehiclesDetailSpecifications": {
+			"fields": {
+				"emission": {
+					"label": "Classe de emissão",
+					"placeholder": "Selecione a classe"
+				},
+				"make": {
+					"label": "Marca do veículo",
+					"placeholder": "Ex. Mercedes-Benz"
+				},
+				"model": {
+					"label": "Modelo do veículo",
+					"placeholder": "Ex. Citaro"
+				},
+				"propulsion": {
+					"label": "Propulsão",
+					"placeholder": "Selecione a propulsão"
+				},
+				"vehicle_type": {
+					"label": "Tipo de veículo",
+					"placeholder": "Selecione o tipo"
+				}
+			},
+			"title": "Especificações"
+		}
+	},
 	"list": {
 		"VehiclesListExport": {
 			"toast": {

@@ -6,6 +6,8 @@ import { CloseButton, DeleteButton, HasPermission, IdTag, keepUrlParams, LockBut
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 
+import styles from '../VehiclesDetail/styles.module.css';
+
 import { useVehiclesDetailVehicleId } from '../use-vehicles-detail-vehicle-id';
 import { useVehiclesDetailFormContext } from '../VehiclesDetailForm.context';
 
@@ -17,7 +19,7 @@ export function VehiclesDetailHeader() {
 	//
 	// A. Setup variables
 
-	const { t } = useTranslation();
+	const { t } = useTranslation('vehicles', { keyPrefix: 'detail.VehiclesDetailHeader' });
 
 	const router = useRouter();
 
@@ -40,7 +42,9 @@ export function VehiclesDetailHeader() {
 	return (
 		<Toolbar>
 			<CloseButton onClick={handleClose} type="close" />
-			<IdTag id={vehicleId} copyOnClick />
+			<div className={styles.headerId}>
+				<IdTag id={vehicleId} copyOnClick />
+			</div>
 
 			<Spacer />
 
@@ -78,8 +82,8 @@ export function VehiclesDetailHeader() {
 				value={agencyPermissionValue}
 			>
 				<DeleteButton
-					confirmMessage={t('default:vehicles.detail.VehiclesDetailHeader.DeleteButton.confirm.message')}
-					confirmTitle={t('default:vehicles.detail.VehiclesDetailHeader.DeleteButton.confirm.title')}
+					confirmMessage={t('delete_button.confirm.message')}
+					confirmTitle={t('delete_button.confirm.title')}
 					isDisabled={!capabilities.deleteEnabled}
 					isLoading={status.isDeleting}
 					onDelete={actions.delete}

@@ -1,0 +1,103 @@
+/* * */
+/* VEHICLE DETAILS */
+
+.pane {
+	container-type: inline-size;
+	width: 100%;
+	height: 100%;
+}
+
+/* * */
+/* Keep at least 200px for each input as the detail pane is resized. */
+
+.identification,
+.flags,
+.row,
+.specifications,
+.capacity {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--size-spacing-sm) var(--size-spacing-md);
+	align-items: end;
+	width: 100%;
+}
+
+.flags {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 545px), 1fr));
+	align-items: start;
+}
+
+.row {
+	grid-template-columns: minmax(0, 3fr) minmax(200px, 2fr);
+	align-items: start;
+}
+
+.addFlag {
+	grid-column: 1 / -1;
+}
+
+@container (width >= 860px) {
+	.identification {
+		grid-auto-flow: column;
+	}
+
+	.addFlag {
+		grid-column: auto;
+	}
+}
+
+@container (width < 680px) {
+	.specifications > div:last-of-type {
+		grid-column: 1 / -1;
+	}
+}
+
+@container (680px <= width < 1100px) {
+	.specifications {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+
+	.specifications > * {
+		grid-column: span 2;
+	}
+
+	.specifications > :nth-child(-n+2) {
+		grid-column: span 3;
+	}
+}
+
+@container (width >= 1100px) {
+	.specifications {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+}
+
+@container (width >= 900px) {
+	.capacity {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+@container (width < 580px) {
+	.row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container (width < 460px) {
+	.identification,
+	.specifications,
+	.capacity {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.headerId {
+		display: none;
+	}
+
+	.addFlagLabel {
+		height: auto;
+		font-size: 13px;
+		white-space: normal;
+	}
+}

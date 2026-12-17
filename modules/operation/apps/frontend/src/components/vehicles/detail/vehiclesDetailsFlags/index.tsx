@@ -1,36 +1,35 @@
+'use client';
+
 import { IconEqual, IconEqualNot } from '@tabler/icons-react';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { DeleteButton, MultiSelect, Section, StandardFormController, Surface, TextInput, useStandardFormWatch } from '@tmlmobilidade/ui';
-import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import styles from '../VehiclesDetail/styles.module.css';
 
 import { useVehiclesAgenciesData } from '../../shared/use-vehicles-agencies-data';
 import { useVehiclesDetailFormContext } from '../VehiclesDetailForm.context';
 
-export function VehiclesDetailFlags({ index }) {
+/* * */
+
+export function VehiclesDetailFlags({ index }: { index: number }) {
 	//
 
 	//
 	// A. Setup variables
 
-	const { t } = useTranslation();
+	const { t } = useTranslation('vehicles', { keyPrefix: 'detail.VehiclesDetailFlags' });
 
 	const { capabilities, form } = useVehiclesDetailFormContext();
 
-	const flagsValues = useStandardFormWatch({ control: form.control, name: 'flags' });
+	const vehicleId = useStandardFormWatch({ control: form.control, name: '_id' });
 
 	const { options: agenciesOptions } = useVehiclesAgenciesData({
 		permissions: { actions: [PermissionCatalog.all.vehicles.actions.read, PermissionCatalog.all.vehicles.actions.update], scope: PermissionCatalog.all.vehicles.scope },
 	});
 
-	const flagIdMatchesVehicleId = useMemo(() => {
-		const flagVehicleId = flagsValues?.[index]?.vehicle_id;
-		const vehicleId = form.getValues('_id');
-		return flagVehicleId === String(vehicleId);
-	}, [flagsValues, index, form]);
-
 	//
-	// B. handle actions
+	// B. Handle actions
 
 	const handleDeleteFlagItem = () => {
 		const latestValues = form.getValues('flags');
@@ -42,18 +41,19 @@ export function VehiclesDetailFlags({ index }) {
 
 	return (
 		<Surface variant="bordered">
-			<Section alignItems="center" flexDirection="row" gap="sm">
-				<Section gap="sm" padding="none">
+			<Section alignItems="center" flexDirection="row" gap="sm" padding="sm">
+				<div className={styles.row}>
 					<StandardFormController
 						control={form.control}
 						name={`flags.${index}.agency_ids`}
 						render={({ field, fieldState }) => (
 							<MultiSelect
 								data={agenciesOptions}
-								disabled={field.disabled || !capabilities.editEnabled}
 								error={fieldState.error?.message}
-								label={t('default:vehicles.detail.VehiclesDetailFlags.fields.agency_ids.label')}
+								label={t('fields.agency_ids.label')}
 								onChange={field.onChange}
+								placeholder={field.value?.length ? undefined : t('fields.agency_ids.placeholder')}
+								readOnly={!capabilities.editEnabled}
 								value={field.value ?? []}
 								w="100%"
 							/>
@@ -65,20 +65,19 @@ export function VehiclesDetailFlags({ index }) {
 						name={`flags.${index}.vehicle_id`}
 						render={({ field, fieldState }) => (
 							<TextInput
-								disabled={field.disabled || !capabilities.editEnabled}
 								error={fieldState.error?.message}
-								label={t('default:vehicles.detail.VehiclesDetailFlags.fields.vehicle_id.label')}
-								leftSection={flagIdMatchesVehicleId ? <IconEqual color="var(--color-status-success-primary)" /> : <IconEqualNot color="var(--color-status-danger-primary)" />}
+								label={t('fields.vehicle_id.label')}
+								leftSection={field.value === vehicleId ? <IconEqual color="var(--color-status-success-primary)" /> : <IconEqualNot color="var(--color-status-danger-primary)" />}
 								onChange={event => field.onChange(event.target.value)}
-								placeholder={t('default:vehicles.detail.VehiclesDetailFlags.fields.vehicle_id.placeholder')}
+								placeholder={t('fields.vehicle_id.placeholder')}
+								readOnly={!capabilities.editEnabled}
 								value={field.value ?? ''}
 								w="100%"
 							/>
 						)}
 					/>
-				</Section>
-
-				<DeleteButton onDelete={handleDeleteFlagItem} />
+				</div>
+				{capabilities.editEnabled && <DeleteButton onDelete={handleDeleteFlagItem} />}
 			</Section>
 		</Surface>
 	);

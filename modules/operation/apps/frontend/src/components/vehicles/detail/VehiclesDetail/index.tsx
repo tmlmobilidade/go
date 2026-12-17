@@ -2,8 +2,10 @@
 
 import { Pane } from '@tmlmobilidade/ui';
 
+import styles from './styles.module.css';
+
+import { VehiclesDetailCapacity } from '../VehiclesDetailCapacity';
 import { useVehiclesDetailFormContext } from '../VehiclesDetailForm.context';
-// import { VehiclesDetailFunctionalities } from '../VehiclesDetailFunctionalities';
 import { VehiclesDetailHeader } from '../VehiclesDetailHeader';
 import { VehiclesDetailIdentification } from '../VehiclesDetailIdentification';
 import { VehiclesDetailMap } from '../VehiclesDetailMap';
@@ -23,11 +25,13 @@ export function VehiclesDetail() {
 	// B. Render components
 
 	return (
-		<Pane header={[<VehiclesDetailHeader key="header" />]} isLoading={status.isLoading}>
-			<VehiclesDetailMap />
-			<VehiclesDetailIdentification />
-			<VehiclesDetailSpecifications />
-			{/* <VehiclesDetailFunctionalities /> */}
-		</Pane>
+		<div className={styles.pane}>
+			<Pane header={[<VehiclesDetailHeader key="header" />]} isLoading={status.isLoading}>
+				<VehiclesDetailMap />
+				<VehiclesDetailIdentification />
+				<VehiclesDetailSpecifications />
+				<VehiclesDetailCapacity />
+			</Pane>
+		</div>
 	);
 }
