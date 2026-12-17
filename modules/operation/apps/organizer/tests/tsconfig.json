@@ -1,8 +1,0 @@
-{
-	"extends": "@tmlmobilidade/go-utils-tsconfig/nodejs.json",
-	"compilerOptions": {
-		"noEmit": true,
-		"rootDir": ".."
-	},
-	"include": ["*.test.ts"]
-}
