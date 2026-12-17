@@ -5,9 +5,10 @@ Shared GTFS rule configuration and report schemas for the Go validator and GO ap
 ## Rule configuration
 
 `GtfsValidatorRulesSchema` parses an array of `GtfsValidationRule` entries. Each
-rule has a known `rule_id`, optional `depends_on` IDs that default to an empty list,
+rule has a `rule_id`, optional `depends_on` IDs that default to an empty list,
 and a severity of `ignore`, `info`, `warning`, `error`, or `forbidden`. The validator
-uses the configured dependencies to order the rules.
+uses the configured dependencies to order the rules. Unknown rule IDs produce a
+warning and block dependent rules; independent rules still run.
 
 An optional `modifiers` object contains one of these shapes.
 

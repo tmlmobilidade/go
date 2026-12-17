@@ -26,10 +26,11 @@ Pass `signal: AbortSignal.timeout(milliseconds)` to stop the validator after a
 deadline. The promise rejects with the signal's reason after the process exits.
 
 The promise resolves with the report even when the feed has error findings.
-Findings from rules configured as `forbidden` are reported as errors. Invalid
-configuration, process failures, and missing or invalid reports reject the
-promise. Progress is forwarded to stderr, and the wrapper removes its temporary
-rules and report files after each run.
+Unknown rule IDs produce warnings and block dependent rules, while independent
+rules still run. Findings from rules configured as `forbidden` are reported as
+errors. Invalid configuration, process failures, and missing or invalid reports
+reject the promise. Progress is forwarded to stderr, and the wrapper removes
+its temporary rules and report files after each run.
 
 Build from the repository root. The build requires Go and a C compiler and
 bundles an executable for the build platform. The integration test uses `zip`.

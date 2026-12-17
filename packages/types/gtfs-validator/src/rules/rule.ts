@@ -3,10 +3,6 @@
 import { SeverityStatusValues } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
-import { GtfsValidatorRuleIdSchema } from './rule-ids.js';
-
-/* * */
-
 export const GtfsValidatorRuleSeverityValues = [...SeverityStatusValues, 'forbidden'] as const;
 export const GtfsValidatorRuleSeveritySchema = z.string().toLowerCase().pipe(z.enum(GtfsValidatorRuleSeverityValues));
 
@@ -41,10 +37,12 @@ export const GtfsValidationRuleModifierSchema = z.discriminatedUnion('type', [
 
 export type GtfsValidationRuleModifier = z.infer<typeof GtfsValidationRuleModifierSchema>;
 
+const ConfiguredRuleIdSchema = z.string().toLowerCase();
+
 export const GtfsValidationRuleSchema = z.strictObject({
-	depends_on: z.array(GtfsValidatorRuleIdSchema).default([]),
+	depends_on: z.array(ConfiguredRuleIdSchema).default([]),
 	modifiers: GtfsValidationRuleModifierSchema.optional(),
-	rule_id: GtfsValidatorRuleIdSchema,
+	rule_id: ConfiguredRuleIdSchema,
 	severity: GtfsValidatorRuleSeveritySchema,
 });
 
