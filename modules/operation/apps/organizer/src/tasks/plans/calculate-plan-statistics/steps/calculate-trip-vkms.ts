@@ -21,30 +21,21 @@ const ShapeCoordinatesSchema = GtfsShapesSchema.pick({ shape_pt_lat: true, shape
 
 /* * */
 
-/** Calculates total VKM from trip distances and service dates within the inclusive YYYYMMDD range. */
-export function calculateTotalVkms(gtfs: GtfsSQLTables, startDate: number, endDate: number): number {
+/**
+ * Calculates total VKM from trip distances and service dates.
+ * The importer already limits calendar_dates to the plan's date range and removes duplicate dates.
+ */
+export function calculateTotalVkms(gtfs: GtfsSQLTables): number {
 	if (!gtfs.trips || !gtfs.shapes || !gtfs.calendar_dates) {
 		throw new Error('Cannot calculate VKMs: trips, shapes or calendar dates are missing.');
 	}
-
-	if (startDate > endDate) {
-		throw new Error('Cannot calculate VKMs: the start date must not be after the end date.');
-	}
-
-	// Count service dates in the requested range. The importer already removes duplicate dates.
-	const serviceDays = new Map(
-		Object.entries(gtfs.calendar_dates).map(([serviceId, dates]) => [
-			serviceId,
-			(dates as number[]).filter((date: number) => date >= startDate && date <= endDate).length,
-		]),
-	);
 
 	const trips = gtfs.trips.query<TripShape>('SELECT trip_id, service_id, shape_id FROM trips');
 	const shapeDistances = new Map<string, null | number>();
 	let totalVkms = 0;
 
 	for (const trip of trips) {
-		const nDays = serviceDays.get(trip.service_id);
+		const nDays = gtfs.calendar_dates[trip.service_id]?.length;
 		if (!nDays) continue;
 
 		let distanceKm = trip.shape_id ? shapeDistances.get(trip.shape_id) : null;

@@ -2,7 +2,7 @@
 
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { setPlanStatus } from '@tmlmobilidade/go-operation-pckg-utils';
-import { type PlanStatistics } from '@tmlmobilidade/go-types-operation';
+import { type Plan, type PlanStatistics } from '@tmlmobilidade/go-types-operation';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -46,11 +46,11 @@ function resolvePlanCost(totalVkms: number, pricePerKm: unknown): Pick<PlanStati
 
 /* * */
 
-async function calculateStatisticsFromFile(fileId: string, databasePath: string, startDate: number, endDate: number) {
-	const gtfs = await importPlanGtfs(fileId, databasePath);
+async function calculateStatisticsFromFile(fileId: string, databasePath: string, startDate: Plan['active_from'], endDate: Plan['active_until']) {
+	const gtfs = await importPlanGtfs(fileId, databasePath, startDate, endDate);
 
 	try {
-		return calculateGtfsStatistics(gtfs, startDate, endDate);
+		return calculateGtfsStatistics(gtfs);
 	} finally {
 		// Close the connection and keep the SQLite file.
 		gtfs._db.databaseInstance.close();
