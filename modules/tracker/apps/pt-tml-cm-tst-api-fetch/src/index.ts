@@ -1,7 +1,7 @@
 /* * */
 
 import { rawDb } from '@tmlmobilidade/go-interfaces-rawdb';
-import { type HashableRawVehicleEvent, type RawVehicleEventEsCrtmLaVelozV1, RawVehicleEventPtTmlCmTstV1 } from '@tmlmobilidade/go-types-vehicle-events';
+import { type HashableRawVehicleEvent, type RawVehicleEventPtTmlCmTstV2 } from '@tmlmobilidade/go-types-vehicle-events';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { runOnInterval } from '@tmlmobilidade/go-utils-exec';
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
@@ -73,14 +73,14 @@ const main = async () => {
 			// and avoid storing them multiple times in the database.
 
 			const hashableRawEvent: HashableRawVehicleEvent<RawVehicleEventPtTmlCmTstV2> = {
-				agency_id: 'DFS5M',
+				agency_id: 'YA15B',
 				created_at: Dates.fromSeconds(Number(entity.vehicle.timestamp)).unix_milliseconds,
 				entity_id: entity.id,
 				payload: {
 					header: decodedMessage.header,
 					vehicle: entity.vehicle,
 				},
-				version: 'pt-tml-cm-tst-v1',
+				version: 'pt-tml-cm-tst-v2',
 			};
 
 			const hashableRawEventId = crypto
@@ -92,11 +92,11 @@ const main = async () => {
 			// Write the new vehicle event document
 			// to the RawVehicleEvents collection
 
-			const alreadyExists = await rawDb.vehicleEvents.esCrtmLaVeloz.findOne({ _id: hashableRawEventId });
+			const alreadyExists = await rawDb.vehicleEvents.ptTmlCmTst.findOne({ _id: hashableRawEventId });
 
 			if (alreadyExists) continue;
 
-			await rawDb.vehicleEvents.esCrtmLaVeloz.insertOne({
+			await rawDb.vehicleEvents.ptTmlCmTst.insertOne({
 				...hashableRawEvent,
 				_id: hashableRawEventId,
 				received_at: Dates.now('Europe/Lisbon').unix_milliseconds,
@@ -110,7 +110,7 @@ const main = async () => {
 		}
 	}
 
-	Logger.info({ message: `[${ITERATION}] Saved ${saveCount} new Vehicle Events from CRTM La Veloz data in ${timer.get()}.` });
+	Logger.info({ message: `[${ITERATION}] Saved ${saveCount} new Vehicle Events from TST Optibus data in ${timer.get()}.` });
 
 	ITERATION++;
 
@@ -119,4 +119,4 @@ const main = async () => {
 
 /* * */
 
-await runOnInterval(main, { intervalMs: '5s', throwOnError: false });
+await runOnInterval(main, { intervalMs: '1s', throwOnError: false });
