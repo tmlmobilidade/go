@@ -4,9 +4,6 @@ import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { setPlanStatus } from '@tmlmobilidade/go-operation-pckg-utils';
 import { type Plan, type PlanStatistics } from '@tmlmobilidade/go-types-operation';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 
 import { calculateGtfsStatistics } from './steps/calculate-gtfs-statistics.js';
 import { calculatePlanCost } from './steps/calculate-plan-cost.js';
@@ -46,13 +43,13 @@ function resolvePlanCost(totalVkms: number, pricePerKm: unknown): Pick<PlanStati
 
 /* * */
 
-async function calculateStatisticsFromFile(fileId: string, databasePath: string, startDate: Plan['active_from'], endDate: Plan['active_until']) {
-	const gtfs = await importPlanGtfs(fileId, databasePath, startDate, endDate);
+async function calculateStatisticsFromFile(fileId: string, startDate: Plan['active_from'], endDate: Plan['active_until']) {
+	const gtfs = await importPlanGtfs(fileId, startDate, endDate);
 
 	try {
 		return calculateGtfsStatistics(gtfs);
 	} finally {
-		// Close the connection and keep the SQLite file.
+		// Close the connection to release the in-memory database.
 		gtfs._db.databaseInstance.close();
 	}
 }
@@ -74,22 +71,17 @@ export async function calculatePlanStatisticsTask() {
 
 	Logger.info({ message: `Found ${plans.length} plans pending statistics.` });
 
-	const directory = path.join(os.tmpdir(), 'plans-statistics');
-	fs.mkdirSync(directory, { recursive: true });
-
 	// Process plans sequentially so only one GTFS import runs at a time.
 	for (const plan of plans) {
 		const fileId = plan.attachments.operation_gtfs_normalized;
 		if (!fileId) continue;
-
-		const databasePath = path.join(directory, `${encodeURIComponent(plan._id)}.db`);
 
 		try {
 			await setPlanStatus(plan._id, 'plans_statistics', 'processing');
 
 			Logger.info({ message: `Importing normalized GTFS for plan "${plan._id}" to calculate statistics.` });
 
-			const gtfsStatistics = await calculateStatisticsFromFile(fileId, databasePath, plan.active_from, plan.active_until);
+			const gtfsStatistics = await calculateStatisticsFromFile(fileId, plan.active_from, plan.active_until);
 			const agency = await goDb.core.agencies.findById(plan.agency_id, { projection: { 'financials.price_per_km': 1 } });
 			const statistics: PlanStatistics = {
 				...gtfsStatistics,
@@ -112,7 +104,7 @@ export async function calculatePlanStatisticsTask() {
 
 			const vkmLabel = new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(statistics.vkm_count);
 
-			Logger.success(`Imported plan "${plan._id}" to ${databasePath}. Trips: ${statistics.trip_count}. Lines: ${statistics.line_count}. VKM: ${vkmLabel} km. Estimated cost: ${costLabel}.`);
+			Logger.success(`Calculated statistics for plan "${plan._id}". Trips: ${statistics.trip_count}. Lines: ${statistics.line_count}. VKM: ${vkmLabel} km. Estimated cost: ${costLabel}.`);
 		} catch (error) {
 			Logger.error({ error, message: `Error processing plan "${plan._id}".` });
 			// Store the hash so the plan stays in error until its hash changes or it is manually reprocessed.
