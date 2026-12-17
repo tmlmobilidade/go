@@ -2,13 +2,12 @@
 
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { setPlanStatus } from '@tmlmobilidade/go-operation-pckg-utils';
-import { type Plan, type PlanStatistics } from '@tmlmobilidade/go-types-operation';
+import { type Plan, type PlanStatistics, PlanStatisticsSchema } from '@tmlmobilidade/go-types-operation';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { calculateGtfsStatistics } from './steps/calculate-gtfs-statistics.js';
 import { calculatePlanCost } from './steps/calculate-plan-cost.js';
 import { importPlanGtfs } from './steps/import-plan-gtfs.js';
-import { planStatisticsWriter } from './writer.js';
 
 /* * */
 
@@ -88,13 +87,30 @@ export async function calculatePlanStatisticsTask() {
 				...resolvePlanCost(gtfsStatistics.vkm_count, agency?.financials?.price_per_km),
 			};
 
-			await planStatisticsWriter.write({
-				file_id: fileId,
-				hash: plan.hash,
-				plan_id: plan._id,
-				statistics,
-			});
-			await planStatisticsWriter.flush();
+			//
+			// Save the statistics only while the plan still matches the imported source.
+
+			const plansCollection = await goDb.operation.plans.getCollection();
+			const updateResult = await plansCollection.updateOne(
+				{
+					'_id': plan._id,
+					'apps.organizer.last_hash': plan.hash,
+					'apps.organizer.status': 'complete',
+					'attachments.operation_gtfs_normalized': fileId,
+					'hash': plan.hash,
+				},
+				{
+					$set: {
+						'apps.plans_statistics.message': null,
+						'apps.plans_statistics.statistics': PlanStatisticsSchema.parse(statistics),
+					},
+				},
+			);
+
+			if (!updateResult.matchedCount) {
+				throw new Error(`Source changed while processing statistics for plan "${plan._id}".`);
+			}
+
 			await setPlanStatus(plan._id, 'plans_statistics', 'complete', plan.hash);
 
 			const cost = statistics.plan_cost;
