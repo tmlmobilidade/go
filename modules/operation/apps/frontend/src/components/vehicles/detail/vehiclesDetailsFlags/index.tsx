@@ -3,7 +3,6 @@
 import { IconEqual, IconEqualNot } from '@tabler/icons-react';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { Checkbox, DeleteButton, MultiSelect, Section, StandardFormController, Surface, TextInput, useStandardFormWatch } from '@tmlmobilidade/ui';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from '../VehiclesDetail/styles.module.css';
@@ -25,8 +24,7 @@ export function VehiclesDetailFlags({ index }: { index: number }) {
 
 	const vehicleId = useStandardFormWatch({ control: form.control, name: '_id' });
 
-	// A longer operator code may start with the vehicle ID. Let the user finish typing.
-	const [isEditingCode, setIsEditingCode] = useState(false);
+	const isHarmonized = useStandardFormWatch({ control: form.control, name: `flags.${index}.is_harmonized` });
 
 	const { options: agenciesOptions } = useVehiclesAgenciesData({
 		permissions: { actions: [PermissionCatalog.all.vehicles.actions.read, PermissionCatalog.all.vehicles.actions.update], scope: PermissionCatalog.all.vehicles.scope },
@@ -64,40 +62,42 @@ export function VehiclesDetailFlags({ index }: { index: number }) {
 						)}
 					/>
 
-					<StandardFormController
-						control={form.control}
-						name={`flags.${index}.vehicle_id`}
-						render={({ field, fieldState }) => {
-							const matchesVehicleId = !!vehicleId && field.value === vehicleId;
-
-							return (
-								<Section gap="xs" padding="none">
-									<TextInput
-										ref={field.ref}
-										error={fieldState.error?.message}
-										label={t('fields.vehicle_id.label')}
-										leftSection={matchesVehicleId ? <IconEqual color="var(--color-status-success-primary)" /> : <IconEqualNot color="var(--color-status-danger-primary)" />}
-										onChange={field.onChange}
-										onFocus={() => setIsEditingCode(!matchesVehicleId)}
-										placeholder={t('fields.vehicle_id.placeholder')}
-										readOnly={!capabilities.editEnabled || (matchesVehicleId && !isEditingCode)}
-										value={field.value ?? ''}
-										w="100%"
-										onBlur={() => {
-											setIsEditingCode(false);
-											field.onBlur();
-										}}
-									/>
-									<Checkbox
-										checked={matchesVehicleId}
-										disabled={!capabilities.editEnabled || !vehicleId}
-										label={t('fields.vehicle_id.use_vehicle_id')}
-										onChange={event => field.onChange(event.currentTarget.checked ? vehicleId : '')}
-									/>
-								</Section>
-							);
-						}}
-					/>
+					<Section gap="xs" padding="none">
+						<StandardFormController
+							control={form.control}
+							name={`flags.${index}.vehicle_id`}
+							render={({ field, fieldState }) => (
+								<TextInput
+									ref={field.ref}
+									error={fieldState.error?.message}
+									label={t('fields.vehicle_id.label')}
+									leftSection={vehicleId && field.value === vehicleId ? <IconEqual color="var(--color-status-success-primary)" /> : <IconEqualNot color="var(--color-status-danger-primary)" />}
+									onBlur={field.onBlur}
+									onChange={field.onChange}
+									placeholder={t('fields.vehicle_id.placeholder')}
+									readOnly={!capabilities.editEnabled || isHarmonized}
+									value={field.value ?? ''}
+									w="100%"
+								/>
+							)}
+						/>
+						<StandardFormController
+							control={form.control}
+							name={`flags.${index}.is_harmonized`}
+							render={({ field }) => (
+								<Checkbox
+									checked={field.value ?? false}
+									disabled={!capabilities.editEnabled || !vehicleId}
+									label={t('fields.vehicle_id.use_vehicle_id')}
+									onChange={(event) => {
+										const checked = event.currentTarget.checked;
+										field.onChange(checked);
+										form.setValue(`flags.${index}.vehicle_id`, checked ? vehicleId : '', { shouldDirty: true, shouldValidate: true });
+									}}
+								/>
+							)}
+						/>
+					</Section>
 				</div>
 				{capabilities.editEnabled && <DeleteButton onDelete={handleDeleteFlagItem} />}
 			</Section>

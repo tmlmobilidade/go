@@ -14,7 +14,7 @@ import { closeVehiclesCreateModal } from './VehiclesCreate.modal';
 
 const VehiclesCreateFormSchema = CreateVehicleSchema.omit({ created_by: true, is_locked: true, updated_by: true }).extend({
 	_id: CreateVehicleSchema.shape._id.trim().min(1),
-	flags: VehicleFlagSchema.omit({ vehicle_id: true }).extend({
+	flags: VehicleFlagSchema.omit({ is_harmonized: true, vehicle_id: true }).extend({
 		agency_ids: VehicleFlagSchema.shape.agency_ids.unwrap().min(1),
 	}).array().min(1),
 	make: CreateVehicleSchema.shape.make.trim().min(1),
@@ -62,7 +62,7 @@ export function VehiclesCreateFormContextProvider({ children }: PropsWithChildre
 		fetchFn: async (values: VehiclesCreateFormValues) => await fetchApiData<Vehicle>({
 			body: {
 				...values,
-				flags: values.flags.map(flag => ({ ...flag, vehicle_id: values._id })),
+				flags: values.flags.map(flag => ({ ...flag, is_harmonized: true, vehicle_id: values._id })),
 			},
 			method: 'POST',
 			url: API_REGISTRY.operation.VEHICLES_CREATE,

@@ -30,6 +30,7 @@ export function VehiclesDetailIdentification() {
 		const latestValues = form.getValues('flags');
 		const newValues = [...(latestValues ?? []), {
 			agency_ids: [],
+			is_harmonized: false,
 			vehicle_id: '',
 		}];
 		form.setValue('flags', newValues, { shouldDirty: true });
