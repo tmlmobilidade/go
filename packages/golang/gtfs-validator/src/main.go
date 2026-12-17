@@ -178,8 +178,9 @@ func validateOptions(options Options) error {
 // The caller owns the returned connection.
 func importFeed(source importgtfs.ImportGtfsConfigSource, destination string) (*sqlite.SQLiteDatabase, error) {
 	config := importgtfs.ImportGtfsConfig{
-		Source:        source,
-		Sqlite_config: sqlite.SQLiteDatabaseConfig{InstancePath: destination},
+		RecordArchiveFiles: true,
+		Source:             source,
+		Sqlite_config:      sqlite.SQLiteDatabaseConfig{InstancePath: destination},
 	}
 	databasePath, err := importgtfs.ImportGtfsToDatabase(config)
 	if err != nil {

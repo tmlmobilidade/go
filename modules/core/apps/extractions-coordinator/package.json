@@ -24,13 +24,13 @@
 		"@tmlmobilidade/go-types-shared": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-telemetry": "*",
-		"fastify": "5.12.8"
+		"fastify": "5.12.9"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
-		"@types/node": "26.6.11",
+		"@types/node": "26.6.12",
 		"resolve-tspaths": "0.8.23",
-		"tsx": "4.23.15",
+		"tsx": "4.23.16",
 		"typescript": "6.0.3"
 	}
 }

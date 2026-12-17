@@ -43,13 +43,13 @@
 		"react": "19.x"
 	},
 	"dependencies": {
-		"@amplitude/analytics-browser": "2.52.0",
-		"@amplitude/plugin-session-replay-browser": "1.39.2",
+		"@amplitude/analytics-browser": "2.55.0",
+		"@amplitude/plugin-session-replay-browser": "1.39.5",
 		"@tmlmobilidade/go-types-core": "*"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
-		"@types/node": "26.6.11",
+		"@types/node": "26.6.12",
 		"@types/react": "19.3.3",
 		"resolve-tspaths": "0.8.23",
 		"tsc-watch": "7.2.1",

@@ -155,6 +155,10 @@
 		"description": "The monday field must be one of 0, 1 and match the configured options. If the validation settings forbid this field, it must be empty.",
 		"message": "The monday value “{value}” is not allowed."
 	},
+	"calendar_or_calendar_dates_present": {
+		"description": "The feed must include calendar.txt or calendar_dates.txt.",
+		"message": "Both calendar.txt and calendar_dates.txt are missing."
+	},
 	"calendar_saturday_exists": {
 		"description": "The required saturday is missing.",
 		"message": "The required saturday field is missing or blank."
@@ -728,12 +732,12 @@
 		"message": "The presence of stops.txt does not match the validation settings."
 	},
 	"stops_id_matches_database": {
-		"description": "The id field must match the value in the stop database.",
-		"message": "The id field does not match the value in the stop database."
+		"description": "Each stop_id must exist in the agency's stop database.",
+		"message": "Unknown stop_id “{value}”."
 	},
 	"stops_lat_matches_database": {
-		"description": "The lat field must match the value in the stop database.",
-		"message": "The lat field does not match the value in the stop database."
+		"description": "The latitude field must match the value in the stop database.",
+		"message": "The latitude field does not match the value in the stop database."
 	},
 	"stops_location_type_exists": {
 		"description": "The validation settings determine whether the location_type field is required or must be empty.",
@@ -744,8 +748,8 @@
 		"message": "The location_type value “{value}” is not allowed."
 	},
 	"stops_lon_matches_database": {
-		"description": "The lon field must match the value in the stop database.",
-		"message": "The lon field does not match the value in the stop database."
+		"description": "The longitude field must match the value in the stop database.",
+		"message": "The longitude field does not match the value in the stop database."
 	},
 	"stops_name_matches_database": {
 		"description": "The name field must match the value in the stop database.",
@@ -891,13 +895,13 @@
 		"description": "The shape_id references a missing shape_id value.",
 		"message": "Unknown shape_id “{value}”."
 	},
+	"trips_shape_id_matches_route_id_and_direction_id": {
+		"description": "The shape_id must equal route_id followed by an underscore and direction_id.",
+		"message": "Shape ID “{shape_id}” must equal “{expected_shape_id}”."
+	},
 	"trips_shape_id_max_two_per_route": {
 		"description": "A route must have at most two distinct {field} values.",
 		"message": "Route “{route_id}” has {count} distinct {field} values."
-	},
-	"trips_shape_id_uses_direction_id": {
-		"description": "The shape_id suffix must match direction_id.",
-		"message": "Shape ID “{shape_id}” must end in “{suffix}” for direction_id {direction_id}."
 	},
 	"trips_shape_no_reuse_per_route_direction": {
 		"description": "A shape must not be reused across route and direction pairs.",

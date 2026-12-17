@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { useUsersDetailUserId } from '../../detail/use-users-detail-user-id';
 import { useUsersOrganizationsData } from '../../shared/use-users-organizations-data';
 import { useUsersListData } from '../use-users-list-data';
+import { UsersListFilterBar } from '../UsersListFilterBar';
 
 /* * */
 
@@ -71,7 +72,7 @@ export function UsersList() {
 	// C. Render components
 
 	return (
-		<Pane header={[<UsersListHeader key="header" />]}>
+		<Pane header={[<UsersListHeader key="header" />, <UsersListFilterBar key="filters" />]}>
 			{usersData.error && <ErrorDisplay message={usersData.error} />}
 			<DataTable
 				columns={columns}

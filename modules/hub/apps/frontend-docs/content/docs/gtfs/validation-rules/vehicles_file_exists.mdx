@@ -11,6 +11,8 @@ description: "Verifica a presença do ficheiro `vehicles.txt` no feed, segundo a
 | Ficheiro(s) | `vehicles.txt` |
 | Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
 
+Consulte a [definição dos campos de `vehicles.txt`](/gtfs/schedule/vehicles).
+
 ## Como funciona
 
 A regra verifica se o ficheiro deu origem a uma tabela durante a importação do feed. Com severidade `forbidden`, o ficheiro tem de estar ausente; com qualquer outra severidade (`error`, `warning` ou `info`), tem de estar presente. Se a regra estiver em `ignore`, a ausência não gera problema, mas o resultado continua a bloquear regras dependentes. A regra não avalia o conteúdo do ficheiro.
