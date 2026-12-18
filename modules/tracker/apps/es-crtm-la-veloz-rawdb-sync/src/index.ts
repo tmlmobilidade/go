@@ -8,7 +8,7 @@ import { type HandleSyncRawVehicleEventIntoSimplifiedVehicleEventParams, handleS
 import { type SimplifiedVehicleEvent } from '@tmlmobilidade/go-types-vehicle-events';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { BatchWriter, performInTimeChunks, runOnInterval } from '@tmlmobilidade/go-utils-exec';
-import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, Timer, pushUptime } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */
 
@@ -37,6 +37,8 @@ async function main() {
 	try {
 		//
 		Logger.init();
+
+		void pushUptime('tracker', 'es-crtm-la-veloz-rawdb-sync', { status: 'up' });
 
 		const globalTimer = new Timer();
 
@@ -89,12 +91,15 @@ async function main() {
 
 		Logger.terminate(`Run took ${globalTimer.get()}.`);
 
+
 		//
 	} catch (err) {
+		void pushUptime('tracker', 'es-crtm-la-veloz-rawdb-sync', { msg: 'sync failed', status: 'down' });
 		Logger.critical({ error: err, message: 'An error occurred. Halting execution.' });
 	}
 }
 
 /* * */
+
 
 await runOnInterval(main, { intervalMs: '30m' });

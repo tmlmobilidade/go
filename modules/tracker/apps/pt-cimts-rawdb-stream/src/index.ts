@@ -7,6 +7,7 @@ import { setRidesAsWaiting } from '@tmlmobilidade/go-tracker-pckg-callback';
 import { handleStreamRawVehicleEventIntoSimplifiedVehicleEvent } from '@tmlmobilidade/go-tracker-pckg-parsers';
 import { type RawVehicleEventPtCimtsV1, type SimplifiedVehicleEvent } from '@tmlmobilidade/go-types-vehicle-events';
 import { BatchWriter } from '@tmlmobilidade/go-utils-exec';
+import { Logger, pushUptime } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */
 
@@ -21,6 +22,9 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 });
 
 /* * */
+
+//
+void pushUptime('tracker', 'pt-cimts-rawdb-stream', { status: 'up' });
 
 //
 // Connect to the four agency collections in RawDB.
@@ -43,11 +47,18 @@ await Promise.all(collections.map(async (collection) => {
 	for await (const change of stream) {
 		if (change.operationType !== 'insert') continue;
 
-		await handleStreamRawVehicleEventIntoSimplifiedVehicleEvent({
-			batchWriter: writer,
-			databaseOperation: change,
-			flushCallback: setRidesAsWaiting,
-		});
+		try {
+			await handleStreamRawVehicleEventIntoSimplifiedVehicleEvent({
+				batchWriter: writer,
+				databaseOperation: change,
+				flushCallback: setRidesAsWaiting,
+				uptimeApp: 'pt-cimts-rawdb-stream',
+			});
+		}
+		catch (err) {
+			void pushUptime('tracker', 'pt-cimts-rawdb-stream', { msg: 'stream failed', status: 'down' });
+			Logger.error({ error: err, message: '[pt-cimts-rawdb-stream] change handler failed' });
+		}
 	}
 
 	//
