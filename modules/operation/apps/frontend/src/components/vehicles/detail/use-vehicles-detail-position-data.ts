@@ -34,7 +34,7 @@ export function useVehiclesDetailPositionData(): UseVehiclesDetailPositionDataRe
 
 	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<SimplifiedVehicleEvent>>(API_REGISTRY.operation.VEHICLES_DETAIL_LAST_EVENT(vehicleId), {
 		fetcher: async (url: string) => await fetchApiData<SimplifiedVehicleEvent>({ url }),
-		refreshInterval: 1_000,
+		refreshInterval: response => response?.data ? 5_000 : 30_000,
 	});
 
 	//

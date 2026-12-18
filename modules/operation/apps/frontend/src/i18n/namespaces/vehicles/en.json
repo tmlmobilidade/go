@@ -1,0 +1,196 @@
+{
+	"create": {
+		"VehiclesCreateCapacity": {
+			"fields": {
+				"bicycles_capacity": {
+					"label": "Bicycle spaces",
+					"placeholder": "e.g. 2"
+				},
+				"total_capacity": {
+					"label": "Total capacity",
+					"placeholder": "e.g. 80"
+				},
+				"wheelchair_accessible": {
+					"label": "Wheelchair access",
+					"options": {
+						"0": "Unknown",
+						"1": "Accessible",
+						"2": "Not accessible"
+					},
+					"placeholder": "Select accessibility"
+				}
+			},
+			"title": "Capacity and accessibility"
+		},
+		"VehiclesCreateHeader": {
+			"title": "New Vehicle"
+		},
+		"VehiclesCreateInfos": {
+			"fields": {
+				"_id": {
+					"label": "Vehicle ID",
+					"placeholder": "e.g. AB-01-BA"
+				},
+				"agency_ids": {
+					"label": "Operators",
+					"placeholder": "Select one or more operators"
+				},
+				"registration_date": {
+					"label": "Registration date",
+					"placeholder": "YYYY-MM-DD"
+				}
+			},
+			"title": "Identification"
+		},
+		"VehiclesCreateSpecifications": {
+			"fields": {
+				"emission": {
+					"label": "Emission class",
+					"placeholder": "Select class"
+				},
+				"make": {
+					"label": "Make",
+					"placeholder": "e.g. Mercedes-Benz"
+				},
+				"model": {
+					"label": "Model",
+					"placeholder": "e.g. Citaro"
+				},
+				"propulsion": {
+					"label": "Propulsion",
+					"placeholder": "Select propulsion"
+				},
+				"vehicle_type": {
+					"label": "Vehicle type",
+					"placeholder": "Select type"
+				}
+			},
+			"title": "Specifications"
+		}
+	},
+	"detail": {
+		"VehiclesDetailCapacity": {
+			"fields": {
+				"bicycles_capacity": {
+					"label": "Bicycle spaces",
+					"placeholder": "e.g. 2"
+				},
+				"car_capacity": {
+					"label": "Car spaces",
+					"placeholder": "Not specified"
+				},
+				"total_capacity": {
+					"label": "Total capacity",
+					"placeholder": "e.g. 80"
+				},
+				"wheelchair_accessible": {
+					"label": "Wheelchair access",
+					"options": {
+						"0": "Unknown",
+						"1": "Accessible",
+						"2": "Not accessible"
+					},
+					"placeholder": "Select accessibility"
+				}
+			},
+			"title": "Capacity and accessibility"
+		},
+		"VehiclesDetailFlags": {
+			"fields": {
+				"agency_ids": {
+					"label": "Operators",
+					"placeholder": "Select one or more operators"
+				},
+				"is_harmonized": {
+					"label": "Vehicle ID aligned with the unique identifiers"
+				},
+				"vehicle_id": {
+					"label": "Vehicle code",
+					"placeholder": "Enter the vehicle code"
+				}
+			}
+		},
+		"VehiclesDetailHeader": {
+			"delete_button": {
+				"confirm": {
+					"message": "Are you sure you want to delete this vehicle? This action cannot be undone.",
+					"title": "Delete Vehicle"
+				}
+			}
+		},
+		"VehiclesDetailIdentification": {
+			"add_flag_button": {
+				"label": "Add another operator code"
+			},
+			"fields": {
+				"_id": {
+					"label": "Vehicle ID"
+				},
+				"registration_date": {
+					"label": "Registration date"
+				}
+			},
+			"title": "Identification"
+		},
+		"VehiclesDetailMap": {
+			"no_position": "No position available for this vehicle.",
+			"title": "Last reported position"
+		},
+		"VehiclesDetailSpecifications": {
+			"fields": {
+				"emission": {
+					"label": "Emission class",
+					"placeholder": "Select class"
+				},
+				"make": {
+					"label": "Vehicle make",
+					"placeholder": "e.g. Mercedes-Benz"
+				},
+				"model": {
+					"label": "Vehicle model",
+					"placeholder": "e.g. Citaro"
+				},
+				"propulsion": {
+					"label": "Propulsion",
+					"placeholder": "Select propulsion"
+				},
+				"vehicle_type": {
+					"label": "Vehicle type",
+					"placeholder": "Select type"
+				}
+			},
+			"title": "Specifications"
+		}
+	},
+	"list": {
+		"VehiclesListExport": {
+			"toast": {
+				"error": {
+					"title": "Error"
+				},
+				"success": {
+					"message": "The export has started",
+					"title": "Success"
+				}
+			}
+		},
+		"VehiclesListExportBody": {
+			"agencies": "Agencies",
+			"clear_selection": "Clear selection",
+			"no_agencies_found": "No agencies found",
+			"select_agencies": "Select agencies",
+			"select_all": "Select all"
+		},
+		"VehiclesListExportHeader": {
+			"close": "Close",
+			"counting": "Counting vehicles…",
+			"submit": "Export {count, plural, one {# vehicle} other {# vehicles}}",
+			"title": "Export vehicles"
+		},
+		"VehiclesListHeaderMenu": {
+			"create": "New vehicle",
+			"export": "Export vehicles",
+			"import": "Import vehicle"
+		}
+	}
+}

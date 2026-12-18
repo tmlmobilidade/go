@@ -1,0 +1,196 @@
+{
+	"create": {
+		"VehiclesCreateCapacity": {
+			"fields": {
+				"bicycles_capacity": {
+					"label": "Lugares para bicicletas",
+					"placeholder": "Ex. 2"
+				},
+				"total_capacity": {
+					"label": "Lotação total",
+					"placeholder": "Ex. 80"
+				},
+				"wheelchair_accessible": {
+					"label": "Acesso em cadeira de rodas",
+					"options": {
+						"0": "Sem informação",
+						"1": "Acessível",
+						"2": "Não acessível"
+					},
+					"placeholder": "Selecione o acesso"
+				}
+			},
+			"title": "Capacidade e acessibilidade"
+		},
+		"VehiclesCreateHeader": {
+			"title": "Novo Veículo"
+		},
+		"VehiclesCreateInfos": {
+			"fields": {
+				"_id": {
+					"label": "ID do veículo",
+					"placeholder": "Ex. AB-01-BA"
+				},
+				"agency_ids": {
+					"label": "Operadores",
+					"placeholder": "Selecione um ou mais operadores"
+				},
+				"registration_date": {
+					"label": "Data de registo",
+					"placeholder": "AAAA-MM-DD"
+				}
+			},
+			"title": "Identificação"
+		},
+		"VehiclesCreateSpecifications": {
+			"fields": {
+				"emission": {
+					"label": "Classe de emissão",
+					"placeholder": "Selecione a classe"
+				},
+				"make": {
+					"label": "Marca",
+					"placeholder": "Ex. Mercedes-Benz"
+				},
+				"model": {
+					"label": "Modelo",
+					"placeholder": "Ex. Citaro"
+				},
+				"propulsion": {
+					"label": "Propulsão",
+					"placeholder": "Selecione a propulsão"
+				},
+				"vehicle_type": {
+					"label": "Tipo de veículo",
+					"placeholder": "Selecione o tipo"
+				}
+			},
+			"title": "Especificações"
+		}
+	},
+	"detail": {
+		"VehiclesDetailCapacity": {
+			"fields": {
+				"bicycles_capacity": {
+					"label": "Lugares para bicicletas",
+					"placeholder": "Ex. 2"
+				},
+				"car_capacity": {
+					"label": "Lugares para automóveis",
+					"placeholder": "Sem informação"
+				},
+				"total_capacity": {
+					"label": "Lotação total",
+					"placeholder": "Ex. 80"
+				},
+				"wheelchair_accessible": {
+					"label": "Acesso em cadeira de rodas",
+					"options": {
+						"0": "Sem informação",
+						"1": "Acessível",
+						"2": "Não acessível"
+					},
+					"placeholder": "Selecione o acesso"
+				}
+			},
+			"title": "Capacidade e acessibilidade"
+		},
+		"VehiclesDetailFlags": {
+			"fields": {
+				"agency_ids": {
+					"label": "Operadores",
+					"placeholder": "Selecione um ou mais operadores"
+				},
+				"is_harmonized": {
+					"label": "ID do veículo alinhado com os identificadores únicos"
+				},
+				"vehicle_id": {
+					"label": "Código do veículo",
+					"placeholder": "Introduza o código do veículo"
+				}
+			}
+		},
+		"VehiclesDetailHeader": {
+			"delete_button": {
+				"confirm": {
+					"message": "Tem a certeza que deseja apagar este veículo? Esta ação não pode ser revertida.",
+					"title": "Apagar Veículo"
+				}
+			}
+		},
+		"VehiclesDetailIdentification": {
+			"add_flag_button": {
+				"label": "Adicionar outro código de operador"
+			},
+			"fields": {
+				"_id": {
+					"label": "ID do veículo"
+				},
+				"registration_date": {
+					"label": "Data de registo"
+				}
+			},
+			"title": "Identificação"
+		},
+		"VehiclesDetailMap": {
+			"no_position": "Não há posição disponível para este veículo.",
+			"title": "Última posição registada"
+		},
+		"VehiclesDetailSpecifications": {
+			"fields": {
+				"emission": {
+					"label": "Classe de emissão",
+					"placeholder": "Selecione a classe"
+				},
+				"make": {
+					"label": "Marca do veículo",
+					"placeholder": "Ex. Mercedes-Benz"
+				},
+				"model": {
+					"label": "Modelo do veículo",
+					"placeholder": "Ex. Citaro"
+				},
+				"propulsion": {
+					"label": "Propulsão",
+					"placeholder": "Selecione a propulsão"
+				},
+				"vehicle_type": {
+					"label": "Tipo de veículo",
+					"placeholder": "Selecione o tipo"
+				}
+			},
+			"title": "Especificações"
+		}
+	},
+	"list": {
+		"VehiclesListExport": {
+			"toast": {
+				"error": {
+					"title": "Erro"
+				},
+				"success": {
+					"message": "A exportação foi iniciada",
+					"title": "Sucesso"
+				}
+			}
+		},
+		"VehiclesListExportBody": {
+			"agencies": "Operadores",
+			"clear_selection": "Limpar seleção",
+			"no_agencies_found": "Nenhum operador encontrado",
+			"select_agencies": "Selecionar operadores",
+			"select_all": "Selecionar todos"
+		},
+		"VehiclesListExportHeader": {
+			"close": "Fechar",
+			"counting": "A contar veículos…",
+			"submit": "Exportar {count, plural, =0 {# veículos} one {# veículo} other {# veículos}}",
+			"title": "Exportar veículos"
+		},
+		"VehiclesListHeaderMenu": {
+			"create": "Novo veículo",
+			"export": "Exportar veículos",
+			"import": "Importar veículo"
+		}
+	}
+}

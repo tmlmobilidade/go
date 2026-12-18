@@ -1,0 +1,21 @@
+/* * */
+/* FORM */
+
+.form {
+	container-type: inline-size;
+}
+
+.row {
+	display: grid;
+	grid-auto-columns: minmax(0, 1fr);
+	grid-auto-flow: column;
+	gap: var(--size-spacing-md);
+	width: 100%;
+}
+
+@container (max-width: 680px) {
+	.row {
+		grid-auto-flow: row;
+		gap: var(--size-spacing-sm);
+	}
+}

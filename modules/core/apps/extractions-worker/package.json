@@ -27,6 +27,7 @@
 		"@tmlmobilidade/go-extractions-operation-alerts": "*",
 		"@tmlmobilidade/go-extractions-operation-posters": "*",
 		"@tmlmobilidade/go-extractions-operation-rides": "*",
+		"@tmlmobilidade/go-extractions-operation-vehicles": "*",
 		"@tmlmobilidade/go-interfaces-godb": "*",
 		"@tmlmobilidade/go-providers-storage": "*",
 		"@tmlmobilidade/go-types-core": "*",

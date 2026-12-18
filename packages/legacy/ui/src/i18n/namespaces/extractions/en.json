@@ -57,6 +57,9 @@
 		},
 		"operation-rides-v3": {
 			"title": "Trips (v3)"
+		},
+		"operation-vehicles-v1": {
+			"title": "Vehicles (v1)"
 		}
 	}
 }

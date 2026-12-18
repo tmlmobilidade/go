@@ -1,7 +1,7 @@
 'use client';
 
 import { getBaseGeoJsonFeatureCollection, transformVehicleDataIntoGeoJsonFeature } from '@tmlmobilidade/geo';
-import { Collapsible, MapOverlayVehicles, MapView } from '@tmlmobilidade/ui';
+import { Collapsible, Label, LoadingSection, MapOverlayVehicles, MapView, Section, UnixMillisecondsDisplay } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -18,10 +18,10 @@ export function VehiclesDetailMap() {
 	//
 	// A. Setup variables
 
-	const { t } = useTranslation();
+	const { t } = useTranslation('vehicles', { keyPrefix: 'detail.VehiclesDetailMap' });
 
 	const { data: vehicleData } = useVehiclesDetailData();
-	const { data: positionData } = useVehiclesDetailPositionData();
+	const { data: positionData, isLoading } = useVehiclesDetailPositionData();
 
 	const vehiclePositionGeoJson = useMemo(() => {
 		const collection = getBaseGeoJsonFeatureCollection<GeoJSON.Point, GeoJSON.GeoJsonProperties>();
@@ -35,16 +35,28 @@ export function VehiclesDetailMap() {
 	// B. Render components
 
 	return (
-		<Collapsible
-			description={t('default:vehicles.detail.VehiclesDetailMap.description')}
-			title={t('default:vehicles.detail.VehiclesDetailMap.title')}
-			defaultOpen
-		>
-			<div className={styles.mapWrapper}>
-				<MapView id="VehiclesDetailMap" toolbar={false}>
-					<MapOverlayVehicles vehiclesData={vehiclePositionGeoJson} />
-				</MapView>
-			</div>
+		<Collapsible title={t('title')} defaultOpen>
+			{isLoading && <LoadingSection />}
+			{!isLoading && !positionData && (
+				<Section>
+					<Label variant="muted">{t('no_position')}</Label>
+				</Section>
+			)}
+			{positionData && (
+				<Section gap="sm">
+					<UnixMillisecondsDisplay value={positionData.created_at} showDate />
+					<div className={styles.mapWrapper}>
+						<MapView
+							key={vehicleData?._id}
+							id="VehiclesDetailMap"
+							initialViewState={{ latitude: positionData.latitude, longitude: positionData.longitude, zoom: 15 }}
+							toolbar={false}
+						>
+							<MapOverlayVehicles vehiclesData={vehiclePositionGeoJson} />
+						</MapView>
+					</div>
+				</Section>
+			)}
 		</Collapsible>
 	);
 }
