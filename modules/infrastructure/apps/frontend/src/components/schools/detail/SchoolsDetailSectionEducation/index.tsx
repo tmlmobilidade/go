@@ -1,12 +1,9 @@
 'use client';
 
 import { useSchoolsDetailData } from '@/components/schools/detail/use-schools-detail-data';
+import { SchoolCycleValues } from '@tmlmobilidade/go-types-infrastructure';
 import { Collapsible, Grid, Section, Switch } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
-
-/* * */
-
-const educationFields = ['pre_school', 'basic_1', 'basic_2', 'basic_3', 'high_school', 'professional', 'special', 'artistic', 'university', 'other'] as const;
 
 /* * */
 
@@ -29,7 +26,7 @@ export function SchoolsDetailSectionEducation() {
 		>
 			<Section>
 				<Grid columns="abc" gap="md">
-					{educationFields.map(field => (
+					{SchoolCycleValues.map(field => (
 						<Switch
 							key={field}
 							checked={data?.[field] ?? false}
