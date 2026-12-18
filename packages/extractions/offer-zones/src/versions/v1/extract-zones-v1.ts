@@ -3,7 +3,6 @@
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { type ExtractionTaskContext, type ExtractionTaskResult, type OfferZonesV1Extraction } from '@tmlmobilidade/go-types-extractions';
 import { BatchWriter } from '@tmlmobilidade/go-utils-exec';
-import { normalizeString } from '@tmlmobilidade/strings';
 import { stringify as csvStringify } from 'csv-stringify/sync';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,9 +20,9 @@ export async function extractOfferZonesV1(context: ExtractionTaskContext, extrac
 	//
 
 	//
-	// Prepare filters, current permissions and list search
+	// Prepare filters and current permissions
 
-	const { normalizedSearch, pipeline } = await buildZonesExtractionQuery(extraction);
+	const pipeline = await buildZonesExtractionQuery(extraction);
 	const foundZones = await goDb.offer.zones.aggregate(pipeline);
 
 	//
@@ -55,17 +54,9 @@ export async function extractOfferZonesV1(context: ExtractionTaskContext, extrac
 	});
 
 	//
-	// Apply the same accessor search as useSearch before formatting CSV cells
+	// Parse the aggregation result into CSV
 
 	for (const foundZone of foundZones) {
-		if (normalizedSearch) {
-			const searchValues = [foundZone._id, foundZone.name, foundZone.code, foundZone.agency_ids];
-			// useSearch normalizes each accessor's toString(), including comma-separated arrays.
-			const matchesSearch = searchValues.some(value => value && normalizeString(value.toString()).includes(normalizedSearch));
-
-			if (!matchesSearch) continue;
-		}
-
 		const outputRow = parseZonesExtraction(foundZone);
 		const validatedOutputRow = OfferZonesV1OutputRowSchema.parse(outputRow);
 

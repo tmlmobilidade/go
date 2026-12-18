@@ -3,14 +3,13 @@
 import { authProvider } from '@tmlmobilidade/go-providers-auth';
 import { type OfferZonesV1Extraction, OfferZonesV1ExtractionPropertiesSchema } from '@tmlmobilidade/go-types-extractions';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { normalizeString } from '@tmlmobilidade/strings';
 
 import { buildZonesExtractionPipeline } from './query.js';
 
 /**
  * Builds the zones query using the creator's current permissions.
  * @param extraction The extraction to build the query for.
- * @returns The permitted pipeline and normalized list search.
+ * @returns The permitted aggregation pipeline.
  */
 export async function buildZonesExtractionQuery(extraction: OfferZonesV1Extraction) {
 	//
@@ -43,8 +42,5 @@ export async function buildZonesExtractionQuery(extraction: OfferZonesV1Extracti
 		validatedProperties.agency_ids = validatedProperties.agency_ids.filter(id => agencyAccess.values.includes(id));
 	}
 
-	const pipeline = buildZonesExtractionPipeline(validatedProperties);
-	const normalizedSearch = normalizeString(validatedProperties.search ?? '');
-
-	return { normalizedSearch, pipeline };
+	return buildZonesExtractionPipeline(validatedProperties);
 }

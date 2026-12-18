@@ -2,7 +2,7 @@
 
 import { OfferZonesV1ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { Grid, MultiSelect, Section, Select, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { MultiSelect, Section, Select, StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useZonesAgenciesData } from '../../shared/use-zones-agencies-data';
@@ -44,37 +44,22 @@ export function ZonesExtractProperties() {
 					/>
 				)}
 			/>
-			<Grid columns="ab" gap="md">
-				<StandardFormController
-					control={form.control}
-					name="properties.agency_ids"
-					render={({ field, fieldState }) => (
-						<MultiSelect
-							data={agenciesOptions}
-							disabled={!capabilities?.editEnabled || agenciesLoading}
-							error={fieldState.error?.message}
-							label={t('default:zones.extract.ZonesExtractProperties.fields.agency_ids.label')}
-							onChange={field.onChange}
-							placeholder={t('default:zones.extract.ZonesExtractProperties.placeholder')}
-							value={field.value ?? []}
-							w="100%"
-						/>
-					)}
-				/>
-				<StandardFormController
-					control={form.control}
-					name="properties.search"
-					render={({ field, fieldState }) => (
-						<TextInput
-							disabled={!capabilities?.editEnabled}
-							error={fieldState.error?.message}
-							label={t('default:zones.extract.ZonesExtractProperties.fields.search.label')}
-							onChange={field.onChange}
-							value={field.value ?? ''}
-						/>
-					)}
-				/>
-			</Grid>
+			<StandardFormController
+				control={form.control}
+				name="properties.agency_ids"
+				render={({ field, fieldState }) => (
+					<MultiSelect
+						data={agenciesOptions}
+						disabled={!capabilities?.editEnabled || agenciesLoading}
+						error={fieldState.error?.message}
+						label={t('default:zones.extract.ZonesExtractProperties.fields.agency_ids.label')}
+						onChange={field.onChange}
+						placeholder={t('default:zones.extract.ZonesExtractProperties.placeholder')}
+						value={field.value ?? []}
+						w="100%"
+					/>
+				)}
+			/>
 		</Section>
 	);
 }

@@ -332,9 +332,6 @@
 					"agency_ids": {
 						"label": "Operadores"
 					},
-					"search": {
-						"label": "Pesquisa"
-					},
 					"version": {
 						"label": "Versão"
 					}

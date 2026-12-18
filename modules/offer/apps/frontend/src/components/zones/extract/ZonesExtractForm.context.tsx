@@ -8,7 +8,6 @@ import { createContext, type PropsWithChildren, useContext, useMemo } from 'reac
 import { useTranslation } from 'react-i18next';
 
 import { useZonesListFilterAgencies } from '../list/filters/ZonesListFilterAgencies/use-zones-list-filter-agencies';
-import { useZonesListFilterSearch } from '../list/filters/ZonesListFilterSearch/use-zones-list-filter-search';
 import { closeZonesExtractModal } from './ZonesExtract.modal';
 
 /* * */
@@ -34,7 +33,6 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 	const { mutate } = useExtractionsListData();
 
 	const filterAgency = useZonesListFilterAgencies();
-	const filterSearch = useZonesListFilterSearch();
 
 	//
 	// B. Setup form with the active list filters
@@ -49,7 +47,6 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 					scope: PermissionCatalog.all.zones.scope,
 					values: filterAgency.value,
 				}),
-				search: filterSearch.value ?? undefined,
 			},
 			send_email_notification: false,
 			version: OfferZonesV1ExtractionVersionValue,
