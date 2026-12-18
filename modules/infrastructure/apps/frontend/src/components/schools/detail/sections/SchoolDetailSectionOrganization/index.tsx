@@ -14,15 +14,15 @@ export function SchoolDetailSectionOrganization() {
 
 	const { t } = useTranslation();
 
-	const { capabilities, form } = useSchoolsDetailFormContext();
+	const { form } = useSchoolsDetailFormContext();
 
 	//
 	// B. Render components
 
 	return (
 		<Collapsible
-			description={t('schools:create.SchoolCreateSectionOrganization.description')}
-			title={t('schools:create.SchoolCreateSectionOrganization.title')}
+			description={t('schools:detail.SchoolDetailSectionOrganization.description')}
+			title={t('schools:detail.SchoolDetailSectionOrganization.title')}
 		>
 			<Section padding="lg">
 				<Grid columns="ab" gap="md">
@@ -31,14 +31,12 @@ export function SchoolDetailSectionOrganization() {
 						name="email"
 						render={({ field, fieldState }) => (
 							<TextInput
-								disabled={!capabilities?.editEnabled}
 								error={fieldState.error?.message}
-								label={t('schools:create.SchoolCreateSectionOrganization.fields.email.label')}
-								onBlur={field.onBlur}
-								onChange={e => field.onChange(e.currentTarget.value)}
-								placeholder={t('schools:create.SchoolCreateSectionOrganization.fields.email.placeholder')}
+								label={t('schools:detail.SchoolDetailSectionOrganization.fields.email.label')}
+								placeholder={t('schools:detail.SchoolDetailSectionOrganization.fields.email.placeholder')}
 								value={field.value ?? ''}
 								w="100%"
+								disabled
 							/>
 						)}
 					/>
@@ -48,14 +46,12 @@ export function SchoolDetailSectionOrganization() {
 						name="url"
 						render={({ field, fieldState }) => (
 							<TextInput
-								disabled={!capabilities?.editEnabled}
 								error={fieldState.error?.message}
-								label={t('schools:create.SchoolCreateSectionOrganization.fields.url.label')}
-								onBlur={field.onBlur}
-								onChange={e => field.onChange(e.currentTarget.value)}
-								placeholder={t('schools:create.SchoolCreateSectionOrganization.fields.url.placeholder')}
+								label={t('schools:detail.SchoolDetailSectionOrganization.fields.url.label')}
+								placeholder={t('schools:detail.SchoolDetailSectionOrganization.fields.url.placeholder')}
 								value={field.value ?? ''}
 								w="100%"
+								disabled
 							/>
 						)}
 					/>

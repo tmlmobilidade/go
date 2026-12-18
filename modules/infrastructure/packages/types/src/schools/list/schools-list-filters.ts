@@ -20,7 +20,7 @@ export const SchoolsListFiltersSchema = z.object({
 });
 
 /**
- * The filters schema for getting alerts.
- * It is intended for use in the alerts module.
+ * The filters schema for getting schools.
+ * It is intended for use in the schools list.
  */
 export type SchoolsListFilters = z.infer<typeof SchoolsListFiltersSchema>;

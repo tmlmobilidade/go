@@ -180,10 +180,8 @@ export const API_REGISTRY = Object.freeze({
 		BASE: `${getModuleConfig('infrastructure', 'api_url')}`,
 
 		// SCHOOLS
-		SCHOOLS_DETAIL: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/schools/${encodeURIComponent(id)}`,
-		SCHOOLS_DETAIL_LOCK: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/schools/${encodeURIComponent(id)}/lock`,
+		SCHOOLS_DETAIL: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/schools/get/${encodeURIComponent(id)}`,
 		SCHOOLS_LIST: `${getModuleConfig('infrastructure', 'api_url')}/schools/list`,
-		SCHOOLS_LIST_AGENCIES: `${getModuleConfig('infrastructure', 'api_url')}/schools/list-agencies`,
 
 		// STOPS
 		STOPS_CREATE: `${getModuleConfig('infrastructure', 'api_url')}/stops/create`,

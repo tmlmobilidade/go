@@ -1,12 +1,11 @@
 {
-	"create": {
-		"SchoolCreate": {
-			"no_permission": "No tiene permiso para crear escuelas."
+	"detail": {
+		"SchoolDetailFootnote": {
+			"at": "el",
+			"created_by": "Escuela creada por",
+			"not_available": "N/D"
 		},
-		"SchoolCreateHeader": {
-			"title": "Nueva escuela"
-		},
-		"SchoolCreateSectionAddress": {
+		"SchoolDetailSectionAddress": {
 			"description": "Dirección y ubicación de la escuela.",
 			"fields": {
 				"address": {
@@ -28,37 +27,22 @@
 			},
 			"title": "Ubicación"
 		},
-		"SchoolCreateSectionAdministrative": {
+		"SchoolDetailSectionAdministrative": {
 			"description": "Identificadores administrativos y ubicación territorial.",
 			"fields": {
-				"district_id": {
-					"label": "ID del distrito",
-					"placeholder": "Seleccione el distrito"
-				},
 				"district_name": {
-					"label": "Distrito",
-					"placeholder": "Seleccione el distrito"
-				},
-				"municipality_id": {
-					"label": "ID del municipio",
-					"placeholder": "Seleccione el municipio"
+					"label": "Distrito"
 				},
 				"municipality_name": {
-					"label": "Municipio",
-					"placeholder": "Seleccione el municipio"
-				},
-				"region_id": {
-					"label": "ID de la región",
-					"placeholder": "Introduzca el ID de la región"
+					"label": "Municipio"
 				},
 				"region_name": {
-					"label": "Región",
-					"placeholder": "Introduzca la región de la escuela"
+					"label": "Región"
 				}
 			},
 			"title": "Datos administrativos"
 		},
-		"SchoolCreateSectionEducation": {
+		"SchoolDetailSectionEducation": {
 			"description": "Niveles y modalidades educativas ofrecidos por la escuela.",
 			"fields": {
 				"artistic": "Enseñanza artística",
@@ -74,15 +58,13 @@
 			},
 			"title": "Enseñanza"
 		},
-		"SchoolCreateSectionGeneral": {
-			"agency": "Operador",
+		"SchoolDetailSectionGeneral": {
 			"code": {
 				"label": "Código",
 				"placeholder": "Introduzca el código de la escuela"
 			},
 			"coordinates": {
-				"label": "Coordenadas",
-				"placeholder": "Introduzca las coordenadas de la escuela"
+				"label": "Coordenadas"
 			},
 			"description": "Información general de la escuela.",
 			"grouping": {
@@ -107,25 +89,22 @@
 			},
 			"title": "Datos generales"
 		},
-		"SchoolCreateSectionOperations": {
+		"SchoolDetailSectionOperations": {
 			"description": "Estado de validación, actividad y paradas asociadas.",
 			"fields": {
 				"is_active": "Escuela activa",
 				"stops": {
-					"label": "Paradas asociadas",
-					"placeholder": "Seleccione las paradas asociadas"
+					"label": "Paradas asociadas"
 				},
 				"validation_date": {
-					"label": "Fecha de validación",
-					"placeholder": "Seleccione la fecha de validación"
+					"label": "Fecha de validación"
 				}
 			},
 			"title": "Estado y conexiones"
 		},
-		"SchoolCreateSectionOrganization": {
+		"SchoolDetailSectionOrganization": {
 			"description": "Operador y contacto de la escuela.",
 			"fields": {
-				"agency_id": "Operador",
 				"email": {
 					"label": "Correo electrónico",
 					"placeholder": "Introduzca el correo electrónico de la escuela"
@@ -136,37 +115,11 @@
 				}
 			},
 			"title": "Organización y contacto"
-		},
-		"summary": {
-			"title": {
-				"label": "Título"
-			}
-		},
-		"validation": {
-			"email": "Correo electrónico no válido",
-			"postal_code": "Código postal no válido",
-			"stops": "Seleccione al menos una parada"
-		}
-	},
-	"detail": {
-		"SchoolDetailFootnote": {
-			"at": "el",
-			"created_by": "Escuela creada por",
-			"not_available": "N/D"
-		},
-		"SchoolDetailHeader": {
-			"delete": {
-				"confirm_message": "¿Está seguro de que desea eliminar esta escuela? Esta acción es irreversible.",
-				"confirm_title": "Eliminar escuela"
-			}
 		}
 	},
 	"list": {
 		"SchoolsList": {
 			"columns": {
-				"agency_id": {
-					"label": "Operador"
-				},
 				"grouping": {
 					"label": "Agrupación"
 				},
@@ -182,7 +135,6 @@
 			}
 		},
 		"SchoolsListHeader": {
-			"create_button": "Nueva escuela",
 			"title": "Escuelas"
 		},
 		"filters": {

@@ -30,6 +30,6 @@ export const SchoolsListItemSchema = SchoolSchema.pick({
 /* * */
 
 /**
- * A read model for the alert list item.
+ * A read model for the schools list item.
  */
 export type SchoolsListItem = z.infer<typeof SchoolsListItemSchema>;

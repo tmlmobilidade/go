@@ -14,15 +14,15 @@ export function SchoolDetailSectionAddress() {
 
 	const { t } = useTranslation();
 
-	const { capabilities, form } = useSchoolsDetailFormContext();
+	const { form } = useSchoolsDetailFormContext();
 
 	//
 	// B. Render components
 
 	return (
 		<Collapsible
-			description={t('schools:create.SchoolCreateSectionAddress.description')}
-			title={t('schools:create.SchoolCreateSectionAddress.title')}
+			description={t('schools:detail.SchoolDetailSectionAddress.description')}
+			title={t('schools:detail.SchoolDetailSectionAddress.title')}
 		>
 			<Section gap="sm">
 				<Grid columns="ab" gap="md">
@@ -33,14 +33,12 @@ export function SchoolDetailSectionAddress() {
 							name={name}
 							render={({ field, fieldState }) => (
 								<TextInput
-									disabled={!capabilities?.editEnabled}
 									error={fieldState.error?.message}
-									label={t(`schools:create.SchoolCreateSectionAddress.fields.${name}.label`)}
-									onBlur={field.onBlur}
-									onChange={e => field.onChange(e.currentTarget.value)}
-									placeholder={t(`schools:create.SchoolCreateSectionAddress.fields.${name}.placeholder`)}
+									label={t(`schools:detail.SchoolDetailSectionAddress.fields.${name}.label`)}
+									placeholder={t(`schools:detail.SchoolDetailSectionAddress.fields.${name}.placeholder`)}
 									value={field.value ?? ''}
 									w="100%"
+									disabled
 								/>
 							)}
 						/>

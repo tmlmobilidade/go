@@ -29,15 +29,15 @@ export function SchoolDetailSectionEducation() {
 
 	const { t } = useTranslation();
 
-	const { capabilities, form } = useSchoolsDetailFormContext();
+	const { form } = useSchoolsDetailFormContext();
 
 	//
 	// B. Render components
 
 	return (
 		<Collapsible
-			description={t('schools:create.SchoolCreateSectionEducation.description')}
-			title={t('schools:create.SchoolCreateSectionEducation.title')}
+			description={t('schools:detail.SchoolDetailSectionEducation.description')}
+			title={t('schools:detail.SchoolDetailSectionEducation.title')}
 		>
 			<Section padding="lg">
 				<Grid columns="abc" gap="md">
@@ -49,10 +49,9 @@ export function SchoolDetailSectionEducation() {
 							render={({ field, fieldState }) => (
 								<Switch
 									checked={field.value ?? false}
-									disabled={!capabilities?.editEnabled}
 									error={fieldState.error?.message}
-									label={t(`schools:create.SchoolCreateSectionEducation.fields.${name}`)}
-									onChange={e => field.onChange(e.currentTarget.checked)}
+									label={t(`schools:detail.SchoolDetailSectionEducation.fields.${name}`)}
+									disabled
 								/>
 							)}
 						/>

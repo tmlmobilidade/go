@@ -1,6 +1,7 @@
 'use client';
 
 import { useSchoolsDetailFormContext } from '@/components/schools/detail/SchoolsDetailForm.context';
+import { useSchoolsDetailSchoolData } from '@/components/schools/detail/use-schools-detail-school-data';
 import { Collapsible, CoordinatesInput, Grid, Section, Select, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -18,15 +19,17 @@ export function SchoolDetailSectionGeneral() {
 
 	const { t } = useTranslation();
 
-	const { capabilities, form } = useSchoolsDetailFormContext();
+	const { form } = useSchoolsDetailFormContext();
+
+	const { data: schoolData } = useSchoolsDetailSchoolData();
 
 	//
 	// B. Render components
 
 	return (
 		<Collapsible
-			description={t('schools:create.SchoolCreateSectionGeneral.description')}
-			title={t('schools:create.SchoolCreateSectionGeneral.title')}
+			description={t('schools:detail.SchoolDetailSectionGeneral.description')}
+			title={t('schools:detail.SchoolDetailSectionGeneral.title')}
 		>
 			<Section padding="lg">
 				<Grid columns="ab" gap="md">
@@ -35,13 +38,11 @@ export function SchoolDetailSectionGeneral() {
 						name="code"
 						render={({ field }) => (
 							<TextInput
-								disabled={!capabilities?.editEnabled}
-								label={t('schools:create.SchoolCreateSectionGeneral.code.label')}
-								onBlur={field.onBlur}
-								onChange={e => field.onChange(e.currentTarget.value)}
-								placeholder={t('schools:create.SchoolCreateSectionGeneral.code.placeholder')}
+								label={t('schools:detail.SchoolDetailSectionGeneral.code.label')}
+								placeholder={t('schools:detail.SchoolDetailSectionGeneral.code.placeholder')}
 								value={String(field.value)}
 								w="100%"
+								disabled
 							/>
 						)}
 					/>
@@ -51,22 +52,19 @@ export function SchoolDetailSectionGeneral() {
 						name="name"
 						render={({ field }) => (
 							<TextInput
-								disabled={!capabilities?.editEnabled}
-								label={t('schools:create.SchoolCreateSectionGeneral.name.label')}
-								onBlur={field.onBlur}
-								onChange={e => field.onChange(e.currentTarget.value)}
-								placeholder={t('schools:create.SchoolCreateSectionGeneral.name.placeholder')}
+								label={t('schools:detail.SchoolDetailSectionGeneral.name.label')}
+								placeholder={t('schools:detail.SchoolDetailSectionGeneral.name.placeholder')}
 								value={String(field.value)}
 								w="100%"
+								disabled
 							/>
 						)}
 					/>
 
 					<CoordinatesInput
-						disabled={!capabilities?.editEnabled}
-						label={t('schools:create.SchoolCreateSectionGeneral.coordinates.label')}
-						onChange={coordinates => form.setValue('coordinates', coordinates, { shouldDirty: true })}
-						value={form.watch('coordinates')}
+						label={t('schools:detail.SchoolDetailSectionGeneral.coordinates.label')}
+						value={[schoolData?.coordinates?.[0], schoolData?.coordinates?.[1]]}
+						disabled
 					/>
 
 					<StandardFormController
@@ -74,13 +72,11 @@ export function SchoolDetailSectionGeneral() {
 						name="nature"
 						render={({ field }) => (
 							<TextInput
-								disabled={!capabilities?.editEnabled}
-								label={t('schools:create.SchoolCreateSectionGeneral.nature.label')}
-								onBlur={field.onBlur}
-								onChange={e => field.onChange(e.currentTarget.value)}
-								placeholder={t('schools:create.SchoolCreateSectionGeneral.nature.placeholder')}
+								label={t('schools:detail.SchoolDetailSectionGeneral.nature.label')}
+								placeholder={t('schools:detail.SchoolDetailSectionGeneral.nature.placeholder')}
 								value={String(field.value)}
 								w="100%"
+								disabled
 							/>
 						)}
 					/>
@@ -90,13 +86,11 @@ export function SchoolDetailSectionGeneral() {
 						name="grouping"
 						render={({ field }) => (
 							<TextInput
-								disabled={!capabilities?.editEnabled}
-								label={t('schools:create.SchoolCreateSectionGeneral.grouping.label')}
-								onBlur={field.onBlur}
-								onChange={e => field.onChange(e.currentTarget.value)}
-								placeholder={t('schools:create.SchoolCreateSectionGeneral.grouping.placeholder')}
+								label={t('schools:detail.SchoolDetailSectionGeneral.grouping.label')}
+								placeholder={t('schools:detail.SchoolDetailSectionGeneral.grouping.placeholder')}
 								value={String(field.value)}
 								w="100%"
+								disabled
 							/>
 						)}
 					/>
@@ -107,18 +101,16 @@ export function SchoolDetailSectionGeneral() {
 						render={({ field, fieldState }) => (
 							<Select
 								clearable={false}
-								disabled={!capabilities?.editEnabled}
 								error={fieldState.error?.message}
-								label={t('schools:create.SchoolCreateSectionGeneral.period_organization.label')}
-								onBlur={field.onBlur}
-								onChange={field.onChange}
-								placeholder={t('schools:create.SchoolCreateSectionGeneral.period_organization.placeholder')}
+								label={t('schools:detail.SchoolDetailSectionGeneral.period_organization.label')}
+								placeholder={t('schools:detail.SchoolDetailSectionGeneral.period_organization.placeholder')}
 								value={field.value}
 								w="100%"
 								data={periodOrganizationOptions.map(value => ({
-									label: t(`schools:create.SchoolCreateSectionGeneral.period_organization.options.${value}`),
+									label: t(`schools:detail.SchoolDetailSectionGeneral.period_organization.options.${value}`),
 									value,
 								}))}
+								disabled
 							/>
 						)}
 					/>
