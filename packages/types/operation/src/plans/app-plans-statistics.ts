@@ -24,7 +24,7 @@ export const PlanAppStatisticsSchema = z.object({
 	statistics: PlanStatisticsSchema.nullable().default(null),
 	status: ProcessingStatusSchema.default('waiting'),
 	timestamp: UnixMillisecondsSchema.nullable().default(null),
-});
+}).prefault({});
 
 export type PlanStatistics = z.infer<typeof PlanStatisticsSchema>;
 export type PlanAppStatistics = z.infer<typeof PlanAppStatisticsSchema>;

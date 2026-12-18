@@ -12,7 +12,7 @@ import { PlanAppRidesFeederSchema } from './app-rides-feeder.js';
 export const PlanAppsSchema = z.object({
 	hub_publish_gtfs: PlanAppHubPublishGtfsSchema,
 	organizer: PlanAppOrganizerSchema,
-	plans_statistics: PlanAppStatisticsSchema.optional(),
+	plans_statistics: PlanAppStatisticsSchema,
 	rides_feeder: PlanAppRidesFeederSchema,
 }).prefault({});
 
