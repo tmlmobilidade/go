@@ -187,6 +187,15 @@ const stopActions: PermissionConfig = {
 	title: 'Permissões de Paragens',
 };
 
+const schoolActions: PermissionConfig = {
+	actions: [
+		{ action: 'read', description: 'Permite ver escolas', label: 'Ver', resources: ['AGENCIES'] },
+	],
+	description: 'As ações que o utilizador pode realizar na gestão de escolas.',
+	scope: PermissionCatalog.all.schools.scope,
+	title: 'Permissões de Escolas',
+};
+
 const rideActions: PermissionConfig = {
 	actions: [
 		/* Análise */
@@ -358,6 +367,7 @@ export const permissionsConfig = [
 	gtfsValidationActions,
 	roleActions,
 	stopActions,
+	schoolActions,
 	rideActions,
 	performanceActions,
 	vehiclesActions,

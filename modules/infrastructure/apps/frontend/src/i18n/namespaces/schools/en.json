@@ -1,0 +1,163 @@
+{
+	"detail": {
+		"SchoolsDetailFootnote": {
+			"at": "at",
+			"created_by": "School created by",
+			"not_available": "N/A"
+		},
+		"SchoolsDetailSectionEducation": {
+			"description": "Education levels and types offered by the school.",
+			"fields": {
+				"artistic": {
+					"label": "Artistic education"
+				},
+				"basic_1": {
+					"label": "1st cycle"
+				},
+				"basic_2": {
+					"label": "2nd cycle"
+				},
+				"basic_3": {
+					"label": "3rd cycle"
+				},
+				"high_school": {
+					"label": "Secondary education"
+				},
+				"other": {
+					"label": "Other education"
+				},
+				"pre_school": {
+					"label": "Pre-school education"
+				},
+				"professional": {
+					"label": "Vocational education"
+				},
+				"special": {
+					"label": "Special education"
+				},
+				"university": {
+					"label": "Higher education"
+				}
+			},
+			"title": "Education"
+		},
+		"SchoolsDetailSectionGeneral": {
+			"description": "General school information.",
+			"fields": {
+				"code": {
+					"label": "Code"
+				},
+				"email": {
+					"label": "Email"
+				},
+				"grouping": {
+					"label": "School group"
+				},
+				"name": {
+					"label": "Name"
+				},
+				"nature": {
+					"label": "Nature"
+				},
+				"period_organization": {
+					"label": "Term organization",
+					"options": {
+						"semester": "Semester",
+						"trimester": "Trimester"
+					}
+				},
+				"url": {
+					"label": "Website"
+				}
+			},
+			"title": "General data"
+		},
+		"SchoolsDetailSectionLocation": {
+			"description": "School address and location.",
+			"fields": {
+				"address": {
+					"label": "Address"
+				},
+				"coordinates": {
+					"label": "Coordinates"
+				},
+				"district_name": {
+					"label": "District"
+				},
+				"locality": {
+					"label": "Locality"
+				},
+				"municipality_name": {
+					"label": "Municipality"
+				},
+				"parish_name": {
+					"label": "Parish"
+				},
+				"postal_code": {
+					"label": "Postal code"
+				},
+				"region_name": {
+					"label": "Region"
+				}
+			},
+			"title": "Location"
+		},
+		"SchoolsDetailSectionOperations": {
+			"description": "Validation status, activity and associated stops.",
+			"fields": {
+				"is_active": {
+					"label": "Active school"
+				},
+				"stops": {
+					"label": "Associated stops"
+				},
+				"validation_date": {
+					"label": "Validation date"
+				}
+			},
+			"title": "Status and links"
+		}
+	},
+	"list": {
+		"SchoolsList": {
+			"columns": {
+				"grouping": {
+					"label": "School group"
+				},
+				"id": {
+					"label": "ID"
+				},
+				"municipality_name": {
+					"label": "Municipality"
+				},
+				"name": {
+					"label": "Name"
+				}
+			}
+		},
+		"SchoolsListFilterCycle": {
+			"label": "Cycle",
+			"options": {
+				"artistic": "Artistic education",
+				"basic_1": "1st cycle",
+				"basic_2": "2nd cycle",
+				"basic_3": "3rd cycle",
+				"high_school": "Secondary education",
+				"other": "Other education",
+				"pre_school": "Pre-school education",
+				"professional": "Vocational education",
+				"special": "Special education",
+				"university": "Higher education"
+			}
+		},
+		"SchoolsListFilterGrouping": {
+			"label": "School group"
+		},
+		"SchoolsListFilterMunicipality": {
+			"label": "Municipality"
+		},
+		"SchoolsListHeader": {
+			"title": "Schools"
+		}
+	}
+}

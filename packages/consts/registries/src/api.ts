@@ -179,6 +179,10 @@ export const API_REGISTRY = Object.freeze({
 		// BASE
 		BASE: `${getModuleConfig('infrastructure', 'api_url')}`,
 
+		// SCHOOLS
+		SCHOOLS_GET: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/schools/get/${encodeURIComponent(id)}`,
+		SCHOOLS_LIST: `${getModuleConfig('infrastructure', 'api_url')}/schools/list`,
+
 		// STOPS
 		STOPS_CREATE: `${getModuleConfig('infrastructure', 'api_url')}/stops/create`,
 		STOPS_DELETE: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/stops/delete/${encodeURIComponent(id)}`,

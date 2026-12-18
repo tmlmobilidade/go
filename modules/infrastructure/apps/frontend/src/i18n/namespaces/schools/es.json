@@ -1,0 +1,163 @@
+{
+	"detail": {
+		"SchoolsDetailFootnote": {
+			"at": "el",
+			"created_by": "Escuela creada por",
+			"not_available": "N/D"
+		},
+		"SchoolsDetailSectionEducation": {
+			"description": "Niveles y modalidades educativas ofrecidos por la escuela.",
+			"fields": {
+				"artistic": {
+					"label": "Enseñanza artística"
+				},
+				"basic_1": {
+					"label": "1.er ciclo"
+				},
+				"basic_2": {
+					"label": "2.º ciclo"
+				},
+				"basic_3": {
+					"label": "3.er ciclo"
+				},
+				"high_school": {
+					"label": "Enseñanza secundaria"
+				},
+				"other": {
+					"label": "Otra enseñanza"
+				},
+				"pre_school": {
+					"label": "Educación infantil"
+				},
+				"professional": {
+					"label": "Formación profesional"
+				},
+				"special": {
+					"label": "Educación especial"
+				},
+				"university": {
+					"label": "Enseñanza superior"
+				}
+			},
+			"title": "Enseñanza"
+		},
+		"SchoolsDetailSectionGeneral": {
+			"description": "Información general de la escuela.",
+			"fields": {
+				"code": {
+					"label": "Código"
+				},
+				"email": {
+					"label": "Correo electrónico"
+				},
+				"grouping": {
+					"label": "Agrupación"
+				},
+				"name": {
+					"label": "Nombre"
+				},
+				"nature": {
+					"label": "Naturaleza"
+				},
+				"period_organization": {
+					"label": "Periodo de organización",
+					"options": {
+						"semester": "Semestre",
+						"trimester": "Trimestre"
+					}
+				},
+				"url": {
+					"label": "Sitio web"
+				}
+			},
+			"title": "Datos generales"
+		},
+		"SchoolsDetailSectionLocation": {
+			"description": "Dirección y ubicación de la escuela.",
+			"fields": {
+				"address": {
+					"label": "Dirección"
+				},
+				"coordinates": {
+					"label": "Coordenadas"
+				},
+				"district_name": {
+					"label": "Distrito"
+				},
+				"locality": {
+					"label": "Localidad"
+				},
+				"municipality_name": {
+					"label": "Municipio"
+				},
+				"parish_name": {
+					"label": "Parroquia"
+				},
+				"postal_code": {
+					"label": "Código postal"
+				},
+				"region_name": {
+					"label": "Región"
+				}
+			},
+			"title": "Ubicación"
+		},
+		"SchoolsDetailSectionOperations": {
+			"description": "Estado de validación, actividad y paradas asociadas.",
+			"fields": {
+				"is_active": {
+					"label": "Escuela activa"
+				},
+				"stops": {
+					"label": "Paradas asociadas"
+				},
+				"validation_date": {
+					"label": "Fecha de validación"
+				}
+			},
+			"title": "Estado y conexiones"
+		}
+	},
+	"list": {
+		"SchoolsList": {
+			"columns": {
+				"grouping": {
+					"label": "Agrupación"
+				},
+				"id": {
+					"label": "ID"
+				},
+				"municipality_name": {
+					"label": "Municipio"
+				},
+				"name": {
+					"label": "Nombre"
+				}
+			}
+		},
+		"SchoolsListFilterCycle": {
+			"label": "Ciclo",
+			"options": {
+				"artistic": "Enseñanza artística",
+				"basic_1": "1.er ciclo",
+				"basic_2": "2.º ciclo",
+				"basic_3": "3.er ciclo",
+				"high_school": "Enseñanza secundaria",
+				"other": "Otra enseñanza",
+				"pre_school": "Educación infantil",
+				"professional": "Formación profesional",
+				"special": "Educación especial",
+				"university": "Enseñanza superior"
+			}
+		},
+		"SchoolsListFilterGrouping": {
+			"label": "Agrupación"
+		},
+		"SchoolsListFilterMunicipality": {
+			"label": "Municipio"
+		},
+		"SchoolsListHeader": {
+			"title": "Escuelas"
+		}
+	}
+}

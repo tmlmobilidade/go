@@ -1,0 +1,163 @@
+{
+	"detail": {
+		"SchoolsDetailFootnote": {
+			"at": "a",
+			"created_by": "Escola criada por",
+			"not_available": "N/D"
+		},
+		"SchoolsDetailSectionEducation": {
+			"description": "Níveis e modalidades de ensino disponibilizados pela escola.",
+			"fields": {
+				"artistic": {
+					"label": "Ensino artístico"
+				},
+				"basic_1": {
+					"label": "1.º ciclo"
+				},
+				"basic_2": {
+					"label": "2.º ciclo"
+				},
+				"basic_3": {
+					"label": "3.º ciclo"
+				},
+				"high_school": {
+					"label": "Ensino secundário"
+				},
+				"other": {
+					"label": "Outro ensino"
+				},
+				"pre_school": {
+					"label": "Educação pré-escolar"
+				},
+				"professional": {
+					"label": "Ensino profissional"
+				},
+				"special": {
+					"label": "Educação especial"
+				},
+				"university": {
+					"label": "Ensino superior"
+				}
+			},
+			"title": "Ensino"
+		},
+		"SchoolsDetailSectionGeneral": {
+			"description": "Informações gerais da escola.",
+			"fields": {
+				"code": {
+					"label": "Código"
+				},
+				"email": {
+					"label": "Email"
+				},
+				"grouping": {
+					"label": "Agrupamento"
+				},
+				"name": {
+					"label": "Nome"
+				},
+				"nature": {
+					"label": "Natureza"
+				},
+				"period_organization": {
+					"label": "Período de organização",
+					"options": {
+						"semester": "Semestre",
+						"trimester": "Trimestre"
+					}
+				},
+				"url": {
+					"label": "Website"
+				}
+			},
+			"title": "Dados gerais"
+		},
+		"SchoolsDetailSectionLocation": {
+			"description": "Morada e localização da escola.",
+			"fields": {
+				"address": {
+					"label": "Morada"
+				},
+				"coordinates": {
+					"label": "Coordenadas"
+				},
+				"district_name": {
+					"label": "Distrito"
+				},
+				"locality": {
+					"label": "Localidade"
+				},
+				"municipality_name": {
+					"label": "Município"
+				},
+				"parish_name": {
+					"label": "Freguesia"
+				},
+				"postal_code": {
+					"label": "Código postal"
+				},
+				"region_name": {
+					"label": "Região"
+				}
+			},
+			"title": "Localização"
+		},
+		"SchoolsDetailSectionOperations": {
+			"description": "Estado de validação, atividade e paragens associadas.",
+			"fields": {
+				"is_active": {
+					"label": "Escola ativa"
+				},
+				"stops": {
+					"label": "Paragens associadas"
+				},
+				"validation_date": {
+					"label": "Data de validação"
+				}
+			},
+			"title": "Estado e ligações"
+		}
+	},
+	"list": {
+		"SchoolsList": {
+			"columns": {
+				"grouping": {
+					"label": "Agrupamento"
+				},
+				"id": {
+					"label": "ID"
+				},
+				"municipality_name": {
+					"label": "Município"
+				},
+				"name": {
+					"label": "Nome"
+				}
+			}
+		},
+		"SchoolsListFilterCycle": {
+			"label": "Ciclo",
+			"options": {
+				"artistic": "Ensino artístico",
+				"basic_1": "1.º ciclo",
+				"basic_2": "2.º ciclo",
+				"basic_3": "3.º ciclo",
+				"high_school": "Ensino secundário",
+				"other": "Outro ensino",
+				"pre_school": "Educação pré-escolar",
+				"professional": "Ensino profissional",
+				"special": "Educação especial",
+				"university": "Ensino superior"
+			}
+		},
+		"SchoolsListFilterGrouping": {
+			"label": "Agrupamento"
+		},
+		"SchoolsListFilterMunicipality": {
+			"label": "Município"
+		},
+		"SchoolsListHeader": {
+			"title": "Escolas"
+		}
+	}
+}
