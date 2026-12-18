@@ -68,13 +68,11 @@ export function calculateTotalVkms(gtfs: GtfsSQLTables): number {
 		}
 
 		//
-		// If the trip has no shape, or the shape has fewer than two points,
-		// use the shape_dist_traveled values from stop_times.txt instead.
+		// A trip without a usable shape is a problem of the plan, so the calculation fails.
 
-		distanceKm ??= calculateStopTimesDistance(gtfs.stop_times, trip.trip_id);
-		if (distanceKm === null) {
+		if (distanceKm == null) {
 			const reason = trip.shape_id ? `insufficient geometry for shape "${trip.shape_id}" of trip` : 'missing shape for trip';
-			throw new Error(`Cannot calculate VKMs: ${reason} "${trip.trip_id}". No usable stop time distance.`);
+			throw new Error(`Cannot calculate VKMs: ${reason} "${trip.trip_id}".`);
 		}
 
 		//
@@ -141,35 +139,4 @@ function calculateShapeDistance(shapes: GtfsSQLTables['shapes'], shapeId: string
 	}
 
 	return distanceKm;
-}
-
-/* * */
-
-/**
- * Calculates the distance of a trip from the shape_dist_traveled values in stop_times.txt.
- * Used only when the trip has no usable shape. GO feeds record these values in meters.
- * @param stopTimes The stop_times table imported by importPlanGtfs.
- * @param tripId The ID of the trip to measure.
- * @returns The distance of the trip in kilometers, or null if it cannot be calculated from stop_times.
- */
-function calculateStopTimesDistance(stopTimes: GtfsSQLTables['stop_times'], tripId: string): null | number {
-	//
-
-	//
-	// Load the stops of the trip in the order they are served.
-
-	const stops = stopTimes.all('WHERE trip_id = ? ORDER BY CAST(stop_sequence AS INTEGER)', [tripId]);
-	if (stops.length < 2) return null;
-
-	//
-	// shape_dist_traveled is cumulative along the shape, and a trip can start partway along it,
-	// so the trip distance is the difference between the last and the first stop.
-	// Empty values become NaN and are rejected, as are values that do not increase.
-
-	const first = Number(String(stops[0].shape_dist_traveled ?? '').trim() || NaN);
-	const last = Number(String(stops[stops.length - 1].shape_dist_traveled ?? '').trim() || NaN);
-	if (!Number.isFinite(first) || !Number.isFinite(last) || first < 0 || last <= first) return null;
-
-	// Convert from meters to kilometers.
-	return (last - first) / 1000;
 }

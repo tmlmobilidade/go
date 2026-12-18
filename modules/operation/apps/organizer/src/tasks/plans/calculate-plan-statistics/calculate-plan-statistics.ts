@@ -120,7 +120,11 @@ export async function calculatePlanStatisticsTask() {
 		//
 
 		const fileId = planData.attachments.operation_gtfs_normalized;
-		if (!fileId) continue;
+
+		if (!fileId) {
+			Logger.warning({ attributes: { plan_id: planData._id }, message: 'Skip processing: No operation GTFS normalized found.' });
+			continue;
+		}
 
 		try {
 			//
@@ -136,6 +140,11 @@ export async function calculatePlanStatisticsTask() {
 			Logger.info({ message: `[${allPlans.length - index}/${allPlans.length}] Processing plan ${planData._id}` });
 
 			const gtfsStatistics = await calculateStatisticsFromFile(fileId, planData.active_from, planData.active_until);
+
+			// The plan has no trips with service in its active period, so all statistics are zero.
+			if (!gtfsStatistics.trip_count) {
+				Logger.warning({ attributes: { plan_id: planData._id }, message: 'Plan has no trips with service in its active period.' });
+			}
 
 			//
 			// Calculate the estimated cost with the agency's current price per kilometer.

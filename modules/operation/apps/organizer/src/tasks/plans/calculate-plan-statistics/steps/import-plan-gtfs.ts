@@ -40,12 +40,11 @@ export async function importPlanGtfs(fileId: string, startDate: Plan['active_fro
 	});
 
 	//
-	// The importer drops its staging indexes, so index the columns used by the VKM lookups.
-	// Without them, each shape and stop_times lookup scans the whole table.
+	// The importer drops its staging indexes, so index the column used by the VKM lookups.
+	// Without it, each shape lookup scans the whole table.
 
 	gtfs._db.databaseInstance.exec(`
 		CREATE INDEX IF NOT EXISTS idx_statistics_shapes_shape_id ON shapes(shape_id);
-		CREATE INDEX IF NOT EXISTS idx_statistics_stop_times_trip_id ON stop_times(trip_id);
 	`);
 
 	return gtfs;
