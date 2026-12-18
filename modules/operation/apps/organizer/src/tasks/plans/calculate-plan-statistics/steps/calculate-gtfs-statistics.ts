@@ -1,11 +1,11 @@
 /* * */
 
-import { type PlanStatistics } from '@tmlmobilidade/go-types-operation';
-import { type GtfsSQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
+import { type Plan, type PlanStatistics } from '@tmlmobilidade/go-types-operation';
 
 import { calculateTotalVkms } from './calculate-total-vkms.js';
 import { countLines } from './count-lines.js';
 import { countTrips } from './count-trips.js';
+import { importPlanGtfs } from './import-plan-gtfs.js';
 
 /* * */
 
@@ -15,23 +15,27 @@ export type GtfsStatistics = Pick<PlanStatistics, 'line_count' | 'trip_count' | 
 /* * */
 
 /**
- * Calculates the trips, lines and VKM of a plan from its imported GTFS.
- * The importer has already limited the GTFS to the plan's date range,
- * so all three values refer to the same period.
- * @param gtfs The GTFS tables imported by importPlanGtfs.
+ * Imports the normalized GTFS of a plan and calculates its trips, lines and VKM.
+ * The import is limited to the plan's active dates, so all three values refer to the same period.
+ * @param fileId The ID of the normalized GTFS attachment.
+ * @param startDate The first active date of the plan.
+ * @param endDate The last active date of the plan.
  * @returns The number of trips, the number of lines and the total VKM.
  * @throws An error if a required table is missing or the VKM cannot be calculated.
  */
-export function calculateGtfsStatistics(gtfs: GtfsSQLTables): GtfsStatistics {
+export async function calculateGtfsStatistics(fileId: string, startDate: Plan['active_from'], endDate: Plan['active_until']): Promise<GtfsStatistics> {
 	//
 
-	const tripCount = countTrips(gtfs);
-	const lineCount = countLines(gtfs);
-	const vkmCount = calculateTotalVkms(gtfs);
+	const gtfs = await importPlanGtfs(fileId, startDate, endDate);
 
-	return {
-		line_count: lineCount,
-		trip_count: tripCount,
-		vkm_count: vkmCount,
-	};
+	try {
+		return {
+			line_count: countLines(gtfs),
+			trip_count: countTrips(gtfs),
+			vkm_count: calculateTotalVkms(gtfs),
+		};
+	} finally {
+		// Close the connection to release the in-memory database.
+		gtfs._db.databaseInstance.close();
+	}
 }
