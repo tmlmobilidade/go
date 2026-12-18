@@ -9,7 +9,7 @@ import { FastifyService } from '@tmlmobilidade/go-clients-fastify';
 	//
 
 	const fastifyService = FastifyService.getInstance({
-		module: 'infrastructure',
+		module: 'stops',
 		origin: getModuleConfig('infrastructure', 'cors_origin'),
 		port: getModuleConfig('infrastructure', 'api_port'),
 	});
