@@ -1,6 +1,6 @@
 /* * */
 
-import { getNormalizedEnvironment } from '@tmlmobilidade/go-consts-environment';
+import { getEnvironmentValue } from '@tmlmobilidade/go-consts-environment';
 import { type ExtractionsCoordinatorResponse } from '@tmlmobilidade/go-core-pckg-types';
 import { getExtractionsCoordinatorUrl } from '@tmlmobilidade/go-core-pckg-utils';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
@@ -55,7 +55,7 @@ async function main() {
 	// Only run extractions from this worker's environment, including local development.
 	// Legacy extractions without a source environment belong to production.
 
-	const currentEnvironment = getNormalizedEnvironment();
+	const currentEnvironment = getEnvironmentValue();
 	const sourceEnvironment = currentExtraction.source_environment === undefined ? 'prd' : currentExtraction.source_environment;
 
 	if (sourceEnvironment !== currentEnvironment) {

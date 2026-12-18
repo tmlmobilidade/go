@@ -31,6 +31,7 @@ export async function exportPostersFile(context: ExtractionTaskContext, plans: P
 		canvas_profile: properties.canvas_profile ?? 'auto',
 		content: properties.content,
 		filter_mode: properties.filter_mode,
+		line_ids: properties.line_ids ?? [],
 		start_date: properties.start_date,
 		stop_ids: properties.stop_ids ?? [],
 	});

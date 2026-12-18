@@ -2,7 +2,7 @@
 
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type DateGroup } from '../types/interfaces.js';
+import { type DateGroup } from '../../types/interfaces.js';
 
 /* * */
 
@@ -35,6 +35,9 @@ export function groupServiceDates(serviceIds: Set<string>, datesByService: Reado
 	// Return date groups
 
 	const dateGroups = [...groups.values()];
-	Logger.info({ message: `Grouped ${dateGroups.length} date groups for ${serviceIds.size} services.` });
+
+	if (dateGroups.length >= 5)
+		Logger.info({ message: `Grouped ${dateGroups.length} date groups for ${serviceIds.size} services.` });
+
 	return dateGroups;
 }
