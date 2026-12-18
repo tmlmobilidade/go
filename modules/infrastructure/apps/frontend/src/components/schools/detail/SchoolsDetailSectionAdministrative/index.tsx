@@ -10,7 +10,7 @@ const administrativeFields = ['municipality_name', 'district_name', 'region_name
 
 /* * */
 
-export function SchoolDetailSectionAdministrative() {
+export function SchoolsDetailSectionAdministrative() {
 	//
 
 	//
@@ -25,8 +25,8 @@ export function SchoolDetailSectionAdministrative() {
 
 	return (
 		<Collapsible
-			description={t('schools:detail.SchoolDetailSectionAdministrative.description')}
-			title={t('schools:detail.SchoolDetailSectionAdministrative.title')}
+			description={t('schools:detail.SchoolsDetailSectionAdministrative.description')}
+			title={t('schools:detail.SchoolsDetailSectionAdministrative.title')}
 		>
 			<Section gap="sm">
 				<Grid columns="ab" gap="md">
@@ -37,7 +37,7 @@ export function SchoolDetailSectionAdministrative() {
 							name={fieldName}
 							render={({ field }) => (
 								<TextInput
-									label={t(`schools:detail.SchoolDetailSectionAdministrative.fields.${fieldName}.label`)}
+									label={t(`schools:detail.SchoolsDetailSectionAdministrative.fields.${fieldName}.label`)}
 									value={field.value ?? ''}
 									w="100%"
 									readOnly

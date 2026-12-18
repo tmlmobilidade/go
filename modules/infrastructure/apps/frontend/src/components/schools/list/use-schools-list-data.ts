@@ -3,7 +3,7 @@
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type SchoolsListFilters, type SchoolsListItem } from '@tmlmobilidade/go-infrastructure-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
-import { fetchApiData } from '@tmlmobilidade/ui';
+import { fetchApiData, useSearch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import useSWR from 'swr';
 
@@ -43,26 +43,34 @@ export function useSchoolsListData(): UseSchoolsListDataReturnType {
 		cycles: filterCycle.value,
 		groupings: filterGrouping.value,
 		municipality_ids: filterMunicipality.value,
-		search: filterSearch.value,
-	}), [filterCycle.value, filterGrouping.value, filterMunicipality.value, filterSearch.value]);
+	}), [filterCycle.value, filterGrouping.value, filterMunicipality.value]);
 
 	//
 	// C. Fetch data
 
 	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<SchoolsListItem[]>>([API_REGISTRY.infrastructure.SCHOOLS_LIST, query], {
 		fetcher: async ([url, query]) => await fetchApiData<SchoolsListItem[]>({ body: query, method: 'POST', url }),
-		refreshInterval: 10_000, // 10 seconds
+		refreshInterval: 600_000, // 10 minutes
 	});
 
 	//
-	// D. Return data
+	// D. Transform data
+
+	const searchResultsData = useSearch<SchoolsListItem>({
+		accessors: ['_id', 'name', 'grouping', 'municipality_name'],
+		data: data?.data,
+		query: filterSearch.value,
+	});
+
+	//
+	// E. Return data
 
 	return useMemo(() => ({
-		data: data?.data,
-		error: error?.error,
+		data: searchResultsData,
+		error: data?.error ?? error?.message ?? null,
 		isLoading,
 		isValidating,
 		mutate,
 		timestamp: data?.timestamp,
-	}), [data, error, isLoading, isValidating, mutate]);
+	}), [data, error, isLoading, isValidating, mutate, searchResultsData]);
 };

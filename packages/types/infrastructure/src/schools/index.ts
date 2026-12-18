@@ -1,1 +1,1 @@
-export * from '@/schools/school.js';
+export * from './school.js';

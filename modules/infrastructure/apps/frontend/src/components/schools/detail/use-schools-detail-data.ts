@@ -1,7 +1,7 @@
 'use client';
 
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { type School } from '@tmlmobilidade/go-types-operation';
+import { type School } from '@tmlmobilidade/go-types-infrastructure';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
@@ -11,8 +11,8 @@ import { useSchoolsDetailSchoolId } from './use-schools-detail-school-id';
 
 /* * */
 
-interface UseSchoolsDetailSchoolDataReturnType {
-	data: School | undefined
+interface UseSchoolsDetailDataReturnType {
+	data: School
 	error: null | string
 	isLoading: boolean
 	isValidating: boolean
@@ -22,7 +22,7 @@ interface UseSchoolsDetailSchoolDataReturnType {
 
 /* * */
 
-export function useSchoolsDetailSchoolData(): UseSchoolsDetailSchoolDataReturnType {
+export function useSchoolsDetailData(): UseSchoolsDetailDataReturnType {
 	//
 
 	//
@@ -33,9 +33,9 @@ export function useSchoolsDetailSchoolData(): UseSchoolsDetailSchoolDataReturnTy
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<School>>(schoolId && API_REGISTRY.infrastructure.SCHOOLS_DETAIL(schoolId), {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<School>>(schoolId && API_REGISTRY.infrastructure.SCHOOLS_GET(schoolId), {
 		fetcher: async (url: string) => await fetchApiData<School>({ url }),
-		refreshInterval: 10_000, // 10 seconds
+		refreshInterval: 600_000, // 10 minutes
 	});
 
 	//
@@ -43,10 +43,10 @@ export function useSchoolsDetailSchoolData(): UseSchoolsDetailSchoolDataReturnTy
 
 	return useMemo(() => ({
 		data: data?.data,
-		error: error?.error,
+		error: data?.error ?? error?.message ?? null,
 		isLoading,
 		isValidating,
 		mutate,
 		timestamp: data?.timestamp,
-	}), [data?.data, data?.timestamp, error, isLoading, isValidating, mutate]);
+	}), [data?.data, data?.error, data?.timestamp, error, isLoading, isValidating, mutate]);
 };

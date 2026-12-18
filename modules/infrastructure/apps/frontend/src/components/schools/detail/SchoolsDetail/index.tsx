@@ -1,20 +1,20 @@
 'use client';
 
-import { SchoolDetailFootnote } from '@/components/schools/detail/SchoolDetailFootnote';
-import { SchoolDetailHeader } from '@/components/schools/detail/SchoolDetailHeader';
+import { SchoolsDetailFootnote } from '@/components/schools/detail/SchoolsDetailFootnote';
 import { useSchoolsDetailFormContext } from '@/components/schools/detail/SchoolsDetailForm.context';
-import { SchoolDetailSectionAddress } from '@/components/schools/detail/sections/SchoolDetailSectionAddress';
-import { SchoolDetailSectionAdministrative } from '@/components/schools/detail/sections/SchoolDetailSectionAdministrative';
-import { SchoolDetailSectionEducation } from '@/components/schools/detail/sections/SchoolDetailSectionEducation';
-import { SchoolDetailSectionGeneral } from '@/components/schools/detail/sections/SchoolDetailSectionGeneral';
-import { SchoolDetailSectionOperations } from '@/components/schools/detail/sections/SchoolDetailSectionOperations';
-import { SchoolDetailSectionOrganization } from '@/components/schools/detail/sections/SchoolDetailSectionOrganization';
-import { useSchoolsDetailSchoolData } from '@/components/schools/detail/use-schools-detail-school-data';
+import { SchoolsDetailHeader } from '@/components/schools/detail/SchoolsDetailHeader';
+import { SchoolsDetailSectionAddress } from '@/components/schools/detail/SchoolsDetailSectionAddress';
+import { SchoolsDetailSectionAdministrative } from '@/components/schools/detail/SchoolsDetailSectionAdministrative';
+import { SchoolsDetailSectionEducation } from '@/components/schools/detail/SchoolsDetailSectionEducation';
+import { SchoolsDetailSectionGeneral } from '@/components/schools/detail/SchoolsDetailSectionGeneral';
+import { SchoolsDetailSectionOperations } from '@/components/schools/detail/SchoolsDetailSectionOperations';
+import { SchoolsDetailSectionOrganization } from '@/components/schools/detail/SchoolsDetailSectionOrganization';
+import { useSchoolsDetailData } from '@/components/schools/detail/use-schools-detail-data';
 import { ErrorDisplay, LoadingOverlay, Pane } from '@tmlmobilidade/ui';
 
 /* * */
 
-export function SchoolDetail() {
+export function SchoolsDetail() {
 	//
 
 	//
@@ -22,7 +22,7 @@ export function SchoolDetail() {
 
 	const { status } = useSchoolsDetailFormContext();
 
-	const { error } = useSchoolsDetailSchoolData();
+	const { error } = useSchoolsDetailData();
 
 	//
 	// B. Render components
@@ -36,14 +36,14 @@ export function SchoolDetail() {
 	}
 
 	return (
-		<Pane header={[<SchoolDetailHeader key="header" />]}>
-			<SchoolDetailSectionGeneral />
-			<SchoolDetailSectionOrganization />
-			<SchoolDetailSectionAddress />
-			<SchoolDetailSectionAdministrative />
-			<SchoolDetailSectionEducation />
-			<SchoolDetailSectionOperations />
-			<SchoolDetailFootnote />
+		<Pane header={[<SchoolsDetailHeader key="header" />]}>
+			<SchoolsDetailSectionGeneral />
+			<SchoolsDetailSectionOrganization />
+			<SchoolsDetailSectionAddress />
+			<SchoolsDetailSectionAdministrative />
+			<SchoolsDetailSectionEducation />
+			<SchoolsDetailSectionOperations />
+			<SchoolsDetailFootnote />
 		</Pane>
 	);
 }

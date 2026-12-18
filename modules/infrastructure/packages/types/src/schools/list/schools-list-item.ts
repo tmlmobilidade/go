@@ -1,6 +1,6 @@
 /* * */
 
-import { SchoolSchema } from '@tmlmobilidade/go-types-operation';
+import { SchoolSchema } from '@tmlmobilidade/go-types-infrastructure';
 import { z } from 'zod';
 
 /* * */

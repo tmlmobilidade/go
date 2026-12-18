@@ -2,7 +2,7 @@
 
 import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
-import { type School, SchoolSchema } from '@tmlmobilidade/go-types-operation';
+import { type School, SchoolSchema } from '@tmlmobilidade/go-types-infrastructure';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 
 /**
@@ -16,7 +16,7 @@ export async function getSchoolHandler(request: FastifyRequest<{ Params: { id: s
 	//
 	// Get the school from the database
 
-	const foundSchool = await goDb.operation.schools.findOne({ _id: request.params.id, is_deleted: false });
+	const foundSchool = await goDb.infrastructure.schools.findOne({ _id: request.params.id, is_deleted: false });
 
 	if (!foundSchool) {
 		return sendErrorApiResponse(reply, {

@@ -4,7 +4,7 @@ import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSucce
 import { type Filter } from '@tmlmobilidade/go-clients-mongo';
 import { type SchoolsListFilters, SchoolsListFiltersSchema, type SchoolsListItem, SchoolsListItemSchema } from '@tmlmobilidade/go-infrastructure-pckg-types';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
-import { type School } from '@tmlmobilidade/go-types-operation';
+import { type School } from '@tmlmobilidade/go-types-infrastructure';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 
 /**
@@ -46,18 +46,17 @@ export async function listSchoolsHandler(request: FastifyRequest<{ Body: Schools
 	const filters = validatedFilters.data;
 
 	//
-	// Build the query. The search text is escaped so it is matched literally.
+	// Build the query
 
 	const query: Filter<School> = {
 		is_deleted: false,
 		...(agencyAccess.allowAll ? {} : { agency_id: { $in: agencyAccess.values } }),
-		...(filters.search ? { name: { $options: 'i', $regex: filters.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') } } : {}),
 		...(filters.municipality_ids.length ? { municipality_id: { $in: filters.municipality_ids } } : {}),
 		...(filters.groupings.length ? { grouping: { $in: filters.groupings } } : {}),
 		...(filters.cycles.length ? { $or: filters.cycles.map(cycle => ({ [cycle]: true })) } : {}),
 	};
 
-	const foundSchools = await goDb.operation.schools.findMany(query, {
+	const foundSchools = await goDb.infrastructure.schools.findMany(query, {
 		projection: Object.fromEntries(Object.keys(SchoolsListItemSchema.shape).map(key => [key, 1])),
 		sort: { name: 1 },
 	});

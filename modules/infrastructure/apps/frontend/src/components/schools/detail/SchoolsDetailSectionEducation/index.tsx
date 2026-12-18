@@ -21,7 +21,7 @@ const educationFields = [
 
 /* * */
 
-export function SchoolDetailSectionEducation() {
+export function SchoolsDetailSectionEducation() {
 	//
 
 	//
@@ -36,8 +36,8 @@ export function SchoolDetailSectionEducation() {
 
 	return (
 		<Collapsible
-			description={t('schools:detail.SchoolDetailSectionEducation.description')}
-			title={t('schools:detail.SchoolDetailSectionEducation.title')}
+			description={t('schools:detail.SchoolsDetailSectionEducation.description')}
+			title={t('schools:detail.SchoolsDetailSectionEducation.title')}
 		>
 			<Section padding="lg">
 				<Grid columns="abc" gap="md">
@@ -50,7 +50,7 @@ export function SchoolDetailSectionEducation() {
 								<Switch
 									checked={field.value ?? false}
 									error={fieldState.error?.message}
-									label={t(`schools:detail.SchoolDetailSectionEducation.fields.${name}`)}
+									label={t(`schools:detail.SchoolsDetailSectionEducation.fields.${name}`)}
 									disabled
 								/>
 							)}

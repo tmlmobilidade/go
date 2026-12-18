@@ -1,6 +1,6 @@
 /* * */
 
-import { SchoolDetail } from '@/components/schools/detail/SchoolDetail';
+import { SchoolsDetail } from '@/components/schools/detail/SchoolsDetail';
 import { SchoolsDetailFormContextProvider } from '@/components/schools/detail/SchoolsDetailForm.context';
 
 /* * */
@@ -8,7 +8,7 @@ import { SchoolsDetailFormContextProvider } from '@/components/schools/detail/Sc
 export default async function Page() {
 	return (
 		<SchoolsDetailFormContextProvider>
-			<SchoolDetail />
+			<SchoolsDetail />
 		</SchoolsDetailFormContextProvider>
 	);
 }

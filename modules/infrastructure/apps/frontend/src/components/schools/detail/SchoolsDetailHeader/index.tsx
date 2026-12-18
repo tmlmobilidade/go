@@ -1,6 +1,6 @@
 'use client';
 
-import { useSchoolsDetailSchoolData } from '@/components/schools/detail/use-schools-detail-school-data';
+import { useSchoolsDetailData } from '@/components/schools/detail/use-schools-detail-data';
 import { useSchoolsDetailSchoolId } from '@/components/schools/detail/use-schools-detail-school-id';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { CloseButton, IdTag, keepUrlParams, Label, PublishStatusDisplay, Toolbar } from '@tmlmobilidade/ui';
@@ -8,7 +8,7 @@ import { useRouter } from 'next/navigation';
 
 /* * */
 
-export function SchoolDetailHeader() {
+export function SchoolsDetailHeader() {
 	//
 
 	//
@@ -18,7 +18,7 @@ export function SchoolDetailHeader() {
 
 	const { schoolId } = useSchoolsDetailSchoolId();
 
-	const { data: schoolData } = useSchoolsDetailSchoolData();
+	const { data: schoolData } = useSchoolsDetailData();
 
 	//
 	// B. Handle actions

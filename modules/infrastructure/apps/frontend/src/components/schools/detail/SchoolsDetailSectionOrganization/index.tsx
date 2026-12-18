@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 /* * */
 
-export function SchoolDetailSectionOrganization() {
+export function SchoolsDetailSectionOrganization() {
 	//
 
 	//
@@ -21,8 +21,8 @@ export function SchoolDetailSectionOrganization() {
 
 	return (
 		<Collapsible
-			description={t('schools:detail.SchoolDetailSectionOrganization.description')}
-			title={t('schools:detail.SchoolDetailSectionOrganization.title')}
+			description={t('schools:detail.SchoolsDetailSectionOrganization.description')}
+			title={t('schools:detail.SchoolsDetailSectionOrganization.title')}
 		>
 			<Section padding="lg">
 				<Grid columns="ab" gap="md">
@@ -32,8 +32,8 @@ export function SchoolDetailSectionOrganization() {
 						render={({ field, fieldState }) => (
 							<TextInput
 								error={fieldState.error?.message}
-								label={t('schools:detail.SchoolDetailSectionOrganization.fields.email.label')}
-								placeholder={t('schools:detail.SchoolDetailSectionOrganization.fields.email.placeholder')}
+								label={t('schools:detail.SchoolsDetailSectionOrganization.fields.email.label')}
+								placeholder={t('schools:detail.SchoolsDetailSectionOrganization.fields.email.placeholder')}
 								value={field.value ?? ''}
 								w="100%"
 								disabled
@@ -47,8 +47,8 @@ export function SchoolDetailSectionOrganization() {
 						render={({ field, fieldState }) => (
 							<TextInput
 								error={fieldState.error?.message}
-								label={t('schools:detail.SchoolDetailSectionOrganization.fields.url.label')}
-								placeholder={t('schools:detail.SchoolDetailSectionOrganization.fields.url.placeholder')}
+								label={t('schools:detail.SchoolsDetailSectionOrganization.fields.url.label')}
+								placeholder={t('schools:detail.SchoolsDetailSectionOrganization.fields.url.placeholder')}
 								value={field.value ?? ''}
 								w="100%"
 								disabled

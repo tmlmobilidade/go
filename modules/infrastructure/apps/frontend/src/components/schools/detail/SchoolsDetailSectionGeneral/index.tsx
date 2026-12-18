@@ -1,7 +1,7 @@
 'use client';
 
 import { useSchoolsDetailFormContext } from '@/components/schools/detail/SchoolsDetailForm.context';
-import { useSchoolsDetailSchoolData } from '@/components/schools/detail/use-schools-detail-school-data';
+import { useSchoolsDetailData } from '@/components/schools/detail/use-schools-detail-data';
 import { Collapsible, CoordinatesInput, Grid, Section, Select, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -11,7 +11,7 @@ const periodOrganizationOptions = ['semester', 'trimester'] as const;
 
 /* * */
 
-export function SchoolDetailSectionGeneral() {
+export function SchoolsDetailSectionGeneral() {
 	//
 
 	//
@@ -21,15 +21,15 @@ export function SchoolDetailSectionGeneral() {
 
 	const { form } = useSchoolsDetailFormContext();
 
-	const { data: schoolData } = useSchoolsDetailSchoolData();
+	const { data: schoolData } = useSchoolsDetailData();
 
 	//
 	// B. Render components
 
 	return (
 		<Collapsible
-			description={t('schools:detail.SchoolDetailSectionGeneral.description')}
-			title={t('schools:detail.SchoolDetailSectionGeneral.title')}
+			description={t('schools:detail.SchoolsDetailSectionGeneral.description')}
+			title={t('schools:detail.SchoolsDetailSectionGeneral.title')}
 		>
 			<Section padding="lg">
 				<Grid columns="ab" gap="md">
@@ -38,8 +38,8 @@ export function SchoolDetailSectionGeneral() {
 						name="code"
 						render={({ field }) => (
 							<TextInput
-								label={t('schools:detail.SchoolDetailSectionGeneral.code.label')}
-								placeholder={t('schools:detail.SchoolDetailSectionGeneral.code.placeholder')}
+								label={t('schools:detail.SchoolsDetailSectionGeneral.code.label')}
+								placeholder={t('schools:detail.SchoolsDetailSectionGeneral.code.placeholder')}
 								value={String(field.value)}
 								w="100%"
 								disabled
@@ -52,8 +52,8 @@ export function SchoolDetailSectionGeneral() {
 						name="name"
 						render={({ field }) => (
 							<TextInput
-								label={t('schools:detail.SchoolDetailSectionGeneral.name.label')}
-								placeholder={t('schools:detail.SchoolDetailSectionGeneral.name.placeholder')}
+								label={t('schools:detail.SchoolsDetailSectionGeneral.name.label')}
+								placeholder={t('schools:detail.SchoolsDetailSectionGeneral.name.placeholder')}
 								value={String(field.value)}
 								w="100%"
 								disabled
@@ -62,7 +62,7 @@ export function SchoolDetailSectionGeneral() {
 					/>
 
 					<CoordinatesInput
-						label={t('schools:detail.SchoolDetailSectionGeneral.coordinates.label')}
+						label={t('schools:detail.SchoolsDetailSectionGeneral.coordinates.label')}
 						value={[schoolData?.coordinates?.[0], schoolData?.coordinates?.[1]]}
 						disabled
 					/>
@@ -72,8 +72,8 @@ export function SchoolDetailSectionGeneral() {
 						name="nature"
 						render={({ field }) => (
 							<TextInput
-								label={t('schools:detail.SchoolDetailSectionGeneral.nature.label')}
-								placeholder={t('schools:detail.SchoolDetailSectionGeneral.nature.placeholder')}
+								label={t('schools:detail.SchoolsDetailSectionGeneral.nature.label')}
+								placeholder={t('schools:detail.SchoolsDetailSectionGeneral.nature.placeholder')}
 								value={String(field.value)}
 								w="100%"
 								disabled
@@ -86,8 +86,8 @@ export function SchoolDetailSectionGeneral() {
 						name="grouping"
 						render={({ field }) => (
 							<TextInput
-								label={t('schools:detail.SchoolDetailSectionGeneral.grouping.label')}
-								placeholder={t('schools:detail.SchoolDetailSectionGeneral.grouping.placeholder')}
+								label={t('schools:detail.SchoolsDetailSectionGeneral.grouping.label')}
+								placeholder={t('schools:detail.SchoolsDetailSectionGeneral.grouping.placeholder')}
 								value={String(field.value)}
 								w="100%"
 								disabled
@@ -102,12 +102,12 @@ export function SchoolDetailSectionGeneral() {
 							<Select
 								clearable={false}
 								error={fieldState.error?.message}
-								label={t('schools:detail.SchoolDetailSectionGeneral.period_organization.label')}
-								placeholder={t('schools:detail.SchoolDetailSectionGeneral.period_organization.placeholder')}
+								label={t('schools:detail.SchoolsDetailSectionGeneral.period_organization.label')}
+								placeholder={t('schools:detail.SchoolsDetailSectionGeneral.period_organization.placeholder')}
 								value={field.value}
 								w="100%"
 								data={periodOrganizationOptions.map(value => ({
-									label: t(`schools:detail.SchoolDetailSectionGeneral.period_organization.options.${value}`),
+									label: t(`schools:detail.SchoolsDetailSectionGeneral.period_organization.options.${value}`),
 									value,
 								}))}
 								disabled

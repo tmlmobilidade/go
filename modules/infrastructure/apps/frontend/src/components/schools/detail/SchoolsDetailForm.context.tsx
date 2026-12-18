@@ -1,10 +1,10 @@
 'use client';
 
-import { type School, SchoolSchema } from '@tmlmobilidade/go-types-operation';
+import { type School, SchoolSchema } from '@tmlmobilidade/go-types-infrastructure';
 import { type StandardFormContextValue, useStandardForm } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
 
-import { useSchoolsDetailSchoolData } from './use-schools-detail-school-data';
+import { useSchoolsDetailData } from './use-schools-detail-data';
 
 /* * */
 
@@ -28,7 +28,7 @@ export function SchoolsDetailFormContextProvider({ children }: PropsWithChildren
 	//
 	// A. Setup variables
 
-	const { data: schoolData, isLoading: schoolDataLoading } = useSchoolsDetailSchoolData();
+	const { data: schoolData, isLoading: schoolDataLoading } = useSchoolsDetailData();
 
 	//
 	// B. Setup form

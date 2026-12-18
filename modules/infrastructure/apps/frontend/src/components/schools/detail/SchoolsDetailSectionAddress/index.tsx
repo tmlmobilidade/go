@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 /* * */
 
-export function SchoolDetailSectionAddress() {
+export function SchoolsDetailSectionAddress() {
 	//
 
 	//
@@ -21,8 +21,8 @@ export function SchoolDetailSectionAddress() {
 
 	return (
 		<Collapsible
-			description={t('schools:detail.SchoolDetailSectionAddress.description')}
-			title={t('schools:detail.SchoolDetailSectionAddress.title')}
+			description={t('schools:detail.SchoolsDetailSectionAddress.description')}
+			title={t('schools:detail.SchoolsDetailSectionAddress.title')}
 		>
 			<Section gap="sm">
 				<Grid columns="ab" gap="md">
@@ -34,8 +34,8 @@ export function SchoolDetailSectionAddress() {
 							render={({ field, fieldState }) => (
 								<TextInput
 									error={fieldState.error?.message}
-									label={t(`schools:detail.SchoolDetailSectionAddress.fields.${name}.label`)}
-									placeholder={t(`schools:detail.SchoolDetailSectionAddress.fields.${name}.placeholder`)}
+									label={t(`schools:detail.SchoolsDetailSectionAddress.fields.${name}.label`)}
+									placeholder={t(`schools:detail.SchoolsDetailSectionAddress.fields.${name}.placeholder`)}
 									value={field.value ?? ''}
 									w="100%"
 									disabled

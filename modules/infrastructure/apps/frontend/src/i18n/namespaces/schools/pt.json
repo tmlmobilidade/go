@@ -1,11 +1,11 @@
 {
 	"detail": {
-		"SchoolDetailFootnote": {
+		"SchoolsDetailFootnote": {
 			"at": "a",
 			"created_by": "Escola criada por",
 			"not_available": "N/D"
 		},
-		"SchoolDetailSectionAddress": {
+		"SchoolsDetailSectionAddress": {
 			"description": "Morada e localização da escola.",
 			"fields": {
 				"address": {
@@ -27,7 +27,7 @@
 			},
 			"title": "Localização"
 		},
-		"SchoolDetailSectionAdministrative": {
+		"SchoolsDetailSectionAdministrative": {
 			"description": "Identificadores administrativos e localização territorial.",
 			"fields": {
 				"district_name": {
@@ -42,7 +42,7 @@
 			},
 			"title": "Dados administrativos"
 		},
-		"SchoolDetailSectionEducation": {
+		"SchoolsDetailSectionEducation": {
 			"description": "Níveis e modalidades de ensino disponibilizados pela escola.",
 			"fields": {
 				"artistic": "Ensino artístico",
@@ -58,7 +58,7 @@
 			},
 			"title": "Ensino"
 		},
-		"SchoolDetailSectionGeneral": {
+		"SchoolsDetailSectionGeneral": {
 			"code": {
 				"label": "Código",
 				"placeholder": "Introduza o código da escola"
@@ -89,7 +89,7 @@
 			},
 			"title": "Dados gerais"
 		},
-		"SchoolDetailSectionOperations": {
+		"SchoolsDetailSectionOperations": {
 			"description": "Estado de validação, atividade e paragens associadas.",
 			"fields": {
 				"is_active": "Escola ativa",
@@ -102,7 +102,7 @@
 			},
 			"title": "Estado e ligações"
 		},
-		"SchoolDetailSectionOrganization": {
+		"SchoolsDetailSectionOrganization": {
 			"description": "Operador e contacto da escola.",
 			"fields": {
 				"email": {

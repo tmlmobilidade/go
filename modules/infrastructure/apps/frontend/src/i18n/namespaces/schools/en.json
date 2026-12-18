@@ -1,11 +1,11 @@
 {
 	"detail": {
-		"SchoolDetailFootnote": {
+		"SchoolsDetailFootnote": {
 			"at": "at",
 			"created_by": "School created by",
 			"not_available": "N/A"
 		},
-		"SchoolDetailSectionAddress": {
+		"SchoolsDetailSectionAddress": {
 			"description": "School address and location.",
 			"fields": {
 				"address": {
@@ -27,7 +27,7 @@
 			},
 			"title": "Location"
 		},
-		"SchoolDetailSectionAdministrative": {
+		"SchoolsDetailSectionAdministrative": {
 			"description": "Administrative identifiers and territorial location.",
 			"fields": {
 				"district_name": {
@@ -42,7 +42,7 @@
 			},
 			"title": "Administrative data"
 		},
-		"SchoolDetailSectionEducation": {
+		"SchoolsDetailSectionEducation": {
 			"description": "Education levels and types offered by the school.",
 			"fields": {
 				"artistic": "Artistic education",
@@ -58,7 +58,7 @@
 			},
 			"title": "Education"
 		},
-		"SchoolDetailSectionGeneral": {
+		"SchoolsDetailSectionGeneral": {
 			"code": {
 				"label": "Code",
 				"placeholder": "Enter the school code"
@@ -89,7 +89,7 @@
 			},
 			"title": "General data"
 		},
-		"SchoolDetailSectionOperations": {
+		"SchoolsDetailSectionOperations": {
 			"description": "Validation status, activity and associated stops.",
 			"fields": {
 				"is_active": "Active school",
@@ -102,7 +102,7 @@
 			},
 			"title": "Status and links"
 		},
-		"SchoolDetailSectionOrganization": {
+		"SchoolsDetailSectionOrganization": {
 			"description": "School operator and contact.",
 			"fields": {
 				"email": {

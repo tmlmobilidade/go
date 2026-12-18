@@ -42,9 +42,4 @@ export const SchoolSchema = BaseDocumentSchema.extend({
 	validation_date: UnixMillisecondsSchema.nullable().default(null),
 });
 
-export const CreateSchoolSchema = SchoolSchema.omit({ _id: true, created_at: true, created_by: true, updated_at: true, updated_by: true });
-export const UpdateSchoolSchema = CreateSchoolSchema.partial();
-
 export type School = z.infer<typeof SchoolSchema>;
-export type CreateSchoolDto = z.infer<typeof CreateSchoolSchema>;
-export type UpdateSchoolDto = z.infer<typeof UpdateSchoolSchema>;
