@@ -1,7 +1,7 @@
 'use client';
 
-import { useSchoolsDetailFormContext } from '@/components/schools/detail/SchoolsDetailForm.context';
-import { Collapsible, DateTimeInput, Grid, Section, StandardFormController, Switch, TextInput } from '@tmlmobilidade/ui';
+import { useSchoolsDetailData } from '@/components/schools/detail/use-schools-detail-data';
+import { Collapsible, DateTimeInput, Grid, Section, Switch, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 /* * */
@@ -13,8 +13,7 @@ export function SchoolsDetailSectionOperations() {
 	// A. Setup variables
 
 	const { t } = useTranslation();
-
-	const { form } = useSchoolsDetailFormContext();
+	const { data } = useSchoolsDetailData();
 
 	//
 	// B. Render components
@@ -24,43 +23,22 @@ export function SchoolsDetailSectionOperations() {
 			description={t('schools:detail.SchoolsDetailSectionOperations.description')}
 			title={t('schools:detail.SchoolsDetailSectionOperations.title')}
 		>
-			<Section padding="lg">
+			<Section>
 				<Grid columns="ab" gap="md">
-					<StandardFormController
-						control={form.control}
-						name="is_active"
-						render={({ field }) => (
-							<Switch
-								checked={field.value ?? false}
-								label={t('schools:detail.SchoolsDetailSectionOperations.fields.is_active')}
-								disabled
-							/>
-						)}
+					<Switch
+						checked={data?.is_active ?? false}
+						label={t('schools:detail.SchoolsDetailSectionOperations.fields.is_active.label')}
+						readOnly
 					/>
-
-					<StandardFormController
-						control={form.control}
-						name="validation_date"
-						render={({ field }) => (
-							<DateTimeInput
-								label={t('schools:detail.SchoolsDetailSectionOperations.fields.validation_date.label')}
-								value={field.value}
-								disabled
-							/>
-						)}
+					<DateTimeInput
+						label={t('schools:detail.SchoolsDetailSectionOperations.fields.validation_date.label')}
+						value={data?.validation_date}
+						readOnly
 					/>
-
-					<StandardFormController
-						control={form.control}
-						name="stops"
-						render={({ field }) => (
-							<TextInput
-								label={t('schools:detail.SchoolsDetailSectionOperations.fields.stops.label')}
-								value={(field.value ?? []).join(', ')}
-								w="100%"
-								readOnly
-							/>
-						)}
+					<TextInput
+						label={t('schools:detail.SchoolsDetailSectionOperations.fields.stops.label')}
+						value={data?.stops?.join(', ') ?? ''}
+						readOnly
 					/>
 				</Grid>
 			</Section>

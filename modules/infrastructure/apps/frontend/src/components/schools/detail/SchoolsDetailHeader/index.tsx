@@ -3,7 +3,7 @@
 import { useSchoolsDetailData } from '@/components/schools/detail/use-schools-detail-data';
 import { useSchoolsDetailSchoolId } from '@/components/schools/detail/use-schools-detail-school-id';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { CloseButton, IdTag, keepUrlParams, Label, PublishStatusDisplay, Toolbar } from '@tmlmobilidade/ui';
+import { CloseButton, IdTag, keepUrlParams, PublishStatusDisplay, Text, Toolbar } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 
 /* * */
@@ -17,8 +17,7 @@ export function SchoolsDetailHeader() {
 	const router = useRouter();
 
 	const { schoolId } = useSchoolsDetailSchoolId();
-
-	const { data: schoolData } = useSchoolsDetailData();
+	const { data } = useSchoolsDetailData();
 
 	//
 	// B. Handle actions
@@ -34,8 +33,8 @@ export function SchoolsDetailHeader() {
 		<Toolbar>
 			<CloseButton onClick={handleClose} type="close" />
 			<IdTag id={schoolId} copyOnClick />
-			<Label size="lg" singleLine>{schoolData?.name}</Label>
-			<PublishStatusDisplay value={schoolData?.publish_status} disabled />
+			<PublishStatusDisplay value={data?.publish_status} disabled />
+			<Text size="base" weight="semibold">{data?.name}</Text>
 		</Toolbar>
 	);
 }

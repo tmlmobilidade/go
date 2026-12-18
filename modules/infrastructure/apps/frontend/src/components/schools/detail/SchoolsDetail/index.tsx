@@ -1,16 +1,14 @@
 'use client';
 
-import { SchoolsDetailFootnote } from '@/components/schools/detail/SchoolsDetailFootnote';
-import { useSchoolsDetailFormContext } from '@/components/schools/detail/SchoolsDetailForm.context';
-import { SchoolsDetailHeader } from '@/components/schools/detail/SchoolsDetailHeader';
-import { SchoolsDetailSectionAddress } from '@/components/schools/detail/SchoolsDetailSectionAddress';
-import { SchoolsDetailSectionAdministrative } from '@/components/schools/detail/SchoolsDetailSectionAdministrative';
-import { SchoolsDetailSectionEducation } from '@/components/schools/detail/SchoolsDetailSectionEducation';
-import { SchoolsDetailSectionGeneral } from '@/components/schools/detail/SchoolsDetailSectionGeneral';
-import { SchoolsDetailSectionOperations } from '@/components/schools/detail/SchoolsDetailSectionOperations';
-import { SchoolsDetailSectionOrganization } from '@/components/schools/detail/SchoolsDetailSectionOrganization';
 import { useSchoolsDetailData } from '@/components/schools/detail/use-schools-detail-data';
-import { ErrorDisplay, LoadingOverlay, Pane } from '@tmlmobilidade/ui';
+import { Divider, Pane } from '@tmlmobilidade/ui';
+
+import { SchoolsDetailFootnote } from '../SchoolsDetailFootnote';
+import { SchoolsDetailHeader } from '../SchoolsDetailHeader';
+import { SchoolsDetailSectionEducation } from '../SchoolsDetailSectionEducation';
+import { SchoolsDetailSectionGeneral } from '../SchoolsDetailSectionGeneral';
+import { SchoolsDetailSectionLocation } from '../SchoolsDetailSectionLocation';
+import { SchoolsDetailSectionOperations } from '../SchoolsDetailSectionOperations';
 
 /* * */
 
@@ -20,27 +18,16 @@ export function SchoolsDetail() {
 	//
 	// A. Setup variables
 
-	const { status } = useSchoolsDetailFormContext();
-
-	const { error } = useSchoolsDetailData();
+	const { isLoading } = useSchoolsDetailData();
 
 	//
 	// B. Render components
 
-	if (status.isLoading) {
-		return <LoadingOverlay />;
-	}
-
-	if (error) {
-		return <ErrorDisplay message={error} />;
-	}
-
 	return (
-		<Pane header={[<SchoolsDetailHeader key="header" />]}>
+		<Pane header={[<SchoolsDetailHeader key="header" />]} isLoading={isLoading}>
+			<Divider />
 			<SchoolsDetailSectionGeneral />
-			<SchoolsDetailSectionOrganization />
-			<SchoolsDetailSectionAddress />
-			<SchoolsDetailSectionAdministrative />
+			<SchoolsDetailSectionLocation />
 			<SchoolsDetailSectionEducation />
 			<SchoolsDetailSectionOperations />
 			<SchoolsDetailFootnote />

@@ -5,94 +5,109 @@
 			"created_by": "School created by",
 			"not_available": "N/A"
 		},
-		"SchoolsDetailSectionAddress": {
+		"SchoolsDetailSectionEducation": {
+			"description": "Education levels and types offered by the school.",
+			"fields": {
+				"artistic": {
+					"label": "Artistic education"
+				},
+				"basic_1": {
+					"label": "1st cycle"
+				},
+				"basic_2": {
+					"label": "2nd cycle"
+				},
+				"basic_3": {
+					"label": "3rd cycle"
+				},
+				"high_school": {
+					"label": "Secondary education"
+				},
+				"other": {
+					"label": "Other education"
+				},
+				"pre_school": {
+					"label": "Pre-school education"
+				},
+				"professional": {
+					"label": "Vocational education"
+				},
+				"special": {
+					"label": "Special education"
+				},
+				"university": {
+					"label": "Higher education"
+				}
+			},
+			"title": "Education"
+		},
+		"SchoolsDetailSectionGeneral": {
+			"description": "General school information.",
+			"fields": {
+				"code": {
+					"label": "Code"
+				},
+				"email": {
+					"label": "Email"
+				},
+				"grouping": {
+					"label": "School group"
+				},
+				"name": {
+					"label": "Name"
+				},
+				"nature": {
+					"label": "Nature"
+				},
+				"period_organization": {
+					"label": "Term organization",
+					"options": {
+						"semester": "Semester",
+						"trimester": "Trimester"
+					}
+				},
+				"url": {
+					"label": "Website"
+				}
+			},
+			"title": "General data"
+		},
+		"SchoolsDetailSectionLocation": {
 			"description": "School address and location.",
 			"fields": {
 				"address": {
-					"label": "Address",
-					"placeholder": "Enter the school address"
+					"label": "Address"
 				},
-				"locality": {
-					"label": "Locality",
-					"placeholder": "Enter the school locality"
+				"coordinates": {
+					"label": "Coordinates"
 				},
-				"parish_name": {
-					"label": "Parish",
-					"placeholder": "Enter the school parish"
-				},
-				"postal_code": {
-					"label": "Postal code",
-					"placeholder": "Enter the school postal code"
-				}
-			},
-			"title": "Location"
-		},
-		"SchoolsDetailSectionAdministrative": {
-			"description": "Administrative identifiers and territorial location.",
-			"fields": {
 				"district_name": {
 					"label": "District"
 				},
+				"locality": {
+					"label": "Locality"
+				},
 				"municipality_name": {
 					"label": "Municipality"
+				},
+				"parish_name": {
+					"label": "Parish"
+				},
+				"postal_code": {
+					"label": "Postal code"
 				},
 				"region_name": {
 					"label": "Region"
 				}
 			},
-			"title": "Administrative data"
-		},
-		"SchoolsDetailSectionEducation": {
-			"description": "Education levels and types offered by the school.",
-			"fields": {
-				"artistic": "Artistic education",
-				"basic_1": "1st cycle",
-				"basic_2": "2nd cycle",
-				"basic_3": "3rd cycle",
-				"high_school": "Secondary education",
-				"other": "Other education",
-				"pre_school": "Pre-school education",
-				"professional": "Vocational education",
-				"special": "Special education",
-				"university": "Higher education"
-			},
-			"title": "Education"
-		},
-		"SchoolsDetailSectionGeneral": {
-			"code": {
-				"label": "Code",
-				"placeholder": "Enter the school code"
-			},
-			"coordinates": {
-				"label": "Coordinates"
-			},
-			"description": "General school information.",
-			"grouping": {
-				"label": "School group",
-				"placeholder": "Enter the school group"
-			},
-			"name": {
-				"label": "Name",
-				"placeholder": "Enter the school name"
-			},
-			"nature": {
-				"label": "Nature",
-				"placeholder": "Enter the school nature"
-			},
-			"period_organization": {
-				"label": "Term organization",
-				"options": {
-					"semester": "Semester",
-					"trimester": "Trimester"
-				},
-				"placeholder": "Select the term organization"
-			},
-			"title": "General data"
+			"title": "Location"
 		},
 		"SchoolsDetailSectionOperations": {
 			"description": "Validation status, activity and associated stops.",
 			"fields": {
-				"is_active": "Active school",
+				"is_active": {
+					"label": "Active school"
+				},
 				"stops": {
 					"label": "Associated stops"
 				},
@@ -101,20 +116,6 @@
 				}
 			},
 			"title": "Status and links"
-		},
-		"SchoolsDetailSectionOrganization": {
-			"description": "School operator and contact.",
-			"fields": {
-				"email": {
-					"label": "Email",
-					"placeholder": "Enter the school email"
-				},
-				"url": {
-					"label": "Website",
-					"placeholder": "Enter the school website"
-				}
-			},
-			"title": "Organization and contact"
 		}
 	},
 	"list": {
