@@ -32,6 +32,7 @@ export async function publishAgencies(agencyIds: string[]) {
 				positions_enabled: agencyData.open_data.services.positions_enabled,
 				service_alerts_enabled: agencyData.open_data.services.service_alerts_enabled,
 			},
+			short_name: agencyData.short_name,
 			timezone: agencyData.timezone,
 			website_url: agencyData.open_data.details.website_url,
 		});
