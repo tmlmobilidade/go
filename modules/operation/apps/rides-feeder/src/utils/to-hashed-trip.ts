@@ -1,6 +1,5 @@
 /* * */
 
-import { toMetersFromKilometersOrMeters } from '@tmlmobilidade/geo';
 import { type GtfsStrictV30Stops, type GtfsStrictV30StopTimes, type GtfsStrictV30Trips } from '@tmlmobilidade/go-types-gtfs-strict';
 import { type CreateHashedTrip, CreateHashedTripSchema, type HashedTrip, HashedTripSchema, type Plan } from '@tmlmobilidade/go-types-operation';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
@@ -26,8 +25,6 @@ export function toHashedTrip(planData: Plan, tripData: GtfsStrictV30Trips, stopT
 
 	const sortedStopTimesData = stopTimesData?.sort((a, b) => a.stop_sequence - b.stop_sequence);
 
-	const lastStopTime = sortedStopTimesData[sortedStopTimesData.length - 1];
-
 	//
 	// Build the HashedTrip data, including formatting the path data by combining
 	// properties from stop_times and stops. Sort it by stop_sequence to ensure
@@ -39,8 +36,6 @@ export function toHashedTrip(planData: Plan, tripData: GtfsStrictV30Trips, stopT
 		// Get the corresponding stop data for this stop_time
 		const stopData = stopsData.find(stop => stop.stop_id === stopTime.stop_id);
 		if (!stopData) throw new Error(`Stop "${stopTime.stop_id}" not found for trip "${tripData.trip_id}" for Plan "${planData._id}".`);
-		// Normalize the shape_dist_traveled to meters, if necessary
-		const normalizedShapeDistTraveled = toMetersFromKilometersOrMeters(stopTime.shape_dist_traveled, lastStopTime.shape_dist_traveled);
 		// Validate this stop_time in the schema
 		const validatedCreateHashedTripItem = CreateHashedTripSchema.parse({
 			agency_id: planData.agency_id,
@@ -48,7 +43,7 @@ export function toHashedTrip(planData: Plan, tripData: GtfsStrictV30Trips, stopT
 			departure_time: stopTime.departure_time,
 			drop_off_type: stopTime.drop_off_type,
 			pickup_type: stopTime.pickup_type,
-			shape_dist_traveled: normalizedShapeDistTraveled,
+			shape_dist_traveled: stopTime.shape_dist_traveled,
 			shape_id: tripData.shape_id,
 			stop_id: stopTime.stop_id,
 			stop_lat: stopData.stop_lat,

@@ -1,6 +1,5 @@
 /* * */
 
-import { toMetersFromKilometersOrMeters } from '@tmlmobilidade/geo';
 import { GeoJsonLineStringGeometrySchema } from '@tmlmobilidade/go-types-geo';
 import { type GtfsStrictV30Shapes, type GtfsStrictV30Trips } from '@tmlmobilidade/go-types-gtfs-strict';
 import { CreateHashedShapeSchema, type HashedShape, HashedShapeSchema, type Plan } from '@tmlmobilidade/go-types-operation';
@@ -38,7 +37,7 @@ export function toHashedShape(planData: Plan, tripData: GtfsStrictV30Trips, shap
 	const firstShapePoint = sortedShapeData[0];
 	const lastShapePoint = sortedShapeData[sortedShapeData.length - 1];
 
-	const extensionScheduledInMeters = Math.round(toMetersFromKilometersOrMeters(lastShapePoint.shape_dist_traveled, firstShapePoint.shape_dist_traveled));
+	const extensionScheduledInMeters = Math.round(lastShapePoint.shape_dist_traveled - firstShapePoint.shape_dist_traveled);
 
 	//
 	// Hash the object contents and check if it already exists in the database.
