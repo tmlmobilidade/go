@@ -100,7 +100,7 @@ export async function calculatePlanStatisticsTask() {
 	// Fetch the plans that are ready for statistics. A plan is ready when the organizer
 	// has normalized its current hash and the statistics have not yet been calculated for that hash.
 
-	const plans = await goDb.operation.plans.findMany({
+	const allPlans = await goDb.operation.plans.findMany({
 		'$expr': {
 			$and: [
 				{ $eq: ['$hash', '$apps.organizer.last_hash'] },
@@ -111,15 +111,15 @@ export async function calculatePlanStatisticsTask() {
 		'attachments.operation_gtfs_normalized': { $ne: null },
 	});
 
-	Logger.info({ message: `Found ${plans.length} plans pending statistics.` });
+	Logger.info({ message: `Found ${allPlans.length} plans pending statistics.` });
 
 	//
 	// Process plans sequentially so only one GTFS import runs at a time.
 
-	for (const plan of plans) {
+	for (const [index, planData] of allPlans.entries()) {
 		//
 
-		const fileId = plan.attachments.operation_gtfs_normalized;
+		const fileId = planData.attachments.operation_gtfs_normalized;
 		if (!fileId) continue;
 
 		try {
@@ -128,23 +128,23 @@ export async function calculatePlanStatisticsTask() {
 			//
 			// Mark the plan as processing so the frontend shows that statistics are being calculated.
 
-			await setPlanStatus(plan._id, 'plans_statistics', 'processing');
+			await setPlanStatus(planData._id, 'plans_statistics', 'processing');
 
 			//
 			// Import the normalized GTFS and calculate the trips, lines and VKM.
 
-			Logger.info({ message: `Importing normalized GTFS for plan "${plan._id}" to calculate statistics.` });
+			Logger.info({ message: `[${allPlans.length - index}/${allPlans.length}] Processing plan ${planData._id}` });
 
-			const gtfsStatistics = await calculateStatisticsFromFile(fileId, plan.active_from, plan.active_until);
+			const gtfsStatistics = await calculateStatisticsFromFile(fileId, planData.active_from, planData.active_until);
 
 			//
 			// Calculate the estimated cost with the agency's current price per kilometer.
 
-			const agency = await goDb.core.agencies.findById(plan.agency_id, { projection: { 'financials.price_per_km': 1 } });
+			const agencyData = await goDb.core.agencies.findById(planData.agency_id, { projection: { 'financials.price_per_km': 1 } });
 
 			const statistics: PlanStatistics = {
 				...gtfsStatistics,
-				...resolvePlanCost(gtfsStatistics.vkm_count, agency?.financials?.price_per_km),
+				...resolvePlanCost(gtfsStatistics.vkm_count, agencyData?.financials?.price_per_km),
 			};
 
 			//
@@ -156,11 +156,11 @@ export async function calculatePlanStatisticsTask() {
 
 			const updateResult = await plansCollection.updateOne(
 				{
-					'_id': plan._id,
-					'apps.organizer.last_hash': plan.hash,
+					'_id': planData._id,
+					'apps.organizer.last_hash': planData.hash,
 					'apps.organizer.status': 'complete',
 					'attachments.operation_gtfs_normalized': fileId,
-					'hash': plan.hash,
+					'hash': planData.hash,
 				},
 				{
 					$set: {
@@ -171,13 +171,13 @@ export async function calculatePlanStatisticsTask() {
 			);
 
 			if (!updateResult.matchedCount) {
-				throw new Error(`Source changed while processing statistics for plan "${plan._id}".`);
+				throw new Error(`Source changed while processing statistics for plan "${planData._id}".`);
 			}
 
 			//
 			// Store the processed hash so this plan is not selected again until it changes.
 
-			await setPlanStatus(plan._id, 'plans_statistics', 'complete', plan.hash);
+			await setPlanStatus(planData._id, 'plans_statistics', 'complete', planData.hash);
 
 			//
 			// Log a summary of the calculated statistics.
@@ -189,13 +189,13 @@ export async function calculatePlanStatisticsTask() {
 
 			const vkmLabel = new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(statistics.vkm_count);
 
-			Logger.success(`Calculated statistics for plan "${plan._id}". Trips: ${statistics.trip_count}. Lines: ${statistics.line_count}. VKM: ${vkmLabel} km. Estimated cost: ${costLabel}.`);
+			Logger.success(`Calculated statistics for plan "${planData._id}". Trips: ${statistics.trip_count}. Lines: ${statistics.line_count}. VKM: ${vkmLabel} km. Estimated cost: ${costLabel}.`);
 
 			//
 		} catch (error) {
-			Logger.error({ error, message: `Error processing plan "${plan._id}".` });
+			Logger.error({ error, message: `Error processing plan "${planData._id}".` });
 			// Store the hash so the plan stays in error until its hash changes or it is manually reprocessed.
-			await setPlanStatus(plan._id, 'plans_statistics', 'error', plan.hash);
+			await setPlanStatus(planData._id, 'plans_statistics', 'error', planData.hash);
 		}
 	}
 }

@@ -18,7 +18,7 @@ export const PlanStatisticsSchema = z.object({
 });
 
 /** Processing metadata and results belonging to the plan statistics task. */
-export const PlanAppStatisticsSchema = z.object({
+export const PlanAppPlansStatisticsSchema = z.object({
 	last_hash: z.string().nullable().default(null),
 	message: z.string().nullable().default(null),
 	statistics: PlanStatisticsSchema.nullable().default(null),
@@ -27,4 +27,4 @@ export const PlanAppStatisticsSchema = z.object({
 }).prefault({});
 
 export type PlanStatistics = z.infer<typeof PlanStatisticsSchema>;
-export type PlanAppStatistics = z.infer<typeof PlanAppStatisticsSchema>;
+export type PlanAppPlansStatistics = z.infer<typeof PlanAppPlansStatisticsSchema>;

@@ -3,7 +3,7 @@
 import { type PlanStatistics } from '@tmlmobilidade/go-types-operation';
 import { type GtfsSQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 
-import { calculateTotalVkms } from './calculate-trip-vkms.js';
+import { calculateTotalVkms } from './calculate-total-vkms.js';
 import { countLines } from './count-lines.js';
 import { countTrips } from './count-trips.js';
 
