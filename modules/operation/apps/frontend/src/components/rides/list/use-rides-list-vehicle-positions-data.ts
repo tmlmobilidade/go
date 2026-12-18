@@ -1,7 +1,7 @@
 'use client';
 
-import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { getBaseGeoJsonFeatureCollection, transformVehicleDataIntoGeoJsonFeature } from '@tmlmobilidade/geo';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type HubV1ApiVehiclePosition } from '@tmlmobilidade/go-types-hub';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData, useMeUser } from '@tmlmobilidade/ui';
@@ -10,7 +10,7 @@ import useSWR from 'swr';
 
 /* * */
 
-interface UseVehiclesPositionsDataReturnType {
+interface UseRidesListVehiclePositionsDataReturnType {
 	data: HubV1ApiVehiclePosition[]
 	error: null | string
 	geoJson: GeoJSON.FeatureCollection<GeoJSON.Point, GeoJSON.GeoJsonProperties> | undefined
@@ -20,9 +20,9 @@ interface UseVehiclesPositionsDataReturnType {
 }
 
 /**
- * Hook to fetch live vehicle positions for the fleet map.
+ * Fetch live vehicle positions for the rides map.
  */
-export function useVehiclesPositionsData(): UseVehiclesPositionsDataReturnType {
+export function useRidesListVehiclePositionsData(): UseRidesListVehiclePositionsDataReturnType {
 	//
 
 	//
