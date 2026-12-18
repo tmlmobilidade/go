@@ -1,17 +1,18 @@
 'use client';
 
-import { useVehiclesPositionsData } from '@/components/vehicles/shared/use-vehicles-positions-data';
 import { MapOverlayVehicles, MapView } from '@tmlmobilidade/ui';
+
+import { useRidesListVehiclePositionsData } from '../use-rides-list-vehicle-positions-data';
 
 /* * */
 
-export function VehiclesListMap() {
+export function RidesListMap() {
 	//
 
 	//
 	// A. Setup variables
 
-	const { geoJson } = useVehiclesPositionsData();
+	const { geoJson } = useRidesListVehiclePositionsData();
 
 	//
 	// B. Render components
