@@ -11,8 +11,8 @@ export default function Layout({ children }: PropsWithChildren) {
 		<PanesManager
 			id="schools"
 			panes={[
-				<SchoolsList key="schools-list" />,
-				<Fragment key="schools-detail">{children}</Fragment>,
+				<SchoolsList key="list" />,
+				<Fragment key="children">{children}</Fragment>,
 			]}
 		/>
 	);

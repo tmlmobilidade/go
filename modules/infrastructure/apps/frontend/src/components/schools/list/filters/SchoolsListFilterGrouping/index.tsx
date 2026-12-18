@@ -23,7 +23,7 @@ export function SchoolsListFilterGrouping() {
 	return (
 		<ListFilter
 			active={filterGrouping.isActive}
-			label={t('schools:list.filters.grouping.label')}
+			label={t('schools:list.SchoolsListFilterGrouping.label')}
 			onChange={filterGrouping.set}
 			options={filterGrouping.options}
 			isMultiple

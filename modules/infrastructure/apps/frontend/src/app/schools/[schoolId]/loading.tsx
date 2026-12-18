@@ -1,9 +1,9 @@
-'use client';
+/* * */
 
 import { LoadingOverlay } from '@tmlmobilidade/ui';
 
 /* * */
 
-export default function Loading() {
+export default async function Loading() {
 	return <LoadingOverlay />;
 }

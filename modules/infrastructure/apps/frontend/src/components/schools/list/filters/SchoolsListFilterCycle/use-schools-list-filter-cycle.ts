@@ -13,7 +13,7 @@ export function useSchoolsListFilterCycle(): UseFilterStateListReturnType<School
 	const { t } = useTranslation();
 
 	const options = useMemo(() => SchoolCycleValues.map(item => ({
-		label: t(`schools:list.filters.cycle.options.${item}`),
+		label: t(`schools:list.SchoolsListFilterCycle.options.${item}`),
 		value: item,
 	})), [t]);
 

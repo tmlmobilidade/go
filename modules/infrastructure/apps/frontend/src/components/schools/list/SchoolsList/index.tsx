@@ -1,6 +1,5 @@
 'use client';
 
-import { useSchoolsDetailSchoolId } from '@/components/schools/detail/use-schools-detail-school-id';
 import { SchoolsListFiltersBar } from '@/components/schools/list/filters/SchoolsListFiltersBar';
 import { SchoolsListHeader } from '@/components/schools/list/SchoolsListHeader';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
@@ -9,6 +8,7 @@ import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, keepUrlParams, Pa
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 
+import { useSchoolsDetailSchoolId } from '../../detail/use-schools-detail-school-id';
 import { useSchoolsListData } from '../use-schools-list-data';
 
 /* * */

@@ -23,7 +23,7 @@ export function SchoolsListFilterCycle() {
 	return (
 		<ListFilter
 			active={filterCycle.isActive}
-			label={t('schools:list.filters.cycle.label')}
+			label={t('schools:list.SchoolsListFilterCycle.label')}
 			onChange={filterCycle.set}
 			options={filterCycle.options}
 			isMultiple

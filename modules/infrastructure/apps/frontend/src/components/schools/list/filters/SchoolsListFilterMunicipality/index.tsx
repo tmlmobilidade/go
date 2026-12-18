@@ -23,7 +23,7 @@ export function SchoolsListFilterMunicipality() {
 	return (
 		<ListFilter
 			active={filterMunicipality.isActive}
-			label={t('schools:list.filters.municipality.label')}
+			label={t('schools:list.SchoolsListFilterMunicipality.label')}
 			onChange={filterMunicipality.set}
 			options={filterMunicipality.options}
 			isMultiple

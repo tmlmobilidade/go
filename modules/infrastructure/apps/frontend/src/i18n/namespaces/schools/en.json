@@ -135,31 +135,29 @@
 				}
 			}
 		},
+		"SchoolsListFilterCycle": {
+			"label": "Cycle",
+			"options": {
+				"artistic": "Artistic education",
+				"basic_1": "1st cycle",
+				"basic_2": "2nd cycle",
+				"basic_3": "3rd cycle",
+				"high_school": "Secondary education",
+				"other": "Other education",
+				"pre_school": "Pre-school education",
+				"professional": "Vocational education",
+				"special": "Special education",
+				"university": "Higher education"
+			}
+		},
+		"SchoolsListFilterGrouping": {
+			"label": "School group"
+		},
+		"SchoolsListFilterMunicipality": {
+			"label": "Municipality"
+		},
 		"SchoolsListHeader": {
 			"title": "Schools"
-		},
-		"filters": {
-			"cycle": {
-				"label": "Cycle",
-				"options": {
-					"artistic": "Artistic education",
-					"basic_1": "1st cycle",
-					"basic_2": "2nd cycle",
-					"basic_3": "3rd cycle",
-					"high_school": "Secondary education",
-					"other": "Other education",
-					"pre_school": "Pre-school education",
-					"professional": "Vocational education",
-					"special": "Special education",
-					"university": "Higher education"
-				}
-			},
-			"grouping": {
-				"label": "School group"
-			},
-			"municipality": {
-				"label": "Municipality"
-			}
 		}
 	}
 }
