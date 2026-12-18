@@ -65,8 +65,9 @@ stompClient.onStompError = (stompFrame) => {
  * Handle WebSocket connection errors.
  * @returns A promise that resolves when the connection is closed.
  */
-stompClient.onWebSocketError = () => {
-	Logger.error({ message: 'SIGA WebSocket connection error.' });
+stompClient.onWebSocketError = (error) => {
+	console.log(error);
+	Logger.error({ error, message: 'SIGA WebSocket connection error.' });
 };
 
 /**
