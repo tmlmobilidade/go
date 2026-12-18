@@ -1,4 +1,11 @@
-export { pushUptime } from './push.js';
-export type { PushUptimeOptions, UptimeStatus } from './push.js';
-export { UPTIME_REGISTRY } from './registry.js';
-export type { UptimeApp, UptimeModule } from './registry.js';
+/* * */
+
+import { push } from './push/push.js';
+
+/**
+ * Provides a unified interface for monitoring uptime status of applications and modules.
+ * Currently supports sending heartbeat signals to Uptime Kuma Push monitors.
+ */
+export const UptimeMonitor = {
+	push,
+};
