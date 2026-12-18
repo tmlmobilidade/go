@@ -2,7 +2,6 @@
  * Uptime Kuma Push URLs by module and app folder name.
  * Telemetry only sends from `prd`; empty / missing entries no-op.
  */
-
 export const UPTIME_REGISTRY = Object.freeze({
 
 	apex: {

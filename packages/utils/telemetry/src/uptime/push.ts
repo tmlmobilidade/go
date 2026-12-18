@@ -1,14 +1,14 @@
 /* * */
 
-import { type UptimeApp, type UptimeModule, UPTIME_REGISTRY } from './registry.js';
+import { UPTIME_REGISTRY, type UptimeApp, type UptimeModule } from './registry.js';
 
-export type UptimeStatus = 'up' | 'down';
+export type UptimeStatus = 'down' | 'up';
 
-export type PushUptimeOptions = {
-	status?: UptimeStatus
+export interface PushUptimeOptions {
 	msg?: string
 	pingMs?: number
-};
+	status?: UptimeStatus
+}
 
 /** Keep well under Kuma’s typical 60s push timeout. */
 const UP_INTERVAL_MS = 15_000;
@@ -55,8 +55,7 @@ export async function pushUptime<Mod extends UptimeModule>(
 
 	if (status === 'down') {
 		healthy.set(key, false);
-	}
-	else {
+	} else {
 		// Optimistic: keep trying even if this fetch fails (network blip).
 		healthy.set(key, true);
 		ensureKeepalive(module, app);
@@ -75,8 +74,7 @@ export async function pushUptime<Mod extends UptimeModule>(
 
 	try {
 		await fetch(url, { method: 'GET', signal: AbortSignal.timeout(5_000) });
-	}
-	catch {
+	} catch {
 		// ignore — keepalive will retry
 	}
 }
