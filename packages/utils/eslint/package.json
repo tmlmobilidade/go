@@ -35,7 +35,7 @@
 	},
 	"dependencies": {
 		"@eslint/js": "10.0.1",
-		"@next/eslint-plugin-next": "16.5.1",
+		"@next/eslint-plugin-next": "16.5.3",
 		"@stylistic/eslint-plugin": "6.1.0",
 		"eslint": "10.17.0",
 		"eslint-plugin-import": "2.32.0",
@@ -47,7 +47,7 @@
 		"stylelint": "18.2.0",
 		"stylelint-config-recess-order": "7.10.2",
 		"stylelint-config-standard": "41.1.0",
-		"typescript-eslint": "8.75.0"
+		"typescript-eslint": "8.76.0"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
