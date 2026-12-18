@@ -20,19 +20,26 @@ export async function extractOfferZonesV1(context: ExtractionTaskContext, extrac
 	//
 
 	//
-	// Prepare filters and current permissions
+	// Prepare filters and permissions
 
 	const pipeline = await buildZonesExtractionQuery(extraction);
+
+	//
+	// Fetch zones matching the filters and permissions
+
 	const foundZones = await goDb.offer.zones.aggregate(pipeline);
 
 	//
-	// Write the header even when no zones match the filters
+	// Prepare the CSV file and batch writer
+	//
+	// The geometry is left out: GeoJSON polygons do not fit in a CSV cell.
 
 	const csvColumns = ['_id', 'code', 'name', 'agency_ids'] satisfies (keyof OfferZonesV1OutputRow)[];
 	const fileName = `offer-zones-v1-${extraction._id}.csv`;
 	const outputFilePath = path.join(context.output_path, fileName);
 	const csvHeader = csvStringify([], { columns: csvColumns, header: true });
 
+	// Write the header before processing zones so empty results still produce a valid CSV.
 	fs.writeFileSync(outputFilePath, csvHeader, { encoding: 'utf-8', flush: true });
 
 	const csvWriter = new BatchWriter<OfferZonesV1OutputRow>({
@@ -40,7 +47,7 @@ export async function extractOfferZonesV1(context: ExtractionTaskContext, extrac
 		insertFn: async (outputRows) => {
 			const csvData = csvStringify(outputRows, {
 				cast: {
-					// Match alert exports: keep each record on a single CSV line.
+					// Replace line breaks inside cells so each zone occupies a single CSV line.
 					string: cellValue => cellValue.replaceAll(/[\r\n\u2028\u2029]+/g, ' '),
 				},
 				columns: csvColumns,
@@ -48,7 +55,7 @@ export async function extractOfferZonesV1(context: ExtractionTaskContext, extrac
 			});
 			fs.appendFileSync(outputFilePath, csvData, { encoding: 'utf-8', flush: true });
 		},
-		// Retrying a partially written append could duplicate rows.
+		// Do not retry appends: a partially written batch could be duplicated.
 		max_retries: 0,
 		title: 'offer_zones_v1',
 	});
@@ -57,7 +64,13 @@ export async function extractOfferZonesV1(context: ExtractionTaskContext, extrac
 	// Parse the aggregation result into CSV
 
 	for (const foundZone of foundZones) {
+		//
+
+		//
+		// Format the output row
+
 		const outputRow = parseZonesExtraction(foundZone);
+
 		const validatedOutputRow = OfferZonesV1OutputRowSchema.parse(outputRow);
 
 		await csvWriter.write(validatedOutputRow);
