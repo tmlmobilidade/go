@@ -30,13 +30,13 @@
 		"@tmlmobilidade/go-consts-environment": "*",
 		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-types-shared": "*",
-		"next": "16.5.1",
+		"next": "16.5.3",
 		"react": "19.3.1",
 		"react-dom": "19.3.1"
 	},
 	"devDependencies": {
 		"@types/node": "26.6.12",
-		"@types/react": "19.3.3",
+		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
 		"tsx": "4.23.16",
 		"typescript": "6.0.3"

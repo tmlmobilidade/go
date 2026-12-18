@@ -68,6 +68,7 @@ stompClient.onStompError = (stompFrame) => {
  * @returns A promise that resolves when the connection is closed.
  */
 stompClient.onWebSocketError = () => {
+  console.log(error);
 	Logger.error({ message: 'SIGA WebSocket connection error.' });
 	void pushUptime('tracker', 'pt-imt-siga-ws-stream', { msg: 'websocket failed', status: 'down' });
 };

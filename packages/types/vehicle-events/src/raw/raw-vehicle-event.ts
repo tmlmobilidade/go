@@ -13,7 +13,8 @@ import { RawVehicleEventPtImtSigaRodoesteV1Schema } from '@/raw/pt/imt/siga/rodo
 import { RawVehicleEventPtTmlCcflV1Schema } from '@/raw/pt/tml/ccfl/v1.js';
 import { RawVehicleEventPtTmlCmAlsaV1Schema } from '@/raw/pt/tml/cm/alsa/v1.js';
 import { RawVehicleEventPtTmlCmRlV1Schema } from '@/raw/pt/tml/cm/rl/v1.js';
-import { RawVehicleEventPtTmlCmTstV1Schema } from '@/raw/pt/tml/cm/tst/v1.js';
+import { RawVehicleEventPtTmlCmTstV1Schema } from '@/raw/pt/tml/cm/tst/v1/v1.js';
+import { RawVehicleEventPtTmlCmTstV2Schema } from '@/raw/pt/tml/cm/tst/v2/v2.js';
 import { RawVehicleEventPtTmlCmVaV1Schema } from '@/raw/pt/tml/cm/va/v1.js';
 import { RawVehicleEventPtTmlCpV1Schema } from '@/raw/pt/tml/cp/v1.js';
 import { RawVehicleEventPtTmlFertagusV1Schema } from '@/raw/pt/tml/fertagus/v1.js';
@@ -46,6 +47,7 @@ export const RawVehicleEventSchema = z.discriminatedUnion('version', [
 	RawVehicleEventPtTmlCmAlsaV1Schema,
 	RawVehicleEventPtTmlCmRlV1Schema,
 	RawVehicleEventPtTmlCmTstV1Schema,
+	RawVehicleEventPtTmlCmTstV2Schema,
 	RawVehicleEventPtTmlCmVaV1Schema,
 	RawVehicleEventPtTmlCpV1Schema,
 	RawVehicleEventPtTmlFertagusV1Schema,

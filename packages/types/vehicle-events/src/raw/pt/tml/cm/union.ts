@@ -2,18 +2,18 @@
 
 import { z } from 'zod';
 
-import { RawVehicleEventPtTmlCmAlsaV1Schema } from './alsa/v1.js';
-import { RawVehicleEventPtTmlCmRlV1Schema } from './rl/v1.js';
-import { RawVehicleEventPtTmlCmTstV1Schema } from './tst/v1.js';
-import { RawVehicleEventPtTmlCmVaV1Schema } from './va/v1.js';
+import { RawVehicleEventPtTmlCmAlsaSchema } from './alsa/union.js';
+import { RawVehicleEventPtTmlCmRlSchema } from './rl/union.js';
+import { RawVehicleEventPtTmlCmTstSchema } from './tst/union.js';
+import { RawVehicleEventPtTmlCmVaSchema } from './va/union.js';
 
 /* * */
 
 export const RawVehicleEventPtTmlCmSchema = z.discriminatedUnion('version', [
-	RawVehicleEventPtTmlCmAlsaV1Schema,
-	RawVehicleEventPtTmlCmRlV1Schema,
-	RawVehicleEventPtTmlCmTstV1Schema,
-	RawVehicleEventPtTmlCmVaV1Schema,
+	RawVehicleEventPtTmlCmAlsaSchema,
+	RawVehicleEventPtTmlCmRlSchema,
+	RawVehicleEventPtTmlCmTstSchema,
+	RawVehicleEventPtTmlCmVaSchema,
 ]);
 
 export type RawVehicleEventPtTmlCm = z.infer<typeof RawVehicleEventPtTmlCmSchema>;
