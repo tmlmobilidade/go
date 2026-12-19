@@ -26,14 +26,20 @@ export async function push<Module extends UptimeMonitorRegistyModule>(module: Mo
 	//
 
 	//
-	// Retrieve the correct URL for the specified module, app and environment
-	// from the uptime registry. Skip if no URL is available.
+	// Skip if not in production, as monitoring uptime
+	// is only relevant in the production environment.
 
 	const currentEnvironment = getNormalizedEnvironment();
 
-	const pushUrl = UptimeMonitorPushRegistryValues[module][app][currentEnvironment];
+	if (currentEnvironment !== 'prd') return;
 
-	if (!pushUrl) return;
+	//
+	// Retrieve the correct URL for the specified module and app
+	// from the uptime registry. Skip if no URL is available.
+
+	const pushUrl = UptimeMonitorPushRegistryValues[module][app];
+
+	if (!pushUrl || typeof pushUrl !== 'string') return;
 
 	//
 	// Prepare the URL based on the given status.
@@ -50,6 +56,6 @@ export async function push<Module extends UptimeMonitorRegistyModule>(module: Mo
 	try {
 		fetch(preparedUrl, { method: 'GET', signal: AbortSignal.timeout(5_000) });
 	} catch {
-		console.log(`Uptime push failed for module: ${module}, app: ${String(app)}, environment: ${currentEnvironment}`);
+		console.log(`Uptime push failed for module: "${module}" app: "${String(app)}"`);
 	}
 }
