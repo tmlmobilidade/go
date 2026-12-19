@@ -22,7 +22,7 @@ type UptimeMonitorRegistyApp<Module extends UptimeMonitorRegistyModule> = keyof 
  * @param app The app within the specified module.
  * @param status The status to report ('up' or 'down'). Defaults to 'up' if not explicitly specified.
  */
-export async function push<Module extends UptimeMonitorRegistyModule>(module: Module, app: UptimeMonitorRegistyApp<Module>, status: 'down' | 'up'): Promise<void> {
+export async function push<Module extends UptimeMonitorRegistyModule>(module: Module, app: UptimeMonitorRegistyApp<Module>, status: 'down' | 'up' = 'up'): Promise<void> {
 	//
 
 	//

@@ -1,13 +1,13 @@
 /* * */
 
-import { imtSigaHfWriter } from '@/utils/writers.js';
 import { type HashableRawVehicleEvent, type RawVehicleEventPtImtSigaHfV1, type RawVehicleEventPtImtSigaHfV1PayloadVehicleTelemetry, RawVehicleEventPtImtSigaHfV1PayloadVehicleTelemetrySchema, RawVehicleEventPtImtSigaHfV1Schema } from '@tmlmobilidade/go-types-vehicle-events';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { Logger } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, UptimeMonitor } from '@tmlmobilidade/go-utils-telemetry';
 import crypto from 'node:crypto';
 
 import { SIGA_DATE_FORMAT, type WebSocketSubscriptionConfig } from '../configs.js';
 import { messagesCache } from '../utils/messages-cache.js';
+import { imtSigaHfWriter } from '../utils/writers.js';
 
 /* * */
 
@@ -90,9 +90,7 @@ export async function handleHfTelemetryMessage(config: WebSocketSubscriptionConf
 		return;
 	}
 
-	await imtSigaHfWriter.write(validatedRawVehicleEvent);
-
-	//
-	// Report the successful insertion of the raw vehicle event.
-	// telemetry uptime push
+	await imtSigaHfWriter.write(validatedRawVehicleEvent, {
+		writeCallback: () => UptimeMonitor.push('tracker', 'pt-imt-siga-ws-stream'),
+	});
 }
