@@ -4,7 +4,7 @@ import { parsePcgiTransactionEntityIntoRawApexTransaction } from '@tmlmobilidade
 import { rawDb } from '@tmlmobilidade/go-interfaces-rawdb';
 import { type RawApexTransaction } from '@tmlmobilidade/go-types-apex';
 import { BatchWriter } from '@tmlmobilidade/go-utils-exec';
-import { Logger } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, UptimeMonitor } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */
 
@@ -48,7 +48,9 @@ export async function processPcgiTransactionEntity(databaseOperation) {
 
 	try {
 		const parsedDocument = parsePcgiTransactionEntityIntoRawApexTransaction(databaseOperation.fullDocument);
-		await writer.write(parsedDocument);
+		await writer.write(parsedDocument, {
+			writeCallback: () => UptimeMonitor.push('apex', 'pcgi-stream'),
+		});
 	} catch (error) {
 		Logger.error({ attributes: { document: databaseOperation.fullDocument }, error, message: `Error transforming APEX Transaction: ${databaseOperation.fullDocument.transaction.transactionId}: Reason: ${error.message}` });
 	}
