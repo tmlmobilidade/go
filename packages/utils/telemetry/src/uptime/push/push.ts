@@ -54,7 +54,7 @@ export async function push<Module extends UptimeMonitorRegistyModule>(module: Mo
 	// Do not wait for the response; fire-and-forget.
 
 	try {
-		fetch(preparedUrl, { method: 'GET', signal: AbortSignal.timeout(5_000) });
+		await fetch(preparedUrl);
 	} catch {
 		console.log(`Uptime push failed for module: "${module}" app: "${String(app)}"`);
 	}
