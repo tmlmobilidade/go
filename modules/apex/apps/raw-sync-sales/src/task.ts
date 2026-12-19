@@ -112,10 +112,7 @@ export async function syncApexSales(timeChunk: PerformInTimeChunksItem) {
 				let parseResult: null | SimplifiedApexOnBoardSale = null;
 				if (sourceDbDocument.version === 'sale-3.0') parseResult = parseRawApexTransactionSaleV30IntoSimplifiedApexOnBoardSale(sourceDbDocument);
 				if (!parseResult) return;
-				await writer.write(parseResult, {
-					flushCallback: setRidesAsWaiting,
-					writeCallback: () => UptimeMonitor.push('apex', 'raw-sync-sales'),
-				});
+				await writer.write(parseResult, { flushCallback: setRidesAsWaiting });
 			} catch (error) {
 				const errorMessage = error instanceof ZodError
 					? error.issues.map(issue => `${issue.path.join('.')} ${issue.message}`).join('; ')
@@ -125,4 +122,6 @@ export async function syncApexSales(timeChunk: PerformInTimeChunksItem) {
 		},
 
 	});
+
+	UptimeMonitor.push('apex', 'raw-sync-sales');
 }

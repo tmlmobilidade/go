@@ -111,9 +111,7 @@ export async function syncApexInspectionDecisions(timeChunk: PerformInTimeChunks
 				let parseResult: null | SimplifiedApexInspectionDecision = null;
 				if (sourceDbDocument.version === 'inspection-decision-2.0') parseResult = parseRawApexTransactionInspectionDecisionV20IntoSimplifiedApexInspectionDecision(sourceDbDocument);
 				if (!parseResult) return;
-				await writer.write(parseResult, {
-					writeCallback: () => UptimeMonitor.push('apex', 'raw-sync-inspection-decisions'),
-				});
+				await writer.write(parseResult);
 			} catch (error) {
 				const errorMessage = error instanceof ZodError
 					? error.issues.map(issue => `${issue.path.join('.')} ${issue.message}`).join('; ')
@@ -124,5 +122,5 @@ export async function syncApexInspectionDecisions(timeChunk: PerformInTimeChunks
 
 	});
 
-	//
+	UptimeMonitor.push('apex', 'raw-sync-inspection-decisions');
 }
