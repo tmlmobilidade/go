@@ -95,15 +95,15 @@ export async function syncPcgiTransactionEntities(timeChunk: PerformInTimeChunks
 		try {
 			// Transform the document into a RawApexTransaction
 			const parsedDocument = parsePcgiTransactionEntityIntoRawApexTransaction(document);
-			await writer.write(parsedDocument, {
-				writeCallback: () => UptimeMonitor.push('apex', 'pcgi-sync'),
-			});
+			await writer.write(parsedDocument);
 		} catch (error) {
 			Logger.error({ attributes: { document }, error, message: `Error transforming APEX Transaction: ${document.transactionId}: Reason: ${error.message}` });
 		}
 	}
 
 	await writer.flush();
+
+	UptimeMonitor.push('apex', 'pcgi-sync');
 
 	Logger.success(`[APEX Tx] Chunk ${timeChunk.total - timeChunk.index} took ${timeChunkTimer.get()}`);
 };
