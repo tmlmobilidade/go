@@ -7,7 +7,7 @@ import { rawDb } from '@tmlmobilidade/go-interfaces-rawdb';
 import { type RawApexTransaction, type SimplifiedApexOnBoardSale } from '@tmlmobilidade/go-types-apex';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { BatchWriter, performInChunks, type PerformInTimeChunksItem, replicate } from '@tmlmobilidade/go-utils-exec';
-import { Logger } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, UptimeMonitor } from '@tmlmobilidade/go-utils-telemetry';
 import { type Filter } from 'mongodb';
 import { ZodError } from 'zod';
 
@@ -112,7 +112,10 @@ export async function syncApexSales(timeChunk: PerformInTimeChunksItem) {
 				let parseResult: null | SimplifiedApexOnBoardSale = null;
 				if (sourceDbDocument.version === 'sale-3.0') parseResult = parseRawApexTransactionSaleV30IntoSimplifiedApexOnBoardSale(sourceDbDocument);
 				if (!parseResult) return;
-				await writer.write(parseResult, { flushCallback: setRidesAsWaiting });
+				await writer.write(parseResult, {
+					flushCallback: setRidesAsWaiting,
+					writeCallback: () => UptimeMonitor.push('apex', 'raw-sync-sales'),
+				});
 			} catch (error) {
 				const errorMessage = error instanceof ZodError
 					? error.issues.map(issue => `${issue.path.join('.')} ${issue.message}`).join('; ')
@@ -122,6 +125,4 @@ export async function syncApexSales(timeChunk: PerformInTimeChunksItem) {
 		},
 
 	});
-
-	//
 }

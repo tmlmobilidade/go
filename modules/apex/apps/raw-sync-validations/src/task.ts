@@ -7,7 +7,7 @@ import { rawDb } from '@tmlmobilidade/go-interfaces-rawdb';
 import { type RawApexTransaction, type SimplifiedApexValidation } from '@tmlmobilidade/go-types-apex';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { BatchWriter, performInChunks, type PerformInTimeChunksItem, replicate } from '@tmlmobilidade/go-utils-exec';
-import { Logger } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, UptimeMonitor } from '@tmlmobilidade/go-utils-telemetry';
 import { type Filter } from 'mongodb';
 import { ZodError } from 'zod';
 
@@ -114,7 +114,10 @@ export async function syncApexValidations(timeChunk: PerformInTimeChunksItem) {
 				if (sourceDbDocument.version === 'validation-4.0') parseResult = parseRawApexTransactionValidationV40IntoSimplifiedApexValidation(sourceDbDocument);
 				if (sourceDbDocument.version === 'validation-5.0') parseResult = parseRawApexTransactionValidationV50IntoSimplifiedApexValidation(sourceDbDocument);
 				if (!parseResult) return;
-				await writer.write(parseResult, { flushCallback: setRidesAsWaiting });
+				await writer.write(parseResult, {
+					flushCallback: setRidesAsWaiting,
+					writeCallback: () => UptimeMonitor.push('apex', 'raw-sync-validations'),
+				});
 			} catch (error) {
 				const errorMessage = error instanceof ZodError
 					? error.issues.map(issue => `${issue.path.join('.')} ${issue.message}`).join('; ')
@@ -124,6 +127,4 @@ export async function syncApexValidations(timeChunk: PerformInTimeChunksItem) {
 		},
 
 	});
-
-	//
 }
