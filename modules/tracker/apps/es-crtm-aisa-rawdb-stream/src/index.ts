@@ -41,14 +41,10 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 				return;
 			}
 
-			try {
-				await handleStreamRawVehicleEventIntoSimplifiedVehicleEvent({
-					batchWriter: writer,
-					databaseOperation: change,
-					flushCallback: setRidesAsWaiting,
-				});
-			} catch (err) {
-				Logger.error({ error: err, message: '[es-crtm-aisa-rawdb-stream] change handler failed' });
-			}
+			await handleStreamRawVehicleEventIntoSimplifiedVehicleEvent({
+				batchWriter: writer,
+				databaseOperation: change,
+				flushCallback: setRidesAsWaiting,
+			});
 		});
 })();
