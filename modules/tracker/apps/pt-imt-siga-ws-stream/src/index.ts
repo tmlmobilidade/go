@@ -1,7 +1,7 @@
 /* * */
 
 import { Client } from '@stomp/stompjs';
-import { Logger, pushUptime } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { webSocketSubscriptionConfigs } from './configs.js';
 
@@ -49,7 +49,6 @@ stompClient.onConnect = () => {
 		stompClient.subscribe(config.destination, stompFrame => config.onMessage(config, stompFrame.body));
 	}
 	Logger.info({ message: 'Subscribed to state and telemetry streams for SIGA WebSocket.' });
-	void pushUptime('tracker', 'pt-imt-siga-ws-stream', { status: 'up' });
 };
 
 /**
@@ -59,7 +58,6 @@ stompClient.onConnect = () => {
 stompClient.onStompError = (stompFrame) => {
 	const stompErrorMessage = stompFrame.headers.message;
 	Logger.error({ message: stompErrorMessage ? `SIGA STOMP broker error: ${stompErrorMessage}.` : 'SIGA STOMP broker rejected the connection.' });
-	void pushUptime('tracker', 'pt-imt-siga-ws-stream', { msg: 'stomp failed', status: 'down' });
 	void stompClient.deactivate().catch(shutdownError => Logger.critical({ error: shutdownError, message: 'SIGA shutdown failed after a STOMP error.' }));
 };
 
@@ -67,10 +65,9 @@ stompClient.onStompError = (stompFrame) => {
  * Handle WebSocket connection errors.
  * @returns A promise that resolves when the connection is closed.
  */
-stompClient.onWebSocketError = () => {
-  console.log(error);
-	Logger.error({ message: 'SIGA WebSocket connection error.' });
-	void pushUptime('tracker', 'pt-imt-siga-ws-stream', { msg: 'websocket failed', status: 'down' });
+stompClient.onWebSocketError = (error) => {
+	console.log(error);
+	Logger.error({ error, message: 'SIGA WebSocket connection error.' });
 };
 
 /**

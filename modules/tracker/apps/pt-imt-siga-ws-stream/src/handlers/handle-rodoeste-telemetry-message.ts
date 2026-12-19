@@ -1,13 +1,13 @@
 /* * */
 
+import { imtSigaRodoesteWriter } from '@/utils/writers.js';
 import { type HashableRawVehicleEvent, type RawVehicleEventPtImtSigaRodoesteV1, type RawVehicleEventPtImtSigaRodoesteV1PayloadVehicleTelemetry, RawVehicleEventPtImtSigaRodoesteV1PayloadVehicleTelemetrySchema, RawVehicleEventPtImtSigaRodoesteV1Schema } from '@tmlmobilidade/go-types-vehicle-events';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { Logger, UptimeMonitor } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import crypto from 'node:crypto';
 
 import { SIGA_DATE_FORMAT, type WebSocketSubscriptionConfig } from '../configs.js';
 import { messagesCache } from '../utils/messages-cache.js';
-import { imtSigaRodoesteWriter } from '../utils/writers.js';
 
 /* * */
 
@@ -90,7 +90,9 @@ export async function handleRodoesteTelemetryMessage(config: WebSocketSubscripti
 		return;
 	}
 
-	await imtSigaRodoesteWriter.write(validatedRawVehicleEvent, {
-		writeCallback: () => UptimeMonitor.push('tracker', 'pt-imt-siga-ws-stream'),
-	});
+	await imtSigaRodoesteWriter.write(validatedRawVehicleEvent);
+
+	//
+	// Report the successful insertion of the raw vehicle event.
+	// telemetry uptime push
 }

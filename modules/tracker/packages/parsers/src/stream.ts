@@ -27,7 +27,6 @@ interface HandleStreamRawVehicleEventIntoSimplifiedVehicleEventParams {
 	 * The callback to be called when the SimplifiedVehicleEvent document is flushed.
 	 */
 	flushCallback: (data: SimplifiedVehicleEvent[]) => Promise<void>
-
 }
 
 /**

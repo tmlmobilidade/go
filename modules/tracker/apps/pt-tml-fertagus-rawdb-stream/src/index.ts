@@ -6,7 +6,7 @@ import { setRidesAsWaiting } from '@tmlmobilidade/go-tracker-pckg-callback';
 import { parseRawVehicleEventPtTmlFertagusV1 } from '@tmlmobilidade/go-tracker-pckg-parsers';
 import { type SimplifiedVehicleEvent } from '@tmlmobilidade/go-types-vehicle-events';
 import { BatchWriter } from '@tmlmobilidade/go-utils-exec';
-import { Logger, pushUptime } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */
 
@@ -24,8 +24,6 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 
 (async function init() {
 	//
-
-	void pushUptime('tracker', 'pt-tml-fertagus-rawdb-stream', { status: 'up' });
 
 	//
 	// Watch for changes to the raw Fertagus collection
@@ -48,9 +46,7 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 				if (!simplified) return;
 
 				await writer.write(simplified, { flushCallback: setRidesAsWaiting });
-				void pushUptime('tracker', 'pt-tml-fertagus-rawdb-stream', { status: 'up' });
 			} catch (error) {
-				void pushUptime('tracker', 'pt-tml-fertagus-rawdb-stream', { msg: 'stream failed', status: 'down' });
 				Logger.error({ error, message: `[pt-tml-fertagus-rawdb-stream] Failed to transform document _id="${change.fullDocument._id}"` });
 			}
 		});
