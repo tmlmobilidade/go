@@ -6,7 +6,7 @@ import { rawDb } from '@tmlmobilidade/go-interfaces-rawdb';
 import { type RawApexTransaction } from '@tmlmobilidade/go-types-apex';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { BatchWriter, type PerformInTimeChunksItem } from '@tmlmobilidade/go-utils-exec';
-import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, Timer, UptimeMonitor } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */
 
@@ -95,7 +95,9 @@ export async function syncPcgiTransactionEntities(timeChunk: PerformInTimeChunks
 		try {
 			// Transform the document into a RawApexTransaction
 			const parsedDocument = parsePcgiTransactionEntityIntoRawApexTransaction(document);
-			await writer.write(parsedDocument);
+			await writer.write(parsedDocument, {
+				writeCallback: () => UptimeMonitor.push('apex', 'pcgi-sync'),
+			});
 		} catch (error) {
 			Logger.error({ attributes: { document }, error, message: `Error transforming APEX Transaction: ${document.transactionId}: Reason: ${error.message}` });
 		}
@@ -104,6 +106,4 @@ export async function syncPcgiTransactionEntities(timeChunk: PerformInTimeChunks
 	await writer.flush();
 
 	Logger.success(`[APEX Tx] Chunk ${timeChunk.total - timeChunk.index} took ${timeChunkTimer.get()}`);
-
-	//
 };

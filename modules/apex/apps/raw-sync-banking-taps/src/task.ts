@@ -8,7 +8,7 @@ import { type RawApexTransaction, SimplifiedApexBankingTap } from '@tmlmobilidad
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { BatchWriter } from '@tmlmobilidade/go-utils-exec';
 import { performInChunks, type PerformInTimeChunksItem, replicate } from '@tmlmobilidade/go-utils-exec';
-import { Logger } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, UptimeMonitor } from '@tmlmobilidade/go-utils-telemetry';
 import { type Filter } from 'mongodb';
 import { ZodError } from 'zod';
 
@@ -114,7 +114,10 @@ export async function syncApexBankingTaps(timeChunk: PerformInTimeChunksItem) {
 				if (sourceDbDocument.version === 'banking-tap-4.0') parseResult = parseRawApexTransactionBankingTapV40IntoSimplifiedApexBankingTap(sourceDbDocument);
 				if (sourceDbDocument.version === 'banking-tap-7.0') parseResult = parseRawApexTransactionBankingTapV70IntoSimplifiedApexBankingTap(sourceDbDocument);
 				if (!parseResult) return;
-				await writer.write(parseResult, { flushCallback: setRidesAsWaiting });
+				await writer.write(parseResult, {
+					flushCallback: setRidesAsWaiting,
+					writeCallback: () => UptimeMonitor.push('apex', 'raw-sync-banking-taps'),
+				});
 			} catch (error) {
 				const errorMessage = error instanceof ZodError
 					? error.issues.map(issue => `${issue.path.join('.')} ${issue.message}`).join('; ')

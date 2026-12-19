@@ -1,20 +1,18 @@
 /* * */
 
-import { syncPcgiTransactionEntities } from '@/task.js';
 import { getEarliestDate } from '@tmlmobilidade/go-consts-configs';
 import { performInTimeChunks, runOnInterval } from '@tmlmobilidade/go-utils-exec';
-import { Logger, Timer, pushUptime } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
+
+import { syncPcgiTransactionEntities } from './task.js';
 
 /* * */
 
 async function main() {
-	//
 	try {
 		//
 
 		Logger.init();
-
-		void pushUptime('apex', 'pcgi-sync', { status: 'up' });
 
 		const globalTimer = new Timer();
 
@@ -58,12 +56,10 @@ async function main() {
 
 		//
 	} catch (err) {
-		void pushUptime('apex', 'pcgi-sync', { msg: 'sync failed', status: 'down' });
 		Logger.critical({ error: err, message: 'An error occurred. Halting execution.' });
 	}
 }
 
 /* * */
-
 
 await runOnInterval(main, { intervalMs: '30m', throwOnError: true });
