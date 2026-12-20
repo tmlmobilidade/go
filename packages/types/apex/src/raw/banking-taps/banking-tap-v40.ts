@@ -41,8 +41,8 @@ export const RawApexTransactionBankingTapV40PayloadSchema = z.object({
 	tapInInfo: z.object({
 		bankingTapID: z.string().nullable().default(null),
 		bankingToken: z.string().nullable().default(null),
-		cardBrand: z.number(),
-		cardPan: z.string(),
+		cardBrand: z.number().nullable().default(null),
+		cardPan: z.string().nullable().default(null),
 		groupDimension: z.number(),
 		productLongID: z.string(),
 	}),

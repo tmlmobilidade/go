@@ -26,7 +26,7 @@ export const RawApexTransactionValidationV50PayloadSchema = z.object({
 		samTypeVersion: z.number(),
 		samWorkingMode: z.number(),
 		transactionCounter: z.number(),
-	}),
+	}).nullable().default(null),
 	operatorInfo: z.object({
 		channelID: z.string(),
 		deviceID: z.string(),
@@ -48,7 +48,7 @@ export const RawApexTransactionValidationV50PayloadSchema = z.object({
 		eventBinaryRead: z.string().nullable().default(null),
 		eventBinaryWritten: z.string().nullable().default(null),
 		raw: z.string(),
-	}),
+	}).nullable().default(null),
 	transactionInfo: z.object({
 		apexTransactionType: z.literal(11),
 		apexTransactionVersion: z.literal('5.0'),
@@ -59,7 +59,7 @@ export const RawApexTransactionValidationV50PayloadSchema = z.object({
 	validationInfo: z.object({
 		calendarID: z.string().nullable().default(null),
 		contractNumber: z.number().nullable().default(null),
-		eventType: z.number(),
+		eventType: z.number().nullable().default(null),
 		greylistItemsData: z.array(z.any()).default([]),
 		productLongID: z.string().nullable().default(null),
 		profilesUsedData: z.array(z.any()).default([]),
