@@ -17,7 +17,7 @@ export function parseRawApexTransactionBankingTapV70IntoSimplifiedApexBankingTap
 	//
 	// Validate the document structure and content
 
-	const result: SimplifiedApexBankingTap = {
+	return SimplifiedApexBankingTapSchema.parse({
 		_id: doc.payload.transactionInfo.transactionId,
 		agency_code: doc.payload.operatorInfo.operatorLongID,
 		agency_id: doc.agency_id,
@@ -43,7 +43,5 @@ export function parseRawApexTransactionBankingTapV70IntoSimplifiedApexBankingTap
 		trip_id: doc.payload.serviceInfo.journeyID,
 		updated_at: Dates.now('utc').unix_milliseconds,
 		vehicle_id: String(doc.payload.serviceInfo.vehicleID),
-	};
-
-	return SimplifiedApexBankingTapSchema.parse(result);
+	});
 }

@@ -18,7 +18,7 @@ export function parseRawApexTransactionRefundV30IntoSimplifiedApexOnBoardRefund(
 	//
 	// Validate the document structure and content
 
-	const result: SimplifiedApexOnBoardRefund = {
+	return SimplifiedApexOnBoardRefundSchema.parse({
 		_id: doc.payload.transactionInfo.transactionId,
 		agency_code: doc.payload.operatorInfo.operatorLongID,
 		agency_id: doc.agency_id,
@@ -45,7 +45,5 @@ export function parseRawApexTransactionRefundV30IntoSimplifiedApexOnBoardRefund(
 		updated_at: Dates.now('utc').unix_milliseconds,
 		validation_id: null,
 		vehicle_id: null,
-	};
-
-	return SimplifiedApexOnBoardRefundSchema.parse(result);
+	});
 }

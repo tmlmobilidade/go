@@ -17,7 +17,7 @@ export function parseRawApexTransactionInspectionDecisionV20IntoSimplifiedApexIn
 	//
 	// Validate the document structure and content
 
-	const result: SimplifiedApexInspectionDecision = {
+	return SimplifiedApexInspectionDecisionSchema.parse({
 		_id: doc.payload.transactionInfo.transactionId,
 		agency_code: doc.payload.operatorInfo.operatorLongID,
 		agency_id: doc.agency_id,
@@ -33,7 +33,5 @@ export function parseRawApexTransactionInspectionDecisionV20IntoSimplifiedApexIn
 		operational_date: transactionDateValue.operational_date_int,
 		received_at: doc.received_at,
 		updated_at: Dates.now('utc').unix_milliseconds,
-	};
-
-	return SimplifiedApexInspectionDecisionSchema.parse(result);
+	});
 }

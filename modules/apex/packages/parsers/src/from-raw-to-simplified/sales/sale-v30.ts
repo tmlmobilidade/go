@@ -18,7 +18,7 @@ export function parseRawApexTransactionSaleV30IntoSimplifiedApexOnBoardSale(doc:
 	//
 	// Validate the document structure and content
 
-	const result: SimplifiedApexOnBoardSale = {
+	return SimplifiedApexOnBoardSaleSchema.parse({
 		_id: doc.payload.transactionInfo.transactionId,
 		agency_code: doc.payload.operatorInfo.operatorLongID,
 		agency_id: doc.agency_id,
@@ -46,7 +46,5 @@ export function parseRawApexTransactionSaleV30IntoSimplifiedApexOnBoardSale(doc:
 		updated_at: Dates.now('utc').unix_milliseconds,
 		validation_id: null,
 		vehicle_id: null,
-	};
-
-	return SimplifiedApexOnBoardSaleSchema.parse(result);
+	});
 }

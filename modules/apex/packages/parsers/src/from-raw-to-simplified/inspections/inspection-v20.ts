@@ -18,7 +18,7 @@ export function parseRawApexTransactionInspectionV20IntoSimplifiedApexInspection
 	//
 	// Validate the document structure and content
 
-	const result: SimplifiedApexInspection = {
+	return SimplifiedApexInspectionSchema.parse({
 		_id: doc.payload.transactionInfo.transactionId,
 		agency_code: doc.payload.operatorInfo.operatorLongID,
 		agency_id: doc.agency_id,
@@ -43,7 +43,5 @@ export function parseRawApexTransactionInspectionV20IntoSimplifiedApexInspection
 		trip_id: doc.payload.controlServiceInfo.journeyID,
 		updated_at: Dates.now('utc').unix_milliseconds,
 		vehicle_id: String(doc.payload.controlServiceInfo.vehicleID),
-	};
-
-	return SimplifiedApexInspectionSchema.parse(result);
+	});
 }

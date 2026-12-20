@@ -18,7 +18,7 @@ export function parseRawApexTransactionValidationV40IntoSimplifiedApexValidation
 	//
 	// Validate the document structure and content
 
-	const result: SimplifiedApexValidation = {
+	return SimplifiedApexValidationSchema.parse({
 		_id: doc.payload.transactionInfo.transactionId,
 		agency_code: doc.payload.operatorInfo.operatorLongID,
 		agency_id: doc.agency_id,
@@ -46,7 +46,5 @@ export function parseRawApexTransactionValidationV40IntoSimplifiedApexValidation
 		updated_at: Dates.now('utc').unix_milliseconds,
 		validation_status: ApexValidationStatusSchema.parse(String(doc.payload.validationInfo.validationStatus)),
 		vehicle_id: String(doc.payload.serviceInfo.vehicleID),
-	};
-
-	return SimplifiedApexValidationSchema.parse(result);
+	});
 }
