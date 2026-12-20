@@ -21,5 +21,6 @@ export function buildZonesExtractionPipeline(properties: OfferZonesV1ExtractionP
 	return [
 		{ $match: { agency_ids: { $in: properties.agency_ids } } },
 		{ $sort: { created_at: -1 } },
+		{ $project: { _id: 1, agency_ids: 1, code: 1, name: 1 } },
 	];
 }
