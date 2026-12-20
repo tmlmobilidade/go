@@ -139,6 +139,7 @@
 
 		"prd:apex": "npm run build:apex && npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-apex-*",
 		"prd:apex:pcgi-sync": "npm run build:apex:pcgi-sync && npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-apex-pcgi-sync",
+		"prd:apex:raw-stream": "npm run build:apex:raw-stream && npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-apex-raw-stream",
 		"prd:core": "npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-core-*",
 		"prd:core:extractions": "npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-core-extractions-coordinator --filter=@tmlmobilidade/go-core-extractions-worker",
 		"prd:core:rules-report": "npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-core-rules-report",
