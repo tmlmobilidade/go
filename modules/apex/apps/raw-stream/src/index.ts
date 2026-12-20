@@ -1,20 +1,19 @@
 /* * */
 
-import { processRawApexTransactionBankingTap } from '@/tasks/banking-taps.js';
-import { processRawApexTransactionInspectionDecision } from '@/tasks/inspection-decisions.js';
-import { processRawApexTransactionInspection } from '@/tasks/inspections.js';
-import { processRawApexTransactionLocation } from '@/tasks/locations.js';
-import { processRawApexTransactionRefund } from '@/tasks/refunds.js';
-import { processRawApexTransactionSale } from '@/tasks/sales.js';
-import { processRawApexTransactionValidation } from '@/tasks/validations.js';
 import { rawDb } from '@tmlmobilidade/go-interfaces-rawdb';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
+
+import { processRawApexTransactionBankingTap } from './tasks/banking-taps.js';
+import { processRawApexTransactionInspectionDecision } from './tasks/inspection-decisions.js';
+import { processRawApexTransactionInspection } from './tasks/inspections.js';
+import { processRawApexTransactionLocation } from './tasks/locations.js';
+import { processRawApexTransactionRefund } from './tasks/refunds.js';
+import { processRawApexTransactionSale } from './tasks/sales.js';
+import { processRawApexTransactionValidation } from './tasks/validations.js';
 
 /* * */
 
 (async function init() {
-	//
-
 	//
 
 	Logger.init();

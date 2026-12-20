@@ -7,6 +7,7 @@ import { RidesListFilterAnalysisExpectedApexValidationInterval } from '@/compone
 import { RidesListFilterAnalysisSimpleThreeEvents } from '@/components/rides/list/filters/RidesListFilterAnalysisSimpleThreeEvents';
 import { RidesListFilterAnalysisTransactionSequentiality } from '@/components/rides/list/filters/RidesListFilterAnalysisTransactionSequentiality';
 import { RidesListFilterDateRange } from '@/components/rides/list/filters/RidesListFilterDateRange';
+import { RidesListFilterDepartureTime } from '@/components/rides/list/filters/RidesListFilterDepartureTime';
 import { RidesListFilterDriver } from '@/components/rides/list/filters/RidesListFilterDriver';
 import { RidesListFilterEndDelayStatus } from '@/components/rides/list/filters/RidesListFilterEndDelayStatus';
 import { RidesListFilterFavorites } from '@/components/rides/list/filters/RidesListFilterFavorites';
@@ -24,6 +25,7 @@ export function RidesListFiltersBar() {
 		<FiltersBar>
 			<RidesListFilterFavorites />
 			<RidesListFilterDateRange />
+			<RidesListFilterDepartureTime />
 			<RidesListFilterAgency />
 			<RidesListFilterOperationalStatus />
 			<RidesListFilterStartDelayStatus />

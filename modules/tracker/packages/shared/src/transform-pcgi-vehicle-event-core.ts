@@ -1,9 +1,10 @@
 /* * */
 
-import { type HashableRawVehicleEvent, type PcgiVehicleEvent, type RawVehicleEventPtTmlCm, RawVehicleEventPtTmlCmSchema } from '@tmlmobilidade/go-types-vehicle-events';
+import { type HashableRawVehicleEvent, type PcgiVehicleEvent, type RawVehicleEventPtTmlCmAlsaV1, RawVehicleEventPtTmlCmAlsaV1Schema, type RawVehicleEventPtTmlCmRlV1, RawVehicleEventPtTmlCmRlV1Schema, type RawVehicleEventPtTmlCmTstV1, RawVehicleEventPtTmlCmTstV1Schema, type RawVehicleEventPtTmlCmVaV1, RawVehicleEventPtTmlCmVaV1Schema } from '@tmlmobilidade/go-types-vehicle-events';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import crypto from 'node:crypto';
+import { z } from 'zod';
 
 /* * */
 
@@ -16,10 +17,21 @@ const AGENCY_ID_MAP = [
 
 /* * */
 
-export function transformPcgiVehicleEventCore(pcgiVehicleEvent: PcgiVehicleEvent): RawVehicleEventPtTmlCm[] {
+type RawVehicleEventPtTmlCmV1 = RawVehicleEventPtTmlCmAlsaV1 | RawVehicleEventPtTmlCmRlV1 | RawVehicleEventPtTmlCmTstV1 | RawVehicleEventPtTmlCmVaV1;
+
+export const RawVehicleEventPtTmlCmV1Schema = z.discriminatedUnion('version', [
+	RawVehicleEventPtTmlCmAlsaV1Schema,
+	RawVehicleEventPtTmlCmRlV1Schema,
+	RawVehicleEventPtTmlCmTstV1Schema,
+	RawVehicleEventPtTmlCmVaV1Schema,
+]);
+
+/* * */
+
+export function transformPcgiVehicleEventCore(pcgiVehicleEvent: PcgiVehicleEvent): RawVehicleEventPtTmlCmV1[] {
 	//
 
-	const result: RawVehicleEventPtTmlCm[] = [];
+	const result: RawVehicleEventPtTmlCmV1[] = [];
 
 	//
 	// Transform each message into a RawVehicleEvent
@@ -46,7 +58,7 @@ export function transformPcgiVehicleEventCore(pcgiVehicleEvent: PcgiVehicleEvent
 		// This allows us to identify duplicate events
 		// and avoid storing them multiple times in the database.
 
-		const hashableRawEvent: HashableRawVehicleEvent<RawVehicleEventPtTmlCm> = {
+		const hashableRawEvent: HashableRawVehicleEvent<RawVehicleEventPtTmlCmV1> = {
 			agency_id: matchingAgency.agency_id,
 			created_at: Dates.fromSeconds(entity.vehicle.timestamp).unix_milliseconds,
 			entity_id: entity._id,
@@ -70,7 +82,7 @@ export function transformPcgiVehicleEventCore(pcgiVehicleEvent: PcgiVehicleEvent
 		// Write the new vehicle event document
 		// to the RawVehicleEvents collection
 
-		const parsedDocument = RawVehicleEventPtTmlCmSchema.safeParse({
+		const parsedDocument = RawVehicleEventPtTmlCmV1Schema.safeParse({
 			...hashableRawEvent,
 			_id: hashableRawEventId,
 			received_at: Dates.fromUnixMilliseconds(pcgiVehicleEvent.millis).unix_milliseconds,

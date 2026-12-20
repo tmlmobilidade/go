@@ -11,8 +11,8 @@ export const GtfsRtScheduleRelationshipValues = [
 	'DUPLICATED',
 	'NEW',
 	'DELETED',
-	// 'ADDED', // deprecated
-	// 'UNSCHEDULED', // used in frequencies.txt
+	'ADDED', // deprecated
+	'UNSCHEDULED', // used in frequencies.txt
 ] as const;
 
 export const GtfsRtScheduleRelationshipSchema = z.enum(GtfsRtScheduleRelationshipValues);
