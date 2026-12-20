@@ -2,11 +2,11 @@
 
 import { useRidesFavoritesData } from '@/components/rides/shared/use-rides-favorites-data';
 import { IconHeart, IconHeartFilled } from '@tabler/icons-react';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Ride } from '@tmlmobilidade/go-types-operation';
 import { hasPermissionResource } from '@tmlmobilidade/go-types-permissions';
 import { ProcessingStatus } from '@tmlmobilidade/go-types-shared';
-import { CloseButton, fetchApiData, IconButton, IdTag, keepUrlParams, LoadingActivity, OperationalStatusDisplay, ProcessingStatusDisplay, SegmentedControl, Spacer, Toolbar, useHandleAction, useMeData } from '@tmlmobilidade/ui';
+import { CloseButton, fetchApiData, IconButton, IdTag, keepUrlParams, LoadingActivity, OperationalStatusDisplay, ProcessingStatusDisplay, SegmentedControl, Spacer, Toolbar, useHandleAction, useMePermissions } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -33,7 +33,7 @@ export function RidesDetailHeader() {
 
 	const { t } = useTranslation();
 
-	const { data: meData } = useMeData();
+	const { data: mePermissions } = useMePermissions();
 
 	const { rideId } = useRidesDetailRideId();
 	const { availableViews, currentView, setCurrentView } = useRidesDetailCurrentView();
@@ -64,22 +64,22 @@ export function RidesDetailHeader() {
 	}, [favoriteRideIds, rideId]);
 
 	const hasPermissionToChangeProcessingStatus = useMemo(() => {
-		return hasPermissionResource(meData.permissions, {
+		return hasPermissionResource(mePermissions, {
 			requiredPermission: { action: 'analysis_reprocess', scope: 'rides' },
 			requiredValue: rideData?.agency_id,
 			resourceKey: 'agency_ids',
 		});
-	}, [meData.permissions, rideData?.agency_id]);
+	}, [mePermissions, rideData?.agency_id]);
 
 	//
 	// C. Handle actions
 
 	const handleClose = () => {
-		router.push(keepUrlParams(PAGE_ROUTES.operation.RIDES_LIST));
+		router.push(keepUrlParams(PAGE_REGISTRY.operation.RIDES_LIST));
 	};
 
 	const { action: handleUpdateProcessingStatus, isLoading: isUpdatingRideProcessingStatus } = useHandleAction<Ride, ProcessingStatus>({
-		fetchFn: async data => await fetchApiData<Ride, { processing_status: ProcessingStatus }>({ body: { processing_status: data }, method: 'PUT', url: API_ROUTES.operation.RIDES_DETAIL_PROCESSING_STATUS(rideId) }),
+		fetchFn: async data => await fetchApiData<Ride, { processing_status: ProcessingStatus }>({ body: { processing_status: data }, method: 'PUT', url: API_REGISTRY.operation.RIDES_DETAIL_PROCESSING_STATUS(rideId) }),
 		onSuccess: () => {
 			ridesDetailRideMutate();
 		},

@@ -1,0 +1,60 @@
+{
+	"detail": {
+		"AgenciesDetailValidationRuleDependencies": {
+			"label": "Dependências",
+			"placeholder": "Selecionar dependências..."
+		},
+		"AgenciesDetailValidationRuleModifier": {
+			"choose": "Selecionar modificador",
+			"compare": "Comparações",
+			"expected_value": "Valor esperado",
+			"integer": "Número inteiro",
+			"label": "Modificador",
+			"legacy_modifiers": "Esta regra tem opções e comparações. Só pode usar uma delas.",
+			"none": "Sem modificador",
+			"options": "Opções",
+			"options_placeholder": "Escreva e separe por vírgulas ou espaços.",
+			"pending": "Introduza valores para substituir o modificador guardado.",
+			"string": "Texto"
+		},
+		"AgenciesDetailValidationRuleSeverity": {
+			"label": "Severidade",
+			"levels": {
+				"error": "Erro",
+				"forbidden": "Proibido",
+				"ignore": "Ignorar",
+				"info": "Info",
+				"unconfigured": "Por configurar",
+				"warning": "Aviso"
+			}
+		},
+		"AgenciesDetailValidationRulesClipboard": {
+			"cancel": "Cancelar",
+			"copy": "Copiar todas as regras",
+			"copy_error": "Não foi possível copiar as regras para a área de transferência.",
+			"copy_success": "Regras de validação copiadas para a área de transferência.",
+			"paste": "Colar regras",
+			"paste_description": "Ao colar, todas as regras de validação do formulário são substituídas. Guarde o formulário para manter as alterações.",
+			"paste_error": "As regras de validação não são válidas. Cole o JSON copiado do editor de regras de validação.",
+			"paste_label": "Regras de validação (JSON)",
+			"replace": "Substituir regras"
+		},
+		"AgenciesDetailValidationRulesFilters": {
+			"search": "Pesquisar regra...",
+			"severity": "Severidade"
+		},
+		"AgenciesDetailValidationRulesGraph": {
+			"cycle": "As dependências atuais contêm um ciclo.",
+			"direction": "As setas apontam do pré-requisito para a regra que dele depende.",
+			"no_connections": "Esta regra não tem dependências diretas nem regras que dependam diretamente dela.",
+			"select_rule": "Selecione uma regra para ver as suas dependências.",
+			"title": "Gráfico de dependências entre regras"
+		},
+		"AgenciesDetailValidationRulesTable": {
+			"dependencies": "Dependências",
+			"empty": "Nenhuma regra encontrada.",
+			"rule": "Regra",
+			"severity": "Severidade"
+		}
+	}
+}

@@ -1,0 +1,166 @@
+{
+	"LandingFooter": {
+		"links": {
+			"documentation": "Documentação",
+			"github": "GitHub",
+			"infrastructure": "Infraestrutura",
+			"roadmap": "Roadmap",
+			"uptime": "Uptime"
+		}
+	},
+	"LandingHeader": {
+		"login": "Login",
+		"toggle_mode": "Alternar modo escuro"
+	},
+	"LandingHeaderLanguage": {
+		"close": "Fechar seleção de idioma",
+		"title": "Idioma"
+	},
+	"LandingHeaderMobile": {
+		"language": "Idioma"
+	},
+	"LandingHeaderPreferences": {
+		"accent_colour": "Cor de destaque",
+		"appearance": "Aparência",
+		"close": "Fechar preferências",
+		"modes": {
+			"dark": "Escuro",
+			"light": "Claro",
+			"system": "Sistema"
+		},
+		"title": "Preferências"
+	},
+	"LandingMap": {
+		"close": "Fechar mapa",
+		"explore": "Explorar mapa em tempo real",
+		"popup": {
+			"last_position": "Última posição às {value, time, medium}",
+			"speed": "{value} km/h",
+			"status": {
+				"INCOMING_AT": "A chegar à paragem",
+				"IN_TRANSIT_TO": "Em circulação",
+				"STOPPED_AT": "Na paragem"
+			}
+		}
+	},
+	"LandingModules": {
+		"hub": {
+			"open_data": {
+				"description": "Informação ao público atualizada e em tempo real, sem limites de utilização. Publicar a oferta de forma aberta e interoperável é essencial para aumentar a confiança e satisfação dos passageiros no sistema de transportes.",
+				"subtitle": "Dados abertos de qualidade.",
+				"title": "Hub"
+			}
+		},
+		"infrastructure": {
+			"stops": {
+				"description": "Uma base de paragens unificada para todos os operadores, com funcionalidades essenciais para a manter organizada e sempre atualizada.",
+				"subtitle": "Mantém a tua base de paragens em dia."
+			},
+			"title": "Infraestrutura"
+		},
+		"intro": {
+			"description": "O GO está organizado em 5 partes essenciais que completam o ciclo de responsabilidades de uma autoridade de transportes.",
+			"title": "Desenvolvido de forma modular — usa só o que precisas."
+		},
+		"meetings": {
+			"actions": {
+				"send_email": "Enviar email"
+			},
+			"description": "Presencial ou por Teams, estamos disponíveis para conversar sobre o que precisas.",
+			"title": "Marcamos uma reunião?"
+		},
+		"offer": {
+			"offer": {
+				"description": "Desenho de percursos no mapa, gestão intuitiva dos calendários, feriados e dias especiais e exportação de um GTFS válido com um clique são algumas das funcionalidades essenciais para manter o orçamento de vKms sob controlo.",
+				"subtitle": "Constrói a tua rede com clareza e precisão."
+			},
+			"title": "Oferta"
+		},
+		"operation": {
+			"alerts": {
+				"description": "Comunica com os passageiros em tempo real para evitar surpresas quando há alterações inesperadas ao que estava planeado. Aumenta a satisfação dos passageiros e a confiança na tua operação.",
+				"subtitle": "Aproxima os teus passageiros em situações inesperadas."
+			},
+			"plans": {
+				"description": "Fluxo claro de aprovação de planos de operação (GTFS), validação automática de erros e um registo histórico de todas as alterações realizadas para garantir a rastreabilidade e a transparência.",
+				"subtitle": "Mantém um histórico de alterações da tua operação."
+			},
+			"rides": {
+				"description": "Cada circulação é acompanhada e analisada individualmente e em tempo real para que seja possível identificar e corrigir falhas no cumprimento do serviço planeado. Exporta relatórios detalhados para análise e tomada de decisão.",
+				"subtitle": "Observa todas as viagens com agilidade."
+			},
+			"title": "Operação"
+		},
+		"performance": {
+			"performance": {
+				"description": "O GO permite acompanhar a performance da tua operação com relatórios detalhados sobre o cumprimento do serviço, custo e receita, e análise de tendências para tomada de decisão.",
+				"subtitle": "KPIs de performance automáticos para a tua operação."
+			},
+			"title": "Performance"
+		}
+	},
+	"LandingOverview": {
+		"description": "O GO é uma plataforma aberta que coloca os dados e a tecnologia ao serviço das autoridades de transporte, permitindo gerir as redes de forma mais informada, melhorar a qualidade do serviço e disponibilizar ao público informação atualizada e em tempo real.",
+		"title": "Transportes públicos mais eficientes, transparentes e acessíveis."
+	},
+	"LandingOverviewLinks": {
+		"developers": {
+			"label": "Programadores e Academia",
+			"links": {
+				"open_data": {
+					"description": "Rede e horários, posições de veículos e previsões de chegada em tempo real, sem limites de utilização.",
+					"title": "API Dados Abertos"
+				},
+				"open_services": {
+					"description": "Infraestrutura de mapas, motores de roteamento e planeamento de viagens abertos e gratuitos.",
+					"title": "Serviços Abertos"
+				}
+			},
+			"title": "Informação atualizada e em tempo real disponível para todos."
+		},
+		"operators": {
+			"label": "Autoridades de Transporte",
+			"links": {
+				"apex": {
+					"description": "O sistema de bilhética utilizado na maioria das regiões em Portugal. Moderno, flexível e interoperável.",
+					"title": "Sistema APEX"
+				},
+				"gtfs": {
+					"description": "Descobre como utilizar este formato para publicar a tua oferta no Google Maps e outras apps.",
+					"title": "Standard GTFS"
+				}
+			},
+			"title": "Recursos essenciais para uma operação de transporte público."
+		}
+	},
+	"LandingStats": {
+		"operators": "Operadores",
+		"vehicle_events": "Eventos de veículos nas últimas 24h",
+		"vehicles_live": "Veículos em circulação"
+	},
+	"LandingVideoModalContent": {
+		"controls": {
+			"sound": "Som",
+			"subtitles": "Legendas"
+		}
+	},
+	"overview": {
+		"LandingOverviewTheme": {
+			"colours": {
+				"ocean": "Azul",
+				"park": "Verde",
+				"path": "Pedra",
+				"pool": "Turquesa",
+				"royal": "Roxo",
+				"street": "Lima"
+			}
+		}
+	},
+	"stats": {
+		"LandingStatsPanel": {
+			"events": "Eventos · últimas 24h",
+			"operators": "Operadores",
+			"vehicles_live": "Veículos em circulação"
+		}
+	}
+}

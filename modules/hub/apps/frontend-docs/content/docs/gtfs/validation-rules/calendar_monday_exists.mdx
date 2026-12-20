@@ -1,0 +1,35 @@
+---
+title: "calendar_monday_exists"
+description: "Verifica quando a coluna `monday` é exigida em `calendar.txt`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `calendar_monday_exists` |
+| Ficheiro(s) | `calendar.txt` |
+| Campo(s) | `monday` |
+| Tipo de dado | Texto |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `calendar.txt`](/reference/gtfs/schedule/calendar).
+
+## Como funciona
+
+A coluna tem de existir e estar preenchida em todas as linhas aplicáveis quando a regra é executada. Valores vazios ou só com espaços contam como não preenchidos. Com `calendar.txt` ausente, a verificação é ignorada.
+
+## Exemplos
+
+| Configuração | Estado de `monday` | Resultado |
+| --- | --- | --- |
+| `warning` | Coluna presente e preenchida | Passa. |
+| `warning` | Coluna ausente | Reporta a coluna em falta. |
+| `warning` | Valor vazio ou só com espaços | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Coluna em falta | Acrescente `monday` ao cabeçalho de `calendar.txt`. |
+| Valor em branco | Preencha `monday` nas linhas reportadas. |

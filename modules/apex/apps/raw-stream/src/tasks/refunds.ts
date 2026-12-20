@@ -5,7 +5,7 @@ import { parseRawApexTransactionRefundV30IntoSimplifiedApexOnBoardRefund } from 
 import { labDb } from '@tmlmobilidade/go-interfaces-labdb';
 import { type SimplifiedApexOnBoardRefund } from '@tmlmobilidade/go-types-apex';
 import { BatchWriter } from '@tmlmobilidade/go-utils-exec';
-import { Logger } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, UptimeMonitor } from '@tmlmobilidade/go-utils-telemetry';
 import { ZodError } from 'zod';
 
 /* * */
@@ -37,7 +37,10 @@ export async function processRawApexTransactionRefund(databaseOperation) {
 		let parseResult: null | SimplifiedApexOnBoardRefund = null;
 		if (databaseOperation.fullDocument.version === 'refund-3.0') parseResult = parseRawApexTransactionRefundV30IntoSimplifiedApexOnBoardRefund(databaseOperation.fullDocument);
 		if (!parseResult) return;
-		await writer.write(parseResult, { flushCallback: setRidesAsWaiting });
+		await writer.write(parseResult, {
+			flushCallback: setRidesAsWaiting,
+			writeCallback: () => UptimeMonitor.push('apex', 'raw-stream-refunds'),
+		});
 	} catch (error) {
 		const errorMessage = error instanceof ZodError
 			? error.issues.map(issue => `${issue.path.join('.')} ${issue.message}`).join('; ')

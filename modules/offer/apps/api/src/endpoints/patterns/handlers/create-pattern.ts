@@ -3,6 +3,7 @@
 import { authorizePatternAccess } from '@/utils/pattern-access.js';
 import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
+import { withSimplifiedPatternShape } from '@tmlmobilidade/go-offer-pckg-utils';
 import { type CreatePatternDto, CreatePatternSchema, type Pattern, PatternPathParametersSchema, type StopsParameter } from '@tmlmobilidade/go-types-offer';
 import { generateRandomString } from '@tmlmobilidade/strings';
 
@@ -17,7 +18,7 @@ export async function createPatternHandler(request: FastifyRequest<{ Body: Creat
 
 	const validatedPattern = CreatePatternSchema.safeParse(request.body);
 	if (!validatedPattern.success) {
-		return sendErrorApiResponse(reply, { error: validatedPattern.error.message, status_code: '400' });
+		return sendErrorApiResponse(reply, { error: validatedPattern.error, status_code: '400' });
 	}
 
 	//
@@ -40,7 +41,7 @@ export async function createPatternHandler(request: FastifyRequest<{ Body: Creat
 	};
 
 	const pathParameters = PatternPathParametersSchema.safeParse({ parameters: [defaultParameter], path: validatedPattern.data.path });
-	if (!pathParameters.success) return sendErrorApiResponse(reply, { error: pathParameters.error.message, status_code: '400' });
+	if (!pathParameters.success) return sendErrorApiResponse(reply, { error: pathParameters.error, status_code: '400' });
 
 	const newPattern = await goDb.offer.patterns.insertOne({
 		...validatedPattern.data,
@@ -48,6 +49,7 @@ export async function createPatternHandler(request: FastifyRequest<{ Body: Creat
 		created_by: request.me._id,
 		is_locked: false,
 		parameters: [defaultParameter],
+		shape: validatedPattern.data.shape ? withSimplifiedPatternShape(validatedPattern.data.shape) : validatedPattern.data.shape,
 		updated_by: request.me._id,
 	});
 

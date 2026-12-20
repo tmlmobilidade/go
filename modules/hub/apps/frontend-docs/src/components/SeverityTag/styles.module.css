@@ -1,0 +1,39 @@
+/* * */
+/* Copied from packages/legacy/ui Tag filled variants (light palette). */
+
+.tag {
+	display: inline-flex;
+	gap: 3px;
+	align-items: center;
+	width: fit-content;
+	padding: 5px;
+	border-radius: 3px;
+	box-shadow: 0 1px 3px 0 rgb(0 0 0 / 15%);
+}
+
+.label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-size: 16px;
+	font-weight: var(--font-weight-semibold, 600);
+	line-height: 1;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.tag[data-severity='info'] {
+	color: #eff6ff;
+	background-color: #1971c2;
+}
+
+.tag[data-severity='warning'] {
+	padding: 3px;
+	color: #fffaf0;
+	background-color: #f09600;
+}
+
+.tag[data-severity='error'] {
+	padding: 3px;
+	color: #ffebeb;
+	background-color: #d20f1e;
+}

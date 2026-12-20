@@ -1,0 +1,60 @@
+{
+	"detail": {
+		"AgenciesDetailValidationRuleDependencies": {
+			"label": "Dependencies",
+			"placeholder": "Select dependencies..."
+		},
+		"AgenciesDetailValidationRuleModifier": {
+			"choose": "Select modifier",
+			"compare": "Comparisons",
+			"expected_value": "Expected value",
+			"integer": "Integer",
+			"label": "Modifier",
+			"legacy_modifiers": "This rule has both options and comparisons. It can only use one of them.",
+			"none": "No modifier",
+			"options": "Options",
+			"options_placeholder": "Enter values separated by commas or spaces.",
+			"pending": "Enter values to replace the saved modifier.",
+			"string": "Text"
+		},
+		"AgenciesDetailValidationRuleSeverity": {
+			"label": "Severity",
+			"levels": {
+				"error": "Error",
+				"forbidden": "Forbidden",
+				"ignore": "Ignore",
+				"info": "Info",
+				"unconfigured": "Unconfigured",
+				"warning": "Warning"
+			}
+		},
+		"AgenciesDetailValidationRulesClipboard": {
+			"cancel": "Cancel",
+			"copy": "Copy all rules",
+			"copy_error": "Could not copy rules to the clipboard.",
+			"copy_success": "Validation rules copied to the clipboard.",
+			"paste": "Paste rules",
+			"paste_description": "Pasting replaces all validation rules in this form. Save the agency to keep the changes.",
+			"paste_error": "Invalid validation rules. Paste the JSON copied from the validation rules editor.",
+			"paste_label": "Validation rules (JSON)",
+			"replace": "Replace rules"
+		},
+		"AgenciesDetailValidationRulesFilters": {
+			"search": "Search rules...",
+			"severity": "Severity"
+		},
+		"AgenciesDetailValidationRulesGraph": {
+			"cycle": "The current dependencies contain a cycle.",
+			"direction": "Arrows point from prerequisite to dependent.",
+			"no_connections": "This rule has no direct dependencies or dependents.",
+			"select_rule": "Select a rule to view its dependencies.",
+			"title": "Rule dependency graph"
+		},
+		"AgenciesDetailValidationRulesTable": {
+			"dependencies": "Dependencies",
+			"empty": "No rules found.",
+			"rule": "Rule",
+			"severity": "Severity"
+		}
+	}
+}

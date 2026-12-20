@@ -1,0 +1,17 @@
+:root {
+	--color-fd-background: var(--color-system-background-200);
+	--color-fd-foreground: var(--color-system-text-100);
+	--color-fd-card: var(--color-system-background-100);
+	--color-fd-card-foreground: var(--color-system-text-100);
+	--color-fd-border: var(--color-system-border-100);
+	--color-fd-muted: var(--color-system-background-200);
+	--color-fd-muted-foreground: var(--color-system-text-200);
+	--color-fd-primary: var(--theme-ocean-color-primary);
+	--color-fd-primary-foreground: var(--theme-ocean-color-contrast);
+	--color-fd-secondary: var(--color-system-background-100);
+}
+
+.dark {
+	--color-fd-primary: #8CB6F1;
+	--color-fd-primary-foreground: #19202A;
+}

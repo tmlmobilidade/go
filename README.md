@@ -2,10 +2,8 @@
   <img src="./assets/email/go-header-left.png" alt="GO" width="176" />
 </p>
 
-# GO — Gestor de Oferta
-
 [![Production](https://img.shields.io/badge/go.tmlmobilidade.pt-live-0B6E4F?style=flat-square)](https://go.tmlmobilidade.pt)
-[![Docs](https://img.shields.io/badge/Docs-reference-00a3ee?style=flat-square)](https://go.tmlmobilidade.pt/reference)
+[![Docs](https://img.shields.io/badge/Docs-reference-00a3ee?style=flat-square)](https://go.tmlmobilidade.pt/hub/docs)
 [![Node.js](https://img.shields.io/badge/Node.js-24+-3c873a?style=flat-square)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-blue?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-yellow?style=flat-square)](LICENSE)
@@ -17,7 +15,7 @@ GO is the operations control platform for [TML](https://www.tmlmobilidade.pt) an
 Built as a modular monorepo: use only the modules you need, or grow into the full stack over time.
 
 > [!TIP]
-> Business concepts, GTFS extensions, and public APIs are documented at [go.tmlmobilidade.pt/reference](https://go.tmlmobilidade.pt/reference).
+> Business concepts, GTFS extensions, and public APIs are documented at [go.tmlmobilidade.pt/hub/docs](https://go.tmlmobilidade.pt/hub/docs).
 
 ## Overview
 
@@ -33,7 +31,7 @@ It was built for Carris Metropolitana but applies to any public transport operat
 ## Features
 
 - **Modular platform** — Domain modules (offer, plans, rides, alerts, performance, …) that can be adopted incrementally
-- **GTFS-first** — Schedule and Realtime as the backbone; includes [TML’s GTFS extensions](https://go.tmlmobilidade.pt/reference/gtfs)
+- **GTFS-first** — Schedule and Realtime as the backbone; includes [TML’s GTFS extensions](https://go.tmlmobilidade.pt/hub/docs/gtfs)
 - **Real-time operations** — Vehicle positions, ride analysis (`rides`), ETA, and service alerts published as GTFS-RT
 - **Ticketing integration** — APEX validations, on-board sales, refunds, and inspections
 - **Open data** — Public Hub API used by TML’s own apps (same endpoints, same data, no privileged access)
@@ -45,9 +43,7 @@ It was built for Carris Metropolitana but applies to any public transport operat
 go/
 ├── modules/          ← domain modules (apps, workers, helpers)
 ├── packages/         ← shared libraries (@tmlmobilidade/*)
-├── packages-new/     ← newer shared packages (types, clients, interfaces)
 ├── cli/              ← operational CLI tools
-├── infra/            ← infrastructure configuration
 ├── assets/           ← fonts, map tiles, email templates
 └── scripts/          ← monorepo-level scripts
 ```
@@ -87,7 +83,7 @@ npm run build:packages
 ```
 
 > [!IMPORTANT]
-> Run `npm run build:packages` after pulling changes that touch `packages/` or `packages-new/`, before starting a module.
+> Run `npm run repo:build` after pulling changes that touch `packages/` before starting a module.
 
 ### Run a module
 
@@ -129,16 +125,16 @@ npm run dev:infrastructure:ui
 | Module | Domain | Docs |
 | --- | --- | --- |
 | `auth` | Authentication, organisations, permissions | — |
-| `offer` | Service offer — lines, routes, patterns, schedules, GTFS import/export | [Oferta](https://go.tmlmobilidade.pt/reference/go/offer) |
-| `plans` | Operational plans — validation and publication | [Planos](https://go.tmlmobilidade.pt/reference/go/plans) |
-| `controller` | Real-time rides — GTFS plans × GPS × APEX | [Circulações](https://go.tmlmobilidade.pt/reference/go/controller) |
-| `alerts` | Service alerts → GTFS-RT Service Alerts | [Alertas](https://go.tmlmobilidade.pt/reference/go/alerts) |
-| `performance` | KPIs — compliance, punctuality, demand | [Performance](https://go.tmlmobilidade.pt/reference/go/performance) |
+| `offer` | Service offer — lines, routes, patterns, schedules, GTFS import/export | [Oferta](https://go.tmlmobilidade.pt/hub/docs/go/offer) |
+| `plans` | Operational plans — validation and publication | [Planos](https://go.tmlmobilidade.pt/hub/docs/go/plans) |
+| `controller` | Real-time rides — GTFS plans × GPS × APEX | [Circulações](https://go.tmlmobilidade.pt/hub/docs/go/controller) |
+| `alerts` | Service alerts → GTFS-RT Service Alerts | [Alertas](https://go.tmlmobilidade.pt/hub/docs/go/alerts) |
+| `performance` | KPIs — compliance, punctuality, demand | [Performance](https://go.tmlmobilidade.pt/hub/docs/go/performance) |
 | `tracker` | Vehicle event ingestion from operators | — |
-| `apex` | APEX ticketing sync (validations, sales, refunds) | [APEX](https://go.tmlmobilidade.pt/reference/apex) |
+| `apex` | APEX ticketing sync (validations, sales, refunds) | [APEX](https://go.tmlmobilidade.pt/hub/docs/apex) |
 | `eta` | Estimated time of arrival | — |
 | `exporter` | GTFS and data export pipelines | — |
-| `hub` | Public open-data API and Navegante integrations | [Open data](https://go.tmlmobilidade.pt/reference/open-data) |
+| `hub` | Public open-data API and Navegante integrations | [Open data](https://go.tmlmobilidade.pt/hub/docs/open-data) |
 | `stops` | Stop inventory and organisation | — |
 | `locations` | Geographic boundaries (districts, municipalities, …) | — |
 | `dates` | Operational calendar and date periods | — |
@@ -176,19 +172,19 @@ Examples:
 | `/v1/realtime/vehicles/positions` | Live vehicle positions |
 | `/v1/realtime/vehicles/positions/gtfs.pb` | Vehicle positions (GTFS-RT Protobuf) |
 
-See the full catalogue and response format in the [open data reference](https://go.tmlmobilidade.pt/reference/open-data).
+See the full catalogue and response format in the [open data reference](https://go.tmlmobilidade.pt/hub/docs/open-data).
 
 Related open resources:
 
 - [carrismetropolitana/datasets](https://github.com/carrismetropolitana/datasets) — shared geographic and operational datasets
-- [GTFS (TML)](https://go.tmlmobilidade.pt/reference/gtfs) — Schedule + Realtime and TML extensions
+- [GTFS (TML)](https://go.tmlmobilidade.pt/hub/docs/gtfs) — Schedule + Realtime and TML extensions
 
 ## Resources
 
-- [GO reference docs](https://go.tmlmobilidade.pt/reference) — platform concepts and APIs
-- [GO introduction](https://go.tmlmobilidade.pt/reference/go) — what GO is and how modules fit together
-- [GTFS documentation](https://go.tmlmobilidade.pt/reference/gtfs) — Schedule, Realtime, TML extension
-- [Open data / Hub API](https://go.tmlmobilidade.pt/reference/open-data) — public endpoints and versioning
+- [GO reference docs](https://go.tmlmobilidade.pt/hub/docs) — platform concepts and APIs
+- [GO introduction](https://go.tmlmobilidade.pt/hub/docs/go) — what GO is and how modules fit together
+- [GTFS documentation](https://go.tmlmobilidade.pt/hub/docs/gtfs) — Schedule, Realtime, TML extension
+- [Open data / Hub API](https://go.tmlmobilidade.pt/hub/docs/open-data) — public endpoints and versioning
 - [TML on GitHub](https://github.com/tmlmobilidade) — other open-source projects
 
 ## Troubleshooting
@@ -199,4 +195,4 @@ Related open resources:
 
 **Route constants out of date** — After adding/renaming `page.tsx` or `*.routes.ts` files, run `npm run generate-routes` (also part of `build:packages`).
 
-If you find a bug or have a question, [open an issue](https://github.com/tmlmobilidade/go/issues) or see [how to report bugs](https://go.tmlmobilidade.pt/reference/bugs)..
+If you find a bug or have a question, [open an issue](https://github.com/tmlmobilidade/go/issues) or see [how to report bugs](https://go.tmlmobilidade.pt/hub/docs/bugs)..

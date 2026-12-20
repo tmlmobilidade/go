@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type TypologiesFareItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { FARE_PAYMENT_METHOD } from '@tmlmobilidade/go-types-offer';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
@@ -25,7 +25,7 @@ export function useTypologiesFaresData(): UseTypologiesFaresDataReturnType {
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading } = useSWR<ApiResponse<TypologiesFareItem[]>>(API_ROUTES.offer.TYPOLOGIES_LIST_FARES, {
+	const { data, error, isLoading } = useSWR<ApiResponse<TypologiesFareItem[]>>(API_REGISTRY.offer.TYPOLOGIES_LIST_FARES, {
 		fetcher: async (url: string) => await fetchApiData<TypologiesFareItem[]>({ url }),
 	});
 

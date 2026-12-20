@@ -1,0 +1,34 @@
+---
+title: "shapes_shape_dist_traveled_strictly_increasing"
+description: "Verifica se `shape_dist_traveled` aumenta estritamente ao longo de cada traçado."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `shapes_shape_dist_traveled_strictly_increasing` |
+| Ficheiro(s) | `shapes.txt` |
+| Campo(s) | `shape_id`, `shape_pt_sequence`, `shape_dist_traveled` |
+| Tipo de dado | Identificador, inteiro não negativo e número decimal |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `shapes.txt`](/reference/gtfs/schedule/shapes).
+
+## Como funciona
+
+A regra agrupa os registos por `shape_id`, ordena-os numericamente por `shape_pt_sequence` e compara pares consecutivos. Reporta as duas linhas quando a distância seguinte é igual ou inferior à anterior. Exclui linhas sem identificador do grupo ou com sequência inválida, ignora pares com distâncias ausentes ou inválidas e ignora grupos com sequências repetidas.
+
+## Exemplos
+
+| Valores comparados | Resultado |
+| --- | --- |
+| `0`, `1.5`, `2` | Passa. |
+| `0`, `1.5`, `1.5` | Reporta as duas últimas linhas. |
+| `0`, em branco, `2` | As comparações com a distância em branco são ignoradas. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Distância não aumenta | Corrija a distância acumulada nas linhas reportadas e confirme a ordem em `shape_pt_sequence`. |

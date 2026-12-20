@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PopulatedLine } from '@tmlmobilidade/go-offer-pckg-types';
 import { fetchApiData } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
@@ -38,7 +38,7 @@ export const LinesContextProvider = ({ children }: PropsWithChildren) => {
 	//
 	// A. Fetch data
 
-	const { data: allLinesData, error: allLinesError, isLoading: allLinesLoading } = useSWR(API_ROUTES.offer.LINES_LIST, {
+	const { data: allLinesData, error: allLinesError, isLoading: allLinesLoading } = useSWR(API_REGISTRY.offer.LINES_LIST, {
 		fetcher: async (url: string) => await fetchApiData<PopulatedLine[]>({ url }),
 	});
 

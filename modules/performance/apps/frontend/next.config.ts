@@ -1,6 +1,6 @@
 /* * */
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type NextConfig } from 'next';
 
 /* * */
@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
 	env: {
 		NEXT_PUBLIC_BASE_PATH: '/performance',
 		NEXT_PUBLIC_ENVIRONMENT: process.env.ENVIRONMENT,
+		NEXT_PUBLIC_MODULE_TAG: 'performance',
 	},
 	experimental: {
 		optimizePackageImports: ['@tmlmobilidade/ui'],
@@ -21,7 +22,7 @@ const nextConfig: NextConfig = {
 		return [
 			{
 				basePath: false,
-				destination: PAGE_ROUTES.performance.BASE,
+				destination: PAGE_REGISTRY.performance.BASE,
 				permanent: true,
 				source: '/',
 			},

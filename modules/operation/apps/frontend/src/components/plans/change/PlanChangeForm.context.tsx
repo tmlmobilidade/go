@@ -3,12 +3,12 @@
 import { closePlanChangeModal } from '@/components/plans/change/PlanChange.modal';
 import { usePlansListData } from '@/components/plans/list/use-plans-list-data';
 import { useValidationsListData } from '@/components/validations/list/use-validations-list-data';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PlanChangeItem, PlanChangeItemSchema, type ValidationListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type Plan } from '@tmlmobilidade/go-types-operation';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
-import { fetchApiData, type StandardFormContextValue, useHandleAction, useMeData, useStandardForm, useStandardFormCapabilities, useStandardFormWatch, useToast } from '@tmlmobilidade/ui';
+import { fetchApiData, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch, useToast } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useCallback, useContext, useMemo } from 'react';
 import useSWR from 'swr';
 
@@ -40,7 +40,7 @@ export function PlanChangeContextProvider({ children, planId }: PropsWithChildre
 	//
 	// A. Setup variables
 
-	const { data: meData } = useMeData();
+	const { data: mePermissions } = useMePermissions();
 	const { mutate: plansListMutate } = usePlansListData();
 
 	//
@@ -61,7 +61,7 @@ export function PlanChangeContextProvider({ children, planId }: PropsWithChildre
 	//
 	// C. Fetch data
 
-	const { data: planResponse, error: planSwrError, isLoading: planLoading, mutate: planMutate } = useSWR<ApiResponse<Plan>>(API_ROUTES.operation.PLANS_DETAIL(planId), {
+	const { data: planResponse, error: planSwrError, isLoading: planLoading, mutate: planMutate } = useSWR<ApiResponse<Plan>>(API_REGISTRY.operation.PLANS_DETAIL(planId), {
 		fetcher: async (url: string) => await fetchApiData<Plan>({ url }),
 	});
 
@@ -86,7 +86,7 @@ export function PlanChangeContextProvider({ children, planId }: PropsWithChildre
 		return availableValidations.find(item => item._id === selectedValidationId);
 	}, [availableValidations, selectedValidationId]);
 
-	const selectedValidationIsValid = selectedValidation?.summary?.total_errors === 0;
+	const selectedValidationIsValid = selectedValidation?.summary?.totals?.errors === 0;
 
 	const error = planResponse?.error ?? (planSwrError instanceof Error ? planSwrError.message : null) ?? validationsError;
 
@@ -97,7 +97,7 @@ export function PlanChangeContextProvider({ children, planId }: PropsWithChildre
 		fetchFn: async () => await fetchApiData<Plan>({
 			body: form.getValues(),
 			method: 'POST',
-			url: API_ROUTES.operation.PLANS_DETAIL_CHANGE_GTFS(planId),
+			url: API_REGISTRY.operation.PLANS_DETAIL_CHANGE_GTFS(planId),
 		}),
 		onSuccess: (response) => {
 			form.reset();
@@ -129,12 +129,12 @@ export function PlanChangeContextProvider({ children, planId }: PropsWithChildre
 		if (!planData) return false;
 		return PermissionCatalog.hasPermissionResource({
 			action: PermissionCatalog.all.plans.actions.update_gtfs_plan,
-			permissions: meData?.permissions ?? [],
+			permissions: mePermissions ?? [],
 			resource_key: 'agency_ids',
 			scope: PermissionCatalog.all.plans.scope,
 			value: planData.agency_id,
 		});
-	}, [meData?.permissions, planData]);
+	}, [mePermissions, planData]);
 
 	const { editEnabled, updateEnabled } = useStandardFormCapabilities({
 		form: {

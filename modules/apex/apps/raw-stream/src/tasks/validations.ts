@@ -5,7 +5,7 @@ import { parseRawApexTransactionValidationV20IntoSimplifiedApexValidation, parse
 import { labDb } from '@tmlmobilidade/go-interfaces-labdb';
 import { type SimplifiedApexValidation } from '@tmlmobilidade/go-types-apex';
 import { BatchWriter } from '@tmlmobilidade/go-utils-exec';
-import { Logger } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, UptimeMonitor } from '@tmlmobilidade/go-utils-telemetry';
 import { ZodError } from 'zod';
 
 /* * */
@@ -40,13 +40,14 @@ export async function processRawApexTransactionValidation(databaseOperation) {
 		if (databaseOperation.fullDocument.version === 'validation-4.0') parseResult = parseRawApexTransactionValidationV40IntoSimplifiedApexValidation(databaseOperation.fullDocument);
 		if (databaseOperation.fullDocument.version === 'validation-5.0') parseResult = parseRawApexTransactionValidationV50IntoSimplifiedApexValidation(databaseOperation.fullDocument);
 		if (!parseResult) return;
-		await writer.write(parseResult, { flushCallback: setRidesAsWaiting });
+		await writer.write(parseResult, {
+			flushCallback: setRidesAsWaiting,
+			writeCallback: () => UptimeMonitor.push('apex', 'raw-stream-validations'),
+		});
 	} catch (error) {
 		const errorMessage = error instanceof ZodError
 			? error.issues.map(issue => `${issue.path.join('.')} ${issue.message}`).join('; ')
 			: error instanceof Error ? error.message : String(error);
-		Logger.error({ attributes: { document: databaseOperation.fullDocument }, error, message: `Error transforming APEX Validation: ${databaseOperation.fullDocument.transaction.transactionId}: Reason: ${errorMessage}` });
+		Logger.error({ attributes: { document: databaseOperation.fullDocument }, error, message: `Error transforming APEX Validation: ${databaseOperation.fullDocument._id}: Reason: ${errorMessage}` });
 	}
-
-	//
 };

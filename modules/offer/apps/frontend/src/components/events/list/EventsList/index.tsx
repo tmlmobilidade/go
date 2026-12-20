@@ -4,7 +4,7 @@ import { EventsListCellAgencies } from '@/components/events/list/EventsListCellA
 import { EventsListCellDates } from '@/components/events/list/EventsListCellDates';
 import { EventsListFiltersBar } from '@/components/events/list/EventsListFiltersBar';
 import { EventsListHeader } from '@/components/events/list/EventsListHeader';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Event } from '@tmlmobilidade/go-types-offer';
 import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, LoadingOverlay, Pane } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
@@ -58,7 +58,7 @@ export function EventsList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: Event) => {
-		router.push(keepUrlParams(PAGE_ROUTES.offer.EVENTS_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.offer.EVENTS_DETAIL(item._id)));
 	};
 
 	//

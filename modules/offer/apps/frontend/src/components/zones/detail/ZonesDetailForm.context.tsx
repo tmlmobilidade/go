@@ -1,8 +1,8 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type UpdateZoneDto, UpdateZoneSchema, type Zone } from '@tmlmobilidade/go-types-offer';
-import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMeData, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { createContext, type PropsWithChildren, useCallback, useContext, useMemo } from 'react';
 
@@ -33,7 +33,7 @@ export function ZonesDetailFormContextProvider({ children }: PropsWithChildren) 
 
 	const router = useRouter();
 
-	const { data: me, error: meError, isLoading: meLoading } = useMeData();
+	const { data: mePermissions, error: mePermissionsError, isLoading: mePermissionsLoading } = useMePermissions();
 
 	const { mutate: listMutate } = useZonesData();
 	const { zoneId } = useZonesDetailZoneId();
@@ -54,7 +54,7 @@ export function ZonesDetailFormContextProvider({ children }: PropsWithChildren) 
 	// C. Handle actions
 
 	const { action: handleUpdateRequest, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async (data: UpdateZoneDto) => await fetchApiData<Zone>({ body: UpdateZoneSchema.parse(data), method: 'PUT', url: API_ROUTES.offer.ZONES_DETAIL(zoneId) }),
+		fetchFn: async (data: UpdateZoneDto) => await fetchApiData<Zone>({ body: UpdateZoneSchema.parse(data), method: 'PUT', url: API_REGISTRY.offer.ZONES_DETAIL(zoneId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response, { revalidate: false });
@@ -62,7 +62,7 @@ export function ZonesDetailFormContextProvider({ children }: PropsWithChildren) 
 		},
 	});
 	const { action: handleLockRequest, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Zone>({ url: API_ROUTES.offer.ZONES_DETAIL_LOCK(zoneId) }),
+		fetchFn: async () => await fetchApiData<Zone>({ url: API_REGISTRY.offer.ZONES_DETAIL_LOCK(zoneId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response, { revalidate: false });
@@ -70,12 +70,12 @@ export function ZonesDetailFormContextProvider({ children }: PropsWithChildren) 
 		},
 	});
 	const { action: handleDeleteRequest, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.offer.ZONES_DETAIL(zoneId) }),
+		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.offer.ZONES_DETAIL(zoneId) }),
 		onSuccess: () => {
 			form.reset();
 			unblock();
 			listMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.offer.ZONES_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.offer.ZONES_LIST));
 		},
 	});
 
@@ -85,14 +85,14 @@ export function ZonesDetailFormContextProvider({ children }: PropsWithChildren) 
 	const permissions = getZonesPermissions({
 		currentAgencyIds: zone?.agency_ids ?? [],
 		selectedAgencyIds: values.agency_ids ?? [],
-		userPermissions: me?.permissions,
+		userPermissions: mePermissions,
 	});
 
 	//
 	// E. Setup capabilities and handlers
 
 	const busy = isUpdating || isLocking || isDeleting;
-	const loading = isLoading || meLoading || !zone || !!error || !!meError;
+	const loading = isLoading || mePermissionsLoading || !zone || !!error || !!mePermissionsError;
 
 	const standardCapabilities = useStandardFormCapabilities({
 		delete: {

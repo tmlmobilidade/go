@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Attachment, type User } from '@tmlmobilidade/go-types-core';
 import { type Plan } from '@tmlmobilidade/go-types-operation';
 import { type UpdatePlanDto, UpdatePlanSchema } from '@tmlmobilidade/go-types-operation';
@@ -74,19 +74,19 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 	//
 	// B. Fetch data
 
-	const { data: operationGtfsResponse, isLoading: operationGtfsLoading, mutate: operationGtfsMutate } = useSWR<ApiResponse<Attachment>>(API_ROUTES.operation.PLANS_DETAIL_OPERATION_GTFS(planId), {
+	const { data: operationGtfsResponse, isLoading: operationGtfsLoading, mutate: operationGtfsMutate } = useSWR<ApiResponse<Attachment>>(API_REGISTRY.operation.PLANS_DETAIL_OPERATION_GTFS(planId), {
 		fetcher: async (url: string) => await fetchApiData<Attachment>({ url }),
 	});
 
-	const { data: operationGtfsNormalizedResponse, isLoading: operationGtfsNormalizedLoading, mutate: operationGtfsNormalizedMutate } = useSWR<ApiResponse<Attachment>>(API_ROUTES.operation.PLANS_DETAIL_OPERATION_GTFS_NORMALIZED(planId), {
+	const { data: operationGtfsNormalizedResponse, isLoading: operationGtfsNormalizedLoading, mutate: operationGtfsNormalizedMutate } = useSWR<ApiResponse<Attachment>>(API_REGISTRY.operation.PLANS_DETAIL_OPERATION_GTFS_NORMALIZED(planId), {
 		fetcher: async (url: string) => await fetchApiData<Attachment>({ url }),
 	});
 
-	const { data: apexFileResponse, mutate: apexFileMutate } = useSWR<ApiResponse<Attachment>>(API_ROUTES.operation.PLANS_DETAIL_APEX_CONFIG(planId), {
+	const { data: apexFileResponse, mutate: apexFileMutate } = useSWR<ApiResponse<Attachment>>(API_REGISTRY.operation.PLANS_DETAIL_APEX_CONFIG(planId), {
 		fetcher: async (url: string) => await fetchApiData<Attachment>({ url }),
 	});
 
-	const { data: userResponse } = useSWR<ApiResponse<User>>(planData?.created_by ? API_ROUTES.core.USERS_DETAIL(planData.created_by) : null, {
+	const { data: userResponse } = useSWR<ApiResponse<User>>(planData?.created_by ? API_REGISTRY.core.USERS_DETAIL(planData.created_by) : null, {
 		fetcher: async (url: string) => await fetchApiData<User>({ url }),
 	});
 
@@ -102,8 +102,8 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 
 	const { action: handleSave, isLoading: isSaving } = useHandleAction({
 		fetchFn: async () => {
-			if (apexFileUpload) await uploadFile(API_ROUTES.operation.PLANS_DETAIL_APEX_CONFIG(planId), apexFileUpload);
-			return await fetchApiData<Plan>({ body: form.getValues(), method: 'PUT', url: API_ROUTES.operation.PLANS_DETAIL(planId) });
+			if (apexFileUpload) await uploadFile(API_REGISTRY.operation.PLANS_DETAIL_APEX_CONFIG(planId), apexFileUpload);
+			return await fetchApiData<Plan>({ body: form.getValues(), method: 'PUT', url: API_REGISTRY.operation.PLANS_DETAIL(planId) });
 		},
 		onSuccess: () => {
 			setApexFileUpload(null);
@@ -117,16 +117,16 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 	});
 
 	const { action: handleDelete, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Plan>({ method: 'DELETE', url: API_ROUTES.operation.PLANS_DETAIL(planId) }),
+		fetchFn: async () => await fetchApiData<Plan>({ method: 'DELETE', url: API_REGISTRY.operation.PLANS_DETAIL(planId) }),
 		onSuccess: () => {
 			form.resetDirty();
 			plansListMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.operation.PLANS_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.operation.PLANS_LIST));
 		},
 	});
 
 	const { action: handleLock, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Plan>({ url: API_ROUTES.operation.PLANS_DETAIL_LOCK(planId) }),
+		fetchFn: async () => await fetchApiData<Plan>({ url: API_REGISTRY.operation.PLANS_DETAIL_LOCK(planId) }),
 		onSuccess: () => {
 			form.resetDirty();
 			planMutate();
@@ -137,7 +137,7 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 	});
 
 	const { action: handleControllerReprocessPlan, isLoading: isReprocessing } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Plan>({ url: API_ROUTES.operation.PLANS_DETAIL_CONTROLLER_REPROCESS(planId) }),
+		fetchFn: async () => await fetchApiData<Plan>({ url: API_REGISTRY.operation.PLANS_DETAIL_CONTROLLER_REPROCESS(planId) }),
 		onSuccess: () => {
 			form.resetDirty();
 			planMutate();
@@ -148,7 +148,7 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 	});
 
 	const { action: handleDeleteApexFile, isLoading: isDeletingApexFile } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Attachment>({ method: 'DELETE', url: API_ROUTES.operation.PLANS_DETAIL_APEX_CONFIG(planId) }),
+		fetchFn: async () => await fetchApiData<Attachment>({ method: 'DELETE', url: API_REGISTRY.operation.PLANS_DETAIL_APEX_CONFIG(planId) }),
 		onSuccess: () => {
 			setApexFileUpload(null);
 			apexFileMutate();

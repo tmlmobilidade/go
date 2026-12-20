@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type AlertsStopsFilters, type AlertsStopsItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -41,7 +41,7 @@ export function useAlertsStopsData(): UseAlertsStopsDataReturnType {
 	//
 	// C. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<AlertsStopsItem[]>>([API_ROUTES.operation.ALERTS_LIST_STOPS, query], {
+	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<AlertsStopsItem[]>>([API_REGISTRY.operation.ALERTS_LIST_STOPS, query], {
 		fetcher: async ([url, query]) => await fetchApiData<AlertsStopsItem[]>({ body: query, method: 'POST', url }),
 		refreshInterval: 300_000, // 5 minutes
 	});

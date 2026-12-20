@@ -1,0 +1,34 @@
+---
+title: "trips_trip_id_max_length"
+description: "Em `trips.txt`, a regra verifica se o identificador ocupa até 36 bytes em UTF-8."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `trips_trip_id_max_length` |
+| Ficheiro(s) | `trips.txt` |
+| Campo(s) | `trip_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `trips.txt`](/reference/gtfs/schedule/trips).
+
+## Como funciona
+
+Para cada valor preenchido de `trip_id`, verifica se o identificador ocupa até 36 bytes em UTF-8. O limite é fixo. Caracteres como `é` ocupam mais de um byte. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha.
+
+## Exemplos
+
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `123e4567-e89b-12d3-a456-426614174000` | — | Passa. |
+| `123e4567-e89b-12d3-a456-426614174000-x` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Use um identificador com até 36 bytes e atualize as referências ao identificador em todo o feed. |

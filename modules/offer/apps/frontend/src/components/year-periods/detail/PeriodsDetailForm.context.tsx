@@ -1,8 +1,8 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { CreateYearPeriodSchema, type UpdateYearPeriodDto, type YearPeriod } from '@tmlmobilidade/go-types-offer';
-import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMeData, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { createContext, type PropsWithChildren, useCallback, useContext, useMemo } from 'react';
 
@@ -43,7 +43,7 @@ export function PeriodsDetailFormContextProvider({ children }: PropsWithChildren
 	const router = useRouter();
 	const editor = usePeriodDatesEditorContext();
 
-	const { data: me, error: meError, isLoading: meLoading } = useMeData();
+	const { data: mePermissions, error: mePermissionsError, isLoading: mePermissionsLoading } = useMePermissions();
 
 	const { mutate: listMutate } = usePeriodsData();
 	const { yearPeriodId } = usePeriodsDetailYearPeriodId();
@@ -68,7 +68,7 @@ export function PeriodsDetailFormContextProvider({ children }: PropsWithChildren
 
 	// Save settings and date deltas together so conflict transfers share one transaction.
 	const { action: handleUpdateRequest, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async (data: UpdateYearPeriodDto) => await fetchApiData<YearPeriod>({ body: getPeriodsDetailUpdate(data, editor.data.addedDates, editor.data.removedDates), method: 'PUT', url: API_ROUTES.offer.YEAR_PERIODS_DETAIL_DATES(yearPeriodId) }),
+		fetchFn: async (data: UpdateYearPeriodDto) => await fetchApiData<YearPeriod>({ body: getPeriodsDetailUpdate(data, editor.data.addedDates, editor.data.removedDates), method: 'PUT', url: API_REGISTRY.offer.YEAR_PERIODS_DETAIL_DATES(yearPeriodId) }),
 		onSuccess: (response) => {
 			editor.actions.resetChanges();
 			form.reset(response.data);
@@ -77,7 +77,7 @@ export function PeriodsDetailFormContextProvider({ children }: PropsWithChildren
 		},
 	});
 	const { action: handleLockRequest, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<YearPeriod>({ url: API_ROUTES.offer.YEAR_PERIODS_DETAIL_LOCK(yearPeriodId) }),
+		fetchFn: async () => await fetchApiData<YearPeriod>({ url: API_REGISTRY.offer.YEAR_PERIODS_DETAIL_LOCK(yearPeriodId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response, { revalidate: false });
@@ -85,12 +85,12 @@ export function PeriodsDetailFormContextProvider({ children }: PropsWithChildren
 		},
 	});
 	const { action: handleDeleteRequest, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.offer.YEAR_PERIODS_DETAIL(yearPeriodId) }),
+		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.offer.YEAR_PERIODS_DETAIL(yearPeriodId) }),
 		onSuccess: () => {
 			form.reset();
 			unblock();
 			listMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.offer.YEAR_PERIODS_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.offer.YEAR_PERIODS_LIST));
 		},
 	});
 
@@ -100,18 +100,18 @@ export function PeriodsDetailFormContextProvider({ children }: PropsWithChildren
 	const permissions = getPeriodsPermissions({
 		currentAgencyIds: period?.agency_ids ?? [],
 		selectedAgencyIds: values.agency_ids ?? [],
-		userPermissions: me?.permissions,
+		userPermissions: mePermissions,
 	});
 
 	const reviewRequest = useMemo(() => permissions.update ? getPeriodsDetailReviewRequest(period, values.agency_ids ?? [], editor.data.addedDates, editor.data.previewDates) : null, [permissions.update, period, values.agency_ids, editor.data.addedDates, editor.data.previewDates]);
 
-	const assignmentReview = usePeriodsAssignmentReview({ request: reviewRequest, userPermissions: me?.permissions });
+	const assignmentReview = usePeriodsAssignmentReview({ request: reviewRequest, userPermissions: mePermissions });
 
 	//
 	// E. Setup capabilities and handlers
 
 	const busy = isUpdating || isLocking || isDeleting;
-	const loading = isLoading || meLoading || !period || !!error || !!meError;
+	const loading = isLoading || mePermissionsLoading || !period || !!error || !!mePermissionsError;
 
 	const standardCapabilities = useStandardFormCapabilities({
 		delete: {

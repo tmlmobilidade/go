@@ -1,0 +1,27 @@
+:root {
+	--theme-royal-color-primary: light-dark(#6e3cc8, #460a96);
+	--theme-royal-color-secondary: light-dark(#460a96, #350772);
+	--theme-royal-color-background: light-dark(#f0f0ff, #1e1e46);
+	--theme-royal-color-contrast: light-dark(#fff, #ebe1ff);
+	--theme-royal-color-shadow: light-dark(#1e0a4640, #1e0a4640);
+	--theme-royal-chart-color-1: light-dark(#6e3cc8, #783cc8);
+	--theme-royal-chart-color-2: light-dark(#7E4DD2, #884DD2);
+	--theme-royal-chart-color-3: light-dark(#8E5EDC, #985EDC);
+	--theme-royal-chart-color-4: light-dark(#460a96, #460a96);
+	--theme-royal-chart-color-5: light-dark(#350772, #350772);
+}
+
+/* * */
+
+:root[data-theme="royal"] {
+	--color-primary: var(--theme-royal-color-primary);
+	--color-secondary: var(--theme-royal-color-secondary);
+	--color-background: var(--theme-royal-color-background);
+	--color-contrast: var(--theme-royal-color-contrast);
+	--color-shadow: var(--theme-royal-color-shadow);
+	--chart-color-1: var(--theme-royal-chart-color-1);
+	--chart-color-2: var(--theme-royal-chart-color-2);
+	--chart-color-3: var(--theme-royal-chart-color-3);
+	--chart-color-4: var(--theme-royal-chart-color-4);
+	--chart-color-5: var(--theme-royal-chart-color-5);
+}

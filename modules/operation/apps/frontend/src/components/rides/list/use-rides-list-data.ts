@@ -1,7 +1,7 @@
 'use client';
 
 import { useRidesFavoritesData } from '@/components/rides/shared/use-rides-favorites-data';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type ControllerRidesListFilters, type ControllerRidesListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -15,6 +15,8 @@ import { useRidesListFilterAnalysisExpectedApexValidationInterval } from './filt
 import { useRidesListFilterAnalysisSimpleThreeEvents } from './filters/RidesListFilterAnalysisSimpleThreeEvents/use-rides-list-filter-analysis-simple-three-events';
 import { useRidesListFilterAnalysisTransactionSequentiality } from './filters/RidesListFilterAnalysisTransactionSequentiality/use-rides-list-filter-analysis-transaction-sequentiality';
 import { useRidesListFilterDateRange } from './filters/RidesListFilterDateRange/use-rides-list-filter-date-range';
+import { normalizeDepartureTime } from './filters/RidesListFilterDepartureTime/normalize-departure-time';
+import { useRidesListFilterDepartureTime } from './filters/RidesListFilterDepartureTime/use-rides-list-filter-departure-time';
 import { useRidesListFilterDriver } from './filters/RidesListFilterDriver/use-rides-list-filter-driver';
 import { useRidesListFilterEndDelayStatus } from './filters/RidesListFilterEndDelayStatus/use-rides-list-filter-end-delay-status';
 import { useRidesListFilterFavorites } from './filters/RidesListFilterFavorites/use-rides-list-filter-favorites';
@@ -50,6 +52,7 @@ export function useRidesListData(): UseRidesListDataReturnType {
 	const filterAnalysisSimpleThreeEvents = useRidesListFilterAnalysisSimpleThreeEvents();
 	const filterAnalysisTransactionSequentiality = useRidesListFilterAnalysisTransactionSequentiality();
 	const filterDateRange = useRidesListFilterDateRange();
+	const filterDepartureTime = useRidesListFilterDepartureTime();
 	const filterFavorites = useRidesListFilterFavorites();
 	const filterLine = useRidesListFilterLine();
 	const filterVehicle = useRidesListFilterVehicle();
@@ -65,6 +68,9 @@ export function useRidesListData(): UseRidesListDataReturnType {
 	//
 	// B. Transform data
 
+	const departureTimeStart = normalizeDepartureTime(filterDepartureTime.start);
+	const departureTimeEnd = normalizeDepartureTime(filterDepartureTime.end);
+
 	const query = useMemo<ControllerRidesListFilters>(() => ({
 		acceptance_statuses: filterAcceptanceStatus.value,
 		agency_ids: filterAgency.value,
@@ -72,6 +78,8 @@ export function useRidesListData(): UseRidesListDataReturnType {
 		analysis_expected_apex_validation_interval_grades: filterAnalysisExpectedApexValidationInterval.value,
 		analysis_simple_three_vehicle_events_grades: filterAnalysisSimpleThreeEvents.value,
 		analysis_transaction_sequentiality_grades: filterAnalysisTransactionSequentiality.value,
+		departure_time_end: departureTimeEnd,
+		departure_time_start: departureTimeStart,
 		driver_ids: filterDriver.value,
 		end_delay_statuses: filterEndDelayStatus.value,
 		operational_statuses: filterOperationalStatus.value,
@@ -80,14 +88,14 @@ export function useRidesListData(): UseRidesListDataReturnType {
 		start_delay_statuses: filterStartDelayStatus.value,
 		start_time_scheduled_end: filterDateRange.value_end,
 		start_time_scheduled_start: filterDateRange.value_start,
+		ticketing_statuses: filterTicketingStatus.value,
 		vehicle_ids: filterVehicle.value,
-		// ticketing_statuses: filterTicketingStatus.value,
-	}), [filterAcceptanceStatus.value, filterDriver.value, filterLine.value, filterVehicle.value, filterAgency.value, filterAnalysisAtLeastOneVehicleEventOnLastStop.value, filterAnalysisExpectedApexValidationInterval.value, filterAnalysisSimpleThreeEvents.value, filterAnalysisTransactionSequentiality.value, filterStartDelayStatus.value, filterEndDelayStatus.value, filterOperationalStatus.value, filterSearch.value, filterDateRange.value_end, filterDateRange.value_start, filterTicketingStatus.value]);
+	}), [departureTimeEnd, departureTimeStart, filterAcceptanceStatus.value, filterDriver.value, filterLine.value, filterVehicle.value, filterAgency.value, filterAnalysisAtLeastOneVehicleEventOnLastStop.value, filterAnalysisExpectedApexValidationInterval.value, filterAnalysisSimpleThreeEvents.value, filterAnalysisTransactionSequentiality.value, filterStartDelayStatus.value, filterEndDelayStatus.value, filterOperationalStatus.value, filterSearch.value, filterDateRange.value_end, filterDateRange.value_start, filterTicketingStatus.value]);
 
 	//
 	// C. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<ControllerRidesListItem[]>>([API_ROUTES.operation.RIDES_LIST, query], {
+	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<ControllerRidesListItem[]>>([API_REGISTRY.operation.RIDES_LIST, query], {
 		fetcher: async ([url, query]: [string, ControllerRidesListFilters]) => await fetchApiData<ControllerRidesListItem[]>({ body: query, method: 'POST', url }),
 		refreshInterval: 30_000, // 30 seconds
 	});

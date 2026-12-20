@@ -65,9 +65,7 @@
 			"excludeLinesDescription": "Todas as linhas serão afetadas, exceto estas.",
 			"includeLines": "Apenas estas linhas",
 			"includeLinesDescription": "Apenas estas linhas serão afetadas.",
-			"noPatterns": "Sem patterns associados",
 			"operateAs": "O(s) dia(s) selecionado(s) irão funcionar como:",
-			"patterns": "Patterns associados",
 			"periods": "Períodos",
 			"replacement": "Substituição de oferta",
 			"replacementDescription": "Aplicar oferta de outro tipo de dia nestas datas",
@@ -83,7 +81,6 @@
 			"serviceType": "4. Que tipo de oferta se aplica nestes dias?",
 			"startTime": "Hora de início",
 			"startTimeDescription": "Formato HH:MM no dia operacional. Ex.: 10:00",
-			"viewPatterns": "Ver patterns associados",
 			"weekdays": "Dias úteis",
 			"weekend": "Fim de semana"
 		},
@@ -315,6 +312,33 @@
 			"confirmMessage": "Tem a certeza que deseja apagar esta zona? Esta ação não pode ser revertida.",
 			"confirmTitle": "Apagar zona"
 		},
+		"extract": {
+			"ZonesExtract": {
+				"action": {
+					"error_title": "Erro ao solicitar a exportação",
+					"success_title": "Exportação solicitada"
+				}
+			},
+			"ZonesExtractFooter": {
+				"button": {
+					"label": "Exportar"
+				}
+			},
+			"ZonesExtractHeader": {
+				"title": "Exportar zonas"
+			},
+			"ZonesExtractProperties": {
+				"fields": {
+					"agency_ids": {
+						"label": "Operadores"
+					},
+					"version": {
+						"label": "Versão"
+					}
+				},
+				"placeholder": "Selecione uma ou mais opções..."
+			}
+		},
 		"fields": {
 			"agency_ids": {
 				"label": "Operadores"
@@ -333,6 +357,11 @@
 			}
 		},
 		"list": {
+			"actions": {
+				"extract": {
+					"label": "Exportar zonas"
+				}
+			},
 			"columns": {
 				"agency_ids": "Operadores",
 				"code": "Código",

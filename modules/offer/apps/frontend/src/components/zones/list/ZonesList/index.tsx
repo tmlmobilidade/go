@@ -3,7 +3,7 @@
 import { ZonesListFiltersBar } from '@/components/zones/list/filters/ZonesListFiltersBar';
 import { ZonesListCellAgencies } from '@/components/zones/list/ZonesListCellAgencies';
 import { ZonesListHeader } from '@/components/zones/list/ZonesListHeader';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Zone } from '@tmlmobilidade/go-types-offer';
 import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
@@ -58,7 +58,7 @@ export function ZonesList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: Zone) => {
-		router.push(keepUrlParams(PAGE_ROUTES.offer.ZONES_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.offer.ZONES_DETAIL(item._id)));
 	};
 
 	//

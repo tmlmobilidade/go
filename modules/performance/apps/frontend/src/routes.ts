@@ -1,6 +1,6 @@
 /* * */
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Metric } from '@tmlmobilidade/go-types-performance';
 
 /* * */
@@ -11,7 +11,7 @@ const metricEndpoint = (
 	metric: Metric['metric'],
 	queryParams?: Record<string, boolean | number | string | undefined>,
 ): string => {
-	const base = `${API_ROUTES.performance.METRICS_DETAIL(metric)}`;
+	const base = `${API_REGISTRY.performance.METRICS_DETAIL(metric)}`;
 
 	if (!queryParams || Object.keys(queryParams).length === 0) return base;
 

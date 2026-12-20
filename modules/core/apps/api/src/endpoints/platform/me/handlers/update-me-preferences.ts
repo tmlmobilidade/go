@@ -2,7 +2,8 @@
 
 import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
-import { AUTH_SESSION_COOKIE_NAME, authProvider } from '@tmlmobilidade/go-providers-auth';
+import { authProvider } from '@tmlmobilidade/go-providers-auth';
+import { AUTH_SESSION_COOKIE_NAME } from '@tmlmobilidade/go-types-core';
 import { type MePreferencesPlatformRequest, MePreferencesPlatformRequestSchema, type User } from '@tmlmobilidade/go-types-core';
 
 /**
@@ -16,7 +17,9 @@ export async function updateMePreferencesHandler(request: FastifyRequest<{ Body:
 	//
 	// Validate request body
 
-	const validatedRequest = MePreferencesPlatformRequestSchema.parse(request.body);
+	const validatedRequestResult = MePreferencesPlatformRequestSchema.safeParse(request.body);
+	if (!validatedRequestResult.success) return sendErrorApiResponse(reply, { error: validatedRequestResult.error, status_code: '400' });
+	const validatedRequest = validatedRequestResult.data;
 
 	//
 	// Get the user data from the session token

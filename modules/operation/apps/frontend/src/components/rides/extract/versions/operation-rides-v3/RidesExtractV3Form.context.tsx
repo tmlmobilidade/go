@@ -1,9 +1,9 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Extraction, type OperationRidesV3ExtractionCreate, type OperationRidesV3ExtractionProperties, OperationRidesV3ExtractionPropertiesSchema, OperationRidesV3ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions';
 import { hasPermission, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { fetchApiData, openExtractionsListModal, type StandardFormContextValue, useExtractionsListData, useHandleAction, useMeData, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { fetchApiData, openExtractionsListModal, type StandardFormContextValue, useExtractionsListData, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
 
 import { useRidesListFilterAgency } from '../../../list/filters/RidesListFilterAgency/use-rides-list-filter-agency';
@@ -38,7 +38,7 @@ export function RidesExtractV3FormContextProvider({ children }: PropsWithChildre
 	//
 	// A. Setup variables
 
-	const { data: meData } = useMeData();
+	const { data: mePermissions } = useMePermissions();
 
 	const { mutate } = useExtractionsListData();
 
@@ -95,7 +95,7 @@ export function RidesExtractV3FormContextProvider({ children }: PropsWithChildre
 				version: OperationRidesV3ExtractionVersionValue,
 			},
 			method: 'POST',
-			url: API_ROUTES.core.EXTRACTIONS_CREATE,
+			url: API_REGISTRY.core.EXTRACTIONS_CREATE,
 		}),
 		onSuccess: (response) => {
 			mutate(response);
@@ -109,11 +109,11 @@ export function RidesExtractV3FormContextProvider({ children }: PropsWithChildre
 	// D. Setup flags
 
 	const hasExtractPermission = useMemo(() => {
-		return hasPermission(meData?.permissions, {
+		return hasPermission(mePermissions, {
 			action: PermissionCatalog.all.rides.actions.analysis_read,
 			scope: PermissionCatalog.all.rides.scope,
 		});
-	}, [meData?.permissions]);
+	}, [mePermissions]);
 
 	const { createEnabled, editEnabled } = useStandardFormCapabilities({
 		create: {

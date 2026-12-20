@@ -1,0 +1,36 @@
+---
+title: "pattern_same_stop_sequence"
+description: "Verifica se as viagens da mesma linha e sentido têm listas idênticas de `stop_sequence`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `pattern_same_stop_sequence` |
+| Ficheiro(s) | `trips.txt`, `stop_times.txt` |
+| Campo(s) | `route_id`, `direction_id`, `trip_id`, `stop_sequence` |
+| Tipo de dado | Identificadores e inteiro |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+## Como funciona
+
+A regra compara, para cada viagem, a lista numérica de `stop_sequence` ordenada por valor. Viagens com o mesmo `route_id` e `direction_id` têm de ter listas idênticas, incluindo duplicados. O problema inclui as linhas de `stop_times.txt` comparadas. São ignoradas tabelas em falta, viagens sem linha/sentido, viagens sem horários, IDs de viagem ambíguos e sequências ausentes ou não inteiras. Com severidade `ignore`, a regra é ignorada.
+
+## Como se relacionam
+
+`trips.txt` liga `trip_id` à linha e ao sentido; `stop_times.txt` fornece as sequências de paragens de cada viagem. A comparação é feita entre viagens do mesmo par linha/sentido. Consulte a [referência GTFS Schedule](https://gtfs.org/documentation/schedule/reference/#tripstxt).
+
+## Exemplos
+
+| Grupo de viagens | Listas de `stop_sequence` | Resultado |
+|---|---|---|
+| Mesmo `route_id` e sentido | `1, 2, 3` em ambas | A regra passa. |
+| Mesmo `route_id` e sentido | `1, 2, 3` e `1, 3` | As linhas de horários comparadas são reportadas. |
+| Uma viagem sem sequência numérica válida | Lista incompleta | A viagem é ignorada. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Listas diferentes | Compare as viagens reportadas e corrija as sequências em `stop_times.txt` para que coincidam dentro do mesmo `route_id` e `direction_id`. |

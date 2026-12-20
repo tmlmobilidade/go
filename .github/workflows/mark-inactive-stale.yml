@@ -1,0 +1,182 @@
+name: Mark Inactive Issues Stale
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  mark-stale:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Label inactive issues stale
+        uses: actions/github-script@v8
+        env:
+          INACTIVITY_DAYS: '3'
+          BLOCKED_LABEL: blocked
+          STALE_LABEL: stale
+        with:
+          github-token: ${{ secrets.GO_REPO_TOKEN_ISSUES }}
+          script: |
+            const inactivityMs = Number(process.env.INACTIVITY_DAYS) * 24 * 60 * 60 * 1000;
+            const cutoff = Date.now() - inactivityMs;
+            const blockedLabel = process.env.BLOCKED_LABEL.toLowerCase();
+            const staleLabel = process.env.STALE_LABEL;
+            const query = `
+              query($searchQuery: String!, $cursor: String) {
+                search(query: $searchQuery, type: ISSUE, first: 50, after: $cursor) {
+                  pageInfo {
+                    hasNextPage
+                    endCursor
+                  }
+                  nodes {
+                    ... on Issue {
+                      number
+                      url
+                      createdAt
+                      updatedAt
+                      repository {
+                        nameWithOwner
+                      }
+                      labels(first: 100) {
+                        nodes { name }
+                      }
+                      status {
+                        name
+                      }
+                      comments(last: 1) {
+                        nodes {
+                          createdAt
+                          updatedAt
+                        }
+                      }
+                      timelineItems(
+                        itemTypes: [CONNECTED_EVENT, CROSS_REFERENCED_EVENT]
+                        last: 100
+                      ) {
+                        nodes {
+                          ... on ConnectedEvent {
+                            subject {
+                              ... on PullRequest { ...PullRequestActivity }
+                            }
+                          }
+                          ... on CrossReferencedEvent {
+                            source {
+                              ... on PullRequest { ...PullRequestActivity }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+
+              fragment PullRequestActivity on PullRequest {
+                updatedAt
+                comments(last: 1) {
+                  nodes {
+                    createdAt
+                    updatedAt
+                  }
+                }
+                commits(last: 1) {
+                  nodes {
+                    commit { committedDate }
+                  }
+                }
+                reviews(last: 1) {
+                  nodes {
+                    submittedAt
+                    updatedAt
+                  }
+                }
+              }
+            `;
+
+            let cursor = null;
+            let marked = 0;
+            let skipped = 0;
+
+            do {
+              const { search } = await github.graphql(query, {
+                searchQuery: `repo:${context.repo.owner}/${context.repo.repo} is:issue is:open`,
+                cursor,
+              });
+
+              for (const issue of search.nodes) {
+                if (
+                  issue.status?.name !== 'In Progress' &&
+                  issue.status?.name !== 'In Review'
+                ) {
+                  skipped++;
+                  continue;
+                }
+
+                const labels = issue.labels.nodes.map(({ name }) => name.toLowerCase());
+                if (
+                  labels.includes(blockedLabel) ||
+                  labels.includes(staleLabel.toLowerCase())
+                ) {
+                  skipped++;
+                  continue;
+                }
+
+                const linkedPullRequests = issue.timelineItems.nodes.flatMap((item) => {
+                  const pullRequest = item.subject ?? item.source;
+                  return pullRequest ? [pullRequest] : [];
+                });
+
+                const timestamps = [
+                  issue.createdAt,
+                  issue.updatedAt,
+                  ...issue.comments.nodes.flatMap((comment) => [
+                    comment.createdAt,
+                    comment.updatedAt,
+                  ]),
+                  ...linkedPullRequests.flatMap((pullRequest) => [
+                    pullRequest.updatedAt,
+                    ...pullRequest.comments.nodes.flatMap((comment) => [
+                      comment.createdAt,
+                      comment.updatedAt,
+                    ]),
+                    ...pullRequest.commits.nodes.map(
+                      ({ commit }) => commit.committedDate
+                    ),
+                    ...pullRequest.reviews.nodes.flatMap((review) => [
+                      review.submittedAt,
+                      review.updatedAt,
+                    ]),
+                  ]),
+                ];
+                const lastActivity = Math.max(
+                  ...timestamps.filter(Boolean).map((timestamp) => Date.parse(timestamp))
+                );
+
+                if (lastActivity > cutoff) {
+                  skipped++;
+                  continue;
+                }
+
+                const [owner, repo] = issue.repository.nameWithOwner.split('/');
+                await github.rest.issues.addLabels({
+                  owner,
+                  repo,
+                  issue_number: issue.number,
+                  labels: [staleLabel],
+                });
+                core.info(`Labeled stale: ${issue.url}`);
+                marked++;
+              }
+
+              cursor = search.pageInfo.hasNextPage
+                ? search.pageInfo.endCursor
+                : null;
+            } while (cursor);
+
+            core.info(`Done. marked=${marked} skipped=${skipped}`);

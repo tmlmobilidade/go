@@ -3,15 +3,14 @@
 import { closeVehiclesImportModal } from '@/components/vehicles/import/VehiclesImport.modal';
 import { type VehicleImportPreview } from '@/types/preview';
 import { parseTxtFile } from '@/utils/parseTxtFile';
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type VehiclesListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type CreateVehicleDto, type Vehicle } from '@tmlmobilidade/go-types-operation';
 import { hasPermissionResource, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { fetchApiData, useMeData, useToast } from '@tmlmobilidade/ui';
+import { fetchApiData, useAgenciesData, useMePermissions, useToast } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useCallback, useContext, useMemo, useState } from 'react';
 
 import { useVehiclesListData } from '../list/use-vehicles-list-data';
-import { useVehiclesAgenciesData } from '../shared/use-vehicles-agencies-data';
 
 /* * */
 
@@ -59,15 +58,15 @@ export function VehiclesImportContextProvider({ children }: PropsWithChildren) {
 	const [createdCount, setCreatedCount] = useState(0);
 	const [updatedCount, setUpdatedCount] = useState(0);
 
-	const { data: meData } = useMeData();
-	const { data: agenciesData } = useVehiclesAgenciesData();
+	const { data: mePermissions } = useMePermissions();
+	const { data: agenciesData } = useAgenciesData();
 	const { mutate: vehiclesListMutate } = useVehiclesListData();
 
 	//
 	// B. Handle actions
 
 	const canUpdateAgency = useCallback((agencyId: string) => {
-		return hasPermissionResource(meData?.permissions ?? [], {
+		return hasPermissionResource(mePermissions ?? [], {
 			requiredPermission: {
 				action: PermissionCatalog.all.vehicles.actions.update,
 				scope: PermissionCatalog.all.vehicles.scope,
@@ -75,7 +74,7 @@ export function VehiclesImportContextProvider({ children }: PropsWithChildren) {
 			requiredValue: agencyId,
 			resourceKey: 'agency_ids',
 		});
-	}, [meData?.permissions]);
+	}, [mePermissions]);
 
 	const diffVehicle = useCallback((existing: VehiclesListItem, incoming: CreateVehicleDto) => {
 		const changes: VehicleImportPreview['changes'] = {};
@@ -104,7 +103,7 @@ export function VehiclesImportContextProvider({ children }: PropsWithChildren) {
 			const existingResponse = await fetchApiData<VehiclesListItem[]>({
 				body: { agency_ids: agenciesData?.map(agency => agency._id) ?? [] },
 				method: 'POST',
-				url: API_ROUTES.operation.VEHICLES_LIST,
+				url: API_REGISTRY.operation.VEHICLES_LIST,
 			});
 
 			if (vehiclesFromFile.length === 0) {
@@ -188,7 +187,7 @@ export function VehiclesImportContextProvider({ children }: PropsWithChildren) {
 				.map(item => item.vehicle);
 
 			for (const vehicle of vehiclesToCreate) {
-				const response = await fetchApiData<Vehicle>({ body: vehicle, method: 'POST', url: API_ROUTES.operation.VEHICLES_CREATE });
+				const response = await fetchApiData<Vehicle>({ body: vehicle, method: 'POST', url: API_REGISTRY.operation.VEHICLES_CREATE });
 				if (response.error) {
 					setError(new Error(response.error));
 					return;
@@ -203,7 +202,7 @@ export function VehiclesImportContextProvider({ children }: PropsWithChildren) {
 			}
 
 			for (const vehicle of vehiclesToUpdate) {
-				const response = await fetchApiData<Vehicle>({ body: vehicle, method: 'PUT', url: API_ROUTES.operation.VEHICLES_DETAIL(vehicle._id) });
+				const response = await fetchApiData<Vehicle>({ body: vehicle, method: 'PUT', url: API_REGISTRY.operation.VEHICLES_DETAIL(vehicle._id) });
 				if (response.error) {
 					setError(new Error(response.error));
 					return;

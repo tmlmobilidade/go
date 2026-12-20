@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type AlertsListFilters, type AlertsListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData, useSearch } from '@tmlmobilidade/ui';
@@ -62,7 +62,7 @@ export function useAlertsListData(): UseAlertsListDataReturnType {
 	//
 	// C. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR([API_ROUTES.operation.ALERTS_LIST, query], {
+	const { data, error, isLoading, isValidating, mutate } = useSWR([API_REGISTRY.operation.ALERTS_LIST, query], {
 		fetcher: async ([url, query]) => await fetchApiData<AlertsListItem[]>({ body: query, method: 'POST', url }),
 		refreshInterval: 30_000, // 30 seconds
 	});

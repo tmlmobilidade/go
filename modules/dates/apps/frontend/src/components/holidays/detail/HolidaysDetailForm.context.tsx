@@ -1,8 +1,8 @@
 'use client';
 
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Holiday, type UpdateHolidayDto, UpdateHolidaySchema } from '@tmlmobilidade/go-types-dates';
-import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMeData, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { createContext, type PropsWithChildren, useCallback, useContext, useMemo } from 'react';
 
@@ -33,7 +33,7 @@ export function HolidaysDetailFormContextProvider({ children }: PropsWithChildre
 
 	const router = useRouter();
 
-	const { data: me, error: meError, isLoading: meLoading } = useMeData();
+	const { data: mePermissions, error: mePermissionsError, isLoading: mePermissionsLoading } = useMePermissions();
 
 	const { mutate: listMutate } = useHolidaysData();
 	const { holidayId } = useHolidaysDetailHolidayId();
@@ -54,7 +54,7 @@ export function HolidaysDetailFormContextProvider({ children }: PropsWithChildre
 	// C. Handle actions
 
 	const { action: handleUpdateRequest, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async (data: UpdateHolidayDto) => await fetchApiData<Holiday>({ body: UpdateHolidaySchema.parse(data), method: 'PUT', url: API_ROUTES.dates.HOLIDAYS_DETAIL(holidayId) }),
+		fetchFn: async (data: UpdateHolidayDto) => await fetchApiData<Holiday>({ body: UpdateHolidaySchema.parse(data), method: 'PUT', url: API_REGISTRY.dates.HOLIDAYS_DETAIL(holidayId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response, { revalidate: false });
@@ -62,7 +62,7 @@ export function HolidaysDetailFormContextProvider({ children }: PropsWithChildre
 		},
 	});
 	const { action: handleLockRequest, isLoading: isLocking } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Holiday>({ url: API_ROUTES.dates.HOLIDAYS_DETAIL_LOCK(holidayId) }),
+		fetchFn: async () => await fetchApiData<Holiday>({ url: API_REGISTRY.dates.HOLIDAYS_DETAIL_LOCK(holidayId) }),
 		onSuccess: (response) => {
 			form.reset(response.data);
 			detailMutate(response, { revalidate: false });
@@ -70,12 +70,12 @@ export function HolidaysDetailFormContextProvider({ children }: PropsWithChildre
 		},
 	});
 	const { action: handleDeleteRequest, isLoading: isDeleting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_ROUTES.dates.HOLIDAYS_DETAIL(holidayId) }),
+		fetchFn: async () => await fetchApiData<undefined>({ method: 'DELETE', url: API_REGISTRY.dates.HOLIDAYS_DETAIL(holidayId) }),
 		onSuccess: () => {
 			form.reset();
 			unblock();
 			listMutate();
-			router.push(keepUrlParams(PAGE_ROUTES.dates.HOLIDAYS_LIST));
+			router.push(keepUrlParams(PAGE_REGISTRY.dates.HOLIDAYS_LIST));
 		},
 	});
 
@@ -85,14 +85,14 @@ export function HolidaysDetailFormContextProvider({ children }: PropsWithChildre
 	const permissions = getHolidaysPermissions({
 		currentAgencyIds: holiday?.agency_ids ?? [],
 		selectedAgencyIds: values.agency_ids ?? [],
-		userPermissions: me?.permissions,
+		userPermissions: mePermissions,
 	});
 
 	//
 	// E. Setup capabilities and handlers
 
 	const busy = isUpdating || isLocking || isDeleting;
-	const loading = isLoading || meLoading || !holiday || !!error || !!meError;
+	const loading = isLoading || mePermissionsLoading || !holiday || !!error || !!mePermissionsError;
 
 	const standardCapabilities = useStandardFormCapabilities({
 		delete: {

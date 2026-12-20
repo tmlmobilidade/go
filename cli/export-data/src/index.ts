@@ -20,7 +20,7 @@ import { exportSamsRaw } from '@/tasks/sams/sams-raw.js';
 import { exportTypeLabels, exportTypesWithoutEntityFilters, exportTypesWithoutFilters } from '@/types.js';
 import { initExportContext } from '@/utils/init-context.js';
 import { intro, log, outro, tasks } from '@clack/prompts';
-import { ASCII_CM_SHORT } from '@tmlmobilidade/consts';
+import { ASCII_CM_SHORT } from '@tmlmobilidade/go-consts-ascii';
 
 // import { exportExecutiveSummary } from './tasks/executive-summary-setup/index.js';
 // import { exportValidationsPMunicipalities } from './tasks/municipalities-validations/validations_p_municipalities.js';
@@ -60,8 +60,7 @@ await (async function main() {
 	// Check if all selected export types don't require entity filters or dates
 
 	const shouldSkipEntityFilters = exportTypes.length > 0 && exportTypes.every(type =>
-		exportTypesWithoutEntityFilters.includes(type) || exportTypesWithoutFilters.includes(type),
-	);
+		exportTypesWithoutEntityFilters.includes(type) || exportTypesWithoutFilters.includes(type));
 	const shouldSkipDates = exportTypes.length > 0 && exportTypes.every(type => exportTypesWithoutFilters.includes(type));
 
 	//

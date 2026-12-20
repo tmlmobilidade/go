@@ -1,7 +1,7 @@
 'use client';
 
 import { RolesListHeader } from '@/components/roles/list/RolesListHeader';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { RolesListItem } from '@tmlmobilidade/go-core-pckg-types';
 import { DataTable, DataTableColumn, ErrorDisplay, IdTag, keepUrlParams, Pane, TagGroup } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -50,7 +50,7 @@ export function RolesList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: RolesListItem) => {
-		router.push(keepUrlParams(PAGE_ROUTES.core.ROLES_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.core.ROLES_DETAIL(item._id)));
 	};
 
 	//

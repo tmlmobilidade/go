@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type RoutesDetail } from '@tmlmobilidade/go-offer-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -24,7 +24,7 @@ export function useRoutesDetailData(routeId: string): UseRoutesDetailDataReturnT
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<RoutesDetail>>(routeId ? API_ROUTES.offer.ROUTES_DETAIL(routeId) : null, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<RoutesDetail>>(routeId ? API_REGISTRY.offer.ROUTES_DETAIL(routeId) : null, {
 		fetcher: async (url: string) => await fetchApiData<RoutesDetail>({ url }),
 		refreshInterval: 10_000,
 	});

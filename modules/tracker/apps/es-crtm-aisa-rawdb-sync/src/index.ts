@@ -1,6 +1,6 @@
 /* * */
 
-import { getEarliestDate } from '@tmlmobilidade/consts';
+import { getEarliestDate } from '@tmlmobilidade/go-consts-configs';
 import { labDb } from '@tmlmobilidade/go-interfaces-labdb';
 import { rawDb } from '@tmlmobilidade/go-interfaces-rawdb';
 import { setRidesAsWaiting } from '@tmlmobilidade/go-tracker-pckg-callback';
@@ -30,12 +30,9 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 /* * */
 
 async function main() {
-	//
-
-	//
-
 	try {
 		//
+
 		Logger.init();
 
 		const globalTimer = new Timer();

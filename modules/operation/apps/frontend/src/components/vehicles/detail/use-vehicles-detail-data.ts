@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Vehicle } from '@tmlmobilidade/go-types-operation';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -33,7 +33,7 @@ export function useVehiclesDetailData(): UseVehiclesDetailDataReturnType {
 	//
 	// B. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Vehicle>>(API_ROUTES.operation.VEHICLES_DETAIL(vehicleId), {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Vehicle>>(API_REGISTRY.operation.VEHICLES_DETAIL(vehicleId), {
 		fetcher: async (url: string) => await fetchApiData<Vehicle>({ url }),
 		refreshInterval: 5_000,
 	});

@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type StopsAgencyItem, type StopsAgencyRequest } from '@tmlmobilidade/go-infrastructure-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData, type SelectDataItem, toAgencySelectItem } from '@tmlmobilidade/ui';
@@ -30,7 +30,7 @@ export function useStopsAgenciesData(request: StopsAgencyRequest): UseStopsAgenc
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading } = useSWR<ApiResponse<StopsAgencyItem[]>>([API_ROUTES.infrastructure.STOPS_LIST_AGENCIES, request], {
+	const { data, error, isLoading } = useSWR<ApiResponse<StopsAgencyItem[]>>([API_REGISTRY.infrastructure.STOPS_LIST_AGENCIES, request], {
 		fetcher: async ([url, request]: [string, StopsAgencyRequest]) => await fetchApiData<StopsAgencyItem[]>({ body: request, method: 'POST', url }),
 		refreshInterval: 600_000, // 10 minutes
 	});

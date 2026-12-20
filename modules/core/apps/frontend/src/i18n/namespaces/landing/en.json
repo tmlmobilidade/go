@@ -1,0 +1,166 @@
+{
+	"LandingFooter": {
+		"links": {
+			"documentation": "Documentation",
+			"github": "GitHub",
+			"infrastructure": "Infrastructure",
+			"roadmap": "Roadmap",
+			"uptime": "Uptime"
+		}
+	},
+	"LandingHeader": {
+		"login": "Login",
+		"toggle_mode": "Toggle dark mode"
+	},
+	"LandingHeaderLanguage": {
+		"close": "Close language selection",
+		"title": "Language"
+	},
+	"LandingHeaderMobile": {
+		"language": "Language"
+	},
+	"LandingHeaderPreferences": {
+		"accent_colour": "Accent colour",
+		"appearance": "Appearance",
+		"close": "Close preferences",
+		"modes": {
+			"dark": "Dark",
+			"light": "Light",
+			"system": "System"
+		},
+		"title": "Preferences"
+	},
+	"LandingMap": {
+		"close": "Close map",
+		"explore": "Explore the real-time map",
+		"popup": {
+			"last_position": "Last position at {value, time, medium}",
+			"speed": "{value} km/h",
+			"status": {
+				"INCOMING_AT": "Arriving at the stop",
+				"IN_TRANSIT_TO": "In transit",
+				"STOPPED_AT": "At the stop"
+			}
+		}
+	},
+	"LandingModules": {
+		"hub": {
+			"open_data": {
+				"description": "Up-to-date, real-time public information, with no usage limits. Publishing the service offer in an open and interoperable way is essential to increase passenger trust and satisfaction in the transport system.",
+				"subtitle": "Quality open data.",
+				"title": "Hub"
+			}
+		},
+		"infrastructure": {
+			"stops": {
+				"description": "A unified stop database for every operator, with the essential features to keep it organised and always up to date.",
+				"subtitle": "Keep your stop database up to date."
+			},
+			"title": "Infrastructure"
+		},
+		"intro": {
+			"description": "GO is organised into 5 essential parts that complete the cycle of responsibilities of a transport authority.",
+			"title": "Developed in a modular way — use only what you need."
+		},
+		"meetings": {
+			"actions": {
+				"send_email": "Send email"
+			},
+			"description": "In person or on Teams, we're available to talk about what you need.",
+			"title": "Let's schedule a meeting?"
+		},
+		"offer": {
+			"offer": {
+				"description": "Drawing routes on the map, intuitive management of calendars, public holidays and special days, and one-click export of a valid GTFS file are some of the essential features for keeping the vehicle-kilometre budget under control.",
+				"subtitle": "Build your network with clarity and precision."
+			},
+			"title": "Offer"
+		},
+		"operation": {
+			"alerts": {
+				"description": "Communicate with passengers in real time to avoid surprises when there are unexpected changes to what was planned. Increase passenger satisfaction and trust in your operation.",
+				"subtitle": "Stay close to your passengers in unexpected situations."
+			},
+			"plans": {
+				"description": "A clear approval flow for operation plans (GTFS), automatic error validation, and a historical record of every change made, to ensure traceability and transparency.",
+				"subtitle": "Keep a history of changes to your operation."
+			},
+			"rides": {
+				"description": "Each ride is monitored and analysed individually and in real time, so failures to deliver the planned service can be identified and corrected. Export detailed reports for analysis and decision-making.",
+				"subtitle": "Follow every trip with ease."
+			},
+			"title": "Operation"
+		},
+		"performance": {
+			"performance": {
+				"description": "GO lets you track the performance of your operation with detailed reports on service adherence, cost and revenue, and trend analysis for decision-making.",
+				"subtitle": "Automatic performance KPIs for your operation."
+			},
+			"title": "Performance"
+		}
+	},
+	"LandingOverview": {
+		"description": "GO is an open platform that harnesses data and technology to help transport authorities make better-informed decisions when managing their networks, improve service quality and provide the public with up-to-date, real-time information.",
+		"title": "More efficient, transparent and accessible public transport."
+	},
+	"LandingOverviewLinks": {
+		"developers": {
+			"label": "Developers and academia",
+			"links": {
+				"open_data": {
+					"description": "Network and timetables, vehicle positions and real-time arrival predictions, with no usage limits.",
+					"title": "Open Data API"
+				},
+				"open_services": {
+					"description": "Open and free map infrastructure, routing engines and journey planning.",
+					"title": "Open Services"
+				}
+			},
+			"title": "Up-to-date, real-time information available to everyone."
+		},
+		"operators": {
+			"label": "Transport authorities",
+			"links": {
+				"apex": {
+					"description": "The ticketing system used in most regions of Portugal. Modern, flexible and interoperable.",
+					"title": "APEX system"
+				},
+				"gtfs": {
+					"description": "Find out how to use this format to publish your service offer on Google Maps and other apps.",
+					"title": "GTFS standard"
+				}
+			},
+			"title": "Essential resources for a public transport operation."
+		}
+	},
+	"LandingStats": {
+		"operators": "Operators",
+		"vehicle_events": "Vehicle events in the last 24h",
+		"vehicles_live": "Vehicles in service"
+	},
+	"LandingVideoModalContent": {
+		"controls": {
+			"sound": "Sound",
+			"subtitles": "Subtitles"
+		}
+	},
+	"overview": {
+		"LandingOverviewTheme": {
+			"colours": {
+				"ocean": "Blue",
+				"park": "Green",
+				"path": "Stone",
+				"pool": "Turquoise",
+				"royal": "Purple",
+				"street": "Lime"
+			}
+		}
+	},
+	"stats": {
+		"LandingStatsPanel": {
+			"events": "Events · last 24h",
+			"operators": "Operators",
+			"vehicles_live": "Vehicles in service"
+		}
+	}
+}

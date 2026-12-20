@@ -1,7 +1,7 @@
 /* * */
 
 import { IconFileCheck } from '@tabler/icons-react';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 
 import styles from './page.module.css';
 
@@ -23,7 +23,7 @@ export default function Page() {
 				</li>
 				<li>
 					<h3>Converter GTFS em plano</h3>
-					Após uma <strong>validação bem-sucedida</strong>, será possível converter a validação num <a href={PAGE_ROUTES.operation.PLANS_LIST}>plano</a>.
+					Após uma <strong>validação bem-sucedida</strong>, será possível converter a validação num <a href={PAGE_REGISTRY.operation.PLANS_LIST}>plano</a>.
 				</li>
 			</ol>
 		</div>

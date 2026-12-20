@@ -1,7 +1,7 @@
 'use client';
 
 import { UsersListHeader } from '@/components/users/list/UsersListHeader';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type UsersListItem } from '@tmlmobilidade/go-core-pckg-types';
 import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, keepUrlParams, Pane, UnixMillisecondsDisplay } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { useUsersDetailUserId } from '../../detail/use-users-detail-user-id';
 import { useUsersOrganizationsData } from '../../shared/use-users-organizations-data';
 import { useUsersListData } from '../use-users-list-data';
+import { UsersListFilterBar } from '../UsersListFilterBar';
 
 /* * */
 
@@ -64,14 +65,14 @@ export function UsersList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: UsersListItem) => {
-		router.push(keepUrlParams(PAGE_ROUTES.core.USERS_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.core.USERS_DETAIL(item._id)));
 	};
 
 	//
 	// C. Render components
 
 	return (
-		<Pane header={[<UsersListHeader key="header" />]}>
+		<Pane header={[<UsersListHeader key="header" />, <UsersListFilterBar key="filters" />]}>
 			{usersData.error && <ErrorDisplay message={usersData.error} />}
 			<DataTable
 				columns={columns}

@@ -3,10 +3,10 @@
 import { useLinesDetailData } from '@/components/lines/detail/use-lines-detail-data';
 import { useLinesListData } from '@/components/lines/list/use-lines-list-data';
 import { closeCreateRouteModal } from '@/components/routes/create/RouteCreate.modal';
-import { API_ROUTES, PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type CreateRouteDto, CreateRouteSchema, type Route } from '@tmlmobilidade/go-types-offer';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMeData, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
+import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { createContext, type PropsWithChildren, useCallback, useContext, useEffect, useMemo, useRef } from 'react';
 
@@ -29,7 +29,7 @@ export function RouteCreateContextProvider({ children, lineId }: PropsWithChildr
 	// A. Setup variables
 
 	const router = useRouter();
-	const { data: me, error: meError, isLoading: meLoading } = useMeData();
+	const { data: mePermissions, error: mePermissionsError, isLoading: mePermissionsLoading } = useMePermissions();
 	const accessRef = useRef(false);
 	const { mutate: listMutate } = useLinesListData();
 	const { data: line, error: lineError, isLoading: lineLoading, mutate: lineMutate } = useLinesDetailData(lineId);
@@ -46,14 +46,14 @@ export function RouteCreateContextProvider({ children, lineId }: PropsWithChildr
 	// C. Handle requests
 
 	const { action: createRequest, isLoading: isCreating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Route>({ body: CreateRouteSchema.parse(form.getValues()), method: 'POST', url: API_ROUTES.offer.ROUTES_CREATE }),
+		fetchFn: async () => await fetchApiData<Route>({ body: CreateRouteSchema.parse(form.getValues()), method: 'POST', url: API_REGISTRY.offer.ROUTES_CREATE }),
 		onSuccess: ({ data }) => {
 			form.reset();
 			unblock();
 			listMutate();
 			lineMutate();
 			closeCreateRouteModal();
-			if (data?._id) router.push(keepUrlParams(PAGE_ROUTES.offer.ROUTE_DETAIL(lineId, data._id)));
+			if (data?._id) router.push(keepUrlParams(PAGE_REGISTRY.offer.ROUTE_DETAIL(lineId, data._id)));
 		},
 	});
 
@@ -63,12 +63,12 @@ export function RouteCreateContextProvider({ children, lineId }: PropsWithChildr
 	const agencyIds = line?.agency_id ? [line.agency_id] : [];
 	const hasCreatePermission = agencyIds.length > 0 && PermissionCatalog.hasPermissionResourceAll({
 		action: PermissionCatalog.all.lines.actions.create,
-		permissions: me?.permissions ?? [],
+		permissions: mePermissions ?? [],
 		resource_key: 'agency_ids',
 		scope: PermissionCatalog.all.lines.scope,
 		value: agencyIds,
 	});
-	const isReady = !meLoading && !meError && !lineLoading && !lineError && !!line && !line.is_locked;
+	const isReady = !mePermissionsLoading && !mePermissionsError && !lineLoading && !lineError && !!line && !line.is_locked;
 	const standardCapabilities = useStandardFormCapabilities({
 		create: { hasPermission: hasCreatePermission, isCreating },
 		form: { isDirty, isValid },

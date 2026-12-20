@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type YearPeriod } from '@tmlmobilidade/go-types-offer';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -35,7 +35,7 @@ export const PeriodsContextProvider = ({ agencyId, children }: PropsWithChildren
 	//
 	// A. Fetch data
 
-	const { data: periodsData } = useSWR<ApiResponse<YearPeriod[]>>(API_ROUTES.offer.YEAR_PERIODS_LIST, {
+	const { data: periodsData } = useSWR<ApiResponse<YearPeriod[]>>(API_REGISTRY.offer.YEAR_PERIODS_LIST, {
 		fetcher: async url => await fetchApiData<YearPeriod[]>({ url }),
 	});
 

@@ -1,0 +1,35 @@
+---
+title: "calendar_dates_date_exists"
+description: "Verifica quando a coluna `date` é exigida em `calendar_dates.txt`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `calendar_dates_date_exists` |
+| Ficheiro(s) | `calendar_dates.txt` |
+| Campo(s) | `date` |
+| Tipo de dado | Data (`AAAAMMDD`) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `calendar_dates.txt`](/reference/gtfs/schedule/calendar-dates).
+
+## Como funciona
+
+A coluna tem de existir e estar preenchida em todas as linhas aplicáveis quando a regra é executada. Valores vazios ou só com espaços contam como não preenchidos. Com `calendar_dates.txt` ausente, a verificação é ignorada.
+
+## Exemplos
+
+| Configuração | Estado de `date` | Resultado |
+| --- | --- | --- |
+| `warning` | Coluna presente e preenchida | Passa. |
+| `warning` | Coluna ausente | Reporta a coluna em falta. |
+| `warning` | Valor vazio ou só com espaços | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Coluna em falta | Acrescente `date` ao cabeçalho de `calendar_dates.txt`. |
+| Valor em branco | Preencha `date` nas linhas reportadas. |

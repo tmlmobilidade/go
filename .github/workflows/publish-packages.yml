@@ -17,7 +17,6 @@ on:
       - prd
     paths:
       - 'packages/**'
-      - 'packages-new/**'
       - '.github/workflows/publish-packages.yml'
       - '.github/actions/**/*'
       - '.github/templates/**/*'
@@ -44,7 +43,7 @@ jobs:
             const fs = require('fs');
             const path = require('path');
 
-            const rootDirs = ['packages', 'packages-new'];
+            const rootDirs = ['packages'];
             const packages = [];
 
             function findPackageJsons(dir) {

@@ -7,16 +7,13 @@ import { HomeContextProvider } from '@/contexts/Home.context';
 import { LocaleContextProvider } from '@/contexts/Locale.context';
 import { NetworkContextProvider } from '@/contexts/Network.context';
 import { ThemeProviders } from '@/providers/theme-providers';
+import { getPageMetadata } from '@tmlmobilidade/go-ui-utils';
 import { AppProvider, AppWrapper, BaseProvider } from '@tmlmobilidade/ui';
-import { Metadata } from 'next';
 import { type PropsWithChildren } from 'react';
 
 /* * */
 
-export const metadata: Metadata = {
-	description: 'Performance Explorer',
-	title: 'GO | Performance',
-};
+export const metadata = getPageMetadata();
 
 /* * */
 

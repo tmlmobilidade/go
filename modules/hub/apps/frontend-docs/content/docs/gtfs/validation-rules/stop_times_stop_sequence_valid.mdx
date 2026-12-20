@@ -1,0 +1,36 @@
+---
+title: "stop_times_stop_sequence_valid"
+description: "Em `stop_times.txt`, a regra verifica se o valor é um inteiro decimal não negativo representável em 64 bits."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stop_times_stop_sequence_valid` |
+| Ficheiro(s) | `stop_times.txt` |
+| Campo(s) | `stop_sequence` |
+| Tipo de dado | Inteiro não negativo |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `stop_times.txt`](/reference/gtfs/schedule/stop-times).
+
+## Como funciona
+
+Para cada valor preenchido de `stop_sequence`, verifica se o valor é um inteiro decimal não negativo representável em 64 bits. A regra retira os espaços exteriores antes de verificar. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha. Com `forbidden`, qualquer valor preenchido é reportado.
+
+## Exemplos
+
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `0` | — | Passa. |
+| `-1` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+| `0` | `forbidden` | Reporta a linha. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `stop_sequence`, use um valor no formato aceite, como `0`. |
+| Valor proibido | Deixe `stop_sequence` em branco na linha reportada. |

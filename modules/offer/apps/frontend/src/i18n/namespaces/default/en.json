@@ -65,9 +65,7 @@
 			"excludeLinesDescription": "All lines except these will be affected.",
 			"includeLines": "Only these lines",
 			"includeLinesDescription": "Only these lines will be affected.",
-			"noPatterns": "No associated patterns",
 			"operateAs": "The selected dates will operate as:",
-			"patterns": "Associated patterns",
 			"periods": "Periods",
 			"replacement": "Service replacement",
 			"replacementDescription": "Apply service from another day type on these dates",
@@ -83,7 +81,6 @@
 			"serviceType": "4. Which service applies on these dates?",
 			"startTime": "Start time",
 			"startTimeDescription": "HH:MM within the operational day. E.g. 10:00",
-			"viewPatterns": "View associated patterns",
 			"weekdays": "Weekdays",
 			"weekend": "Weekend"
 		},
@@ -479,6 +476,33 @@
 			"confirmMessage": "Delete this zone? This action cannot be undone.",
 			"confirmTitle": "Delete zone"
 		},
+		"extract": {
+			"ZonesExtract": {
+				"action": {
+					"error_title": "Error requesting export",
+					"success_title": "Export requested"
+				}
+			},
+			"ZonesExtractFooter": {
+				"button": {
+					"label": "Export"
+				}
+			},
+			"ZonesExtractHeader": {
+				"title": "Export zones"
+			},
+			"ZonesExtractProperties": {
+				"fields": {
+					"agency_ids": {
+						"label": "Operators"
+					},
+					"version": {
+						"label": "Version"
+					}
+				},
+				"placeholder": "Select one or more options..."
+			}
+		},
 		"fields": {
 			"agency_ids": {
 				"label": "Operators"
@@ -497,6 +521,11 @@
 			}
 		},
 		"list": {
+			"actions": {
+				"extract": {
+					"label": "Export zones"
+				}
+			},
 			"columns": {
 				"agency_ids": "Operators",
 				"code": "Code",

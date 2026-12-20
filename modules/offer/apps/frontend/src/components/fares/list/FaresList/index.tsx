@@ -3,7 +3,7 @@
 import { FaresListCellAgencies } from '@/components/fares/list/FaresListCellAgencies';
 import { FaresListHeader } from '@/components/fares/list/FaresListHeader';
 import { FaresListFiltersBar } from '@/components/fares/list/filters/FaresListFiltersBar';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Fare } from '@tmlmobilidade/go-types-offer';
 import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
@@ -58,7 +58,7 @@ export function FaresList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: Fare) => {
-		router.push(keepUrlParams(PAGE_ROUTES.offer.FARES_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.offer.FARES_DETAIL(item._id)));
 	};
 
 	//

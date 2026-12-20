@@ -1,0 +1,60 @@
+{
+	"name": "@tmlmobilidade/go-ui-styles",
+	"description": "UI components for Transportes Metropolitanos de Lisboa (TML) web applications.",
+	"version": "1.0.0",
+	"author": {
+		"email": "iso@tmlmobilidade.pt",
+		"name": "TML-ISO"
+	},
+	"license": "AGPL-3.0-or-later",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./src/index.ts",
+			"default": "./src/index.ts"
+		},
+		"./colors": {
+			"types": "./src/colors/index.ts",
+			"default": "./src/colors/index.ts"
+		},
+		"./fonts": {
+			"types": "./src/fonts/index.ts",
+			"default": "./src/fonts/index.ts"
+		}
+	},
+	"browserslist": [
+		"chrome >= 123",
+		"edge >= 123",
+		"firefox >= 120",
+		"safari >= 17.5"
+	],
+	"scripts": {
+		"lint": "eslint ./src && tsc --noEmit",
+		"lint:fix": "eslint ./src --fix",
+		"test": "node --import tsx --test tests/*.test.ts"
+	},
+	"dependencies": {
+		"@mantine/carousel": "9.9.1",
+		"@mantine/charts": "9.9.1",
+		"@mantine/core": "9.9.1",
+		"@mantine/dates": "9.9.1",
+		"@mantine/dropzone": "9.9.1",
+		"@mantine/form": "9.9.1",
+		"@mantine/hooks": "9.9.1",
+		"@mantine/modals": "9.9.1",
+		"@mantine/notifications": "9.9.1",
+		"@mantine/schedule": "9.9.1",
+		"@tabler/icons-react": "3.60.0",
+		"next": "16.5.3",
+		"react": "19.3.1",
+		"react-dom": "19.3.1"
+	},
+	"devDependencies": {
+		"@types/node": "26.6.12",
+		"@types/react": "19.3.4",
+		"@types/react-dom": "19.3.0",
+		"postcss": "8.5.35",
+		"tsx": "4.23.16",
+		"typescript": "6.0.3"
+	}
+}

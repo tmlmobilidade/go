@@ -2,7 +2,7 @@
 
 /* * */
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type DemandByAgencyByOperationalDate } from '@tmlmobilidade/go-types-performance';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -29,7 +29,7 @@ export function useAgenciesDemandData(): UseAgenciesDemandDataReturnType {
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<DemandByAgencyByOperationalDate[]>>(API_ROUTES.hub.METRICS_DEMAND_BY_AGENCY_BY_OPERATIONAL_DATE, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<DemandByAgencyByOperationalDate[]>>(API_REGISTRY.hub.METRICS_DEMAND_BY_AGENCY_BY_OPERATIONAL_DATE, {
 		fetcher: async (url: string) => await fetchApiData<DemandByAgencyByOperationalDate[]>({ credentials: 'omit', url }),
 	});
 

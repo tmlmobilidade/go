@@ -1,0 +1,34 @@
+---
+title: "stops_stop_id_unique"
+description: "Assinala valores repetidos de `stop_id` em `stops.txt`."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stops_stop_id_unique` |
+| Ficheiro(s) | `stops.txt` |
+| Campo(s) | `stop_id` |
+| Tipo de dado | Identificador (texto) |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `stops.txt`](/reference/gtfs/schedule/stops).
+
+## Como funciona
+
+A regra agrupa os registos de `stops.txt` pelo valor exato de `stop_id`, incluindo maiúsculas, espaços e zeros iniciais. Ignora células vazias ou só com espaços e a ausência do ficheiro ou da coluna. Cada valor repetido origina um problema com todas as linhas em que aparece.
+
+## Exemplos
+
+| Valores no ficheiro | Resultado |
+| --- | --- |
+| `A1`, `A2` | Passa. |
+| `A1`, `A1` | Reporta ambas as linhas. |
+| `A1`, `a1` | Passa, porque os valores são distintos. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Valor repetido | Use valores distintos de `stop_id` ou corrija os registos duplicados. |

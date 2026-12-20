@@ -4,7 +4,7 @@ import { HolidaysListCellAgencies } from '@/components/holidays/list/HolidaysLis
 import { HolidaysListCellDates } from '@/components/holidays/list/HolidaysListCellDates';
 import { HolidaysListFiltersBar } from '@/components/holidays/list/HolidaysListFiltersBar';
 import { HolidaysListHeader } from '@/components/holidays/list/HolidaysListHeader';
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Holiday } from '@tmlmobilidade/go-types-dates';
 import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, LoadingOverlay, Pane } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
@@ -58,7 +58,7 @@ export function HolidaysList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: Holiday) => {
-		router.push(keepUrlParams(PAGE_ROUTES.dates.HOLIDAYS_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.dates.HOLIDAYS_DETAIL(item._id)));
 	};
 
 	//

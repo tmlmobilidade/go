@@ -1,0 +1,39 @@
+---
+title: "stops_id_matches_database"
+description: "Verifica se cada `stop_id` preenchido em `stops.txt` consta da lista de identificadores da agência."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stops_id_matches_database` |
+| Ficheiro(s) | `stops.txt` |
+| Campo(s) | `stop_id` |
+| Tipo de dado | ID único |
+| Fonte de referência | Identificadores `flag.stop_id` das paragens da agência na base de dados de infraestrutura. |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Lista `values` do tipo `options` em [`modifiers`](/reference/gtfs/validation-rules#modificadores). |
+
+O campo `stop_id` identifica um ponto de paragem na rede. [Referência de `stops.txt`](/reference/gtfs/schedule/stops)
+
+## Como funciona
+
+Em cada execução, o serviço de validação preenche a lista `values` com os identificadores `flag.stop_id` associados à agência em paragens não eliminadas. A regra compara cada `stop_id` preenchido com os valores exatos dessa lista e assinala a linha de cada identificador desconhecido.
+
+A regra ignora células vazias ou só com espaços. Também passa sem comparar quando falta o modificador, o ficheiro `stops.txt` ou a coluna `stop_id`. Uma lista explicitamente vazia faz com que a regra assinale todos os identificadores preenchidos.
+
+## Exemplos
+
+| Valor no GTFS | Valor de referência | Resultado |
+| --- | --- | --- |
+| `00123` | `00123` consta da lista | A regra aceita o identificador. |
+| `123` | A lista contém apenas `00123` | A regra assinala a linha de `123`. |
+| Campo vazio | Qualquer lista | A regra ignora a célula. |
+| `00123` | Lista vazia | A regra assinala a linha de `00123`. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Identificador desconhecido | Confirme o identificador atribuído à paragem para a agência. Se corrigir `stop_id` em `stops.txt`, atualize também as referências a esse identificador no feed. |

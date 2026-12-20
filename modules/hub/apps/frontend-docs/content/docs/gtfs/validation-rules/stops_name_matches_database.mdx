@@ -1,0 +1,50 @@
+---
+title: "stops_name_matches_database"
+description: "Verifica se o nome de cada paragem corresponde exatamente ao nome de referência associado ao seu identificador."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `stops_name_matches_database` |
+| Ficheiro(s) | `stops.txt` |
+| Campo(s) | `stop_name`, associado por `stop_id` |
+| Tipo de dado | Texto |
+| Estado | Implementada |
+| Fonte de referência | `name` das paragens não eliminadas da agência na base de dados de infraestrutura. |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+| Modificador | Pares `key`/`value` do tipo `compare` em [`modifiers`](/reference/gtfs/validation-rules#modificadores). |
+
+O campo `stop_name` indica o nome da paragem. [Referência de `stops.txt`](https://gtfs.org/documentation/schedule/reference/#stopstxt)
+
+## Como funciona
+
+Em cada execução, o serviço preenche `modifiers.values` com pares em que `key` é o `flags.stop_id` associado à agência e `value` é o `name` da respetiva paragem. Apenas são consideradas paragens não eliminadas e flags da agência em validação. Uma falha na consulta da base de dados impede a preparação das opções; não é convertida numa lista vazia.
+
+A regra compara os nomes por igualdade exata, preservando maiúsculas, acentos e espaços. Não remove espaços em torno de nomes preenchidos nem normaliza a codificação Unicode. Se existirem vários nomes de referência para o mesmo identificador, basta corresponder a um deles. Cada divergência gera um problema no campo `stop_name` da linha correspondente de `stops.txt`, com a severidade configurada.
+
+A comparação é ignorada quando falta o modificador, o ficheiro ou uma das colunas. Células vazias, células só com espaços em branco e identificadores desconhecidos também são ignorados: a presença e a existência do identificador são verificadas pelas respetivas regras. Uma lista `compare` vazia não compara nenhuma paragem.
+
+## Como se relacionam
+
+O valor de `stop_id` é procurado nas chaves `key` do modificador, que correspondem a `flags.stop_id`. Os identificadores são comparados exatamente, incluindo maiúsculas, espaços e zeros iniciais. O nome da linha é comparado com os valores `value` desse identificador, obtidos do campo `name` da paragem.
+
+## Exemplos
+
+Considere o par de referência `001` → `Praça Central`.
+
+| Valor no GTFS | Valor de referência | Resultado |
+| --- | --- | --- |
+| `stop_id=001`, `stop_name=Praça Central` | `001` → `Praça Central` | A regra aceita o nome. |
+| `stop_id=001`, `stop_name=praça Central` | `001` → `Praça Central` | A regra assinala a linha: as maiúsculas são diferentes. |
+| `stop_id=001`, `stop_name=Praca Central` | `001` → `Praça Central` | A regra assinala a linha: o acento é diferente. |
+| `stop_id=001`, `stop_name=" Praça Central "` | `001` → `Praça Central` | A regra assinala a linha: existem espaços adicionais. |
+| `stop_id=001`, `stop_name` vazio | `001` → `Praça Central` | A comparação é ignorada. |
+| `stop_id=003`, `stop_name=Praça Central` | Identificador ausente | A comparação é ignorada. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Nome divergente | Confirme a paragem identificada por `stop_id` e corrija `stop_name` para o nome de referência, incluindo maiúsculas, acentos e espaços. Se a referência estiver incorreta, corrija primeiro a paragem na base de dados de infraestrutura e volte a validar. |

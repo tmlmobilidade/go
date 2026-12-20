@@ -6,7 +6,8 @@ import { encodePolylineFromGeoJson } from '@tmlmobilidade/geo';
 import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { type PatternsDetail, type PatternsDetailPathItem, type PatternsImportGtfsRequest, PatternsImportGtfsRequestSchema } from '@tmlmobilidade/go-offer-pckg-types';
-import { type StopsParameter } from '@tmlmobilidade/go-types-offer';
+import { withSimplifiedPatternShape } from '@tmlmobilidade/go-offer-pckg-utils';
+import { type Path, type StopsParameter } from '@tmlmobilidade/go-types-offer';
 import { generateRandomString } from '@tmlmobilidade/strings';
 
 /**
@@ -20,7 +21,7 @@ export async function importPatternGtfsHandler(request: FastifyRequest<{ Body: P
 
 	const validatedImport = PatternsImportGtfsRequestSchema.safeParse(request.body);
 	if (!validatedImport.success) {
-		return sendErrorApiResponse(reply, { error: validatedImport.error.message, status_code: '400' });
+		return sendErrorApiResponse(reply, { error: validatedImport.error, status_code: '400' });
 	}
 
 	//
@@ -73,7 +74,7 @@ export async function importPatternGtfsHandler(request: FastifyRequest<{ Body: P
 	// Process path with stop population and calculations
 
 	const sortedPath = validatedImport.data.path.sort((a, b) => a.stop_sequence - b.stop_sequence);
-	const formattedPath = [];
+	const formattedPath: Path[] = [];
 	const populatedPath: PatternsDetailPathItem[] = [];
 	let prevDistance = 0;
 	const existingVisits = new Map<string, { index: number, item: NonNullable<typeof patternData.path>[number] }[]>();
@@ -145,11 +146,11 @@ export async function importPatternGtfsHandler(request: FastifyRequest<{ Body: P
 		...patternData,
 		parameters: [defaultParameter],
 		path: populatedPath,
-		shape: {
+		shape: withSimplifiedPatternShape({
 			encoded_polyline: encodePolylineFromGeoJson(shapeGeoJson),
 			extension: Math.round(shapeExtension),
 			geojson: shapeGeoJson,
-		},
+		}),
 	};
 
 	//

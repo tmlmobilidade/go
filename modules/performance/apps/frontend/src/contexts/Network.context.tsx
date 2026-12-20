@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { createContext, useContext, useMemo } from 'react';
 import useSWR from 'swr';
 
@@ -36,8 +36,8 @@ export const NetworkContextProvider = ({ children }: { children: React.ReactNode
 	//
 	// A. Fetch data
 
-	const { data: allLinesData, isLoading: allLinesLoading } = useSWR<string[]>(API_ROUTES.performance.NETWORK_LINES);
-	const { data: allPatternsData, isLoading: allPatternsLoading } = useSWR<string[]>(API_ROUTES.performance.NETWORK_PATTERNS);
+	const { data: allLinesData, isLoading: allLinesLoading } = useSWR<string[]>(API_REGISTRY.performance.NETWORK_LINES);
+	const { data: allPatternsData, isLoading: allPatternsLoading } = useSWR<string[]>(API_REGISTRY.performance.NETWORK_PATTERNS);
 
 	//
 	// B. Handle actions

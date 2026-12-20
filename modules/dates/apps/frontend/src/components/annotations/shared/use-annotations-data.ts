@@ -1,6 +1,6 @@
 'use client';
 
-import { API_ROUTES } from '@tmlmobilidade/consts';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Annotation } from '@tmlmobilidade/go-types-dates';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
@@ -26,7 +26,7 @@ export function useAnnotationsData(): UseAnnotationsDataReturnType {
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Annotation[]>>(API_ROUTES.dates.ANNOTATIONS_LIST, {
+	const { data, error, isLoading, isValidating, mutate } = useSWR<ApiResponse<Annotation[]>>(API_REGISTRY.dates.ANNOTATIONS_LIST, {
 		fetcher: async (url: string) => await fetchApiData<Annotation[]>({ url }),
 	});
 

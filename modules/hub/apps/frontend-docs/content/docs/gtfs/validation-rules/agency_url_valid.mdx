@@ -1,0 +1,34 @@
+---
+title: "agency_url_valid"
+description: "Em `agency.txt`, a regra verifica se o valor é um URL absoluto `http` ou `https` com um nome de anfitrião e escapes válidos."
+---
+
+## Propriedades da regra
+
+| Propriedade | Valor |
+| --- | --- |
+| Rule ID | `agency_url_valid` |
+| Ficheiro(s) | `agency.txt` |
+| Campo(s) | `agency_url` |
+| Tipo de dado | URL |
+| Severidade configurada | Valor definido em [`severity`](/reference/gtfs/validation-rules#severidades). |
+
+Consulte a [definição dos campos de `agency.txt`](/reference/gtfs/schedule/agency).
+
+## Como funciona
+
+Para cada valor preenchido de `agency_url`, verifica se o valor é um URL absoluto `http` ou `https` com um nome de anfitrião e escapes válidos. A regra retira os espaços exteriores antes de verificar. São rejeitados espaços e outros caracteres reservados sem codificação. Se faltar o ficheiro ou a coluna, a verificação é ignorada. As células vazias ou só com espaços são ignoradas. Cada valor que falha a verificação é reportado na respetiva linha.
+
+## Exemplos
+
+| Valor | Configuração | Resultado |
+| --- | --- | --- |
+| `https://example.org/horarios` | — | Passa. |
+| `/horarios` | — | Reporta a linha. |
+| Em branco | — | A célula é ignorada. |
+
+## Como corrigir
+
+| Problema | O que fazer |
+| --- | --- |
+| Valor inválido ou fora das opções | Em `agency_url`, use um valor no formato aceite, como `https://example.org/horarios`. |

@@ -1,6 +1,6 @@
 'use client';
 
-import { PAGE_ROUTES } from '@tmlmobilidade/consts';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type ControllerRidesListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { DataTable, DataTableColumn, displayUnixMilliseconds, ErrorDisplay, GradeStatusDisplay, Label, OperationalDateDisplay, OperationalStatusDisplay, Pane, Section, SeenStatusDisplay, Tag } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
@@ -41,7 +41,7 @@ export function RidesList() {
 		{
 			accessor: 'seen_last_at',
 			render: item => <SeenStatusDisplay status={item.seen_status} tooltip={displayUnixMilliseconds(item.seen_last_at)} />,
-			title: t('default:list.RidesList.columns.seen_last_at.label'),
+			title: '',
 			width: 24,
 		},
 		{
@@ -177,7 +177,7 @@ export function RidesList() {
 	// B. Handle actions
 
 	const handleRowClick = (item: ControllerRidesListItem) => {
-		router.push(keepUrlParams(PAGE_ROUTES.operation.RIDES_DETAIL(item._id)));
+		router.push(keepUrlParams(PAGE_REGISTRY.operation.RIDES_DETAIL(item._id)));
 	};
 
 	//
