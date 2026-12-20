@@ -1,6 +1,6 @@
 /* * */
 
-import { ApexBankingBrandSchema, type RawApexTransactionBankingTapV40, type SimplifiedApexBankingTap, SimplifiedApexBankingTapSchema } from '@tmlmobilidade/go-types-apex';
+import { type RawApexTransactionBankingTapV40, type SimplifiedApexBankingTap, SimplifiedApexBankingTapSchema } from '@tmlmobilidade/go-types-apex';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 
 /* * */
@@ -24,7 +24,7 @@ export function parseRawApexTransactionBankingTapV40IntoSimplifiedApexBankingTap
 		apex_version: doc.payload.versionInfo.apexVersion,
 		banking_tap_id: doc.payload.tapInInfo.bankingTapID,
 		banking_token: doc.payload.tapInInfo.bankingToken,
-		card_brand: ApexBankingBrandSchema.parse(String(doc.payload.tapInInfo.cardBrand)),
+		card_brand: doc.payload.tapInInfo.cardBrand,
 		card_pan: doc.payload.tapInInfo.cardPan,
 		created_at: transactionDateValue.unix_milliseconds,
 		device_id: doc.payload.operatorInfo.deviceID,
@@ -42,6 +42,6 @@ export function parseRawApexTransactionBankingTapV40IntoSimplifiedApexBankingTap
 		stop_id: doc.payload.serviceInfo.stopLongID,
 		trip_id: doc.payload.serviceInfo.journeyID,
 		updated_at: Dates.now('utc').unix_milliseconds,
-		vehicle_id: String(doc.payload.serviceInfo.vehicleID),
+		vehicle_id: doc.payload.serviceInfo.vehicleID,
 	});
 }

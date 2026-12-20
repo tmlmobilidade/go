@@ -1,6 +1,6 @@
 /* * */
 
-import { ApexEventTypeSchema, ApexValidationStatusSchema, type RawApexTransactionValidationV30, type SimplifiedApexValidation, SimplifiedApexValidationSchema } from '@tmlmobilidade/go-types-apex';
+import { type RawApexTransactionValidationV30, type SimplifiedApexValidation, SimplifiedApexValidationSchema } from '@tmlmobilidade/go-types-apex';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { toUInt64 } from '@tmlmobilidade/utils';
 
@@ -27,7 +27,7 @@ export function parseRawApexTransactionValidationV30IntoSimplifiedApexValidation
 		category: 'subscription',
 		created_at: transactionDateValue.unix_milliseconds,
 		device_id: doc.payload.operatorInfo.deviceID,
-		event_type: ApexEventTypeSchema.parse(String(doc.payload.validationInfo.eventType)),
+		event_type: doc.payload.validationInfo.eventType,
 		is_ok: false,
 		is_ok_pcgi: doc.is_ok,
 		is_passenger: false,
@@ -44,7 +44,7 @@ export function parseRawApexTransactionValidationV30IntoSimplifiedApexValidation
 		trip_id: doc.payload.serviceInfo.journeyID,
 		units_qty: doc.payload.validationInfo.unitsQuantity,
 		updated_at: Dates.now('utc').unix_milliseconds,
-		validation_status: ApexValidationStatusSchema.parse(String(doc.payload.validationInfo.validationStatus)),
-		vehicle_id: String(doc.payload.serviceInfo.vehicleID),
+		validation_status: doc.payload.validationInfo.validationStatus,
+		vehicle_id: doc.payload.serviceInfo.vehicleID,
 	});
 }

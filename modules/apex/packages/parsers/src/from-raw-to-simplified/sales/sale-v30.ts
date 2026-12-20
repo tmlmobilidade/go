@@ -1,6 +1,6 @@
 /* * */
 
-import { ApexCardTypeSchema, ApexPaymentMethodSchema, type RawApexTransactionSaleV30, type SimplifiedApexOnBoardSale, SimplifiedApexOnBoardSaleSchema } from '@tmlmobilidade/go-types-apex';
+import { type RawApexTransactionSaleV30, type SimplifiedApexOnBoardSale, SimplifiedApexOnBoardSaleSchema } from '@tmlmobilidade/go-types-apex';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { toUInt64 } from '@tmlmobilidade/utils';
 
@@ -23,7 +23,7 @@ export function parseRawApexTransactionSaleV30IntoSimplifiedApexOnBoardSale(doc:
 		agency_code: doc.payload.operatorInfo.operatorLongID,
 		agency_id: doc.agency_id,
 		apex_version: doc.payload.versionInfo.apexVersion,
-		card_physical_type: ApexCardTypeSchema.parse(String(doc.payload.cardInfo.cardPhysicalType)),
+		card_physical_type: doc.payload.cardInfo.cardPhysicalType,
 		card_serial_number: toUInt64(doc.payload.cardInfo.cardSerialNumber),
 		created_at: transactionDateValue.unix_milliseconds,
 		device_id: doc.payload.operatorInfo.deviceID,
@@ -36,7 +36,7 @@ export function parseRawApexTransactionSaleV30IntoSimplifiedApexOnBoardSale(doc:
 		on_board_refund_id: null,
 		operational_date: transactionDateValue.operational_date_int,
 		pattern_id: null,
-		payment_method: ApexPaymentMethodSchema.parse(String(doc.payload.paymentInfo.paymentMethod)),
+		payment_method: doc.payload.paymentInfo.paymentMethod,
 		price: doc.payload.paymentInfo.price,
 		product_id: doc.payload.saleLoadInfo.productLongID,
 		product_quantity: doc.payload.saleLoadInfo.productQuantity,

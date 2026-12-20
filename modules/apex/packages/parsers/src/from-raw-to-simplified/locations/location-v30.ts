@@ -35,6 +35,6 @@ export function parseRawApexTransactionLocationV30IntoSimplifiedApexLocation(doc
 		stop_id: doc.payload.validationServiceInfo.stopLongID,
 		trip_id: doc.payload.validationServiceInfo.journeyID,
 		updated_at: Dates.now('utc').unix_milliseconds,
-		vehicle_id: String(doc.payload.validationServiceInfo.vehicleID),
+		vehicle_id: doc.payload.validationServiceInfo.vehicleID,
 	});
 }
