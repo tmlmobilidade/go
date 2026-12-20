@@ -41,10 +41,10 @@ export function ZonesExtractFormContextProvider({ children }: PropsWithChildren)
 		defaultValues: {
 			properties: {
 				agency_ids: filterPermissionResourceValues<string>({
-					action: PermissionCatalog.all.zones.actions.nav,
+					action: 'read',
 					permissions: mePermissions,
 					resourceKey: 'agency_ids',
-					scope: PermissionCatalog.all.zones.scope,
+					scope: 'zones',
 					values: filterAgency.value,
 				}),
 			},

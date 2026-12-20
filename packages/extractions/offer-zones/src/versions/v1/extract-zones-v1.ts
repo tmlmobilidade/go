@@ -44,16 +44,11 @@ export async function extractOfferZonesV1(context: ExtractionTaskContext, extrac
 
 	const csvWriter = new BatchWriter<OfferZonesV1OutputRow>({
 		batch_size: 100_000,
-		insertFn: async (outputRows) => {
-			const csvData = csvStringify(outputRows, {
-				cast: {
-					// Replace line breaks inside cells so each zone occupies a single CSV line.
-					string: cellValue => cellValue.replaceAll(/[\r\n\u2028\u2029]+/g, ' '),
-				},
-				columns: csvColumns,
-				header: false,
-			});
-			fs.appendFileSync(outputFilePath, csvData, { encoding: 'utf-8', flush: true });
+		insertFn: async (data) => {
+			const filePath = path.join(context.output_path, fileName);
+			const fileAlreadyExists = fs.existsSync(filePath);
+			const csvData = csvStringify(data, { header: !fileAlreadyExists });
+			fs.appendFileSync(filePath, csvData, { encoding: 'utf-8', flush: true });
 		},
 		// Do not retry appends: a partially written batch could be duplicated.
 		max_retries: 0,
