@@ -12,6 +12,7 @@ import { ZipFile } from 'yazl';
 import { initNormalizePlansTaskContext } from './context/init-context.js';
 import { updateAgencyTxtContents } from './steps/agency.js';
 import { updateFeedInfoTxtContents } from './steps/feed-info.js';
+import { normalizeGtfsDistances } from './steps/normalize-distances.js';
 import { rewriteShapeIdsToPatternIds } from './steps/shapes.js';
 
 /**
@@ -98,6 +99,13 @@ export async function normalizePlansTask() {
 			await rewriteShapeIdsToPatternIds(context);
 
 			Logger.info({ message: `[${planData._id}] trips.txt and shapes.txt shape_id values aligned with pattern_id.` });
+
+			//
+			// Recalculate shape and stop distances from the GTFS coordinates.
+
+			await normalizeGtfsDistances(context);
+
+			Logger.info({ message: `[${planData._id}] Recalculated shape and stop distances from GTFS coordinates.` });
 
 			//
 			// Zip the exported GTFS files into a single archive.
