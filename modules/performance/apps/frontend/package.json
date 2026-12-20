@@ -17,7 +17,7 @@
 	"dependencies": {
 		"@mantine/core": "9.9.1",
 		"@mantine/dates": "9.9.1",
-		"@tabler/icons-react": "3.59.0",
+		"@tabler/icons-react": "3.60.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-types-core": "*",

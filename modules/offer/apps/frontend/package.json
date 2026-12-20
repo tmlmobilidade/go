@@ -16,7 +16,7 @@
 		"test": "node --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {
-		"@tabler/icons-react": "3.59.0",
+		"@tabler/icons-react": "3.60.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/geo": "*",
 		"@tmlmobilidade/go-consts-registries": "*",
@@ -40,7 +40,7 @@
 		"next": "16.5.3",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
-		"react-i18next": "18.0.3",
+		"react-i18next": "18.0.4",
 		"swr": "2.5.1"
 	},
 	"devDependencies": {

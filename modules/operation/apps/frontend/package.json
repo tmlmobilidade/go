@@ -15,7 +15,7 @@
 		"start": "next start"
 	},
 	"dependencies": {
-		"@tabler/icons-react": "3.59.0",
+		"@tabler/icons-react": "3.60.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/dates": "*",
 		"@tmlmobilidade/geo": "*",
@@ -43,7 +43,7 @@
 		"papaparse": "5.7.2",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
-		"react-i18next": "18.0.3",
+		"react-i18next": "18.0.4",
 		"swr": "2.5.1"
 	},
 	"devDependencies": {

@@ -39,13 +39,11 @@
 		"firefox >= 120",
 		"safari >= 17.5"
 	],
-	"peerDependencies": {
-		"react": "19.x"
-	},
 	"dependencies": {
 		"@amplitude/analytics-browser": "2.55.1",
 		"@amplitude/plugin-session-replay-browser": "1.39.6",
-		"@tmlmobilidade/go-types-core": "*"
+		"@tmlmobilidade/go-types-core": "*",
+		"react": "19.3.1"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
