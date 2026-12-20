@@ -137,6 +137,7 @@
 		"helper:infrastructure:migrate-stops": "npm run repo:load-env-stg -- turbo run start --filter=@tmlmobilidade/go-infrastructure-helpers-migrate-stops",
 		"helper:infrastructure:seed-stops": "npm run repo:load-env-stg -- turbo run start --filter=@tmlmobilidade/go-infrastructure-helpers-seed-stops",
 
+		"prd:apex:pcgi-sync": "npm run build:apex:pcgi-sync && npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-apex-pcgi-sync",
 		"prd:core": "npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-core-*",
 		"prd:core:extractions": "npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-core-extractions-coordinator --filter=@tmlmobilidade/go-core-extractions-worker",
 		"prd:core:rules-report": "npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-core-rules-report",
