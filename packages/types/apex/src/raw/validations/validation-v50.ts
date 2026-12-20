@@ -50,7 +50,7 @@ export const RawApexTransactionValidationV50PayloadSchema = z.object({
 		raw: z.string(),
 	}),
 	transactionInfo: z.object({
-		apexTransactionType: z.number(),
+		apexTransactionType: z.literal(11),
 		apexTransactionVersion: z.literal('5.0'),
 		transactionDate: z.string(),
 		transactionGroupId: z.string(),
