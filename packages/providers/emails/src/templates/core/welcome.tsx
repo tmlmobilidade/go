@@ -9,7 +9,8 @@ import { MainButton } from '../../components/MainButton/index.js';
 import { Paragraph } from '../../components/Paragraph/index.js';
 import { Wrapper } from '../../components/Wrapper/index.js';
 import { emailProvider } from '../../email.provider.js';
-import { type SendEmailProps } from '../../types.js';
+import { emailTranslations, Translation } from '../../i18n.js';
+import { type EmailLocalizationProps, type SendEmailProps } from '../../types.js';
 
 /* * */
 
@@ -17,26 +18,26 @@ export const welcomeSubject = 'O GO dá-te as boas-vindas!';
 
 /* * */
 
-export interface WelcomeTemplateProps {
+export interface WelcomeTemplateProps extends EmailLocalizationProps {
 	firstName: string
 	resetPasswordUrl: string
 }
 
 /* * */
 
-export default function WelcomeTemplate({ firstName, resetPasswordUrl }: WelcomeTemplateProps) {
+export default function WelcomeTemplate({ firstName, i18n, resetPasswordUrl }: WelcomeTemplateProps) {
+	const t = emailTranslations(i18n);
 	return (
-		<Wrapper previewMessage="Agora vai ser melhor gerir mobilidade.">
-			<Greeting text={`Olá ${firstName} 👋`} />
-			<Paragraph>É um prazer dar-te as boas vindas ao GO.</Paragraph>
-			<Paragraph>Esta plataforma é o resultado de uma enorme vontade de evoluir o setor dos transportes públicos.</Paragraph>
+		<Wrapper i18n={i18n} previewMessage={t.welcomePreview}>
+			<Greeting text={`${t.hello} ${firstName} 👋`} />
+			<Paragraph>{t.welcomeGreeting}</Paragraph>
+			<Paragraph>{t.welcomePlatform}</Paragraph>
 			<Paragraph>
-				<Anchor href={PAGE_REGISTRY.root.BASE} spaceAfter text="Na página inicial do GO" />
-				encontras documentação útil sobre a plataforma, o GTFS e a API APEX, assim como novidades e outros conteúdos interessantes. Estes recursos são atualizados regularmente e estão disponíveis para consulta a qualquer momento.
+				<Translation text={t.welcomeHome} values={{ link: <Anchor href={PAGE_REGISTRY.root.BASE} text={t.welcomeHomeLink} /> }} />
 			</Paragraph>
-			<Paragraph>Comprometemo-nos a ser transparentes e a manter uma atitude de colaboração contigo. Se tiveres alguma dúvida ou sugestão não hesites em falar connosco respondendo a este email.</Paragraph>
-			<MainButton href={resetPasswordUrl} label="Definir Palavra-passe" />
-			<Paragraph>Para começar a utilizar o GO, clica no botão acima para definir a tua palavra-passe.</Paragraph>
+			<Paragraph>{t.welcomeContact}</Paragraph>
+			<MainButton href={resetPasswordUrl} label={t.setPassword} />
+			<Paragraph>{t.welcomeStart}</Paragraph>
 		</Wrapper>
 	);
 };
@@ -56,10 +57,10 @@ export const renderWelcomeTemplate = async (props: WelcomeTemplateProps) => {
 
 /* * */
 
-export const sendWelcomeEmail = async ({ data, to }: SendEmailProps<WelcomeTemplateProps>) => {
+export const sendWelcomeEmail = async ({ data, i18n, to }: SendEmailProps<WelcomeTemplateProps>) => {
 	await emailProvider.send({
-		html: await renderWelcomeTemplate(data),
-		subject: welcomeSubject,
+		html: await renderWelcomeTemplate({ ...data, i18n }),
+		subject: emailTranslations(i18n).welcomeSubject,
 		to: to,
 	});
 };

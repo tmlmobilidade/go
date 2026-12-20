@@ -12,7 +12,8 @@ import { Paragraph } from '../../components/Paragraph/index.js';
 import { Span } from '../../components/Span/index.js';
 import { Wrapper } from '../../components/Wrapper/index.js';
 import { emailProvider } from '../../email.provider.js';
-import { type SendEmailProps } from '../../types.js';
+import { emailTranslations, Translation } from '../../i18n.js';
+import { type EmailLocalizationProps, type SendEmailProps } from '../../types.js';
 
 /* * */
 
@@ -20,7 +21,7 @@ export const planApprovedSubject = 'Plano Aprovado';
 
 /* * */
 
-export interface PlanApprovedTemplateProps {
+export interface PlanApprovedTemplateProps extends EmailLocalizationProps {
 	createdBy: string
 	endDate: OperationalDateInt
 	firstName: string
@@ -31,27 +32,27 @@ export interface PlanApprovedTemplateProps {
 
 /* * */
 
-export default function PlanApprovedTemplate({ createdBy, endDate, firstName, planId, planUrl, startDate }: PlanApprovedTemplateProps) {
+export default function PlanApprovedTemplate({ createdBy, endDate, firstName, i18n, planId, planUrl, startDate }: PlanApprovedTemplateProps) {
+	const t = emailTranslations(i18n);
 	return (
-		<Wrapper previewMessage="Plano aprovado com sucesso">
+		<Wrapper i18n={i18n} previewMessage={t.approvedPreview}>
 			<Greeting text={`${firstName},`} />
 			<Paragraph>
-				O plano
-				<Span spaceAfter spaceBefore weight="bold">{planId}</Span>
-				foi aprovado  por
-				<Span spaceAfter spaceBefore weight="bold">{createdBy}</Span>
-				e está agora em processamento.
+				<Translation text={t.approvedBody} values={{
+					creator: <Span weight="bold">{createdBy}</Span>,
+					plan: <Span weight="bold">{planId}</Span>,
+				}} />
 			</Paragraph>
 			<Paragraph>
-				<Span spaceAfter spaceBefore weight="bold">Início: </Span>
+				<Span spaceAfter spaceBefore weight="bold">{t.start}</Span>
 				{Dates.fromOperationalDateInt(startDate, 'Europe/Lisbon').toLocaleString('short')}
 			</Paragraph>
 			<Paragraph>
-				<Span spaceAfter spaceBefore weight="bold">Fim: </Span>
+				<Span spaceAfter spaceBefore weight="bold">{t.end}</Span>
 				{Dates.fromOperationalDateInt(endDate, 'Europe/Lisbon').toLocaleString('short')}
 			</Paragraph>
-			<MainButton href={planUrl} label="Ver detalhes do plano" />
-			<DebugCode label="Plan ID" value={planId} />
+			<MainButton href={planUrl} label={t.planDetails} />
+			<DebugCode label={t.planId} value={planId} />
 		</Wrapper>
 	);
 };
@@ -75,10 +76,10 @@ export const renderPlanApprovedTemplate = async (props: PlanApprovedTemplateProp
 
 /* * */
 
-export const sendPlanApprovedEmail = async ({ data, to }: SendEmailProps<PlanApprovedTemplateProps>) => {
+export const sendPlanApprovedEmail = async ({ data, i18n, to }: SendEmailProps<PlanApprovedTemplateProps>) => {
 	await emailProvider.send({
-		html: await renderPlanApprovedTemplate(data),
-		subject: planApprovedSubject,
+		html: await renderPlanApprovedTemplate({ ...data, i18n }),
+		subject: emailTranslations(i18n).approvedSubject,
 		to: to,
 	});
 };

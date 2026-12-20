@@ -4,7 +4,7 @@ import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSucce
 import { type AuthChangePasswordRequest, AuthChangePasswordRequestSchema, PasswordRequirementsSchema } from '@tmlmobilidade/go-core-pckg-types';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { hashAuthToken } from '@tmlmobilidade/go-providers-auth';
-import { sendPasswordChangedEmail } from '@tmlmobilidade/go-providers-emails';
+import { resolveEmailLanguage, sendPasswordChangedEmail } from '@tmlmobilidade/go-providers-emails';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import bcrypt from 'bcryptjs';
@@ -84,6 +84,7 @@ export async function changePasswordHandler(request: FastifyRequest<{ Body: Auth
 		data: {
 			firstName: updatedUser.first_name,
 		},
+		i18n: resolveEmailLanguage(updatedUser.preferences?.ui?.active_locale),
 		to: updatedUser.email,
 	});
 

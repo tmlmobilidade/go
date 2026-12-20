@@ -8,7 +8,8 @@ import { Paragraph } from '../../components/Paragraph/index.js';
 import { Span } from '../../components/Span/index.js';
 import { Wrapper } from '../../components/Wrapper/index.js';
 import { emailProvider } from '../../email.provider.js';
-import { type SendEmailProps } from '../../types.js';
+import { emailTranslations } from '../../i18n.js';
+import { type EmailLocalizationProps, type SendEmailProps } from '../../types.js';
 
 /* * */
 
@@ -16,7 +17,7 @@ export const failedBackupSubject = '🚨 Erro de Sistema';
 
 /* * */
 
-export interface SystemErrorTemplateProps {
+export interface SystemErrorTemplateProps extends EmailLocalizationProps {
 	errorMessage?: string
 	serviceName: string
 	timestamp: UnixMilliseconds
@@ -24,20 +25,21 @@ export interface SystemErrorTemplateProps {
 
 /* * */
 
-export default function SystemErrorTemplate({ errorMessage, serviceName, timestamp }: SystemErrorTemplateProps) {
+export default function SystemErrorTemplate({ errorMessage, i18n, serviceName, timestamp }: SystemErrorTemplateProps) {
+	const t = emailTranslations(i18n);
 	return (
-		<Wrapper previewMessage="Por favor verifica o que se passou.">
-			<Paragraph bold color="danger">Ocorreu um erro de sistema.</Paragraph>
+		<Wrapper i18n={i18n} previewMessage={t.systemPreview}>
+			<Paragraph bold color="danger">{t.systemError}</Paragraph>
 			<Paragraph bold size="md">
-				Serviço:
+				{t.service}
 				<Span spaceBefore weight="normal">{serviceName}</Span>
 			</Paragraph>
 			<Paragraph bold size="md">
-				Mensagem:
+				{t.message}
 				<Span spaceBefore weight="normal">{errorMessage ?? 'N/A'}</Span>
 			</Paragraph>
 			<Paragraph bold size="md">
-				Timestamp:
+				{t.timestamp}
 				<Span spaceBefore weight="normal">{Dates.fromUnixMilliseconds(timestamp).toFormat('yyyy-MM-dd HH:mm:ss')}</Span>
 			</Paragraph>
 		</Wrapper>
@@ -60,10 +62,10 @@ export const renderSystemErrorTemplate = async (props: SystemErrorTemplateProps)
 
 /* * */
 
-export const sendSystemErrorEmail = async ({ data, to }: SendEmailProps<SystemErrorTemplateProps>) => {
+export const sendSystemErrorEmail = async ({ data, i18n, to }: SendEmailProps<SystemErrorTemplateProps>) => {
 	await emailProvider.send({
-		html: await renderSystemErrorTemplate(data),
-		subject: failedBackupSubject,
+		html: await renderSystemErrorTemplate({ ...data, i18n }),
+		subject: emailTranslations(i18n).systemSubject,
 		to: to,
 	});
 };

@@ -10,7 +10,8 @@ import { Paragraph } from '../../components/Paragraph/index.js';
 import { Span } from '../../components/Span/index.js';
 import { Wrapper } from '../../components/Wrapper/index.js';
 import { emailProvider } from '../../email.provider.js';
-import { type SendEmailProps } from '../../types.js';
+import { emailTranslations, Translation } from '../../i18n.js';
+import { type EmailLocalizationProps, type SendEmailProps } from '../../types.js';
 
 /* * */
 
@@ -18,7 +19,7 @@ export const sucessfulGtfsValidationSubject = 'Validação GTFS realizada com su
 
 /* * */
 
-export interface SucessfulGtfsValidationTemplateProps {
+export interface SucessfulGtfsValidationTemplateProps extends EmailLocalizationProps {
 	firstName: string
 	gtfsValidationId: string
 	gtfsValidationUrl: string
@@ -27,41 +28,27 @@ export interface SucessfulGtfsValidationTemplateProps {
 
 /* * */
 
-export default function SucessfulGtfsValidationTemplate({ firstName, gtfsValidationId, gtfsValidationUrl, totalWarnings = 0 }: SucessfulGtfsValidationTemplateProps) {
+export default function SucessfulGtfsValidationTemplate({ firstName, gtfsValidationId, gtfsValidationUrl, i18n, totalWarnings = 0 }: SucessfulGtfsValidationTemplateProps) {
+	const t = emailTranslations(i18n);
 	return (
-		<Wrapper previewMessage="Validação GTFS realizada com sucesso">
+		<Wrapper i18n={i18n} previewMessage={t.successSubject}>
 			<Greeting text={`${firstName},`} />
-			<Paragraph bold color="success">Não foram encontrados erros no GTFS que enviaste para validação.</Paragraph>
-			{totalWarnings === 1 && (
+			<Paragraph bold color="success">{t.successBody}</Paragraph>
+			{(totalWarnings === 1 || totalWarnings > 1) && (
 				<Paragraph>
-					No entanto, foi encontrado
-					<Span color="warning" spaceAfter spaceBefore weight="bold">
-						{totalWarnings}
-						{' '}
-						aviso
-					</Span>
-					que deve ser corrigido o mais breve possível, pois pode passar a ser considerado erro formal no futuro.
-				</Paragraph>
-			)}
-			{totalWarnings > 1 && (
-				<Paragraph>
-					No entanto, foram encontrados
-					<Span color="warning" spaceAfter spaceBefore weight="bold">
-						{totalWarnings}
-						{' '}
-						avisos
-					</Span>
-					que devem ser corrigidos o mais breve possível, pois podem passar a ser considerados erros formais no futuro.
+					<Translation text={totalWarnings === 1 ? t.successWarningOne : t.successWarningMany} values={{
+						count: <Span color="warning" weight="bold">{totalWarnings} {totalWarnings === 1 ? t.warningOne : t.warningMany}</Span>,
+					}} />
 				</Paragraph>
 			)}
 			<Paragraph>
-				Se tiveres dúvidas sobre alguma regra
-				<Anchor href="https://go.tmlmobilidade.pt/hub/docs" spaceAfter spaceBefore text="explora a documentação" />
-				ou entra em contacto connosco.
+				<Translation text={t.validationHelp} values={{
+					link: <Anchor href="https://go.tmlmobilidade.pt/hub/docs" text={t.documentation} />,
+				}} />
 			</Paragraph>
-			<Paragraph>A validação pode agora ser aprovada para plano.</Paragraph>
-			<MainButton href={gtfsValidationUrl} label="Ver resumo da validação" />
-			<DebugCode label="GTFS Validation ID" value={gtfsValidationId} />
+			<Paragraph>{t.validationApprove}</Paragraph>
+			<MainButton href={gtfsValidationUrl} label={t.validationSummary} />
+			<DebugCode label={t.validationId} value={gtfsValidationId} />
 		</Wrapper>
 	);
 };
@@ -83,10 +70,10 @@ export const renderSucessfulGtfsValidationTemplate = async (props: SucessfulGtfs
 
 /* * */
 
-export const sendSucessfulGtfsValidationEmail = async ({ data, to }: SendEmailProps<SucessfulGtfsValidationTemplateProps>) => {
+export const sendSucessfulGtfsValidationEmail = async ({ data, i18n, to }: SendEmailProps<SucessfulGtfsValidationTemplateProps>) => {
 	await emailProvider.send({
-		html: await renderSucessfulGtfsValidationTemplate(data),
-		subject: sucessfulGtfsValidationSubject,
+		html: await renderSucessfulGtfsValidationTemplate({ ...data, i18n }),
+		subject: emailTranslations(i18n).successSubject,
 		to: to,
 	});
 };

@@ -11,7 +11,8 @@ import { Paragraph } from '../../components/Paragraph/index.js';
 import { Span } from '../../components/Span/index.js';
 import { Wrapper } from '../../components/Wrapper/index.js';
 import { emailProvider } from '../../email.provider.js';
-import { type SendEmailProps } from '../../types.js';
+import { emailTranslations, Translation } from '../../i18n.js';
+import { type EmailLocalizationProps, type SendEmailProps } from '../../types.js';
 
 /* * */
 
@@ -19,7 +20,7 @@ export const planApprovalRequestSubject = 'Pedido de aprovação de plano';
 
 /* * */
 
-export interface PlanApprovalRequestTemplateProps {
+export interface PlanApprovalRequestTemplateProps extends EmailLocalizationProps {
 	agencyName: string
 	endDate: OperationalDateInt
 	firstName: string
@@ -31,29 +32,28 @@ export interface PlanApprovalRequestTemplateProps {
 
 /* * */
 
-export default function PlanApprovalRequestTemplate({ agencyName, endDate, firstName, gtfsValidationId, gtfsValidationUrl, requestedBy, startDate }: PlanApprovalRequestTemplateProps) {
+export default function PlanApprovalRequestTemplate({ agencyName, endDate, firstName, gtfsValidationId, gtfsValidationUrl, i18n, requestedBy, startDate }: PlanApprovalRequestTemplateProps) {
+	const t = emailTranslations(i18n);
 	return (
-		<Wrapper previewMessage="Pedido de aprovação de plano">
+		<Wrapper i18n={i18n} previewMessage={t.approvalSubject}>
 			<Greeting text={`${firstName},`} />
 			<Paragraph>
-				Após uma validação de GTFS com sucesso,
-				<Span spaceAfter spaceBefore weight="bold">{requestedBy}</Span>
-				pede a respetiva aprovação para plano.
+				<Translation text={t.approvalBody} values={{ requester: <Span weight="bold">{requestedBy}</Span> }} />
 			</Paragraph>
 			<Paragraph>
-				<Span spaceAfter spaceBefore weight="bold">Operador: </Span>
+				<Span spaceAfter spaceBefore weight="bold">{t.operator}</Span>
 				{agencyName}
 			</Paragraph>
 			<Paragraph>
-				<Span spaceAfter spaceBefore weight="bold">Início: </Span>
+				<Span spaceAfter spaceBefore weight="bold">{t.start}</Span>
 				{Dates.fromOperationalDateInt(startDate, 'Europe/Lisbon').toLocaleString('short')}
 			</Paragraph>
 			<Paragraph>
-				<Span spaceAfter spaceBefore weight="bold">Fim: </Span>
+				<Span spaceAfter spaceBefore weight="bold">{t.end}</Span>
 				{Dates.fromOperationalDateInt(endDate, 'Europe/Lisbon').toLocaleString('short')}
 			</Paragraph>
-			<MainButton href={gtfsValidationUrl} label="Ver detalhes da validação" />
-			<DebugCode label="GTFS Validation ID" value={gtfsValidationId} />
+			<MainButton href={gtfsValidationUrl} label={t.validationDetails} />
+			<DebugCode label={t.validationId} value={gtfsValidationId} />
 		</Wrapper>
 	);
 };
@@ -78,10 +78,10 @@ export const renderPlanApprovalRequestTemplate = async (props: PlanApprovalReque
 
 /* * */
 
-export const sendPlanApprovalRequestEmail = async ({ data, to }: SendEmailProps<PlanApprovalRequestTemplateProps>) => {
+export const sendPlanApprovalRequestEmail = async ({ data, i18n, to }: SendEmailProps<PlanApprovalRequestTemplateProps>) => {
 	await emailProvider.send({
-		html: await renderPlanApprovalRequestTemplate(data),
-		subject: planApprovalRequestSubject,
+		html: await renderPlanApprovalRequestTemplate({ ...data, i18n }),
+		subject: emailTranslations(i18n).approvalSubject,
 		to: to,
 	});
 };

@@ -32,10 +32,12 @@
 		"dev": "email dev -p 53001 --dir ./src/templates",
 		"export": "email export --dir ./src/templates",
 		"lint": "eslint ./src/ && tsc --noEmit",
+		"test": "node --test tests/*.test.mjs",
 		"watch": "tsc-watch --onSuccess 'resolve-tspaths'"
 	},
 	"dependencies": {
 		"@tmlmobilidade/go-consts-registries": "*",
+		"@tmlmobilidade/go-types-shared": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-exec": "*",
 		"nodemailer": "10.6.7",

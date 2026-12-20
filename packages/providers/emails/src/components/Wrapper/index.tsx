@@ -3,6 +3,7 @@
 import { type PropsWithChildren } from 'react';
 import { Body, Container, Font, Head, Html, Preview, Section } from 'react-email';
 
+import { resolveEmailLanguage } from '../../i18n.js';
 import { fontWeight } from '../../styles/font.js';
 import { CoverLogo } from '../CoverLogo/index.js';
 import { Disclaimer } from '../Disclaimer/index.js';
@@ -11,14 +12,15 @@ import styles from './styles.js';
 /* * */
 
 interface WrapperProps {
+	i18n?: unknown
 	previewMessage: string
 }
 
 /* * */
 
-export function Wrapper({ children, previewMessage }: PropsWithChildren<WrapperProps>) {
+export function Wrapper({ children, i18n, previewMessage }: PropsWithChildren<WrapperProps>) {
 	return (
-		<Html>
+		<Html lang={resolveEmailLanguage(i18n)}>
 			<Head>
 				<Font
 					fallbackFontFamily="Verdana"
@@ -56,7 +58,7 @@ export function Wrapper({ children, previewMessage }: PropsWithChildren<WrapperP
 					<Section style={styles.content}>
 						{children}
 					</Section>
-					<Disclaimer />
+					<Disclaimer i18n={i18n} />
 				</Container>
 			</Body>
 		</Html>
