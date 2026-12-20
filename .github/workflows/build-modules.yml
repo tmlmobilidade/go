@@ -33,6 +33,7 @@ on:
       - 'packages/**'
       - '.github/workflows/build-modules.yml'
       - '.github/workflows/_build-module-apps.yml'
+      - '.github/workflows/_build-module-app.yml'
       - '.github/actions/**/*'
       - '.github/templates/**/*'
 
@@ -52,107 +53,11 @@ jobs:
       build-all: ${{ inputs.build_all || true }}
 
   # # #
-  # Generate package-lock.json once,
-  # shared across all builds.
-
-  package-lock:
-    name: Generate package-lock.json
-    needs: discover
-    if: needs.discover.outputs.modules != '[]'
-    runs-on: ubuntu-24.04-arm
-    steps:
-
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          package-manager-cache: false
-
-      - run: npm install --package-lock-only --ignore-scripts
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: package-lock
-          path: package-lock.json
-          retention-days: 1
-
-  # # #
-  # Build the common toolchains alongside lockfile generation.
-  # Each app receives the digest produced by this job, even on concurrent runs.
-  # Only these two shared scopes use GHA cache; min mode avoids exporting
-  # intermediate stages and keeps cache usage independent of the app count.
-
-  node-toolchain:
-    name: Build Node toolchain
-    needs: discover
-    if: needs.discover.outputs.modules != '[]'
-    runs-on: ubuntu-24.04-arm
-    permissions:
-      contents: read
-      packages: write
-    env:
-      IMAGE: ghcr.io/tmlmobilidade/go-nodejs-toolchain
-      TAG: ${{ github.ref == 'refs/heads/prd' && inputs.pr_number == '' && 'prd' || format('sha-{0}', github.sha) }}
-    outputs:
-      image: ${{ env.IMAGE }}@${{ steps.build.outputs.digest }}
-    steps:
-      - uses: actions/checkout@v5
-      - uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/setup-buildx-action@v4
-      - uses: docker/build-push-action@v7
-        id: build
-        with:
-          context: .
-          file: .github/templates/docker/nodejs-toolchain.dockerfile
-          platforms: linux/arm64
-          push: true
-          tags: ${{ env.IMAGE }}:${{ env.TAG }}
-          cache-from: type=gha,scope=nodejs-toolchain
-          cache-to: type=gha,scope=nodejs-toolchain,mode=min,ignore-error=true
-
-  frontend-toolchain:
-    name: Build frontend toolchain
-    needs: discover
-    if: needs.discover.outputs.modules != '[]'
-    runs-on: ubuntu-24.04-arm
-    permissions:
-      contents: read
-      packages: write
-    env:
-      IMAGE: ghcr.io/tmlmobilidade/go-frontend-toolchain
-      TAG: ${{ github.ref == 'refs/heads/prd' && inputs.pr_number == '' && 'prd' || format('sha-{0}', github.sha) }}
-    outputs:
-      image: ${{ env.IMAGE }}@${{ steps.build.outputs.digest }}
-    steps:
-      - uses: actions/checkout@v5
-      - uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/setup-buildx-action@v4
-      - uses: docker/build-push-action@v7
-        id: build
-        with:
-          context: .
-          file: .github/templates/docker/frontend-toolchain.dockerfile
-          platforms: linux/arm64
-          push: true
-          tags: ${{ env.IMAGE }}:${{ env.TAG }}
-          cache-from: type=gha,scope=frontend-toolchain
-          cache-to: type=gha,scope=frontend-toolchain,mode=min,ignore-error=true
-
-  # # #
   # Build and push Docker images for each module that needs it.
 
   build-module:
     name: Build ${{ matrix.module }}
-    needs: [discover, package-lock, node-toolchain, frontend-toolchain]
+    needs: discover
     if: needs.discover.outputs.modules != '[]'
     uses: ./.github/workflows/_build-module-apps.yml
     strategy:
@@ -162,8 +67,6 @@ jobs:
     with:
       module: ${{ matrix.module }}
       modules-apps: ${{ needs.discover.outputs.modules-apps }}
-      node-toolchain-image: ${{ needs.node-toolchain.outputs.image }}
-      frontend-toolchain-image: ${{ needs.frontend-toolchain.outputs.image }}
       image-tag: ${{ inputs.pr_number != '' && format('pr-{0}', inputs.pr_number) || github.ref_name }}
       environment: ${{ inputs.pr_number != '' && format('pr-{0}', inputs.pr_number) || github.ref_name }}
       pr_number: ${{ inputs.pr_number }}

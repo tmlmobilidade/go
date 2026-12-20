@@ -11,14 +11,6 @@ on:
         description: "JSON object mapping modules to their apps"
         required: true
         type: string
-      node-toolchain-image:
-        description: "Digest-pinned Node backend toolchain image"
-        required: true
-        type: string
-      frontend-toolchain-image:
-        description: "Digest-pinned frontend toolchain image"
-        required: true
-        type: string
       image-tag:
         description: "Docker image tag"
         required: true
@@ -42,54 +34,83 @@ jobs:
     runs-on: ubuntu-24.04-arm
     outputs:
       apps: ${{ steps.get-apps.outputs.apps }}
+      node-apps: ${{ steps.get-apps.outputs.node-apps }}
+      frontend-apps: ${{ steps.get-apps.outputs.frontend-apps }}
+      custom-apps: ${{ steps.get-apps.outputs.custom-apps }}
     steps:
+      - uses: actions/checkout@v5
+
       - name: Get apps for module
         id: get-apps
         run: |
           MODULE="${{ inputs.module }}"
           MODULES_APPS='${{ inputs.modules-apps }}'
-          APPS=$(echo "$MODULES_APPS" | jq -r ".[\"$MODULE\"] // []")
+          APPS=$(echo "$MODULES_APPS" | jq -c ".[\"$MODULE\"] // []")
+          NODE_APPS='[]'
+          FRONTEND_APPS='[]'
+          CUSTOM_APPS='[]'
 
           {
             echo "apps<<EOF"
             echo "$APPS"
             echo "EOF"
           } >> $GITHUB_OUTPUT
+
+          while IFS= read -r app; do
+            CUSTOM="modules/${MODULE}/apps/${app}/Dockerfile"
+            if [ -f "$CUSTOM" ]; then
+              CUSTOM_APPS=$(echo "$CUSTOM_APPS" | jq -c --arg app "$app" '. + [$app]')
+            elif [[ "$app" == frontend* ]]; then
+              FRONTEND_APPS=$(echo "$FRONTEND_APPS" | jq -c --arg app "$app" '. + [$app]')
+            else
+              NODE_APPS=$(echo "$NODE_APPS" | jq -c --arg app "$app" '. + [$app]')
+            fi
+          done < <(echo "$APPS" | jq -r '.[]')
+
+          echo "node-apps=$NODE_APPS" >> $GITHUB_OUTPUT
+          echo "frontend-apps=$FRONTEND_APPS" >> $GITHUB_OUTPUT
+          echo "custom-apps=$CUSTOM_APPS" >> $GITHUB_OUTPUT
           echo "Apps for module $MODULE: $APPS"
 
-  build:
-    name: Build ${{ inputs.module }}/${{ matrix.app }}
+  # Split app builds by Dockerfile type so each lane waits only for the
+  # prerequisites it consumes. Custom Dockerfiles start without either toolchain.
+
+  package-lock:
+    name: Generate package-lock.json
     needs: get-apps
-    if: needs.get-apps.outputs.apps != '[]'
+    if: needs.get-apps.outputs.node-apps != '[]' || needs.get-apps.outputs.frontend-apps != '[]'
     runs-on: ubuntu-24.04-arm
-    concurrency:
-      group: build-${{ inputs.module }}-${{ matrix.app }}-${{ github.ref }}
-      cancel-in-progress: false
-    permissions:
-      contents: read
-      packages: write
-    strategy:
-      fail-fast: false
-      matrix:
-        app: ${{ fromJson(needs.get-apps.outputs.apps) }}
     steps:
       - uses: actions/checkout@v5
 
-      - name: Determine Dockerfile
-        id: dockerfile
-        run: |
-          CUSTOM="modules/${{ inputs.module }}/apps/${{ matrix.app }}/Dockerfile"
-          if [ -f "$CUSTOM" ]; then
-            echo "path=$CUSTOM" >> $GITHUB_OUTPUT
-          elif [[ "${{ matrix.app }}" == frontend* ]]; then
-            echo "path=.github/templates/docker/frontend.dockerfile" >> $GITHUB_OUTPUT
-          else
-            echo "path=.github/templates/docker/nodejs.dockerfile" >> $GITHUB_OUTPUT
-          fi
-
-      - uses: actions/download-artifact@v8
+      - uses: actions/setup-node@v6
         with:
-          name: package-lock
+          node-version: '24'
+          package-manager-cache: false
+
+      - run: npm install --package-lock-only --ignore-scripts
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package-lock-${{ inputs.module }}
+          path: package-lock.json
+          retention-days: 1
+
+  node-toolchain:
+    name: Build Node toolchain
+    needs: get-apps
+    if: needs.get-apps.outputs.node-apps != '[]'
+    runs-on: ubuntu-24.04-arm
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/tmlmobilidade/go-nodejs-toolchain
+      TOOLCHAIN_TAG: ${{ github.ref == 'refs/heads/prd' && inputs.pr_number == '' && 'prd' || format('sha-{0}', github.sha) }}
+    outputs:
+      image: ${{ env.IMAGE }}@${{ steps.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v5
 
       - uses: docker/login-action@v4
         with:
@@ -100,24 +121,149 @@ jobs:
       - uses: docker/setup-buildx-action@v4
 
       - uses: docker/build-push-action@v7
+        id: build
         with:
-          push: true
           context: .
-          file: ${{ steps.dockerfile.outputs.path }}
-          # Inline cache stores metadata in the image, without exporting bulky
-          # intermediate app layers to GHA or a separate registry cache.
-          cache-from: |
-            ${{ (steps.dockerfile.outputs.path == '.github/templates/docker/nodejs.dockerfile' || steps.dockerfile.outputs.path == '.github/templates/docker/frontend.dockerfile') && format('type=registry,ref=ghcr.io/tmlmobilidade/go-{0}-{1}:{2}', inputs.module, matrix.app, inputs.image-tag) || '' }}
-            ${{ (steps.dockerfile.outputs.path == '.github/templates/docker/nodejs.dockerfile' || steps.dockerfile.outputs.path == '.github/templates/docker/frontend.dockerfile') && format('type=registry,ref=ghcr.io/tmlmobilidade/go-{0}-{1}:prd', inputs.module, matrix.app) || '' }}
-          cache-to: ${{ (steps.dockerfile.outputs.path == '.github/templates/docker/nodejs.dockerfile' || steps.dockerfile.outputs.path == '.github/templates/docker/frontend.dockerfile') && 'type=inline' || '' }}
-          no-cache-filters: ${{ (steps.dockerfile.outputs.path == '.github/templates/docker/nodejs.dockerfile' || steps.dockerfile.outputs.path == '.github/templates/docker/frontend.dockerfile') && 'version' || '' }}
-          tags: ghcr.io/tmlmobilidade/go-${{ inputs.module }}-${{ matrix.app }}:${{ inputs.image-tag }}
-          build-args: |
-            ${{ steps.dockerfile.outputs.path == '.github/templates/docker/nodejs.dockerfile' && format('TOOLCHAIN_IMAGE={0}', inputs.node-toolchain-image) || '' }}
-            ${{ steps.dockerfile.outputs.path == '.github/templates/docker/frontend.dockerfile' && format('TOOLCHAIN_IMAGE={0}', inputs.frontend-toolchain-image) || '' }}
-            ENVIRONMENT=${{ inputs.environment }}
-            MODULE=${{ inputs.module }}
-            APP=${{ matrix.app }}
+          file: .github/templates/docker/nodejs-toolchain.dockerfile
+          platforms: linux/arm64
+          push: true
+          tags: ${{ env.IMAGE }}:${{ env.TOOLCHAIN_TAG }}
+          cache-from: type=gha,scope=nodejs-toolchain
+          cache-to: type=gha,scope=nodejs-toolchain,mode=min,ignore-error=true
+
+  frontend-toolchain:
+    name: Build frontend toolchain
+    needs: get-apps
+    if: needs.get-apps.outputs.frontend-apps != '[]'
+    runs-on: ubuntu-24.04-arm
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/tmlmobilidade/go-frontend-toolchain
+      TOOLCHAIN_TAG: ${{ github.ref == 'refs/heads/prd' && inputs.pr_number == '' && 'prd' || format('sha-{0}', github.sha) }}
+    outputs:
+      image: ${{ env.IMAGE }}@${{ steps.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/setup-buildx-action@v4
+
+      - uses: docker/build-push-action@v7
+        id: build
+        with:
+          context: .
+          file: .github/templates/docker/frontend-toolchain.dockerfile
+          platforms: linux/arm64
+          push: true
+          tags: ${{ env.IMAGE }}:${{ env.TOOLCHAIN_TAG }}
+          cache-from: type=gha,scope=frontend-toolchain
+          cache-to: type=gha,scope=frontend-toolchain,mode=min,ignore-error=true
+
+  build-node:
+    name: Build ${{ inputs.module }}/${{ matrix.app }}
+    needs: [get-apps, package-lock, node-toolchain]
+    if: needs.get-apps.outputs.node-apps != '[]' && needs.package-lock.result == 'success' && needs.node-toolchain.result == 'success'
+    uses: ./.github/workflows/_build-module-app.yml
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJson(needs.get-apps.outputs.node-apps) }}
+    with:
+      module: ${{ inputs.module }}
+      app: ${{ matrix.app }}
+      dockerfile: .github/templates/docker/nodejs.dockerfile
+      package-lock-artifact: package-lock-${{ inputs.module }}
+      toolchain-image: ${{ needs.node-toolchain.outputs.image }}
+      image-tag: ${{ inputs.image-tag }}
+      environment: ${{ inputs.environment }}
+    secrets: inherit
+
+  build-frontend:
+    name: Build ${{ inputs.module }}/${{ matrix.app }}
+    needs: [get-apps, package-lock, frontend-toolchain]
+    if: needs.get-apps.outputs.frontend-apps != '[]' && needs.package-lock.result == 'success' && needs.frontend-toolchain.result == 'success'
+    uses: ./.github/workflows/_build-module-app.yml
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJson(needs.get-apps.outputs.frontend-apps) }}
+    with:
+      module: ${{ inputs.module }}
+      app: ${{ matrix.app }}
+      dockerfile: .github/templates/docker/frontend.dockerfile
+      package-lock-artifact: package-lock-${{ inputs.module }}
+      toolchain-image: ${{ needs.frontend-toolchain.outputs.image }}
+      image-tag: ${{ inputs.image-tag }}
+      environment: ${{ inputs.environment }}
+    secrets: inherit
+
+  build-custom:
+    name: Build ${{ inputs.module }}/${{ matrix.app }}
+    needs: get-apps
+    if: needs.get-apps.outputs.custom-apps != '[]'
+    uses: ./.github/workflows/_build-module-app.yml
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJson(needs.get-apps.outputs.custom-apps) }}
+    with:
+      module: ${{ inputs.module }}
+      app: ${{ matrix.app }}
+      dockerfile: modules/${{ inputs.module }}/apps/${{ matrix.app }}/Dockerfile
+      package-lock-artifact: ''
+      toolchain-image: ''
+      image-tag: ${{ inputs.image-tag }}
+      environment: ${{ inputs.environment }}
+    secrets: inherit
+
+  build:
+    name: Build Apps for ${{ inputs.module }}
+    needs:
+      - get-apps
+      - package-lock
+      - node-toolchain
+      - frontend-toolchain
+      - build-node
+      - build-frontend
+      - build-custom
+    if: always()
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Check app builds
+        env:
+          DISCOVER_RESULT: ${{ needs.get-apps.result }}
+          NODE_APPS: ${{ needs.get-apps.outputs.node-apps }}
+          FRONTEND_APPS: ${{ needs.get-apps.outputs.frontend-apps }}
+          CUSTOM_APPS: ${{ needs.get-apps.outputs.custom-apps }}
+          PACKAGE_LOCK_RESULT: ${{ needs.package-lock.result }}
+          NODE_TOOLCHAIN_RESULT: ${{ needs.node-toolchain.result }}
+          FRONTEND_TOOLCHAIN_RESULT: ${{ needs.frontend-toolchain.result }}
+          NODE_RESULT: ${{ needs.build-node.result }}
+          FRONTEND_RESULT: ${{ needs.build-frontend.result }}
+          CUSTOM_RESULT: ${{ needs.build-custom.result }}
+        run: |
+          if [ "$DISCOVER_RESULT" != "success" ]; then
+            exit 1
+          fi
+          if [[ "$PACKAGE_LOCK_RESULT" != "success" && ( "$NODE_APPS" != "[]" || "$FRONTEND_APPS" != "[]" ) ]]; then
+            exit 1
+          fi
+          if [[ "$NODE_APPS" != "[]" && ( "$NODE_TOOLCHAIN_RESULT" != "success" || "$NODE_RESULT" != "success" ) ]]; then
+            exit 1
+          fi
+          if [[ "$FRONTEND_APPS" != "[]" && ( "$FRONTEND_TOOLCHAIN_RESULT" != "success" || "$FRONTEND_RESULT" != "success" ) ]]; then
+            exit 1
+          fi
+          if [ "$CUSTOM_APPS" != "[]" ] && [ "$CUSTOM_RESULT" != "success" ]; then
+            exit 1
+          fi
 
   publish-built-apps:
     name: Publish Built Apps for ${{ inputs.module }}
