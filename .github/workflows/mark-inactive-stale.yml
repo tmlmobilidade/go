@@ -2,7 +2,6 @@ name: Mark Inactive Issues Stale
 
 on:
   schedule:
-    # Daily. The inactivity window is 3 days, so a finer schedule adds nothing.
     - cron: '0 4 * * *'
   workflow_dispatch:
 
@@ -15,76 +14,60 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Label inactive Working or Testing issues stale
+      - name: Label inactive issues stale
+        uses: actions/github-script@v8
         env:
-          GH_TOKEN: ${{ secrets.GO_REPO_TOKEN_ISSUES }}
-          FIELD_ID: ${{ vars.PROGRESS_FIELD_ID }}
-          ORG: tmlmobilidade
-          STALE_LABEL: stale
           INACTIVITY_DAYS: '3'
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          if [[ -z "$FIELD_ID" ]]; then
-            echo "Error: Progress field ID is missing."
-            exit 1
-          fi
-
-          cutoff_epoch=$(date -u -d "${INACTIVITY_DAYS} days ago" +%s)
-          search_query="org:${ORG} is:issue is:open"
-          cursor=""
-          marked=0
-          skipped=0
-          failed=0
-
-          query='
-            query($searchQuery: String!, $cursor: String) {
-              search(query: $searchQuery, type: ISSUE, first: 50, after: $cursor) {
-                pageInfo { hasNextPage endCursor }
-                nodes {
-                  ... on Issue {
-                    number
-                    url
-                    createdAt
-                    repository {
-                      nameWithOwner
-                    }
-                    labels(first: 100) {
-                      nodes { name }
-                    }
-                    issueFieldValues(first: 50) {
-                      nodes {
-                        ... on IssueFieldSingleSelectValue {
-                          name
-                          field { ... on IssueFieldSingleSelect { id } }
+          BLOCKED_LABEL: blocked
+          STALE_LABEL: stale
+        with:
+          github-token: ${{ secrets.GO_REPO_TOKEN_ISSUES }}
+          script: |
+            const inactivityMs = Number(process.env.INACTIVITY_DAYS) * 24 * 60 * 60 * 1000;
+            const cutoff = Date.now() - inactivityMs;
+            const blockedLabel = process.env.BLOCKED_LABEL.toLowerCase();
+            const staleLabel = process.env.STALE_LABEL;
+            const query = `
+              query($searchQuery: String!, $cursor: String) {
+                search(query: $searchQuery, type: ISSUE, first: 50, after: $cursor) {
+                  pageInfo {
+                    hasNextPage
+                    endCursor
+                  }
+                  nodes {
+                    ... on Issue {
+                      number
+                      url
+                      createdAt
+                      updatedAt
+                      repository {
+                        nameWithOwner
+                      }
+                      labels(first: 100) {
+                        nodes { name }
+                      }
+                      status {
+                        name
+                      }
+                      comments(last: 1) {
+                        nodes {
+                          createdAt
+                          updatedAt
                         }
                       }
-                    }
-                    comments(last: 1) {
-                      nodes { createdAt }
-                    }
-                    timelineItems(
-                      itemTypes: [CONNECTED_EVENT, CROSS_REFERENCED_EVENT]
-                      last: 50
-                    ) {
-                      nodes {
-                        __typename
-                        ... on ConnectedEvent {
-                          subject {
-                            ... on PullRequest {
-                              commits(last: 1) {
-                                nodes { commit { committedDate } }
-                              }
+                      timelineItems(
+                        itemTypes: [CONNECTED_EVENT, CROSS_REFERENCED_EVENT]
+                        last: 100
+                      ) {
+                        nodes {
+                          ... on ConnectedEvent {
+                            subject {
+                              ... on PullRequest { ...PullRequestActivity }
                             }
                           }
-                        }
-                        ... on CrossReferencedEvent {
-                          source {
-                            ... on PullRequest {
-                              commits(last: 1) {
-                                nodes { commit { committedDate } }
-                              }
+                          ... on CrossReferencedEvent {
+                            source {
+                              ... on PullRequest { ...PullRequestActivity }
                             }
                           }
                         }
@@ -93,97 +76,107 @@ jobs:
                   }
                 }
               }
-            }'
 
-          add_stale_label() {
-            gh api "repos/${1}/issues/${2}/labels" \
-              --method POST \
-              -f "labels[]=${STALE_LABEL}" \
-              >/dev/null
-          }
+              fragment PullRequestActivity on PullRequest {
+                updatedAt
+                comments(last: 1) {
+                  nodes {
+                    createdAt
+                    updatedAt
+                  }
+                }
+                commits(last: 1) {
+                  nodes {
+                    commit { committedDate }
+                  }
+                }
+                reviews(last: 1) {
+                  nodes {
+                    submittedAt
+                    updatedAt
+                  }
+                }
+              }
+            `;
 
-          while true; do
-            if [[ -n "$cursor" ]]; then
-              page=$(gh api graphql \
-                -H "GraphQL-Features: issue_fields" \
-                -f query="$query" \
-                -f searchQuery="$search_query" \
-                -f cursor="$cursor")
-            else
-              page=$(gh api graphql \
-                -H "GraphQL-Features: issue_fields" \
-                -f query="$query" \
-                -f searchQuery="$search_query" \
-                -F cursor=null)
-            fi
+            let cursor = null;
+            let marked = 0;
+            let skipped = 0;
 
-            while IFS= read -r issue; do
-              [[ -z "$issue" || "$issue" == "null" ]] && continue
+            do {
+              const { search } = await github.graphql(query, {
+                searchQuery: `repo:${context.repo.owner}/${context.repo.repo} is:issue is:open`,
+                cursor,
+              });
 
-              issue_number=$(jq -r '.number' <<<"$issue")
-              issue_repo=$(jq -r '.repository.nameWithOwner' <<<"$issue")
-              issue_url=$(jq -r '.url' <<<"$issue")
-              progress=$(jq -r --arg fieldId "$FIELD_ID" '
-                [ .issueFieldValues.nodes[]?
-                  | select(.field.id == $fieldId)
-                  | .name ]
-                | first // ""
-              ' <<<"$issue")
+              for (const issue of search.nodes) {
+                if (
+                  issue.status?.name !== 'In Progress' &&
+                  issue.status?.name !== 'In Review'
+                ) {
+                  skipped++;
+                  continue;
+                }
 
-              # Only Working and Testing issues are eligible; all other Progress values stay as they are.
-              if [[ "$progress" != "Working" && "$progress" != "Testing" ]]; then
-                skipped=$((skipped + 1))
-                continue
-              fi
+                const labels = issue.labels.nodes.map(({ name }) => name.toLowerCase());
+                if (
+                  labels.includes(blockedLabel) ||
+                  labels.includes(staleLabel.toLowerCase())
+                ) {
+                  skipped++;
+                  continue;
+                }
 
-              has_stale_label=$(jq -r --arg label "$STALE_LABEL" '
-                any(.labels.nodes[]?; (.name | ascii_downcase) == ($label | ascii_downcase))
-              ' <<<"$issue")
+                const linkedPullRequests = issue.timelineItems.nodes.flatMap((item) => {
+                  const pullRequest = item.subject ?? item.source;
+                  return pullRequest ? [pullRequest] : [];
+                });
 
-              if [[ "$has_stale_label" == "true" ]]; then
-                skipped=$((skipped + 1))
-                continue
-              fi
+                const timestamps = [
+                  issue.createdAt,
+                  issue.updatedAt,
+                  ...issue.comments.nodes.flatMap((comment) => [
+                    comment.createdAt,
+                    comment.updatedAt,
+                  ]),
+                  ...linkedPullRequests.flatMap((pullRequest) => [
+                    pullRequest.updatedAt,
+                    ...pullRequest.comments.nodes.flatMap((comment) => [
+                      comment.createdAt,
+                      comment.updatedAt,
+                    ]),
+                    ...pullRequest.commits.nodes.map(
+                      ({ commit }) => commit.committedDate
+                    ),
+                    ...pullRequest.reviews.nodes.flatMap((review) => [
+                      review.submittedAt,
+                      review.updatedAt,
+                    ]),
+                  ]),
+                ];
+                const lastActivity = Math.max(
+                  ...timestamps.filter(Boolean).map((timestamp) => Date.parse(timestamp))
+                );
 
-              # Latest of creation, the last issue comment, and the latest commit on a linked pull request.
-              last_activity=$(jq -r '
-                [
-                  .createdAt,
-                  (.comments.nodes[0].createdAt // empty),
-                  (.timelineItems.nodes[]?
-                    | if .__typename == "ConnectedEvent" then
-                        .subject.commits.nodes[0].commit.committedDate // empty
-                      elif .__typename == "CrossReferencedEvent" then
-                        .source.commits.nodes[0].commit.committedDate // empty
-                      else empty end)
-                ]
-                | map(select(. != null and . != ""))
-                | max
-              ' <<<"$issue")
+                if (lastActivity > cutoff) {
+                  skipped++;
+                  continue;
+                }
 
-              last_epoch=$(date -u -d "$last_activity" +%s)
-              if (( last_epoch > cutoff_epoch )); then
-                skipped=$((skipped + 1))
-                continue
-              fi
+                const [owner, repo] = issue.repository.nameWithOwner.split('/');
+                await github.rest.issues.addLabels({
+                  owner,
+                  repo,
+                  issue_number: issue.number,
+                  labels: [staleLabel],
+                });
+                core.info(`Labeled stale: ${issue.url}`);
+                marked++;
+              }
 
-              if add_stale_label "$issue_repo" "$issue_number"; then
-                echo "Labeled stale: $issue_url (progress $progress, last activity $last_activity)"
-                marked=$((marked + 1))
-              else
-                echo "Failed: $issue_url"
-                failed=$((failed + 1))
-              fi
-            done < <(jq -c '.data.search.nodes[]?' <<<"$page")
+              cursor = search.pageInfo.hasNextPage
+                ? search.pageInfo.endCursor
+                : null;
+            } while (cursor);
 
-            has_next=$(jq -r '.data.search.pageInfo.hasNextPage' <<<"$page")
-            if [[ "$has_next" != "true" ]]; then
-              break
-            fi
-            cursor=$(jq -r '.data.search.pageInfo.endCursor' <<<"$page")
-          done
-
-          echo "Done. marked=$marked skipped=$skipped failed=$failed"
-          if (( failed > 0 )); then
-            exit 1
-          fi
+            core.info(`Done. marked=${marked} skipped=${skipped}`);
