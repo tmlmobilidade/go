@@ -6,7 +6,7 @@ import { rawDb } from '@tmlmobilidade/go-interfaces-rawdb';
 import { type RawApexTransaction } from '@tmlmobilidade/go-types-apex';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { BatchWriter, type PerformInTimeChunksItem } from '@tmlmobilidade/go-utils-exec';
-import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, Timer, UptimeMonitor } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */
 
@@ -103,7 +103,7 @@ export async function syncPcgiTransactionEntities(timeChunk: PerformInTimeChunks
 
 	await writer.flush();
 
-	Logger.success(`[APEX Tx] Chunk ${timeChunk.total - timeChunk.index} took ${timeChunkTimer.get()}`);
+	UptimeMonitor.push('apex', 'pcgi-sync');
 
-	//
+	Logger.success(`[APEX Tx] Chunk ${timeChunk.total - timeChunk.index} took ${timeChunkTimer.get()}`);
 };
