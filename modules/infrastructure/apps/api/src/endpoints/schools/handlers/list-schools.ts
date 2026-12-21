@@ -20,7 +20,7 @@ export async function listSchoolsHandler(request: FastifyRequest<{ Body: Schools
 
 	//
 	// Validate the filters.
-	// An empty body is valid and means "no filters", as every filter defaults to an empty list.
+	// An empty body is valid and means "no filters", as every filter is optional.
 
 	const validatedFilters = SchoolsListFiltersSchema.safeParse(request.body ?? {});
 
@@ -35,15 +35,17 @@ export async function listSchoolsHandler(request: FastifyRequest<{ Body: Schools
 
 	//
 	// Build the query.
-	// Each filter is only applied when it has values, so an empty filter matches every school.
+	// A filter that was sent is always applied, so an empty list matches no school (as in the stops list).
+	// A filter that was omitted is not applied, which lets the filter options be built from every school.
 	// Deleted schools are never listed.
 
 	const query: Filter<School> = {
 		is_deleted: false,
-		...(filters.municipality_ids.length ? { municipality_id: { $in: filters.municipality_ids } } : {}),
-		...(filters.groupings.length ? { grouping: { $in: filters.groupings } } : {}),
-		// Each cycle is a boolean field on the school, so a school matches if it offers any of the selected cycles
-		...(filters.cycles.length ? { $or: filters.cycles.map(cycle => ({ [cycle]: true })) } : {}),
+		...(filters.municipality_ids && { municipality_id: { $in: filters.municipality_ids } }),
+		...(filters.groupings && { grouping: { $in: filters.groupings } }),
+		// Each cycle is a boolean field on the school, so a school matches if it offers any of the selected cycles.
+		// Mongo rejects an empty $or, so selecting no cycle is expressed as an $in that matches nothing.
+		...(filters.cycles && (filters.cycles.length ? { $or: filters.cycles.map(cycle => ({ [cycle]: true })) } : { _id: { $in: [] } })),
 	};
 
 	//
