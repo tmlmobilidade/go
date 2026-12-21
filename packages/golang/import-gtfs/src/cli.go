@@ -7,7 +7,6 @@ package main
 /* * */
 
 import (
-	"context"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -15,7 +14,6 @@ import (
 	"os"
 	"strings"
 
-	sqlite3 "github.com/mattn/go-sqlite3"
 	importgtfs "github.com/tmlmobilidade/go/packages/golang/import-gtfs/src"
 	telemetry "github.com/tmlmobilidade/go/packages/golang/telemetry/src"
 	"github.com/tmlmobilidade/go/packages/golang/telemetry/src/logger/render"
@@ -35,7 +33,7 @@ func main() {
 	})
 
 	// Define command-line options and where their values will be stored.
-	// Flags are named options such as -path or -memory.
+	// Flags are named options such as -path.
 	var config importgtfs.ImportGtfsConfig
 	var help bool
 	var configJSON string
@@ -47,7 +45,6 @@ func main() {
 	flag.StringVar(&config.Source.Url, "url", "", "GTFS ZIP URL (use either -path or -url)")
 	flag.StringVar(&config.Sqlite_config.InstanceName, "instance-name", "", "Custom database instance name")
 	flag.StringVar(&config.Sqlite_config.InstancePath, "instance-path", "", "Output database path (defaults to a temporary file)")
-	flag.BoolVar(&config.Sqlite_config.Memory, "memory", false, "Return a binary SQLite database on stdout without writing a database file (ignores -instance-path)")
 
 	// Show usage, configuration examples, and exit-code meanings when help is requested.
 	flag.Usage = func() {
@@ -59,12 +56,11 @@ Examples (from the package directory):
   go run ./src/cli.go -path ./gtfs.zip
   go run ./src/cli.go -path ./gtfs.zip -instance-path ./gtfs.db
   go run ./src/cli.go -url https://example.com/gtfs.zip
-  go run ./src/cli.go -path ./gtfs.zip -memory > ./gtfs.db
   go run ./src/cli.go -config '{"source":{"path":"./gtfs.zip"},"sqlite_config":{"instancePath":"./gtfs.db"}}'
 
 JSON configuration:
   Uses source.path or source.url and optional sqlite_config with instanceName,
-  instancePath, and memory. Optional time_range selects active service dates using
+  and instancePath. Optional time_range selects active service dates using
   date_range (inclusive start/end YYYYMMDD integers) and/or discrete_dates.
   Both filters must match when supplied together. Empty discrete_dates is ignored.
   Weekly calendars are expanded and exceptions applied. Trips and their stop times,
@@ -73,7 +69,7 @@ JSON configuration:
   A source flag replaces the JSON source. Database instances cannot be passed as JSON.
 
 Output:
-  Prints the absolute database path to stdout, or binary SQLite bytes with -memory.
+  Prints the absolute database path to stdout.
   Diagnostics go to stderr.
   Temporary output files are the caller's responsibility to remove.
 
@@ -90,7 +86,7 @@ Exit codes:
 		return
 	}
 
-	// Visit lists only options the user actually supplied, including -memory=false.
+	// Visit lists only options the user actually supplied.
 	var hasConfig, hasSource bool
 	flag.Visit(func(option *flag.Flag) {
 		hasConfig = hasConfig || option.Name == "config"
@@ -124,8 +120,6 @@ Exit codes:
 				config.Sqlite_config.InstanceName = overrides.Sqlite_config.InstanceName
 			case "instance-path":
 				config.Sqlite_config.InstancePath = overrides.Sqlite_config.InstancePath
-			case "memory":
-				config.Sqlite_config.Memory = overrides.Sqlite_config.Memory
 			}
 		})
 	}
@@ -135,16 +129,6 @@ Exit codes:
 		telemetry.Logger.Error("Provide exactly one of -path or -url, with no positional arguments.")
 		flag.Usage()
 		os.Exit(2)
-	}
-
-	// An in-memory connection cannot be handed to another program. Instead,
-	// write the complete SQLite database as bytes for the caller to save or read.
-	if config.Sqlite_config.Memory {
-		if err := writeMemoryDatabase(config); err != nil {
-			telemetry.Logger.Error(err)
-			os.Exit(1)
-		}
-		return
 	}
 
 	// For file output, import the data and print its absolute database path.
@@ -157,31 +141,4 @@ Exit codes:
 		telemetry.Logger.Error(err)
 		os.Exit(1)
 	}
-}
-
-// Imports into memory and writes the database bytes to stdout.
-func writeMemoryDatabase(config importgtfs.ImportGtfsConfig) error {
-	database, err := importgtfs.ImportGtfsToMemory(config)
-	if err != nil {
-		return err
-	}
-	// defer runs this cleanup when the function returns, including after an error.
-	defer database.DatabaseInstance.Close()
-
-	// Reserve a connection to access the SQLite driver's database export feature.
-	connection, err := database.DatabaseInstance.Conn(context.Background())
-	if err != nil {
-		return err
-	}
-	defer connection.Close()
-
-	// Serialize turns the main SQLite database into the same bytes used by a .db file.
-	return connection.Raw(func(driverConnection any) error {
-		contents, err := driverConnection.(*sqlite3.SQLiteConn).Serialize("main")
-		if err != nil {
-			return err
-		}
-		_, err = os.Stdout.Write(contents)
-		return err
-	})
 }

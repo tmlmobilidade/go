@@ -9,7 +9,7 @@ import { importGtfsToDatabase } from '@tmlmobilidade/go-utils-import-gtfs';
 
 const gtfs = await importGtfsToDatabase({
     source: { path: './gtfs.zip' },
-    sqlite_config: { memory: true },
+    sqlite_config: { instancePath: './gtfs.db' },
 });
 
 try {
@@ -21,17 +21,14 @@ try {
 ```
 
 Use `source: { url: 'https://example.com/gtfs.zip' }` for downloads. Optional
-`sqlite_config` accepts `instanceName`, `instancePath`, and `memory`. Live database
-instances cannot be passed between processes. Set `sqlite_config: { memory: true }`
-to receive an in-memory database; `instancePath` is ignored and no database file
-is created. Go transfers a binary SQLite image over stdout, which TypeScript
-opens in memory. Memory addresses cannot be shared between these processes.
-The transfer temporarily holds database copies in memory. Relative paths use
-the caller's working directory.
+`sqlite_config` accepts `instanceName` and `instancePath`. Live database
+instances cannot be passed between processes. Without an explicit path, the
+importer creates a temporary database file. Relative paths use the caller's
+working directory.
 
 The wrapper passes JSON directly to the CLI without a shell. Import errors reject
 the promise with the CLI's stderr. Telemetry is forwarded to the parent's stderr
-as it arrives, in both file and memory modes. `ENVIRONMENT=dev` selects readable
+as it arrives. `ENVIRONMENT=dev` selects readable
 logs; other values produce OpenTelemetry JSON.
 
 `_db` is a `SQLiteDatabase`. Each table handle is a `SQLiteTableInstance` with
@@ -82,7 +79,7 @@ dates have `null` custom fields. Other GTFS tables and existing database rows ar
 retained. An omitted or empty filter preserves raw import behavior.
 
 The caller owns the database connection and any output file. Call `_db.cleanup()` to close
-and release its memory or delete its file (including a custom output path), or call
+and delete its file (including a custom output path), or call
 `_db.databaseInstance.close()` to close the connection and retain the file.
 
 From the repository root, build with:

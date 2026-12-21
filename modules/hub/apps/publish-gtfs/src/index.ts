@@ -138,9 +138,6 @@ async function main() {
 					source: {
 						url: operationGtfsNormalizedAttachmentUrl,
 					},
-					sqlite_config: {
-						memory: true,
-					},
 					time_range: {
 						date_range: {
 							end: planData.active_until,

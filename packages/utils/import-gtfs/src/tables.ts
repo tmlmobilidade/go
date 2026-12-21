@@ -1,6 +1,6 @@
 /* * */
 
-import { BSQLite3, type SQLiteColumn, SQLiteDatabase } from '@tmlmobilidade/go-clients-sqlite';
+import { type SQLiteColumn, SQLiteDatabase } from '@tmlmobilidade/go-clients-sqlite';
 import { type OperationalDateInt, OperationalDateIntSchema } from '@tmlmobilidade/go-types-shared';
 
 import { type GtfsSQLTables } from './types/index.js';
@@ -8,12 +8,12 @@ import { type GtfsSQLTables } from './types/index.js';
 /* * */
 
 /**
- * Opens the imported file or in-memory image and registers existing SQLite tables.
+ * Opens the imported file and registers existing SQLite tables.
  */
-export function initGtfsSqlTables<T extends GtfsSQLTables>(source: Buffer | string): T {
+export function initGtfsSqlTables<T extends GtfsSQLTables>(source: string): T {
 	//
 	// 1. Initialize the SQLite database
-	const database = new SQLiteDatabase(typeof source === 'string' ? { instancePath: source } : { databaseInstance: new BSQLite3(source), memory: true });
+	const database = new SQLiteDatabase({ instancePath: source });
 
 	// Read the actual headers rather than imposing a GTFS schema.
 	const registerTable = (tableName: string, indexColumns: string[] = []) => {

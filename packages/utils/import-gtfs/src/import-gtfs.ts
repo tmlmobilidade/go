@@ -1,12 +1,12 @@
 /* * */
 
 import { spawn } from 'node:child_process';
+import { rmSync } from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { initGtfsSqlTables } from './tables.js';
 import { type GtfsSQLTables, type ImportGtfsConfig } from './types/index.js';
-
-/* * */
 
 /**
  * Imports a GTFS ZIP using the bundled Go CLI and opens its SQLite table handles.
@@ -17,14 +17,29 @@ import { type GtfsSQLTables, type ImportGtfsConfig } from './types/index.js';
  */
 export async function importGtfsToDatabase<T extends GtfsSQLTables>(config: ImportGtfsConfig): Promise<T> {
 	//
-	// 1. Get the executable path
+
+	//
+	// Get the executable path to the bundled Golang CLI for importing GTFS archives,
+	// and execute it with the provided configuration.
+
 	const executablePath = fileURLToPath(new URL('./bin/import-gtfs', import.meta.url));
 
-	// 2. Import the GTFS with GO Executable
 	const stdout = await importGtfs(executablePath, config);
 
-	// 3. Initialize the SQL tables
-	return initGtfsSqlTables<T>(config.sqlite_config?.memory ? stdout : stdout.toString('utf8').trim());
+	const databaseSource = stdout.toString('utf8').trim();
+
+	try {
+		return initGtfsSqlTables<T>(databaseSource);
+	} catch (error) {
+		// Go owns this temporary directory when no output path was requested.
+		// Remove it if TypeScript cannot open or index the completed import.
+		if (!config.sqlite_config?.instancePath) {
+			const directory = path.dirname(databaseSource);
+			const pathIsTemporary = path.basename(directory).startsWith('import-gtfs-');
+			if (pathIsTemporary) rmSync(directory, { force: true, recursive: true });
+		}
+		throw error;
+	}
 }
 
 /**

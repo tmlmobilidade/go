@@ -8,7 +8,7 @@ import (
 )
 
 func TestCreateValidationIndexes(t *testing.T) {
-	database, err := sqlite.NewSQLiteDatabase(sqlite.SQLiteDatabaseConfig{Memory: true})
+	database, err := sqlite.NewSQLiteDatabase(sqlite.SQLiteDatabaseConfig{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -74,7 +74,7 @@ func TestCreateValidationIndexes(t *testing.T) {
 }
 
 func TestCreateValidationIndexesRollsBack(t *testing.T) {
-	database, err := sqlite.NewSQLiteDatabase(sqlite.SQLiteDatabaseConfig{Memory: true})
+	database, err := sqlite.NewSQLiteDatabase(sqlite.SQLiteDatabaseConfig{})
 	if err != nil {
 		t.Fatal(err)
 	}
