@@ -15,10 +15,9 @@ export class SQLiteDatabase {
 
 	public databaseInstance: Database;
 
-	private config: SQLiteDatabaseConfig;
-	private instanceDirectoryToCleanup?: string;
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	private tables = new Map<string, SQLiteTableInstance<any>>();
+	private temporaryDirectory: fs.DisposableTempDir;
 
 	constructor(config: SQLiteDatabaseConfig = {}) {
 		//
@@ -27,17 +26,15 @@ export class SQLiteDatabase {
 		// If not provided, generate random values
 		// and create a new database instance.
 
-		if (!config.instanceName) {
+		if (!config.instanceName && !config.databaseInstance) {
 			config.instanceName = generateRandomString();
+			Logger.info({ message: `[SQLITE] Generated instance name: ${config.instanceName}` });
 		}
 
-		if (!config.instancePath) {
-			this.instanceDirectoryToCleanup = `/tmp/${config.instanceName}`;
-			config.instancePath = path.join(this.instanceDirectoryToCleanup, `${config.instanceName}.db`);
-			fs.mkdirSync(this.instanceDirectoryToCleanup, { recursive: true });
+		if (!config.instancePath && !config.databaseInstance) {
+			this.temporaryDirectory = fs.mkdtempDisposableSync(`sqlite-${config.instanceName}-`);
+			config.instancePath = path.join(this.temporaryDirectory.path, `${config.instanceName}.db`);
 			Logger.info({ message: `[SQLITE] Created database at ${config.instancePath}` });
-		} else if (config.instancePath && path.basename(path.dirname(config.instancePath)).startsWith('import-gtfs-')) {
-			this.instanceDirectoryToCleanup = path.dirname(config.instancePath);
 		}
 
 		if (!config.databaseInstance) {
@@ -47,7 +44,6 @@ export class SQLiteDatabase {
 		//
 		// Initialize the database instance
 
-		this.config = config;
 		this.databaseInstance = config.databaseInstance;
 		this.databaseInstance.pragma('journal_mode = WAL');
 		this.databaseInstance.pragma('synchronous = ON');
@@ -55,17 +51,13 @@ export class SQLiteDatabase {
 	}
 
 	/**
-	 * Closes the database instance and handles cleanup of the
-	 * database file.
+	 * Closes the database instance, and if the database was created
+	 * in a temporary directory, it also handles cleanup of that directory
+	 * with the database file itself inside it.
 	 */
 	public cleanup(): void {
 		this.databaseInstance.close();
-		if (this.config.instancePath) {
-			fs.rmSync(this.config.instancePath, { force: true, recursive: true });
-		}
-		if (this.instanceDirectoryToCleanup) {
-			fs.rmSync(this.instanceDirectoryToCleanup, { force: true, recursive: true });
-		}
+		if (this.temporaryDirectory) this.temporaryDirectory.remove();
 	}
 
 	/**
