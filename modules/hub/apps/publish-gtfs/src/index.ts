@@ -250,7 +250,7 @@ async function main() {
 					// Force the cleanup of the temporary SQLite database and directory to release resources.
 					// Since SQLite sets up memory using C-level allocations, it is not possible
 					// to rely on garbage collection alone to free up memory in a timely manner.
-					if (importedGtfsSql) importedGtfsSql._db.cleanup();
+					importedGtfsSql?.cleanup();
 				}
 			}
 

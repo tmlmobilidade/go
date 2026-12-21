@@ -18,6 +18,7 @@ import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 export interface GtfsHubV1SQLTables {
 	_db: SQLiteDatabase
 	calendar_dates: Record<string, OperationalDateInt[]>
+	cleanup: () => void
 	routes: SQLiteTableInstance<HubV1GtfsRoutes>
 	shapes: SQLiteTableInstance<HubV1GtfsShapes>
 	stop_times: SQLiteTableInstance<HubV1GtfsStopTimes>

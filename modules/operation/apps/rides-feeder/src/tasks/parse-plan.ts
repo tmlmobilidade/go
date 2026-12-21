@@ -364,7 +364,7 @@ export async function parsePlanTask(planData: Plan) {
 		await setPlanStatus(planData._id, 'rides_feeder', 'error');
 		throw error;
 	} finally {
-		importedGtfsSql?._db.cleanup();
+		importedGtfsSql?.cleanup();
 		heartbeat.stop();
 	}
 };
