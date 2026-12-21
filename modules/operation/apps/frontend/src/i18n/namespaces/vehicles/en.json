@@ -136,7 +136,7 @@
 			"load_error": "Could not load the vehicle position.",
 			"no_position": "No position available for this vehicle.",
 			"stale_position": "No recent updates",
-			"title": "Last reported position"
+			"title": "Last position"
 		},
 		"VehiclesDetailSpecifications": {
 			"fields": {
