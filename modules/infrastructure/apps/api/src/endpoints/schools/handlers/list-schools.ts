@@ -37,10 +37,8 @@ export async function listSchoolsHandler(request: FastifyRequest<{ Body: Schools
 	// Build the query.
 	// A filter that was sent is always applied, so an empty list matches no school (as in the stops list).
 	// A filter that was omitted is not applied, which lets the filter options be built from every school.
-	// Deleted schools are never listed.
 
 	const query: Filter<School> = {
-		is_deleted: false,
 		...(filters.municipality_ids && { municipality_id: { $in: filters.municipality_ids } }),
 		...(filters.groupings && { grouping: { $in: filters.groupings } }),
 		// Each cycle is a boolean field on the school, so a school matches if it offers any of the selected cycles.

@@ -7,8 +7,7 @@ import { type School, SchoolSchema } from '@tmlmobilidade/go-types-infrastructur
 /**
  * Returns a School by ID, with all of its fields.
  * The route middleware already ensures the user can read schools.
- * Responds with 404 if the school does not exist or was deleted,
- * or 200 with the school.
+ * Responds with 404 if the school does not exist, or 200 with the school.
  * @param request The request object containing the school ID in the params
  * @param reply The reply object
  */
@@ -16,10 +15,9 @@ export async function getSchoolHandler(request: FastifyRequest<{ Params: { id: s
 	//
 
 	//
-	// Get the school from the database.
-	// Deleted schools are treated as not found, consistent with the list.
+	// Get the school from the database
 
-	const foundSchool = await goDb.infrastructure.schools.findOne({ _id: request.params.id, is_deleted: false });
+	const foundSchool = await goDb.infrastructure.schools.findById(request.params.id);
 
 	if (!foundSchool) {
 		return sendErrorApiResponse(reply, {
