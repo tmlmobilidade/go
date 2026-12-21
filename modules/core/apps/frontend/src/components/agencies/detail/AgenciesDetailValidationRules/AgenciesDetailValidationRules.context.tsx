@@ -65,7 +65,7 @@ export function AgenciesDetailValidationRulesContextProvider({ children }: Props
 	const entriesById = useMemo(() => new Map(GtfsValidatorRuleIdValues.map((ruleId) => {
 		const rule = rulesById.get(ruleId);
 		const dependsOn = Array.isArray(rule?.depends_on)
-			? [...new Set(rule.depends_on)].filter(id => GtfsValidatorRuleIdSchema.safeParse(id).success)
+			? [...new Set(rule.depends_on)].filter((id): id is GtfsValidatorRuleId => GtfsValidatorRuleIdSchema.safeParse(id).success)
 			: [];
 		const severity = GtfsValidatorRuleSeveritySchema.safeParse(rule?.severity).data;
 		return [ruleId, { dependsOn, ruleId, severity }];
