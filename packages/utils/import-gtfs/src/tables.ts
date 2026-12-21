@@ -12,10 +12,15 @@ import { type GtfsSQLTables } from './types/index.js';
  */
 export function initGtfsSqlTables<T extends GtfsSQLTables>(source: string): T {
 	//
-	// 1. Initialize the SQLite database
+
+	//
+	// Initialize the SQLite database
+
 	const database = new SQLiteDatabase({ instancePath: source });
 
+	//
 	// Read the actual headers rather than imposing a GTFS schema.
+
 	const registerTable = (tableName: string, indexColumns: string[] = []) => {
 		const header = database.databaseInstance.prepare(`PRAGMA table_info("${tableName}")`).all() as { name: string }[];
 		if (!header.length) throw new Error(`Table ${tableName} not found`);
@@ -51,8 +56,8 @@ export function initGtfsSqlTables<T extends GtfsSQLTables>(source: string): T {
 			trips: registerTable('trips', ['shape_id', 'trip_id']),
 		} as unknown as T;
 	} catch (error) {
-		// Release the connection while preserving the imported file on failure.
-		database.databaseInstance.close();
+		// Remove the database instance on failure to clean up resources.
+		database.cleanup();
 		throw error;
 	}
 }
