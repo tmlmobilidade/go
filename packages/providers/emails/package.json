@@ -38,7 +38,7 @@
 		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-exec": "*",
-		"nodemailer": "10.6.8",
+		"nodemailer": "10.6.10",
 		"react": "19.3.1",
 		"react-email": "6.11.21"
 	},
