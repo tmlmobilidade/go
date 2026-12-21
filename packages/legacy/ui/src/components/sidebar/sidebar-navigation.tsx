@@ -166,7 +166,7 @@ export const sidebarNavigationGroups = [
 				_id: 'schools',
 				href: PAGE_REGISTRY.infrastructure.SCHOOLS_LIST,
 				icon: <IconSchool />,
-				permissions: [{ action: 'read', resources: { agency_ids: [] }, scope: 'schools' }],
+				permissions: [{ action: 'read', scope: 'schools' }],
 			},
 			{
 				_id: 'stops',
