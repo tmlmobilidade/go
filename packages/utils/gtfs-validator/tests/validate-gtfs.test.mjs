@@ -47,6 +47,29 @@ test('returns completed reports and rejects a failed feed import', async (t) => 
 	assert.deepEqual(forbidden.messages[0], { message: 'The forbidden agency.txt file is present.', rows: [], message_values: forbiddenValues });
 	const name = invalid.results.find(result => result.rule_id === 'agency_name_valid');
 	assert.deepEqual(name.messages[0].rows, [2]);
+	const unknown = await validateGtfs({
+		rules: [
+			{ rule_id: 'REMOVED_RULE', severity: 'ignore' },
+			{ modifiers: { type: 'string', value: 'Other Transit' }, rule_id: 'agency_name_valid', severity: 'error' },
+			{ depends_on: ['REMOVED_RULE'], rule_id: 'agency_name_exists', severity: 'error' },
+		],
+		source: { path },
+	});
+	assert.deepEqual(unknown.totals, { errors: 1, infos: 0, warnings: 1 });
+	const warning = unknown.results.find(result => result.rule_id === 'removed_rule');
+	assert.equal(warning.severity, 'warning');
+	assert.match(warning.messages[0].message, /removed_rule/);
+	assert.deepEqual(unknown.results.find(result => result.rule_id === 'agency_name_valid').messages[0].rows, [2]);
+	assert.equal(unknown.results.some(result => result.rule_id === 'agency_name_exists'), false);
+	const unknownOnly = await validateGtfs({
+		rules: [
+			{ rule_id: 'removed_rule', severity: 'error' },
+			{ rule_id: 'agency_file_exists', severity: 'error' },
+		],
+		source: { path },
+	});
+	assert.deepEqual(unknownOnly.totals, { errors: 0, infos: 0, warnings: 1 });
+	assert.equal(unknownOnly.results[0].rule_id, 'removed_rule');
 	await assert.rejects(validateGtfs({
 		rules: [{ options: [], rule_id: 'agency_name_valid', severity: 'error' }],
 		source: { path },
