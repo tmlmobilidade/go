@@ -74,6 +74,7 @@ export function VehiclesDetailMap() {
 					<div className={styles.mapWrapper}>
 						<MapView
 							key={vehicleId}
+							defaultScrollZoom={false}
 							id="VehiclesDetailMap"
 							initialViewState={{ latitude: positionData.latitude, longitude: positionData.longitude, zoom: 15 }}
 							showSearchPin={false}
