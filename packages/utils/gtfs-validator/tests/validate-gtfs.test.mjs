@@ -47,6 +47,21 @@ test('returns completed reports and rejects a failed feed import', async (t) => 
 	assert.deepEqual(forbidden.messages[0], { message: 'The forbidden agency.txt file is present.', rows: [], message_values: forbiddenValues });
 	const name = invalid.results.find(result => result.rule_id === 'agency_name_valid');
 	assert.deepEqual(name.messages[0].rows, [2]);
+	for (const severity of ['error', 'warning', 'info', 'ignore', 'forbidden']) {
+		const report = await validateGtfs({
+			rules: [
+				{ rule_id: 'TEST_RULE', severity },
+				{ depends_on: ['TEST_RULE'], rule_id: 'agency_name_valid', severity: 'error' },
+				{ rule_id: 'agency_file_exists', severity: 'error' },
+			],
+			source: { path },
+		});
+		assert.deepEqual(report.totals, { errors: 0, infos: 1, warnings: 0 });
+		assert.equal(report.results.length, 1);
+		assert.equal(report.results[0].rule_id, 'test_rule');
+		assert.equal(report.results[0].severity, 'info');
+		assert.match(report.results[0].messages[0].message, /no implementation/);
+	}
 	await assert.rejects(validateGtfs({
 		rules: [{ options: [], rule_id: 'agency_name_valid', severity: 'error' }],
 		source: { path },

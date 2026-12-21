@@ -9,7 +9,7 @@ import { RawApexTransactionBaseSchema } from '../raw-apex-transaction-base.js';
 export const RawApexTransactionBankingTapV70PayloadSchema = z.object({
 	cardInfo: z.object({
 		cardPhysicalType: z.number(),
-		cardTypeID: z.string(),
+		cardTypeID: z.string().nullable().default(null),
 	}),
 	mac: z.object({
 		aseCounterValue: z.number(),
@@ -33,20 +33,20 @@ export const RawApexTransactionBankingTapV70PayloadSchema = z.object({
 	serviceInfo: z.object({
 		blockID: z.string().nullable().default(null),
 		dutyID: z.string().nullable().default(null),
-		journeyID: z.string(),
-		lineLongID: z.string(),
+		journeyID: z.string().nullable().default(null),
+		lineLongID: z.string().nullable().default(null),
 		onBehalfOfOperatorLongID: z.string(),
 		outOfBoundsType: z.number(),
-		patternLongID: z.string(),
+		patternLongID: z.string().nullable().default(null),
 		stopLongID: z.string(),
 		validatorID: z.number(),
 		vehicleID: z.number(),
 	}),
 	tapInInfo: z.object({
-		bankingTapID: z.string(),
-		bankingToken: z.string(),
-		cardBrand: z.number(),
-		cardPan: z.string(),
+		bankingTapID: z.string().nullable().default(null),
+		bankingToken: z.string().nullable().default(null),
+		cardBrand: z.number().nullable().default(null),
+		cardPan: z.string().nullable().default(null),
 		destinationStopId: z.string().nullable().default(null),
 		eventType: z.number().nullable().default(null),
 		groupDimension: z.number(),
@@ -54,7 +54,7 @@ export const RawApexTransactionBankingTapV70PayloadSchema = z.object({
 	}),
 	transactionInfo: z.object({
 		apexTransactionType: z.literal(20),
-		apexTransactionVersion: z.string(),
+		apexTransactionVersion: z.literal('7.0'),
 		transactionDate: z.string(),
 		transactionGroupId: z.string(),
 		transactionId: z.string(),

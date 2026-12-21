@@ -1,6 +1,6 @@
 /* * */
 
-import { OperationalDateIntSchema, UnixMillisecondsSchema } from '@tmlmobilidade/go-types-shared';
+import { OperationalDateIntSchema, StringOrNumberAsStringSchema, UnixMillisecondsSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
 import { ApexControlStatusSchema } from '../utils/control-status.js';
@@ -10,12 +10,12 @@ import { ApexEnvironmentStatusSchema } from '../utils/environment-status.js';
 
 export const SimplifiedApexInspectionSchema = z.object({
 	_id: z.string(),
-	agency_code: z.string(),
+	agency_code: StringOrNumberAsStringSchema,
 	agency_id: z.string(),
 	apex_version: z.string(),
-	card_serial_number: z.string().nullable().default(null),
-	control_destination_stop_id: z.string().nullable().default(null),
-	control_origin_stop_id: z.string().nullable().default(null),
+	card_serial_number: StringOrNumberAsStringSchema.nullable().default(null),
+	control_destination_stop_id: StringOrNumberAsStringSchema.nullable().default(null),
+	control_origin_stop_id: StringOrNumberAsStringSchema.nullable().default(null),
 	control_status: ApexControlStatusSchema,
 	created_at: UnixMillisecondsSchema,
 	device_id: z.string(),
@@ -23,7 +23,7 @@ export const SimplifiedApexInspectionSchema = z.object({
 	inspection_id: z.string().nullable().default(null),
 	is_ok: z.boolean().default(false),
 	is_ok_pcgi: z.boolean().default(false),
-	line_id: z.string(),
+	line_id: StringOrNumberAsStringSchema,
 	mac_ase_counter_value: z.number(),
 	mac_sam_serial_number: z.number(),
 	operational_date: OperationalDateIntSchema,
@@ -32,7 +32,7 @@ export const SimplifiedApexInspectionSchema = z.object({
 	received_at: UnixMillisecondsSchema,
 	trip_id: z.string().nullable().default(null),
 	updated_at: UnixMillisecondsSchema,
-	vehicle_id: z.string().nullable().default(null),
+	vehicle_id: StringOrNumberAsStringSchema.nullable().default(null),
 }).transform((val) => {
 	// Setup the individual conditions to consider
 	// this transaction as OK or NOT OK

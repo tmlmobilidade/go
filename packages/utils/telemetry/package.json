@@ -37,7 +37,8 @@
 		"watch": "tsc-watch --onSuccess 'resolve-tspaths'"
 	},
 	"dependencies": {
-		"@prometheus-io/client": "0.16.1"
+		"@prometheus-io/client": "0.16.1",
+		"@tmlmobilidade/go-consts-environment": "*"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",

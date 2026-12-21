@@ -39,18 +39,16 @@
 		"firefox >= 120",
 		"safari >= 17.5"
 	],
-	"peerDependencies": {
-		"react": "19.x"
-	},
 	"dependencies": {
-		"@amplitude/analytics-browser": "2.55.0",
-		"@amplitude/plugin-session-replay-browser": "1.39.5",
-		"@tmlmobilidade/go-types-core": "*"
+		"@amplitude/analytics-browser": "2.55.1",
+		"@amplitude/plugin-session-replay-browser": "1.39.6",
+		"@tmlmobilidade/go-types-core": "*",
+		"react": "19.3.1"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.12",
-		"@types/react": "19.3.3",
+		"@types/react": "19.3.4",
 		"resolve-tspaths": "0.8.23",
 		"tsc-watch": "7.2.1",
 		"typescript": "6.0.3"

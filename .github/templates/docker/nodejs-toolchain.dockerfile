@@ -13,6 +13,7 @@ FROM golang:1.26 AS golang
 
 # Match the runtime's Node ABI and Debian release for native modules.
 FROM node:24-trixie-slim AS toolchain
+
 WORKDIR /app
 
 # node-gyp needs Python, make, and a C++ compiler when building better-sqlite3.

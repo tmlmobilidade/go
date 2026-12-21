@@ -1,6 +1,6 @@
 /* * */
 
-import { ApexControlStatusSchema, ApexEnvironmentStatusSchema, type RawApexTransactionInspectionV20, type SimplifiedApexInspection, SimplifiedApexInspectionSchema } from '@tmlmobilidade/go-types-apex';
+import { type RawApexTransactionInspectionV20, type SimplifiedApexInspection, SimplifiedApexInspectionSchema } from '@tmlmobilidade/go-types-apex';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { toUInt64 } from '@tmlmobilidade/utils';
 
@@ -18,7 +18,7 @@ export function parseRawApexTransactionInspectionV20IntoSimplifiedApexInspection
 	//
 	// Validate the document structure and content
 
-	const result: SimplifiedApexInspection = {
+	return SimplifiedApexInspectionSchema.parse({
 		_id: doc.payload.transactionInfo.transactionId,
 		agency_code: doc.payload.operatorInfo.operatorLongID,
 		agency_id: doc.agency_id,
@@ -26,10 +26,10 @@ export function parseRawApexTransactionInspectionV20IntoSimplifiedApexInspection
 		card_serial_number: toUInt64(doc.payload.cardInfo.cardSerialNumber),
 		control_destination_stop_id: doc.payload.controlServiceInfo.controlDestinationStopLongID,
 		control_origin_stop_id: doc.payload.controlServiceInfo.controlOriginStopLongID,
-		control_status: ApexControlStatusSchema.parse(String(doc.payload.controlInfo.controlStatus)),
+		control_status: doc.payload.controlInfo.controlStatus,
 		created_at: transactionDateValue.unix_milliseconds,
 		device_id: doc.payload.operatorInfo.deviceID,
-		environment_status: ApexEnvironmentStatusSchema.parse(String(doc.payload.controlInfo.environmentStatus)),
+		environment_status: doc.payload.controlInfo.environmentStatus,
 		inspection_id: null,
 		is_ok: false,
 		is_ok_pcgi: false,
@@ -42,8 +42,6 @@ export function parseRawApexTransactionInspectionV20IntoSimplifiedApexInspection
 		received_at: doc.received_at,
 		trip_id: doc.payload.controlServiceInfo.journeyID,
 		updated_at: Dates.now('utc').unix_milliseconds,
-		vehicle_id: String(doc.payload.controlServiceInfo.vehicleID),
-	};
-
-	return SimplifiedApexInspectionSchema.parse(result);
+		vehicle_id: doc.payload.controlServiceInfo.vehicleID,
+	});
 }

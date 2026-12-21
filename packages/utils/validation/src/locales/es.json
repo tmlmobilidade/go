@@ -89,8 +89,8 @@
 		"invalid_union": "Valor no válido",
 		"invalid_union_discriminator": "El valor debe ser uno de los siguientes: {options}",
 		"invalid_union_type": "Se esperaba {expected}",
-		"invalid_value": "El valor debe ser uno de los siguientes: {options}",
-		"invalid_value_single": "El valor debe ser {expected}",
+		"invalid_value": "El valor \"{value}\" debe ser uno de los siguientes: {options}",
+		"invalid_value_single": "El valor \"{value}\" debe ser {expected}",
 		"not_multiple_of": "El número debe ser múltiplo de {divisor}",
 		"too_big": {
 			"array": {

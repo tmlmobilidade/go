@@ -3,8 +3,6 @@
 import { SeverityStatusValues } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
-import { GtfsValidatorRuleIdSchema } from './rule-ids.js';
-
 /* * */
 
 export const GtfsValidatorRuleSeverityValues = [...SeverityStatusValues, 'forbidden'] as const;
@@ -41,10 +39,13 @@ export const GtfsValidationRuleModifierSchema = z.discriminatedUnion('type', [
 
 export type GtfsValidationRuleModifier = z.infer<typeof GtfsValidationRuleModifierSchema>;
 
+// Resolve implementations in the validator so unknown IDs become report findings.
+const configuredRuleIdSchema = z.string().min(1).toLowerCase();
+
 export const GtfsValidationRuleSchema = z.strictObject({
-	depends_on: z.array(GtfsValidatorRuleIdSchema).default([]),
+	depends_on: z.array(configuredRuleIdSchema).default([]),
 	modifiers: GtfsValidationRuleModifierSchema.optional(),
-	rule_id: GtfsValidatorRuleIdSchema,
+	rule_id: configuredRuleIdSchema,
 	severity: GtfsValidatorRuleSeveritySchema,
 });
 
