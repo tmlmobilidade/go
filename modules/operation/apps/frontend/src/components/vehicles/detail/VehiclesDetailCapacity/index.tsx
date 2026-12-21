@@ -28,32 +28,34 @@ export function VehiclesDetailCapacity() {
 	//
 	// B. Render components
 
+	const renderCapacityInput = (name: 'bicycles_capacity' | 'car_capacity' | 'total_capacity') => (
+		<StandardFormController
+			control={form.control}
+			name={name}
+			render={({ field, fieldState }) => (
+				<NumberInput
+					ref={field.ref}
+					allowDecimal={false}
+					allowNegative={false}
+					error={fieldState.error?.message}
+					label={t(`fields.${name}.label`)}
+					onBlur={field.onBlur}
+					onChange={value => field.onChange(name === 'car_capacity' && value === '' ? null : value)}
+					placeholder={t(`fields.${name}.placeholder`)}
+					readOnly={!capabilities.editEnabled}
+					value={field.value ?? ''}
+					withAsterisk={name !== 'car_capacity'}
+				/>
+			)}
+		/>
+	);
+
 	return (
 		<Collapsible title={t('title')} defaultOpen>
 			<Section>
 				<div className={styles.capacity}>
-					{(['total_capacity', 'bicycles_capacity', 'car_capacity'] as const).map(name => (
-						<StandardFormController
-							key={name}
-							control={form.control}
-							name={name}
-							render={({ field, fieldState }) => (
-								<NumberInput
-									ref={field.ref}
-									allowDecimal={false}
-									allowNegative={false}
-									error={fieldState.error?.message}
-									label={t(`fields.${name}.label`)}
-									onBlur={field.onBlur}
-									onChange={value => field.onChange(name === 'car_capacity' && value === '' ? null : value)}
-									placeholder={t(`fields.${name}.placeholder`)}
-									readOnly={!capabilities.editEnabled}
-									value={field.value ?? ''}
-									withAsterisk={name !== 'car_capacity'}
-								/>
-							)}
-						/>
-					))}
+					{renderCapacityInput('total_capacity')}
+					{renderCapacityInput('bicycles_capacity')}
 					<StandardFormController
 						control={form.control}
 						name="wheelchair_accessible"
@@ -74,6 +76,7 @@ export function VehiclesDetailCapacity() {
 							/>
 						)}
 					/>
+					{renderCapacityInput('car_capacity')}
 				</div>
 			</Section>
 		</Collapsible>
