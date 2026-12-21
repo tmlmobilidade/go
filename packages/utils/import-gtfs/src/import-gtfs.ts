@@ -26,19 +26,14 @@ export async function importGtfsToDatabase<T extends GtfsSQLTables>(config: Impo
 
 	const stdout = await importGtfs(executablePath, config);
 
-	//
-	// Initialize the SQL tables. The source path or in-memory buffer for the SQLite database
-	// is determined based on the configuration. If a disk-based SQLite database is used,
-	// the path is extracted from the import output and cleaned up if necessary.
-
-	const databaseSource = config.sqlite_config?.memory ? stdout : stdout.toString('utf8').trim();
+	const databaseSource = stdout.toString('utf8').trim();
 
 	try {
 		return initGtfsSqlTables<T>(databaseSource);
 	} catch (error) {
 		// Go owns this temporary directory when no output path was requested.
 		// Remove it if TypeScript cannot open or index the completed import.
-		if (typeof databaseSource === 'string' && !config.sqlite_config?.instancePath) {
+		if (!config.sqlite_config?.instancePath) {
 			const directory = path.dirname(databaseSource);
 			const pathIsTemporary = path.basename(directory).startsWith('import-gtfs-');
 			if (pathIsTemporary) rmSync(directory, { force: true, recursive: true });
