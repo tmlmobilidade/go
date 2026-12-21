@@ -29,7 +29,6 @@ export async function createArrivalSubscriptionHandler(request: FastifyRequest<{
 
 	const subscription = await goDb.hub.arrivalSubscriptions.insertOne({
 		...validatedSubscription.data,
-		failure_count: 0,
 		last_triggered_at: null,
 		status: 'active',
 	});

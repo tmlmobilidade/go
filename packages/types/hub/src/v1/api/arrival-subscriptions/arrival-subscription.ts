@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 import { ArrivalSubscriptionCriteriaSchema } from './arrival-subscription-criteria.js';
 
-/** A registered arrival subscription, including worker-managed delivery state. */
+/** A registered arrival subscription and its most recent daily reservation. */
 export const ArrivalSubscriptionSchema = z.object({
 	_id: z.string(),
 
@@ -12,13 +12,13 @@ export const ArrivalSubscriptionSchema = z.object({
 	created_at: UnixMillisecondsSchema,
 	data: ArrivalSubscriptionCriteriaSchema,
 
-	failure_count: z.number().int().nonnegative(),
+	/** Reserves the UTC day's HTTP attempt, regardless of its outcome. */
 	last_triggered_at: UnixMillisecondsSchema.nullable(),
 	status: z.enum(['active', 'inactive']),
 	updated_at: UnixMillisecondsSchema,
 });
 
-/** Registration input; identifiers, timestamps and delivery state are assigned by the service. */
+/** Registration input; identifiers and timestamps are assigned by the service. */
 export const CreateArrivalSubscriptionSchema = ArrivalSubscriptionSchema.pick({
 	callback_url: true,
 	data: true,

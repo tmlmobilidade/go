@@ -1,17 +1,15 @@
 /* * */
 
 import { type Db, type MongoClient } from '@tmlmobilidade/go-clients-mongo';
-import { type ArrivalSubscription, ArrivalSubscriptionSchema } from '@tmlmobilidade/go-types-hub';
 
-import { createGoDbCollection } from '../factory/create-godb-collection.js';
-import { type GoDbCollection } from '../factory/types/godb-collection.type.js';
+import { createArrivalSubscriptionsCollection } from '../collections/hub/arrival-subscriptions.js';
 
 /* * */
 
 export class HubDatabase {
 	//
 
-	public readonly arrivalSubscriptions: GoDbCollection<ArrivalSubscription>;
+	public readonly arrivalSubscriptions: ReturnType<typeof createArrivalSubscriptionsCollection>;
 
 	private readonly database: Db;
 	private readonly databaseName = 'hub';
@@ -20,6 +18,6 @@ export class HubDatabase {
 		// Create the database instance
 		this.database = instance.db(this.databaseName);
 		// Create collection interfaces
-		this.arrivalSubscriptions = createGoDbCollection<ArrivalSubscription>({ collectionName: 'arrival-subscriptions', database: this.database, indexDescription: null, schema: ArrivalSubscriptionSchema });
+		this.arrivalSubscriptions = createArrivalSubscriptionsCollection(this.database);
 	}
 }
