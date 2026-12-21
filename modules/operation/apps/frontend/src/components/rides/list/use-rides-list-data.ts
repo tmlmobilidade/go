@@ -4,7 +4,7 @@ import { useRidesFavoritesData } from '@/components/rides/shared/use-rides-favor
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type ControllerRidesListFilters, type ControllerRidesListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
-import { fetchApiData } from '@tmlmobilidade/ui';
+import { fetchApiData, type UseFilterStateDateRangeReturnType } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import useSWR from 'swr';
 
@@ -31,6 +31,7 @@ import { useRidesListFilterVehicle } from './filters/RidesListFilterVehicle/use-
 
 interface UseRidesListDataReturnType {
 	data: ControllerRidesListItem[]
+	dateRange: Pick<UseFilterStateDateRangeReturnType, 'value_end' | 'value_start'>
 	error: null | string
 	isLoading: boolean
 	isValidating: boolean
@@ -117,9 +118,13 @@ export function useRidesListData(): UseRidesListDataReturnType {
 
 	return useMemo(() => ({
 		data: ridesData,
-		error: error?.error,
+		dateRange: {
+			value_end: filterDateRange.value_end,
+			value_start: filterDateRange.value_start,
+		},
+		error: data?.error ?? (error instanceof Error ? error.message : null),
 		isLoading,
 		isValidating,
 		timestamp: data?.timestamp,
-	}), [data?.timestamp, error, isLoading, isValidating, ridesData]);
+	}), [data?.error, data?.timestamp, error, filterDateRange.value_end, filterDateRange.value_start, isLoading, isValidating, ridesData]);
 };
