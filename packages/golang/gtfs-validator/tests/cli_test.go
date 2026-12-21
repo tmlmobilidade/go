@@ -250,9 +250,9 @@ func TestCLI(t *testing.T) {
 		if err := json.Unmarshal(read(t, path), &report); err != nil {
 			t.Fatal(err)
 		}
-		if report.Totals.Errors != 0 || report.Totals.Warnings != 1 || len(report.Results) != 1 ||
-			report.Results[0].RuleID != "test_rule" || report.Results[0].Severity != types.SEVERITY_WARNING {
-			t.Fatalf("expected one warning for the missing rule: %+v", report)
+		if report.Totals.Errors != 0 || report.Totals.Warnings != 0 || report.Totals.Infos != 1 || len(report.Results) != 1 ||
+			report.Results[0].RuleID != "test_rule" || report.Results[0].Severity != types.SEVERITY_INFO {
+			t.Fatalf("expected one info finding for the missing rule: %+v", report)
 		}
 	})
 }

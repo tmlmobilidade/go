@@ -30,7 +30,7 @@ export async function applyDynamicOptions(agencyId: string, rules: readonly Gtfs
 	//
 	// Apply the dynamic options to the rules.
 	for (const rule of rules) {
-		const getOptions = optionsByRule[rule.rule_id];
+		const getOptions = Object.hasOwn(optionsByRule, rule.rule_id) ? optionsByRule[rule.rule_id] : undefined;
 		if (!getOptions || rule.severity === 'ignore') continue;
 
 		rule.modifiers = await getOptions(agencyId);
