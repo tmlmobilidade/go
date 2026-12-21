@@ -5,6 +5,7 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { generateRandomString } from '@tmlmobilidade/strings';
 import BSQLite3, { type Database, Statement } from 'better-sqlite3';
 import fs from 'node:fs';
+import path from 'node:path';
 import { Readable } from 'node:stream';
 
 /* * */
@@ -15,6 +16,7 @@ export class SQLiteDatabase {
 	public databaseInstance: Database;
 
 	private config: SQLiteDatabaseConfig;
+	private instanceDirectoryToCleanup?: string;
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	private tables = new Map<string, SQLiteTableInstance<any>>();
 
@@ -25,18 +27,21 @@ export class SQLiteDatabase {
 		// If not provided, generate random values
 		// and create a new database instance.
 
-		if (!config.instanceName && !config.memory) {
+		if (!config.instanceName) {
 			config.instanceName = generateRandomString();
 		}
 
-		if (!config.instancePath && !config.memory) {
-			config.instancePath = `/tmp/${config.instanceName}/${config.instanceName}.db`;
-			fs.mkdirSync(`/tmp/${config.instanceName}`, { recursive: true });
+		if (!config.instancePath) {
+			this.instanceDirectoryToCleanup = `/tmp/${config.instanceName}`;
+			config.instancePath = path.join(this.instanceDirectoryToCleanup, `${config.instanceName}.db`);
+			fs.mkdirSync(this.instanceDirectoryToCleanup, { recursive: true });
 			Logger.info({ message: `[SQLITE] Created database at ${config.instancePath}` });
+		} else if (config.instancePath && path.basename(path.dirname(config.instancePath)).startsWith('import-gtfs-')) {
+			this.instanceDirectoryToCleanup = path.dirname(config.instancePath);
 		}
 
 		if (!config.databaseInstance) {
-			config.databaseInstance = new BSQLite3(config.memory ? ':memory:' : config.instancePath);
+			config.databaseInstance = new BSQLite3(config.instancePath);
 		}
 
 		//
@@ -51,12 +56,15 @@ export class SQLiteDatabase {
 
 	/**
 	 * Closes the database instance and handles cleanup of the
-	 * database file, either if the database is in memory or on disk.
+	 * database file.
 	 */
 	public cleanup(): void {
 		this.databaseInstance.close();
 		if (this.config.instancePath) {
 			fs.rmSync(this.config.instancePath, { force: true, recursive: true });
+		}
+		if (this.instanceDirectoryToCleanup) {
+			fs.rmSync(this.instanceDirectoryToCleanup, { force: true, recursive: true });
 		}
 	}
 
