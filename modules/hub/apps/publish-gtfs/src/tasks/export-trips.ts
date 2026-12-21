@@ -1,6 +1,6 @@
 /* * */
 
-import { getQualifiedBlockId, getQualifiedPatternId, getQualifiedRouteId, getQualifiedServiceId, getQualifiedShapeId, getQualifiedTripId } from '@tmlmobilidade/go-hub-pckg-utils';
+import { getQualifiedPatternId, getQualifiedRouteId, getQualifiedServiceId, getQualifiedShapeId, getQualifiedTripId } from '@tmlmobilidade/go-hub-pckg-utils';
 import { type GtfsTrips } from '@tmlmobilidade/go-types-gtfs';
 import { type HubV1GtfsTripsInput, HubV1GtfsTripsSchema } from '@tmlmobilidade/go-types-hub';
 import { type Plan } from '@tmlmobilidade/go-types-operation';
@@ -22,7 +22,7 @@ export async function exportTripsFile(context: ExportGtfsContext, planData: Plan
 		const tripData: GtfsTrips = tripItem;
 		const parsedTripsRow: HubV1GtfsTripsInput = {
 			bikes_allowed: tripData.bikes_allowed,
-			block_id: getQualifiedBlockId(planData.agency_id, tripData.block_id),
+			block_id: undefined, // getQualifiedBlockId(planData.agency_id, tripData.block_id),
 			cars_allowed: tripData.cars_allowed,
 			direction_id: tripData.direction_id,
 			pattern_id: getQualifiedPatternId(planData.agency_id, tripData.shape_id),
