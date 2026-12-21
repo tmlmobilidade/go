@@ -77,7 +77,7 @@ export async function exportFareForRoute(
 		const fareData = faresMap.get(lineData.prepaid_fare_id);
 		if (fareData) {
 			const parsedFareRule = parseFareRules(agencyData, routeData, fareData);
-			await exportConfig.writers.fare_rules.write(parsedFareRule);
+			await exportConfig.writers.fare_rules!.write(parsedFareRule);
 			referencedFareIds.add(lineData.prepaid_fare_id);
 		}
 	}
@@ -88,7 +88,7 @@ export async function exportFareForRoute(
 			const fareData = faresMap.get(fareId);
 			if (fareData) {
 				const parsedFareRule = parseFareRules(agencyData, routeData, fareData);
-				await exportConfig.writers.fare_rules.write(parsedFareRule);
+				await exportConfig.writers.fare_rules!.write(parsedFareRule);
 				referencedFareIds.add(fareId);
 			}
 		}
@@ -112,7 +112,7 @@ export async function exportFareAttributes(
 		const fareData = faresMap.get(fareId);
 		if (fareData) {
 			const parsedFareAttributes = parseFareAttributes(agencyData, fareData);
-			await exportConfig.writers.fare_attributes.write(parsedFareAttributes);
+			await exportConfig.writers.fare_attributes!.write(parsedFareAttributes);
 		}
 	}
 }

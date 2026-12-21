@@ -2,7 +2,7 @@
 
 import { type TripSchedule } from '@/versions/v29/exports/trips.js';
 import { type GtfsV29ExportConfig } from '@/versions/v29/types.js';
-import { type GtfsStrictV29StopTimes } from '@tmlmobilidade/go-types-gtfs-strict';
+import { type GtfsStrictV29StopTimes, type GtfsStrictV30StopTimes } from '@tmlmobilidade/go-types-gtfs-strict';
 import { type Stop } from '@tmlmobilidade/go-types-infrastructure';
 import { HHMM, Path, type Pattern, type StopsParameter, type StopsParameterOverride } from '@tmlmobilidade/go-types-offer';
 import { OperationalTimeSchema } from '@tmlmobilidade/go-types-shared';
@@ -104,21 +104,32 @@ export async function exportStopTimesForPattern(
 				const currentStopData = stopsData.find(s => String(s._id) === String(pathItem.stop_id));
 				const stopId = currentStopData ? getAgencyStopId(currentStopData, agencyId) : String(pathItem.stop_id);
 
-				const stopTimeRow: GtfsStrictV29StopTimes = {
-					arrival_time: OperationalTimeSchema.parse(formatGtfsTime(arrivalSeconds)),
-					// continuous_drop_off: '0',
-					// continuous_pickup: '0',
-					departure_time: OperationalTimeSchema.parse(formatGtfsTime(departureSeconds)),
+				const arrivalTime = OperationalTimeSchema.parse(formatGtfsTime(arrivalSeconds));
+				const departureTime = OperationalTimeSchema.parse(formatGtfsTime(departureSeconds));
+				const baseRow = {
+					arrival_time: arrivalTime,
+					departure_time: departureTime,
 					drop_off_type: pathItem.allow_drop_off ? '0' : '1',
 					pickup_type: pathItem.allow_pickup ? '0' : '1',
 					shape_dist_traveled: metersToGtfsKm(cumulativeDistanceMeters),
 					stop_id: stopId,
 					stop_sequence: exportConfig.stop_sequence_start + i,
-					timepoint: pathItem.timepoint ? '1' : '0',
 					trip_id: tripSchedule.trip_id,
-				};
+				} as const;
 
-				await exportConfig.writers.stop_times.write(stopTimeRow);
+				if (exportConfig.gtfs_format === 'v30') {
+					const stopTimeRow: GtfsStrictV30StopTimes = {
+						...baseRow,
+						...(pathItem.timepoint !== undefined ? { timepoint: pathItem.timepoint ? '1' : '0' } : {}),
+					};
+					await exportConfig.writers.stop_times.write(stopTimeRow);
+				} else {
+					const stopTimeRow: GtfsStrictV29StopTimes = {
+						...baseRow,
+						timepoint: pathItem.timepoint ? '1' : '0',
+					};
+					await exportConfig.writers.stop_times.write(stopTimeRow);
+				}
 			}
 		}
 	} catch (error) {

@@ -76,6 +76,14 @@ function GtfsExportModal() {
 			<Divider />
 
 			<Section gap="md">
+				<SegmentedControl
+					data={[
+						{ label: t('lines:export.GtfsExportModal.gtfs_v29'), value: 'offer-gtfs-v29' },
+						{ label: t('lines:export.GtfsExportModal.gtfs_v30'), value: 'offer-gtfs-v30' },
+					]}
+					value={context.data.form.values.version}
+					onChange={value => context.data.form.setFieldValue('version', value as 'offer-gtfs-v29' | 'offer-gtfs-v30')}
+				/>
 				<MultiSelect
 					data={linesListContext.data.agencyOptions}
 					description={t('lines:export.GtfsExportModal.export_agencies_hint')}
@@ -183,11 +191,13 @@ function GtfsExportModal() {
 					label={t('lines:export.GtfsExportModal.all_stops')}
 					{...context.data.form.getInputProps('stops_export_all', { type: 'checkbox' })}
 				/>
-				<Checkbox
-					checked={context.data.form.values.numeric_calendar_codes}
-					label={t('lines:export.GtfsExportModal.numeric_codes')}
-					{...context.data.form.getInputProps('numeric_calendar_codes', { type: 'checkbox' })}
-				/>
+				{context.data.form.values.version === 'offer-gtfs-v29' && (
+					<Checkbox
+						checked={context.data.form.values.numeric_calendar_codes}
+						label={t('lines:export.GtfsExportModal.numeric_codes')}
+						{...context.data.form.getInputProps('numeric_calendar_codes', { type: 'checkbox' })}
+					/>
+				)}
 			</Section>
 		</div>
 	);
