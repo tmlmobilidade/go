@@ -5,6 +5,7 @@ import { type Database } from 'better-sqlite3';
 /* * */
 
 export interface SQLiteDatabaseConfig {
+
 	/**
 	 * The BetterSQLite3 database instance to use.
 	 * If not provided, a temporary database will be created.
