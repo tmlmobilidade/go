@@ -26,12 +26,12 @@ func agencyRules() []types.Rule {
 	}
 }
 
-func TestUnknownRulesWarnAndContinue(t *testing.T) {
+func TestUnknownRulesReportInfoAndContinue(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "feed.zip")
 	if err := os.WriteFile(path, archive(t, map[string]string{"agency.txt": "agency_name\nCarris\n"}), 0600); err != nil {
 		t.Fatal(err)
 	}
-	for _, severity := range []types.Severities{types.SEVERITY_ERROR, types.SEVERITY_IGNORE} {
+	for _, severity := range []types.Severities{types.SEVERITY_ERROR, types.SEVERITY_WARNING, types.SEVERITY_INFO, types.SEVERITY_IGNORE, types.SEVERITY_FORBIDDEN} {
 		t.Run(string(severity), func(t *testing.T) {
 			config := append(agencyRules(), types.Rule{RuleID: "TEST_RULE", Severity: severity})
 			report, err := validator.GtfsValidator(t.Context(), validator.Options{
@@ -40,12 +40,12 @@ func TestUnknownRulesWarnAndContinue(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if report.Totals.Errors != 0 || report.Totals.Warnings != 1 || len(report.Results) != 1 {
-				t.Fatalf("expected one warning for the missing rule: %+v", report)
+			if report.Totals.Errors != 0 || report.Totals.Warnings != 0 || report.Totals.Infos != 1 || len(report.Results) != 1 {
+				t.Fatalf("expected one info finding for the missing rule: %+v", report)
 			}
 			message := report.Results[0]
-			if message.RuleID != "test_rule" || message.Severity != types.SEVERITY_WARNING || len(message.Messages) != 1 || !strings.Contains(message.Messages[0].Message, "no implementation") {
-				t.Fatalf("unexpected warning: %+v", message)
+			if message.RuleID != "test_rule" || message.Severity != types.SEVERITY_INFO || len(message.Messages) != 1 || !strings.Contains(message.Messages[0].Message, "no implementation") {
+				t.Fatalf("unexpected info finding: %+v", message)
 			}
 		})
 	}

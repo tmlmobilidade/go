@@ -61,8 +61,8 @@ func TestMissingRuleDoesNotAbortGraph(t *testing.T) {
 	if results[1].Status != types.Skipped || !reflect.DeepEqual(results[1].BlockedBy, []string{"test_rule"}) {
 		t.Fatalf("dependent check ran without its prerequisite: %+v", results[1])
 	}
-	if results[2].ID != "test_rule" || results[2].Status != types.Failed || len(results[2].Value) != 1 || results[2].Value[0].Severity != types.SEVERITY_WARNING {
-		t.Fatalf("missing check did not produce a warning: %+v", results[2])
+	if results[2].ID != "test_rule" || results[2].Status != types.Failed || len(results[2].Value) != 1 || results[2].Value[0].Severity != types.SEVERITY_INFO {
+		t.Fatalf("missing check did not produce an info finding: %+v", results[2])
 	}
 }
 
