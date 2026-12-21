@@ -27,7 +27,7 @@ export async function getRidesMapData(db: Pick<typeof labDb, 'queryFromString'>,
 	// first request for a schedule needs the shape, stop and route references.
 
 	const scheduleIds = new Set(request.schedule_ride_ids ?? request.ride_ids);
-	const scheduleColumns = scheduleIds.size ? ', hashed_shape_id, hashed_trip_id, route_color, route_short_name, route_text_color' : '';
+	const scheduleColumns = scheduleIds.size ? ', hashed_shape_id, hashed_trip_id, route_color, route_text_color' : '';
 
 	const rows = await db.queryFromString<RidesMapRideQueryRow>(`
 		SELECT _id, agency_id, start_time_scheduled, trip_id${scheduleColumns}
@@ -56,13 +56,16 @@ export async function getRidesMapData(db: Pick<typeof labDb, 'queryFromString'>,
 	// Read shared paths and stops once per hash. Filter invalid coordinates
 	// before LIMIT 1 BY so a bad fix cannot hide the latest valid position.
 
+	const shapeIds = new Set(schedules.map(ride => ride.hashed_shape_id));
+	for (const id of request.cached_shape_ids ?? []) shapeIds.delete(id);
+
 	const [shapes, stops, positions] = await Promise.all([
-		schedules.length ? db.queryFromString<RidesMapShape>(`
-			SELECT _id, shape_polyline
+		shapeIds.size ? db.queryFromString<RidesMapShape>(`
+			SELECT _id, argMax(shape_polyline, updated_at) AS shape_polyline
 			FROM operation.hashed_shapes
 			WHERE _id IN $1
-			ORDER BY updated_at DESC LIMIT 1 BY _id
-		`, { 1: [...new Set(schedules.map(ride => ride.hashed_shape_id))] }) : [],
+			GROUP BY _id
+		`, { 1: [...shapeIds] }) : [],
 
 		schedules.length ? db.queryFromString<RidesMapStop & { _id: string }>(`
 			SELECT _id, arrival_time, departure_time, stop_id, stop_lat, stop_lon, stop_name, stop_sequence
@@ -90,6 +93,7 @@ export async function getRidesMapData(db: Pick<typeof labDb, 'queryFromString'>,
 
 	const stopsByTrip = new Map<string, RidesMapStop[]>();
 	for (const { _id, ...stop } of stops) {
+		if (stop.departure_time === stop.arrival_time) delete stop.departure_time;
 		const path = stopsByTrip.get(_id);
 		if (path) path.push(stop);
 		else stopsByTrip.set(_id, [stop]);
@@ -129,7 +133,6 @@ export async function getRidesMapData(db: Pick<typeof labDb, 'queryFromString'>,
 				...ridePositions,
 				hashed_shape_id: ride.hashed_shape_id,
 				route_color: ride.route_color,
-				route_short_name: ride.route_short_name,
 				route_text_color: ride.route_text_color,
 				stops: stopsByTrip.get(ride.hashed_trip_id) ?? [],
 			};

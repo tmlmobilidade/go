@@ -1,13 +1,12 @@
 /* * */
 
-import { type ControllerRidesListItem, type RidesMapData, type RidesMapRequest, type RidesMapShape, type RidesMapStop } from '@tmlmobilidade/go-operation-pckg-types';
+import { type ControllerRidesListItem, RIDES_MAP_BATCH_SIZE, type RidesMapData, type RidesMapRequest, type RidesMapShape, type RidesMapStop } from '@tmlmobilidade/go-operation-pckg-types';
 
 /* * */
 
 export interface ScheduledRide {
 	color: string
 	ride: ControllerRidesListItem
-	route: string
 	shape?: RidesMapShape
 	stops: RidesMapStop[]
 	textColor: string
@@ -16,38 +15,64 @@ export interface ScheduledRide {
 /* * */
 
 /**
- * Keep schedules for the selected date range, including rides temporarily
- * hidden by filters. Vehicle positions and running status are read separately.
+ * Reuse schedules by ride ID across overlapping ranges and filters.
+ * Vehicle positions and running status are read separately.
  */
 export function createRidesMapScheduleCache() {
 	//
 
 	const byId = new Map<string, ScheduledRide>();
+	const shapes = new Map<string, RidesMapShape>();
+	const hashesByShapeId = new Map<string, Set<string>>();
 	let lastComplete: ScheduledRide[] = [];
 
 	//
-	// A. A ride hidden by a filter can reuse its schedule when it reappears.
+	// A. Send only cached hashes relevant to missing schedules in this batch.
+	// A shape ID can span multiple plans, so the API checks the exact hash.
 
-	function request(batch: RidesMapRequest): RidesMapRequest {
+	function request(batch: RidesMapRequest, rides: Map<string, ControllerRidesListItem>): RidesMapRequest {
 		const missing = batch.ride_ids.filter(id => !byId.has(id));
-		return missing.length === batch.ride_ids.length ? batch : { ...batch, schedule_ride_ids: missing };
+		const cached = new Set<string>();
+		for (const id of missing) {
+			const ride = rides.get(id);
+			if (!ride) continue;
+			for (const hash of hashesByShapeId.get(ride.shape_id) ?? []) {
+				cached.add(hash);
+				if (cached.size === RIDES_MAP_BATCH_SIZE) break;
+			}
+			if (cached.size === RIDES_MAP_BATCH_SIZE) break;
+		}
+
+		return {
+			...batch,
+			...(cached.size && { cached_shape_ids: [...cached] }),
+			...(missing.length !== batch.ride_ids.length && { schedule_ride_ids: missing }),
+		};
 	}
 
 	//
-	// B. Resolve each shape within its response. Several rides can share it.
+	// B. Keep a single shape object per hash, including across concurrent batches.
 
 	function store(data: RidesMapData, rides: Map<string, ControllerRidesListItem>) {
-		const shapes = new Map(data.shapes.map(shape => [shape._id, shape]));
+		for (const shape of data.shapes) {
+			if (!shapes.has(shape._id)) shapes.set(shape._id, shape);
+		}
 		for (const item of data.rides) {
 			if (!('stops' in item) || byId.has(item._id)) continue;
 			const ride = rides.get(item._id);
 			if (!ride) continue;
 
+			const shape = shapes.get(item.hashed_shape_id);
+			if (shape) {
+				const hashes = hashesByShapeId.get(ride.shape_id);
+				if (hashes) hashes.add(shape._id);
+				else hashesByShapeId.set(ride.shape_id, new Set([shape._id]));
+			}
+
 			byId.set(item._id, {
 				color: item.route_color || '#1c7ed6',
 				ride,
-				route: item.route_short_name || ride.shape_id,
-				shape: shapes.get(item.hashed_shape_id),
+				shape,
 				stops: item.stops,
 				textColor: item.route_text_color || '#ffffff',
 			});

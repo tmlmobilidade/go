@@ -11,7 +11,7 @@ export interface RidesMapRidePositions extends Pick<Ride, '_id'> {
 }
 
 /** Only rides missing from the schedule cache include stops and route metadata. */
-export interface RidesMapItem extends Pick<Ride, 'hashed_shape_id' | 'route_color' | 'route_short_name' | 'route_text_color'>, RidesMapRidePositions {
+export interface RidesMapItem extends Pick<Ride, 'hashed_shape_id' | 'route_color' | 'route_text_color'>, RidesMapRidePositions {
 	stops: RidesMapStop[]
 }
 

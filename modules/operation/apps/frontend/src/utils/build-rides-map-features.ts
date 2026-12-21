@@ -3,6 +3,7 @@
 import { getBaseGeoJsonFeatureCollection } from '@tmlmobilidade/geo';
 import { type ControllerRidesListItem, RIDES_MAP_POSITION_MAX_AGE_MS, type RidesMapPosition, type RidesMapShape, type RidesMapStop } from '@tmlmobilidade/go-operation-pckg-types';
 import { fromEncodedPolylineToGeoJsonLineString } from '@tmlmobilidade/go-utils-geo';
+import { type MapAssetVehicleType } from '@tmlmobilidade/ui';
 
 import { type ScheduledRide } from '../components/rides/list/rides-map-schedules';
 
@@ -12,7 +13,29 @@ export const SHAPES_LAYER = 'rides-scheduled-shapes';
 export const STOPS_LAYER = 'rides-scheduled-stops';
 export const VEHICLES_LAYER = 'rides-running-vehicles';
 export const CLUSTERS_LAYER = 'rides-vehicle-clusters';
-export const VEHICLE_LABELS_LAYER = 'rides-vehicle-labels';
+export const VEHICLE_ICONS_LAYER = 'rides-vehicle-icons';
+
+/* * */
+
+const vehicleIcons = new Map<string, MapAssetVehicleType>([
+	['1H6XC', 'map-vehicle-unir-bus'],
+	['7NTB1', 'map-vehicle-fertagus-train'],
+	['8NDX4', 'map-vehicle-unir-bus'],
+	['A2L1N', 'map-vehicle-cmet-bus'],
+	['A3H3M', 'map-vehicle-tcb-bus'],
+	['BNA17', 'map-vehicle-cmet-bus'],
+	['HF16N', 'map-vehicle-mobi-bus'],
+	['IA2N9', 'map-vehicle-ml-train'],
+	['IA9T6', 'map-vehicle-ccfl-bus'],
+	['KB1F6', 'map-vehicle-mts-tram'],
+	['KJTOU', 'map-vehicle-unir-bus'],
+	['LA77N', 'map-vehicle-cmet-bus'],
+	['LTP61', 'map-vehicle-ttsl-boat'],
+	['N18KL', 'map-vehicle-cp-train'],
+	['OP1VZ', 'map-vehicle-unir-bus'],
+	['VZAS3', 'map-vehicle-unir-bus'],
+	['YA15B', 'map-vehicle-cmet-bus'],
+]);
 
 /* * */
 
@@ -22,10 +45,9 @@ interface RidesMapProperties {
 
 interface VehicleProperties extends RidesMapProperties {
 	bearing: null | number
+	icon?: MapAssetVehicleType
 	rideId: string
-	route: string
 	textColor: string
-	vehicle: string
 }
 
 export interface RidesMapRecord extends RidesMapProperties {
@@ -34,6 +56,9 @@ export interface RidesMapRecord extends RidesMapProperties {
 }
 
 type Bounds = [number, number, number, number];
+
+// Partial batches and filter changes reuse the same shape objects.
+const decodedShapes = new WeakMap<RidesMapShape, null | { bounds: Bounds, geometry: GeoJSON.LineString }>();
 
 /* * */
 
@@ -46,14 +71,34 @@ function extendBounds(bounds: Bounds, lon: number, lat: number) {
 
 /* * */
 
-/** Decode shared shapes and group stop visits only when the scheduled rides change. */
+function decodeShape(shape: RidesMapShape) {
+	const cached = decodedShapes.get(shape);
+	if (cached !== undefined) return cached;
+
+	try {
+		const geometry = fromEncodedPolylineToGeoJsonLineString(shape.shape_polyline);
+		const bounds: Bounds = [Infinity, Infinity, -Infinity, -Infinity];
+		for (const [lon, lat] of geometry.coordinates) extendBounds(bounds, lon, lat);
+		const path = { bounds, geometry };
+		decodedShapes.set(shape, path);
+		return path;
+	} catch {
+		// A damaged path must not hide stops, vehicles or other routes.
+		decodedShapes.set(shape, null);
+		return null;
+	}
+}
+
+/* * */
+
+/** Group shared shapes and stop visits only when the scheduled rides change. */
 export function buildRidesMapSchedule(scheduledRides: ScheduledRide[]) {
 	//
 
 	const bounds: Bounds = [Infinity, Infinity, -Infinity, -Infinity];
 	const shapes = getBaseGeoJsonFeatureCollection<GeoJSON.LineString, RidesMapProperties>();
 	const stops = getBaseGeoJsonFeatureCollection<GeoJSON.Point, RidesMapProperties>();
-	const paths = new Map<string, { byColor: Map<string, RidesMapRecord[]>, encoded: RidesMapShape['shape_polyline'] }>();
+	const paths = new Map<RidesMapShape, Map<string, RidesMapRecord[]>>();
 	const stopRecords = new Map<string, RidesMapRecord[]>();
 	let scheduleCount = 0;
 	let invalidShape = false;
@@ -64,14 +109,14 @@ export function buildRidesMapSchedule(scheduledRides: ScheduledRide[]) {
 
 	for (const { color, ride, shape, stops: visits } of scheduledRides) {
 		if (shape) {
-			let path = paths.get(shape._id);
-			if (!path) {
-				path = { byColor: new Map(), encoded: shape.shape_polyline };
-				paths.set(shape._id, path);
+			let byColor = paths.get(shape);
+			if (!byColor) {
+				byColor = new Map();
+				paths.set(shape, byColor);
 			}
-			const departures = path.byColor.get(color);
+			const departures = byColor.get(color);
 			if (departures) departures.push({ color, ride });
-			else path.byColor.set(color, [{ color, ride }]);
+			else byColor.set(color, [{ color, ride }]);
 		}
 
 		for (const stop of visits) {
@@ -97,24 +142,21 @@ export function buildRidesMapSchedule(scheduledRides: ScheduledRide[]) {
 	}
 
 	//
-	// B. Decode each distinct scheduled path once across the batches.
+	// B. Reuse the geometry and bounds across batches and selections.
 
 	const departuresByShape: RidesMapRecord[][] = [];
-	for (const { byColor, encoded } of paths.values()) {
-		if (!encoded) continue;
-
-		let geometry: GeoJSON.LineString;
-		try {
-			geometry = fromEncodedPolylineToGeoJsonLineString(encoded);
-		} catch {
-			// A damaged shape must not hide the stops, vehicles or other routes.
+	for (const [shape, byColor] of paths) {
+		if (!shape.shape_polyline) continue;
+		const path = decodeShape(shape);
+		if (!path) {
 			invalidShape = true;
 			continue;
 		}
-		for (const [lon, lat] of geometry.coordinates) extendBounds(bounds, lon, lat);
+		extendBounds(bounds, path.bounds[0], path.bounds[1]);
+		extendBounds(bounds, path.bounds[2], path.bounds[3]);
 
 		for (const [color, departures] of byColor) {
-			shapes.features.push({ geometry, id: departuresByShape.length, properties: { color }, type: 'Feature' });
+			shapes.features.push({ geometry: path.geometry, id: departuresByShape.length, properties: { color }, type: 'Feature' });
 			departuresByShape.push(departures);
 		}
 	}
@@ -155,14 +197,14 @@ export function buildRidesMapFeatures(
 	});
 
 	//
-	// B. A vehicle can change trips between polls. Keep its newest fix and the
-	// corresponding ride ID together, even across separate request batches.
+	// B. GPS events can arrive before the ride status updates. Use the newest
+	// recent position for each vehicle across all selected trips and batches.
 
 	const latest = new Map<string, { item: ScheduledRide, position: RidesMapPosition }>();
 
 	for (const item of schedule.scheduledRides) {
 		const { ride } = item;
-		if (!timestamp || !runningIds.has(ride._id)) continue;
+		if (!timestamp) continue;
 
 		for (const position of positions.get(ride._id) ?? []) {
 			const createdAt = Number(position.created_at);
@@ -182,11 +224,18 @@ export function buildRidesMapFeatures(
 	const bounds: Bounds = [...schedule.bounds];
 	const vehicles = getBaseGeoJsonFeatureCollection<GeoJSON.Point, VehicleProperties>();
 	for (const { item, position } of latest.values()) {
-		const { bearing, latitude, longitude, vehicle_id: vehicle } = position;
+		const { bearing, latitude, longitude } = position;
+		const icon = vehicleIcons.get(item.ride.agency_id);
 		extendBounds(bounds, longitude, latitude);
 		vehicles.features.push({
 			geometry: { coordinates: [longitude, latitude], type: 'Point' },
-			properties: { bearing, color: item.color, rideId: item.ride._id, route: item.route, textColor: item.textColor, vehicle },
+			properties: {
+				...(icon && { icon }),
+				bearing,
+				color: item.color,
+				rideId: item.ride._id,
+				textColor: item.textColor,
+			},
 			type: 'Feature',
 		});
 	}

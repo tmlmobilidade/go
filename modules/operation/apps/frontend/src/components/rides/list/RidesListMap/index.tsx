@@ -18,7 +18,7 @@ import {
 	type RidesMapRecord,
 	SHAPES_LAYER,
 	STOPS_LAYER,
-	VEHICLE_LABELS_LAYER,
+	VEHICLE_ICONS_LAYER,
 	VEHICLES_LAYER,
 } from '../../../../utils/build-rides-map-features';
 import { useRidesDetailCurrentView } from '../../detail/shared/use-rides-detail-current-view';
@@ -28,7 +28,8 @@ import { useRidesListMapData } from '../use-rides-list-map-data';
 
 /* * */
 
-const interactiveLayers = [CLUSTERS_LAYER, VEHICLES_LAYER, VEHICLE_LABELS_LAYER, STOPS_LAYER, SHAPES_LAYER];
+const vehicleLayers = [VEHICLES_LAYER, VEHICLE_ICONS_LAYER];
+const interactiveLayers = [CLUSTERS_LAYER, ...vehicleLayers, STOPS_LAYER, SHAPES_LAYER];
 
 /* * */
 
@@ -65,7 +66,7 @@ export function RidesListMap() {
 		if (event.originalEvent.target instanceof Element && event.originalEvent.target.closest('.maplibregl-popup')) return;
 
 		const hits = event.features ?? [];
-		const vehicle = hits.find(hit => hit.layer.id === VEHICLES_LAYER || hit.layer.id === VEHICLE_LABELS_LAYER);
+		const vehicle = hits.find(hit => vehicleLayers.includes(hit.layer.id));
 		if (vehicle?.properties.rideId) {
 			// Ride detail remembers its last tab. Vehicle history lives in Analysis.
 			if (availableViews.includes('analysis')) setCurrentView('analysis');

@@ -13,6 +13,8 @@ import { RIDES_MAP_BATCH_SIZE } from './rides-map-constants.js';
  */
 export const RidesMapRequestSchema = z.object({
 	agency_ids: RideSchema.shape.agency_id.array().min(1).max(RIDES_MAP_BATCH_SIZE),
+	// Only omit paths whose exact hash is already available on the map.
+	cached_shape_ids: RideSchema.shape.hashed_shape_id.array().max(RIDES_MAP_BATCH_SIZE).optional(),
 	operational_date: RideSchema.shape.operational_date,
 	ride_ids: RideSchema.shape._id.array().min(1).max(RIDES_MAP_BATCH_SIZE),
 	schedule_ride_ids: RideSchema.shape._id.array().max(RIDES_MAP_BATCH_SIZE).optional(),

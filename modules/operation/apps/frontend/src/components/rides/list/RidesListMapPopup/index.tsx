@@ -45,7 +45,7 @@ export function RidesListMapPopup({ onClose, value }: RidesListMapPopupProps) {
 			timezone: ride.timezone,
 		});
 		const start = stop ? scheduledTime(stop.arrival_time) : Number(ride.start_time_scheduled);
-		const end = stop ? scheduledTime(stop.departure_time) : Number(ride.end_time_scheduled);
+		const end = stop ? scheduledTime(stop.departure_time ?? stop.arrival_time) : Number(ride.end_time_scheduled);
 		return { color, end, ride, start, stop };
 	}).sort((a, b) => a.start - b.start), [value.records]);
 

@@ -20,15 +20,12 @@ interface RidesMapProgress {
 	selection: string
 }
 
-interface RidesMapSnapshot extends RidesMapProgress {
-	rides: ControllerRidesListItem[]
-	timestamp: null | number
-}
-
-interface UseRidesListMapDataReturnType extends RidesMapSnapshot {
+interface UseRidesListMapDataReturnType extends RidesMapProgress {
 	error: boolean
 	isLoading: boolean
 	isPreviousData: boolean
+	rides: ControllerRidesListItem[]
+	timestamp: null | number
 }
 
 /* * */
@@ -40,7 +37,9 @@ function getMapRequests(rides: ControllerRidesListItem[]): RidesMapRequest[] {
 	const requests: RidesMapRequest[] = [];
 	const currentByDate = new Map<number, RidesMapRequest>();
 
-	for (const ride of [...rides].sort((a, b) => a._id.localeCompare(b._id))) {
+	// When the start moves earlier, load recent departures before older schedules.
+	const departures = [...rides].sort((a, b) => b.start_time_scheduled - a.start_time_scheduled || a._id.localeCompare(b._id));
+	for (const ride of departures) {
 		let batch = currentByDate.get(ride.operational_date);
 		if (!batch || batch.ride_ids.length === RIDES_MAP_BATCH_SIZE) {
 			batch = { agency_ids: [], operational_date: ride.operational_date, ride_ids: [] };
@@ -64,12 +63,12 @@ export function useRidesListMapData(): UseRidesListMapDataReturnType {
 
 	const { data: rides, dateRange, error: listError, isLoading: listLoading, timestamp } = useRidesListData();
 
-	// The default end includes the second the filter mounted. Share only the
-	// per-ride schedules within that minute, keeping the exact range for selection.
-	const endMinute = dateRange.value_end === null ? null : Math.floor(dateRange.value_end / 60_000);
-	const { data: schedules } = useSWRImmutable(['rides-map-schedules', dateRange.value_start, endMinute], createRidesMapScheduleCache);
+	// Schedules belong to ride IDs. Overlapping date ranges can reuse them,
+	// while each exact range gets its own selection and fresh positions.
+	const { data: schedules } = useSWRImmutable('rides-map-schedules', createRidesMapScheduleCache);
 	const listReady = !!schedules && Array.isArray(rides) && !listLoading && !listError;
 	const requests = useMemo(() => getMapRequests(rides ?? []), [rides]);
+	const ids = useMemo(() => requests.flatMap(batch => batch.ride_ids), [requests]);
 	const selection = unstable_serialize([dateRange.value_start, dateRange.value_end, requests]);
 	const activeSelection = useRef<string>(null);
 	const [progress, setProgress] = useState<RidesMapProgress>();
@@ -86,69 +85,64 @@ export function useRidesListMapData(): UseRidesListMapDataReturnType {
 	// B. Check the cache at fetch time. A refresh uses the same SWR key as
 	// the initial request but only asks for schedules that are still missing.
 
-	const { data, error, isLoading } = useSWR(listReady ? [API_REGISTRY.operation.RIDES_VEHICLES_MAP, selection] : null, {
+	const { data: snapshot, error, isLoading } = useSWR<RidesMapProgress>(listReady ? [API_REGISTRY.operation.RIDES_VEHICLES_MAP, selection] : null, {
 		// SWR's default comparison ignores Map entries. Each completed fetch is a new snapshot.
 		compare: Object.is,
-		fetcher: async ([url]: [string, string]): Promise<RidesMapSnapshot> => {
+		fetcher: async ([url]: [string, string]): Promise<RidesMapProgress> => {
 			const ridesById = new Map(rides.map(ride => [ride._id, ride]));
 			const positions = new Map<string, RidesMapPosition[]>();
-			const batches = requests.map(schedules.request);
-			const loadingSchedules = batches.some(batch => batch.schedule_ride_ids?.length !== 0);
 
-			for (let i = 0; i < batches.length; i += MAX_CONCURRENT_BATCHES) {
-				const group = batches.slice(i, i + MAX_CONCURRENT_BATCHES);
-				const responses = await Promise.all(group.map(body => fetchApiData<RidesMapData>({ body, method: 'POST', url })));
+			const loadBatch = async (batch: RidesMapRequest) => {
+				// Earlier batches may have already fetched this batch's paths.
+				const body = schedules.request(batch, ridesById);
+				const { data } = await fetchApiData<RidesMapData>({ body, method: 'POST', url });
 				if (activeSelection.current !== selection) throw new DOMException('Map selection changed', 'AbortError');
+				if (!data) return;
 
-				for (const { data } of responses) {
-					if (!data) continue;
-					if (loadingSchedules) schedules.store(data, ridesById);
-					for (const item of data.rides) {
-						if (ridesById.has(item._id)) positions.set(item._id, item.positions);
-					}
+				if (body.schedule_ride_ids?.length !== 0) schedules.store(data, ridesById);
+				for (const item of data.rides) {
+					if (ridesById.has(item._id)) positions.set(item._id, item.positions);
 				}
 
-				// Copy the partial results before the next batch mutates the map.
-				// A retry must not erase the batches already visible on first load.
-				if (loadingSchedules && positions.size && positions.size < rides.length) {
-					const scheduledRides = schedules.select([...positions.keys()], false);
+				// Show cached schedules in this range alongside each new batch.
+				if (!snapshot && positions.size && positions.size < rides.length) {
+					const scheduledRides = schedules.select(ids, false);
 					const partial = { positions: new Map(positions), scheduledRides, selection };
 					setProgress(previous => previous?.selection === selection && previous.positions.size >= partial.positions.size ? previous : partial);
 				}
+			};
+
+			for (let i = 0; i < requests.length; i += MAX_CONCURRENT_BATCHES) {
+				await Promise.all(requests.slice(i, i + MAX_CONCURRENT_BATCHES).map(loadBatch));
 			}
 
 			// Only publish a complete snapshot. SWR keeps the previous one on failure.
 			if (positions.size !== rides.length) throw new Error('Incomplete rides map response');
-			const scheduledRides = schedules.select(batches.flatMap(batch => batch.ride_ids), true);
+			const scheduledRides = schedules.select(ids, true);
 			if (scheduledRides.length !== rides.length) throw new Error('Incomplete rides map schedule');
 
-			return { positions, rides, scheduledRides, selection, timestamp };
+			return { positions, scheduledRides, selection };
 		},
-		keepPreviousData: true,
 		onSuccess: () => setProgress(undefined),
 		refreshInterval: requests.length ? 30_000 : 0,
 		shouldRetryOnError: error => error.name !== 'AbortError',
 	});
 
 	//
-	// C. Only show partial batches when there is no previous map. Never join
-	// the previous selection's paths to the incoming list of ride IDs.
+	// C. A failed refresh can keep the last complete result for this selection.
+	// A different range must show its own progress, even while batches are pending.
 
 	return useMemo(() => {
 		const flags = { error: Boolean(listError || error), isLoading: listLoading || !schedules || isLoading };
-		if (data?.positions.size && (!listReady || data.selection !== selection || error)) {
-			return { ...data, ...flags, isPreviousData: true };
-		}
-
-		const current = [data, progress].find(result => result?.selection === selection);
+		const current = snapshot ?? (progress?.selection === selection ? progress : undefined);
 		return {
 			...flags,
-			isPreviousData: false,
+			isPreviousData: Boolean(error && snapshot),
 			positions: current?.positions ?? new Map<string, RidesMapPosition[]>(),
 			rides: rides ?? [],
-			scheduledRides: current?.scheduledRides ?? [],
+			scheduledRides: current?.scheduledRides ?? schedules?.select(ids, false) ?? [],
 			selection,
 			timestamp,
 		};
-	}, [data, error, isLoading, listError, listLoading, listReady, progress, rides, schedules, selection, timestamp]);
+	}, [error, ids, isLoading, listError, listLoading, progress, rides, schedules, selection, snapshot, timestamp]);
 }
