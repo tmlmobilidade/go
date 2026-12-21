@@ -1,3 +1,3 @@
 export * from './controller-rides-list-filters.js';
 export * from './controller-rides-list-item.js';
-export * from './rides-map.js';
+export * from './map/index.js';

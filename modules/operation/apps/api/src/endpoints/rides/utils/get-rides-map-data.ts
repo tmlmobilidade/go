@@ -1,19 +1,17 @@
 /* * */
 
 import { type labDb } from '@tmlmobilidade/go-interfaces-labdb';
-import { RIDES_MAP_POSITION_MAX_AGE_MS, type RidesMapData, type RidesMapPosition, type RidesMapRequest, type RidesMapShape, type RidesMapStop } from '@tmlmobilidade/go-operation-pckg-types';
-import { type Ride } from '@tmlmobilidade/go-types-operation';
+import {
+	RIDES_MAP_POSITION_MAX_AGE_MS,
+	type RidesMapData,
+	type RidesMapPosition,
+	type RidesMapPositionQueryRow,
+	type RidesMapRequest,
+	type RidesMapRideQueryRow,
+	type RidesMapShape,
+	type RidesMapStop,
+} from '@tmlmobilidade/go-operation-pckg-types';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
-
-/* * */
-
-type MapRide = Pick<Ride, '_id' | 'agency_id' | 'hashed_shape_id' | 'hashed_trip_id' | 'route_color' | 'route_short_name' | 'route_text_color' | 'start_time_scheduled' | 'trip_id'>;
-type MapPosition = Pick<Ride, 'agency_id' | 'trip_id'> & RidesMapPosition;
-
-// Trip IDs are scoped to an agency. Keep the same pairing as arrayZip in the query.
-function getTripKey(agencyId: string, tripId: string) {
-	return JSON.stringify([agencyId, tripId]);
-}
 
 /* * */
 
@@ -31,7 +29,7 @@ export async function getRidesMapData(db: Pick<typeof labDb, 'queryFromString'>,
 	const scheduleIds = new Set(request.schedule_ride_ids ?? request.ride_ids);
 	const scheduleColumns = scheduleIds.size ? ', hashed_shape_id, hashed_trip_id, route_color, route_short_name, route_text_color' : '';
 
-	const rows = await db.queryFromString<MapRide>(`
+	const rows = await db.queryFromString<RidesMapRideQueryRow>(`
 		SELECT _id, agency_id, start_time_scheduled, trip_id${scheduleColumns}
 		FROM operation.rides
 		WHERE agency_id IN $1 AND operational_date = $2 AND _id IN $3
@@ -73,7 +71,7 @@ export async function getRidesMapData(db: Pick<typeof labDb, 'queryFromString'>,
 			ORDER BY _id, stop_sequence, updated_at DESC LIMIT 1 BY _id, stop_sequence
 		`, { 1: [...new Set(schedules.map(ride => ride.hashed_trip_id))] }) : [],
 
-		currentTrips.length ? db.queryFromString<MapPosition>(`
+		currentTrips.length ? db.queryFromString<RidesMapPositionQueryRow>(`
 			SELECT agency_id, trip_id, bearing, created_at, latitude, longitude, vehicle_id
 			FROM operation.simplified_vehicle_events
 			WHERE (agency_id, trip_id) IN arrayZip($1, $2) AND extra_trip_id IS NULL
@@ -98,14 +96,19 @@ export async function getRidesMapData(db: Pick<typeof labDb, 'queryFromString'>,
 	}
 
 	//
-	// A trip may have more than one vehicle. Keep one position for each.
+	// Trip IDs are unique within an agency. Keep one position per vehicle.
 
-	const positionsByTrip = new Map<string, RidesMapPosition[]>();
+	const positionsByAgency = new Map<string, Map<string, RidesMapPosition[]>>();
 	for (const { agency_id: agencyId, trip_id: tripId, ...position } of positions) {
-		const key = getTripKey(agencyId, tripId);
-		const tripPositions = positionsByTrip.get(key);
+		let positionsByTrip = positionsByAgency.get(agencyId);
+		if (!positionsByTrip) {
+			positionsByTrip = new Map();
+			positionsByAgency.set(agencyId, positionsByTrip);
+		}
+
+		const tripPositions = positionsByTrip.get(tripId);
 		if (tripPositions) tripPositions.push(position);
-		else positionsByTrip.set(key, [position]);
+		else positionsByTrip.set(tripId, [position]);
 	}
 
 	//
@@ -115,7 +118,7 @@ export async function getRidesMapData(db: Pick<typeof labDb, 'queryFromString'>,
 	return {
 		rides: rides.map((ride) => {
 			const { window } = ride;
-			const tripPositions = positionsByTrip.get(getTripKey(ride.agency_id, ride.trip_id)) ?? [];
+			const tripPositions = positionsByAgency.get(ride.agency_id)?.get(ride.trip_id) ?? [];
 			const ridePositions = {
 				_id: ride._id,
 				positions: tripPositions.filter(position => position.created_at >= window.start && position.created_at <= window.end),
