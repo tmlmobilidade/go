@@ -13,7 +13,6 @@ import { vehicleIcons } from '../lib/vehicle-map-icons';
 export const SHAPES_LAYER = 'rides-scheduled-shapes';
 export const STOPS_LAYER = 'rides-scheduled-stops';
 export const VEHICLES_LAYER = 'rides-running-vehicles';
-export const CLUSTERS_LAYER = 'rides-vehicle-clusters';
 export const VEHICLE_ICONS_LAYER = 'rides-vehicle-icons';
 
 /* * */

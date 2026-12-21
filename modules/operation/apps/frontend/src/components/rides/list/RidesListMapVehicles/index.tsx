@@ -2,13 +2,12 @@
 
 import { Layer, Source } from '@vis.gl/react-maplibre';
 
+import { vehicleIconLayout } from '../../../../lib/vehicle-map-icons';
 import {
-	CLUSTERS_LAYER,
 	type RidesMapFeatures,
 	VEHICLE_ICONS_LAYER,
 	VEHICLES_LAYER,
 } from '../../../../utils/build-rides-map-features';
-import { vehicleIconLayout } from '../../../../lib/vehicle-map-icons';
 
 /* * */
 
@@ -24,37 +23,8 @@ export function RidesListMapVehicles({ vehicles, visible }: RidesListMapVehicles
 
 	const visibility = visible ? 'visible' : 'none';
 
-	//
-	// A. Group nearby vehicles at network scale. The count always refers to vehicles.
-
 	return (
-		<Source clusterMaxZoom={10} clusterMinPoints={31} clusterRadius={36} data={vehicles} id={VEHICLES_LAYER} type="geojson" cluster>
-			<Layer
-				filter={['has', 'point_count']}
-				id={CLUSTERS_LAYER}
-				layout={{ visibility }}
-				type="circle"
-				paint={{
-					'circle-color': '#132c46',
-					'circle-radius': ['step', ['get', 'point_count'], 16, 100, 20],
-					'circle-stroke-color': '#62e4cd',
-					'circle-stroke-width': 2.5,
-				}}
-			/>
-			<Layer
-				filter={['has', 'point_count']}
-				id={`${CLUSTERS_LAYER}-count`}
-				paint={{ 'text-color': '#ffffff' }}
-				type="symbol"
-				layout={{
-					'text-allow-overlap': true,
-					'text-field': ['get', 'point_count_abbreviated'],
-					'text-font': ['Noto Sans Bold'],
-					'text-size': 13,
-					visibility,
-				}}
-			/>
-
+		<Source data={vehicles} id={VEHICLES_LAYER} type="geojson">
 			<Layer
 				filter={['has', 'icon']}
 				id={VEHICLE_ICONS_LAYER}
@@ -64,7 +34,7 @@ export function RidesListMapVehicles({ vehicles, visible }: RidesListMapVehicles
 
 			{/* Keep the route marker for agencies without a vehicle image. */}
 			<Layer
-				filter={['all', ['!', ['has', 'point_count']], ['!', ['has', 'icon']]]}
+				filter={['!', ['has', 'icon']]}
 				id={VEHICLES_LAYER}
 				layout={{ visibility }}
 				type="circle"

@@ -4,7 +4,6 @@ import { IconBus } from '@tabler/icons-react';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Checkbox, keepUrlParams, Label, MapView } from '@tmlmobilidade/ui';
 import { type MapLayerMouseEvent } from '@vis.gl/react-maplibre';
-import { type GeoJSONSource } from 'maplibre-gl';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,7 +13,6 @@ import styles from './styles.module.css';
 import {
 	buildRidesMapFeatures,
 	buildRidesMapSchedule,
-	CLUSTERS_LAYER,
 	type RidesMapRecord,
 	SHAPES_LAYER,
 	STOPS_LAYER,
@@ -29,7 +27,7 @@ import { useRidesListMapData } from '../use-rides-list-map-data';
 /* * */
 
 const vehicleLayers = [VEHICLES_LAYER, VEHICLE_ICONS_LAYER];
-const interactiveLayers = [CLUSTERS_LAYER, ...vehicleLayers, STOPS_LAYER, SHAPES_LAYER];
+const interactiveLayers = [...vehicleLayers, STOPS_LAYER, SHAPES_LAYER];
 
 /* * */
 
@@ -62,7 +60,7 @@ export function RidesListMap() {
 	//
 	// C. Prefer vehicles over the stops and routes underneath them.
 
-	const handleClick = async (event: MapLayerMouseEvent) => {
+	const handleClick = (event: MapLayerMouseEvent) => {
 		if (event.originalEvent.target instanceof Element && event.originalEvent.target.closest('.maplibregl-popup')) return;
 
 		const hits = event.features ?? [];
@@ -71,20 +69,6 @@ export function RidesListMap() {
 			// Ride detail remembers its last tab. Vehicle history lives in Analysis.
 			if (availableViews.includes('analysis')) setCurrentView('analysis');
 			router.push(keepUrlParams(PAGE_REGISTRY.operation.RIDES_DETAIL(vehicle.properties.rideId)));
-			return;
-		}
-
-		const cluster = hits.find(hit => hit.layer.id === CLUSTERS_LAYER);
-		if (cluster?.geometry.type === 'Point') {
-			setPopup(null);
-			const map = event.target;
-			const source = map.getSource<GeoJSONSource>(VEHICLES_LAYER);
-			if (!source) return;
-
-			const [lon, lat] = cluster.geometry.coordinates;
-			// A refresh can replace a cluster between the click and the worker response.
-			const zoom = await source.getClusterExpansionZoom(cluster.properties.cluster_id).catch(() => map.getZoom() + 1);
-			if (map.getSource(VEHICLES_LAYER) === source) map.easeTo({ center: [lon, lat], duration: 400, zoom });
 			return;
 		}
 
