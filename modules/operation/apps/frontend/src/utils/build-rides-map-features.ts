@@ -6,6 +6,7 @@ import { fromEncodedPolylineToGeoJsonLineString } from '@tmlmobilidade/go-utils-
 import { type MapAssetVehicleType } from '@tmlmobilidade/ui';
 
 import { type ScheduledRide } from '../components/rides/list/rides-map-schedules';
+import { vehicleIcons } from '../lib/vehicle-map-icons';
 
 /* * */
 
@@ -14,28 +15,6 @@ export const STOPS_LAYER = 'rides-scheduled-stops';
 export const VEHICLES_LAYER = 'rides-running-vehicles';
 export const CLUSTERS_LAYER = 'rides-vehicle-clusters';
 export const VEHICLE_ICONS_LAYER = 'rides-vehicle-icons';
-
-/* * */
-
-const vehicleIcons = new Map<string, MapAssetVehicleType>([
-	['1H6XC', 'map-vehicle-unir-bus'],
-	['7NTB1', 'map-vehicle-fertagus-train'],
-	['8NDX4', 'map-vehicle-unir-bus'],
-	['A2L1N', 'map-vehicle-cmet-bus'],
-	['A3H3M', 'map-vehicle-tcb-bus'],
-	['BNA17', 'map-vehicle-cmet-bus'],
-	['HF16N', 'map-vehicle-mobi-bus'],
-	['IA2N9', 'map-vehicle-ml-train'],
-	['IA9T6', 'map-vehicle-ccfl-bus'],
-	['KB1F6', 'map-vehicle-mts-tram'],
-	['KJTOU', 'map-vehicle-unir-bus'],
-	['LA77N', 'map-vehicle-cmet-bus'],
-	['LTP61', 'map-vehicle-ttsl-boat'],
-	['N18KL', 'map-vehicle-cp-train'],
-	['OP1VZ', 'map-vehicle-unir-bus'],
-	['VZAS3', 'map-vehicle-unir-bus'],
-	['YA15B', 'map-vehicle-cmet-bus'],
-]);
 
 /* * */
 

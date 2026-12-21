@@ -8,6 +8,7 @@ import {
 	VEHICLE_ICONS_LAYER,
 	VEHICLES_LAYER,
 } from '../../../../utils/build-rides-map-features';
+import { vehicleIconLayout } from '../../../../lib/vehicle-map-icons';
 
 /* * */
 
@@ -57,25 +58,8 @@ export function RidesListMapVehicles({ vehicles, visible }: RidesListMapVehicles
 			<Layer
 				filter={['has', 'icon']}
 				id={VEHICLE_ICONS_LAYER}
+				layout={{ ...vehicleIconLayout, visibility }}
 				type="symbol"
-				layout={{
-					'icon-allow-overlap': true,
-					'icon-ignore-placement': true,
-					'icon-image': ['get', 'icon'],
-					'icon-rotate': ['coalesce', ['get', 'bearing'], 0],
-					'icon-rotation-alignment': 'map',
-					// The UNIR bus and MTS tram have different image dimensions.
-					'icon-size': [
-						'interpolate',
-						['linear'],
-						['zoom'],
-						10,
-						['match', ['get', 'icon'], 'map-vehicle-unir-bus', 0.09, 'map-vehicle-mts-tram', 0.035, 0.05],
-						18,
-						['match', ['get', 'icon'], 'map-vehicle-unir-bus', 0.21, 'map-vehicle-mts-tram', 0.085, 0.12],
-					],
-					visibility,
-				}}
 			/>
 
 			{/* Keep the route marker for agencies without a vehicle image. */}
