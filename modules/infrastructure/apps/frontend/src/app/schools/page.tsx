@@ -1,5 +1,9 @@
 /* * */
 
+import { SchoolsListMap } from '@/components/schools/list/SchoolsListMap';
+
+/* * */
+
 export default async function Page() {
-	return null;
+	return <SchoolsListMap />;
 }
