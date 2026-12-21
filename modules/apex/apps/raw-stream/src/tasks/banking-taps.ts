@@ -5,7 +5,7 @@ import { parseRawApexTransactionBankingTapV40IntoSimplifiedApexBankingTap, parse
 import { labDb } from '@tmlmobilidade/go-interfaces-labdb';
 import { type SimplifiedApexBankingTap } from '@tmlmobilidade/go-types-apex';
 import { BatchWriter } from '@tmlmobilidade/go-utils-exec';
-import { Logger } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, UptimeMonitor } from '@tmlmobilidade/go-utils-telemetry';
 import { ZodError } from 'zod';
 
 /* * */
@@ -38,7 +38,10 @@ export async function processRawApexTransactionBankingTap(databaseOperation) {
 		if (databaseOperation.fullDocument.version === 'banking-tap-4.0') parseResult = parseRawApexTransactionBankingTapV40IntoSimplifiedApexBankingTap(databaseOperation.fullDocument);
 		if (databaseOperation.fullDocument.version === 'banking-tap-7.0') parseResult = parseRawApexTransactionBankingTapV70IntoSimplifiedApexBankingTap(databaseOperation.fullDocument);
 		if (!parseResult) return;
-		await writer.write(parseResult, { flushCallback: setRidesAsWaiting });
+		await writer.write(parseResult, {
+			flushCallback: setRidesAsWaiting,
+			writeCallback: () => UptimeMonitor.push('apex', 'raw-stream-banking-taps'),
+		});
 	} catch (error) {
 		const errorMessage = error instanceof ZodError
 			? error.issues.map(issue => `${issue.path.join('.')} ${issue.message}`).join('; ')

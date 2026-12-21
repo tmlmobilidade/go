@@ -32,7 +32,7 @@ export const RawApexTransactionLocationV30PayloadSchema = z.object({
 		operatorLongID: z.string(),
 	}),
 	transactionInfo: z.object({
-		apexTransactionType: z.number(),
+		apexTransactionType: z.literal(19),
 		apexTransactionVersion: z.literal('3.0'),
 		transactionDate: z.string(),
 		transactionGroupId: z.string(),

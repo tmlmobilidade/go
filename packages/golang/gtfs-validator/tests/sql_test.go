@@ -70,7 +70,7 @@ func TestSQLSchemaAndLookup(t *testing.T) {
 
 func openSQLTestDatabase(t *testing.T, setup string) *sql.DB {
 	t.Helper()
-	database, err := sqlite.NewSQLiteDatabase(sqlite.SQLiteDatabaseConfig{Memory: true})
+	database, err := sqlite.NewSQLiteDatabase(sqlite.SQLiteDatabaseConfig{})
 	if err != nil {
 		t.Fatal(err)
 	}

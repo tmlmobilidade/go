@@ -31,7 +31,6 @@ export interface ImportGtfsConfig {
 	/**
 	 * Optional SQLite configuration. Defaults to a temporary database file.
 	 * Database instances cannot be shared with the Go process.
-	 * With memory: true, the result stays in memory and instancePath is ignored.
 	 */
 	sqlite_config?: Omit<SQLiteDatabaseConfig, 'databaseInstance'>
 

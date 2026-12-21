@@ -15,7 +15,7 @@
 		"start": "next start"
 	},
 	"dependencies": {
-		"@tabler/icons-react": "3.58.0",
+		"@tabler/icons-react": "3.60.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/geo": "*",
 		"@tmlmobilidade/go-consts-registries": "*",
@@ -36,17 +36,17 @@
 		"@tmlmobilidade/ui": "*",
 		"@tmlmobilidade/utils": "*",
 		"@turf/turf": "7.5.1",
-		"next": "16.5.1",
+		"next": "16.5.3",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
-		"react-i18next": "18.0.3",
+		"react-i18next": "18.0.4",
 		"swr": "2.5.1"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/geojson": "7946.0.16",
 		"@types/node": "26.6.12",
-		"@types/react": "19.3.3",
+		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
 		"typescript": "6.0.3"
 	}

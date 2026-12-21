@@ -1,6 +1,6 @@
 /* * */
 
-import { OperationalDateIntSchema, UnixMillisecondsSchema } from '@tmlmobilidade/go-types-shared';
+import { OperationalDateIntSchema, StringOrNumberAsStringSchema, UnixMillisecondsSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
 import { ApexEventTypeSchema } from '../utils/event-type.js';
@@ -11,10 +11,10 @@ import { ApexValidationStatusSchema, ValidApexValidationStatusSchema } from '../
 
 export const SimplifiedApexValidationSchema = z.object({
 	_id: z.string(),
-	agency_code: z.string(),
+	agency_code: StringOrNumberAsStringSchema,
 	agency_id: z.string(),
 	apex_version: z.string(),
-	card_serial_number: z.string().nullable().default(null),
+	card_serial_number: StringOrNumberAsStringSchema.nullable().default(null),
 	category: ApexValidationCategorySchema.default('subscription'),
 	created_at: UnixMillisecondsSchema,
 	device_id: z.string(),
@@ -22,7 +22,7 @@ export const SimplifiedApexValidationSchema = z.object({
 	is_ok: z.boolean(),
 	is_ok_pcgi: z.boolean(),
 	is_passenger: z.boolean(),
-	line_id: z.string().nullable().default(null),
+	line_id: StringOrNumberAsStringSchema.nullable().default(null),
 	mac_ase_counter_value: z.number(),
 	mac_sam_serial_number: z.number(),
 	on_board_refund_id: z.string().nullable().default(null),
@@ -31,12 +31,12 @@ export const SimplifiedApexValidationSchema = z.object({
 	pattern_id: z.string().nullable().default(null),
 	product_id: z.string().nullable().default(null),
 	received_at: UnixMillisecondsSchema,
-	stop_id: z.string().nullable().default(null),
+	stop_id: StringOrNumberAsStringSchema.nullable().default(null),
 	trip_id: z.string().nullable().default(null),
 	units_qty: z.number().nullable().default(null),
 	updated_at: UnixMillisecondsSchema,
 	validation_status: ApexValidationStatusSchema,
-	vehicle_id: z.string().nullable().default(null),
+	vehicle_id: StringOrNumberAsStringSchema.nullable().default(null),
 }).transform((val) => {
 	// Check whether the transaction has a valid units quantity field
 	// and allow zero as valid value (for subsidized trips). In those cases,

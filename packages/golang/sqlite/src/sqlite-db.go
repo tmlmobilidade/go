@@ -29,31 +29,23 @@ type SQLiteDatabase struct {
 func NewSQLiteDatabase(config SQLiteDatabaseConfig) (*SQLiteDatabase, error) {
 	// If not provided, generate random values
 	// and create a new database instance.
-	if config.Memory {
-		config.InstancePath = ""
-	} else {
-		if config.InstanceName == "" {
-			config.InstanceName = generateRandomString()
+	if config.InstanceName == "" {
+		config.InstanceName = generateRandomString()
+	}
+	if config.InstancePath == "" {
+		instanceDirectory := filepath.Join(os.TempDir(), config.InstanceName)
+		if err := os.MkdirAll(instanceDirectory, 0o700); err != nil {
+			return nil, err
 		}
-		if config.InstancePath == "" {
-			instanceDirectory := filepath.Join(os.TempDir(), config.InstanceName)
-			if err := os.MkdirAll(instanceDirectory, 0o700); err != nil {
-				return nil, err
-			}
-			config.InstancePath = filepath.Join(instanceDirectory, config.InstanceName+".db")
-			log.Printf("[SQLITE] Created database at %s", config.InstancePath)
-		}
+		config.InstancePath = filepath.Join(instanceDirectory, config.InstanceName+".db")
+		log.Printf("[SQLITE] Created database at %s", config.InstancePath)
 	}
 
 	// Initialize the database instance
 	created := config.DatabaseInstance == nil
 	if created {
-		path := config.InstancePath
-		if config.Memory {
-			path = ":memory:"
-		}
 		var err error
-		config.DatabaseInstance, err = createDatabase(path, "ON")
+		config.DatabaseInstance, err = createDatabase(config.InstancePath, "ON")
 		if err != nil {
 			return nil, err
 		}
@@ -67,7 +59,7 @@ func NewSQLiteDatabase(config SQLiteDatabaseConfig) (*SQLiteDatabase, error) {
 }
 
 // Closes the database instance and handles cleanup of the
-// database file, either if the database is in memory or on disk.
+// database file.
 func (database *SQLiteDatabase) Cleanup() error {
 	if err := database.DatabaseInstance.Close(); err != nil {
 		return err
@@ -328,7 +320,7 @@ func createDatabase(path, synchronous string) (*sql.DB, error) {
 	if err != nil {
 		return nil, err
 	}
-	// A single connection keeps in-memory databases and connection pragmas consistent.
+	// A single connection keeps connection pragmas consistent.
 	db.SetMaxOpenConns(1)
 	if _, err := db.Exec("PRAGMA journal_mode = WAL; PRAGMA synchronous = " + synchronous + "; PRAGMA temp_store = MEMORY;"); err != nil {
 		db.Close()

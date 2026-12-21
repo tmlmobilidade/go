@@ -68,7 +68,7 @@ func TestImportGtfsToDatabase(t *testing.T) {
 	defer server.Close()
 
 	// Each named subtest imports independently, then opens the resulting file to check it.
-	for _, mode := range []string{"path", "url", "memory", "instance", "memory instance", "temporary"} {
+	for _, mode := range []string{"path", "url", "instance", "temporary"} {
 		t.Run(mode, func(t *testing.T) {
 			config := importgtfs.ImportGtfsConfig{
 				Source:        localSource(t, archive),
@@ -77,15 +77,10 @@ func TestImportGtfsToDatabase(t *testing.T) {
 			switch mode {
 			case "url":
 				config.Source = importgtfs.ImportGtfsConfigSource{Url: server.URL}
-			case "memory":
-				config.Sqlite_config.Memory = true
 			case "temporary":
 				config.Sqlite_config = sqlite.SQLiteDatabaseConfig{InstanceName: "custom"}
-			case "instance", "memory instance":
+			case "instance":
 				path := config.Sqlite_config.InstancePath
-				if mode == "memory instance" {
-					path = ":memory:"
-				}
 				database, err := sql.Open("sqlite3", path)
 				requireNoError(t, err)
 				t.Cleanup(func() { database.Close() })
@@ -98,7 +93,7 @@ func TestImportGtfsToDatabase(t *testing.T) {
 			if !filepath.IsAbs(path) {
 				t.Fatalf("expected absolute path, got %q", path)
 			}
-			if mode == "memory" || mode == "memory instance" || mode == "temporary" {
+			if mode == "temporary" {
 				t.Cleanup(func() { os.RemoveAll(filepath.Dir(path)) })
 			}
 			if mode == "temporary" && filepath.Base(path) != "custom.db" {
@@ -143,33 +138,36 @@ func TestImportAdditionalTables(t *testing.T) {
 		"unknown.txt":         "custom\nignored\n",
 	}))
 	for _, additional := range [][]string{nil, {"municipalities"}} {
-		database, err := importgtfs.ImportGtfsToMemory(importgtfs.ImportGtfsConfig{
+		path, err := importgtfs.ImportGtfsToDatabase(importgtfs.ImportGtfsConfig{
 			Source:           source,
 			AdditionalTables: additional,
 		})
 		requireNoError(t, err)
+		t.Cleanup(func() { os.RemoveAll(filepath.Dir(path)) })
+		database, err := sql.Open("sqlite3", path)
+		requireNoError(t, err)
 		var count int
-		requireNoError(t, database.DatabaseInstance.QueryRow("SELECT COUNT(*) FROM sqlite_schema WHERE type = 'table' AND name = 'vehicles'").Scan(&count))
+		requireNoError(t, database.QueryRow("SELECT COUNT(*) FROM sqlite_schema WHERE type = 'table' AND name = 'vehicles'").Scan(&count))
 		if count != 1 {
 			t.Fatalf("vehicles table count = %d for additional tables %v", count, additional)
 		}
-		requireNoError(t, database.DatabaseInstance.QueryRow("SELECT COUNT(*) FROM vehicles WHERE vehicle_id = 'V1'").Scan(&count))
+		requireNoError(t, database.QueryRow("SELECT COUNT(*) FROM vehicles WHERE vehicle_id = 'V1'").Scan(&count))
 		if count != 1 {
 			t.Fatal("vehicles row was not imported")
 		}
-		requireNoError(t, database.DatabaseInstance.QueryRow("SELECT COUNT(*) FROM sqlite_schema WHERE type = 'table' AND name = 'municipalities'").Scan(&count))
+		requireNoError(t, database.QueryRow("SELECT COUNT(*) FROM sqlite_schema WHERE type = 'table' AND name = 'municipalities'").Scan(&count))
 		if count != len(additional) {
 			t.Fatalf("municipalities table count = %d for additional tables %v", count, additional)
 		}
-		requireNoError(t, database.DatabaseInstance.QueryRow("SELECT COUNT(*) FROM stops").Scan(&count))
+		requireNoError(t, database.QueryRow("SELECT COUNT(*) FROM stops").Scan(&count))
 		if count != 1 {
 			t.Fatalf("standard GTFS table missing: %d", count)
 		}
-		requireNoError(t, database.DatabaseInstance.QueryRow("SELECT COUNT(*) FROM sqlite_schema WHERE type = 'table' AND name = 'unknown'").Scan(&count))
+		requireNoError(t, database.QueryRow("SELECT COUNT(*) FROM sqlite_schema WHERE type = 'table' AND name = 'unknown'").Scan(&count))
 		if count != 0 {
 			t.Fatal("unrequested extension was imported")
 		}
-		requireNoError(t, database.Cleanup())
+		requireNoError(t, database.Close())
 	}
 }
 
@@ -201,7 +199,7 @@ func TestImportEmptyFields(t *testing.T) {
 
 // TestImportRollback checks that malformed CSV undoes all new rows, keeping existing data.
 func TestImportRollback(t *testing.T) {
-	database, err := sql.Open("sqlite3", ":memory:")
+	database, err := sql.Open("sqlite3", filepath.Join(t.TempDir(), "rollback.db"))
 	requireNoError(t, err)
 	defer database.Close()
 	_, err = database.Exec("CREATE TABLE stops (id TEXT); INSERT INTO stops VALUES ('original')")
@@ -351,50 +349,45 @@ func TestImportResolvesCalendarAndPrunesDependencies(t *testing.T) {
 		"stops.txt":          "stop_id,parent_station\nchild,parent\nparent,grandparent\ngrandparent,\nunused,\n",
 	})
 
-	// Check both disk and memory-export modes against the same connected GTFS tables.
+	// Check the filtered file-backed database.
 	source := localSource(t, archive)
-	for _, memory := range []bool{false, true} {
-		t.Run(fmt.Sprintf("memory=%v", memory), func(t *testing.T) {
-			path, err := importgtfs.ImportGtfsToDatabase(importgtfs.ImportGtfsConfig{
-				Source:        source,
-				Sqlite_config: sqlite.SQLiteDatabaseConfig{InstancePath: filepath.Join(t.TempDir(), "filtered.db"), Memory: memory},
-				Time_range:    &importgtfs.ImportGtfsConfigTimeRange{Date_range: &importgtfs.ImportGtfsConfigDateRange{Start: 20261026, End: 20261029}},
-			})
-			requireNoError(t, err)
-			if memory {
-				t.Cleanup(func() { os.RemoveAll(filepath.Dir(path)) })
-			}
-			database, err := sql.Open("sqlite3", path)
-			requireNoError(t, err)
-			defer database.Close()
-			dates, err := sqlite.Query[map[string]any](database, "SELECT * FROM calendar_dates ORDER BY service_id,date")
-			requireNoError(t, err)
-
-			// Added exceptions keep custom fields; dates generated from weekdays have none.
-			expected := []map[string]any{
-				{"service_id": "extra", "date": "20261028", "exception_type": "1", "custom": "extra"},
-				{"service_id": "weekly", "date": "20261026", "exception_type": "1", "custom": nil},
-				{"service_id": "weekly", "date": "20261028", "exception_type": "1", "custom": "addition"},
-				{"service_id": "weekly", "date": "20261029", "exception_type": "1", "custom": nil},
-			}
-			if !reflect.DeepEqual(dates, expected) {
-				t.Fatalf("resolved dates = %#v", dates)
-			}
-			for table, want := range map[string]int{"calendar": 0, "trips": 2, "stop_times": 2, "routes": 1, "shapes": 2, "stops": 3} {
-				var count int
-				requireNoError(t, database.QueryRow("SELECT COUNT(*) FROM "+table).Scan(&count))
-				if count != want {
-					t.Fatalf("%s count = %d, want %d", table, count, want)
-				}
-			}
+	t.Run("disk", func(t *testing.T) {
+		path, err := importgtfs.ImportGtfsToDatabase(importgtfs.ImportGtfsConfig{
+			Source:        source,
+			Sqlite_config: sqlite.SQLiteDatabaseConfig{InstancePath: filepath.Join(t.TempDir(), "filtered.db")},
+			Time_range:    &importgtfs.ImportGtfsConfigTimeRange{Date_range: &importgtfs.ImportGtfsConfigDateRange{Start: 20261026, End: 20261029}},
 		})
-	}
+		requireNoError(t, err)
+		database, err := sql.Open("sqlite3", path)
+		requireNoError(t, err)
+		defer database.Close()
+		dates, err := sqlite.Query[map[string]any](database, "SELECT * FROM calendar_dates ORDER BY service_id,date")
+		requireNoError(t, err)
+
+		// Added exceptions keep custom fields; dates generated from weekdays have none.
+		expected := []map[string]any{
+			{"service_id": "extra", "date": "20261028", "exception_type": "1", "custom": "extra"},
+			{"service_id": "weekly", "date": "20261026", "exception_type": "1", "custom": nil},
+			{"service_id": "weekly", "date": "20261028", "exception_type": "1", "custom": "addition"},
+			{"service_id": "weekly", "date": "20261029", "exception_type": "1", "custom": nil},
+		}
+		if !reflect.DeepEqual(dates, expected) {
+			t.Fatalf("resolved dates = %#v", dates)
+		}
+		for table, want := range map[string]int{"calendar": 0, "trips": 2, "stop_times": 2, "routes": 1, "shapes": 2, "stops": 3} {
+			var count int
+			requireNoError(t, database.QueryRow("SELECT COUNT(*) FROM "+table).Scan(&count))
+			if count != want {
+				t.Fatalf("%s count = %d, want %d", table, count, want)
+			}
+		}
+	})
 }
 
 // TestFilteredImportPreservesExistingRowsAndRollsBack checks that filtering affects
 // only new data and that a later failed import leaves no rows or temporary tables behind.
 func TestFilteredImportPreservesExistingRowsAndRollsBack(t *testing.T) {
-	database, err := sql.Open("sqlite3", ":memory:")
+	database, err := sql.Open("sqlite3", filepath.Join(t.TempDir(), "filtered.db"))
 	requireNoError(t, err)
 	defer database.Close()
 	_, err = database.Exec("CREATE TABLE trips(trip_id TEXT,service_id TEXT); INSERT INTO trips VALUES('old','old'); CREATE TABLE calendar_dates(service_id TEXT,date TEXT,exception_type TEXT); INSERT INTO calendar_dates VALUES('old','20200101','1')")
@@ -455,38 +448,4 @@ func TestCalendarOnlyDiscreteDates(t *testing.T) {
 	if count != 1 || date != "20261027" {
 		t.Fatalf("calendar dates: %d %s", count, date)
 	}
-}
-
-// TestImportGtfsToMemory checks that the live database needs no output file
-// and that a supplied connection remains usable after a failed import.
-func TestImportGtfsToMemory(t *testing.T) {
-	source := localSource(t, makeArchive(t, map[string]string{"stops.txt": "stop_id,value\n001,\n"}))
-	// A nonexistent temporary directory makes accidental database file creation fail.
-	t.Setenv("TMPDIR", filepath.Join(t.TempDir(), "missing"))
-	database, err := importgtfs.ImportGtfsToMemory(importgtfs.ImportGtfsConfig{Source: source})
-	requireNoError(t, err)
-	defer database.Cleanup()
-	var id string
-	var value *string
-	requireNoError(t, database.DatabaseInstance.QueryRow("SELECT stop_id, value FROM stops").Scan(&id, &value))
-	if id != "001" || value != nil {
-		t.Fatalf("unexpected row: %q, %v", id, value)
-	}
-
-	// SQLite reports an empty file path when the database really lives in memory.
-	var sequence int
-	var name, path string
-	requireNoError(t, database.DatabaseInstance.QueryRow("PRAGMA database_list").Scan(&sequence, &name, &path))
-	if path != "" {
-		t.Fatalf("memory database persisted to %s", path)
-	}
-	// Caller-owned instances stay open on a failed import and retain their data.
-	_, err = importgtfs.ImportGtfsToMemory(importgtfs.ImportGtfsConfig{
-		Source:        importgtfs.ImportGtfsConfigSource{Path: "missing.zip"},
-		Sqlite_config: sqlite.SQLiteDatabaseConfig{DatabaseInstance: database.DatabaseInstance},
-	})
-	if err == nil {
-		t.Fatal("invalid archive succeeded")
-	}
-	requireNoError(t, database.DatabaseInstance.QueryRow("SELECT stop_id FROM stops").Scan(&id))
 }
