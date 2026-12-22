@@ -5,6 +5,7 @@ import { type Database } from 'better-sqlite3';
 /* * */
 
 export interface SQLiteDatabaseConfig {
+
 	/**
 	 * The BetterSQLite3 database instance to use.
 	 * If not provided, a temporary database will be created.
@@ -22,17 +23,6 @@ export interface SQLiteDatabaseConfig {
 	 * If not provided, a temporary file path will be generated.
 	 */
 	instancePath?: string
-
-	/**
-	 * If true, the database will be created in memory.
-	 * Defaults to false.
-	 * Note: If using in-memory, data will be lost when the process exits.
-	 * Also, multiple instances will not share the same data.
-	 * Use only for testing or ephemeral data storage.
-	 * If true, instancePath is ignored.
-	 * @default false
-	 */
-	memory?: boolean
 
 }
 

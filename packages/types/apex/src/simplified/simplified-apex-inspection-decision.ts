@@ -1,6 +1,6 @@
 /* * */
 
-import { OperationalDateIntSchema, UnixMillisecondsSchema } from '@tmlmobilidade/go-types-shared';
+import { OperationalDateIntSchema, StringOrNumberAsStringSchema, UnixMillisecondsSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
 import { ApexControlStatusSchema } from '../utils/control-status.js';
@@ -9,7 +9,7 @@ import { ApexControlStatusSchema } from '../utils/control-status.js';
 
 export const SimplifiedApexInspectionDecisionSchema = z.object({
 	_id: z.string(),
-	agency_code: z.string(),
+	agency_code: StringOrNumberAsStringSchema,
 	agency_id: z.string(),
 	apex_version: z.string(),
 	created_at: UnixMillisecondsSchema,

@@ -69,7 +69,7 @@ func NewValidationGraph(configs []types.Rule) (*services.DAG[*sql.DB, []Finding]
 			},
 		}
 		// Ignored file-presence checks still enforce prerequisites. Missing
-		// implementations still run so their warning is included in the report.
+		// implementations still run so their info finding is included in the report.
 		isFilePresence := strings.HasSuffix(config.RuleID, "_file_exists")
 		if validate != nil && config.Severity == SEVERITY_IGNORE && !isFilePresence {
 			task.SkipReason = "rule ignored"
@@ -97,7 +97,7 @@ func runCheck(ctx context.Context, db *sql.DB, config types.Rule, validate check
 			Failed: true,
 			Value: []Finding{{
 				Description:   "The configured rule has no implementation.",
-				Severity:      SEVERITY_WARNING,
+				Severity:      SEVERITY_INFO,
 				Field:         "system",
 				Message:       fmt.Sprintf("Rule %q has no implementation and could not be executed.", config.RuleID),
 				MessageValues: types.StringifyValues(map[string]any{"rule_id": config.RuleID}),

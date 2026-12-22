@@ -31,7 +31,7 @@ export const RawApexTransactionInspectionDecisionV20PayloadSchema = z.object({
 	}),
 	transactionInfo: z.object({
 		apexTransactionType: z.literal(16),
-		apexTransactionVersion: z.string(),
+		apexTransactionVersion: z.literal('2.0'),
 		transactionDate: z.string(),
 		transactionGroupId: z.string(),
 		transactionId: z.string(),

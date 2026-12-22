@@ -246,7 +246,7 @@ export async function exportGtfsV29(progress: ExportProgress, exportConfig: Gtfs
 					}
 
 					// Build shape ID
-					const shapeId = `shp_${patternData.code}`;
+					const shapeId = patternData.code;
 
 					// Export shape
 					await exportShape(shapeId, patternData.shape, exportConfig);

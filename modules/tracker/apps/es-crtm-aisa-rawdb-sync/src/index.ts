@@ -30,12 +30,9 @@ const writer = new BatchWriter<SimplifiedVehicleEvent>({
 /* * */
 
 async function main() {
-	//
-
-	//
-
 	try {
 		//
+
 		Logger.init();
 
 		const globalTimer = new Timer();
