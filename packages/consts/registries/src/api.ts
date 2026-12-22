@@ -347,6 +347,7 @@ export const API_REGISTRY = Object.freeze({
 		RIDES_FAVORITES: `${getModuleConfig('operation', 'api_url')}/rides/favorites`,
 		RIDES_LIST: `${getModuleConfig('operation', 'api_url')}/rides/list`,
 		RIDES_LIST_AGENCIES: `${getModuleConfig('operation', 'api_url')}/rides/list-agencies`,
+		RIDES_VEHICLES_MAP: `${getModuleConfig('operation', 'api_url')}/rides/vehicles-map`,
 
 		// SAMS
 		SAMS_APEX_VERSIONS: `${getModuleConfig('operation', 'api_url')}/sams/apex-versions`,

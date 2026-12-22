@@ -16,6 +16,7 @@ export const MAP_ASSETS_VEHICLES = [
 	{ name: 'map-vehicle-mts-tram', sdf: false, url: ASSET_REGISTRY.shared.MAP_VEHICLES_MAP_VEHICLE_MTS_TRAM },
 	{ name: 'map-vehicle-tcb-bus', sdf: false, url: ASSET_REGISTRY.shared.MAP_VEHICLES_MAP_VEHICLE_TCB_BUS },
 	{ name: 'map-vehicle-ttsl-boat', sdf: false, url: ASSET_REGISTRY.shared.MAP_VEHICLES_MAP_VEHICLE_TTSL_BOAT },
+	{ name: 'map-vehicle-unir-bus', sdf: false, url: ASSET_REGISTRY.shared.MAP_VEHICLES_MAP_VEHICLE_UNIR_BUS },
 ] as const satisfies MapAssetType[];
 
 export type MapAssetVehicleType = (typeof MAP_ASSETS_VEHICLES)[number]['name'];
