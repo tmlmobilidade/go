@@ -1,7 +1,8 @@
 'use client';
 
 import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context';
-import { Button, Collapsible, ProcessingStatusDisplay, Section, Tag } from '@tmlmobilidade/ui';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
+import { Button, Collapsible, HasPermission, ProcessingStatusDisplay, Section, Tag } from '@tmlmobilidade/ui';
 
 /* * */
 
@@ -28,12 +29,19 @@ export function PlanDetailSectionController() {
 				<Tag label={planDetailContext.data.plan.hash || 'N/A'} variant="secondary" />
 				<Tag label={planDetailContext.data.plan.apps?.rides_feeder?.last_hash || 'N/A'} variant="secondary" />
 
-				<Button
-					disabled={planDetailContext.flags.isReadOnly}
-					label="Reprocessar Plano"
-					loading={planDetailContext.flags.isSaving}
-					onClick={planDetailContext.actions.controllerReprocessPlan}
-				/>
+				<HasPermission
+					action={PermissionCatalog.all.plans.actions.update_controller}
+					resourceKey="agency_ids"
+					scope={PermissionCatalog.all.plans.scope}
+					value={planDetailContext.data.plan.agency_id}
+				>
+					<Button
+						disabled={planDetailContext.flags.isReadOnly}
+						label="Resetar checkpoints de processamento"
+						loading={planDetailContext.flags.isSaving}
+						onClick={planDetailContext.actions.controllerReprocessPlan}
+					/>
+				</HasPermission>
 
 			</Section>
 		</Collapsible>
