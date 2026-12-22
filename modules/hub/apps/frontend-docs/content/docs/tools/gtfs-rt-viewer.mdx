@@ -1,0 +1,22 @@
+---
+title: Visualizador GTFS-RT
+description: Consulta posições de veículos, atualizações de viagens e alertas de serviço a partir de um URL ou de um ficheiro Protobuf.
+---
+
+<a href="/hub/docs/assets/tools/gtfs-rt-viewer/index.html" target="_blank" rel="noopener noreferrer">Abrir o Visualizador GTFS-RT</a>
+
+Escolhe **PT**, **EN** ou **ES** no cabeçalho. A aplicação abre com as posições dos veículos da Área Metropolitana de Lisboa fornecidas pelo GO. Por predefinição, consulta os dados a cada 30 segundos.
+
+## Encontrar uma viagem
+
+1. Em **Veículos**, escolhe uma linha visível na tabela e escreve o respetivo identificador na pesquisa. O mapa mostra as posições que correspondem à pesquisa.
+2. Seleciona uma linha da tabela ou um ponto no mapa. Abre **Ver JSON da entidade** para confirmar o valor de `trip_id` quando disponível.
+3. Usa **Ver todas as posições** para voltar ao conjunto filtrado. Para consultar uma atualização de cada vez, escolhe **Desligado** junto a **Atualizar**.
+
+## Consultar outra fonte
+
+Cola um URL HTTPS direto, sem credenciais nem redirecionamentos, em **URL dos dados** e seleciona **Carregar dados**. A consulta tem um limite de 20 segundos. Se o servidor bloquear o acesso do navegador (CORS), descarrega o ficheiro `.pb` e seleciona **Abrir ficheiro**.
+
+O limite é de 32 MiB, incluindo após a descompressão de ficheiros gzip. Cada consulta mostra apenas os dados recebidos nessa resposta. As horas seguem o fuso horário do navegador.
+
+O navegador lê o ficheiro localmente. Mesmo ao abrir um ficheiro, o mapa pede estilos e mosaicos ao GO Maps, o que permite ao serviço inferir a zona aproximada em análise. Sem ligação, podes consultar a tabela e o JSON. O navegador guarda apenas as preferências de idioma e tema, se permitir o armazenamento local.
