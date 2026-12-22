@@ -55,6 +55,8 @@ export async function parsePlanTask(planData: Plan) {
 		runFn: async () => await setPlanStatus(planData._id, 'rides_feeder', 'processing'),
 	});
 
+	let importedGtfsSql: GtfsStrictV30SQLTables | undefined;
+
 	Logger.success(`Processing started: feed_start_date: ${planData.active_from} | feed_end_date: ${planData.active_until}`);
 	Logger.spacer(1);
 
@@ -72,9 +74,6 @@ export async function parsePlanTask(planData: Plan) {
 			source: {
 				url: operationFileUrl,
 			},
-			sqlite_config: {
-				memory: true,
-			},
 			time_range: {
 				date_range: {
 					end: planData.active_until,
@@ -83,7 +82,7 @@ export async function parsePlanTask(planData: Plan) {
 			},
 		};
 
-		const importedGtfsSql = await importGtfsToDatabase<GtfsStrictV30SQLTables>(importConfig);
+		importedGtfsSql = await importGtfsToDatabase<GtfsStrictV30SQLTables>(importConfig);
 
 		// Staging indexes are dropped by the importer; index the final lookup tables.
 		importedGtfsSql._db.databaseInstance.exec(`
@@ -336,12 +335,6 @@ export async function parsePlanTask(planData: Plan) {
 			await ridesWriter.flush();
 
 			//
-			// Cleanup the saved entities to avoid
-			// storing so much data on disk.
-
-			importedGtfsSql._db.cleanup();
-
-			//
 			// Log progress
 
 			Logger.info({ message: `Saved ${savedRideIds.size} Rides and ${savedHashedTripIds.size} HashedTrips in ${outputsTimer.get()}.` });
@@ -371,6 +364,7 @@ export async function parsePlanTask(planData: Plan) {
 		await setPlanStatus(planData._id, 'rides_feeder', 'error');
 		throw error;
 	} finally {
+		importedGtfsSql?.cleanup();
 		heartbeat.stop();
 	}
 };

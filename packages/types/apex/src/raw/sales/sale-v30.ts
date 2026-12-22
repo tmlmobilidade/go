@@ -55,7 +55,7 @@ export const RawApexTransactionSaleV30PayloadSchema = z.object({
 	}),
 	transactionInfo: z.object({
 		apexTransactionType: z.literal(3),
-		apexTransactionVersion: z.string(),
+		apexTransactionVersion: z.literal('3.0'),
 		transactionDate: z.string(),
 		transactionGroupId: z.string(),
 		transactionId: z.string(),

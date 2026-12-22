@@ -235,12 +235,12 @@ func TestRequestedRulesThroughGraph(t *testing.T) {
 		{name: "shapes table missing for segment length", rule: "shapes_shape_dist_traveled_segment_max_geo_length", setup: "CREATE TABLE trips (trip_id TEXT)"},
 		{name: "shape maximum distance matches geographic length", rule: "shapes_shape_dist_traveled_equals_geo_length", setup: `CREATE TABLE shapes (shape_id TEXT, shape_pt_sequence TEXT, shape_pt_lat TEXT, shape_pt_lon TEXT, shape_dist_traveled TEXT);
 			INSERT INTO shapes VALUES
-			('fits', '10', '0', '.001', '.1112'), ('long', '10', '0', '.001', '.240'),
-			('fits', '2', '0', '0', '0'), ('fits', '20', '.001', '.001', '.2224'),
-			('long', '2', '0', '0', '.240'), ('long', '20', '.001', '.001', '.2224'),
-			('short', '1', '0', '0', '0'), ('short', '2', '0', '.001', '.101'),
-			('within', '1', '0', '0', '0'), ('within', '2', '0', '.001', '.102'),
-			('boundary', '1', '0', '0', '0'), ('boundary', '2', '0', '0', '.010'),
+			('fits', '10', '0', '.001', '111.2'), ('long', '10', '0', '.001', '240'),
+			('fits', '2', '0', '0', '0'), ('fits', '20', '.001', '.001', '222.4'),
+			('long', '2', '0', '0', '240'), ('long', '20', '.001', '.001', '222.4'),
+			('short', '1', '0', '0', '0'), ('short', '2', '0', '.001', '101'),
+			('within', '1', '0', '0', '0'), ('within', '2', '0', '.001', '102'),
+			('boundary', '1', '0', '0', '0'), ('boundary', '2', '0', '0', '10'),
 			('invalid coordinates', '1', '0', '0', '0'), ('invalid coordinates', '2', '91', '0', '1'),
 			('ambiguous sequence', '1', '0', '0', '0'), ('ambiguous sequence', '01', '0', '.001', '1'),
 			('invalid sequence', '1', '0', '0', '0'), ('invalid sequence', 'x', '0', '.001', '1'),
@@ -248,6 +248,12 @@ func TestRequestedRulesThroughGraph(t *testing.T) {
 			('one point', '1', '0', '0', '1'),
 			('zero distance', '1', '0', '0', '0'), ('zero distance', '2', '0', '.001', '0');`,
 			file: "shapes", field: "shape_dist_traveled", rows: [][]int{{1, 4}, {7}, {21, 22}}},
+		{name: "shape distance input is meters rather than kilometers", rule: "shapes_shape_dist_traveled_equals_geo_length", setup: `CREATE TABLE shapes (shape_id TEXT, shape_pt_sequence TEXT, shape_pt_lat TEXT, shape_pt_lon TEXT, shape_dist_traveled TEXT);
+			INSERT INTO shapes VALUES ('a', '1', '0', '0', '0'), ('a', '2', '0', '.001', '.1112');`,
+			file: "shapes", field: "shape_dist_traveled", rows: [][]int{{1}}},
+		{name: "shape distance above ten meter tolerance", rule: "shapes_shape_dist_traveled_equals_geo_length", setup: `CREATE TABLE shapes (shape_id TEXT, shape_pt_sequence TEXT, shape_pt_lat TEXT, shape_pt_lon TEXT, shape_dist_traveled TEXT);
+			INSERT INTO shapes VALUES ('a', '1', '0', '0', '0'), ('a', '2', '0', '0', '10.01');`,
+			file: "shapes", field: "shape_dist_traveled", rows: [][]int{{1}}},
 		{name: "shape distance column missing for length comparison", rule: "shapes_shape_dist_traveled_equals_geo_length", setup: "CREATE TABLE shapes (shape_id TEXT, shape_pt_sequence TEXT, shape_pt_lat TEXT, shape_pt_lon TEXT); INSERT INTO shapes VALUES ('a', '1', '0', '0'), ('a', '2', '0', '.001')"},
 		{name: "shapes table missing for length comparison", rule: "shapes_shape_dist_traveled_equals_geo_length", setup: "CREATE TABLE trips (trip_id TEXT)"},
 		{name: "shape sequence unique within each shape", rule: "shapes_shape_pt_sequence_strictly_increasing", setup: `CREATE TABLE shapes (shape_id TEXT, shape_pt_sequence TEXT);
@@ -275,7 +281,7 @@ func TestRequestedRulesThroughGraph(t *testing.T) {
 			CREATE TABLE stop_times (trip_id TEXT, stop_sequence TEXT, shape_dist_traveled TEXT);
 			INSERT INTO stop_times VALUES ('a', '1', '0'), ('a', '2', '10'), ('b', '1', '0'), ('b', '2', '11');`,
 			file: "stop_times", field: "shape_dist_traveled", rows: [][]int{{0, 1, 2, 3}}},
-		{name: "content placeholder", rule: "stops_name_matches_database", setup: "CREATE TABLE stops (stop_name TEXT); INSERT INTO stops VALUES ('A')"},
+		{name: "content comparison without modifier", rule: "stops_name_matches_database", setup: "CREATE TABLE stops (stop_name TEXT); INSERT INTO stops VALUES ('A')"},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			severity := test.severity

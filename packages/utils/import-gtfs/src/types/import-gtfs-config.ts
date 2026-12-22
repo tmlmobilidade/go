@@ -1,6 +1,5 @@
 /* * */
 
-import { type SQLiteDatabaseConfig } from '@tmlmobilidade/go-clients-sqlite';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 
 /* * */
@@ -23,18 +22,16 @@ export interface ImportGtfsConfigTimeRange {
  * Configuration passed to the Go GTFS importer as JSON.
  */
 export interface ImportGtfsConfig {
+
 	/**
 	 * Required local archive path or HTTP URL.
 	 */
 	source: ImportGtfsConfigSource
 
 	/**
-	 * Optional SQLite configuration. Defaults to a temporary database file.
-	 * Database instances cannot be shared with the Go process.
-	 * With memory: true, the result stays in memory and instancePath is ignored.
+	 * Resolve service dates and filter trips
+	 * and their dependencies. Omit for a raw import.
 	 */
-	sqlite_config?: Omit<SQLiteDatabaseConfig, 'databaseInstance'>
-
-	/** Resolve service dates and filter trips and their dependencies. Omit for a raw import. */
 	time_range?: ImportGtfsConfigTimeRange
+
 }

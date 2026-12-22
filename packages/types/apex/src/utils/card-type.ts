@@ -1,5 +1,6 @@
 /* * */
 
+import { StringOrNumberAsStringSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
 /* * */
@@ -194,6 +195,6 @@ export const ApexCardTypeValues = [
 
 ] as const;
 
-export const ApexCardTypeSchema = z.enum(ApexCardTypeValues);
+export const ApexCardTypeSchema = StringOrNumberAsStringSchema.pipe(z.enum(ApexCardTypeValues));
 
 export type ApexCardType = z.infer<typeof ApexCardTypeSchema>;

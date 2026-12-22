@@ -49,11 +49,11 @@
 		"@tmlmobilidade/interfaces": "*",
 		"@tmlmobilidade/strings": "*",
 		"@tmlmobilidade/writers": "*",
-		"papaparse": "5.7.1"
+		"papaparse": "5.7.2"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
-		"@types/node": "26.6.11",
+		"@types/node": "26.6.12",
 		"resolve-tspaths": "0.8.23",
 		"typescript": "6.0.3"
 	}

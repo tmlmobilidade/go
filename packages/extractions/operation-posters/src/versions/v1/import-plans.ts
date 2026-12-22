@@ -114,7 +114,7 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 				//
 				// Cleanup the imported plan's GTFS database
 
-				if (importedGtfs !== sqlGtfs) importedGtfs._db.cleanup();
+				if (importedGtfs !== sqlGtfs) importedGtfs.cleanup();
 			}
 		}
 
@@ -173,6 +173,6 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 		//
 		// Cleanup the SQL database
 
-		sqlGtfs?._db.cleanup();
+		sqlGtfs?.cleanup();
 	}
 }

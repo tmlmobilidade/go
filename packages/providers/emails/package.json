@@ -38,14 +38,14 @@
 		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-exec": "*",
-		"nodemailer": "10.6.4",
+		"nodemailer": "10.6.10",
 		"react": "19.3.1",
-		"react-email": "6.11.19"
+		"react-email": "6.11.21"
 	},
 	"devDependencies": {
-		"@react-email/ui": "6.11.19",
+		"@react-email/ui": "6.11.21",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
-		"@types/node": "26.6.11",
+		"@types/node": "26.6.12",
 		"@types/nodemailer": "8.0.2",
 		"resolve-tspaths": "0.8.23",
 		"tsc-watch": "7.2.1",

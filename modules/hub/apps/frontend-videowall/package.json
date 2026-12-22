@@ -14,7 +14,7 @@
 		"lint:fix": "eslint --fix ./src"
 	},
 	"dependencies": {
-		"@tabler/icons-react": "3.55.0",
+		"@tabler/icons-react": "3.61.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-types-performance": "*",
 		"@tmlmobilidade/go-types-shared": "*",
@@ -22,19 +22,19 @@
 		"@tmlmobilidade/go-ui-utils": "*",
 		"@tmlmobilidade/ui": "*",
 		"@tmlmobilidade/utils": "*",
-		"next": "16.5.0",
+		"next": "16.5.3",
 		"nuqs": "2.10.3",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
-		"react-i18next": "18.0.3",
+		"react-i18next": "18.0.4",
 		"sharp": "0.35.6",
 		"swr": "2.5.1"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/geojson": "7946.0.16",
-		"@types/node": "26.6.11",
-		"@types/react": "19.3.3",
+		"@types/node": "26.6.12",
+		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
 		"typescript": "6.0.3"
 	}

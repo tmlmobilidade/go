@@ -42,12 +42,15 @@ type ImportGtfsConfig struct {
 	// Useful for application-specific extensions such as municipalities.
 	AdditionalTables []string `json:"additional_tables,omitempty"`
 
+	// RecordArchiveFiles records the recognized filenames from this import in
+	// gtfs_archive_files, including files with no CSV header.
+	RecordArchiveFiles bool `json:"-"`
+
 	// Required local archive path or HTTP URL.
 	Source ImportGtfsConfigSource `json:"source"`
 
 	// Optional SQLite configuration. Defaults to a temporary database file.
-	// ImportGtfsToDatabase exports memory databases to a temporary file.
-	// Use ImportGtfsToMemory to retain a live in-memory database instead.
+	// All databases are file-backed.
 	Sqlite_config sqlite.SQLiteDatabaseConfig `json:"sqlite_config"`
 
 	// Select active dates and keep their trips, stop times, routes, shapes, and stops.

@@ -11,7 +11,6 @@ import (
 	"slices"
 	"strings"
 
-	sqlite "github.com/tmlmobilidade/go/packages/golang/sqlite/src"
 	telemetry "github.com/tmlmobilidade/go/packages/golang/telemetry/src"
 )
 
@@ -22,7 +21,7 @@ import (
 // Raw imports do not validate required fields or GTFS relationships.
 // A nonempty time_range resolves calendars and filters trips and their dependencies.
 // Existing tables are appended to; SQL and CSV errors roll back the entire import.
-// Supplied database instances remain open. Memory databases are exported to disk.
+// Supplied database instances remain open and must be file-backed.
 func ImportGtfsToDatabase(config ImportGtfsConfig) (string, error) {
 	// Check the requested dates before downloading files or creating a database.
 	dateFilter, err := prepareDateFilter(config.Time_range)
@@ -51,16 +50,6 @@ func ImportGtfsToDatabase(config ImportGtfsConfig) (string, error) {
 		return "", err
 	}
 
-	// Persist memory databases so every successful import returns a usable file.
-	databasePath, err := databaseFilePath(database.DatabaseInstance)
-	if err != nil {
-		return "", err
-	}
-	if databasePath == "" {
-		if _, err := database.DatabaseInstance.Exec("VACUUM INTO ?", instancePath); err != nil {
-			return "", err
-		}
-	}
 	if config.Sqlite_config.DatabaseInstance == nil {
 		if err := database.DatabaseInstance.Close(); err != nil {
 			return "", err
@@ -70,48 +59,6 @@ func ImportGtfsToDatabase(config ImportGtfsConfig) (string, error) {
 	// Keep the finished output file; the caller is responsible for removing it.
 	completed = true
 	return instancePath, nil
-}
-
-// Imports into a live in-memory database without exporting a file.
-// The caller must close the returned database. A supplied instance remains caller-owned.
-func ImportGtfsToMemory(config ImportGtfsConfig) (*sqlite.SQLiteDatabase, error) {
-	// Validate dates and open the source before creating the in-memory database.
-	dateFilter, err := prepareDateFilter(config.Time_range)
-	if err != nil {
-		return nil, err
-	}
-
-	archive, cleanup, err := prepareSource(config.Source)
-	if err != nil {
-		return nil, err
-	}
-	defer cleanup()
-
-	// This entry point must keep data in memory, even if a file path was supplied.
-	config.Sqlite_config.Memory = true
-	config.Sqlite_config.InstancePath = ""
-	if config.Sqlite_config.DatabaseInstance != nil {
-		databasePath, err := databaseFilePath(config.Sqlite_config.DatabaseInstance)
-		if err != nil {
-			return nil, err
-		}
-		if databasePath != "" {
-			return nil, fmt.Errorf("ImportGtfsToMemory requires an in-memory database instance")
-		}
-	}
-
-	// Close a database we created if the import fails. A supplied database stays open.
-	database, err := sqlite.NewSQLiteDatabase(config.Sqlite_config)
-	if err != nil {
-		return nil, err
-	}
-	if err := importGtfsTables(config, database.DatabaseInstance, archive, dateFilter); err != nil {
-		if config.Sqlite_config.DatabaseInstance == nil {
-			database.DatabaseInstance.Close()
-		}
-		return nil, err
-	}
-	return database, nil
 }
 
 // Imports all recognized files as one database operation.
@@ -126,6 +73,13 @@ func importGtfsTables(config ImportGtfsConfig, instance *sql.DB, archive *zip.Re
 	// Rollback undoes unfinished work; after a successful commit it has no effect.
 	defer transaction.Rollback()
 
+	if config.RecordArchiveFiles {
+		if _, err := transaction.Exec(`CREATE TABLE IF NOT EXISTS gtfs_archive_files (name TEXT PRIMARY KEY);
+			DELETE FROM gtfs_archive_files;`); err != nil {
+			return fmt.Errorf("prepare GTFS archive file list: %w", err)
+		}
+	}
+
 	// With date filtering, load incoming rows into temporary tables first.
 	// Unique names keep them separate from existing tables in the same database.
 	staged := make(map[string]string)
@@ -136,6 +90,12 @@ func importGtfsTables(config ImportGtfsConfig, instance *sql.DB, archive *zip.Re
 		tableName, found := strings.CutSuffix(fileName, ".txt")
 		if file.FileInfo().IsDir() || !found || (!isGtfsTable(tableName) && !slices.Contains(config.AdditionalTables, tableName)) {
 			continue
+		}
+
+		if config.RecordArchiveFiles {
+			if _, err := transaction.Exec("INSERT INTO gtfs_archive_files (name) VALUES (?) ON CONFLICT (name) DO NOTHING", fileName); err != nil {
+				return fmt.Errorf("record GTFS archive file %s: %w", file.Name, err)
+			}
 		}
 
 		target := tableName

@@ -50,7 +50,7 @@ func TestCLIJSONConfig(t *testing.T) {
 	outputPath := filepath.Join(t.TempDir(), "output.db")
 	config, err := json.Marshal(map[string]any{
 		"source":        map[string]string{"url": "invalid-url"},
-		"sqlite_config": map[string]any{"instancePath": "ignored.db", "memory": true},
+		"sqlite_config": map[string]any{"instancePath": "ignored.db"},
 		"time_range": map[string]any{
 			"date_range":     map[string]int{"start": 20261001, "end": 20261031},
 			"discrete_dates": []int{20261027, 20261101},
@@ -60,8 +60,8 @@ func TestCLIJSONConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Explicit flags replace the JSON source and override both string and boolean settings.
-	command := exec.Command(binary, "-config", string(config), "-path", archivePath, "-instance-path", outputPath, "-memory=false")
+	// Explicit flags replace the JSON source and override the output path.
+	command := exec.Command(binary, "-config", string(config), "-path", archivePath, "-instance-path", outputPath)
 	var diagnostics bytes.Buffer
 	command.Stderr = &diagnostics
 	command.Env = append(os.Environ(), "ENVIRONMENT=prd")
@@ -116,22 +116,8 @@ func TestCLIJSONConfig(t *testing.T) {
 		t.Fatalf("JSON-only import failed: %v, %s", err, output)
 	}
 
-	// Memory mode emits a SQLite image instead of a path, without temporary output.
-	memoryCommand := exec.Command(binary, "-path", archivePath, "-memory")
-	memoryCommand.Env = append(os.Environ(), "ENVIRONMENT=dev", "TMPDIR="+filepath.Join(t.TempDir(), "missing"))
-	diagnostics.Reset()
-	memoryCommand.Stderr = &diagnostics
-	memoryOutput, err := memoryCommand.Output()
-	requireNoError(t, err)
-	if !strings.HasPrefix(string(memoryOutput), "SQLite format 3\x00") {
-		t.Fatalf("expected binary SQLite output, got %q", memoryOutput)
-	}
-	if !strings.Contains(diagnostics.String(), "✓ GTFS tables imported in ") {
-		t.Fatalf("missing development telemetry: %s", diagnostics.String())
-	}
-
 	// Bad JSON, unknown properties, and unsupported values must exit with code 2.
-	for _, config := range []string{"", "{", `{} {}`, `{"unknown":true}`, `{"source":{"path":3}}`, `{"sqlite_config":{"databaseInstance":{}}}`} {
+	for _, config := range []string{"", "{", `{} {}`, `{"unknown":true}`, `{"source":{"path":3}}`, `{"sqlite_config":{"databaseInstance":{}}}`, `{"source":{"path":"missing.zip"},"sqlite_config":{"memory":true}}`} {
 		command := exec.Command(binary, "-config", config)
 		command.Env = append(os.Environ(), "ENVIRONMENT=prd")
 		output, err := command.CombinedOutput()

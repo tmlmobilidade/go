@@ -9,10 +9,14 @@ import { parseRawVehicleEventPtCimbalV1 } from './pt/cimbal/v1.js';
 import { parseRawVehicleEventPtCimraCiraBuswayV1 } from './pt/cimra/cira/busway/v1.js';
 import { parseRawVehicleEventPtCimrcSitV1 } from './pt/cimrc/sit/v1.js';
 import { parseRawVehicleEventPtCimtsV1 } from './pt/cimts/v1.js';
+import { parseRawVehicleEventPtImtSigaCamV1 } from './pt/imt/siga/cam/v1.js';
+import { parseRawVehicleEventPtImtSigaHfV1 } from './pt/imt/siga/hf/v1.js';
+import { parseRawVehicleEventPtImtSigaRodoesteV1 } from './pt/imt/siga/rodoeste/v1.js';
 import { parseRawVehicleEventPtTmlCcflV1 } from './pt/tml/ccfl/v1.js';
 import { parseRawVehicleEventPtTmlCmAlsaV1 } from './pt/tml/cm/alsa/v1.js';
 import { parseRawVehicleEventPtTmlCmRlV1 } from './pt/tml/cm/rl/v1.js';
 import { parseRawVehicleEventPtTmlCmTstV1 } from './pt/tml/cm/tst/v1.js';
+import { parseRawVehicleEventPtTmlCmTstV2 } from './pt/tml/cm/tst/v2.js';
 import { parseRawVehicleEventPtTmlCmVaV1 } from './pt/tml/cm/va/v1.js';
 import { parseRawVehicleEventPtTmlCpV1 } from './pt/tml/cp/v1.js';
 import { parseRawVehicleEventPtTmlFertagusV1 } from './pt/tml/fertagus/v1.js';
@@ -37,10 +41,14 @@ export const PARSER_MAP: Record<RawVehicleEvent['version'], (vehicleEvent: RawVe
 	'pt-cimra-cira-busway-v1': parseRawVehicleEventPtCimraCiraBuswayV1,
 	'pt-cimrc-sit-v1': parseRawVehicleEventPtCimrcSitV1,
 	'pt-cimts-v1': parseRawVehicleEventPtCimtsV1,
+	'pt-imt-siga-cam-v1': parseRawVehicleEventPtImtSigaCamV1,
+	'pt-imt-siga-hf-v1': parseRawVehicleEventPtImtSigaHfV1,
+	'pt-imt-siga-rodoeste-v1': parseRawVehicleEventPtImtSigaRodoesteV1,
 	'pt-tml-ccfl-v1': parseRawVehicleEventPtTmlCcflV1,
 	'pt-tml-cm-alsa-v1': parseRawVehicleEventPtTmlCmAlsaV1,
 	'pt-tml-cm-rl-v1': parseRawVehicleEventPtTmlCmRlV1,
 	'pt-tml-cm-tst-v1': parseRawVehicleEventPtTmlCmTstV1,
+	'pt-tml-cm-tst-v2': parseRawVehicleEventPtTmlCmTstV2,
 	'pt-tml-cm-va-v1': parseRawVehicleEventPtTmlCmVaV1,
 	'pt-tml-cp-v1': parseRawVehicleEventPtTmlCpV1,
 	'pt-tml-fertagus-v1': parseRawVehicleEventPtTmlFertagusV1,

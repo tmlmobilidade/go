@@ -1,6 +1,6 @@
 /* * */
 
-import { OperationalDateIntSchema, UnixMillisecondsSchema } from '@tmlmobilidade/go-types-shared';
+import { OperationalDateIntSchema, StringOrNumberAsStringSchema, UnixMillisecondsSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
 import { ApexBankingBrandSchema } from '../utils/banking-brand.js';
@@ -10,7 +10,7 @@ import { ApexEventTypeSchema } from '../utils/event-type.js';
 
 export const SimplifiedApexBankingTapSchema = z.object({
 	_id: z.string(),
-	agency_code: z.string(),
+	agency_code: StringOrNumberAsStringSchema,
 	agency_id: z.string(),
 	apex_version: z.string(),
 	banking_tap_id: z.string(),
@@ -23,7 +23,7 @@ export const SimplifiedApexBankingTapSchema = z.object({
 	group_dimension: z.number().default(1),
 	is_ok: z.boolean(),
 	is_ok_pcgi: z.boolean(),
-	line_id: z.string().nullable().default(null),
+	line_id: StringOrNumberAsStringSchema.nullable().default(null),
 	mac_ase_counter_value: z.number(),
 	mac_sam_serial_number: z.number(),
 	operational_date: OperationalDateIntSchema,
@@ -33,7 +33,7 @@ export const SimplifiedApexBankingTapSchema = z.object({
 	stop_id: z.string(),
 	trip_id: z.string().nullable().default(null),
 	updated_at: UnixMillisecondsSchema,
-	vehicle_id: z.string().nullable().default(null),
+	vehicle_id: StringOrNumberAsStringSchema.nullable().default(null),
 }).transform((val) => {
 	// Setup the individual conditions to consider
 	// this transaction as OK or NOT OK

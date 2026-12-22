@@ -31,15 +31,15 @@
 		"@tmlmobilidade/strings": "*",
 		"@tmlmobilidade/timer": "*",
 		"@tmlmobilidade/writers": "*",
-		"papaparse": "5.7.1",
+		"papaparse": "5.7.2",
 		"yazl": "3.3.1"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-clients-sqlite": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
-		"@types/node": "26.6.11",
+		"@types/node": "26.6.12",
 		"resolve-tspaths": "0.8.23",
-		"tsx": "4.23.15",
+		"tsx": "4.23.16",
 		"typescript": "6.0.3"
 	}
 }

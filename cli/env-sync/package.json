@@ -34,13 +34,13 @@
 		"archiver": "8.0.0",
 		"chalk": "6.0.1",
 		"dotenv": "18.0.10",
-		"mongodb": "7.10.0"
+		"mongodb": "7.10.1"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/archiver": "8.0.0",
-		"@types/node": "26.6.11",
+		"@types/node": "26.6.12",
 		"resolve-tspaths": "0.8.23",
-		"tsx": "4.23.15"
+		"tsx": "4.23.16"
 	}
 }

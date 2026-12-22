@@ -27,7 +27,7 @@ func requireNoError(t *testing.T, err error) {
 }
 
 func TestSQLiteDatabase(t *testing.T) {
-	database, err := sqlite.NewSQLiteDatabase(sqlite.SQLiteDatabaseConfig{Memory: true})
+	database, err := sqlite.NewSQLiteDatabase(sqlite.SQLiteDatabaseConfig{})
 	requireNoError(t, err)
 	t.Cleanup(func() { requireNoError(t, database.Cleanup()) })
 	table, err := sqlite.RegisterTable(database, "test rows", sqlite.SQLiteTable[testRow]{
@@ -109,7 +109,7 @@ func TestSQLiteDatabase(t *testing.T) {
 }
 
 func TestSQLiteFlushRollback(t *testing.T) {
-	database, err := sqlite.NewSQLiteDatabase(sqlite.SQLiteDatabaseConfig{Memory: true})
+	database, err := sqlite.NewSQLiteDatabase(sqlite.SQLiteDatabaseConfig{})
 	requireNoError(t, err)
 	t.Cleanup(func() { requireNoError(t, database.Cleanup()) })
 	_, err = database.DatabaseInstance.Exec("CREATE TABLE items (id TEXT PRIMARY KEY, value INTEGER)")
@@ -245,9 +245,10 @@ func TestSQLiteFileCleanupAndWriter(t *testing.T) {
 }
 
 func TestSQLiteExistingInstance(t *testing.T) {
-	db, err := sql.Open("sqlite3", ":memory:")
+	instancePath := filepath.Join(t.TempDir(), "existing.db")
+	db, err := sql.Open("sqlite3", instancePath)
 	requireNoError(t, err)
-	database, err := sqlite.NewSQLiteDatabase(sqlite.SQLiteDatabaseConfig{DatabaseInstance: db, Memory: true})
+	database, err := sqlite.NewSQLiteDatabase(sqlite.SQLiteDatabaseConfig{DatabaseInstance: db, InstancePath: instancePath})
 	requireNoError(t, err)
 	t.Cleanup(func() { requireNoError(t, database.Cleanup()) })
 	if database.DatabaseInstance != db {
