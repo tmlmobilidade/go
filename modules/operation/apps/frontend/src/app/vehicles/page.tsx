@@ -1,9 +1,9 @@
+'use client';
+
+import { NoDataLabel } from '@tmlmobilidade/ui';
+
 /* * */
 
-import { VehiclesListMap } from '@/components/vehicles/list/VehiclesListMap';
-
-/* * */
-
-export default async function Page() {
-	return <VehiclesListMap />;
+export default function Page() {
+	return <NoDataLabel />;
 }

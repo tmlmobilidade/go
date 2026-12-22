@@ -133,8 +133,10 @@
 			"title": "Identification"
 		},
 		"VehiclesDetailMap": {
+			"load_error": "Could not load the vehicle position.",
 			"no_position": "No position available for this vehicle.",
-			"title": "Last reported position"
+			"stale_position": "No recent updates",
+			"title": "Last position"
 		},
 		"VehiclesDetailSpecifications": {
 			"fields": {

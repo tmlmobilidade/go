@@ -1,13 +1,4 @@
 /* * */
-/* VEHICLE DETAILS */
-
-.pane {
-	container-type: inline-size;
-	width: 100%;
-	height: 100%;
-}
-
-/* * */
 /* Keep at least 200px for each input as the detail pane is resized. */
 
 .identification,
