@@ -1,6 +1,7 @@
 'use client';
 
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type Plan } from '@tmlmobilidade/go-types-operation';
 import { Button, fetchApiData, IdTag, Label, ProcessingStatusDisplay, Section, Surface, Tag, useHandleAction } from '@tmlmobilidade/ui';
 
 import { usePlansDetailData } from '../use-plans-detail-data';
@@ -15,7 +16,7 @@ export function PlanDetailSectionAdminOrganizer() {
 	// A. Setup variables
 
 	const { planId } = usePlansDetailPlanId();
-	const { data: planData } = usePlansDetailData();
+	const { data: planData, mutate: mutatePlanData } = usePlansDetailData();
 
 	//
 	// B. Transform data
@@ -26,8 +27,10 @@ export function PlanDetailSectionAdminOrganizer() {
 	// C. Handle actions
 
 	const { action: handleClearOrganizerHash, isLoading } = useHandleAction({
-		fetchFn: async () => fetchApiData({ method: 'POST', url: API_REGISTRY.operation.PLANS_DETAIL_ADMIN_ORGANIZER_CLEAR_HASH(planId) }),
-		onSuccess: () => null,
+		fetchFn: async () => fetchApiData<Plan>({ method: 'POST', url: API_REGISTRY.operation.PLANS_DETAIL_ADMIN_ORGANIZER_CLEAR_HASH(planId) }),
+		onSuccess: (response) => {
+			mutatePlanData(response);
+		},
 	});
 
 	//
@@ -38,7 +41,7 @@ export function PlanDetailSectionAdminOrganizer() {
 			<Section gap="sm">
 				<Label caps>organizer</Label>
 				<IdTag id={planData?.apps?.organizer?.last_hash || 'N/A'} copyOnClick />
-				<Tag label={isSameHash ? 'MATCH' : 'MISMATCH'} variant={isSameHash ? 'success' : 'danger'} filled />
+				<Tag label={isSameHash ? 'MATCH' : 'MISMATCH'} variant={isSameHash ? 'success' : 'warning'} filled />
 				<ProcessingStatusDisplay value={planData?.apps?.organizer?.status} />
 				<Button label="Clear organizer hash" loading={isLoading} onClick={handleClearOrganizerHash} />
 			</Section>

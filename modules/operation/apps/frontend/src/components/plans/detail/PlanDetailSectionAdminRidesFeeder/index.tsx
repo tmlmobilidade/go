@@ -1,6 +1,7 @@
 'use client';
 
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type Plan } from '@tmlmobilidade/go-types-operation';
 import { Button, fetchApiData, IdTag, Label, ProcessingStatusDisplay, Section, Surface, Tag, useHandleAction } from '@tmlmobilidade/ui';
 
 import { usePlansDetailData } from '../use-plans-detail-data';
@@ -15,7 +16,7 @@ export function PlanDetailSectionAdminRidesFeeder() {
 	// A. Setup variables
 
 	const { planId } = usePlansDetailPlanId();
-	const { data: planData } = usePlansDetailData();
+	const { data: planData, mutate: mutatePlanData } = usePlansDetailData();
 
 	//
 	// B. Transform data
@@ -26,8 +27,10 @@ export function PlanDetailSectionAdminRidesFeeder() {
 	// C. Handle actions
 
 	const { action: handleClearRidesFeederHash, isLoading } = useHandleAction({
-		fetchFn: async () => fetchApiData({ method: 'POST', url: API_REGISTRY.operation.PLANS_DETAIL_ADMIN_RIDES_FEEDER_CLEAR_HASH(planId) }),
-		onSuccess: () => null,
+		fetchFn: async () => fetchApiData<Plan>({ method: 'POST', url: API_REGISTRY.operation.PLANS_DETAIL_ADMIN_RIDES_FEEDER_CLEAR_HASH(planId) }),
+		onSuccess: (response) => {
+			mutatePlanData(response);
+		},
 	});
 
 	//
@@ -38,7 +41,7 @@ export function PlanDetailSectionAdminRidesFeeder() {
 			<Section gap="sm">
 				<Label caps>rides_feeder</Label>
 				<IdTag id={planData?.apps?.rides_feeder?.last_hash || 'N/A'} copyOnClick />
-				<Tag label={isSameHash ? 'MATCH' : 'MISMATCH'} variant={isSameHash ? 'success' : 'danger'} filled />
+				<Tag label={isSameHash ? 'MATCH' : 'MISMATCH'} variant={isSameHash ? 'success' : 'warning'} filled />
 				<ProcessingStatusDisplay value={planData?.apps?.rides_feeder?.status} />
 				<Button label="Clear rides_feeder hash" loading={isLoading} onClick={handleClearRidesFeederHash} />
 			</Section>

@@ -4,6 +4,7 @@ import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSucce
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { type Plan } from '@tmlmobilidade/go-types-operation';
 import { hasPermissionResource } from '@tmlmobilidade/go-types-permissions';
+import { Dates } from '@tmlmobilidade/go-utils-dates';
 
 /**
  * Resets the saved processing hashes for a plan by ID.
@@ -56,24 +57,16 @@ export async function adminRidesFeederClearHashHandler(request: FastifyRequest<{
 
 	const plansCollection = await goDb.operation.plans.getCollection();
 
-	const updateResult = await plansCollection.updateOne(
+	await plansCollection.updateOne(
 		{ _id: request.params.id, is_locked: { $ne: true } },
 		{
 			$set: {
-				'apps.organizer.last_hash': null,
 				'apps.rides_feeder.last_hash': null,
+				'apps.rides_feeder.status': 'waiting',
+				'apps.rides_feeder.timestamp': Dates.now('utc').unix_milliseconds,
 			},
 		},
 	);
-
-	if (!updateResult.matchedCount) {
-		const latestPlan = await goDb.operation.plans.findById(request.params.id);
-
-		return sendErrorApiResponse(reply, {
-			error: latestPlan ? 'Cannot reset processing checkpoints for a locked plan.' : `Plan with ID ${request.params.id} not found`,
-			status_code: latestPlan ? '409' : '404',
-		});
-	}
 
 	const updatedPlan = await goDb.operation.plans.findById(request.params.id);
 
