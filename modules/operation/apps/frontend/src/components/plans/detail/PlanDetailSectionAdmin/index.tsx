@@ -1,7 +1,10 @@
 'use client';
 
 import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context';
-import { Button, Collapsible, ProcessingStatusDisplay, Section, Tag } from '@tmlmobilidade/ui';
+import { Collapsible, IdTag, Label, Section, Surface } from '@tmlmobilidade/ui';
+
+import { PlanDetailSectionAdminOrganizer } from '../PlanDetailSectionAdminOrganizer';
+import { PlanDetailSectionAdminRidesFeeder } from '../PlanDetailSectionAdminRidesFeeder';
 
 /* * */
 
@@ -18,22 +21,21 @@ export function PlanDetailSectionAdmin() {
 
 	return (
 		<Collapsible
-			description="Configurações relacionadas com a conversão deste plano em Rides."
-			title="Definições SLA"
+			description="Configurações avançadas."
+			title="Admin"
 		>
 			<Section gap="sm">
 
-				<ProcessingStatusDisplay value={planDetailContext.data.plan.apps?.rides_feeder?.status} />
+				<Surface variant="primary" elevated>
+					<Section gap="sm">
+						<Label caps>Plan Unique Hash</Label>
+						<IdTag id={planDetailContext.data.plan.hash || 'N/A'} copyOnClick />
+					</Section>
+				</Surface>
 
-				<Tag label={planDetailContext.data.plan.hash || 'N/A'} variant="secondary" />
-				<Tag label={planDetailContext.data.plan.apps?.rides_feeder?.last_hash || 'N/A'} variant="secondary" />
+				<PlanDetailSectionAdminOrganizer />
 
-				<Button
-					disabled={planDetailContext.flags.isReadOnly}
-					label="Resetar checkpoints de processamento"
-					loading={planDetailContext.flags.isSaving}
-					onClick={planDetailContext.actions.controllerReprocessPlan}
-				/>
+				<PlanDetailSectionAdminRidesFeeder />
 
 			</Section>
 		</Collapsible>

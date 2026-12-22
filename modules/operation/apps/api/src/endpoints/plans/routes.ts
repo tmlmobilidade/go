@@ -2,8 +2,9 @@
 
 import { authorizationMiddleware, FastifyService } from '@tmlmobilidade/go-clients-fastify';
 
+import { adminOrganizerClearHashHandler } from './handlers/admin-organizer-clear-hash.js';
+import { adminRidesFeederClearHashHandler } from './handlers/admin-rides-feeder-clear-hash.js';
 import { changeOperationGtfsHandler } from './handlers/change-operation-gtfs.js';
-import { controllerReprocessPlanHandler } from './handlers/controller-reprocess-plan.js';
 import { deleteApexConfigHandler } from './handlers/delete-apex-config.js';
 import { deletePlanHandler } from './handlers/delete-plan.js';
 import { downloadApexConfigHandler } from './handlers/download-apex-config.js';
@@ -42,8 +43,6 @@ server.register(
 
 		instance.get('/:id/lock', { preHandler: authorizationMiddleware('plans', ['lock']) }, lockPlanHandler);
 
-		instance.post('/:id/controller-reprocess', { preHandler: authorizationMiddleware('plans', ['update_controller']) }, controllerReprocessPlanHandler);
-
 		instance.delete('/:id', { preHandler: authorizationMiddleware('plans', ['delete']) }, deletePlanHandler);
 
 		instance.post('/:id/change-gtfs', { preHandler: authorizationMiddleware('plans', ['update_gtfs_plan']) }, changeOperationGtfsHandler);
@@ -74,6 +73,13 @@ server.register(
 		instance.get('/:id/operation-gtfs-normalized', { preHandler: authorizationMiddleware('plans', ['read']) }, getOperationGtfsNormalizedHandler);
 
 		instance.get('/:id/operation-gtfs-normalized/download', { preHandler: authorizationMiddleware('plans', ['read']) }, downloadOperationGtfsNormalizedHandler);
+
+		//
+		// Admin
+
+		instance.post('/:id/admin-rides-feeder-clear-hash', { preHandler: authorizationMiddleware('plans', ['admin']) }, adminRidesFeederClearHashHandler);
+
+		instance.post('/:id/admin-organizer-clear-hash', { preHandler: authorizationMiddleware('plans', ['admin']) }, adminOrganizerClearHashHandler);
 
 		next();
 	},
