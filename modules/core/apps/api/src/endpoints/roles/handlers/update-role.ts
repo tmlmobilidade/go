@@ -13,6 +13,9 @@ import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 export async function updateRoleHandler(request: FastifyRequest<{ Body: UpdateRoleDto, Params: { id: string } }>, reply: FastifyReply<Role>) {
 	//
 
+	//
+	// Sanitize the permissions provided in the request body
+
 	if (!request.body.permissions) {
 		return sendErrorApiResponse(reply, {
 			error: 'Permissions are required',
@@ -21,6 +24,9 @@ export async function updateRoleHandler(request: FastifyRequest<{ Body: UpdateRo
 	}
 
 	const sanitizedPermissions = PermissionCatalog.sanitize(request.body.permissions);
+
+	//
+	// Update the role in the database with the sanitized permissions and the user who performed the update
 
 	const updatedRole = await goDb.core.roles.updateOne({ _id: request.params.id }, {
 		...request.body,
