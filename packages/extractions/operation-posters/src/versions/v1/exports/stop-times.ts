@@ -28,8 +28,8 @@ export async function exportStopTimesFile(context: OperationPostersV1Context, sq
 		const data = StopTimesSchema.parse({
 			arrival_time: stopTimeData.arrival_time,
 			departure_time: stopTimeData.departure_time,
-			drop_off_type: '0',
-			pickup_type: '0',
+			drop_off_type: stopTimeData.drop_off_type ?? 0,
+			pickup_type: stopTimeData.pickup_type ?? 0,
 			shape_dist_traveled: Number(stopTimeData.shape_dist_traveled ?? 0),
 			stop_id: stopTimeData.stop_id,
 			stop_sequence: Number(stopTimeData.stop_sequence ?? 0),
