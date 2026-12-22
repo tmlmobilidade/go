@@ -4,7 +4,7 @@ import { PlanDetailFootnote } from '@/components/plans/detail/PlanDetailFootnote
 import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context';
 import { PlanDetailHeader } from '@/components/plans/detail/PlanDetailHeader';
 import { PlanDetailSectionActiveDates } from '@/components/plans/detail/PlanDetailSectionActiveDates';
-import { PlanDetailSectionController } from '@/components/plans/detail/PlanDetailSectionController';
+import { PlanDetailSectionAdmin } from '@/components/plans/detail/PlanDetailSectionAdmin';
 import { PlansDetailSectionApexConfig } from '@/components/plans/detail/PlansDetailSectionApexConfig';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { ErrorDisplay, HasPermission, LoadingOverlay, Pane } from '@tmlmobilidade/ui';
@@ -49,16 +49,14 @@ export function PlanDetail() {
 			</HasPermission>
 
 			<HasPermission
-				action={PermissionCatalog.all.plans.actions.read_controller}
+				action={PermissionCatalog.all.plans.actions.admin}
 				resourceKey="agency_ids"
 				scope={PermissionCatalog.all.plans.scope}
 				value={planDetailContext.data.plan.agency_id}
 			>
-				<PlanDetailSectionController />
+				<PlanDetailSectionAdmin />
 			</HasPermission>
 			<PlanDetailFootnote />
 		</Pane>
 	);
-
-	//
 }

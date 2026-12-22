@@ -137,7 +137,7 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 	});
 
 	const { action: handleControllerReprocessPlan, isLoading: isReprocessing } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Plan>({ url: API_REGISTRY.operation.PLANS_DETAIL_CONTROLLER_REPROCESS(planId) }),
+		fetchFn: async () => await fetchApiData<Plan>({ method: 'POST', url: API_REGISTRY.operation.PLANS_DETAIL_CONTROLLER_REPROCESS(planId) }),
 		onSuccess: () => {
 			form.resetDirty();
 			planMutate();
