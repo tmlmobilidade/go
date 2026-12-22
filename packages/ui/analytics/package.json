@@ -40,8 +40,8 @@
 		"safari >= 17.5"
 	],
 	"dependencies": {
-		"@amplitude/analytics-browser": "2.55.1",
-		"@amplitude/plugin-session-replay-browser": "1.39.6",
+		"@amplitude/analytics-browser": "2.55.2",
+		"@amplitude/plugin-session-replay-browser": "1.40.0",
 		"@tmlmobilidade/go-types-core": "*",
 		"react": "19.3.1"
 	},

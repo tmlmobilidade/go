@@ -24,7 +24,7 @@
 	],
 	"dependencies": {
 		"@fumadocs-editor/studio": "latest",
-		"@tabler/icons-react": "3.60.0",
+		"@tabler/icons-react": "3.61.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-ui-styles": "*",
@@ -38,7 +38,7 @@
 		"react-dom": "19.3.1",
 		"rehype-katex": "7.0.1",
 		"remark-math": "6.0.0",
-		"shiki": "4.6.1"
+		"shiki": "4.7.0"
 	},
 	"devDependencies": {
 		"@tailwindcss/postcss": "4.3.5",

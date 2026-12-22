@@ -53,7 +53,7 @@ export async function buildNetwork(agencyId: string, currentDate: OperationalDat
 			const stops = await syncStops(plan, importedGtfsSql, context, stopAliases);
 			await syncLinesRoutesPatterns(plan, importedGtfsSql, context, stops);
 		} finally {
-			importedGtfsSql._db.cleanup();
+			importedGtfsSql.cleanup();
 		}
 	}
 
