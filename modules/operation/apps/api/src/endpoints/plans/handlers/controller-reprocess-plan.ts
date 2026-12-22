@@ -17,6 +17,7 @@ export async function controllerReprocessPlanHandler(request: FastifyRequest<{ P
 	// Update the plan data
 
 	await setPlanStatus(request.params.id, 'rides_feeder', 'waiting');
+	await setPlanStatus(request.params.id, 'plans_statistics', 'waiting');
 
 	const updatedPlan = await goDb.operation.plans.findById(request.params.id);
 

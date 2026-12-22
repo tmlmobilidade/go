@@ -65,6 +65,13 @@ export async function approveGtfsValidationHandler(request: FastifyRequest<{ Par
 				status: 'waiting',
 				timestamp: null,
 			},
+			plans_statistics: {
+				last_hash: null,
+				message: null,
+				statistics: null,
+				status: 'waiting',
+				timestamp: null,
+			},
 			rides_feeder: {
 				last_hash: null,
 				message: null,
