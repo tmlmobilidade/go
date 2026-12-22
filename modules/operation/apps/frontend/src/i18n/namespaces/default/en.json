@@ -109,22 +109,6 @@
 		"RidesListHeader": {
 			"export": "Export rides",
 			"title": "Rides"
-		},
-		"RidesListMap": {
-			"empty": "No paths or vehicle positions for the selected rides.",
-			"error": "Some map data could not be loaded.",
-			"loaded": "{loaded} of {total} rides loaded",
-			"loading": "Loading rides…",
-			"refresh_error": "Map update failed. Showing the previous results.",
-			"schedules": "Planned schedules ({count})",
-			"vehicles": "Running vehicles ({count})"
-		},
-		"RidesListMapPopup": {
-			"close": "Close",
-			"open": "View ride {id}",
-			"scheduled": "Scheduled departure and arrival",
-			"stop": "Stop {sequence} · {name} ({id}) · Planned time",
-			"title": "Planned schedules ({count})"
 		}
 	},
 	"plans": {

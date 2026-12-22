@@ -133,10 +133,8 @@
 			"title": "Identificación"
 		},
 		"VehiclesDetailMap": {
-			"load_error": "No se pudo cargar la posición del vehículo.",
 			"no_position": "No hay ninguna posición disponible para este vehículo.",
-			"stale_position": "Sin actualizaciones recientes",
-			"title": "Última posición"
+			"title": "Última posición registrada"
 		},
 		"VehiclesDetailSpecifications": {
 			"fields": {
