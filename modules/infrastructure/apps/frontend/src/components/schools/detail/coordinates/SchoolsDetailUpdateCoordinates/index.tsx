@@ -26,7 +26,7 @@ export function SchoolsDetailUpdateCoordinates() {
 	//
 	// B. Setup flags
 
-	const canUpdateCoordinates = PermissionCatalog.hasPermission(mePermissions ?? [], PermissionCatalog.all.schools.scope, PermissionCatalog.all.schools.actions.update);
+	const canUpdateCoordinates = PermissionCatalog.hasPermission(mePermissions ?? [], PermissionCatalog.all.schools.scope, PermissionCatalog.all.schools.actions.edit_coordinates);
 
 	//
 	// C. Transform data

@@ -7,6 +7,7 @@ import { z } from 'zod';
 const SchoolsPermissionActionsValues = [
 	'create',
 	'delete',
+	'edit_coordinates',
 	'read',
 	'lock',
 	'update',

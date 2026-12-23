@@ -10,7 +10,7 @@ import { type Location } from '@tmlmobilidade/go-types-locations';
 /**
  * Updates the coordinates of a School and of its main entrance by ID,
  * and resolves the school location (administrative divisions) from its new coordinates.
- * The route middleware already ensures the user can update schools.
+ * The route middleware already ensures the user can edit school coordinates.
  * @param request The request object containing the school ID in the params and the coordinates in the body
  * @param reply The reply object
  */

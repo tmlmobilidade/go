@@ -17,7 +17,7 @@ const server = FastifyService.getInstance().server;
 
 /**
  * Schools endpoints. Schools can be listed and viewed with the 'read' action
- * on the 'schools' scope, and their coordinates updated with the 'update' action.
+ * on the 'schools' scope, and their coordinates updated with the 'edit_coordinates' action.
  */
 server.register(
 	(instance, opts, next) => {
@@ -40,7 +40,7 @@ server.register(
 		// Update the coordinates of a school by ID
 		instance.put(
 			'/update-coordinates/:id',
-			{ preHandler: authorizationMiddleware(PermissionCatalog.all.schools.scope, [PermissionCatalog.all.schools.actions.update]) },
+			{ preHandler: authorizationMiddleware(PermissionCatalog.all.schools.scope, [PermissionCatalog.all.schools.actions.edit_coordinates]) },
 			updateSchoolCoordinatesHandler,
 		);
 
