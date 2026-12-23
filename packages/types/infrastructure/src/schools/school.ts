@@ -1,5 +1,5 @@
 /* * */
-import { BaseDocumentSchema, PublishStatusSchema, UnixMillisecondsSchema } from '@tmlmobilidade/go-types-shared';
+import { BaseDocumentSchema, OperationalDateSchema, PublishStatusSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
 /* * */
@@ -24,7 +24,7 @@ export const SchoolSchema = BaseDocumentSchema.extend({
 	municipality_id: z.string(),
 	municipality_name: z.string(),
 	name: z.string(),
-	nature: z.string(),
+	nature: z.enum(['public', 'private']),
 	other: z.boolean().default(false),
 	parish_name: z.string(),
 	period_organization: z.enum(['semester', 'trimester']),
@@ -38,7 +38,7 @@ export const SchoolSchema = BaseDocumentSchema.extend({
 	stops: z.array(z.string()).default([]),
 	university: z.boolean().default(false),
 	url: z.union([z.string().url(), z.literal('')]).nullable().default(null),
-	validation_date: UnixMillisecondsSchema.nullable().default(null),
+	validation_date: OperationalDateSchema.nullable().default(null),
 });
 
 export type School = z.infer<typeof SchoolSchema>;

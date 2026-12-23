@@ -57,7 +57,11 @@
 					"label": "Name"
 				},
 				"nature": {
-					"label": "Nature"
+					"label": "Nature",
+					"options": {
+						"private": "Private",
+						"public": "Public"
+					}
 				},
 				"period_organization": {
 					"label": "Term organization",

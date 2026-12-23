@@ -57,7 +57,11 @@
 					"label": "Nombre"
 				},
 				"nature": {
-					"label": "Naturaleza"
+					"label": "Naturaleza",
+					"options": {
+						"private": "Privada",
+						"public": "Pública"
+					}
 				},
 				"period_organization": {
 					"label": "Periodo de organización",

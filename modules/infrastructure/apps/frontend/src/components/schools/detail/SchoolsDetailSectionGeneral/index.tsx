@@ -7,7 +7,9 @@ import { useTranslation } from 'react-i18next';
 
 /* * */
 
-const textFields = ['code', 'name', 'nature', 'grouping', 'email', 'url'] as const;
+const textFields = ['code', 'name', 'grouping', 'email', 'url'] as const;
+
+const natureValues = ['public', 'private'] as const;
 
 const periodOrganizationValues = ['semester', 'trimester'] as const;
 
@@ -24,6 +26,11 @@ export function SchoolsDetailSectionGeneral() {
 
 	//
 	// B. Transform data
+
+	const natureOptions = useMemo(() => natureValues.map(value => ({
+		label: t(`schools:detail.SchoolsDetailSectionGeneral.fields.nature.options.${value}`),
+		value,
+	})), [t]);
 
 	const periodOrganizationOptions = useMemo(() => periodOrganizationValues.map(value => ({
 		label: t(`schools:detail.SchoolsDetailSectionGeneral.fields.period_organization.options.${value}`),
@@ -49,6 +56,12 @@ export function SchoolsDetailSectionGeneral() {
 							readOnly
 						/>
 					))}
+					<Select
+						data={natureOptions}
+						label={t('schools:detail.SchoolsDetailSectionGeneral.fields.nature.label')}
+						value={data?.nature}
+						readOnly
+					/>
 					<Select
 						data={periodOrganizationOptions}
 						label={t('schools:detail.SchoolsDetailSectionGeneral.fields.period_organization.label')}
