@@ -103,11 +103,8 @@
 			"title": "Location"
 		},
 		"SchoolsDetailSectionOperations": {
-			"description": "Validation status, activity and associated stops.",
+			"description": "Validation status and associated stops.",
 			"fields": {
-				"is_active": {
-					"label": "Active school"
-				},
 				"stops": {
 					"label": "Associated stops"
 				},

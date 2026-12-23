@@ -103,11 +103,8 @@
 			"title": "Localização"
 		},
 		"SchoolsDetailSectionOperations": {
-			"description": "Estado de validação, atividade e paragens associadas.",
+			"description": "Estado de validação e paragens associadas.",
 			"fields": {
-				"is_active": {
-					"label": "Escola ativa"
-				},
 				"stops": {
 					"label": "Paragens associadas"
 				},

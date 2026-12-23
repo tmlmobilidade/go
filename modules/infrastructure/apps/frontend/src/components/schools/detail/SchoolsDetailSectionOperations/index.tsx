@@ -1,7 +1,7 @@
 'use client';
 
 import { useSchoolsDetailData } from '@/components/schools/detail/use-schools-detail-data';
-import { Collapsible, DateTimeInput, Grid, Section, Switch, TextInput } from '@tmlmobilidade/ui';
+import { Collapsible, DateTimeInput, Grid, Section, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 /* * */
@@ -25,11 +25,6 @@ export function SchoolsDetailSectionOperations() {
 		>
 			<Section>
 				<Grid columns="ab" gap="md">
-					<Switch
-						checked={data?.is_active ?? false}
-						label={t('schools:detail.SchoolsDetailSectionOperations.fields.is_active.label')}
-						readOnly
-					/>
 					<DateTimeInput
 						label={t('schools:detail.SchoolsDetailSectionOperations.fields.validation_date.label')}
 						value={data?.validation_date}

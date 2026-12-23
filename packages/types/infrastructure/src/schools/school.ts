@@ -19,7 +19,6 @@ export const SchoolSchema = BaseDocumentSchema.extend({
 	email: z.string(),
 	grouping: z.string(),
 	high_school: z.boolean().default(false),
-	is_active: z.boolean().default(false),
 	is_deleted: z.boolean().default(false),
 	locality: z.string(),
 	municipality_id: z.string(),

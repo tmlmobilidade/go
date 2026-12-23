@@ -103,11 +103,8 @@
 			"title": "Ubicación"
 		},
 		"SchoolsDetailSectionOperations": {
-			"description": "Estado de validación, actividad y paradas asociadas.",
+			"description": "Estado de validación y paradas asociadas.",
 			"fields": {
-				"is_active": {
-					"label": "Escuela activa"
-				},
 				"stops": {
 					"label": "Paradas asociadas"
 				},
