@@ -7,10 +7,10 @@
 	justify-content: center;
 	width: 36px;
 	height: 36px;
-	color: #fff;
+	color: var(--color-status-info-contrast);
 	pointer-events: none;
 	background-color: var(--color-status-info-primary);
-	border: 3px solid #fff;
+	border: 3px solid var(--color-status-info-contrast);
 	border-radius: 50%;
 	box-shadow: 0 2px 8px var(--color-shadow);
 }
@@ -41,7 +41,7 @@
 	width: 7px;
 	height: 7px;
 	content: '';
-	background-color: #fff;
+	background-color: var(--color-status-info-contrast);
 	opacity: 0.7;
 	border-radius: 50%;
 }
@@ -49,5 +49,5 @@
 .pinNeedle {
 	width: 3px;
 	height: 26px;
-	background-color: #000;
+	background-color: var(--color-system-text-100);
 }
