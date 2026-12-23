@@ -5,6 +5,7 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { generateRandomString } from '@tmlmobilidade/strings';
 import BSQLite3, { type Database, Statement } from 'better-sqlite3';
 import fs from 'node:fs';
+import path from 'node:path';
 import { Readable } from 'node:stream';
 
 /* * */
@@ -14,9 +15,9 @@ export class SQLiteDatabase {
 
 	public databaseInstance: Database;
 
-	private config: SQLiteDatabaseConfig;
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	private tables = new Map<string, SQLiteTableInstance<any>>();
+	private temporaryDirectory: fs.DisposableTempDir;
 
 	constructor(config: SQLiteDatabaseConfig = {}) {
 		//
@@ -25,24 +26,24 @@ export class SQLiteDatabase {
 		// If not provided, generate random values
 		// and create a new database instance.
 
-		if (!config.instanceName && !config.memory) {
+		if (!config.instanceName && !config.databaseInstance) {
 			config.instanceName = generateRandomString();
+			Logger.info({ message: `[SQLITE] Generated instance name: ${config.instanceName}` });
 		}
 
-		if (!config.instancePath && !config.memory) {
-			config.instancePath = `/tmp/${config.instanceName}/${config.instanceName}.db`;
-			fs.mkdirSync(`/tmp/${config.instanceName}`, { recursive: true });
+		if (!config.instancePath && !config.databaseInstance) {
+			this.temporaryDirectory = fs.mkdtempDisposableSync(`sqlite-${config.instanceName}-`);
+			config.instancePath = path.join(this.temporaryDirectory.path, `${config.instanceName}.db`);
 			Logger.info({ message: `[SQLITE] Created database at ${config.instancePath}` });
 		}
 
 		if (!config.databaseInstance) {
-			config.databaseInstance = new BSQLite3(config.memory ? ':memory:' : config.instancePath);
+			config.databaseInstance = new BSQLite3(config.instancePath);
 		}
 
 		//
 		// Initialize the database instance
 
-		this.config = config;
 		this.databaseInstance = config.databaseInstance;
 		this.databaseInstance.pragma('journal_mode = WAL');
 		this.databaseInstance.pragma('synchronous = ON');
@@ -50,14 +51,13 @@ export class SQLiteDatabase {
 	}
 
 	/**
-	 * Closes the database instance and handles cleanup of the
-	 * database file, either if the database is in memory or on disk.
+	 * Closes the database instance, and if the database was created
+	 * in a temporary directory, it also handles cleanup of that directory
+	 * with the database file itself inside it.
 	 */
 	public cleanup(): void {
 		this.databaseInstance.close();
-		if (this.config.instancePath) {
-			fs.rmSync(this.config.instancePath, { force: true, recursive: true });
-		}
+		if (this.temporaryDirectory) this.temporaryDirectory.remove();
 	}
 
 	/**

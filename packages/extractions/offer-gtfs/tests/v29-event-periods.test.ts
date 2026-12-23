@@ -1,4 +1,4 @@
-import { EventSchema, PatternSchema, YearPeriodSchema } from '@tmlmobilidade/go-types-offer';
+import { EventSchema, PatternSchema, ShapeSchema, YearPeriodSchema, type Route } from '@tmlmobilidade/go-types-offer';
 import { OperationalDateIntSchema } from '@tmlmobilidade/go-types-shared';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { createOfferTranslator } from '@tmlmobilidade/go-utils-offer';
@@ -10,7 +10,8 @@ import path from 'node:path';
 import { test } from 'node:test';
 
 import { exportCalendarDates } from '../src/versions/v29/exports/calendar-dates.js';
-import { debugResolvePatternTripRows } from '../src/versions/v29/exports/trips.js';
+import { exportShape } from '../src/versions/v29/exports/shapes.js';
+import { debugResolvePatternTripRows, exportTripsForPattern } from '../src/versions/v29/exports/trips.js';
 import { type GtfsV29ExportConfig } from '../src/versions/v29/types.js';
 import { createV29PeriodResolver } from '../src/versions/v29/utils/period-mapping.js';
 import { ServiceRegistry } from '../src/versions/v29/utils/service-registry.js';
@@ -41,6 +42,43 @@ function resolve(events = [event], inputPattern = pattern) {
 	const rows = debugResolvePatternTripRows(inputPattern, periods, [], events, Dates.fromOperationalDateInt(date, 'Europe/Lisbon'), Dates.fromOperationalDateInt(nextDate, 'Europe/Lisbon'), registry, 'pt', t, agencyId);
 	return { registry, rows };
 }
+
+test('exports matching pattern-code shape IDs in shapes.txt and trips.txt', async () => {
+	const shapeRows: { shape_id: string }[] = [];
+	const tripRows: { shape_id: string }[] = [];
+	const config = {
+		writers: {
+			shapes: { write: async (rows: { shape_id: string }[]) => shapeRows.push(...rows) },
+			trips: { write: async (row: { shape_id: string }) => tripRows.push(row) },
+		},
+	} as unknown as GtfsV29ExportConfig;
+	const shape = ShapeSchema.parse({
+		extension: 0,
+		geojson: { geometry: { coordinates: [[-9.14, 38.72], [-9.13, 38.73]], type: 'LineString' }, type: 'Feature' },
+	});
+
+	await exportShape(pattern.code, shape, config);
+	await exportTripsForPattern(
+		{ code: 'route' } as Route,
+		pattern,
+		pattern.code,
+		periods,
+		[],
+		[],
+		Dates.fromOperationalDateInt(date, 'Europe/Lisbon'),
+		Dates.fromOperationalDateInt(nextDate, 'Europe/Lisbon'),
+		new ServiceRegistry(),
+		config,
+		'pt',
+		t,
+		agencyId,
+	);
+
+	assert.ok(tripRows.length > 0);
+	assert.ok(shapeRows.length > 0);
+	assert.ok(shapeRows.every(row => row.shape_id === pattern.code));
+	assert.ok(tripRows.every(row => row.shape_id === pattern.code));
+});
 
 test('exports a multi-period manual on a replacement date using the event period', () => {
 	const { registry, rows } = resolve();

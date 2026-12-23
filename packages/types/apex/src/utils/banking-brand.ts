@@ -1,5 +1,6 @@
 /* * */
 
+import { StringOrNumberAsStringSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
 /* * */
@@ -34,6 +35,6 @@ export const ApexBankingBrandValues = [
 
 ] as const;
 
-export const ApexBankingBrandSchema = z.enum(ApexBankingBrandValues);
+export const ApexBankingBrandSchema = StringOrNumberAsStringSchema.pipe(z.enum(ApexBankingBrandValues));
 
 export type ApexBankingBrand = z.infer<typeof ApexBankingBrandSchema>;

@@ -167,7 +167,7 @@ The rule-file test verifies that every rule file can be selected by its filename
 
 Every prerequisite must appear as a rule in the same array. Omit `depends_on`
 for a rule without prerequisites. IDs and severities are normalized to
-lowercase. A configured rule with no implementation produces a warning when
+lowercase. A configured rule with no implementation produces an info finding when
 scheduled, regardless of its configured severity. Independent checks continue,
 and checks depending on that rule are skipped. The validator rejects invalid
 severities, duplicate rules or dependencies, missing prerequisites, and cycles

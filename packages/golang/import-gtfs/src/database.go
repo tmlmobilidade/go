@@ -5,6 +5,7 @@ package importgtfs
 import (
 	"crypto/rand"
 	"database/sql"
+	"fmt"
 	"os"
 	"path/filepath"
 
@@ -23,14 +24,15 @@ func prepareDatabase(config sqlite.SQLiteDatabaseConfig) (*sqlite.SQLiteDatabase
 			return nil, "", "", err
 		}
 		config.InstancePath = instancePath
-		config.Memory = instancePath == ""
+		if instancePath == "" {
+			return nil, "", "", fmt.Errorf("database instance must be file-backed")
+		}
 	}
 
-	// Reserve a temporary output location when no path was chosen, or when
-	// an in-memory database will need to be exported to a file.
+	// Reserve a temporary output location when no path was chosen.
 	instancePath := config.InstancePath
 	temporaryDirectory := ""
-	if config.Memory || instancePath == "" {
+	if instancePath == "" {
 		var err error
 		temporaryDirectory, err = os.MkdirTemp("", "import-gtfs-*")
 		if err != nil {

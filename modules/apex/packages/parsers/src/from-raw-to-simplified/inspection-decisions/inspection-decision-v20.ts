@@ -1,6 +1,6 @@
 /* * */
 
-import { ApexControlStatusSchema, type RawApexTransactionInspectionDecisionV20, type SimplifiedApexInspectionDecision, SimplifiedApexInspectionDecisionSchema } from '@tmlmobilidade/go-types-apex';
+import { type RawApexTransactionInspectionDecisionV20, type SimplifiedApexInspectionDecision, SimplifiedApexInspectionDecisionSchema } from '@tmlmobilidade/go-types-apex';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 
 /* * */
@@ -17,14 +17,14 @@ export function parseRawApexTransactionInspectionDecisionV20IntoSimplifiedApexIn
 	//
 	// Validate the document structure and content
 
-	const result: SimplifiedApexInspectionDecision = {
+	return SimplifiedApexInspectionDecisionSchema.parse({
 		_id: doc.payload.transactionInfo.transactionId,
 		agency_code: doc.payload.operatorInfo.operatorLongID,
 		agency_id: doc.agency_id,
 		apex_version: doc.payload.versionInfo.apexVersion,
 		created_at: transactionDateValue.unix_milliseconds,
 		device_id: doc.payload.operatorInfo.deviceID,
-		final_control_status: ApexControlStatusSchema.parse(String(doc.payload.controlAckInfo.finalControlStatus)),
+		final_control_status: doc.payload.controlAckInfo.finalControlStatus,
 		inspection_id: doc.payload.controlAckInfo.corrControlTransactionID,
 		is_ok: false,
 		is_ok_pcgi: doc.is_ok,
@@ -33,7 +33,5 @@ export function parseRawApexTransactionInspectionDecisionV20IntoSimplifiedApexIn
 		operational_date: transactionDateValue.operational_date_int,
 		received_at: doc.received_at,
 		updated_at: Dates.now('utc').unix_milliseconds,
-	};
-
-	return SimplifiedApexInspectionDecisionSchema.parse(result);
+	});
 }

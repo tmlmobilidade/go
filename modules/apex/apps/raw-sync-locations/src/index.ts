@@ -1,17 +1,17 @@
 /* * */
 
-import { syncApexLocations } from '@/task.js';
 import { getEarliestDate } from '@tmlmobilidade/go-consts-configs';
 import { performInTimeChunks, runOnInterval } from '@tmlmobilidade/go-utils-exec';
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 
+import { syncApexLocations } from './task.js';
+
 /* * */
 
 async function main() {
-	//
-
 	try {
 		//
+
 		Logger.init();
 
 		const globalTimer = new Timer();
