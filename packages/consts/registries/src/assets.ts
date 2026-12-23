@@ -55,6 +55,7 @@ export const ASSET_REGISTRY = Object.freeze({
 		MXAMRIHUE42E_PASTED_IMAGE_20260213231019: '/assets/mxamrihue42e-Pasted-image-20260213231019.png',
 		MXAMSP225733_PREVIEW_LATENCY_FREQUENCY_DASHBOARD: '/assets/mxamsp225733-Preview_latency_frequency_dashboard.png',
 		MXAMSW26328E_POWERSHELL_ERROR: '/assets/mxamsw26328e-powershell-error.png',
+		MY0BIN1K69C8_CENTROSUL_PORTAGEM_CORRIDOR_PAINEL_REF: '/assets/my0bin1k69c8-centrosul_portagem_corridor_painel_ref.png',
 		PASTED_IMAGE_20260715013851: '/assets/Pasted image 20260715013851.png',
 		PASTED_IMAGE_20260715015412: '/assets/Pasted image 20260715015412.png',
 		PASTED_IMAGE_20260715020535: '/assets/Pasted image 20260715020535.png',
