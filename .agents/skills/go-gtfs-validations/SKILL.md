@@ -19,7 +19,7 @@ If any intended behavior remains unclear, use **grill-me** (the **grilling** wor
 
 ## 2. Read the current exemplars
 
-Open the [shape-direction validation](../../../packages/golang/gtfs-validator/src/rules/file-validations/trips/trips_shape_id_uses_direction_id.go) for function layout, documentation, and findings. For field checks, inspect the matching examples in `src/rules/file-validations/agency/` and `src/rules/file-validations/trips/`. Use the current exemplar for formatting; derive behavior from the settled rule, not incidental behavior in a neighboring validation or stub.
+Open the [shape-direction validation](../../../packages/golang/gtfs-validator/src/rules/file-validations/trips/trips_shape_id_matches_route_id_and_direction_id.go) for function layout, documentation, and findings. For field checks, inspect the matching examples in `src/rules/file-validations/agency/` and `src/rules/file-validations/trips/`. Use the current exemplar for formatting; derive behavior from the settled rule, not incidental behavior in a neighboring validation or stub.
 
 Read `src/utils/fields/`, `src/utils/sql/`, and `src/utils/validators/` for applicable helpers. Read `src/types/rule.go`, `src/types/finding.go`, and `src/rules/run-validations.go` for the current configuration and execution contract.
 
