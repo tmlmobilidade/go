@@ -109,6 +109,22 @@
 		"RidesListHeader": {
 			"export": "Exportar circulações",
 			"title": "Circulações"
+		},
+		"RidesListMap": {
+			"empty": "Sem trajetos ou posições de veículos para as circulações selecionadas.",
+			"error": "Não foi possível carregar todos os dados do mapa.",
+			"loaded": "{loaded} de {total} circulações carregadas",
+			"loading": "A carregar circulações…",
+			"refresh_error": "Não foi possível atualizar o mapa. A mostrar os dados anteriores.",
+			"schedules": "Horários previstos ({count})",
+			"vehicles": "Veículos em circulação ({count})"
+		},
+		"RidesListMapPopup": {
+			"close": "Fechar",
+			"open": "Ver circulação {id}",
+			"scheduled": "Partida e chegada previstas",
+			"stop": "Paragem {sequence} · {name} ({id}) · Horário previsto",
+			"title": "Horários previstos ({count})"
 		}
 	},
 	"plans": {
