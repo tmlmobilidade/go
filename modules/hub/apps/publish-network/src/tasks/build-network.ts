@@ -34,7 +34,6 @@ export async function buildNetwork(agencyId: string, currentDate: OperationalDat
 		const url = await storageProvider.getSignedUrl({ fileId: plan.attachments.operation_gtfs_normalized });
 		const importedGtfsSql = await importGtfsToDatabase({
 			source: { url },
-			sqlite_config: { memory: true },
 			time_range: {
 				date_range: {
 					end: plan.active_until,
@@ -54,7 +53,7 @@ export async function buildNetwork(agencyId: string, currentDate: OperationalDat
 			const stops = await syncStops(plan, importedGtfsSql, context, stopAliases);
 			await syncLinesRoutesPatterns(plan, importedGtfsSql, context, stops);
 		} finally {
-			importedGtfsSql._db.cleanup();
+			importedGtfsSql.cleanup();
 		}
 	}
 

@@ -1,5 +1,6 @@
 /* * */
 
+import { StringOrNumberAsStringSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
 /* * */
@@ -38,6 +39,6 @@ export const ApexControlStatusValues = [
 
 ] as const;
 
-export const ApexControlStatusSchema = z.enum(ApexControlStatusValues);
+export const ApexControlStatusSchema = StringOrNumberAsStringSchema.pipe(z.enum(ApexControlStatusValues));
 
 export type ApexControlStatus = z.infer<typeof ApexControlStatusSchema>;

@@ -1,5 +1,6 @@
 /* * */
 
+import { StringOrNumberAsStringSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
 /* * */
@@ -98,6 +99,6 @@ export const ApexEventTypeValues = [
 
 ] as const;
 
-export const ApexEventTypeSchema = z.enum(ApexEventTypeValues);
+export const ApexEventTypeSchema = StringOrNumberAsStringSchema.pipe(z.enum(ApexEventTypeValues));
 
 export type ApexEventType = z.infer<typeof ApexEventTypeSchema>;

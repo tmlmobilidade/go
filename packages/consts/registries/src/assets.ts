@@ -45,7 +45,6 @@ export const ASSET_REGISTRY = Object.freeze({
 
 	hub_docs: {
 		APEX_TRANSACTIONS_REFERENCE: '/assets/apex-transactions-reference.pdf',
-		LATENCY_DASHBOARD: '/assets/latency_dashboard.html',
 		MXAMFJUD525D_YELLOW_LOGO: '/assets/mxamfjud525d-yellow-logo.png',
 		MXAMIQ4YEB3B_GO_INTRO: '/assets/mxamiq4yeb3b-go-intro.png',
 		MXAMK53247A0_GO_CONTROLLER_OVERVIEW: '/assets/mxamk53247a0-go-controller-overview.png',
@@ -63,6 +62,11 @@ export const ASSET_REGISTRY = Object.freeze({
 		PASTED_IMAGE_20260715033822: '/assets/Pasted image 20260715033822.png',
 		PASTED_IMAGE_20260715034152: '/assets/Pasted image 20260715034152.png',
 		PREVIEW_LATENCY_FREQUENCY_DASHBOARD: '/assets/Preview_latency_frequency_dashboard.png',
+		PROJECTS_ALMADA_LISBON_BUS_CORRIDOR_INDEX: '/assets/projects/almada-lisbon-bus-corridor/index.html',
+		PROJECTS_VEHICLE_GPS_QUALITY_INDEX: '/assets/projects/vehicle-gps-quality/index.html',
+		TOOLS_GTFS_COMPARE_INDEX: '/assets/tools/gtfs-compare/index.html',
+		TOOLS_GTFS_PLANNER_INDEX: '/assets/tools/gtfs-planner/index.html',
+		TOOLS_GTFS_RT_VIEWER_INDEX: '/assets/tools/gtfs-rt-viewer/index.html',
 	},
 
 	shared: {

@@ -89,8 +89,8 @@
 		"invalid_union": "Invalid input",
 		"invalid_union_discriminator": "Invalid discriminator value. Expected {options}",
 		"invalid_union_type": "Expected {expected}",
-		"invalid_value": "Invalid option: expected one of {options}",
-		"invalid_value_single": "Invalid input: expected {expected}",
+		"invalid_value": "Invalid option: expected one of {options}. Received: {value}",
+		"invalid_value_single": "Invalid input: expected {expected}. Received: {value}",
 		"not_multiple_of": "Number must be a multiple of {divisor}",
 		"too_big": {
 			"array": {

@@ -1,6 +1,6 @@
 # Import GTFS
 
-Imports a local or remote GTFS ZIP into SQLite, in memory or in a database file.
+Imports a local or remote GTFS ZIP into a file-backed SQLite database.
 
 From this package directory, run the CLI:
 
@@ -11,7 +11,7 @@ go run ./src/cli.go -config '{"source":{"path":"./gtfs.zip"},"sqlite_config":{"i
 ```
 
 Flags: `-path` or `-url` (exactly one required), optional `-instance-name`,
-`-instance-path`, and `-memory` (binary SQLite output instead of a path). Use `-h` or `--help` for help and examples:
+and `-instance-path`. Use `-h` or `--help` for help and examples:
 
 ```sh
 go run ./src/cli.go --help
@@ -19,13 +19,11 @@ go run ./src/cli.go --help
 
 Alternatively, `-config` accepts a JSON object matching `ImportGtfsConfig`:
 `source` contains `path` or `url`; optional `sqlite_config` supports
-`instanceName`, `instancePath`, and `memory`. Database instances cannot be
-supplied as JSON. Explicit CLI flags override JSON settings, including
-`-memory=false`. A `-path` or `-url` flag replaces the entire JSON source.
+`instanceName` and `instancePath`. Database instances cannot be
+supplied as JSON. Explicit CLI flags override JSON settings. A `-path` or `-url` flag replaces the entire JSON source.
 Invalid JSON and unknown properties exit with code 2.
 
-The CLI prints the database
-path to stdout, or binary SQLite bytes when `memory` is true, and telemetry logs and errors to stderr. Exit codes are 0 for success, 1 for import
+The CLI prints the database path to stdout and telemetry logs and errors to stderr. Exit codes are 0 for success, 1 for import
 failure, and 2 for invalid arguments.
 
 Run `npm run build` to create `dist/import-gtfs`, or invoke the CLI from the
@@ -47,24 +45,6 @@ instancePath, err := importgtfs.ImportGtfsToDatabase(importgtfs.ImportGtfsConfig
 
 Use `Source: importgtfs.ImportGtfsConfigSource{Url: "https://example.com/gtfs.zip"}`
 for downloads. Provide exactly one source. `Sqlite_config` is optional.
-
-For a live in-memory result, use `ImportGtfsToMemory` instead of the file-returning
-API. Close it when finished:
-
-```go
-database, err := importgtfs.ImportGtfsToMemory(importgtfs.ImportGtfsConfig{
-    Source: importgtfs.ImportGtfsConfigSource{Path: "/data/gtfs.zip"},
-})
-if err != nil {
-    return err
-}
-defer database.Cleanup()
-// Query database.DatabaseInstance or register tables on database.
-```
-
-This API ignores `InstancePath` and creates no database file. A supplied
-`DatabaseInstance` must be in memory and stays open, including after errors.
-The file-returning `ImportGtfsToDatabase` retains its export behavior for compatibility.
 
 Optional `time_range` selects active service dates and filters the imported feed:
 
@@ -113,8 +93,7 @@ row inserts run in one transaction, so a failed import rolls them back. Existing
 tables receive additional rows and must be compatible with the CSV headers.
 
 Databases created by the importer are closed before returning. Supplied database
-instances stay open and use their actual database path. Memory databases are
-exported to a temporary `.db` file, even when an `InstancePath` was configured.
+instances stay open and must be file-backed.
 Without a custom disk path, output is placed in a temporary directory; callers
 own the returned file and its cleanup. Failed imports remove importer-created
 temporary output. Local source archives and caller-owned databases are retained.

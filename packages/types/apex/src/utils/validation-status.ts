@@ -1,5 +1,6 @@
 /* * */
 
+import { StringOrNumberAsStringSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
 /* * */
@@ -119,7 +120,7 @@ export const ApexValidationStatusValues = [
 
 ] as const;
 
-export const ApexValidationStatusSchema = z.enum(ApexValidationStatusValues);
+export const ApexValidationStatusSchema = StringOrNumberAsStringSchema.pipe(z.enum(ApexValidationStatusValues));
 
 export type ApexValidationStatus = z.infer<typeof ApexValidationStatusSchema>;
 
@@ -132,6 +133,6 @@ export const ValidApexValidationStatusValues = [
 	'6',
 ] as const satisfies ApexValidationStatus[];
 
-export const ValidApexValidationStatusSchema = z.enum(ValidApexValidationStatusValues);
+export const ValidApexValidationStatusSchema = StringOrNumberAsStringSchema.pipe(z.enum(ValidApexValidationStatusValues));
 
 export type ValidApexValidationStatus = z.infer<typeof ValidApexValidationStatusSchema>;

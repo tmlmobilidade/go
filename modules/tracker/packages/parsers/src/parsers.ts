@@ -16,6 +16,7 @@ import { parseRawVehicleEventPtTmlCcflV1 } from './pt/tml/ccfl/v1.js';
 import { parseRawVehicleEventPtTmlCmAlsaV1 } from './pt/tml/cm/alsa/v1.js';
 import { parseRawVehicleEventPtTmlCmRlV1 } from './pt/tml/cm/rl/v1.js';
 import { parseRawVehicleEventPtTmlCmTstV1 } from './pt/tml/cm/tst/v1.js';
+import { parseRawVehicleEventPtTmlCmTstV2 } from './pt/tml/cm/tst/v2.js';
 import { parseRawVehicleEventPtTmlCmVaV1 } from './pt/tml/cm/va/v1.js';
 import { parseRawVehicleEventPtTmlCpV1 } from './pt/tml/cp/v1.js';
 import { parseRawVehicleEventPtTmlFertagusV1 } from './pt/tml/fertagus/v1.js';
@@ -47,6 +48,7 @@ export const PARSER_MAP: Record<RawVehicleEvent['version'], (vehicleEvent: RawVe
 	'pt-tml-cm-alsa-v1': parseRawVehicleEventPtTmlCmAlsaV1,
 	'pt-tml-cm-rl-v1': parseRawVehicleEventPtTmlCmRlV1,
 	'pt-tml-cm-tst-v1': parseRawVehicleEventPtTmlCmTstV1,
+	'pt-tml-cm-tst-v2': parseRawVehicleEventPtTmlCmTstV2,
 	'pt-tml-cm-va-v1': parseRawVehicleEventPtTmlCmVaV1,
 	'pt-tml-cp-v1': parseRawVehicleEventPtTmlCpV1,
 	'pt-tml-fertagus-v1': parseRawVehicleEventPtTmlFertagusV1,

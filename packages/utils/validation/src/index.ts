@@ -94,6 +94,10 @@ export function createValidationErrorMap(locale = 'pt') {
 		if (issue.input === undefined && ['invalid_type', 'invalid_union', 'invalid_value'].includes(issue.code)) {
 			return base.key('errors.invalid_type_received_undefined')(issue);
 		}
+		if (issue.code === 'invalid_value') {
+			const key = issue.values.length === 1 ? 'errors.invalid_value_single' : 'errors.invalid_value';
+			return base.key(key, { value: String(issue.input) })(issue);
+		}
 		// Null is a type error unless the schema preprocesses it to undefined.
 		if (issue.code === 'invalid_type' && issue.input === null) {
 			return base.key('errors.invalid_type')(issue);

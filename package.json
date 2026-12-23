@@ -27,7 +27,6 @@
 		"build:eslint": "turbo build --filter=@tmlmobilidade/go-utils-eslint",
 		"build:eta": "turbo run build --filter=@tmlmobilidade/go-eta-*",
 		"build:eta:pckg": "turbo run build --filter=@tmlmobilidade/go-eta-pckg-*",
-		"build:exporter": "turbo run build --filter=@tmlmobilidade/go-exporter-*",
 		"build:hub": "turbo run build --filter=@tmlmobilidade/go-hub-*",
 		"build:hub:api": "turbo run build --filter=@tmlmobilidade/go-hub-api",
 		"build:hub:arrival-notifications": "turbo run build --filter=@tmlmobilidade/go-hub-arrival-notifications",
@@ -71,9 +70,6 @@
 		"dev:core:rules-report": "turbo run build --filter=@tmlmobilidade/go-core-rules-report && npm run repo:load-env-stg -- npm run start --workspace=@tmlmobilidade/go-core-rules-report --",
 		"dev:core:ui": "npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-core-frontend --filter=@tmlmobilidade/go-core-api",
 		"dev:dates": "npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-dates-*",
-		"dev:exporter": "npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-exporter-*",
-		"dev:exporter-api": "npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-exporter-api",
-		"dev:exporter-merged": "npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-exporter-export-gtfs-merged",
 		"dev:go-import-gtfs": "turbo run dev --filter=@tmlmobilidade/go-golang-import-gtfs",
 		"dev:hub": "npm run build:hub:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-hub-*",
 		"dev:hub:api": "npm run build:hub:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-hub-api",
@@ -128,6 +124,7 @@
 		"dev:tracker:pt-tml-ccfl": "npm run build:tracker:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-tracker-pt-tml-ccfl-*",
 		"dev:tracker:pt-tml-cm": "npm run build:tracker:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-tracker-pt-tml-cm-*",
 		"dev:tracker:pt-tml-cm-core-migrate": "npm run build:tracker:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-tracker-pt-tml-cm-core-migrate",
+		"dev:tracker:pt-tml-cm-tst-api-fetch": "npm run build:tracker:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-tracker-pt-tml-cm-tst-api-fetch",
 		"dev:tracker:pt-tml-cp": "npm run build:tracker:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-tracker-pt-tml-cp-*",
 		"dev:tracker:pt-tml-fertagus": "npm run build:tracker:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-tracker-pt-tml-fertagus-*",
 		"dev:tracker:pt-tml-ml": "npm run build:tracker:pckg && npm run repo:load-env-stg -- turbo run dev --filter=@tmlmobilidade/go-tracker-pt-tml-ml-*",
@@ -142,6 +139,9 @@
 		"helper:infrastructure:migrate-stops": "npm run repo:load-env-stg -- turbo run start --filter=@tmlmobilidade/go-infrastructure-helpers-migrate-stops",
 		"helper:infrastructure:seed-stops": "npm run repo:load-env-stg -- turbo run start --filter=@tmlmobilidade/go-infrastructure-helpers-seed-stops",
 
+		"prd:apex": "npm run build:apex && npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-apex-*",
+		"prd:apex:pcgi-sync": "npm run build:apex:pcgi-sync && npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-apex-pcgi-sync",
+		"prd:apex:raw-stream": "npm run build:apex:raw-stream && npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-apex-raw-stream",
 		"prd:core": "npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-core-*",
 		"prd:core:extractions": "npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-core-extractions-coordinator --filter=@tmlmobilidade/go-core-extractions-worker",
 		"prd:core:rules-report": "npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-core-rules-report",
@@ -193,25 +193,29 @@
 		"prd:tracker:pt-tmp-unir": "npm run build:tracker:pckg && npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-tracker-pt-tmp-unir-*",
 		"prd:tracker:rawdb-sync": "npm run build:tracker:pckg && npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-tracker-rawdb-sync",
 
-		"repo:build": "turbo build --filter=./packages/**/* && turbo build --filter=./modules/**/packages/**/* && turbo build --filter=./cli/**/*",
+		"repo:build": "turbo build --filter=./packages/**/* --filter=./modules/**/packages/**/* --filter=./cli/**/*",
+		"repo:check": "npm run repo:check:skills && npm run repo:check:architecture && node --test .agents/scripts/*.test.mjs",
+		"repo:check:architecture": "node .agents/scripts/check-architecture.mjs",
+		"repo:check:skills": "node .agents/scripts/check-skills.mjs",
 		"repo:deps": "turbo run build --filter=@tmlmobilidade/repo-deps && node ./cli/repo-deps/dist/index.js",
 		"repo:docs": "npm run edit -w @tmlmobilidade/go-hub-frontend-docs",
-		"repo:init": "npm i && npm run repo:build && npm run repo:registries && npm run repo:validator-binary && npm run repo:validator-rules && npm run repo:build",
+		"repo:init": "npm i && npm run repo:build && npm run repo:registries && npm run repo:build",
 		"repo:lint": "turbo lint",
 		"repo:lint:fix": "turbo lint:fix",
 		"repo:load-env-prd": "ENVIRONMENT=dev npx --yes @dotenv-run/cli -v -f ./environments/prd/.env.prd --",
 		"repo:load-env-stg": "ENVIRONMENT=dev npx --yes @dotenv-run/cli -v -f ./environments/stg/.env.stg --",
 		"repo:registries": "turbo run build --filter=@tmlmobilidade/repo-registries && node ./cli/repo-registries/dist/index.js && turbo run build --filter=@tmlmobilidade/go-consts-registries",
-		"repo:rinse": "npx --yes @tmlmobilidade/repo-rinse",
-		"repo:validator-binary": "bash packages/golang/validator/compile.sh",
-		"repo:validator-rules": "bash ./scripts/generate-validator-rules.sh"
+		"repo:rinse": "npx --yes @tmlmobilidade/repo-rinse"
 	},
 	"devDependencies": {
 		"@commitlint/cli": "21.3.0",
 		"@commitlint/config-conventional": "21.3.0",
 		"@tmlmobilidade/go-utils-eslint": "*",
 		"husky": "9.1.7",
-		"turbo": "2.11.14"
+		"marked": "15.0.12",
+		"turbo": "2.11.17",
+		"typescript": "6.0.3",
+		"yaml": "2.9.1"
 	},
 	"packageManager": "npm@12.2.3",
 	"workspaces": [
@@ -222,7 +226,7 @@
 	],
 	"overrides": {
 		"eslint": "10.9.1",
-		"i18next": "27.2.12",
+		"i18next": "27.2.16",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"zod": "4.6.7"

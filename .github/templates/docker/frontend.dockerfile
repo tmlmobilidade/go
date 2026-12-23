@@ -1,6 +1,9 @@
-# # #
+# syntax=docker/dockerfile:1
 
-FROM node:lts-slim AS base
+# CI supplies a digest. Local builds can override this tag with a locally built toolchain.
+ARG TOOLCHAIN_IMAGE=ghcr.io/tmlmobilidade/go-frontend-toolchain:prd
+
+FROM ${TOOLCHAIN_IMAGE} AS base
 
 
 # # #
@@ -20,12 +23,6 @@ ARG ENVIRONMENT
 
 ENV ENVIRONMENT=${ENVIRONMENT}
 ENV NEXT_PUBLIC_ENVIRONMENT=${ENVIRONMENT}
-
-
-# # #
-# GLOBAL DEPENDENCIES
-
-RUN npm install -g turbo@^2
 
 
 # # #
@@ -54,10 +51,6 @@ ARG APP
 
 WORKDIR /app
 
-RUN apt-get update
-RUN apt-get install -y python3 build-essential
-RUN rm -rf /var/lib/apt/lists/*
-
 # First install the dependencies (as they change less often)
 COPY --from=pruner /app/out/json/ .
 RUN npm ci --foreground-scripts --verbose
@@ -68,6 +61,8 @@ COPY .github/templates/docker/scripts /app/.docker/scripts
 COPY --from=pruner /app/out/full/ .
 
 COPY assets /app/assets
+
+FROM builder AS version
 
 RUN npx @tmlmobilidade/repo-version --output=/app/modules/${MODULE}/apps/${APP}/package.json
 
@@ -95,10 +90,10 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 
-COPY --from=builder --chown=nonroot:nonroot /app/modules/${MODULE}/apps/${APP}/public ./modules/${MODULE}/apps/${APP}/public
-COPY --from=builder --chown=nonroot:nonroot /app/assets ./modules/${MODULE}/apps/${APP}/public/shared
-COPY --from=builder --chown=nonroot:nonroot /app/modules/${MODULE}/apps/${APP}/.next/standalone ./
-COPY --from=builder --chown=nonroot:nonroot /app/modules/${MODULE}/apps/${APP}/.next/static ./modules/${MODULE}/apps/${APP}/.next/static
+COPY --from=version --chown=nonroot:nonroot /app/modules/${MODULE}/apps/${APP}/public ./modules/${MODULE}/apps/${APP}/public
+COPY --from=version --chown=nonroot:nonroot /app/assets ./modules/${MODULE}/apps/${APP}/public/shared
+COPY --from=version --chown=nonroot:nonroot /app/modules/${MODULE}/apps/${APP}/.next/standalone ./
+COPY --from=version --chown=nonroot:nonroot /app/modules/${MODULE}/apps/${APP}/.next/static ./modules/${MODULE}/apps/${APP}/.next/static
 
 USER nonroot
 

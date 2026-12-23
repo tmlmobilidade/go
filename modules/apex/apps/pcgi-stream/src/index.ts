@@ -1,7 +1,8 @@
 /* * */
 
-import { processPcgiTransactionEntity } from '@/task.js';
 import { pcgiFileManager } from '@tmlmobilidade/go-interfaces-pcgi-file-manager';
+
+import { processPcgiTransactionEntity } from './task.js';
 
 /* * */
 

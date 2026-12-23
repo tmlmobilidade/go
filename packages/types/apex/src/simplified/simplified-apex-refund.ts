@@ -1,6 +1,6 @@
 /* * */
 
-import { OperationalDateIntSchema, UnixMillisecondsSchema } from '@tmlmobilidade/go-types-shared';
+import { OperationalDateIntSchema, StringOrNumberAsStringSchema, UnixMillisecondsSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
 import { ApexCardTypeSchema } from '../utils/card-type.js';
@@ -10,16 +10,16 @@ import { ApexPaymentMethodSchema } from '../utils/payment-method.js';
 
 export const SimplifiedApexOnBoardRefundSchema = z.object({
 	_id: z.string(),
-	agency_code: z.string(),
+	agency_code: StringOrNumberAsStringSchema,
 	agency_id: z.string(),
 	apex_version: z.string(),
 	card_physical_type: ApexCardTypeSchema.default('255'),
-	card_serial_number: z.string().nullable().default(null),
+	card_serial_number: StringOrNumberAsStringSchema.nullable().default(null),
 	created_at: UnixMillisecondsSchema,
 	device_id: z.string(),
 	is_ok: z.boolean().default(false),
 	is_ok_pcgi: z.boolean().default(false),
-	line_id: z.string().nullable().default(null),
+	line_id: StringOrNumberAsStringSchema.nullable().default(null),
 	mac_ase_counter_value: z.number(),
 	mac_sam_serial_number: z.number(),
 	on_board_sale_id: z.string().nullable().default(null),
@@ -30,11 +30,11 @@ export const SimplifiedApexOnBoardRefundSchema = z.object({
 	product_id: z.string(),
 	product_quantity: z.number(),
 	received_at: UnixMillisecondsSchema,
-	stop_id: z.string().nullable().default(null),
+	stop_id: StringOrNumberAsStringSchema.nullable().default(null),
 	trip_id: z.string().nullable().default(null),
 	updated_at: UnixMillisecondsSchema,
 	validation_id: z.string().nullable().default(null),
-	vehicle_id: z.string().nullable().default(null),
+	vehicle_id: StringOrNumberAsStringSchema.nullable().default(null),
 }).transform((val) => {
 	// Setup the individual conditions to consider
 	// this transaction as OK or NOT OK

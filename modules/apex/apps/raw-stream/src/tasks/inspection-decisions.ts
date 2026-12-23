@@ -4,7 +4,7 @@ import { parseRawApexTransactionInspectionDecisionV20IntoSimplifiedApexInspectio
 import { labDb } from '@tmlmobilidade/go-interfaces-labdb';
 import { type SimplifiedApexInspectionDecision } from '@tmlmobilidade/go-types-apex';
 import { BatchWriter } from '@tmlmobilidade/go-utils-exec';
-import { Logger } from '@tmlmobilidade/go-utils-telemetry';
+import { Logger, UptimeMonitor } from '@tmlmobilidade/go-utils-telemetry';
 import { ZodError } from 'zod';
 
 /* * */
@@ -36,7 +36,9 @@ export async function processRawApexTransactionInspectionDecision(databaseOperat
 		let parseResult: null | SimplifiedApexInspectionDecision = null;
 		if (databaseOperation.fullDocument.version === 'inspection-decision-2.0') parseResult = parseRawApexTransactionInspectionDecisionV20IntoSimplifiedApexInspectionDecision(databaseOperation.fullDocument);
 		if (!parseResult) return;
-		await writer.write(parseResult);
+		await writer.write(parseResult, {
+			writeCallback: () => UptimeMonitor.push('apex', 'raw-stream-inspection-decisions'),
+		});
 	} catch (error) {
 		const errorMessage = error instanceof ZodError
 			? error.issues.map(issue => `${issue.path.join('.')} ${issue.message}`).join('; ')

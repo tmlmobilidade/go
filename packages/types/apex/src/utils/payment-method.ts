@@ -1,5 +1,6 @@
 /* * */
 
+import { StringOrNumberAsStringSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
 /* * */
@@ -62,6 +63,6 @@ export const ApexPaymentMethodValues = [
 
 ] as const;
 
-export const ApexPaymentMethodSchema = z.enum(ApexPaymentMethodValues);
+export const ApexPaymentMethodSchema = StringOrNumberAsStringSchema.pipe(z.enum(ApexPaymentMethodValues));
 
 export type ApexPaymentMethod = z.infer<typeof ApexPaymentMethodSchema>;
