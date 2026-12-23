@@ -1,16 +1,53 @@
 /* * */
-/* MARKER */
+/* BADGE */
 
-.marker {
+.badge {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 28px;
-	height: 28px;
-	color: var(--color-primary);
+	width: 36px;
+	height: 36px;
+	color: #fff;
 	pointer-events: none;
-	background-color: var(--color-secondary);
-	border: 2px solid var(--color-primary);
-	border-radius: var(--border-radius-sm);
-	box-shadow: 0 2px 6px var(--color-shadow);
+	background-color: var(--color-status-info-primary);
+	border: 3px solid #fff;
+	border-radius: 50%;
+	box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+/* * */
+/* PIN */
+
+.pin {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	pointer-events: none;
+}
+
+.pinHead {
+	position: relative;
+	width: 24px;
+	height: 24px;
+	background-color: var(--color-status-info-primary);
+	border-radius: 50%;
+	box-shadow: 0 1px 4px var(--color-shadow);
+}
+
+.pinHead::after {
+	position: absolute;
+	top: 4px;
+	left: 5px;
+	width: 7px;
+	height: 7px;
+	content: '';
+	background-color: #fff;
+	opacity: 0.7;
+	border-radius: 50%;
+}
+
+.pinNeedle {
+	width: 3px;
+	height: 26px;
+	background-color: #000;
 }

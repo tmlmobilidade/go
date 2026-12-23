@@ -103,7 +103,7 @@ export function SchoolsDetailUpdateCoordinatesModalMap({ target }: SchoolsDetail
 	return (
 		<MapView cursor="crosshair" height={400} id="editSchoolCoordinatesMap" onClick={handleMapClick} showSearchPin={false}>
 			<MapOverlayPins id="selected-coordinates" pinsData={pinsData} focusOnChange visible />
-			<SchoolsMapEntranceMarker latitude={entranceLatitudeValue} longitude={entranceLongitudeValue} />
+			<SchoolsMapEntranceMarker latitude={entranceLatitudeValue} longitude={entranceLongitudeValue} variant="pin" />
 			{mapViewportMask && <MapOverlayPolygon data={mapViewportMask} id="mask" registerForAutoZoom={false} />}
 		</MapView>
 	);
