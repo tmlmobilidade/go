@@ -21,19 +21,19 @@ import { ZonesPermissionResourcesSchema } from './scopes/zones/resources.js';
 /* * */
 
 export const PermissionsResourcesSchema = AlertsPermissionResourcesSchema
-	.merge(AnnotationsPermissionResourcesSchema)
-	.merge(EventsPermissionResourcesSchema)
-	.merge(FaresPermissionResourcesSchema)
-	.merge(GtfsValidationsPermissionResourcesSchema)
-	.merge(HolidaysPermissionResourcesSchema)
-	.merge(LinesPermissionResourcesSchema)
-	.merge(PlansPermissionResourcesSchema)
-	.merge(RidesPermissionResourcesSchema)
-	.merge(SamsPermissionResourcesSchema)
-	.merge(StopsPermissionResourcesSchema)
-	.merge(TypologiesPermissionResourcesSchema)
-	.merge(VehiclesPermissionResourcesSchema)
-	.merge(YearPeriodsPermissionResourcesSchema)
-	.merge(ZonesPermissionResourcesSchema);
+	.extend(AnnotationsPermissionResourcesSchema)
+	.extend(EventsPermissionResourcesSchema)
+	.extend(FaresPermissionResourcesSchema)
+	.extend(GtfsValidationsPermissionResourcesSchema)
+	.extend(HolidaysPermissionResourcesSchema)
+	.extend(LinesPermissionResourcesSchema)
+	.extend(PlansPermissionResourcesSchema)
+	.extend(RidesPermissionResourcesSchema)
+	.extend(SamsPermissionResourcesSchema)
+	.extend(StopsPermissionResourcesSchema)
+	.extend(TypologiesPermissionResourcesSchema)
+	.extend(VehiclesPermissionResourcesSchema)
+	.extend(YearPeriodsPermissionResourcesSchema)
+	.extend(ZonesPermissionResourcesSchema);
 
 export type PermissionsResources = z.infer<typeof PermissionsResourcesSchema>;

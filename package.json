@@ -191,6 +191,9 @@
 		"prd:tracker:rawdb-sync": "npm run build:tracker:pckg && npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-tracker-rawdb-sync",
 
 		"repo:build": "turbo build --filter=./packages/**/* --filter=./modules/**/packages/**/* --filter=./cli/**/*",
+		"repo:check": "npm run repo:check:skills && npm run repo:check:architecture && node --test .agents/scripts/*.test.mjs",
+		"repo:check:architecture": "node .agents/scripts/check-architecture.mjs",
+		"repo:check:skills": "node .agents/scripts/check-skills.mjs",
 		"repo:deps": "turbo run build --filter=@tmlmobilidade/repo-deps && node ./cli/repo-deps/dist/index.js",
 		"repo:docs": "npm run edit -w @tmlmobilidade/go-hub-frontend-docs",
 		"repo:init": "npm i && npm run repo:build && npm run repo:registries && npm run repo:build",
@@ -206,7 +209,10 @@
 		"@commitlint/config-conventional": "21.3.0",
 		"@tmlmobilidade/go-utils-eslint": "*",
 		"husky": "9.1.7",
-		"turbo": "2.11.17"
+		"marked": "15.0.12",
+		"turbo": "2.11.17",
+		"typescript": "6.0.3",
+		"yaml": "2.9.1"
 	},
 	"packageManager": "npm@12.2.3",
 	"workspaces": [

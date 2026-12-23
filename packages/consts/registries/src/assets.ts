@@ -64,6 +64,9 @@ export const ASSET_REGISTRY = Object.freeze({
 		PREVIEW_LATENCY_FREQUENCY_DASHBOARD: '/assets/Preview_latency_frequency_dashboard.png',
 		PROJECTS_ALMADA_LISBON_BUS_CORRIDOR_INDEX: '/assets/projects/almada-lisbon-bus-corridor/index.html',
 		PROJECTS_VEHICLE_GPS_QUALITY_INDEX: '/assets/projects/vehicle-gps-quality/index.html',
+		TOOLS_GTFS_COMPARE_INDEX: '/assets/tools/gtfs-compare/index.html',
+		TOOLS_GTFS_PLANNER_INDEX: '/assets/tools/gtfs-planner/index.html',
+		TOOLS_GTFS_RT_VIEWER_INDEX: '/assets/tools/gtfs-rt-viewer/index.html',
 	},
 
 	shared: {
