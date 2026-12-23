@@ -17,6 +17,8 @@ export const SchoolSchema = BaseDocumentSchema.extend({
 	district_id: z.string(),
 	district_name: z.string(),
 	email: z.string(),
+	entrance_latitude: LatitudeSchema.nullable().default(null),
+	entrance_longitude: LongitudeSchema.nullable().default(null),
 	grouping: z.string(),
 	high_school: z.boolean().default(false),
 	is_deleted: z.boolean().default(false),

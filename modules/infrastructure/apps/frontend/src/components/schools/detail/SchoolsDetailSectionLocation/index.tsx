@@ -7,6 +7,7 @@ import { type Point } from 'geojson';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { SchoolsMapEntranceMarker } from '../../shared/SchoolsMapEntranceMarker';
 import { SchoolsDetailUpdateCoordinates } from '../coordinates/SchoolsDetailUpdateCoordinates';
 
 /* * */
@@ -61,6 +62,7 @@ export function SchoolsDetailSectionLocation() {
 								id="school-map"
 								visible
 							/>
+							<SchoolsMapEntranceMarker latitude={data?.entrance_latitude} longitude={data?.entrance_longitude} />
 						</MapView>
 					</Surface>
 					<Section gap="md" padding="none">

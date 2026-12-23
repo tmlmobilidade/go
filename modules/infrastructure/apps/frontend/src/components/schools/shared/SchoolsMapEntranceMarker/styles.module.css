@@ -1,0 +1,16 @@
+/* * */
+/* MARKER */
+
+.marker {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	color: var(--color-primary);
+	pointer-events: none;
+	background-color: var(--color-secondary);
+	border: 2px solid var(--color-primary);
+	border-radius: var(--border-radius-sm);
+	box-shadow: 0 2px 6px var(--color-shadow);
+}
