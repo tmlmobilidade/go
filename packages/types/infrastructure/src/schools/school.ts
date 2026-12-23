@@ -18,7 +18,7 @@ export const SchoolSchema = BaseDocumentSchema.extend({
 	grouping: z.string(),
 	is_deleted: z.boolean().default(false),
 	name: z.string(),
-	nature: z.enum(['public', 'private']),
+	nature: z.enum(['public', 'private']).nullable().default(null),
 	publish_status: PublishStatusSchema.default('draft'),
 	url: z.union([z.string().url(), z.literal('')]).nullable().default(null),
 
