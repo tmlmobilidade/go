@@ -1,6 +1,6 @@
 /* * */
 
-import { getNormalizedEnvironment } from '@tmlmobilidade/go-consts-environment';
+import { getEnvironmentValue } from '@tmlmobilidade/go-consts-environment';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 
 /**
@@ -11,9 +11,9 @@ import { goDb } from '@tmlmobilidade/go-interfaces-godb';
  */
 export async function getUserExtractions(userId: string) {
 	//
-	// Legacy extractions belong to production. Local development remains unfiltered.
+	// Keep each preview separate, even when previews share the staging database.
 
-	const currentEnvironment = getNormalizedEnvironment();
+	const currentEnvironment = getEnvironmentValue();
 	const environmentFilter = currentEnvironment === 'prd'
 		? { $or: [{ source_environment: 'prd' }, { source_environment: { $exists: false } }] }
 		: { source_environment: currentEnvironment };

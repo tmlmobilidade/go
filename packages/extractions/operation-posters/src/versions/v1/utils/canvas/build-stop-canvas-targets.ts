@@ -3,10 +3,10 @@
 import { type StopToCanvasExt } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type ExportHitouchConfig } from '../types/export-hitouch-config.js';
-import { type StopCanvasGroup, type StopRouteDirection } from '../types/interfaces.js';
-import { getAutomaticCanvasProfile } from './get-canvas-profile.js';
-import { getPosterRouteId } from './get-poster-route-id.js';
+import { type ExportHitouchConfig } from '../../types/export-hitouch-config.js';
+import { type StopCanvasGroup, type StopRouteDirection } from '../../types/interfaces.js';
+import { getPosterRouteId } from '../get-poster-route-id.js';
+import { getAutomaticCanvasProfile } from '../helpers/get-automatic-canvas-profile.js';
 
 /* * */
 

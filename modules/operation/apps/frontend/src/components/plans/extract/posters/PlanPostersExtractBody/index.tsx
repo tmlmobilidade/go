@@ -1,7 +1,7 @@
 'use client';
 
 import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { DateInput, Divider, MultiSelect, Section, SegmentedControl, Select, TagsInput } from '@tmlmobilidade/ui';
+import { DateInput, Divider, MultiSelect, Section, SegmentedControl, Select } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -48,6 +48,46 @@ export function PlanPostersExtractBody() {
 	})), [context.data.agencyIds, context.data.agencyOptions, context.data.planIds, context.data.plans]);
 
 	//
+
+	const lineOptions = useMemo(() => {
+		const lines = new Map<string, { label: string, routeIds: string[], value: string }>();
+
+		// Keep every route ID searchable under its public line code.
+		for (const plan of context.data.selectedPlans) {
+			for (const route of plan.summary?.routes ?? []) {
+				const line = lines.get(route.route_short_name) ?? {
+					label: `${route.route_short_name} - ${route.route_long_name}`,
+					routeIds: [],
+					value: route.route_short_name,
+				};
+				line.routeIds.push(route.route_id.toLowerCase());
+				lines.set(route.route_short_name, line);
+			}
+		}
+
+		return Array.from(lines.values());
+	}, [context.data.selectedPlans]);
+
+	//
+
+	const stopOptions = useMemo(() => {
+		if (context.data.contentMode !== 'stops') return [];
+		const stops = new Map<string, { label: string, value: string }>();
+
+		for (const plan of context.data.selectedPlans) {
+			for (const stop of plan.summary?.stops ?? []) {
+				if (stops.has(stop.stop_id)) continue;
+				stops.set(stop.stop_id, {
+					label: `${stop.stop_id} - ${stop.stop_name}`,
+					value: stop.stop_id,
+				});
+			}
+		}
+
+		return Array.from(stops.values());
+	}, [context.data.contentMode, context.data.selectedPlans]);
+
+	//
 	// C. Render components
 
 	return (
@@ -58,6 +98,7 @@ export function PlanPostersExtractBody() {
 				<MultiSelect
 					data={context.data.agencyOptions}
 					description={t('default:posterExport.agenciesDescription')}
+					disabled={context.flags.is_loading}
 					label={t('default:posterExport.agenciesLabel')}
 					onChange={context.actions.setAgencyIds}
 					value={context.data.agencyIds}
@@ -101,7 +142,7 @@ export function PlanPostersExtractBody() {
 				</>
 			)}
 
-			{context.data.startDate && (
+			{context.data.startDate && context.data.planIds.length > 0 && (
 				<Section gap="md">
 					<SegmentedControl
 						fullWidth={true}
@@ -110,6 +151,7 @@ export function PlanPostersExtractBody() {
 						value={context.data.contentMode}
 						data={[
 							{ label: t('default:posterExport.PlanPostersExtractBody.contentModeAll'), value: 'all' },
+							{ label: t('default:posterExport.PlanPostersExtractBody.contentModeLines'), value: 'lines' },
 							{ label: t('default:posterExport.PlanPostersExtractBody.contentModeStops'), value: 'stops' },
 						]}
 					/>
@@ -117,7 +159,7 @@ export function PlanPostersExtractBody() {
 					{context.data.contentMode !== 'all' && (
 						<SegmentedControl
 							fullWidth={true}
-							label={t('default:posterExport.PlanPostersExtractBody.stop_filter_label')}
+							label={t('default:posterExport.PlanPostersExtractBody.filterModeLabel')}
 							onChange={value => context.actions.setFilterMode(value as typeof context.data.filterMode)}
 							value={context.data.filterMode}
 							data={[
@@ -127,13 +169,27 @@ export function PlanPostersExtractBody() {
 						/>
 					)}
 
+					{context.data.contentMode === 'lines' && (
+						<MultiSelect
+							data={lineOptions}
+							label={t('default:posterExport.PlanPostersExtractBody.lineFilterLabel')}
+							onChange={context.actions.setLineIds}
+							value={context.data.lineIds}
+							w="100%"
+							filter={({ limit, search }) => {
+								const query = search.trim().toLowerCase();
+								return lineOptions.filter(line => line.label.toLowerCase().includes(query) || line.routeIds.some(id => id.includes(query))).slice(0, limit);
+							}}
+						/>
+					)}
+
 					{context.data.contentMode === 'stops' && (
-						<TagsInput
-							description={t('shared:filters.TagFilter.description')}
+						<MultiSelect
+							data={stopOptions}
 							label={t('default:posterExport.PlanPostersExtractBody.stop_filter_label')}
+							nothingFoundMessage={t('default:posterExport.PlanPostersExtractBody.stops_empty')}
 							onChange={context.actions.setStopIds}
-							placeholder={t('shared:filters.TagFilter.placeholder')}
-							splitChars={[' ', ',', ';', '|']}
+							placeholder={t('default:posterExport.PlanPostersExtractBody.stops_placeholder')}
 							value={context.data.stopIds}
 							w="100%"
 						/>

@@ -4,15 +4,16 @@ import { type Plan } from '@tmlmobilidade/go-types-operation';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import fs from 'node:fs';
 import path from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 
 import { generatePDF } from './controller/generate-pdf.js';
 import { generateToken } from './controller/generate-token.js';
 import { getPDFStatus } from './controller/get-pdf-status.js';
 import { generateParametersJson } from './generate-parameters-json.js';
 import { importPlans } from './import-plans.js';
+import { PDF_STATUS_POLL_INTERVAL_MS } from './types/consts.js';
 import { type ExportHitouchConfig, type ExportHitouchOptions } from './types/export-hitouch-config.js';
 import { type PDFStatus } from './types/interfaces.js';
-import { waitCheckStatus } from './utils/wait-check-status.js';
 
 /* * */
 
@@ -78,7 +79,8 @@ export async function generatePlanDownload(plans: Plan[], exportId: string, opti
 			}
 
 			Logger.info({ message: `ZPHERES PDF job ${pdfId} is ${pdfStatus.status}.` });
-			await waitCheckStatus();
+
+			await delay(PDF_STATUS_POLL_INTERVAL_MS);
 			pdfStatus = await getPDFStatus(pdfId);
 		}
 
