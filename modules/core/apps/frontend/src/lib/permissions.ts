@@ -187,6 +187,7 @@ const stopActions: PermissionConfig = {
 const schoolActions: PermissionConfig = {
 	actions: [
 		{ action: 'read', description: 'Permite ver escolas', label: 'Ver' },
+		{ action: 'update', description: 'Permite editar uma escola', label: 'Editar' },
 	],
 	description: 'As ações que o utilizador pode realizar na gestão de escolas.',
 	scope: PermissionCatalog.all.schools.scope,
