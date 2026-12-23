@@ -3,7 +3,7 @@
 import { GTFS_EXPORT_MODAL_ID } from '@/components/lines/export/GtfsExportModal';
 import { useLinesListContext } from '@/components/lines/list/LinesList.context';
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { type Extraction, type OfferGtfsV29ExtractionCreate } from '@tmlmobilidade/go-types-extractions';
+import { type Extraction, type OfferGtfsV29ExtractionCreate, type OfferGtfsV30ExtractionCreate } from '@tmlmobilidade/go-types-extractions';
 import { type LinesMode } from '@tmlmobilidade/go-types-offer';
 import { type OperationalDateInt, OperationalDateIntSchema } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData, openExtractionsListModal, useExtractionsListData, useForm } from '@tmlmobilidade/ui';
@@ -12,6 +12,8 @@ import { createContext, type PropsWithChildren, useCallback, useContext, useMemo
 import { useTranslation } from 'react-i18next';
 
 /* * */
+
+export type GtfsExportVersion = 'offer-gtfs-v29' | 'offer-gtfs-v30';
 
 export interface GtfsExportFormValues {
 	agency_ids: string[]
@@ -25,6 +27,7 @@ export interface GtfsExportFormValues {
 	numeric_calendar_codes: boolean
 	stop_sequence_start: number
 	stops_export_all: boolean
+	version: GtfsExportVersion
 }
 
 interface GtfsExportModalContextState {
@@ -85,6 +88,7 @@ export const GtfsExportModalContextProvider = ({ children }: PropsWithChildren) 
 			numeric_calendar_codes: false,
 			stop_sequence_start: 1,
 			stops_export_all: true,
+			version: 'offer-gtfs-v29',
 		},
 		mode: 'controlled',
 	});
@@ -138,27 +142,35 @@ export const GtfsExportModalContextProvider = ({ children }: PropsWithChildren) 
 		const values = form.getValues();
 		if (!values.clip_start_date || !values.clip_end_date || !values.feed_start_date || !values.feed_end_date) return;
 
-		const createFileExportDto: OfferGtfsV29ExtractionCreate = {
-			properties: {
-				agency_ids: values.agency_ids,
-				calendars_clip_end_date: OperationalDateIntSchema.parse(values.clip_end_date),
-				calendars_clip_start_date: OperationalDateIntSchema.parse(values.clip_start_date),
-				feed_end_date: OperationalDateIntSchema.parse(values.feed_end_date),
-				feed_start_date: OperationalDateIntSchema.parse(values.feed_start_date),
-				lines_exclude: values.lines_exclude,
-				lines_include: values.lines_include,
-				lines_mode: values.lines_mode,
-				numeric_calendar_codes: values.numeric_calendar_codes,
-				stop_sequence_start: values.stop_sequence_start,
-				stops_export_all: values.stops_export_all,
-			},
-			send_email_notification: false,
-			version: 'offer-gtfs-v29',
+		const extractionProperties = {
+			agency_ids: values.agency_ids,
+			calendars_clip_end_date: OperationalDateIntSchema.parse(values.clip_end_date),
+			calendars_clip_start_date: OperationalDateIntSchema.parse(values.clip_start_date),
+			feed_end_date: OperationalDateIntSchema.parse(values.feed_end_date),
+			feed_start_date: OperationalDateIntSchema.parse(values.feed_start_date),
+			lines_exclude: values.lines_exclude,
+			lines_include: values.lines_include,
+			lines_mode: values.lines_mode,
+			numeric_calendar_codes: values.version === 'offer-gtfs-v29' ? values.numeric_calendar_codes : false,
+			stop_sequence_start: values.stop_sequence_start,
+			stops_export_all: values.stops_export_all,
 		};
+
+		const createFileExportDto: OfferGtfsV29ExtractionCreate | OfferGtfsV30ExtractionCreate = values.version === 'offer-gtfs-v30'
+			? {
+				properties: extractionProperties,
+				send_email_notification: false,
+				version: 'offer-gtfs-v30',
+			}
+			: {
+				properties: extractionProperties,
+				send_email_notification: false,
+				version: 'offer-gtfs-v29',
+			};
 
 		try {
 			setLoading(true);
-			const fileExport = await fetchApiData<Extraction[], OfferGtfsV29ExtractionCreate>({
+			const fileExport = await fetchApiData<Extraction[], OfferGtfsV29ExtractionCreate | OfferGtfsV30ExtractionCreate>({
 				body: createFileExportDto,
 				method: 'POST',
 				url: API_REGISTRY.core.EXTRACTIONS_CREATE,

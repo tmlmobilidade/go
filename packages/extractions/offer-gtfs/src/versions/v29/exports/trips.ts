@@ -2,7 +2,7 @@ import { type GtfsV29ExportConfig } from '@/versions/v29/types.js';
 import { createV29PeriodResolver } from '@/versions/v29/utils/period-mapping.js';
 import { type ServiceId, type ServiceRegistry } from '@/versions/v29/utils/service-registry.js';
 import { type Holiday } from '@tmlmobilidade/go-types-dates';
-import { type GtfsStrictV29Period, type GtfsStrictV29Trips } from '@tmlmobilidade/go-types-gtfs-strict';
+import { type GtfsStrictV29Period, type GtfsStrictV29Trips, type GtfsStrictV30Trips } from '@tmlmobilidade/go-types-gtfs-strict';
 import { DayPeriod, type Event, type HHMM, hhmm, type ManualRule, type Pattern, patternDirectionMapper, type Route, type ScheduleRule, type YearPeriod } from '@tmlmobilidade/go-types-offer';
 import { type IsoWeekday, type OperationalDateInt, toCalendarDate } from '@tmlmobilidade/go-types-shared';
 import { buildOperationalDateRange, Dates } from '@tmlmobilidade/go-utils-dates';
@@ -649,21 +649,34 @@ export async function exportTripsForPattern(
 				weekdays: metadata.weekdays,
 			});
 
-			const tripData: GtfsStrictV29Trips = {
-				bikes_allowed: '0',
-				calendar_desc: '', // TODO: derive a readable description if needed
-				direction_id: patternDirectionMapper.toGtfs(patternData.direction),
-				pattern_id: patternData.code,
-				pattern_short_name: headsign,
-				route_id: routeData.code,
-				service_id: row.serviceId,
-				shape_id: shapeId,
-				trip_headsign: headsign,
-				trip_id: tripId,
-				wheelchair_accessible: '0',
-			};
-
-			await exportConfig.writers.trips.write(tripData);
+			if (exportConfig.gtfs_format === 'v30') {
+				const tripData: GtfsStrictV30Trips = {
+					bikes_allowed: '0',
+					direction_id: patternDirectionMapper.toGtfs(patternData.direction),
+					route_id: routeData.code,
+					service_id: row.serviceId,
+					shape_id: shapeId,
+					trip_headsign: headsign,
+					trip_id: tripId,
+					wheelchair_accessible: '0',
+				};
+				await exportConfig.writers.trips.write(tripData);
+			} else {
+				const tripData: GtfsStrictV29Trips = {
+					bikes_allowed: '0',
+					calendar_desc: '', // TODO: derive a readable description if needed
+					direction_id: patternDirectionMapper.toGtfs(patternData.direction),
+					pattern_id: patternData.code,
+					pattern_short_name: headsign,
+					route_id: routeData.code,
+					service_id: row.serviceId,
+					shape_id: shapeId,
+					trip_headsign: headsign,
+					trip_id: tripId,
+					wheelchair_accessible: '0',
+				};
+				await exportConfig.writers.trips.write(tripData);
+			}
 
 			serviceRegistry.attachRuleToken(row.serviceId, row.ruleToken, patternData.code);
 		}

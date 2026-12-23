@@ -2,8 +2,9 @@
 /* * */
 
 import { type GtfsV29ExportConfig } from '@/versions/v29/types.js';
-import { type GtfsStrictV29Stops } from '@tmlmobilidade/go-types-gtfs-strict';
+import { type GtfsStrictV29Stops, type GtfsStrictV30Stops } from '@tmlmobilidade/go-types-gtfs-strict';
 import { type Stop } from '@tmlmobilidade/go-types-infrastructure';
+import { LatitudeSchema, LongitudeSchema } from '@tmlmobilidade/go-types-geo';
 
 import { getAgencyStopId } from '../utils/get-agency-stop-id.js';
 
@@ -115,12 +116,29 @@ export function parseStop(
  * @param stopData - The stop data
  * @param exportConfig - The export configuration
  */
+function parseStopV30(stopData: Stop, agencyId: string): GtfsStrictV30Stops {
+	const stopId = getAgencyStopId(stopData, agencyId);
+	return {
+		location_type: '0',
+		stop_code: stopId,
+		stop_id: stopId,
+		stop_lat: LatitudeSchema.parse(Number(stopData.latitude.toFixed(6))),
+		stop_lon: LongitudeSchema.parse(Number(stopData.longitude.toFixed(6))),
+		stop_name: stopData.name,
+		wheelchair_boarding: '0',
+	};
+}
+
 export async function exportStop(
 	stopData: Stop,
 	exportConfig: GtfsV29ExportConfig,
 ) {
 	// Use the first agency_id in exportConfig.agency_ids for this export
 	const agencyId = exportConfig.agency_ids[0];
+	if (exportConfig.gtfs_format === 'v30') {
+		await exportConfig.writers.stops.write(parseStopV30(stopData, agencyId));
+		return;
+	}
 	const parsedStop = parseStop(stopData, agencyId);
 	await exportConfig.writers.stops.write(parsedStop as GtfsStrictV29Stops);
 }

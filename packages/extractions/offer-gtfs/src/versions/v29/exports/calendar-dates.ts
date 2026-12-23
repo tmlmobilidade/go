@@ -49,16 +49,23 @@ export async function exportCalendarDates(
 			for (const date of serviceInfo.dates) {
 				const dateObj = Dates.fromOperationalDateInt(date, 'Europe/Lisbon');
 
-				const row: ExportedCalendarDatesRow = {
-					date: OperationalDateIntSchema.parse(date),
-					day_type: String(getDayType(date, holidaysArray)) as '1' | '2' | '3',
-					exception_type: '1', // Service added (all our dates are service additions)
-					holiday: isHoliday(dateObj, holidaysArray) ? '1' : '0',
-					period: serviceInfo.periodOverrides.get(date) ?? resolvePeriod(date, serviceInfo.periodIds),
-					service_id: serviceInfo.serviceId,
-				};
-
-				await exportConfig.writers.calendar_dates.write(row);
+				if (exportConfig.gtfs_format === 'v30') {
+					await exportConfig.writers.calendar_dates.write({
+						date: OperationalDateIntSchema.parse(date),
+						exception_type: '1',
+						service_id: serviceInfo.serviceId,
+					});
+				} else {
+					const row: ExportedCalendarDatesRow = {
+						date: OperationalDateIntSchema.parse(date),
+						day_type: String(getDayType(date, holidaysArray)) as '1' | '2' | '3',
+						exception_type: '1', // Service added (all our dates are service additions)
+						holiday: isHoliday(dateObj, holidaysArray) ? '1' : '0',
+						period: serviceInfo.periodOverrides.get(date) ?? resolvePeriod(date, serviceInfo.periodIds),
+						service_id: serviceInfo.serviceId,
+					};
+					await exportConfig.writers.calendar_dates.write(row);
+				}
 				totalRows++;
 			}
 		}

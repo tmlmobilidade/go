@@ -1,6 +1,7 @@
 /* * */
 
 import { exportAgencyFile, exportCalendarDates, exportCalendarMap, exportFareAttributes, exportFareForRoute, exportRoute, exportShape, exportStop, exportStopTimesForPattern, exportTripsForPattern, exportZoning } from '@/versions/v29/exports/index.js';
+import { patternDirectionMapper } from '@tmlmobilidade/go-types-offer';
 import { type ExportProgress, type GtfsV29ExportConfig } from '@/versions/v29/types.js';
 import { rewriteServiceIds, rewriteTripIds } from '@/versions/v29/utils/rewrite-service-ids.js';
 import { ServiceRegistry } from '@/versions/v29/utils/service-registry.js';
@@ -72,7 +73,7 @@ export async function exportGtfsV29(progress: ExportProgress, exportConfig: Gtfs
 		//
 
 		Logger.info({ message: '* * *' });
-		Logger.info({ message: '* GTFS v29 : NEW EXPORT' });
+		Logger.info({ message: `* GTFS ${exportConfig.gtfs_format} : NEW EXPORT` });
 		Logger.info({ message: `* Agency IDs: ${exportConfig.agency_ids.join(', ')}` });
 		Logger.info({ message: `* Version: ${exportConfig.version}` });
 		Logger.info({ message: '* * *' });
@@ -87,6 +88,8 @@ export async function exportGtfsV29(progress: ExportProgress, exportConfig: Gtfs
 
 		const referencedStopCodes = new Set<string>();
 		const referencedFareIds = new Set<string>();
+		const exportedShapeIds = new Set<string>();
+		const isV30 = exportConfig.gtfs_format === 'v30';
 
 		// Initialize service registry for calendar deduplication
 		const serviceRegistry = new ServiceRegistry();
@@ -235,8 +238,9 @@ export async function exportGtfsV29(progress: ExportProgress, exportConfig: Gtfs
 				// Export the route
 				await exportRoute(lineAgencyData, lineData, routeData, exportConfig, allTypologiesMap, routePatterns);
 
-				// Export fares for this route
-				await exportFareForRoute(lineAgencyData, lineData, routeData, exportConfig, allFaresMap, referencedFareIds);
+				if (!isV30) {
+					await exportFareForRoute(lineAgencyData, lineData, routeData, exportConfig, allFaresMap, referencedFareIds);
+				}
 
 				for (const patternData of routePatterns) {
 					// Skip patterns without shape or path
@@ -245,16 +249,19 @@ export async function exportGtfsV29(progress: ExportProgress, exportConfig: Gtfs
 						continue;
 					}
 
-					// Build shape ID
-					const shapeId = patternData.code;
+					const shapeId = isV30
+						? `${routeData.code}${patternDirectionMapper.toGtfs(patternData.direction)}`
+						: patternData.code;
 
-					// Export shape
-					await exportShape(shapeId, patternData.shape, exportConfig);
+					if (!exportedShapeIds.has(shapeId)) {
+						await exportShape(shapeId, patternData.shape, exportConfig);
+						exportedShapeIds.add(shapeId);
+					}
 
-					// Export afetacao (zoning) for this pattern
-					// Get typology data for this line
-					const typologyData = lineData.typology ? allTypologiesMap.get(lineData.typology) : null;
-					await exportZoning(lineAgencyData, lineData, patternData, allStopsMap, allZonesMap, allFaresMap, typologyData || null, exportConfig);
+					if (!isV30) {
+						const typologyData = lineData.typology ? allTypologiesMap.get(lineData.typology) : null;
+						await exportZoning(lineAgencyData, lineData, patternData, allStopsMap, allZonesMap, allFaresMap, typologyData || null, exportConfig);
+					}
 
 					// Track referenced stops from the pattern path
 					if (patternData.path) {
@@ -324,19 +331,21 @@ export async function exportGtfsV29(progress: ExportProgress, exportConfig: Gtfs
 
 		await updateProgress(progress, { progress_current: 6, progress_total: 7 });
 
-		Logger.info({ message: `Exporting ${referencedFareIds.size} fare attributes...` });
-		await exportFareAttributes(allAgenciesData[0], exportConfig, allFaresMap, referencedFareIds);
-		Logger.success('Exported fare_attributes.txt');
+		if (!isV30) {
+			Logger.info({ message: `Exporting ${referencedFareIds.size} fare attributes...` });
+			await exportFareAttributes(allAgenciesData[0], exportConfig, allFaresMap, referencedFareIds);
+			Logger.success('Exported fare_attributes.txt');
+		}
 
 		//
 		// Step 6: Flush all writers to ensure data is written to disk
 
 		await exportConfig.writers.agency.flush();
 		await exportConfig.writers.routes.flush();
-		await exportConfig.writers.fare_rules.flush();
-		await exportConfig.writers.fare_attributes.flush();
+		await exportConfig.writers.fare_rules?.flush();
+		await exportConfig.writers.fare_attributes?.flush();
 		await exportConfig.writers.shapes.flush();
-		await exportConfig.writers.afetacao.flush();
+		await exportConfig.writers.afetacao?.flush();
 		await exportConfig.writers.stops.flush();
 		await exportConfig.writers.trips.flush();
 		await exportConfig.writers.calendar_dates.flush();
@@ -349,7 +358,7 @@ export async function exportGtfsV29(progress: ExportProgress, exportConfig: Gtfs
 		// Step 7: Apply numeric calendar codes (if enabled)
 		// Rewrite service_id in trips.txt and calendar_dates.txt, then write calendar_map.txt
 
-		if (exportConfig.numeric_calendar_codes) {
+		if (!isV30 && exportConfig.numeric_calendar_codes) {
 			const numericMapping = serviceRegistry.buildNumericCalendarMapping();
 
 			rewriteServiceIds(`${exportConfig.workdir}/trips.txt`, numericMapping);
