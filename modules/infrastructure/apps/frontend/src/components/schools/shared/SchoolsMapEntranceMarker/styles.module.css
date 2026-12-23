@@ -18,28 +18,32 @@
 /* * */
 /* PIN */
 
+/* Sized like the 200px map-misc-pin.png at scale 1, then scaled with the zoom from the bottom tip */
+
 .pin {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	padding-bottom: 4px;
 	pointer-events: none;
+	transform-origin: bottom center;
 }
 
 .pinHead {
 	position: relative;
-	width: 24px;
-	height: 24px;
+	width: 56px;
+	height: 56px;
 	background-color: var(--color-primary);
 	border-radius: 50%;
-	box-shadow: 0 1px 4px var(--color-shadow);
+	box-shadow: 0 2px 8px var(--color-shadow);
 }
 
 .pinHead::after {
 	position: absolute;
-	top: 4px;
-	left: 5px;
-	width: 7px;
-	height: 7px;
+	top: 10px;
+	left: 12px;
+	width: 15px;
+	height: 15px;
 	content: '';
 	background-color: var(--color-contrast);
 	opacity: 0.7;
@@ -47,7 +51,7 @@
 }
 
 .pinNeedle {
-	width: 3px;
-	height: 26px;
+	width: 8px;
+	height: 96px;
 	background-color: var(--color-system-text-100);
 }
