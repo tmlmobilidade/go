@@ -6,6 +6,7 @@ import { z } from 'zod';
 /* * */
 
 export const SchoolsUpdateRequestSchema = SchoolSchema.pick({
+	cycles: true,
 	stops: true,
 });
 

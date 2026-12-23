@@ -4,6 +4,8 @@ import { LocationSchema } from '@tmlmobilidade/go-types-locations';
 import { BaseDocumentSchema, OperationalDateIntSchema, PublishStatusSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
+import { SchoolCycleItemSchema } from './cycle.js';
+
 /* * */
 
 export const SchoolSchema = BaseDocumentSchema.extend({
@@ -36,17 +38,8 @@ export const SchoolSchema = BaseDocumentSchema.extend({
 	//
 	// Education
 
-	artistic: z.boolean().default(false),
-	basic_1: z.boolean().default(false),
-	basic_2: z.boolean().default(false),
-	basic_3: z.boolean().default(false),
-	high_school: z.boolean().default(false),
-	other: z.boolean().default(false),
+	cycles: z.array(SchoolCycleItemSchema).default([]),
 	period_organization: z.enum(['semester', 'trimester']),
-	pre_school: z.boolean().default(false),
-	professional: z.boolean().default(false),
-	special: z.boolean().default(false),
-	university: z.boolean().default(false),
 
 	//
 	// Operations

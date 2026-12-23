@@ -37,9 +37,6 @@
 				"basic_3": {
 					"label": "3rd cycle"
 				},
-				"high_school": {
-					"label": "Secondary education"
-				},
 				"other": {
 					"label": "Other education"
 				},
@@ -49,12 +46,21 @@
 				"professional": {
 					"label": "Vocational education"
 				},
+				"secondary": {
+					"label": "Secondary education"
+				},
 				"special": {
 					"label": "Special education"
 				},
 				"university": {
 					"label": "Higher education"
 				}
+			},
+			"times": {
+				"afternoon_entry": "Afternoon entry",
+				"afternoon_exit": "Afternoon exit",
+				"morning_entry": "Morning entry",
+				"morning_exit": "Morning exit"
 			},
 			"title": "Education"
 		},
@@ -178,10 +184,10 @@
 				"basic_1": "1st cycle",
 				"basic_2": "2nd cycle",
 				"basic_3": "3rd cycle",
-				"high_school": "Secondary education",
 				"other": "Other education",
 				"pre_school": "Pre-school education",
 				"professional": "Vocational education",
+				"secondary": "Secondary education",
 				"special": "Special education",
 				"university": "Higher education"
 			}

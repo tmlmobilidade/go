@@ -37,9 +37,6 @@
 				"basic_3": {
 					"label": "3.er ciclo"
 				},
-				"high_school": {
-					"label": "Enseñanza secundaria"
-				},
 				"other": {
 					"label": "Otra enseñanza"
 				},
@@ -49,12 +46,21 @@
 				"professional": {
 					"label": "Formación profesional"
 				},
+				"secondary": {
+					"label": "Enseñanza secundaria"
+				},
 				"special": {
 					"label": "Educación especial"
 				},
 				"university": {
 					"label": "Enseñanza superior"
 				}
+			},
+			"times": {
+				"afternoon_entry": "Entrada de la tarde",
+				"afternoon_exit": "Salida de la tarde",
+				"morning_entry": "Entrada de la mañana",
+				"morning_exit": "Salida de la mañana"
 			},
 			"title": "Enseñanza"
 		},
@@ -178,10 +184,10 @@
 				"basic_1": "1.er ciclo",
 				"basic_2": "2.º ciclo",
 				"basic_3": "3.er ciclo",
-				"high_school": "Enseñanza secundaria",
 				"other": "Otra enseñanza",
 				"pre_school": "Educación infantil",
 				"professional": "Formación profesional",
+				"secondary": "Enseñanza secundaria",
 				"special": "Educación especial",
 				"university": "Enseñanza superior"
 			}

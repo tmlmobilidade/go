@@ -41,9 +41,7 @@ export async function listSchoolsHandler(request: FastifyRequest<{ Body: Schools
 		// OSM ids arrive as strings but are stored as numbers
 		...(filters.location_secondary_ids && { 'location.secondary.osm_id': { $in: filters.location_secondary_ids.map(Number) } }),
 		...(filters.groupings && { grouping: { $in: filters.groupings } }),
-		// Each cycle is a boolean field on the school, so a school matches if it offers any of the selected cycles.
-		// Mongo rejects an empty $or, so selecting no cycle is expressed as an $in that matches nothing.
-		...(filters.cycles && (filters.cycles.length ? { $or: filters.cycles.map(cycle => ({ [cycle]: true })) } : { _id: { $in: [] } })),
+		...(filters.cycles && { 'cycles.cycle': { $in: filters.cycles } }),
 	};
 
 	//
