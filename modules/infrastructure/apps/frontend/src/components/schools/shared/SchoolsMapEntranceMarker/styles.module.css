@@ -1,0 +1,57 @@
+/* * */
+/* BADGE */
+
+.badge {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	color: var(--color-contrast);
+	pointer-events: none;
+	background-color: var(--color-primary);
+	border: 3px solid var(--color-contrast);
+	border-radius: 50%;
+	box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+/* * */
+/* PIN */
+
+/* Sized like the 200px map-misc-pin.png at scale 1, then scaled with the zoom from the bottom tip */
+
+.pin {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding-bottom: 4px;
+	pointer-events: none;
+	transform-origin: bottom center;
+}
+
+.pinHead {
+	position: relative;
+	width: 56px;
+	height: 56px;
+	background-color: var(--color-primary);
+	border-radius: 50%;
+	box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+.pinHead::after {
+	position: absolute;
+	top: 10px;
+	left: 12px;
+	width: 15px;
+	height: 15px;
+	content: '';
+	background-color: var(--color-contrast);
+	opacity: 0.7;
+	border-radius: 50%;
+}
+
+.pinNeedle {
+	width: 8px;
+	height: 96px;
+	background-color: var(--color-system-text-100);
+}

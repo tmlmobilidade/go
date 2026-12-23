@@ -4,6 +4,7 @@ import { runOnInterval } from '@tmlmobilidade/go-utils-exec';
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 
 import { ensureLegacyIdsTask } from './tasks/ensure-legacy-ids.js';
+import { setSchoolLocationTask } from './tasks/set-school-location.js';
 import { setStopLocationTask } from './tasks/set-stop-location.js';
 import { syncLabdbTask } from './tasks/sync-labdb.js';
 
@@ -24,6 +25,7 @@ async function main() {
 
 	await ensureLegacyIdsTask();
 	await setStopLocationTask();
+	await setSchoolLocationTask();
 	await syncLabdbTask();
 
 	//

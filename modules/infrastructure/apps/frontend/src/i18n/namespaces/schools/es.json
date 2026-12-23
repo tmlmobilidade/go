@@ -1,0 +1,205 @@
+{
+	"detail": {
+		"SchoolsDetailFootnote": {
+			"at": "el",
+			"created_by": "Escuela creada por",
+			"not_available": "N/D"
+		},
+		"SchoolsDetailLocation": {
+			"fields": {
+				"location_neighbourhood": {
+					"label": "Localidad"
+				},
+				"location_primary": {
+					"label": "Distrito"
+				},
+				"location_secondary": {
+					"label": "Municipio"
+				},
+				"location_tertiary": {
+					"label": "Parroquia"
+				}
+			},
+			"not_available": "N/A"
+		},
+		"SchoolsDetailSectionEducation": {
+			"description": "Niveles y modalidades educativas ofrecidos por la escuela.",
+			"fields": {
+				"artistic": {
+					"label": "Enseñanza artística"
+				},
+				"basic_1": {
+					"label": "1.er ciclo"
+				},
+				"basic_2": {
+					"label": "2.º ciclo"
+				},
+				"basic_3": {
+					"label": "3.er ciclo"
+				},
+				"other": {
+					"label": "Otra enseñanza"
+				},
+				"period_organization": {
+					"label": "Periodo de organización",
+					"options": {
+						"semester": "Semestre",
+						"trimester": "Trimestre"
+					}
+				},
+				"pre_school": {
+					"label": "Educación infantil"
+				},
+				"professional": {
+					"label": "Formación profesional"
+				},
+				"secondary": {
+					"label": "Enseñanza secundaria"
+				},
+				"special": {
+					"label": "Educación especial"
+				},
+				"university": {
+					"label": "Enseñanza superior"
+				}
+			},
+			"times": {
+				"afternoon_entry": "Entrada de la tarde",
+				"afternoon_exit": "Salida de la tarde",
+				"morning_entry": "Entrada de la mañana",
+				"morning_exit": "Salida de la mañana"
+			},
+			"title": "Enseñanza"
+		},
+		"SchoolsDetailSectionGeneral": {
+			"description": "Información general de la escuela.",
+			"fields": {
+				"code": {
+					"label": "Código"
+				},
+				"email": {
+					"label": "Correo electrónico"
+				},
+				"grouping": {
+					"label": "Agrupación"
+				},
+				"name": {
+					"label": "Nombre"
+				},
+				"nature": {
+					"label": "Naturaleza",
+					"options": {
+						"private": "Privada",
+						"public": "Pública"
+					}
+				},
+				"url": {
+					"label": "Sitio web"
+				}
+			},
+			"title": "Datos generales"
+		},
+		"SchoolsDetailSectionLocation": {
+			"description": "Dirección y ubicación de la escuela.",
+			"fields": {
+				"address": {
+					"label": "Dirección"
+				},
+				"postal_code": {
+					"label": "Código postal"
+				}
+			},
+			"title": "Ubicación"
+		},
+		"SchoolsDetailSectionOperations": {
+			"description": "Estado de validación y paradas asociadas.",
+			"fields": {
+				"validation_date": {
+					"label": "Fecha de validación"
+				}
+			},
+			"title": "Estado y conexiones"
+		},
+		"SchoolsDetailStops": {
+			"columns": {
+				"actions": "Acciones",
+				"id": "#ID",
+				"location_secondary_name": "Municipio",
+				"location_tertiary_name": "Parroquia",
+				"name": "Nombre de la Parada"
+			},
+			"select": {
+				"label": "Añadir parada asociada",
+				"placeholder": "Buscar parada por ID o nombre..."
+			}
+		},
+		"SchoolsDetailUpdateCoordinates": {
+			"coordinates": "Coordenadas",
+			"edit_link": "Editar",
+			"not_available": "N/A",
+			"open_in_google_maps": "Abrir en Google Maps"
+		},
+		"SchoolsDetailUpdateCoordinatesModal": {
+			"fields": {
+				"latitude": {
+					"label": "Latitud"
+				},
+				"longitude": {
+					"label": "Longitud"
+				}
+			},
+			"targets": {
+				"entrance": "Entrada principal",
+				"school": "Escuela"
+			}
+		},
+		"SchoolsDetailUpdateCoordinatesModalHeader": {
+			"title": "Cambiar coordenadas de la escuela",
+			"update_button": {
+				"label": "Cambiar coordenadas"
+			}
+		}
+	},
+	"list": {
+		"SchoolsList": {
+			"columns": {
+				"grouping": {
+					"label": "Agrupación"
+				},
+				"id": {
+					"label": "ID"
+				},
+				"location_secondary_name": {
+					"label": "Municipio"
+				},
+				"name": {
+					"label": "Nombre"
+				}
+			}
+		},
+		"SchoolsListFilterCycle": {
+			"label": "Ciclo",
+			"options": {
+				"artistic": "Enseñanza artística",
+				"basic_1": "1.er ciclo",
+				"basic_2": "2.º ciclo",
+				"basic_3": "3.er ciclo",
+				"other": "Otra enseñanza",
+				"pre_school": "Educación infantil",
+				"professional": "Formación profesional",
+				"secondary": "Enseñanza secundaria",
+				"special": "Educación especial",
+				"university": "Enseñanza superior"
+			}
+		},
+		"SchoolsListFilterGrouping": {
+			"label": "Agrupación"
+		},
+		"SchoolsListFilterLocationSecondary": {
+			"label": "Municipio"
+		},
+		"SchoolsListHeader": {
+			"title": "Escuelas"
+		}
+	}
+}

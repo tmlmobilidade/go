@@ -2,7 +2,7 @@
 
 /* * */
 
-import { IconAlertTriangle, IconBeach, IconBook, IconBuildings, IconBus, IconCalendarEvent, IconCalendarStar, IconClock, IconDeviceSim, IconFileCertificate, IconFileCheck, IconFlag2, IconHome, IconKey, IconLayoutCollage, IconListCheck, IconNews, IconNote, IconRocket, IconRoute, IconSitemap, IconSpeakerphone, IconTicket, IconTopologyStar3, IconUser } from '@tabler/icons-react';
+import { IconAlertTriangle, IconBeach, IconBook, IconBuildings, IconBus, IconCalendarEvent, IconCalendarStar, IconClock, IconDeviceSim, IconFileCertificate, IconFileCheck, IconFlag2, IconHome, IconKey, IconLayoutCollage, IconListCheck, IconNews, IconNote, IconRocket, IconRoute, IconSchool, IconSitemap, IconSpeakerphone, IconTicket, IconTopologyStar3, IconUser } from '@tabler/icons-react';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Permission } from '@tmlmobilidade/go-types-permissions';
 import { type JSX } from 'react';
@@ -162,6 +162,12 @@ export const sidebarNavigationGroups = [
 	{
 		_id: 'infrastructure',
 		items: [
+			{
+				_id: 'schools',
+				href: PAGE_REGISTRY.infrastructure.SCHOOLS_LIST,
+				icon: <IconSchool />,
+				permissions: [{ action: 'read', scope: 'schools' }],
+			},
 			{
 				_id: 'stops',
 				href: PAGE_REGISTRY.infrastructure.STOPS_LIST,

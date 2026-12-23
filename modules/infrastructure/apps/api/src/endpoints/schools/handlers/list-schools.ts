@@ -1,0 +1,59 @@
+/* * */
+
+import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
+import { type Filter } from '@tmlmobilidade/go-clients-mongo';
+import { type SchoolsListFilters, SchoolsListFiltersSchema, type SchoolsListItem, SchoolsListItemSchema } from '@tmlmobilidade/go-infrastructure-pckg-types';
+import { goDb } from '@tmlmobilidade/go-interfaces-godb';
+import { type School } from '@tmlmobilidade/go-types-infrastructure';
+
+/**
+ * Returns the Schools matching the given filters, with only the list item fields.
+ * The free-text search is applied on the client, so it is not part of these filters.
+ * @param request The request object
+ * @param request.body The list filters, all optional
+ * @param reply The reply object
+ * @returns The matching schools, or 400 if the filters are invalid
+ */
+export async function listSchoolsHandler(request: FastifyRequest<{ Body: SchoolsListFilters }>, reply: FastifyReply<SchoolsListItem[]>) {
+	//
+
+	//
+	// Validate the filters.
+	// An empty body is valid and means "no filters", as every filter is optional.
+
+	const validatedFilters = SchoolsListFiltersSchema.safeParse(request.body ?? {});
+
+	if (!validatedFilters.success) {
+		return sendErrorApiResponse(reply, {
+			error: validatedFilters.error,
+			status_code: '400',
+		});
+	}
+
+	const filters = validatedFilters.data;
+
+	//
+	// Build the query.
+	// A filter that was sent is always applied, so an empty list matches no school (as in the stops list).
+	// A filter that was omitted is not applied, which lets the filter options be built from every school.
+
+	const query: Filter<School> = {
+		// OSM ids arrive as strings but are stored as numbers
+		...(filters.location_secondary_ids && { 'location.secondary.osm_id': { $in: filters.location_secondary_ids.map(Number) } }),
+		...(filters.groupings && { grouping: { $in: filters.groupings } }),
+		...(filters.cycles && { 'cycles.cycle': { $in: filters.cycles } }),
+	};
+
+	//
+	// Fetch the schools, projecting only the list item fields
+
+	const foundSchools = await goDb.infrastructure.schools.findMany(query, {
+		projection: Object.fromEntries(Object.keys(SchoolsListItemSchema.shape).map(key => [key, 1])),
+		sort: { name: 1 },
+	});
+
+	//
+	// Parse and return the result
+
+	return sendSuccessApiResponse(reply, SchoolsListItemSchema.array().parse(foundSchools));
+}
