@@ -134,7 +134,6 @@
 		"dev:validator-example": "cd packages/golang/validator-example && go run index.go",
 
 		"helper:infrastructure:import-gtfs-stops": "npm run repo:load-env-stg -- npm run start --workspace=@tmlmobilidade/go-infrastructure-helpers-import-gtfs-stops --",
-		"helper:infrastructure:migrate-schools": "npm run repo:load-env-stg -- npm run start --workspace=@tmlmobilidade/go-infrastructure-helpers-migrate-schools --",
 		"helper:infrastructure:migrate-stops": "npm run repo:load-env-stg -- turbo run start --filter=@tmlmobilidade/go-infrastructure-helpers-migrate-stops",
 		"helper:infrastructure:seed-stops": "npm run repo:load-env-stg -- turbo run start --filter=@tmlmobilidade/go-infrastructure-helpers-seed-stops",
 
