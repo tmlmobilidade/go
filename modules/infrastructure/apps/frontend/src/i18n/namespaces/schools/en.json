@@ -108,14 +108,24 @@
 		"SchoolsDetailSectionOperations": {
 			"description": "Validation status and associated stops.",
 			"fields": {
-				"stops": {
-					"label": "Associated stops"
-				},
 				"validation_date": {
 					"label": "Validation date"
 				}
 			},
 			"title": "Status and links"
+		},
+		"SchoolsDetailStops": {
+			"columns": {
+				"actions": "Actions",
+				"id": "#ID",
+				"location_secondary_name": "Municipality",
+				"location_tertiary_name": "Parish",
+				"name": "Stop Name"
+			},
+			"select": {
+				"label": "Add associated stop",
+				"placeholder": "Search stop by ID or name..."
+			}
 		},
 		"SchoolsDetailUpdateCoordinates": {
 			"coordinates": "Coordinates",

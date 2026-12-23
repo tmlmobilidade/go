@@ -108,14 +108,24 @@
 		"SchoolsDetailSectionOperations": {
 			"description": "Estado de validação e paragens associadas.",
 			"fields": {
-				"stops": {
-					"label": "Paragens associadas"
-				},
 				"validation_date": {
 					"label": "Data de validação"
 				}
 			},
 			"title": "Estado e ligações"
+		},
+		"SchoolsDetailStops": {
+			"columns": {
+				"actions": "Ações",
+				"id": "#ID",
+				"location_secondary_name": "Município",
+				"location_tertiary_name": "Freguesia",
+				"name": "Nome da Paragem"
+			},
+			"select": {
+				"label": "Adicionar paragem associada",
+				"placeholder": "Pesquisar paragem por ID ou nome..."
+			}
 		},
 		"SchoolsDetailUpdateCoordinates": {
 			"coordinates": "Coordenadas",

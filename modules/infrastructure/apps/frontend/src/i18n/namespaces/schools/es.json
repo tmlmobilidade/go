@@ -108,14 +108,24 @@
 		"SchoolsDetailSectionOperations": {
 			"description": "Estado de validación y paradas asociadas.",
 			"fields": {
-				"stops": {
-					"label": "Paradas asociadas"
-				},
 				"validation_date": {
 					"label": "Fecha de validación"
 				}
 			},
 			"title": "Estado y conexiones"
+		},
+		"SchoolsDetailStops": {
+			"columns": {
+				"actions": "Acciones",
+				"id": "#ID",
+				"location_secondary_name": "Municipio",
+				"location_tertiary_name": "Parroquia",
+				"name": "Nombre de la Parada"
+			},
+			"select": {
+				"label": "Añadir parada asociada",
+				"placeholder": "Buscar parada por ID o nombre..."
+			}
 		},
 		"SchoolsDetailUpdateCoordinates": {
 			"coordinates": "Coordenadas",

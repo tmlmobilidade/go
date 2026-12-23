@@ -1,8 +1,10 @@
 'use client';
 
+import { useSchoolsDetailFormContext } from '@/components/schools/detail/SchoolsDetailForm.context';
 import { useSchoolsDetailData } from '@/components/schools/detail/use-schools-detail-data';
+import { useSchoolsDetailStopsData } from '@/components/schools/detail/use-schools-detail-stops-data';
 import { getBaseGeoJsonFeatureCollection } from '@tmlmobilidade/geo';
-import { Collapsible, Grid, MapOverlayMultipleStops, type MapOverlayMultipleStopsDataProps, MapView, Section, Surface, TextInput } from '@tmlmobilidade/ui';
+import { Collapsible, Grid, MapOverlayMultipleStops, type MapOverlayMultipleStopsDataProps, MapOverlayPins, type MapOverlayPinsPointDataProps, MapView, Section, Surface, TextInput, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { type Point } from 'geojson';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -25,12 +27,16 @@ export function SchoolsDetailSectionLocation() {
 
 	const { t } = useTranslation();
 	const { data } = useSchoolsDetailData();
+	const { form } = useSchoolsDetailFormContext();
+	const { data: stopsData } = useSchoolsDetailStopsData();
+
+	const stopsValue = useStandardFormWatch({ control: form.control, name: 'stops' });
 
 	//
 	// B. Transform data
 
 	const schoolMapData = useMemo(() => {
-		const baseGeoJson = getBaseGeoJsonFeatureCollection<Point, MapOverlayMultipleStopsDataProps>();
+		const baseGeoJson = getBaseGeoJsonFeatureCollection<Point, MapOverlayPinsPointDataProps>();
 		if (!data) return baseGeoJson;
 		baseGeoJson.features = [{
 			geometry: {
@@ -39,12 +45,23 @@ export function SchoolsDetailSectionLocation() {
 			},
 			properties: {
 				id: data._id,
-				name: data.name,
 			},
 			type: 'Feature',
 		}];
 		return baseGeoJson;
 	}, [data]);
+
+	const stopsMapData = useMemo(() => {
+		const baseGeoJson = getBaseGeoJsonFeatureCollection<Point, MapOverlayMultipleStopsDataProps>();
+		baseGeoJson.features = stopsData
+			.filter(stop => stopsValue.includes(stop._id))
+			.map(stop => ({
+				geometry: { coordinates: [stop.longitude, stop.latitude], type: 'Point' },
+				properties: { id: stop._id, name: stop.name },
+				type: 'Feature',
+			}));
+		return baseGeoJson;
+	}, [stopsData, stopsValue]);
 
 	//
 	// C. Render components
@@ -59,8 +76,13 @@ export function SchoolsDetailSectionLocation() {
 					<Surface height="full">
 						<MapView id="school-detail-map" toolbar={false}>
 							<MapOverlayMultipleStops
-								data={schoolMapData}
-								id="school-map"
+								data={stopsMapData}
+								id="school-stops"
+								visible
+							/>
+							<MapOverlayPins
+								id="school-pin"
+								pinsData={schoolMapData}
 								visible
 							/>
 							<SchoolsMapEntranceMarker latitude={data?.entrance_latitude} longitude={data?.entrance_longitude} />

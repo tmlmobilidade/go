@@ -1,8 +1,10 @@
 'use client';
 
 import { useSchoolsDetailData } from '@/components/schools/detail/use-schools-detail-data';
-import { Collapsible, DateInput, Grid, Section, TextInput } from '@tmlmobilidade/ui';
+import { Collapsible, DateInput, Grid, Section } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
+
+import { SchoolsDetailStops } from '../stops/SchoolsDetailStops';
 
 /* * */
 
@@ -23,19 +25,15 @@ export function SchoolsDetailSectionOperations() {
 			description={t('schools:detail.SchoolsDetailSectionOperations.description')}
 			title={t('schools:detail.SchoolsDetailSectionOperations.title')}
 		>
-			<Section>
+			<Section gap="md">
 				<Grid columns="ab" gap="md">
 					<DateInput
 						label={t('schools:detail.SchoolsDetailSectionOperations.fields.validation_date.label')}
 						value={data?.validation_date}
 						readOnly
 					/>
-					<TextInput
-						label={t('schools:detail.SchoolsDetailSectionOperations.fields.stops.label')}
-						value={data?.stops?.join(', ') ?? ''}
-						readOnly
-					/>
 				</Grid>
+				<SchoolsDetailStops />
 			</Section>
 		</Collapsible>
 	);
