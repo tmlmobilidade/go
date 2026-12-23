@@ -182,6 +182,7 @@ export const API_REGISTRY = Object.freeze({
 		// SCHOOLS
 		SCHOOLS_GET: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/schools/get/${encodeURIComponent(id)}`,
 		SCHOOLS_LIST: `${getModuleConfig('infrastructure', 'api_url')}/schools/list`,
+		SCHOOLS_UPDATE_COORDINATES: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/schools/update-coordinates/${encodeURIComponent(id)}`,
 
 		// STOPS
 		STOPS_CREATE: `${getModuleConfig('infrastructure', 'api_url')}/stops/create`,

@@ -82,9 +82,6 @@
 				"address": {
 					"label": "Dirección"
 				},
-				"coordinates": {
-					"label": "Coordenadas"
-				},
 				"district_name": {
 					"label": "Distrito"
 				},
@@ -104,8 +101,6 @@
 					"label": "Región"
 				}
 			},
-			"not_available": "N/A",
-			"open_in_google_maps": "Abrir en Google Maps",
 			"title": "Ubicación"
 		},
 		"SchoolsDetailSectionOperations": {
@@ -119,6 +114,28 @@
 				}
 			},
 			"title": "Estado y conexiones"
+		},
+		"SchoolsDetailUpdateCoordinates": {
+			"coordinates": "Coordenadas",
+			"edit_link": "Editar",
+			"not_available": "N/A",
+			"open_in_google_maps": "Abrir en Google Maps"
+		},
+		"SchoolsDetailUpdateCoordinatesModal": {
+			"fields": {
+				"latitude": {
+					"label": "Latitud"
+				},
+				"longitude": {
+					"label": "Longitud"
+				}
+			}
+		},
+		"SchoolsDetailUpdateCoordinatesModalHeader": {
+			"title": "Cambiar coordenadas de la escuela",
+			"update_button": {
+				"label": "Cambiar coordenadas"
+			}
 		}
 	},
 	"list": {

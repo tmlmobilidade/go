@@ -1,12 +1,13 @@
 'use client';
 
 import { useSchoolsDetailData } from '@/components/schools/detail/use-schools-detail-data';
-import { IconBrandGoogleMaps } from '@tabler/icons-react';
 import { getBaseGeoJsonFeatureCollection } from '@tmlmobilidade/geo';
-import { Collapsible, Grid, IconButton, Label, MapOverlayMultipleStops, type MapOverlayMultipleStopsDataProps, MapView, Section, Surface, Text, TextInput } from '@tmlmobilidade/ui';
+import { Collapsible, Grid, MapOverlayMultipleStops, type MapOverlayMultipleStopsDataProps, MapView, Section, Surface, TextInput } from '@tmlmobilidade/ui';
 import { type Point } from 'geojson';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { SchoolsDetailUpdateCoordinates } from '../coordinates/SchoolsDetailUpdateCoordinates';
 
 /* * */
 
@@ -44,16 +45,6 @@ export function SchoolsDetailSectionLocation() {
 		return baseGeoJson;
 	}, [data?._id, data?.coordinates, data?.name]);
 
-	const coordinatesDisplay = useMemo(() => {
-		if (!data?.coordinates) return t('schools:detail.SchoolsDetailSectionLocation.not_available');
-		return `${data.coordinates[0].toFixed(6)}, ${data.coordinates[1].toFixed(6)}`;
-	}, [data?.coordinates, t]);
-
-	const googleMapsHref = useMemo(() => {
-		if (!data?.coordinates) return undefined;
-		return `https://www.google.com/maps/search/?api=1&query=${data.coordinates[0]},${data.coordinates[1]}`;
-	}, [data?.coordinates]);
-
 	//
 	// C. Render components
 
@@ -74,21 +65,7 @@ export function SchoolsDetailSectionLocation() {
 						</MapView>
 					</Surface>
 					<Section gap="md" padding="none">
-						<Surface variant="bordered" withBackground>
-							<Section alignItems="center" flexDirection="row" justifyContent="space-between" padding="md">
-								<Section gap="xs" padding="none">
-									<Label size="sm" variant="muted" caps>{t('schools:detail.SchoolsDetailSectionLocation.fields.coordinates.label')}</Label>
-									<Text size="base" weight="semibold">{coordinatesDisplay}</Text>
-								</Section>
-								<IconButton
-									icon={<IconBrandGoogleMaps size={18} stroke={1.5} />}
-									isDisabled={!googleMapsHref}
-									onClick={() => window.open(googleMapsHref, '_blank')}
-									tooltip={t('schools:detail.SchoolsDetailSectionLocation.open_in_google_maps')}
-									variant="subtle"
-								/>
-							</Section>
-						</Surface>
+						<SchoolsDetailUpdateCoordinates />
 						{textFields.map(field => (
 							<TextInput
 								key={field}

@@ -82,9 +82,6 @@
 				"address": {
 					"label": "Morada"
 				},
-				"coordinates": {
-					"label": "Coordenadas"
-				},
 				"district_name": {
 					"label": "Distrito"
 				},
@@ -104,8 +101,6 @@
 					"label": "Região"
 				}
 			},
-			"not_available": "N/A",
-			"open_in_google_maps": "Abrir no Google Maps",
 			"title": "Localização"
 		},
 		"SchoolsDetailSectionOperations": {
@@ -119,6 +114,28 @@
 				}
 			},
 			"title": "Estado e ligações"
+		},
+		"SchoolsDetailUpdateCoordinates": {
+			"coordinates": "Coordenadas",
+			"edit_link": "Editar",
+			"not_available": "N/A",
+			"open_in_google_maps": "Abrir no Google Maps"
+		},
+		"SchoolsDetailUpdateCoordinatesModal": {
+			"fields": {
+				"latitude": {
+					"label": "Latitude"
+				},
+				"longitude": {
+					"label": "Longitude"
+				}
+			}
+		},
+		"SchoolsDetailUpdateCoordinatesModalHeader": {
+			"title": "Alterar coordenadas da escola",
+			"update_button": {
+				"label": "Alterar coordenadas"
+			}
 		}
 	},
 	"list": {

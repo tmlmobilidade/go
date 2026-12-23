@@ -1,4 +1,5 @@
 /* * */
+import { LatitudeSchema, LongitudeSchema } from '@tmlmobilidade/go-types-geo';
 import { BaseDocumentSchema, OperationalDateSchema, PublishStatusSchema } from '@tmlmobilidade/go-types-shared';
 import { z } from 'zod';
 
@@ -13,7 +14,7 @@ export const SchoolSchema = BaseDocumentSchema.extend({
 	basic_2: z.boolean().default(false),
 	basic_3: z.boolean().default(false),
 	code: z.string().default(''),
-	coordinates: z.tuple([z.number(), z.number()]).nullable().default(null),
+	coordinates: z.tuple([LatitudeSchema, LongitudeSchema]).nullable().default(null),
 	district_id: z.string(),
 	district_name: z.string(),
 	email: z.string(),

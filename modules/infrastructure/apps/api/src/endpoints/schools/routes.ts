@@ -5,6 +5,7 @@ import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 
 import { getSchoolHandler } from './handlers/get-school.js';
 import { listSchoolsHandler } from './handlers/list-schools.js';
+import { updateSchoolCoordinatesHandler } from './handlers/update-school-coordinates.js';
 
 /* * */
 
@@ -15,9 +16,8 @@ const NAMESPACE = '/schools';
 const server = FastifyService.getInstance().server;
 
 /**
- * Schools endpoints. These are read-only: schools can be listed and viewed.
- * Every route requires the 'read' action on the 'schools' scope; the handlers
- * then narrow the results to the agencies the user is allowed to read.
+ * Schools endpoints. Schools can be listed and viewed with the 'read' action
+ * on the 'schools' scope, and their coordinates updated with the 'update' action.
  */
 server.register(
 	(instance, opts, next) => {
@@ -35,6 +35,13 @@ server.register(
 			'/get/:id',
 			{ preHandler: authorizationMiddleware(PermissionCatalog.all.schools.scope, [PermissionCatalog.all.schools.actions.read]) },
 			getSchoolHandler,
+		);
+
+		// Update the coordinates of a school by ID
+		instance.put(
+			'/update-coordinates/:id',
+			{ preHandler: authorizationMiddleware(PermissionCatalog.all.schools.scope, [PermissionCatalog.all.schools.actions.update]) },
+			updateSchoolCoordinatesHandler,
 		);
 
 		next();
