@@ -16,43 +16,26 @@ export const SchoolSchema = BaseDocumentSchema.extend({
 	//
 	// General
 
-	/** The school ID in GO. */
 	_id: z.string(),
-	/** The agency that operates the area of the school. */
 	agency_id: z.string(),
-	/** The official school code, when known. */
 	code: z.string().default(''),
-	/** The school contact email. */
 	email: z.string(),
-	/** The name of the school grouping (agrupamento) the school belongs to. */
 	grouping: z.string(),
-	/** Whether the school was deleted. */
 	is_deleted: z.boolean().default(false),
-	/** The school name. */
 	name: z.string(),
-	/** Whether the school is public or private, or null when it is not known. */
 	nature: z.enum(['public', 'private']).nullable().default(null),
-	/** The publish status shown in the detail header; the single status of a school. */
 	publish_status: PublishStatusSchema.default('draft'),
-	/** The school website, when known. */
 	url: z.union([z.string().url(), z.literal('')]).nullable().default(null),
 
 	//
 	// Location
 
-	/** The school street address. */
 	address: z.string(),
-	/** Latitude of the school main entrance, or null if it was not set. */
 	entrance_latitude: LatitudeSchema.nullable().default(null),
-	/** Longitude of the school main entrance, or null if it was not set. */
 	entrance_longitude: LongitudeSchema.nullable().default(null),
-	/** Latitude of the school itself. */
 	latitude: LatitudeSchema,
-	/** The administrative divisions of the school, resolved from its coordinates (as in stops). */
 	location: LocationSchema,
-	/** Longitude of the school itself. */
 	longitude: LongitudeSchema,
-	/** The school postal code. */
 	postal_code: z.string(),
 
 	//
@@ -65,7 +48,6 @@ export const SchoolSchema = BaseDocumentSchema.extend({
 	basic_3: z.boolean().default(false),
 	high_school: z.boolean().default(false),
 	other: z.boolean().default(false),
-	/** Whether the school year is organized in semesters or trimesters. */
 	period_organization: z.enum(['semester', 'trimester']),
 	pre_school: z.boolean().default(false),
 	professional: z.boolean().default(false),
