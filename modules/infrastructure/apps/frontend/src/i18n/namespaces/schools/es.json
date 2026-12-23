@@ -129,6 +129,10 @@
 				"longitude": {
 					"label": "Longitud"
 				}
+			},
+			"targets": {
+				"entrance": "Entrada principal",
+				"school": "Escuela"
 			}
 		},
 		"SchoolsDetailUpdateCoordinatesModalHeader": {

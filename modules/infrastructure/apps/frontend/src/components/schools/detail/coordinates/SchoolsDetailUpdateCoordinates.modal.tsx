@@ -14,7 +14,7 @@ const MODAL_ID = 'schools-detail-update-coordinates-modal';
 export const openSchoolsDetailUpdateCoordinatesModal = () => {
 	openModal({
 		children: (
-			<MapContextProvider>
+			<MapContextProvider preferenceScope="schools-detail-update-coordinates">
 				<SchoolsDetailUpdateCoordinatesFormContextProvider>
 					<SchoolsDetailUpdateCoordinatesModal />
 				</SchoolsDetailUpdateCoordinatesFormContextProvider>

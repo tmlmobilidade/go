@@ -39,9 +39,11 @@ export function SchoolsDetailUpdateCoordinatesFormContextProvider({ children }: 
 	// B. Setup form
 
 	const currentCoordinatesValue = useMemo<SchoolsUpdateCoordinatesRequest>(() => ({
+		entrance_latitude: schoolData?.entrance_latitude,
+		entrance_longitude: schoolData?.entrance_longitude,
 		latitude: schoolData?.latitude,
 		longitude: schoolData?.longitude,
-	}), [schoolData?.latitude, schoolData?.longitude]);
+	}), [schoolData?.entrance_latitude, schoolData?.entrance_longitude, schoolData?.latitude, schoolData?.longitude]);
 
 	const { form, isDirty, isValid, unblock } = useStandardForm<SchoolsUpdateCoordinatesRequest, typeof SchoolsUpdateCoordinatesRequestSchema>({
 		apiData: currentCoordinatesValue,
