@@ -1,6 +1,83 @@
 ---
 title: Corredor BUS Almada
-description: TBD
+description: Análise do desempenho BUS no corredor de circulação Pós Rotunda Centro-Sul - Pré Portagem (Almada, PT)
 ---
 
-<a href="/hub/docs/assets/projects/almada-lisbon-bus-corridor/index.html" target="_blank">Aceder Aqui</a>
+*2026-12-17*
+
+## Motivação
+
+O estudo avalia a **eficácia da via já existente reservada a autocarros das 06:00 às 10:00** e de utilização partilhada com o restante tráfego fora desse horário, bem como a **performance do transporte público rodoviário no mesmo troço nos diferentes períodos horários**.
+
+O objectivo é apoiar a decisão sobre se a configuração actual é suficiente para tempos de circulação fiáveis, desenvolvendo-se um dashboard para visualizar os resultados.
+
+## Área de estudo
+
+A análise centra-se no corredor entre **pós-Rotunda Centro-Sul** e **pré-Portagem**, no concelho de **Almada**, com extensão de referência de **779 m**, sentido sul-norte, área sobre a qual foram capturados eventos GPS de posições de autocarros.
+
+A restrição de circulação relevante é:
+
+> **Proibida a circulação de veículos automóveis, das 06:00 às 10:00, excepto transportes públicos e pesados.**
+
+<div style={{ width: '50%' }}>
+
+![centrosul_portagem_corridor_painel_ref](/assets/my0bin1k69c8-centrosul_portagem_corridor_painel_ref.png)
+
+</div>
+
+## Amostra
+
+### Fonte
+
+Através da plataforma GO, foram considerados os eventos de veículos, de diferentes operadores, dentro da área do corredor.
+
+### Períodos analisados
+
+Foram considerados dois intervalos de datas operacionais:
+
+| Intervalo | Meses | Período do calendário |
+|-----------|--------|------------------------|
+| 1 de julho – 31 de agosto de 2026 | julho e agosto | **Período de verão** |
+| 1 de outubro – 30 de novembro de 2026 | outubro e novembro | **Período escolar** |
+
+### Operadores e entidades
+
+A amostra inclui viagens dos operadores com percursos no troço, para o período amostrado:
+
+- Rodoviária de Lisboa (a operar sob a marca Carris Metropolitana)
+- Transportes Sul do Tejo (a operar sob a marca Carris Metropolitana)
+- Alsa Todi (a operar sob a marca Carris Metropolitana)
+- Carris
+
+No dashboard, é ainda possível agregar **Carris Metropolitana** (operadores sob essa marca) e **Total** (todos os operadores com observações).
+
+### Metodologia
+
+- **Unidade de análise:** cada viagem individual de um veículo de um operador num dia operacional, definida pelo **primeiro e último evento** do veículo **dentro** do polígono do corredor naquela data.
+- **Volume:** dezenas de milhares de viagens no troço no conjunto dos dois intervalos.
+- **Limpeza:** exclusão de percursos observados com comprimento dentro da área inferior a **300 m**.
+- **Métricas derivadas:** velocidade no troço observado; **tempo de viagem** para percorrer os **779 m** completos do corredor à velocidade observada e **folga (%)**.
+
+## Análise
+
+Padrões relevantes na amostra agregada:
+
+- Nas horas **compreendidas na reserva matinal (06:00–10:00)**, em especial **período escolar** e **dia útil**, os tempos medianos mantêm-se na ordem de **cerca de um minuto** nos 779 m, com percentil 80 do tempo e folga **moderados** e percentil 20 de velocidade **claramente superior** ao que se observa nas horas de partilha mais problemáticas. Isto é consistente com efeito positivo da via reservada na fiabilidade matinal.
+- No **corpo da manhã** (por volta das **10h–11h**), ainda em dia útil e período escolar, surgem com frequência **medianas de tempo de viagem aceitáveis** mas **percentis 80 elevados**, **folgas muito altas** e **percentis 20 de velocidade muito baixos**. Este contraste indica que **muitas viagens permanecem rápidas**, mas **uma parte significativa é muito lenta** — cenário típico de **intermitência** ou **congestionamento episódico**, e não de lentidão uniforme em todas as viagens.
+- Em **ponta da tarde**, **fim do corpo do dia** e **início da noite**, sobretudo em **dias não úteis** no **período de verão**, voltam a aparecer células com **tempo no percentil 80 alto**, **folga elevada** e **percentil 20 de velocidade baixo**, sugerindo as mesmas fragilidades quando a via é **partilhada** com o restante tráfego.
+- Nas horas centrais da tarde (corpo do dia), os indicadores tendem a **normalizar**, com folgas mais contidas.
+
+## Conclusões
+
+> #### **_A via reservada a bus produz efeitos na fiabilidade dentro do horário abrangido, notando-se maior variabilidade fora desses horários em períodos espefcíficos._**
+>
+> #### **_Há um benefício em alargar o período horário de reserva da via ao transporte público._**
+
+1. **A via reservada no horário actual (06:00–10:00) produz efeito:** nos períodos e horas abrangidos por essa reserva, os tempos de circulação dos autocarros no troço são **mais estáveis e mais fiáveis**, com menor folga entre o tempo habitual e o percentil 80 do tempo de viagem do que nas horas de circulação partilhada mais críticas.
+2. **Fora desse horário**, e sobretudo quando a partilha da via é mais abrangente, a performance **degrada-se sobretudo pela variabilidade**: há indícios recorrentes de **intermitência** e **congestionamento**, visíveis quando o percentil 80 do tempo e a folga sobem sem que a mediana acompanhe na mesma proporção, e quando o percentil 20 da velocidade cai.
+3. **Benefício provável de alargar a reserva:** os resultados apontam para ganhos adicionais se a via reservada se **estender até às 12:00** (cobrindo o fim da manhã e o início do corpo do dia escolar, onde a intermitência é mais evidente) e se houver **reforço de prioridade BUS** no **fim do corpo do dia**, na **ponta da tarde** e no **início da noite** dos **dias não úteis** no **período de verão**, horizontes em que as matrizes mostram maior folga e cauda lenta de velocidade.
+4. O dashboard permite **explorar** estes padrões por período de calendário, tipo de dia e hora; a análise estatística assenta em **comportamento agregado no troço**, excluíndo ocorrências a montante e a jusante do mesmo.
+
+<Callout type="info">
+  <a href="/hub/docs/assets/projects/almada-lisbon-bus-corridor/index.html" target="_blank" rel="noopener noreferrer"><strong>Consultar o dashboard AQUI.</strong></a>
+</Callout>
