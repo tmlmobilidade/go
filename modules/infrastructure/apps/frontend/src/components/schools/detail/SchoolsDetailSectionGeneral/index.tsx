@@ -11,8 +11,6 @@ const textFields = ['code', 'name', 'grouping', 'email', 'url'] as const;
 
 const natureValues = ['public', 'private'] as const;
 
-const periodOrganizationValues = ['semester', 'trimester'] as const;
-
 /* * */
 
 export function SchoolsDetailSectionGeneral() {
@@ -29,11 +27,6 @@ export function SchoolsDetailSectionGeneral() {
 
 	const natureOptions = useMemo(() => natureValues.map(value => ({
 		label: t(`schools:detail.SchoolsDetailSectionGeneral.fields.nature.options.${value}`),
-		value,
-	})), [t]);
-
-	const periodOrganizationOptions = useMemo(() => periodOrganizationValues.map(value => ({
-		label: t(`schools:detail.SchoolsDetailSectionGeneral.fields.period_organization.options.${value}`),
 		value,
 	})), [t]);
 
@@ -60,12 +53,6 @@ export function SchoolsDetailSectionGeneral() {
 						data={natureOptions}
 						label={t('schools:detail.SchoolsDetailSectionGeneral.fields.nature.label')}
 						value={data?.nature}
-						readOnly
-					/>
-					<Select
-						data={periodOrganizationOptions}
-						label={t('schools:detail.SchoolsDetailSectionGeneral.fields.period_organization.label')}
-						value={data?.period_organization}
 						readOnly
 					/>
 				</Grid>

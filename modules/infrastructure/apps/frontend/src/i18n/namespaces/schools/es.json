@@ -40,6 +40,13 @@
 				"other": {
 					"label": "Otra enseñanza"
 				},
+				"period_organization": {
+					"label": "Periodo de organización",
+					"options": {
+						"semester": "Semestre",
+						"trimester": "Trimestre"
+					}
+				},
 				"pre_school": {
 					"label": "Educación infantil"
 				},
@@ -84,13 +91,6 @@
 					"options": {
 						"private": "Privada",
 						"public": "Pública"
-					}
-				},
-				"period_organization": {
-					"label": "Periodo de organización",
-					"options": {
-						"semester": "Semestre",
-						"trimester": "Trimestre"
 					}
 				},
 				"url": {
