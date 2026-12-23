@@ -20,7 +20,7 @@ export function SchoolsDetailSectionEducation() {
 	const { t } = useTranslation();
 	const { capabilities, form } = useSchoolsDetailFormContext();
 
-	const cyclesValue = useStandardFormWatch({ control: form.control, name: 'cycles' });
+	const cyclesValue = useStandardFormWatch({ control: form.control, defaultValue: [], name: 'cycles' });
 
 	//
 	// B. Handle actions

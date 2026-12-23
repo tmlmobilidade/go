@@ -19,7 +19,7 @@ export function SchoolsDetailStops() {
 	const { capabilities, form } = useSchoolsDetailFormContext();
 	const { data: stopsData, isLoading } = useSchoolsDetailStopsData();
 
-	const stopsValue = useStandardFormWatch({ control: form.control, name: 'stops' });
+	const stopsValue = useStandardFormWatch({ control: form.control, defaultValue: [], name: 'stops' });
 
 	//
 	// B. Transform data
