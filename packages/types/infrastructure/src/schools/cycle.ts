@@ -4,6 +4,10 @@ import { z } from 'zod';
 
 /* * */
 
+/**
+ * The education cycles a school can offer.
+ * Each value is also the name of a boolean field in SchoolSchema.
+ */
 export const SchoolCycleValues = [
 	'pre_school',
 	'basic_1',

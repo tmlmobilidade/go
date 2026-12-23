@@ -11,6 +11,8 @@ import { type Location } from '@tmlmobilidade/go-types-locations';
  * Updates the coordinates of a School and of its main entrance by ID,
  * and resolves the school location (administrative divisions) from its new coordinates.
  * The route middleware already ensures the user can edit school coordinates.
+ * Responds with 400 if the body is invalid or no location covers the coordinates,
+ * 404 if the school does not exist, or 200 with the updated school.
  * @param request The request object containing the school ID in the params and the coordinates in the body
  * @param reply The reply object
  */
@@ -18,7 +20,9 @@ export async function updateSchoolCoordinatesHandler(request: FastifyRequest<{ B
 	//
 
 	//
-	// Validate the request body
+	// Validate the request body.
+	// The school coordinates are required; the entrance coordinates may be null,
+	// which means the school has no main entrance set (or it is being cleared).
 
 	const validatedRequest = SchoolsUpdateCoordinatesRequestSchema.safeParse(request.body);
 
@@ -30,7 +34,7 @@ export async function updateSchoolCoordinatesHandler(request: FastifyRequest<{ B
 	}
 
 	//
-	// Get the school from the database
+	// Get the school from the database, to return a 404 before doing any other work
 
 	const foundSchool = await goDb.infrastructure.schools.findById(request.params.id);
 
@@ -42,7 +46,10 @@ export async function updateSchoolCoordinatesHandler(request: FastifyRequest<{ B
 	}
 
 	//
-	// Find the location for the new school coordinates
+	// Find the location for the new school coordinates.
+	// The location always comes from the school point, never from the entrance,
+	// and is resolved on every update so it can never be out of date with the coordinates.
+	// Coordinates outside the area covered by the locations database are rejected.
 
 	let foundLocation: Location;
 
@@ -56,7 +63,9 @@ export async function updateSchoolCoordinatesHandler(request: FastifyRequest<{ B
 	}
 
 	//
-	// Update the school coordinates and location and return the updated school
+	// Update the school coordinates and location and return the updated school.
+	// All fields are written together so the coordinates and the location never disagree.
+	// updateById refuses to change a locked school.
 
 	const updatedSchool = await goDb.infrastructure.schools.updateById(request.params.id, {
 		entrance_latitude: validatedRequest.data.entrance_latitude,

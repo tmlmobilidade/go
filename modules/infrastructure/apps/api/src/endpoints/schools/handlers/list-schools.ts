@@ -39,7 +39,10 @@ export async function listSchoolsHandler(request: FastifyRequest<{ Body: Schools
 	// A filter that was omitted is not applied, which lets the filter options be built from every school.
 
 	const query: Filter<School> = {
+		// The location filter matches the secondary administrative division (the municipality in Portugal).
+		// The frontend sends OSM ids as strings, but they are stored as numbers in the location.
 		...(filters.location_secondary_ids && { 'location.secondary.osm_id': { $in: filters.location_secondary_ids.map(Number) } }),
+		// The grouping filter matches the school grouping name exactly.
 		...(filters.groupings && { grouping: { $in: filters.groupings } }),
 		// Each cycle is a boolean field on the school, so a school matches if it offers any of the selected cycles.
 		// Mongo rejects an empty $or, so selecting no cycle is expressed as an $in that matches nothing.
@@ -47,7 +50,9 @@ export async function listSchoolsHandler(request: FastifyRequest<{ Body: Schools
 	};
 
 	//
-	// Fetch the schools, projecting only the list item fields
+	// Fetch the schools, projecting only the list item fields.
+	// The projection is built from SchoolsListItemSchema, so adding a field to the list item
+	// is enough to have it returned here. Schools are sorted by name for a stable list order.
 
 	const foundSchools = await goDb.infrastructure.schools.findMany(query, {
 		projection: Object.fromEntries(Object.keys(SchoolsListItemSchema.shape).map(key => [key, 1])),
@@ -55,7 +60,8 @@ export async function listSchoolsHandler(request: FastifyRequest<{ Body: Schools
 	});
 
 	//
-	// Parse and return the result
+	// Parse and return the result.
+	// Parsing fails loudly if any stored school does not match the list item schema.
 
 	return sendSuccessApiResponse(reply, SchoolsListItemSchema.array().parse(foundSchools));
 }

@@ -15,7 +15,8 @@ export async function getSchoolHandler(request: FastifyRequest<{ Params: { id: s
 	//
 
 	//
-	// Get the school from the database
+	// Get the school from the database.
+	// A missing school is a 404, so the frontend can show a "not found" state.
 
 	const foundSchool = await goDb.infrastructure.schools.findById(request.params.id);
 
@@ -27,7 +28,9 @@ export async function getSchoolHandler(request: FastifyRequest<{ Params: { id: s
 	}
 
 	//
-	// Parse and return the result
+	// Parse and return the result.
+	// Parsing applies the schema defaults and fails loudly if the stored document
+	// does not match SchoolSchema, instead of sending invalid data to the frontend.
 
 	return sendSuccessApiResponse(reply, SchoolSchema.parse(foundSchool));
 }
