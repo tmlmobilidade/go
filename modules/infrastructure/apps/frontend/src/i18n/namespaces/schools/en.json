@@ -104,6 +104,8 @@
 					"label": "Region"
 				}
 			},
+			"not_available": "N/A",
+			"open_in_google_maps": "Open in Google Maps",
 			"title": "Location"
 		},
 		"SchoolsDetailSectionOperations": {
