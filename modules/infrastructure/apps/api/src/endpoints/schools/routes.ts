@@ -16,34 +16,27 @@ const NAMESPACE = '/schools';
 const server = FastifyService.getInstance().server;
 
 /**
- * Schools endpoints, registered under the '/schools' prefix.
- * Every route is protected by the authorization middleware, which rejects the request
- * before the handler runs if the user does not have the required action on the 'schools' scope:
- * - 'read' to list and view schools;
- * - 'edit_coordinates' to move a school and its main entrance on the map.
- * Schools have no permission resources, so these actions apply to every school.
+ * Schools endpoints. Listing and viewing require 'read', updating coordinates requires 'edit_coordinates'.
  */
 server.register(
 	(instance, opts, next) => {
 		//
 
-		// List the schools matching the filters in the body.
-		// It is a POST so the filters can be sent as a JSON body.
+		// List the schools matching the filters in the body
 		instance.post(
 			'/list',
 			{ preHandler: authorizationMiddleware(PermissionCatalog.all.schools.scope, [PermissionCatalog.all.schools.actions.read]) },
 			listSchoolsHandler,
 		);
 
-		// Get a single school by ID, with all of its fields
+		// Get a single school by ID
 		instance.get(
 			'/get/:id',
 			{ preHandler: authorizationMiddleware(PermissionCatalog.all.schools.scope, [PermissionCatalog.all.schools.actions.read]) },
 			getSchoolHandler,
 		);
 
-		// Update the coordinates of a school and of its main entrance by ID.
-		// The school location (administrative divisions) is resolved again from the new coordinates.
+		// Update the coordinates of a school and of its main entrance by ID
 		instance.put(
 			'/update-coordinates/:id',
 			{ preHandler: authorizationMiddleware(PermissionCatalog.all.schools.scope, [PermissionCatalog.all.schools.actions.edit_coordinates]) },

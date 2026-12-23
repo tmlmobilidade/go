@@ -8,21 +8,19 @@ import { type School, SchoolSchema } from '@tmlmobilidade/go-types-infrastructur
 import { type Location } from '@tmlmobilidade/go-types-locations';
 
 /**
- * Updates the coordinates of a School and of its main entrance by ID,
- * and resolves the school location (administrative divisions) from its new coordinates.
- * The route middleware already ensures the user can edit school coordinates.
- * Responds with 400 if the body is invalid or no location covers the coordinates,
- * 404 if the school does not exist, or 200 with the updated school.
- * @param request The request object containing the school ID in the params and the coordinates in the body
+ * Updates the coordinates of a School and of its main entrance,
+ * and resolves the school location from the new school coordinates.
+ * @param request The request object
+ * @param request.params.id The ID of the school
+ * @param request.body The new school and main entrance coordinates
  * @param reply The reply object
+ * @returns The updated school, 400 if the body is invalid or no location is found, or 404 if the school does not exist
  */
 export async function updateSchoolCoordinatesHandler(request: FastifyRequest<{ Body: SchoolsUpdateCoordinatesRequest, Params: { id: string } }>, reply: FastifyReply<School>) {
 	//
 
 	//
-	// Validate the request body.
-	// The school coordinates are required; the entrance coordinates may be null,
-	// which means the school has no main entrance set (or it is being cleared).
+	// Validate the request body
 
 	const validatedRequest = SchoolsUpdateCoordinatesRequestSchema.safeParse(request.body);
 
@@ -34,7 +32,7 @@ export async function updateSchoolCoordinatesHandler(request: FastifyRequest<{ B
 	}
 
 	//
-	// Get the school from the database, to return a 404 before doing any other work
+	// Get the school from the database
 
 	const foundSchool = await goDb.infrastructure.schools.findById(request.params.id);
 
@@ -46,10 +44,7 @@ export async function updateSchoolCoordinatesHandler(request: FastifyRequest<{ B
 	}
 
 	//
-	// Find the location for the new school coordinates.
-	// The location always comes from the school point, never from the entrance,
-	// and is resolved on every update so it can never be out of date with the coordinates.
-	// Coordinates outside the area covered by the locations database are rejected.
+	// Find the location for the new school coordinates (never the entrance)
 
 	let foundLocation: Location;
 
@@ -63,9 +58,7 @@ export async function updateSchoolCoordinatesHandler(request: FastifyRequest<{ B
 	}
 
 	//
-	// Update the school coordinates and location and return the updated school.
-	// All fields are written together so the coordinates and the location never disagree.
-	// updateById refuses to change a locked school.
+	// Update the school coordinates and location and return the updated school
 
 	const updatedSchool = await goDb.infrastructure.schools.updateById(request.params.id, {
 		entrance_latitude: validatedRequest.data.entrance_latitude,

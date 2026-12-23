@@ -6,11 +6,6 @@ import { z } from 'zod';
 
 /* * */
 
-/**
- * A school, in the infrastructure module.
- * Schools were imported from CM and are kept in GO so they can be shown on the map,
- * linked to stops and validated by the staff.
- */
 export const SchoolSchema = BaseDocumentSchema.extend({
 
 	//
@@ -40,7 +35,6 @@ export const SchoolSchema = BaseDocumentSchema.extend({
 
 	//
 	// Education
-	// One boolean per education cycle the school offers (see SchoolCycleValues).
 
 	artistic: z.boolean().default(false),
 	basic_1: z.boolean().default(false),
@@ -57,9 +51,7 @@ export const SchoolSchema = BaseDocumentSchema.extend({
 	//
 	// Operations
 
-	/** IDs of the stops that serve the school. */
 	stops: z.array(z.string()).default([]),
-	/** The date the school data was last validated, or null if it never was. */
 	validation_date: OperationalDateIntSchema.nullable().default(null),
 
 });

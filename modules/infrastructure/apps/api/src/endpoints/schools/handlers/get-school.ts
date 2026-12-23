@@ -5,18 +5,17 @@ import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { type School, SchoolSchema } from '@tmlmobilidade/go-types-infrastructure';
 
 /**
- * Returns a School by ID, with all of its fields.
- * The route middleware already ensures the user can read schools.
- * Responds with 404 if the school does not exist, or 200 with the school.
- * @param request The request object containing the school ID in the params
+ * Returns a School by ID.
+ * @param request The request object
+ * @param request.params.id The ID of the school
  * @param reply The reply object
+ * @returns The school, or 404 if it does not exist
  */
 export async function getSchoolHandler(request: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply<School>) {
 	//
 
 	//
-	// Get the school from the database.
-	// A missing school is a 404, so the frontend can show a "not found" state.
+	// Get the school from the database
 
 	const foundSchool = await goDb.infrastructure.schools.findById(request.params.id);
 
@@ -28,9 +27,7 @@ export async function getSchoolHandler(request: FastifyRequest<{ Params: { id: s
 	}
 
 	//
-	// Parse and return the result.
-	// Parsing applies the schema defaults and fails loudly if the stored document
-	// does not match SchoolSchema, instead of sending invalid data to the frontend.
+	// Parse and return the result
 
 	return sendSuccessApiResponse(reply, SchoolSchema.parse(foundSchool));
 }
