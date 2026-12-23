@@ -3,6 +3,7 @@
 import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
 import { type UsersUpdateItemRequest, UsersUpdateItemRequestSchema, type UsersUpdateItemResponse, UsersUpdateItemResponseSchema } from '@tmlmobilidade/go-core-pckg-types';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 
 /**
  * Update a user in the database.
@@ -13,9 +14,25 @@ export async function updateUserHandler(request: FastifyRequest<{ Body: UsersUpd
 	//
 
 	//
+	// Sanitize the permissions provided in the request body
+
+	if (!request.body.permissions) {
+		return sendErrorApiResponse(reply, {
+			error: 'Permissions are required',
+			status_code: '400',
+		});
+	}
+
+	const sanitizedPermissions = PermissionCatalog.sanitize(request.body.permissions);
+
+	//
 	// Validate the request body against the UpdateUserDto schema
 
-	const validatedUserData = UsersUpdateItemRequestSchema.safeParse(request.body);
+	const validatedUserData = UsersUpdateItemRequestSchema.safeParse({
+		...request.body,
+		permissions: sanitizedPermissions,
+		updated_by: request.me._id,
+	});
 
 	if (!validatedUserData.success) {
 		return sendErrorApiResponse(reply, { error: validatedUserData.error, status_code: '400' });
