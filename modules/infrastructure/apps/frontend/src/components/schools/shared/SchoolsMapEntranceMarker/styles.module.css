@@ -7,10 +7,10 @@
 	justify-content: center;
 	width: 36px;
 	height: 36px;
-	color: var(--color-status-info-contrast);
+	color: var(--color-contrast);
 	pointer-events: none;
-	background-color: var(--color-status-info-primary);
-	border: 3px solid var(--color-status-info-contrast);
+	background-color: var(--color-primary);
+	border: 3px solid var(--color-contrast);
 	border-radius: 50%;
 	box-shadow: 0 2px 8px var(--color-shadow);
 }
@@ -29,7 +29,7 @@
 	position: relative;
 	width: 24px;
 	height: 24px;
-	background-color: var(--color-status-info-primary);
+	background-color: var(--color-primary);
 	border-radius: 50%;
 	box-shadow: 0 1px 4px var(--color-shadow);
 }
@@ -41,7 +41,7 @@
 	width: 7px;
 	height: 7px;
 	content: '';
-	background-color: var(--color-status-info-contrast);
+	background-color: var(--color-contrast);
 	opacity: 0.7;
 	border-radius: 50%;
 }
