@@ -29,11 +29,10 @@ export function SchoolsDetailSectionLocation() {
 
 	const schoolMapData = useMemo(() => {
 		const baseGeoJson = getBaseGeoJsonFeatureCollection<Point, MapOverlayMultipleStopsDataProps>();
-		if (!data?.coordinates) return baseGeoJson;
+		if (data?.latitude == null || data?.longitude == null) return baseGeoJson;
 		baseGeoJson.features = [{
 			geometry: {
-				// Schools store coordinates as [latitude, longitude], GeoJSON expects [longitude, latitude]
-				coordinates: [data.coordinates[1], data.coordinates[0]],
+				coordinates: [data.longitude, data.latitude],
 				type: 'Point',
 			},
 			properties: {
@@ -43,7 +42,7 @@ export function SchoolsDetailSectionLocation() {
 			type: 'Feature',
 		}];
 		return baseGeoJson;
-	}, [data?._id, data?.coordinates, data?.name]);
+	}, [data?._id, data?.latitude, data?.longitude, data?.name]);
 
 	//
 	// C. Render components

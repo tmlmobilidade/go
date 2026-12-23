@@ -32,14 +32,16 @@ export function SchoolsDetailUpdateCoordinates() {
 	// C. Transform data
 
 	const coordinatesDisplay = useMemo(() => {
-		if (!data?.coordinates) return t('schools:detail.SchoolsDetailUpdateCoordinates.not_available');
-		return `${data.coordinates[0].toFixed(6)}, ${data.coordinates[1].toFixed(6)}`;
-	}, [data?.coordinates, t]);
+		if (typeof data?.latitude !== 'number' || typeof data?.longitude !== 'number') {
+			return t('schools:detail.SchoolsDetailUpdateCoordinates.not_available');
+		}
+		return `${data.latitude.toFixed(6)}, ${data.longitude.toFixed(6)}`;
+	}, [data?.latitude, data?.longitude, t]);
 
 	const googleMapsHref = useMemo(() => {
-		if (!data?.coordinates) return undefined;
-		return `https://www.google.com/maps/search/?api=1&query=${data.coordinates[0]},${data.coordinates[1]}`;
-	}, [data?.coordinates]);
+		if (typeof data?.latitude !== 'number' || typeof data?.longitude !== 'number') return undefined;
+		return `https://www.google.com/maps/search/?api=1&query=${data.latitude},${data.longitude}`;
+	}, [data?.latitude, data?.longitude]);
 
 	//
 	// D. Render components

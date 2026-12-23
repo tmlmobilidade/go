@@ -25,14 +25,15 @@ export function SchoolsDetailUpdateCoordinatesModalMap() {
 
 	const { form } = useSchoolsDetailUpdateCoordinatesFormContext();
 
-	const coordinatesValue = useStandardFormWatch({ control: form.control, name: 'coordinates' });
+	const latitudeValue = useStandardFormWatch({ control: form.control, name: 'latitude' });
+	const longitudeValue = useStandardFormWatch({ control: form.control, name: 'longitude' });
 
 	//
 	// B. Transform data
 
 	const mapViewportMask = useMemo(() => {
-		const validatedLatitude = LatitudeSchema.safeParse(data?.coordinates?.[0]);
-		const validatedLongitude = LongitudeSchema.safeParse(data?.coordinates?.[1]);
+		const validatedLatitude = LatitudeSchema.safeParse(data?.latitude);
+		const validatedLongitude = LongitudeSchema.safeParse(data?.longitude);
 		if (!validatedLatitude.success || !validatedLongitude.success) return null;
 		// Create a circle around the point
 		const circle = turf.circle([validatedLongitude.data, validatedLatitude.data], 1000, {
@@ -56,11 +57,11 @@ export function SchoolsDetailUpdateCoordinatesModalMap() {
 			properties: { id: 'mask' },
 			type: 'Feature',
 		}]);
-	}, [data?.coordinates]);
+	}, [data?.latitude, data?.longitude]);
 
 	const pinsData = useMemo<FeatureCollection<Point, MapOverlayPinsPointDataProps>>(() => {
-		const validatedLatitude = LatitudeSchema.safeParse(coordinatesValue?.[0]);
-		const validatedLongitude = LongitudeSchema.safeParse(coordinatesValue?.[1]);
+		const validatedLatitude = LatitudeSchema.safeParse(latitudeValue);
+		const validatedLongitude = LongitudeSchema.safeParse(longitudeValue);
 		if (!validatedLatitude.success || !validatedLongitude.success) return turf.featureCollection([]);
 		return turf.featureCollection([{
 			geometry: {
@@ -71,7 +72,7 @@ export function SchoolsDetailUpdateCoordinatesModalMap() {
 			properties: { id: 'school' },
 			type: 'Feature',
 		}]);
-	}, [coordinatesValue]);
+	}, [latitudeValue, longitudeValue]);
 
 	//
 	// C. Handle actions
@@ -80,7 +81,8 @@ export function SchoolsDetailUpdateCoordinatesModalMap() {
 		const validatedLatitude = LatitudeSchema.safeParse(event.lngLat.lat);
 		const validatedLongitude = LongitudeSchema.safeParse(event.lngLat.lng);
 		if (!validatedLatitude.success || !validatedLongitude.success) return;
-		form.setValue('coordinates', [validatedLatitude.data, validatedLongitude.data], { shouldDirty: true, shouldValidate: true });
+		form.setValue('latitude', validatedLatitude.data, { shouldDirty: true, shouldValidate: true });
+		form.setValue('longitude', validatedLongitude.data, { shouldDirty: true, shouldValidate: true });
 	};
 
 	//

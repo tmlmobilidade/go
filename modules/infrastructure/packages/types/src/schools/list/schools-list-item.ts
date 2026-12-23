@@ -7,8 +7,9 @@ import { z } from 'zod';
 
 export const SchoolsListItemSchema = SchoolSchema.pick({
 	_id: true,
-	coordinates: true,
 	grouping: true,
+	latitude: true,
+	longitude: true,
 	municipality_id: true,
 	municipality_name: true,
 	name: true,

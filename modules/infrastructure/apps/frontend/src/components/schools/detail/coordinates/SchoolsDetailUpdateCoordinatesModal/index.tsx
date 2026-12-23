@@ -20,13 +20,15 @@ export function SchoolsDetailUpdateCoordinatesModal() {
 
 	const { capabilities, form } = useSchoolsDetailUpdateCoordinatesFormContext();
 
-	const coordinatesValue = useStandardFormWatch({ control: form.control, name: 'coordinates' });
+	const latitudeValue = useStandardFormWatch({ control: form.control, name: 'latitude' });
+	const longitudeValue = useStandardFormWatch({ control: form.control, name: 'longitude' });
 
 	//
 	// B. Handle actions
 
 	const handleSetCoordinates = (value?: [number | undefined, number | undefined]) => {
-		form.setValue('coordinates', [value?.[0] as Latitude, value?.[1] as Longitude], { shouldDirty: true, shouldValidate: true });
+		form.setValue('latitude', value?.[0] as Latitude, { shouldDirty: true, shouldValidate: true });
+		form.setValue('longitude', value?.[1] as Longitude, { shouldDirty: true, shouldValidate: true });
 	};
 
 	//
@@ -41,9 +43,10 @@ export function SchoolsDetailUpdateCoordinatesModal() {
 					label={`${t('schools:detail.SchoolsDetailUpdateCoordinatesModal.fields.latitude.label')} / ${t('schools:detail.SchoolsDetailUpdateCoordinatesModal.fields.longitude.label')}`}
 					onChange={handleSetCoordinates}
 					onDraftChange={handleSetCoordinates}
-					value={[coordinatesValue?.[0], coordinatesValue?.[1]]}
+					value={[latitudeValue, longitudeValue]}
 				/>
-				{form.formState.errors.coordinates && <ErrorDisplay message={form.formState.errors.coordinates.message} />}
+				{form.formState.errors.latitude && <ErrorDisplay message={form.formState.errors.latitude.message} />}
+				{form.formState.errors.longitude && <ErrorDisplay message={form.formState.errors.longitude.message} />}
 			</Section>
 		</Pane>
 	);

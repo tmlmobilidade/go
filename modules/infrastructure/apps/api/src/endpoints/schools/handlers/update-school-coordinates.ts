@@ -42,7 +42,8 @@ export async function updateSchoolCoordinatesHandler(request: FastifyRequest<{ B
 	// Update the school coordinates and return the updated school
 
 	const updatedSchool = await goDb.infrastructure.schools.updateById(request.params.id, {
-		coordinates: validatedRequest.data.coordinates,
+		latitude: validatedRequest.data.latitude,
+		longitude: validatedRequest.data.longitude,
 	});
 
 	return sendSuccessApiResponse(reply, SchoolSchema.parse(updatedSchool));

@@ -28,11 +28,10 @@ export function SchoolsListMap() {
 			type: 'FeatureCollection',
 		};
 		data?.forEach((school) => {
-			if (!school.coordinates) return;
+			if (school.latitude === null || school.longitude === null) return;
 			baseFeatureCollection.features.push({
 				geometry: {
-					// Schools store coordinates as [latitude, longitude], GeoJSON expects [longitude, latitude]
-					coordinates: [school.coordinates[1], school.coordinates[0]],
+					coordinates: [school.longitude, school.latitude],
 					type: 'Point',
 				},
 				properties: {

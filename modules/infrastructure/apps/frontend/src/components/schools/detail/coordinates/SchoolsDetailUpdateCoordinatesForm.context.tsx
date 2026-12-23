@@ -39,8 +39,9 @@ export function SchoolsDetailUpdateCoordinatesFormContextProvider({ children }: 
 	// B. Setup form
 
 	const currentCoordinatesValue = useMemo<SchoolsUpdateCoordinatesRequest>(() => ({
-		coordinates: schoolData?.coordinates as SchoolsUpdateCoordinatesRequest['coordinates'],
-	}), [schoolData?.coordinates]);
+		latitude: schoolData?.latitude,
+		longitude: schoolData?.longitude,
+	}), [schoolData?.latitude, schoolData?.longitude]);
 
 	const { form, isDirty, isValid, unblock } = useStandardForm<SchoolsUpdateCoordinatesRequest, typeof SchoolsUpdateCoordinatesRequestSchema>({
 		apiData: currentCoordinatesValue,
@@ -53,7 +54,7 @@ export function SchoolsDetailUpdateCoordinatesFormContextProvider({ children }: 
 	const { action: handleUpdate, isLoading: isUpdating } = useHandleAction({
 		fetchFn: async () => await fetchApiData<School>({ body: form.getValues(), method: 'PUT', url: API_REGISTRY.infrastructure.SCHOOLS_UPDATE_COORDINATES(schoolId) }),
 		onSuccess: (response) => {
-			form.reset({ coordinates: response.data.coordinates as SchoolsUpdateCoordinatesRequest['coordinates'] });
+			form.reset(response.data);
 			schoolsDetailMutate(response);
 			schoolsListMutate();
 			unblock();
