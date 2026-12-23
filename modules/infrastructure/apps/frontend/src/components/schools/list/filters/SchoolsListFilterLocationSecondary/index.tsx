@@ -3,11 +3,11 @@
 import { ListFilter } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
-import { useSchoolsListFilterMunicipality } from './use-schools-list-filter-municipality';
+import { useSchoolsListFilterLocationSecondary } from './use-schools-list-filter-location-secondary';
 
 /* * */
 
-export function SchoolsListFilterMunicipality() {
+export function SchoolsListFilterLocationSecondary() {
 	//
 
 	//
@@ -15,17 +15,17 @@ export function SchoolsListFilterMunicipality() {
 
 	const { t } = useTranslation();
 
-	const filterMunicipality = useSchoolsListFilterMunicipality();
+	const filterLocationSecondary = useSchoolsListFilterLocationSecondary();
 
 	//
 	// B. Render components
 
 	return (
 		<ListFilter
-			active={filterMunicipality.isActive}
-			label={t('schools:list.SchoolsListFilterMunicipality.label')}
-			onChange={filterMunicipality.set}
-			options={filterMunicipality.options}
+			active={filterLocationSecondary.isActive}
+			label={t('schools:list.SchoolsListFilterLocationSecondary.label')}
+			onChange={filterLocationSecondary.set}
+			options={filterLocationSecondary.options}
 			isMultiple
 			withToggleAll
 		/>

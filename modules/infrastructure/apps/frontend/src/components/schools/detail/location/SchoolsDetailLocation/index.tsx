@@ -1,0 +1,60 @@
+'use client';
+
+import { useSchoolsDetailData } from '@/components/schools/detail/use-schools-detail-data';
+import { Divider, Label, Section, Surface, Text } from '@tmlmobilidade/ui';
+import { useTranslation } from 'react-i18next';
+
+/* * */
+
+export function SchoolsDetailLocation() {
+	//
+
+	//
+	// A. Setup variables
+
+	const { t } = useTranslation();
+
+	//
+	// B. Fetch data
+
+	const { data } = useSchoolsDetailData();
+
+	const location = data?.location;
+
+	const notAvailable = t('schools:detail.SchoolsDetailLocation.not_available');
+
+	//
+	// C. Render components
+
+	return (
+		<Section gap="md" padding="none">
+			<Surface variant="bordered" withBackground>
+				<Section alignItems="flex-start" flexDirection="row" gap="md" padding="md">
+					<Section alignItems="flex-start" flexDirection="row" gap="md" padding="none">
+						<Section gap="sm" padding="none">
+							<Section gap="xs" padding="none">
+								<Label size="sm" variant="muted" caps>{t('schools:detail.SchoolsDetailLocation.fields.location_primary.label')}</Label>
+								<Text size="base" weight="semibold">{location?.primary.name ?? notAvailable}</Text>
+							</Section>
+							<Divider />
+							<Section gap="xs" padding="none">
+								<Label size="sm" variant="muted" caps>{t('schools:detail.SchoolsDetailLocation.fields.location_secondary.label')}</Label>
+								<Text size="base" weight="semibold">{location?.secondary.name ?? notAvailable}</Text>
+							</Section>
+							<Divider />
+							<Section gap="xs" padding="none">
+								<Label size="sm" variant="muted" caps>{t('schools:detail.SchoolsDetailLocation.fields.location_tertiary.label')}</Label>
+								<Text size="base" weight="semibold">{location?.tertiary.name ?? notAvailable}</Text>
+							</Section>
+							<Divider />
+							<Section gap="xs" padding="none">
+								<Label size="sm" variant="muted" caps>{t('schools:detail.SchoolsDetailLocation.fields.location_neighbourhood.label')}</Label>
+								<Text size="base" weight="semibold">{location?.neighbourhood?.name ?? notAvailable}</Text>
+							</Section>
+						</Section>
+					</Section>
+				</Section>
+			</Surface>
+		</Section>
+	);
+}

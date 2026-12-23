@@ -9,10 +9,11 @@ import { useTranslation } from 'react-i18next';
 
 import { SchoolsMapEntranceMarker } from '../../shared/SchoolsMapEntranceMarker';
 import { SchoolsDetailUpdateCoordinates } from '../coordinates/SchoolsDetailUpdateCoordinates';
+import { SchoolsDetailLocation } from '../location/SchoolsDetailLocation';
 
 /* * */
 
-const textFields = ['address', 'locality', 'postal_code', 'parish_name', 'municipality_name', 'district_name', 'region_name'] as const;
+const textFields = ['address', 'postal_code'] as const;
 
 /* * */
 
@@ -30,7 +31,7 @@ export function SchoolsDetailSectionLocation() {
 
 	const schoolMapData = useMemo(() => {
 		const baseGeoJson = getBaseGeoJsonFeatureCollection<Point, MapOverlayMultipleStopsDataProps>();
-		if (data?.latitude == null || data?.longitude == null) return baseGeoJson;
+		if (!data) return baseGeoJson;
 		baseGeoJson.features = [{
 			geometry: {
 				coordinates: [data.longitude, data.latitude],
@@ -43,7 +44,7 @@ export function SchoolsDetailSectionLocation() {
 			type: 'Feature',
 		}];
 		return baseGeoJson;
-	}, [data?._id, data?.latitude, data?.longitude, data?.name]);
+	}, [data]);
 
 	//
 	// C. Render components
@@ -67,6 +68,7 @@ export function SchoolsDetailSectionLocation() {
 					</Surface>
 					<Section gap="md" padding="none">
 						<SchoolsDetailUpdateCoordinates />
+						<SchoolsDetailLocation />
 						{textFields.map(field => (
 							<TextInput
 								key={field}

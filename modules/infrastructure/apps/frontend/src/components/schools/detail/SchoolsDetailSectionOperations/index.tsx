@@ -1,7 +1,6 @@
 'use client';
 
 import { useSchoolsDetailData } from '@/components/schools/detail/use-schools-detail-data';
-import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 import { Collapsible, DateInput, Grid, Section, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -28,7 +27,7 @@ export function SchoolsDetailSectionOperations() {
 				<Grid columns="ab" gap="md">
 					<DateInput
 						label={t('schools:detail.SchoolsDetailSectionOperations.fields.validation_date.label')}
-						value={data?.validation_date != null ? Number(data.validation_date) as OperationalDateInt : null}
+						value={data?.validation_date}
 						readOnly
 					/>
 					<TextInput

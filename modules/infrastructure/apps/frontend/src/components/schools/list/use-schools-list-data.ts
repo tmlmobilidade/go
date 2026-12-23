@@ -9,7 +9,7 @@ import useSWR from 'swr';
 
 import { useSchoolsListFilterCycle } from './filters/SchoolsListFilterCycle/use-schools-list-filter-cycle';
 import { useSchoolsListFilterGrouping } from './filters/SchoolsListFilterGrouping/use-schools-list-filter-grouping';
-import { useSchoolsListFilterMunicipality } from './filters/SchoolsListFilterMunicipality/use-schools-list-filter-municipality';
+import { useSchoolsListFilterLocationSecondary } from './filters/SchoolsListFilterLocationSecondary/use-schools-list-filter-location-secondary';
 import { useSchoolsListFilterSearch } from './filters/SchoolsListFilterSearch/use-schools-list-filter-search';
 
 /* * */
@@ -33,7 +33,7 @@ export function useSchoolsListData(): UseSchoolsListDataReturnType {
 
 	const filterCycle = useSchoolsListFilterCycle();
 	const filterGrouping = useSchoolsListFilterGrouping();
-	const filterMunicipality = useSchoolsListFilterMunicipality();
+	const filterLocationSecondary = useSchoolsListFilterLocationSecondary();
 	const filterSearch = useSchoolsListFilterSearch();
 
 	//
@@ -42,8 +42,8 @@ export function useSchoolsListData(): UseSchoolsListDataReturnType {
 	const query = useMemo<SchoolsListFilters>(() => ({
 		cycles: filterCycle.value,
 		groupings: filterGrouping.value,
-		municipality_ids: filterMunicipality.value,
-	}), [filterCycle.value, filterGrouping.value, filterMunicipality.value]);
+		location_secondary_ids: filterLocationSecondary.value,
+	}), [filterCycle.value, filterGrouping.value, filterLocationSecondary.value]);
 
 	//
 	// C. Fetch data
@@ -57,7 +57,7 @@ export function useSchoolsListData(): UseSchoolsListDataReturnType {
 	// D. Transform data
 
 	const searchResultsData = useSearch<SchoolsListItem>({
-		accessors: ['_id', 'name', 'grouping', 'municipality_name'],
+		accessors: ['_id', 'name', 'grouping'],
 		data: data?.data,
 		query: filterSearch.value,
 	});

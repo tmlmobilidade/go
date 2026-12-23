@@ -15,7 +15,7 @@ export const SchoolsListFiltersSchema = z.object({
 		.array(z.string())
 		.optional(),
 
-	municipality_ids: z
+	location_secondary_ids: z
 		.array(z.string())
 		.optional(),
 

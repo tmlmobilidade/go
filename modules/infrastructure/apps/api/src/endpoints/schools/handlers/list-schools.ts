@@ -39,7 +39,7 @@ export async function listSchoolsHandler(request: FastifyRequest<{ Body: Schools
 	// A filter that was omitted is not applied, which lets the filter options be built from every school.
 
 	const query: Filter<School> = {
-		...(filters.municipality_ids && { municipality_id: { $in: filters.municipality_ids } }),
+		...(filters.location_secondary_ids && { 'location.secondary.osm_id': { $in: filters.location_secondary_ids.map(Number) } }),
 		...(filters.groupings && { grouping: { $in: filters.groupings } }),
 		// Each cycle is a boolean field on the school, so a school matches if it offers any of the selected cycles.
 		// Mongo rejects an empty $or, so selecting no cycle is expressed as an $in that matches nothing.

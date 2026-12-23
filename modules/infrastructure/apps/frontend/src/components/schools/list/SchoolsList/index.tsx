@@ -39,8 +39,8 @@ export function SchoolsList() {
 			width: 500,
 		},
 		{
-			accessor: 'municipality_name',
-			title: t('schools:list.SchoolsList.columns.municipality_name.label'),
+			accessor: 'location.secondary.name',
+			title: t('schools:list.SchoolsList.columns.location_secondary_name.label'),
 			width: 250,
 		},
 		{

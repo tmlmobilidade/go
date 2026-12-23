@@ -3,10 +3,13 @@
 import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
 import { type SchoolsUpdateCoordinatesRequest, SchoolsUpdateCoordinatesRequestSchema } from '@tmlmobilidade/go-infrastructure-pckg-types';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
+import { locationsProvider } from '@tmlmobilidade/go-providers-locations';
 import { type School, SchoolSchema } from '@tmlmobilidade/go-types-infrastructure';
+import { type Location } from '@tmlmobilidade/go-types-locations';
 
 /**
- * Updates the coordinates of a School and of its main entrance by ID.
+ * Updates the coordinates of a School and of its main entrance by ID,
+ * and resolves the school location (administrative divisions) from its new coordinates.
  * The route middleware already ensures the user can update schools.
  * @param request The request object containing the school ID in the params and the coordinates in the body
  * @param reply The reply object
@@ -39,12 +42,27 @@ export async function updateSchoolCoordinatesHandler(request: FastifyRequest<{ B
 	}
 
 	//
-	// Update the school coordinates and return the updated school
+	// Find the location for the new school coordinates
+
+	let foundLocation: Location;
+
+	try {
+		foundLocation = await locationsProvider.findLocationByGeo(validatedRequest.data.latitude, validatedRequest.data.longitude);
+	} catch (error) {
+		return sendErrorApiResponse(reply, {
+			error: error instanceof Error ? error.message : 'No location found for the given coordinates.',
+			status_code: '400',
+		});
+	}
+
+	//
+	// Update the school coordinates and location and return the updated school
 
 	const updatedSchool = await goDb.infrastructure.schools.updateById(request.params.id, {
 		entrance_latitude: validatedRequest.data.entrance_latitude,
 		entrance_longitude: validatedRequest.data.entrance_longitude,
 		latitude: validatedRequest.data.latitude,
+		location: foundLocation,
 		longitude: validatedRequest.data.longitude,
 	});
 

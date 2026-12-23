@@ -4,14 +4,14 @@ import { FiltersBar } from '@tmlmobilidade/ui';
 
 import { SchoolsListFilterCycle } from '../SchoolsListFilterCycle';
 import { SchoolsListFilterGrouping } from '../SchoolsListFilterGrouping';
-import { SchoolsListFilterMunicipality } from '../SchoolsListFilterMunicipality';
+import { SchoolsListFilterLocationSecondary } from '../SchoolsListFilterLocationSecondary';
 
 /* * */
 
 export function SchoolsListFiltersBar() {
 	return (
 		<FiltersBar>
-			<SchoolsListFilterMunicipality />
+			<SchoolsListFilterLocationSecondary />
 			<SchoolsListFilterCycle />
 			<SchoolsListFilterGrouping />
 		</FiltersBar>

@@ -28,7 +28,6 @@ export function SchoolsListMap() {
 			type: 'FeatureCollection',
 		};
 		data?.forEach((school) => {
-			if (school.latitude === null || school.longitude === null) return;
 			baseFeatureCollection.features.push({
 				geometry: {
 					coordinates: [school.longitude, school.latitude],

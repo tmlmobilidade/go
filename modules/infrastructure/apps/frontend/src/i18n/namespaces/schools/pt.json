@@ -5,6 +5,23 @@
 			"created_by": "Escola criada por",
 			"not_available": "N/D"
 		},
+		"SchoolsDetailLocation": {
+			"fields": {
+				"location_neighbourhood": {
+					"label": "Localidade"
+				},
+				"location_primary": {
+					"label": "Distrito"
+				},
+				"location_secondary": {
+					"label": "Município"
+				},
+				"location_tertiary": {
+					"label": "Freguesia"
+				}
+			},
+			"not_available": "N/A"
+		},
 		"SchoolsDetailSectionEducation": {
 			"description": "Níveis e modalidades de ensino disponibilizados pela escola.",
 			"fields": {
@@ -82,23 +99,8 @@
 				"address": {
 					"label": "Morada"
 				},
-				"district_name": {
-					"label": "Distrito"
-				},
-				"locality": {
-					"label": "Localidade"
-				},
-				"municipality_name": {
-					"label": "Município"
-				},
-				"parish_name": {
-					"label": "Freguesia"
-				},
 				"postal_code": {
 					"label": "Código postal"
-				},
-				"region_name": {
-					"label": "Região"
 				}
 			},
 			"title": "Localização"
@@ -151,7 +153,7 @@
 				"id": {
 					"label": "ID"
 				},
-				"municipality_name": {
+				"location_secondary_name": {
 					"label": "Município"
 				},
 				"name": {
@@ -177,7 +179,7 @@
 		"SchoolsListFilterGrouping": {
 			"label": "Agrupamento"
 		},
-		"SchoolsListFilterMunicipality": {
+		"SchoolsListFilterLocationSecondary": {
 			"label": "Município"
 		},
 		"SchoolsListHeader": {

@@ -5,6 +5,23 @@
 			"created_by": "School created by",
 			"not_available": "N/A"
 		},
+		"SchoolsDetailLocation": {
+			"fields": {
+				"location_neighbourhood": {
+					"label": "Locality"
+				},
+				"location_primary": {
+					"label": "District"
+				},
+				"location_secondary": {
+					"label": "Municipality"
+				},
+				"location_tertiary": {
+					"label": "Civil parish"
+				}
+			},
+			"not_available": "N/A"
+		},
 		"SchoolsDetailSectionEducation": {
 			"description": "Education levels and types offered by the school.",
 			"fields": {
@@ -82,23 +99,8 @@
 				"address": {
 					"label": "Address"
 				},
-				"district_name": {
-					"label": "District"
-				},
-				"locality": {
-					"label": "Locality"
-				},
-				"municipality_name": {
-					"label": "Municipality"
-				},
-				"parish_name": {
-					"label": "Parish"
-				},
 				"postal_code": {
 					"label": "Postal code"
-				},
-				"region_name": {
-					"label": "Region"
 				}
 			},
 			"title": "Location"
@@ -151,7 +153,7 @@
 				"id": {
 					"label": "ID"
 				},
-				"municipality_name": {
+				"location_secondary_name": {
 					"label": "Municipality"
 				},
 				"name": {
@@ -177,7 +179,7 @@
 		"SchoolsListFilterGrouping": {
 			"label": "School group"
 		},
-		"SchoolsListFilterMunicipality": {
+		"SchoolsListFilterLocationSecondary": {
 			"label": "Municipality"
 		},
 		"SchoolsListHeader": {

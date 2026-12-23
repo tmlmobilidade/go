@@ -9,9 +9,8 @@ export const SchoolsListItemSchema = SchoolSchema.pick({
 	_id: true,
 	grouping: true,
 	latitude: true,
+	location: true,
 	longitude: true,
-	municipality_id: true,
-	municipality_name: true,
 	name: true,
 });
 
