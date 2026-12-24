@@ -2,9 +2,11 @@
 
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { CloseButton, DeleteButton, HasPermission, IdTag, keepUrlParams, Label, LockButton, Spacer, Toolbar, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { CloseButton, DeleteButton, HasPermission, IdTag, keepUrlParams, LockButton, Spacer, Toolbar, UpdateButton } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
+
+import styles from '../VehiclesDetail/styles.module.css';
 
 import { useVehiclesDetailVehicleId } from '../use-vehicles-detail-vehicle-id';
 import { useVehiclesDetailFormContext } from '../VehiclesDetailForm.context';
@@ -17,16 +19,15 @@ export function VehiclesDetailHeader() {
 	//
 	// A. Setup variables
 
-	const { t } = useTranslation();
+	const { t } = useTranslation('vehicles', { keyPrefix: 'detail.VehiclesDetailHeader' });
 
 	const router = useRouter();
 
 	const { vehicleId } = useVehiclesDetailVehicleId();
 
-	const { actions, capabilities, form, status } = useVehiclesDetailFormContext();
+	const { actions, agencyIds, capabilities, status } = useVehiclesDetailFormContext();
 
-	const licensePlateValue = useStandardFormWatch({ control: form.control, name: 'license_plate' });
-	const agencyIdValue = useStandardFormWatch({ control: form.control, name: 'agency_id' });
+	const agencyPermissionValue = agencyIds.length ? agencyIds : PermissionCatalog.ALLOW_ALL_FLAG;
 
 	//
 	// B. Handle actions
@@ -41,8 +42,9 @@ export function VehiclesDetailHeader() {
 	return (
 		<Toolbar>
 			<CloseButton onClick={handleClose} type="close" />
-			<IdTag id={vehicleId} copyOnClick />
-			<Label size="lg" singleLine>{licensePlateValue}</Label>
+			<div className={styles.headerId}>
+				<IdTag id={vehicleId} copyOnClick />
+			</div>
 
 			<Spacer />
 
@@ -50,7 +52,7 @@ export function VehiclesDetailHeader() {
 				action={PermissionCatalog.all.vehicles.actions.lock}
 				resourceKey="agency_ids"
 				scope={PermissionCatalog.all.vehicles.scope}
-				value={agencyIdValue}
+				value={agencyPermissionValue}
 			>
 				<LockButton
 					isDisabled={!capabilities.lockEnabled}
@@ -64,7 +66,7 @@ export function VehiclesDetailHeader() {
 				action={PermissionCatalog.all.vehicles.actions.update}
 				resourceKey="agency_ids"
 				scope={PermissionCatalog.all.vehicles.scope}
-				value={agencyIdValue}
+				value={agencyPermissionValue}
 			>
 				<UpdateButton
 					isDisabled={!capabilities.updateEnabled}
@@ -77,11 +79,11 @@ export function VehiclesDetailHeader() {
 				action={PermissionCatalog.all.vehicles.actions.delete}
 				resourceKey="agency_ids"
 				scope={PermissionCatalog.all.vehicles.scope}
-				value={agencyIdValue}
+				value={agencyPermissionValue}
 			>
 				<DeleteButton
-					confirmMessage={t('default:vehicles.detail.VehiclesDetailHeader.DeleteButton.confirm.message')}
-					confirmTitle={t('default:vehicles.detail.VehiclesDetailHeader.DeleteButton.confirm.title')}
+					confirmMessage={t('delete_button.confirm.message')}
+					confirmTitle={t('delete_button.confirm.title')}
 					isDisabled={!capabilities.deleteEnabled}
 					isLoading={status.isDeleting}
 					onDelete={actions.delete}

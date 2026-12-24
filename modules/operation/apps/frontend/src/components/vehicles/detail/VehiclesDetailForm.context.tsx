@@ -2,7 +2,7 @@
 
 import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type UpdateVehicleDto, UpdateVehicleSchema, type Vehicle } from '@tmlmobilidade/go-types-operation';
-import { hasPermission, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
+import { filterPermissionResourceValues, hasPermission, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, keepUrlParams, type StandardFormContextValue, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
@@ -13,12 +13,28 @@ import { useVehiclesDetailVehicleId } from './use-vehicles-detail-vehicle-id';
 
 /* * */
 
-const VehiclesDetailFormContext = createContext<StandardFormContextValue<UpdateVehicleDto> | undefined>(undefined);
+interface VehiclesDetailFormContextValue extends StandardFormContextValue<UpdateVehicleDto> {
+	agencyIds: string[]
+}
+
+const VehiclesDetailFormContext = createContext<undefined | VehiclesDetailFormContextValue>(undefined);
 
 export function useVehiclesDetailFormContext() {
 	const context = useContext(VehiclesDetailFormContext);
 	if (!context) throw new Error('useVehiclesDetailFormContext must be used within a VehiclesDetailFormContextProvider');
 	return context;
+}
+
+/* * */
+
+function getVehicleFormValues(vehicle: null | undefined | Vehicle) {
+	if (!vehicle?.flags) return vehicle ?? undefined;
+
+	// Older flags omit the checkbox value. Use the same default for dirty checks and display.
+	return {
+		...vehicle,
+		flags: vehicle.flags.map(flag => ({ ...flag, is_harmonized: flag.is_harmonized ?? false })),
+	};
 }
 
 /* * */
@@ -39,11 +55,15 @@ export function VehiclesDetailFormContextProvider({ children }: PropsWithChildre
 
 	const { data: vehicleData, isLoading: vehicleDataLoading, mutate: vehiclesDetailMutate } = useVehiclesDetailData();
 
+	const agencyIds = useMemo(() => vehicleData?.flags?.flatMap(flag => flag.agency_ids) ?? [], [vehicleData?.flags]);
+
 	//
 	// B. Setup form
 
+	const formValues = useMemo(() => getVehicleFormValues(vehicleData), [vehicleData]);
+
 	const { form, isDirty, isValid, unblock } = useStandardForm<UpdateVehicleDto, typeof UpdateVehicleSchema>({
-		apiData: vehicleData,
+		apiData: formValues,
 		schema: UpdateVehicleSchema,
 	});
 
@@ -51,9 +71,9 @@ export function VehiclesDetailFormContextProvider({ children }: PropsWithChildre
 	// C. Handle actions
 
 	const { action: handleUpdate, isLoading: isUpdating } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Vehicle>({ body: form.getValues(), method: 'PUT', url: API_REGISTRY.operation.VEHICLES_DETAIL(vehicleId) }),
+		fetchFn: async (body: UpdateVehicleDto) => await fetchApiData<Vehicle>({ body, method: 'PUT', url: API_REGISTRY.operation.VEHICLES_DETAIL(vehicleId) }),
 		onSuccess: (response) => {
-			form.reset(response.data);
+			form.reset(getVehicleFormValues(response.data));
 			vehiclesDetailMutate(response);
 			vehiclesListMutate();
 		},
@@ -70,7 +90,7 @@ export function VehiclesDetailFormContextProvider({ children }: PropsWithChildre
 	const { action: handleLock, isLoading: isLocking } = useHandleAction({
 		fetchFn: async () => await fetchApiData<Vehicle>({ method: 'GET', url: API_REGISTRY.operation.VEHICLES_DETAIL_LOCK(vehicleId) }),
 		onSuccess: (response) => {
-			form.reset(response.data);
+			form.reset(getVehicleFormValues(response.data));
 			vehiclesDetailMutate(response);
 			vehiclesListMutate();
 		},
@@ -87,11 +107,14 @@ export function VehiclesDetailFormContextProvider({ children }: PropsWithChildre
 	}, [mePermissions]);
 
 	const hasUpdatePermission = useMemo(() => {
-		return hasPermission(mePermissions, {
+		return filterPermissionResourceValues({
 			action: PermissionCatalog.all.vehicles.actions.update,
+			permissions: mePermissions,
+			resourceKey: 'agency_ids',
 			scope: PermissionCatalog.all.vehicles.scope,
-		});
-	}, [mePermissions]);
+			values: agencyIds.length ? agencyIds : [PermissionCatalog.ALLOW_ALL_FLAG],
+		}).length > 0;
+	}, [agencyIds, mePermissions]);
 
 	const hasLockPermission = useMemo(() => {
 		return hasPermission(mePermissions, {
@@ -126,15 +149,16 @@ export function VehiclesDetailFormContextProvider({ children }: PropsWithChildre
 	//
 	// E. Return state
 
-	const stateValue: StandardFormContextValue<UpdateVehicleDto> = useMemo(() => ({
+	const stateValue: VehiclesDetailFormContextValue = useMemo(() => ({
 		actions: {
 			delete: handleDelete,
 			lock: handleLock,
-			update: handleUpdate,
+			update: form.handleSubmit(handleUpdate),
 		},
+		agencyIds,
 		capabilities: {
 			deleteEnabled,
-			editEnabled,
+			editEnabled: editEnabled && hasUpdatePermission,
 			lockEnabled,
 			updateEnabled,
 		},
@@ -149,7 +173,7 @@ export function VehiclesDetailFormContextProvider({ children }: PropsWithChildre
 			isUpdating,
 		},
 		unblock,
-	}), [deleteEnabled, editEnabled, form, handleDelete, handleLock, handleUpdate, isDeleting, isDirty, isLocking, isUpdating, isValid, lockEnabled, unblock, updateEnabled, vehicleData?.is_locked, vehicleDataLoading]);
+	}), [agencyIds, deleteEnabled, editEnabled, form, handleDelete, handleLock, handleUpdate, hasUpdatePermission, isDeleting, isDirty, isLocking, isUpdating, isValid, lockEnabled, unblock, updateEnabled, vehicleData?.is_locked, vehicleDataLoading]);
 
 	return (
 		<VehiclesDetailFormContext.Provider value={stateValue}>
