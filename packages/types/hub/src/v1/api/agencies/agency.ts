@@ -18,6 +18,7 @@ export const HubV1ApiAgencySchema = z.object({
 		positions_enabled: z.boolean().default(false),
 		service_alerts_enabled: z.boolean().default(false),
 	}),
+	short_name: z.string().max(4).optional(),
 	timezone: TimezoneIdentifiedSchema,
 	website_url: z.string().url(),
 });

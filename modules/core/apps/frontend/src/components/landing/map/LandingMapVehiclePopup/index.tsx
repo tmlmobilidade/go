@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
 
+import { landingAgencyBannerLabel, landingAgencyInitialsSource } from './agency-banner-label';
 import { useLandingVehiclePopupData } from './use-landing-vehicle-popup-data';
 
 /* * */
@@ -35,9 +36,10 @@ export function LandingMapVehiclePopup({ data, onMouseEnter, onMouseLeave }: Lan
 	// A. Setup variables
 
 	const { t } = useTranslation();
-	const { agencyLogoSrc, agencyName, route } = useLandingVehiclePopupData(data.agency_id, data.route_id);
+	const { agency, agencyLogoSrc, route } = useLandingVehiclePopupData(data.agency_id, data.route_id);
 
-	const displayAgencyName = agencyName ?? data.agency_id;
+	const displayAgencyName = landingAgencyBannerLabel(agency, data.agency_id);
+	const initialsSource = landingAgencyInitialsSource(agency, data.agency_id);
 	const vehicleNumber = data.vehicle_id.replace(/^\[[^\]]+\]/, '');
 
 	//
@@ -58,7 +60,7 @@ export function LandingMapVehiclePopup({ data, onMouseEnter, onMouseLeave }: Lan
 					<div className={styles.agency}>
 						{agencyLogoSrc
 							? <Image alt="" className={styles.agencyLogo} src={agencyLogoSrc} />
-							: <span className={styles.agencyInitials}>{displayAgencyName.slice(0, 2)}</span>}
+							: <span className={styles.agencyInitials}>{initialsSource.slice(0, 2)}</span>}
 						<span className={styles.agencyName}>{displayAgencyName}</span>
 						<IdTag displayId={`#${vehicleNumber}`} id={data.vehicle_id} copyOnClick />
 					</div>
