@@ -5,7 +5,7 @@ import { applyDynamicOptions } from '@/dynamic-options/index.js';
 import { SYSTEM_CONTACT_EMAIL } from '@tmlmobilidade/go-consts-configs';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
-import { sendSucessfulGtfsValidationEmail, sendSystemErrorEmail, sendUnsuccessfulGtfsValidationEmail } from '@tmlmobilidade/go-providers-emails';
+import { resolveEmailLanguage, sendSucessfulGtfsValidationEmail, sendSystemErrorEmail, sendUnsuccessfulGtfsValidationEmail } from '@tmlmobilidade/go-providers-emails';
 import { storageProvider } from '@tmlmobilidade/go-providers-storage';
 import { type GtfsValidationRule, GtfsValidatorRulesSchema } from '@tmlmobilidade/go-types-gtfs-validator';
 import { type GtfsValidation } from '@tmlmobilidade/go-types-operation';
@@ -102,6 +102,7 @@ export async function processValidation(gtfsValidation: GtfsValidation) {
 						gtfsValidationUrl: PAGE_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL(gtfsValidation._id),
 						totalWarnings: summary.totals.warnings,
 					},
+					i18n: resolveEmailLanguage(foundUser.preferences?.ui?.active_locale),
 					to: foundUser.email,
 				});
 			} else {
@@ -113,6 +114,7 @@ export async function processValidation(gtfsValidation: GtfsValidation) {
 						totalErrors: summary.totals.errors,
 						totalWarnings: summary.totals.warnings,
 					},
+					i18n: resolveEmailLanguage(foundUser.preferences?.ui?.active_locale),
 					to: foundUser.email,
 				});
 			}

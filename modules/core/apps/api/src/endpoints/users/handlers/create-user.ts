@@ -5,7 +5,7 @@ import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSucce
 import { type UsersCreateItemRequest, UsersCreateItemRequestSchema, type UsersCreateItemResponse } from '@tmlmobilidade/go-core-pckg-types';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { hashAuthToken } from '@tmlmobilidade/go-providers-auth';
-import { sendWelcomeEmail } from '@tmlmobilidade/go-providers-emails';
+import { resolveEmailLanguage, sendWelcomeEmail } from '@tmlmobilidade/go-providers-emails';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { generateRandomToken } from '@tmlmobilidade/strings';
@@ -78,6 +78,7 @@ export async function createUserHandler(request: FastifyRequest<{ Body: UsersCre
 			firstName: request.body.first_name,
 			resetPasswordUrl: `${PAGE_REGISTRY.core.CHANGE_PASSWORD_LIST}?token=${randomToken}&email=${encodeURIComponent(request.body.email)}`,
 		},
+		i18n: resolveEmailLanguage(newUserData.preferences?.ui?.active_locale),
 		to: request.body.email,
 	});
 

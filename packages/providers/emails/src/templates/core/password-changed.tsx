@@ -6,7 +6,8 @@ import { Greeting } from '../../components/Greeting/index.js';
 import { Paragraph } from '../../components/Paragraph/index.js';
 import { Wrapper } from '../../components/Wrapper/index.js';
 import { emailProvider } from '../../email.provider.js';
-import { type SendEmailProps } from '../../types.js';
+import { emailTranslations } from '../../i18n.js';
+import { type EmailLocalizationProps, type SendEmailProps } from '../../types.js';
 
 /* * */
 
@@ -14,19 +15,20 @@ export const passwordChangedSubject = 'A tua palavra-passe foi alterada';
 
 /* * */
 
-export interface PasswordChangedTemplateProps {
+export interface PasswordChangedTemplateProps extends EmailLocalizationProps {
 	firstName: string
 }
 
 /* * */
 
-export default function PasswordChangedTemplate({ firstName }: PasswordChangedTemplateProps) {
+export default function PasswordChangedTemplate({ firstName, i18n }: PasswordChangedTemplateProps) {
+	const t = emailTranslations(i18n);
 	return (
-		<Wrapper previewMessage="A tua palavra-passe foi alterada.">
-			<Greeting text={`Olá ${firstName},`} />
-			<Paragraph>A tua palavra-passe acabou de ser alterada.</Paragraph>
-			<Paragraph>Se foste tu que fizeste esta alteração, ignora este e-mail.</Paragraph>
-			<Paragraph bold color="danger">Se não foste tu, entra imediatamente em contacto connosco pois pode representar uma falha de segurança grave.</Paragraph>
+		<Wrapper i18n={i18n} previewMessage={t.passwordChangedPreview}>
+			<Greeting text={`${t.hello} ${firstName},`} />
+			<Paragraph>{t.passwordChangedBody}</Paragraph>
+			<Paragraph>{t.passwordChangedIgnore}</Paragraph>
+			<Paragraph bold color="danger">{t.passwordChangedWarning}</Paragraph>
 		</Wrapper>
 	);
 };
@@ -45,10 +47,10 @@ export const renderPasswordChangedTemplate = async (props: PasswordChangedTempla
 
 /* * */
 
-export const sendPasswordChangedEmail = async ({ data, to }: SendEmailProps<PasswordChangedTemplateProps>) => {
+export const sendPasswordChangedEmail = async ({ data, i18n, to }: SendEmailProps<PasswordChangedTemplateProps>) => {
 	await emailProvider.send({
-		html: await renderPasswordChangedTemplate(data),
-		subject: passwordChangedSubject,
+		html: await renderPasswordChangedTemplate({ ...data, i18n }),
+		subject: emailTranslations(i18n).passwordChangedSubject,
 		to: to,
 	});
 };
