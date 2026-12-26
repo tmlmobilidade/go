@@ -9,6 +9,8 @@ import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { generateRandomToken } from '@tmlmobilidade/strings';
 import bcrypt from 'bcryptjs';
 
+import { enforceAuthRateLimit, normalizeEmail } from '../rate-limit.js';
+
 /**
  * Authenticate a user from a login request and create a new session.
  */
@@ -26,6 +28,18 @@ export async function loginHandler(request: FastifyRequest<{ Body: AuthLoginRequ
 			status_code: '400',
 		});
 	}
+
+	//
+	// Apply shared IP and account limits before authenticating
+
+	const rateLimitError = await enforceAuthRateLimit(
+		'login',
+		request.ip,
+		normalizeEmail(validatedRequest.data.email),
+		reply,
+	);
+
+	if (rateLimitError) return sendErrorApiResponse(reply, rateLimitError);
 
 	//
 	// Get the user data
