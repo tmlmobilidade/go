@@ -50,7 +50,7 @@ export function StopsDetailSectionGeneral() {
 	}, [longitudeValue, latitudeValue, stopId, form]);
 
 	//
-	// B. Render components
+	// C. Render components
 
 	return (
 		<Collapsible

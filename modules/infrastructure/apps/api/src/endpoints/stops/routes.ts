@@ -16,6 +16,7 @@ import { listStopsHandler } from './handlers/list-stops.js';
 import { lockStopHandler } from './handlers/lock-stop.js';
 import { updateStopCoordinatesHandler } from './handlers/update-stop-coordinates.js';
 import { updateStopNameHandler } from './handlers/update-stop-name.js';
+import { updateStopPositionHandler } from './handlers/update-stop-position.js';
 import { updateStopHandler } from './handlers/update-stop.js';
 
 /* * */
@@ -100,6 +101,12 @@ server.register(
 			'/update-coordinates/:id',
 			{ preHandler: authorizationMiddleware(PermissionCatalog.all.stops.scope, [PermissionCatalog.all.stops.actions.edit_coordinates]) },
 			updateStopCoordinatesHandler,
+		);
+
+		instance.put(
+			'/update-stop-position/:id',
+			{ preHandler: authorizationMiddleware(PermissionCatalog.all.stops.scope, [PermissionCatalog.all.stops.actions.edit_coordinates]) },
+			updateStopPositionHandler,
 		);
 
 		instance.get(

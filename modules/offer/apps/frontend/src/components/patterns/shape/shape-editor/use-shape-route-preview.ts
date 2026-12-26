@@ -3,7 +3,7 @@
 import { buildRoutePreviewModel, buildRoutePreviewRecalculationPlan, composeRoutePreviewResponse, mergeRoutePreviewRange, type RoutePreviewPoint, type RoutePreviewResponse } from '@/utils/route-preview';
 import { applyRouteToPath, type ShapeEditorDraft } from '@/utils/shape-editor-draft';
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { type PatternsDetailPathItem, PatternsResolveZonesResponseSchema, RoutePreviewResponseSchema, ShapesRoutePreviewRequestSchema } from '@tmlmobilidade/go-offer-pckg-types';
+import { type PatternsDetail, type PatternsDetailPathItem, PatternsResolveZonesResponseSchema, RoutePreviewResponseSchema, ShapesRoutePreviewRequestSchema } from '@tmlmobilidade/go-offer-pckg-types';
 import { populateEmptyPathZones, withSimplifiedPatternShape } from '@tmlmobilidade/go-offer-pckg-utils';
 import { type ShapeAnchor } from '@tmlmobilidade/go-types-offer';
 import { fetchApiData, useToast } from '@tmlmobilidade/ui';
@@ -44,6 +44,20 @@ async function requestRoutePreview(patternId: string, points: RoutePreviewPoint[
 	return RoutePreviewResponseSchema.parse(response.data);
 }
 
+async function refreshPatternStops(patternId: string, path: PatternsDetailPathItem[], signal: AbortSignal, errorMessage: string) {
+	const response = await fetchApiData<PatternsDetail>({
+		options: { signal },
+		url: API_REGISTRY.offer.PATTERNS_DETAIL(patternId),
+	});
+	if (response.error || !response.data) throw new Error(response.error || errorMessage);
+
+	const stopsById = new Map(response.data.path.map(item => [item.stop_id, item.stop]));
+	return path.map(item => ({
+		...item,
+		stop: stopsById.get(item.stop_id) ?? item.stop,
+	}));
+}
+
 async function resolvePathZones(patternId: string, path: PatternsDetailPathItem[], signal: AbortSignal, errorMessage: string) {
 	const stopIds = [...new Set(path.filter(item => !item.zones?.length).map(item => item.stop_id))];
 	if (!stopIds.length) return path;
@@ -72,6 +86,7 @@ export function useShapeRoutePreview(options: UseShapeRoutePreviewOptions): UseS
 	const revision = useRef(0);
 	const calculation = useRef<AbortController | null>(null);
 	const previewRequest = useRef<AbortController | null>(null);
+	const routingPointsByShape = useRef(new WeakMap<NonNullable<ShapeEditorDraft['shape']>, RoutePreviewPoint[]>());
 	const [isLoading, setIsLoading] = useState(false);
 	const [routeData, setRouteData] = useState<null | RoutePreviewResponse>(null);
 
@@ -108,9 +123,11 @@ export function useShapeRoutePreview(options: UseShapeRoutePreviewOptions): UseS
 			throw new Error(t('default:patterns.shapeEditor.missingStops'));
 		}
 		const current = latest.current;
-		const previousPoints = buildRoutePreviewModel(current.draft.path, current.draft.shape?.anchors ?? []).points;
+		// Only reuse legs whose inputs were calculated in this editor session.
+		const previousShape = current.draft.shape;
+		const previousPoints = previousShape ? routingPointsByShape.current.get(previousShape) ?? [] : [];
 		const points = buildRoutePreviewModel(path, anchors).points;
-		const plan = buildRoutePreviewRecalculationPlan(previousPoints, points, forceFull ? [] : current.draft.shape?.legs ?? []);
+		const plan = buildRoutePreviewRecalculationPlan(previousPoints, points, forceFull ? [] : previousShape?.legs ?? []);
 		const results = await Promise.all(plan.ranges.map(async range => ({
 			range,
 			response: await requestRoutePreview(current.patternId, points.slice(range.from_index, range.to_index + 1), signal, t('patterns:shape.useShapeRoutePreview.empty_response')),
@@ -127,9 +144,12 @@ export function useShapeRoutePreview(options: UseShapeRoutePreviewOptions): UseS
 		const currentRevision = revision.current;
 		setIsLoading(true);
 		try {
+			const patternId = latest.current.patternId;
+			const errorMessage = t('default:patterns.shapeEditor.unknownError');
+			const routePath = forceFull ? await refreshPatternStops(patternId, path, controller.signal, errorMessage) : path;
 			const [{ points, response }, populatedPath] = await Promise.all([
-				calculate(path, anchors, controller.signal, forceFull),
-				resolvePathZones(latest.current.patternId, path, controller.signal, t('default:patterns.shapeEditor.unknownError')),
+				calculate(routePath, anchors, controller.signal, forceFull),
+				resolvePathZones(patternId, routePath, controller.signal, errorMessage),
 			]);
 			if (controller.signal.aborted || !mounted.current || closed.current || !latest.current.editEnabled || currentRevision !== revision.current) return;
 			const shape = withSimplifiedPatternShape({
@@ -140,6 +160,7 @@ export function useShapeRoutePreview(options: UseShapeRoutePreviewOptions): UseS
 				geojson: response.geojson,
 				legs: response.legs,
 			});
+			routingPointsByShape.current.set(shape, points);
 			latest.current.onApply(applyRouteToPath(populatedPath, response, points), shape);
 			setRouteData(response);
 		} catch (error) {

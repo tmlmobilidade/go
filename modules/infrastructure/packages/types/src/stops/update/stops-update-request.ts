@@ -18,6 +18,7 @@ export const StopsUpdateRequestSchema = StopSchema.omit({
 	longitude: true,
 	name: true,
 	short_name: true,
+	stop_position: true,
 	tts_hash: true,
 	tts_name: true,
 	updated_at: true,

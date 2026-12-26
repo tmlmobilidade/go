@@ -187,8 +187,22 @@
 			},
 			"title": "Shelter"
 		},
+		"StopsDetailPosition": {
+			"edit": "Edit bus routing point",
+			"help": "These coordinates mark where the bus passes on the road and are used to calculate the route. If left unset, routing uses the stop coordinates.",
+			"source_manual": "Set manually",
+			"source_osm": "Imported from OpenStreetMap",
+			"title": "Bus routing coordinates",
+			"uses_stop_coordinates": "Aligned with the stop coordinates"
+		},
+		"StopsDetailPositionModal": {
+			"clear": "Use passenger location",
+			"instructions": "Click on the road or enter the coordinates to use for bus routing.",
+			"save": "Save routing point",
+			"title": "Edit bus routing point"
+		},
 		"StopsDetailUpdateCoordinates": {
-			"coordinates": "Coordinates",
+			"coordinates": "Stop coordinates",
 			"edit_link": "Edit",
 			"not_available": "N/A",
 			"open_in_google_maps": "Open in Google Maps"
