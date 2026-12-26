@@ -3,26 +3,31 @@
 /* * */
 
 import { type Stop } from '@tmlmobilidade/go-types-infrastructure';
-import { MapOverlayPatternShape, MapView, Section, Text } from '@tmlmobilidade/ui';
-import { useState } from 'react';
+import { MapOverlayMultipleStops, type MapOverlayMultipleStopsDataProps, MapOverlayPatternShape, MapView, Section, Text } from '@tmlmobilidade/ui';
+import { type FeatureCollection, type Point } from 'geojson';
+import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from '../ShapeEditorContent/styles.module.css';
 
+import { ShapeEditorFooter } from '../ShapeEditorFooter';
 import { ShapeEditorStopSelect } from '../ShapeEditorStopSelect';
 
 /* * */
 
 interface InitialStopSelectorProps {
+	accessibleStopsData: FeatureCollection<Point, MapOverlayMultipleStopsDataProps>
 	isLoading: boolean
 	lineColor: string | undefined
 	lineData: unknown
 	onInitialize: (firstStop: Stop, secondStop: Stop) => void
+	showStops: boolean
+	stopsToolbarControl: ReactNode
 }
 
 /* * */
 
-export function InitialStopSelector({ isLoading, lineColor, lineData, onInitialize }: InitialStopSelectorProps) {
+export function InitialStopSelector({ accessibleStopsData, isLoading, lineColor, lineData, onInitialize, showStops, stopsToolbarControl }: InitialStopSelectorProps) {
 	//
 
 	//
@@ -68,15 +73,28 @@ export function InitialStopSelector({ isLoading, lineColor, lineData, onInitiali
 				)}
 			</Section>
 
-			<div className={styles.mapWrapper}>
-				<MapView id="shapeMapView">
-					<MapOverlayPatternShape
-						id="pattern-shape"
-						lineColor={lineColor}
-						lineData={lineData as never}
-						stopsData={{ features: [], type: 'FeatureCollection' }}
-					/>
-				</MapView>
+			<div className={styles.mapColumn}>
+				<div className={styles.mapWrapper}>
+					<MapView id="shapeMapView" showSearch={false} showZoomControls={false} toolbarChildren={stopsToolbarControl}>
+						<MapOverlayMultipleStops
+							data={accessibleStopsData}
+							id="accessible-stops"
+							includeInAutoZoom={false}
+							size="small"
+							visible={showStops}
+						/>
+						<MapOverlayPatternShape
+							id="pattern-shape"
+							lineColor={lineColor}
+							lineData={lineData as never}
+							stopsData={{ features: [], type: 'FeatureCollection' }}
+						/>
+					</MapView>
+				</div>
+
+				<div className={styles.footer}>
+					<ShapeEditorFooter />
+				</div>
 			</div>
 		</div>
 	);

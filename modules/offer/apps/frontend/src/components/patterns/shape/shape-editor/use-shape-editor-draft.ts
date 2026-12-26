@@ -12,6 +12,7 @@ interface UseShapeEditorDraftReturnType {
 	canUndo: boolean
 	data: ShapeEditorDraft
 	hasUnsavedChanges: boolean
+	mergeCurrent: (path: PatternsDetailPathItem[], shape: Shape | undefined) => void
 	push: (path: PatternsDetailPathItem[], shape: Shape | undefined) => void
 	redo: () => void
 	revert: () => void
@@ -45,6 +46,13 @@ export function useShapeEditorDraft(initialValues: ShapeEditorDraft): UseShapeEd
 		setHistoryMeta({ index: index.current, length: history.current.length });
 	}, []);
 
+	const mergeCurrent = useCallback((path: PatternsDetailPathItem[], shape: Shape | undefined) => {
+		const previous = history.current[index.current];
+		const next = updateShapeEditorDraft(previous, path, shape);
+		history.current[index.current] = next;
+		setData(next);
+	}, []);
+
 	const undo = useCallback(() => {
 		if (index.current === 0) return;
 		index.current--;
@@ -74,9 +82,10 @@ export function useShapeEditorDraft(initialValues: ShapeEditorDraft): UseShapeEd
 		canUndo: historyMeta.index > 0,
 		data,
 		hasUnsavedChanges: JSON.stringify(data) !== JSON.stringify(baseline),
+		mergeCurrent,
 		push,
 		redo,
 		revert,
 		undo,
-	}), [data, baseline, historyMeta, push, redo, revert, undo]);
+	}), [data, baseline, historyMeta, mergeCurrent, push, redo, revert, undo]);
 }
