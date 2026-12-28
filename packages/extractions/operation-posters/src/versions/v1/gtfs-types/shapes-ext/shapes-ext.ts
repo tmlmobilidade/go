@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 /* * */
 
-export const ShapesExtSchema = z.object({
+export const GtfsHitouchShapesExtSchema = z.object({
 	direction_description: z.string(),
 	note: z.string(),
 	priority_number: z.number(),
@@ -13,4 +13,4 @@ export const ShapesExtSchema = z.object({
 	via_text: z.string(),
 });
 
-export type ShapesExt = z.output<typeof ShapesExtSchema>;
+export type GtfsHitouchShapesExt = z.output<typeof GtfsHitouchShapesExtSchema>;

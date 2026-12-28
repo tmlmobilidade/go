@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 /* * */
 
-export const ShapesSchema = z.object({
+export const GtfsHitouchShapesSchema = z.object({
 	shape_dist_traveled: z.number().nonnegative(),
 	shape_id: z.string(),
 	shape_pt_lat: z.number().min(-90).max(90),
@@ -12,4 +12,4 @@ export const ShapesSchema = z.object({
 	shape_pt_sequence: z.number().int().nonnegative(),
 });
 
-export type Shapes = z.output<typeof ShapesSchema>;
+export type GtfsHitouchShapes = z.output<typeof GtfsHitouchShapesSchema>;

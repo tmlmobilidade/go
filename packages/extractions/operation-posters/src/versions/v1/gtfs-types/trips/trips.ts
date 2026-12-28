@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 /* * */
 
-export const TripsSchema = z.object({
+export const GtfsHitouchTripsSchema = z.object({
 	direction_id: z.union([z.string(), z.number()]).transform(String).pipe(z.enum(['0', '1'])),
 	route_id: z.string(),
 	service_id: z.string(),
@@ -14,4 +14,4 @@ export const TripsSchema = z.object({
 	wheelchair_accessible: z.union([z.string(), z.number()]).transform(String).pipe(z.enum(['0', '1', '2'])).default('0'),
 });
 
-export type Trips = z.output<typeof TripsSchema>;
+export type GtfsHitouchTrips = z.output<typeof GtfsHitouchTripsSchema>;

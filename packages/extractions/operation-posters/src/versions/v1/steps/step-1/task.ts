@@ -7,6 +7,8 @@ import { type GtfsStrictV30SQLTables, importGtfsToDatabase } from '@tmlmobilidad
 import { zipDirectory } from '@tmlmobilidade/go-utils-zip';
 
 import { type OperationPostersV1Context } from '../context/type.js';
+import { writeStep1CalendarDatesFile } from './writers/calendar-dates.js';
+import { writeStep1TripsFile } from './writers/trips.js';
 
 /**
  * This function retrieves the requested plans from database and storage
@@ -74,12 +76,8 @@ export async function step1(extraction: OperationPostersV1Extraction, stepsConte
 		//
 		// Write each file
 
-		await stepsContext.step_1.writers.calendar_dates.write(importGtfsResult.calendar_dates);
-		await stepsContext.step_1.writers.routes.write(importGtfsResult.routes);
-		await stepsContext.step_1.writers.shapes.write(importGtfsResult.shapes);
-		await stepsContext.step_1.writers.stop_times.write(importGtfsResult.stop_times);
-		await stepsContext.step_1.writers.stops.write(importGtfsResult.stops);
-		await stepsContext.step_1.writers.trips.write(importGtfsResult.trips);
+		await writeStep1CalendarDatesFile(stepsContext, planData, importGtfsResult);
+		await writeStep1TripsFile(stepsContext, planData, importGtfsResult);
 
 		//
 	}
