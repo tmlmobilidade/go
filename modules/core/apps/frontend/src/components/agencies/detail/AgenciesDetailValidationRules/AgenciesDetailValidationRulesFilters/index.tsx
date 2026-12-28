@@ -1,6 +1,7 @@
 'use client';
 
-import { SearchField, Select } from '@tmlmobilidade/ui';
+import { Select } from '@tmlmobilidade/go-ui-components';
+import { SearchField } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

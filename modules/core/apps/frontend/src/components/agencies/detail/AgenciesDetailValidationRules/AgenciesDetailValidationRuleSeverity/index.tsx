@@ -1,7 +1,7 @@
 'use client';
 
 import { GtfsValidatorRuleSeveritySchema } from '@tmlmobilidade/go-types-gtfs-validator';
-import { Select } from '@tmlmobilidade/ui';
+import { Select } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { useAgenciesDetailValidationRulesContext } from '../AgenciesDetailValidationRules.context';

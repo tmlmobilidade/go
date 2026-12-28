@@ -1,7 +1,8 @@
 'use client';
 
 import { ModuleIdSchema, ModuleIdValues, type ModuleScope } from '@tmlmobilidade/go-types-shared';
-import { Label, MultiSelect, Section, Select } from '@tmlmobilidade/ui';
+import { MultiSelect, Select } from '@tmlmobilidade/go-ui-components';
+import { Label, Section } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 /* * */

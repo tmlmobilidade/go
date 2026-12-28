@@ -1,7 +1,7 @@
 /* * */
 
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { MultiSelect } from '@tmlmobilidade/ui';
+import { MultiSelect } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 
