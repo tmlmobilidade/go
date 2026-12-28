@@ -8,7 +8,6 @@ import { useTranslation } from 'react-i18next';
 
 import styles from '../VehiclesDetail/styles.module.css';
 
-import { useVehiclesDetailVehicleId } from '../use-vehicles-detail-vehicle-id';
 import { useVehiclesDetailFormContext } from '../VehiclesDetailForm.context';
 
 /* * */
@@ -23,9 +22,7 @@ export function VehiclesDetailHeader() {
 
 	const router = useRouter();
 
-	const { vehicleId } = useVehiclesDetailVehicleId();
-
-	const { actions, agencyIds, capabilities, status } = useVehiclesDetailFormContext();
+	const { actions, agencyIds, capabilities, form, status } = useVehiclesDetailFormContext();
 
 	const agencyPermissionValue = agencyIds.length ? agencyIds : PermissionCatalog.ALLOW_ALL_FLAG;
 
@@ -43,7 +40,7 @@ export function VehiclesDetailHeader() {
 		<Toolbar>
 			<CloseButton onClick={handleClose} type="close" />
 			<div className={styles.headerId}>
-				<IdTag id={vehicleId} copyOnClick />
+				<IdTag id={form.getValues('_id') ?? ''} copyOnClick />
 			</div>
 
 			<Spacer />
