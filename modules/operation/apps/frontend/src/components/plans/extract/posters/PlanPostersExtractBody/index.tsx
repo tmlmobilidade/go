@@ -6,6 +6,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { usePlanPostersExtractFormContext } from '../PlanPostersExtract.context';
+import { PlanPostersExtractCalendars } from '../PlanPostersExtractCalendars';
 
 /* * */
 
@@ -138,6 +139,13 @@ export function PlanPostersExtractBody() {
 							clearable
 						/>
 					</Section>
+					<Divider />
+				</>
+			)}
+
+			{context.data.startDate && (
+				<>
+					<PlanPostersExtractCalendars />
 					<Divider />
 				</>
 			)}

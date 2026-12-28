@@ -150,6 +150,20 @@
 			"stops_empty": "No stops found",
 			"stops_placeholder": "Search and select stops"
 		},
+		"PlanPostersExtractCalendars": {
+			"clear": "Clear date",
+			"day_types": {
+				"dom": "Sundays and public holidays",
+				"du": "Weekdays",
+				"sab": "Saturdays"
+			},
+			"description": "Choose an example date for each day type. Leave the field blank if it doesn’t apply.",
+			"periods": {
+				"esc": "School term",
+				"fer": "School holidays",
+				"ver": "Summer"
+			}
+		},
 		"PlanPostersExtractHeader": {
 			"exportButtonLabel": "Generate",
 			"title": "Generate Billboards"
