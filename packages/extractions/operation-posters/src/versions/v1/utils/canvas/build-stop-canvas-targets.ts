@@ -1,9 +1,9 @@
 /* * */
 
 import { OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
-import { type StopToCanvasExt } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
+import { type GtfsHitouchStopsToCanvasExt } from '../../gtfs-types/stops-to-canvas-ext/stops-to-canvas-ext.js';
 import { type StopCanvasGroup, type StopRouteDirection } from '../../types/interfaces.js';
 import { getPosterRouteId } from '../get-poster-route-id.js';
 import { getAutomaticCanvasProfile } from '../helpers/get-automatic-canvas-profile.js';
@@ -11,7 +11,7 @@ import { getAutomaticCanvasProfile } from '../helpers/get-automatic-canvas-profi
 /* * */
 
 /** Choose a Canvas profile from all routes serving each stop. */
-export function buildStopCanvasTargets(rows: StopRouteDirection[], config: Pick<OperationPostersV1ExtractionProperties, 'canvas_profile' | 'filters'>): StopToCanvasExt[] {
+export function buildStopCanvasTargets(rows: StopRouteDirection[], config: Pick<OperationPostersV1ExtractionProperties, 'canvas_profile' | 'filters'>): GtfsHitouchStopsToCanvasExt[] {
 	//
 
 	//
@@ -33,7 +33,7 @@ export function buildStopCanvasTargets(rows: StopRouteDirection[], config: Pick<
 	//
 	// Write the same profile for every direction serving the stop
 
-	const targets: StopToCanvasExt[] = [];
+	const targets: GtfsHitouchStopsToCanvasExt[] = [];
 	for (const [stopId, stop] of stops) {
 		// TODO: Check if user select to export all stops
 		const canvasProfile = config.canvas_profile === 'auto'
