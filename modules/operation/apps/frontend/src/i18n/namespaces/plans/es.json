@@ -1,0 +1,45 @@
+{
+	"extract": {
+		"PostersExtractV1Footer": {
+			"button_label": "Generar"
+		},
+		"PostersExtractV1PropertiesCanvasProfile": {
+			"automatic": "Automático",
+			"label": "Modelo del PDF",
+			"profiles": {
+				"a": "Modelo A",
+				"b": "Modelo B",
+				"c": "Modelo C",
+				"f": "Modelo F"
+			}
+		},
+		"PostersExtractV1PropertiesFilters": {
+			"content_all": "Todo",
+			"content_label": "Contenido a exportar",
+			"content_lines": "Líneas",
+			"content_stops": "Paradas",
+			"line_filter_label": "Filtro de líneas",
+			"stop_filter_label": "Filtro de paradas"
+		},
+		"PostersExtractV1PropertiesPlanIds": {
+			"label": "Seleccionar planes",
+			"placeholder": "Buscar y seleccionar planes"
+		},
+		"PostersExtractV1PropertiesStartDate": {
+			"label": "Fecha de inicio de validez"
+		},
+		"PostersExtractV1PropertiesTemplateDates": {
+			"description": "Elija una fecha de ejemplo para cada tipo de día. Deje en blanco los que no correspondan.",
+			"esc_dom": "Periodo escolar - Domingo",
+			"esc_du": "Periodo escolar - Día laborable",
+			"esc_sab": "Periodo escolar - Sábado",
+			"fer_dom": "Vacaciones escolares - Domingo",
+			"fer_du": "Vacaciones escolares - Día laborable",
+			"fer_sab": "Vacaciones escolares - Sábado",
+			"title": "Fechas de ejemplo",
+			"ver_dom": "Verano - Domingo",
+			"ver_du": "Verano - Día laborable",
+			"ver_sab": "Verano - Sábado"
+		}
+	}
+}

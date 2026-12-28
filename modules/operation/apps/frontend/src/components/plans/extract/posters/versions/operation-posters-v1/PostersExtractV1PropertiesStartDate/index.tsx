@@ -29,7 +29,7 @@ export function PostersExtractV1PropertiesStartDate() {
 					<DateInput
 						disabled={!capabilities.editEnabled}
 						error={fieldState.error?.message}
-						label={t('default:rides.extract.PostersExtractV1Properties.fields.start_time_scheduled_start.label')}
+						label={t('plans:extract.PostersExtractV1PropertiesStartDate.label')}
 						onChange={field.onChange}
 						value={field.value}
 						w="100%"

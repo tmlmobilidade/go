@@ -21,11 +21,11 @@ export function PostersExtractV1PropertiesCanvasProfile() {
 	// B. Transform data
 
 	const availableCanvasProfiles = [
-		{ label: t('default:posterExport.PlanPostersExtractBody.canvasProfileAutomatic'), value: 'auto' },
-		{ label: t('default:posterExport.PlanPostersExtractBody.canvas_profiles.a'), value: '0Master.A' },
-		{ label: t('default:posterExport.PlanPostersExtractBody.canvas_profiles.b'), value: '0Master.B' },
-		{ label: t('default:posterExport.PlanPostersExtractBody.canvas_profiles.c'), value: '0Master.C' },
-		{ label: t('default:posterExport.PlanPostersExtractBody.canvas_profiles.f'), value: '0Master.F' },
+		{ label: t('plans:extract.PostersExtractV1PropertiesCanvasProfile.automatic'), value: 'auto' },
+		{ label: t('plans:extract.PostersExtractV1PropertiesCanvasProfile.profiles.a'), value: '0Master.A' },
+		{ label: t('plans:extract.PostersExtractV1PropertiesCanvasProfile.profiles.b'), value: '0Master.B' },
+		{ label: t('plans:extract.PostersExtractV1PropertiesCanvasProfile.profiles.c'), value: '0Master.C' },
+		{ label: t('plans:extract.PostersExtractV1PropertiesCanvasProfile.profiles.f'), value: '0Master.F' },
 	];
 
 	//
@@ -41,7 +41,7 @@ export function PostersExtractV1PropertiesCanvasProfile() {
 						data={availableCanvasProfiles}
 						disabled={!capabilities.editEnabled}
 						error={fieldState.error?.message}
-						label={t('default:posterExport.PlanPostersExtractBody.canvasProfileLabel')}
+						label={t('plans:extract.PostersExtractV1PropertiesCanvasProfile.label')}
 						onChange={field.onChange}
 						value={field.value}
 						w="100%"

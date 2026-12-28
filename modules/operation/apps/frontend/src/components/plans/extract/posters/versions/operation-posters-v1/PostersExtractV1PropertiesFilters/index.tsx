@@ -53,14 +53,14 @@ export function PostersExtractV1PropertiesFilters() {
 				render={({ field }) => (
 					<SegmentedControl
 						disabled={!capabilities.editEnabled}
-						label={t('default:rides.extract.PostersExtractV1Properties.fields.start_time_scheduled_start.label')}
+						label={t('plans:extract.PostersExtractV1PropertiesFilters.content_label')}
 						onChange={field.onChange}
 						value={field.value}
 						w="100%"
 						data={[
-							{ label: t('default:posterExport.PlanPostersExtractBody.contentModeAll'), value: 'all' },
-							{ label: t('default:posterExport.PlanPostersExtractBody.contentModeLines'), value: 'lines' },
-							{ label: t('default:posterExport.PlanPostersExtractBody.contentModeStops'), value: 'stops' },
+							{ label: t('plans:extract.PostersExtractV1PropertiesFilters.content_all'), value: 'all' },
+							{ label: t('plans:extract.PostersExtractV1PropertiesFilters.content_lines'), value: 'lines' },
+							{ label: t('plans:extract.PostersExtractV1PropertiesFilters.content_stops'), value: 'stops' },
 						]}
 						fullWidth
 					/>
@@ -76,7 +76,7 @@ export function PostersExtractV1PropertiesFilters() {
 							data={lineOptions}
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label={t('default:posterExport.PlanPostersExtractBody.lineFilterLabel')}
+							label={t('plans:extract.PostersExtractV1PropertiesFilters.line_filter_label')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -94,7 +94,7 @@ export function PostersExtractV1PropertiesFilters() {
 							data={stopOptions}
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label={t('default:posterExport.PlanPostersExtractBody.stopFilterLabel')}
+							label={t('plans:extract.PostersExtractV1PropertiesFilters.stop_filter_label')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"

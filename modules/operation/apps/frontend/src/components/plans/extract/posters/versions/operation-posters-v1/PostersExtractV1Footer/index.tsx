@@ -27,7 +27,7 @@ export function PostersExtractV1Footer() {
 			<Button
 				disabled={!capabilities.createEnabled}
 				icon={<IconFileDownload size={20} />}
-				label={t('default:plans.extract.PostersExtractV1Footer.button.label')}
+				label={t('plans:extract.PostersExtractV1Footer.button_label')}
 				loading={status.isCreating}
 				onClick={actions.create}
 			/>

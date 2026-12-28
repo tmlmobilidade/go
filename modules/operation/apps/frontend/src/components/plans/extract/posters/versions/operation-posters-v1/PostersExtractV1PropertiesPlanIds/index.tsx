@@ -33,9 +33,9 @@ export function PostersExtractV1PropertiesPlanIds() {
 						data={postersPlansOptions}
 						disabled={!capabilities.editEnabled}
 						error={fieldState.error?.message}
-						label={t('default:rides.extract.PostersExtractV1Properties.fields.agency_ids.label')}
+						label={t('plans:extract.PostersExtractV1PropertiesPlanIds.label')}
 						onChange={field.onChange}
-						placeholder={t('default:rides.extract.PostersExtractV1Properties.fields.agency_ids.placeholder')}
+						placeholder={t('plans:extract.PostersExtractV1PropertiesPlanIds.placeholder')}
 						value={field.value ?? []}
 						w="100%"
 						withAsterisk

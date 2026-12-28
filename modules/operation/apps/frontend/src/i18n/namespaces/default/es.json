@@ -154,18 +154,7 @@
 			"stops_placeholder": "Buscar y seleccionar paradas"
 		},
 		"PlanPostersExtractCalendars": {
-			"clear": "Borrar fecha",
-			"day_types": {
-				"dom": "Domingos y festivos",
-				"du": "Días laborables",
-				"sab": "Sábados"
-			},
-			"description": "Elija una fecha de ejemplo para cada tipo de día. Deje en blanco los que no correspondan.",
-			"periods": {
-				"esc": "Periodo escolar",
-				"fer": "Vacaciones escolares",
-				"ver": "Verano"
-			}
+			"description": "Elija una fecha de ejemplo para cada tipo de día. Deje en blanco los que no correspondan."
 		},
 		"PlanPostersExtractHeader": {
 			"exportButtonLabel": "Generar",

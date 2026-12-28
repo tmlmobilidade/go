@@ -22,8 +22,8 @@ export function PostersExtractV1PropertiesTemplateDates() {
 
 	return (
 		<Section gap="md">
-			<Label caps>Datas Exemplo</Label>
-			<Label size="sm">{t('default:posterExport.PlanPostersExtractCalendars.description')}</Label>
+			<Label caps>{t('plans:extract.PostersExtractV1PropertiesTemplateDates.title')}</Label>
+			<Label size="sm">{t('plans:extract.PostersExtractV1PropertiesTemplateDates.description')}</Label>
 			<Grid columns="abc" gap="sm">
 
 				{/* Período Escolar */}
@@ -35,7 +35,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label="Escolar - Dia Útil"
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.esc_du')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -50,7 +50,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label="Escolar - Sábado"
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.esc_sab')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -65,7 +65,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label="Escolar - Domingo"
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.esc_dom')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -82,7 +82,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label="Férias - Dia Útil"
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.fer_du')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -97,7 +97,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label="Férias - Sábado"
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.fer_sab')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -112,7 +112,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label="Férias - Domingo"
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.fer_dom')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -129,7 +129,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label="Verão - Dia Útil"
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.ver_du')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -144,7 +144,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label="Verão - Sábado"
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.ver_sab')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -159,7 +159,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label="Verão - Domingo"
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.ver_dom')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
