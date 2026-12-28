@@ -38,7 +38,7 @@ export function PostersExtractV1FormContextProvider({ children }: PropsWithChild
 			canvas_profile: 'auto',
 			filters: {
 				line_ids: [],
-				mode: null,
+				mode: 'all',
 				stop_ids: [],
 			},
 			plan_ids: [],
