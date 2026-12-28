@@ -2,7 +2,7 @@
 
 import { OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
 
-import { type StopRouteDirection } from '../../../../types/interfaces.js';
+import { type StopRouteDirection } from '../../types.js';
 
 /* * */
 

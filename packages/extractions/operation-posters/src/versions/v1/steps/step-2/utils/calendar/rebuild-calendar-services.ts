@@ -4,7 +4,7 @@ import { type GtfsStrictV30StopTimes, type GtfsStrictV30Trips } from '@tmlmobili
 import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type CalendarService, type DateGroup } from '../../../../types/interfaces.js';
+import { type CalendarService, type DateGroup } from '../../types.js';
 import { yieldToEventLoop } from '../../utils/yield-to-event-loop.js';
 import { createTripReplacer } from './create-trip-replacer.js';
 import { groupServiceDates } from './group-service-dates.js';

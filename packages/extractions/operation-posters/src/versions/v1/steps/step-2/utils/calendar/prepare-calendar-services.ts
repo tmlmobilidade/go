@@ -4,7 +4,7 @@ import { type Plan } from '@tmlmobilidade/go-types-operation';
 import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type CalendarService } from '../../../../types/interfaces.js';
+import { type CalendarService } from '../../types.js';
 import { buildDatesMap } from './build-dates-map.js';
 import { rebuildCalendarServices } from './rebuild-calendar-services.js';
 

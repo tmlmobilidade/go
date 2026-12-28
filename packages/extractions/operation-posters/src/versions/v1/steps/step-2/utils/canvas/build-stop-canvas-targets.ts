@@ -3,10 +3,10 @@
 import { OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type GtfsHitouchStopsToCanvasExt } from '../../gtfs-types/stops-to-canvas-ext/stops-to-canvas-ext.js';
-import { type StopCanvasGroup, type StopRouteDirection } from '../../types/interfaces.js';
-import { getPosterRouteId } from '../../steps/step-2/utils/get-poster-route-id.js';
-import { getAutomaticCanvasProfile } from '../../steps/step-2/utils/get-automatic-canvas-profile.js';
+import { type GtfsHitouchStopsToCanvasExt } from '../../../../gtfs-types/stops-to-canvas-ext/stops-to-canvas-ext.js';
+import { type StopCanvasGroup, type StopRouteDirection } from '../../types.js';
+import { getAutomaticCanvasProfile } from '../get-automatic-canvas-profile.js';
+import { getPosterRouteId } from '../get-poster-route-id.js';
 
 /* * */
 

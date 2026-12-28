@@ -5,7 +5,7 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { type GtfsHitouchCalendarDates } from '../../../gtfs-types/calendar-dates/calendar-dates.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
-import { type CalendarService } from '../../../types/interfaces.js';
+import { type CalendarService } from '../types.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
