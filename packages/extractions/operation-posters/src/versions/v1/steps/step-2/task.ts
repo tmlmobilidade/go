@@ -63,8 +63,9 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 	// Each exporter owns one output file; finish all writes before database cleanup.
 
 	await Promise.allSettled([
+		exportAgencyFile(stepsContext),
 		exportRoutesFile(stepsContext, gtfsSqlTables),
-		exportCalendarDatesFile(stepsContext),
+		exportCalendarDatesFile(stepsContext, gtfsSqlTables),
 		exportCalendarAssignmentAndDayTypesFile(stepsContext),
 		exportRoutesToCanvasExtFile(stepsContext, gtfsSqlTables, properties),
 		exportTripsFile(stepsContext, gtfsSqlTables),
@@ -72,7 +73,6 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 		exportShapesFile(stepsContext, gtfsSqlTables),
 		exportStopsFile(stepsContext, gtfsSqlTables),
 		exportStopsToCanvasExtFile(stepsContext, gtfsSqlTables, properties),
-		exportAgencyFile(stepsContext),
 	]);
 
 	Logger.info({ message: `Exported files in ${exportTimer.get()} seconds` });
