@@ -15,4 +15,4 @@ export const GtfsHitouchAgencySchema = z.object({
 	agency_url: z.string().url(),
 });
 
-export type Agency = z.output<typeof GtfsHitouchAgencySchema>;
+export type GtfsHitouchAgency = z.output<typeof GtfsHitouchAgencySchema>;
