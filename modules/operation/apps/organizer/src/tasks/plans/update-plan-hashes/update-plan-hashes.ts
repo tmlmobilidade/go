@@ -48,7 +48,7 @@ export async function updatePlanHashesTask() {
 				planId: planData._id,
 			});
 
-			await goDb.operation.plans.updateById(planData._id, {
+			await goDb.operation.plans.updateOne({ _id: planData._id }, {
 				hash: newHashValue,
 			});
 
