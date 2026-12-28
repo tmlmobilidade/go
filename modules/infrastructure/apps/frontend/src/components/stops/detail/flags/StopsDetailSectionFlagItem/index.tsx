@@ -5,7 +5,8 @@ import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-d
 import { useStopsAgenciesData } from '@/components/stops/shared/use-stops-agencies-data';
 import { IconEqual, IconEqualNot } from '@tabler/icons-react';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { Checkbox, DeleteButton, Grid, MultiSelect, Section, StandardFormController, Surface, TextInput, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { MultiSelect } from '@tmlmobilidade/go-ui-components';
+import { Checkbox, DeleteButton, Grid, Section, StandardFormController, Surface, TextInput, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
