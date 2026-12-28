@@ -4,7 +4,7 @@ import { IconFileDownload } from '@tabler/icons-react';
 import { Button, Spacer, Toolbar } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
-import { useRidesExtractV1FormContext } from '../PlansPostersExtractV1Form.context';
+import { usePlansPostersExtractV1FormContext } from '../PlansPostersExtractV1Form.context';
 
 /* * */
 
@@ -16,7 +16,7 @@ export function PlansPostersExtractV1Footer() {
 
 	const { t } = useTranslation();
 
-	const { actions, capabilities, status } = useRidesExtractV1FormContext();
+	const { actions, capabilities, status } = usePlansPostersExtractV1FormContext();
 
 	//
 	// B. Render components
@@ -27,7 +27,7 @@ export function PlansPostersExtractV1Footer() {
 			<Button
 				disabled={!capabilities.createEnabled}
 				icon={<IconFileDownload size={20} />}
-				label={t('default:rides.extract.RidesExtractV1Footer.button.label')}
+				label={t('default:rides.extract.PlansPostersExtractV1Footer.button.label')}
 				loading={status.isCreating}
 				onClick={actions.create}
 			/>

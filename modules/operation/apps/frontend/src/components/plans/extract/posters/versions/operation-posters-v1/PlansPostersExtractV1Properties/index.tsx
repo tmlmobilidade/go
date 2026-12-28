@@ -1,10 +1,10 @@
 'use client';
 
-import { useRidesAgenciesData } from '@/components/rides/shared/use-rides-agencies-data';
+import { usePlansPostersAgenciesData } from '@/components/rides/shared/use-rides-agencies-data';
 import { DateTimeInput, Grid, MultiSelect, Section, StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
-import { useRidesExtractV1FormContext } from '../PlansPostersExtractV1Form.context';
+import { usePlansPostersExtractV1FormContext } from '../PlansPostersExtractV1Form.context';
 
 /* * */
 
@@ -16,9 +16,9 @@ export function PlansPostersExtractV1Properties() {
 
 	const { t } = useTranslation();
 
-	const { capabilities, form } = useRidesExtractV1FormContext();
+	const { capabilities, form } = usePlansPostersExtractV1FormContext();
 
-	const { options: agenciesOptions } = useRidesAgenciesData();
+	const { options: agenciesOptions } = usePlansPostersAgenciesData();
 
 	//
 	// B. Render components
@@ -34,9 +34,9 @@ export function PlansPostersExtractV1Properties() {
 						data={agenciesOptions}
 						disabled={!capabilities.editEnabled}
 						error={fieldState.error?.message}
-						label={t('default:rides.extract.RidesExtractV1Properties.fields.agency_ids.label')}
+						label={t('default:rides.extract.PlansPostersExtractV1Properties.fields.agency_ids.label')}
 						onChange={field.onChange}
-						placeholder={t('default:rides.extract.RidesExtractV1Properties.fields.agency_ids.placeholder')}
+						placeholder={t('default:rides.extract.PlansPostersExtractV1Properties.fields.agency_ids.placeholder')}
 						value={field.value ?? []}
 						w="100%"
 						withAsterisk
@@ -53,7 +53,7 @@ export function PlansPostersExtractV1Properties() {
 						<DateTimeInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label={t('default:rides.extract.RidesExtractV1Properties.fields.start_time_scheduled_start.label')}
+							label={t('default:rides.extract.PlansPostersExtractV1Properties.fields.start_time_scheduled_start.label')}
 							onChange={field.onChange}
 							value={field.value}
 						/>
@@ -67,7 +67,7 @@ export function PlansPostersExtractV1Properties() {
 						<DateTimeInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label={t('default:rides.extract.RidesExtractV1Properties.fields.start_time_scheduled_end.label')}
+							label={t('default:rides.extract.PlansPostersExtractV1Properties.fields.start_time_scheduled_end.label')}
 							onChange={field.onChange}
 							value={field.value}
 						/>
