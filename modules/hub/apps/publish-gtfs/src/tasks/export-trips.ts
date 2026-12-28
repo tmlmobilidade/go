@@ -40,5 +40,5 @@ export async function exportTripsFile(context: ExportGtfsContext, planData: Plan
 
 	await context.writers.trips.flush();
 
-	Logger.info({ message: 'Exported trip.txt file.' });
+	Logger.info({ message: 'Exported trips.txt file.' });
 }

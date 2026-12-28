@@ -4,6 +4,9 @@ import { z } from 'zod';
 
 /* * */
 
+/**
+ * @deprecated Use the `GtfsHitouchAgencySchema` instead.
+ */
 export const AgencySchema = z.object({
 	agency_email: z.string().optional(),
 	agency_fare_url: z.string().optional(),
@@ -15,4 +18,7 @@ export const AgencySchema = z.object({
 	agency_url: z.string().url(),
 });
 
+/**
+ * @deprecated Use the `GtfsHitouchAgency` instead.
+ */
 export type Agency = z.output<typeof AgencySchema>;

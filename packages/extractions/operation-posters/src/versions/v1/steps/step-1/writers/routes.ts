@@ -5,66 +5,30 @@ import { type GtfsStrictV30Routes } from '@tmlmobilidade/go-types-gtfs-strict';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { type OperationPostersV1Context, type OperationPostersV1Tables } from '../steps/context/type.js';
-import { getPosterRouteId } from '../utils/get-poster-route-id.js';
-import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportRoutesFile(context: OperationPostersV1Context, sqlTables: OperationPostersV1Tables): Promise<Map<string, string>> {
+export async function writeStep1RoutesFile(context: OperationPostersV1Context, sqlTables: OperationPostersV1Tables) {
 	//
 
-	//
-	// Map the source routes to poster routes
-
-	const posterRoutes = new Map<string, GtfsStrictV30Routes>();
-	const routeIds = new Map<string, string>();
-
-	//
-	// Export the routes
-
-	for (const route of sqlTables.routes.all('ORDER BY route_id ASC')) {
-		const routeId = getPosterRouteId(route.route_id);
-		routeIds.set(route.route_id, routeId);
-		if (!posterRoutes.has(routeId) || route.route_id === `${routeId}_0`) {
-			posterRoutes.set(routeId, route);
-		}
+	for (const routeData of sortedRoutesList) {
+		const parsedRouteRow: HubV1GtfsRoutesInput = {
+			agency_id: routeData.agency_id,
+			cemv_support: routeData.cemv_support,
+			continuous_drop_off: routeData.continuous_drop_off,
+			continuous_pickup: routeData.continuous_pickup,
+			route_color: routeData.route_color,
+			route_id: getQualifiedRouteId(routeData.agency_id, routeData.route_id),
+			route_long_name: routeData.route_long_name,
+			route_short_name: routeData.route_short_name,
+			route_text_color: routeData.route_text_color,
+			route_type: routeData.route_type,
+		};
+		const validatedRouteRow = HubV1GtfsRoutesSchema.parse(parsedRouteRow);
+		await context.writers.routes.write(validatedRouteRow);
 	}
-
-	//
-	// Validate and write routes.txt
-
-	let exportedRows = 0;
-
-	//
-	// Export the routes
-
-	for (const [routeId, route] of posterRoutes) {
-		//
-		// Validate the route data
-
-		const data = RoutesSchema.parse({
-			agency_id: route.agency_id,
-			route_color: route.route_color ?? undefined,
-			route_id: routeId,
-			route_long_name: route.route_long_name ?? undefined,
-			route_short_name: route.route_short_name ?? undefined,
-			route_text_color: route.route_text_color ?? undefined,
-			route_type: route.route_type,
-		});
-
-		//
-		// Write the route data
-
-		await context.writers.routes.write(data);
-		await yieldToEventLoop(++exportedRows);
-	}
-
-	//
-	// Flush routes.txt
 
 	await context.writers.routes.flush();
 
-	Logger.info({ message: 'Exported routes.txt file.' });
-
-	return routeIds;
+	Logger.success(`Exported routes.txt file in ${timer.get()}.`);
 }
