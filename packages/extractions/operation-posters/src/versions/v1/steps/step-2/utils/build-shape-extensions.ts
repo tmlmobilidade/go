@@ -3,9 +3,9 @@
 import { type GtfsStrictV30Trips } from '@tmlmobilidade/go-types-gtfs-strict';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type GtfsHitouchShapesExt } from '../gtfs-types/shapes-ext/shapes-ext.js';
-import { getPosterRouteId } from './get-poster-route-id.js';
-import { isBaseShape } from './helpers/is-base-shape.js';
+import { type GtfsHitouchShapesExt } from '../../../gtfs-types/shapes-ext/shapes-ext.js';
+import { getPosterRouteId } from '../../../utils/get-poster-route-id.js';
+import { isBaseShape } from '../../../utils/helpers/is-base-shape.js';
 
 /* * */
 

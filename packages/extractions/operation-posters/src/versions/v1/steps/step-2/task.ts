@@ -6,10 +6,10 @@ import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 import fs from 'node:fs';
 
 import { CalendarService } from '../../types/interfaces.js';
-import { buildShapeExtensions } from '../../utils/build-shape-extensions.js';
 import { buildPeriodSections } from '../../utils/calendar/build-period-sections.js';
 import { type OperationPostersV1Context } from '../context/type.js';
 import { createHitouchZip } from './create-hitouch-zip.js';
+import { buildShapeExtensions } from './utils/build-shape-extensions.js';
 import { exportAgencyFile } from './writers/agency.js';
 import { exportCalendarAssignmentsExtFile } from './writers/calendar_assignments_ext.js';
 import { exportCalendarDatesFile } from './writers/calendar_dates.js';
@@ -71,6 +71,9 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 
 	const sections = buildPeriodSections(services);
 	const shapeExtensions = buildShapeExtensions(gtfsSqlTables.trips.all());
+
+	//
+	// Export the routes into a map of route IDs
 
 	const routeIds = await exportRoutesFile(stepsContext, gtfsSqlTables);
 
