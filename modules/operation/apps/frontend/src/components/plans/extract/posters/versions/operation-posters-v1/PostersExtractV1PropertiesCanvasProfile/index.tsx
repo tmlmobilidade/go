@@ -1,6 +1,7 @@
 'use client';
 
-import { Section, Select, StandardFormController } from '@tmlmobilidade/ui';
+import { Select } from '@tmlmobilidade/go-ui-components';
+import { Section, StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { usePostersExtractV1FormContext } from '../PostersExtractV1Form.context';

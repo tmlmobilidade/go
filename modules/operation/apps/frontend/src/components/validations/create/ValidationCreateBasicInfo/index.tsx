@@ -2,7 +2,8 @@
 
 import { AgencyDisplay } from '@/components/common/AgencyDisplay';
 import { FeedInfoDisplay } from '@/components/common/FeedInfoDisplay';
-import { AlertMessage, Divider, FileUpload, Label, Section, Select } from '@tmlmobilidade/ui';
+import { Select } from '@tmlmobilidade/go-ui-components';
+import { AlertMessage, Divider, FileUpload, Label, Section } from '@tmlmobilidade/ui';
 import { type FieldErrors } from 'react-hook-form';
 
 import { useValidationCreateContext } from '../ValidationCreateForm.context';

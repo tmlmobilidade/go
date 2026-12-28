@@ -3,7 +3,8 @@
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PostersPlansListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
-import { fetchApiData, type SelectDataItem, toPlanSelectItem } from '@tmlmobilidade/ui';
+import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
+import { fetchApiData, toPlanSelectItem } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import useSWR from 'swr';
 

@@ -4,7 +4,8 @@ import { OperationAlertsV1ExtractionVersionValue } from '@tmlmobilidade/go-types
 import { AlertCauseValues, AlertEffectValues, type AlertReferenceType, AlertReferenceTypeValues } from '@tmlmobilidade/go-types-operation';
 import { filterPermissionResourceValues, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { PublishStatusValues } from '@tmlmobilidade/go-types-shared';
-import { DateTimeInput, Grid, MultiSelect, Section, Select, StandardFormController, TextInput, useMePermissions } from '@tmlmobilidade/ui';
+import { MultiSelect, Select } from '@tmlmobilidade/go-ui-components';
+import { DateTimeInput, Grid, Section, StandardFormController, TextInput, useMePermissions } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

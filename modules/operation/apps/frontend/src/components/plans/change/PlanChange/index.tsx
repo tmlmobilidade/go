@@ -3,7 +3,8 @@
 import { usePlanChangeContext } from '@/components/plans/change/PlanChangeForm.context';
 import { PlanChangeHeader } from '@/components/plans/change/PlanChangeHeader';
 import { IconCheck } from '@tabler/icons-react';
-import { displayUnixMilliseconds, Grid, IdTag, Label, Pane, Section, Select, type SelectProps, StandardFormController } from '@tmlmobilidade/ui';
+import { Select, type SelectProps } from '@tmlmobilidade/go-ui-components';
+import { displayUnixMilliseconds, Grid, IdTag, Label, Pane, Section, StandardFormController } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 
 /* * */

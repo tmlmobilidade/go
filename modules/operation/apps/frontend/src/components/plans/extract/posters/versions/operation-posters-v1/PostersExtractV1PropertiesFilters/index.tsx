@@ -1,7 +1,8 @@
 'use client';
 
 import { usePostersPlansListData } from '@/components/plans/shared/use-posters-plans-list-data';
-import { MultiSelect, Section, SegmentedControl, StandardFormController, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { MultiSelect } from '@tmlmobilidade/go-ui-components';
+import { Section, SegmentedControl, StandardFormController, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

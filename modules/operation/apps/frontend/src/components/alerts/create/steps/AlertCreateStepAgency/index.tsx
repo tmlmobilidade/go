@@ -3,7 +3,8 @@
 import { useAlertsAgenciesData } from '@/components/alerts/shared/use-alerts-agencies-data';
 import { type Alert } from '@tmlmobilidade/go-types-operation';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { Grid, Label, openConfirmModal, Section, Select, StandardFormController } from '@tmlmobilidade/ui';
+import { Select } from '@tmlmobilidade/go-ui-components';
+import { Grid, Label, openConfirmModal, Section, StandardFormController } from '@tmlmobilidade/ui';
 
 import { useAlertsCreateFormContext } from '../../AlertsCreateForm.context';
 

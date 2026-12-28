@@ -1,6 +1,7 @@
 /* * */
 
-import { Select, useAgenciesContext } from '@tmlmobilidade/ui';
+import { Select } from '@tmlmobilidade/go-ui-components';
+import { useAgenciesContext } from '@tmlmobilidade/ui';
 
 /* * */
 
