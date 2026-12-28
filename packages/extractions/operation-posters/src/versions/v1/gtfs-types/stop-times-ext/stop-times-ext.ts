@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 /* * */
 
-export const StopTimesExtSchema = z.object({
+export const GtfsHitouchStopTimesExtSchema = z.object({
 	billboard_alignment_id: z.string(),
 	billboard_importance: z.string(),
 	index: z.string(),
@@ -15,4 +15,4 @@ export const StopTimesExtSchema = z.object({
 	trip_id: z.string(),
 });
 
-export type StopTimesExt = z.output<typeof StopTimesExtSchema>;
+export type GtfsHitouchStopTimesExt = z.output<typeof GtfsHitouchStopTimesExtSchema>;
