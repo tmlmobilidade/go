@@ -4,7 +4,7 @@ import { ActionIcon } from '@mantine/core';
 import { modals } from '@mantine/modals';
 import { IconRestore, IconTrash } from '@tabler/icons-react';
 
-import { Tooltip } from '../../components/common/Tooltip';
+import { Tooltip } from '../../../../../ui/components/src/overlays/Tooltip';
 import { Label } from '../../components/display/Label';
 
 /* * */

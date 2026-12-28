@@ -3,7 +3,7 @@
 import { ActionIcon } from '@mantine/core';
 import { IconPencil } from '@tabler/icons-react';
 
-import { Tooltip } from '../../components/common/Tooltip';
+import { Tooltip } from '../../../../../ui/components/src/overlays/Tooltip';
 
 /* * */
 

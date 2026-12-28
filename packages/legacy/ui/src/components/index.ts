@@ -13,6 +13,5 @@ export * from './menu';
 export * from './modals';
 export * from './panes';
 export * from './status';
-export * from './tags';
 export * from './upload';
 export * from './wrapper';

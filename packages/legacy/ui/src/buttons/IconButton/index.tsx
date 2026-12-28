@@ -2,7 +2,7 @@
 
 import { ActionIcon, FloatingPosition } from '@mantine/core';
 
-import { Tooltip } from '../../components/common/Tooltip';
+import { Tooltip } from '../../../../../ui/components/src/overlays/Tooltip';
 
 /* * */
 

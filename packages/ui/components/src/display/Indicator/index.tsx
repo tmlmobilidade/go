@@ -4,7 +4,7 @@ import { forwardRef } from 'react';
 
 import styles from './styles.module.css';
 
-import { Tooltip } from '../../common/Tooltip';
+import { Tooltip } from '../../overlays/Tooltip';
 
 /* * */
 

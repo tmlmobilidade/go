@@ -2,7 +2,7 @@
 
 import { useTranslation } from 'react-i18next';
 
-import { Tooltip } from '../../components/common/Tooltip';
+import { Tooltip } from '../../../../../ui/components/src/overlays/Tooltip';
 import { Button } from '../Button';
 
 /* * */
