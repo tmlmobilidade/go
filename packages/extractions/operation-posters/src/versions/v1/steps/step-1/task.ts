@@ -3,11 +3,17 @@
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { storageProvider } from '@tmlmobilidade/go-providers-storage';
 import { type OperationPostersV1Extraction, OperationPostersV1ExtractionPropertiesSchema } from '@tmlmobilidade/go-types-extractions';
+import { type GtfsRoutes } from '@tmlmobilidade/go-types-gtfs';
+import { getQualifiedRouteId } from '@tmlmobilidade/go-utils-gtfs-export';
 import { type GtfsStrictV30SQLTables, importGtfsToDatabase } from '@tmlmobilidade/go-utils-import-gtfs';
 import { zipDirectory } from '@tmlmobilidade/go-utils-zip';
 
+import { GtfsHitouchRoutes } from '../../gtfs-types/routes/index.js';
+import { GtfsHitouchStops } from '../../gtfs-types/stops/index.js';
 import { type OperationPostersV1Context } from '../context/type.js';
 import { writeStep1CalendarDatesFile } from './writers/calendar-dates.js';
+import { writeStep1ShapesFile } from './writers/shapes.js';
+import { writeStep1StopTimesFile } from './writers/stop-times.js';
 import { writeStep1TripsFile } from './writers/trips.js';
 
 /**
@@ -34,6 +40,14 @@ export async function step1(extraction: OperationPostersV1Extraction, stepsConte
 	if (!foundPlans.length) {
 		throw new Error('No selected plans found for the selected plan IDs.');
 	}
+
+	//
+	// Initiate global variables to keep track of global entities,
+	// like Routes and Stops. These should be exported once after
+	// all plans have been processed.
+
+	const referencedRoutes: Map<string, GtfsHitouchRoutes> = new Map();
+	const referencedStops: Map<string, GtfsHitouchStops> = new Map();
 
 	//
 	// Import each plan to SQLite and export them as a single GTFS file
@@ -77,7 +91,22 @@ export async function step1(extraction: OperationPostersV1Extraction, stepsConte
 		// Write each file
 
 		await writeStep1CalendarDatesFile(stepsContext, planData, importGtfsResult);
+		await writeStep1ShapesFile(stepsContext, planData, importGtfsResult);
+		await writeStep1StopTimesFile(stepsContext, planData, importGtfsResult);
 		await writeStep1TripsFile(stepsContext, planData, importGtfsResult);
+
+		//
+		// Routes behave a little differently as only one version of each will be exported.
+
+		for await (const routeItem of importGtfsResult.routes.stream()) {
+			const routeData: GtfsRoutes = routeItem;
+			const publicRouteId = getQualifiedRouteId(planData.agency_id, routeData.route_id);
+			if (thisIsAnActivePlan || !routesMarkedForFinalExport[publicRouteId]) {
+				routesMarkedForFinalExport[publicRouteId] = { ...routeData, agency_id: planData.agency_id };
+			}
+		}
+
+		Logger.info({ message: `Added route references for plan ${planData._id}.` });
 
 		//
 	}

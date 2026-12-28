@@ -1,22 +1,21 @@
 /* * */
 
-import { RoutesSchema } from '@tmlmobilidade/go-types-gtfs-hitouch';
-import { type GtfsStrictV30Routes } from '@tmlmobilidade/go-types-gtfs-strict';
+import { getQualifiedRouteId } from '@tmlmobilidade/go-utils-gtfs-export';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Context, type OperationPostersV1Tables } from '../steps/context/type.js';
+import { type GtfsHitouchRoutes, GtfsHitouchRoutesSchema } from '../../../gtfs-types/routes/index.js';
+import { type OperationPostersV1Context } from '../../context/type.js';
 
 /* * */
 
-export async function writeStep1RoutesFile(context: OperationPostersV1Context, sqlTables: OperationPostersV1Tables) {
+export async function writeStep1CalendarDatesFile(stepsContext: OperationPostersV1Context, routesList: GtfsHitouchRoutes[]) {
 	//
 
+	const sortedRoutesList = routesList.sort((a, b) => a.route_id.localeCompare(b.route_id));
+
 	for (const routeData of sortedRoutesList) {
-		const parsedRouteRow: HubV1GtfsRoutesInput = {
+		const parsedRouteRow: GtfsHitouchRoutes = {
 			agency_id: routeData.agency_id,
-			cemv_support: routeData.cemv_support,
-			continuous_drop_off: routeData.continuous_drop_off,
-			continuous_pickup: routeData.continuous_pickup,
 			route_color: routeData.route_color,
 			route_id: getQualifiedRouteId(routeData.agency_id, routeData.route_id),
 			route_long_name: routeData.route_long_name,
@@ -24,11 +23,11 @@ export async function writeStep1RoutesFile(context: OperationPostersV1Context, s
 			route_text_color: routeData.route_text_color,
 			route_type: routeData.route_type,
 		};
-		const validatedRouteRow = HubV1GtfsRoutesSchema.parse(parsedRouteRow);
-		await context.writers.routes.write(validatedRouteRow);
+		const validatedRouteRow = GtfsHitouchRoutesSchema.parse(parsedRouteRow);
+		await stepsContext.step_1.writers.routes.write(validatedRouteRow);
 	}
 
-	await context.writers.routes.flush();
+	await stepsContext.step_1.writers.routes.flush();
 
-	Logger.success(`Exported routes.txt file in ${timer.get()}.`);
+	Logger.info({ message: 'Exported routes.txt file.' });
 }
