@@ -2,7 +2,6 @@
 
 import { storageProvider } from '@tmlmobilidade/go-providers-storage';
 import { type Plan } from '@tmlmobilidade/go-types-operation';
-import { validateOperationalDate } from '@tmlmobilidade/go-types-shared';
 import { importGtfsToDatabase } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { Timer } from '@tmlmobilidade/timer';
@@ -12,7 +11,6 @@ import { createHitouchZip } from './create-hitouch-zip.js';
 import { exportAgencyFile } from './exports/agency.js';
 import { exportCalendarAssignmentsExtFile } from './exports/calendar_assignments_ext.js';
 import { exportCalendarDatesFile } from './exports/calendar_dates.js';
-import { exportCalendarFile } from './exports/calendars.js';
 import { exportDayTypesFile } from './exports/day_types.js';
 import { exportRoutesFile } from './exports/routes.js';
 import { exportRoutesToCanvasExtFile } from './exports/routes_to_canvas_ext.js';
@@ -63,10 +61,6 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 	const exportConfig: ExportHitouchConfig = {
 		canvas_profile: options?.canvas_profile ?? 'auto',
 		content: options?.content ?? 'all',
-		date_range: {
-			end: validateOperationalDate(String(Math.max(...plans.map(plan => plan.active_until)))),
-			start: validateOperationalDate(String(Math.min(...plans.map(plan => plan.active_from)))),
-		},
 		filter_mode: options?.content && options.content !== 'all' ? options.filter_mode ?? 'include' : undefined,
 		line_ids: options?.line_ids ?? [],
 		output: 'hitouch-posters.zip',
@@ -100,7 +94,7 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 
 			const importedGtfs = await importGtfsToDatabase<OperationPostersV1Tables>({
 				source: { url: operationFileUrl },
-				time_range: { date_range: { end: plan.active_until, start: plan.active_from } },
+				time_range: { discrete_dates: [plan.active_from, plan.active_until] },
 			});
 
 			//
@@ -142,7 +136,6 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 
 		// Each exporter owns one output file; finish all writes before database cleanup.
 		const results = await Promise.allSettled([
-			exportCalendarFile(context, services, exportConfig),
 			exportCalendarDatesFile(context, services),
 			exportCalendarAssignmentsExtFile(context, sections),
 			exportRoutesToCanvasExtFile(context, sqlGtfs, exportConfig, routeIds),

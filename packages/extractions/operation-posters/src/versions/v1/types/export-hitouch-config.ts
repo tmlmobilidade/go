@@ -1,17 +1,12 @@
 /* * */
 
 import { type OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
-import { type OperationalDate } from '@tmlmobilidade/go-types-shared';
 
 /* * */
 
 export interface ExportHitouchConfig {
 	canvas_profile: OperationPostersV1ExtractionProperties['canvas_profile']
 	content: OperationPostersV1ExtractionProperties['content']
-	date_range: {
-		end: OperationalDate
-		start: OperationalDate
-	}
 	filter_mode?: OperationPostersV1ExtractionProperties['filter_mode']
 	line_ids: string[]
 	output: string
