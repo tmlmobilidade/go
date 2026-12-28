@@ -3,17 +3,20 @@
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { storageProvider } from '@tmlmobilidade/go-providers-storage';
 import { type OperationPostersV1Extraction, OperationPostersV1ExtractionPropertiesSchema } from '@tmlmobilidade/go-types-extractions';
-import { type GtfsRoutes } from '@tmlmobilidade/go-types-gtfs';
+import { type GtfsRoutes, GtfsStops } from '@tmlmobilidade/go-types-gtfs';
 import { getQualifiedRouteId } from '@tmlmobilidade/go-utils-gtfs-export';
 import { type GtfsStrictV30SQLTables, importGtfsToDatabase } from '@tmlmobilidade/go-utils-import-gtfs';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { zipDirectory } from '@tmlmobilidade/go-utils-zip';
 
 import { GtfsHitouchRoutes } from '../../gtfs-types/routes/index.js';
 import { GtfsHitouchStops } from '../../gtfs-types/stops/index.js';
 import { type OperationPostersV1Context } from '../context/type.js';
 import { writeStep1CalendarDatesFile } from './writers/calendar-dates.js';
+import { writeStep1RoutesFile } from './writers/routes.js';
 import { writeStep1ShapesFile } from './writers/shapes.js';
 import { writeStep1StopTimesFile } from './writers/stop-times.js';
+import { writeStep1StopsFile } from './writers/stops.js';
 import { writeStep1TripsFile } from './writers/trips.js';
 
 /**
@@ -95,21 +98,42 @@ export async function step1(extraction: OperationPostersV1Extraction, stepsConte
 		await writeStep1StopTimesFile(stepsContext, planData, importGtfsResult);
 		await writeStep1TripsFile(stepsContext, planData, importGtfsResult);
 
+		Logger.info({ message: `Processed GTFS files for plan ${planData._id}.` });
+
 		//
-		// Routes behave a little differently as only one version of each will be exported.
+		// Routes and Stops behave a little differently,
+		// as only one version of each will be exported.
 
 		for await (const routeItem of importGtfsResult.routes.stream()) {
 			const routeData: GtfsRoutes = routeItem;
 			const publicRouteId = getQualifiedRouteId(planData.agency_id, routeData.route_id);
-			if (thisIsAnActivePlan || !routesMarkedForFinalExport[publicRouteId]) {
-				routesMarkedForFinalExport[publicRouteId] = { ...routeData, agency_id: planData.agency_id };
+			if (!referencedRoutes.has(publicRouteId)) {
+				referencedRoutes.set(publicRouteId, {
+					...routeData,
+					agency_id: planData.agency_id,
+				});
 			}
 		}
 
 		Logger.info({ message: `Added route references for plan ${planData._id}.` });
 
+		for await (const stopItem of importGtfsResult.stops.stream()) {
+			const stopData: GtfsStops = stopItem;
+			if (!referencedStops.has(stopData.stop_id)) {
+				referencedStops.set(stopData.stop_id, stopData);
+			}
+		}
+
+		Logger.info({ message: `Added stop references for plan ${planData._id}.` });
+
 		//
 	}
+
+	//
+	// Write the referenced routes and stops to their respective GTFS files
+
+	await writeStep1RoutesFile(stepsContext, Array.from(referencedRoutes.values()));
+	await writeStep1StopsFile(stepsContext, Array.from(referencedStops.values()));
 
 	//
 	// Zip the contents of the working directory into a single GTFS zip file

@@ -8,7 +8,7 @@ import { type OperationPostersV1Context } from '../../context/type.js';
 
 /* * */
 
-export async function writeStep1CalendarDatesFile(stepsContext: OperationPostersV1Context, routesList: GtfsHitouchRoutes[]) {
+export async function writeStep1RoutesFile(stepsContext: OperationPostersV1Context, routesList: GtfsHitouchRoutes[]) {
 	//
 
 	const sortedRoutesList = routesList.sort((a, b) => a.route_id.localeCompare(b.route_id));
