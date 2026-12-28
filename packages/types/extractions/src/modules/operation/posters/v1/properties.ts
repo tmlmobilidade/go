@@ -11,7 +11,7 @@ export const OperationPostersV1ExtractionPropertiesSchema = z.object({
 
 	filters: z.object({
 		line_ids: z.array(z.string()).optional(),
-		mode: z.enum(['include', 'exclude']).optional(),
+		mode: z.enum(['all', 'lines', 'stops']).default('all'),
 		stop_ids: z.array(z.string()).optional(),
 	}),
 

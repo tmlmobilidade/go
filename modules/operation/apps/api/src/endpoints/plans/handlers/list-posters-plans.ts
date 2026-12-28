@@ -16,6 +16,11 @@ export async function listPostersPlansHandler(request: FastifyRequest<{ Body: un
 	//
 
 	//
+	// Get all distinct agency IDs from the database
+
+	const distinctAgencyIds = await goDb.operation.plans.distinct('agency_id');
+
+	//
 	// Apply permission filters to the request body
 
 	const allowedAgencyIds = filterPermissionResourceValues<string>({
@@ -23,7 +28,7 @@ export async function listPostersPlansHandler(request: FastifyRequest<{ Body: un
 		permissions: request.permissions,
 		resourceKey: 'agency_ids',
 		scope: 'plans',
-		values: undefined,
+		values: distinctAgencyIds,
 	});
 
 	//
