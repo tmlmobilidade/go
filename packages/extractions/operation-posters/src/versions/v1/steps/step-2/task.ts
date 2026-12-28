@@ -67,8 +67,6 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 	//
 	// Write the contents to a file and transform them into the Hitouch GTFS format
 
-	// ......
-
 	Logger.info({ message: `Exporting to one HiTouch GTFS...` });
 
 	const sections = buildPeriodSections(services);
@@ -76,7 +74,9 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 
 	const routeIds = await exportRoutesFile(stepsContext, gtfsSqlTables);
 
+	//
 	// Each exporter owns one output file; finish all writes before database cleanup.
+
 	const results = await Promise.allSettled([
 		exportCalendarDatesFile(stepsContext, services),
 		exportCalendarAssignmentsExtFile(stepsContext, sections),
