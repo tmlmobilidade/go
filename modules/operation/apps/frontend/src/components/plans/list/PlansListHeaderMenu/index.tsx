@@ -6,7 +6,7 @@ import { ToolbarActions, useMePermissions } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { openPlanPostersExtractModal } from '../../extract/posters/PlanPostersExtract.modal';
+import { openPlanPostersExtractModal } from '../../extract/posters2/PlanPostersExtract.modal';
 
 /* * */
 

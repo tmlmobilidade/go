@@ -7,7 +7,7 @@ import { type PlansListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type Extraction, type OperationPostersV1ExtractionCreate, type OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
 import { filterPermissionResourceValues, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
-import { fetchApiData, openExtractionsListModal, type SelectDataItem, useForm, type UseFormReturnType, useMePermissions, useToast } from '@tmlmobilidade/ui';
+import { fetchApiData, openExtractionsListModal, type SelectDataItem, useForm, type UseFormReturnType, useMePermissions, useStandardForm, useToast } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 import { closePlanPostersExtractModal } from './PlanPostersExtract.modal';
@@ -18,10 +18,6 @@ interface PlanPostersExtractFormContextState {
 	actions: {
 		exportPosters: () => Promise<void>
 		setAgencyIds: (value: string[]) => void
-		setCalendarDates: (value: OperationPostersV1ExtractionProperties['calendar_dates']) => void
-		setCanvasProfile: (value: null | OperationPostersV1ExtractionProperties['canvas_profile']) => void
-		setContent: (value: OperationPostersV1ExtractionProperties['content']) => void
-		setFilterMode: (value: NonNullable<OperationPostersV1ExtractionProperties['filter_mode']>) => void
 		setLineIds: (value: string[]) => void
 		setPlanId: (agencyId: string, value: null | string) => void
 		setStartDate: (value: null | OperationalDateInt) => void
@@ -30,9 +26,6 @@ interface PlanPostersExtractFormContextState {
 	data: {
 		agencyIds: string[]
 		agencyOptions: SelectDataItem[]
-		canvasProfile: OperationPostersV1ExtractionProperties['canvas_profile']
-		contentMode: OperationPostersV1ExtractionProperties['content']
-		filterMode: NonNullable<OperationPostersV1ExtractionProperties['filter_mode']>
 		form: UseFormReturnType<OperationPostersV1ExtractionProperties>
 		lineIds: string[]
 		planIds: string[]
@@ -72,10 +65,17 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 	const [loading, setLoading] = useState(false);
 	const { data: mePermissions, isLoading: permissionsLoading } = useMePermissions();
 
-	const form = useForm<OperationPostersV1ExtractionProperties>({
+	const form = useStandardForm<OperationPostersV1ExtractionProperties>({
 		initialValues: {
-			agency_ids: [],
-			calendar_dates: {
+			canvas_profile: 'auto',
+			filters: {
+				line_ids: [],
+				mode: 'include',
+				stop_ids: [],
+			},
+			plan_ids: [],
+			start_date: null,
+			template_dates: {
 				esc_dom: null,
 				esc_du: null,
 				esc_sab: null,
@@ -86,24 +86,8 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 				ver_du: null,
 				ver_sab: null,
 			},
-			canvas_profile: 'auto',
-			content: 'all',
-			plan_ids: [],
-			start_date: null,
 		},
-		mode: 'controlled',
 	});
-	const { setFieldValue, setValues } = form;
-	const {
-		agency_ids: agencyIds,
-		canvas_profile: canvasProfile,
-		content: contentMode,
-		filter_mode: filterMode = 'include',
-		line_ids: lineIds = [],
-		plan_ids: planIds,
-		start_date: startDate,
-		stop_ids: stopIds = [],
-	} = form.values;
 
 	//
 	// B. Fetch data
