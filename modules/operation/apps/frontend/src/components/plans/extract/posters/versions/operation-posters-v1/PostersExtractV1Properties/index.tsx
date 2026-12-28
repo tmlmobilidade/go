@@ -1,6 +1,6 @@
 'use client';
 
-import { usePlansListData } from '@/components/plans/list/use-plans-list-data';
+import { usePostersPlansListData } from '@/components/plans/shared/use-posters-plans-list-data';
 import { DateTimeInput, Grid, MultiSelect, Section, StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -18,7 +18,7 @@ export function PostersExtractV1Properties() {
 
 	const { capabilities, form } = usePostersExtractV1FormContext();
 
-	const { data: plansListData } = usePlansListData();
+	const { options: postersPlansOptions } = usePostersPlansListData();
 
 	//
 	// B. Render components
@@ -31,7 +31,7 @@ export function PostersExtractV1Properties() {
 				name="plan_ids"
 				render={({ field, fieldState }) => (
 					<MultiSelect
-						data={plansListData}
+						data={postersPlansOptions}
 						disabled={!capabilities.editEnabled}
 						error={fieldState.error?.message}
 						label={t('default:rides.extract.PostersExtractV1Properties.fields.agency_ids.label')}
@@ -44,7 +44,7 @@ export function PostersExtractV1Properties() {
 				)}
 			/>
 
-			<Grid columns="ab" gap="md">
+			{/* <Grid columns="ab" gap="md">
 
 				<StandardFormController
 					control={form.control}
@@ -74,7 +74,7 @@ export function PostersExtractV1Properties() {
 					)}
 				/>
 
-			</Grid>
+			</Grid> */}
 
 		</Section>
 	);
