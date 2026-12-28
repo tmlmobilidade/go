@@ -1,14 +1,15 @@
 /* * */
 
 import { type ShapesExt } from '@tmlmobilidade/go-types-gtfs-hitouch';
+import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Context, type OperationPostersV1Tables } from '../steps/context/type.js';
+import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportShapesExtFile(context: OperationPostersV1Context, sqlTables: OperationPostersV1Tables, shapeExtensions: ReadonlyMap<string, ShapesExt>) {
+export async function exportShapesExtFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables, shapeExtensions: ReadonlyMap<string, ShapesExt>) {
 	//
 
 	//
@@ -30,14 +31,14 @@ export async function exportShapesExtFile(context: OperationPostersV1Context, sq
 		//
 		// Write the shape extension
 
-		await context.writers.shapes_ext.write(extension);
+		await stepsContext.step_2.writers.shapes_ext.write(extension);
 		await yieldToEventLoop(++exportedRows);
 	}
 
 	//
 	// Flush shapesExt.txt
 
-	await context.writers.shapes_ext.flush();
+	await stepsContext.step_2.writers.shapes_ext.flush();
 
 	Logger.info({ message: `Exported ${exportedRows} rows in shapesExt.txt with pattern ordering and notes.` });
 }

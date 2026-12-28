@@ -1,25 +1,23 @@
 /* * */
 
+import { OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
 import { type RoutesToCanvasExt } from '@tmlmobilidade/go-types-gtfs-hitouch';
+import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Context, type OperationPostersV1Tables } from '../steps/context/type.js';
-import { type ExportHitouchConfig } from '../steps/step-3/export-hitouch-config.js';
+import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportRoutesToCanvasExtFile(context: OperationPostersV1Context, sqlTables: OperationPostersV1Tables, exportConfig: ExportHitouchConfig, routeIds: ReadonlyMap<string, string>) {
+export async function exportRoutesToCanvasExtFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables, properties: OperationPostersV1ExtractionProperties, routeIds: ReadonlyMap<string, string>) {
 	//
 
 	//
 	// Skip route poster targets when exporting stop schedules
 	// Line filters also select stop schedules through stopsToCanvasExt.txt.
 
-	if (exportConfig.content === 'all' || exportConfig.content === 'stops' || exportConfig.content === 'lines') {
-		Logger.info({ message: 'Skipped routesToCanvasExt.txt file for stop schedule export.' });
-		return;
-	}
+	// TODO implement soluction for check if the content is all, stops or lines
 
 	//
 	// Select and deduplicate route targets by poster route and direction
@@ -54,14 +52,14 @@ export async function exportRoutesToCanvasExtFile(context: OperationPostersV1Con
 		//
 		// Write the route target
 
-		await context.writers.routes_to_canvas_ext.write(target);
+		await stepsContext.step_2.writers.routes_to_canvas_ext.write(target);
 		await yieldToEventLoop(++exportedRows);
 	}
 
 	//
 	// Flush routesToCanvasExt.txt
 
-	await context.writers.routes_to_canvas_ext.flush();
+	await stepsContext.step_2.writers.routes_to_canvas_ext.flush();
 
 	Logger.info({ message: 'Exported routesToCanvasExt.txt file.' });
 }

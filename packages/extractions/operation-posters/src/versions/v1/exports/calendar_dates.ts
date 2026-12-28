@@ -10,7 +10,7 @@ import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportCalendarDatesFile(context: OperationPostersV1Context, services: readonly CalendarService[]) {
+export async function exportCalendarDatesFile(stepsContext: OperationPostersV1Context, services: readonly CalendarService[]) {
 	//
 
 	//
@@ -28,7 +28,7 @@ export async function exportCalendarDatesFile(context: OperationPostersV1Context
 				exception_type: '1',
 				service_id: service._id,
 			};
-			await context.writers.calendar_dates.write(calendarDate);
+			await stepsContext.step_2.writers.calendar_dates.write(calendarDate);
 			await yieldToEventLoop(++exportedDates);
 		}
 	}
@@ -36,7 +36,7 @@ export async function exportCalendarDatesFile(context: OperationPostersV1Context
 	//
 	// Flush calendar_dates.txt
 
-	await context.writers.calendar_dates.flush();
+	await stepsContext.step_2.writers.calendar_dates.flush();
 
 	Logger.info({ message: 'Exported calendar_dates.txt file.' });
 }

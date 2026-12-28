@@ -1,14 +1,15 @@
 /* * */
 
 import { TripsSchema } from '@tmlmobilidade/go-types-gtfs-hitouch';
+import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Context, type OperationPostersV1Tables } from '../steps/context/type.js';
+import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportTripsFile(context: OperationPostersV1Context, sqlTables: OperationPostersV1Tables, routeIds: ReadonlyMap<string, string>) {
+export async function exportTripsFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables, routeIds: ReadonlyMap<string, string>) {
 	//
 
 	//
@@ -38,14 +39,14 @@ export async function exportTripsFile(context: OperationPostersV1Context, sqlTab
 			trip_id: tripData.trip_id,
 			wheelchair_accessible: tripData.wheelchair_accessible ?? '0',
 		});
-		await context.writers.trips.write(data);
+		await stepsContext.step_2.writers.trips.write(data);
 		await yieldToEventLoop(++exportedRows);
 	}
 
 	//
 	// Flush the trips file
 
-	await context.writers.trips.flush();
+	await stepsContext.step_2.writers.trips.flush();
 
 	Logger.info({ message: 'Exported trips.txt file.' });
 }

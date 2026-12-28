@@ -1,14 +1,15 @@
 /* * */
 
 import { type ShapesExt, ShapesSchema } from '@tmlmobilidade/go-types-gtfs-hitouch';
+import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Context, type OperationPostersV1Tables } from '../steps/context/type.js';
+import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportShapesFile(context: OperationPostersV1Context, sqlTables: OperationPostersV1Tables, shapeExtensions: ReadonlyMap<string, ShapesExt>) {
+export async function exportShapesFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables, shapeExtensions: ReadonlyMap<string, ShapesExt>) {
 	//
 
 	//
@@ -35,14 +36,14 @@ export async function exportShapesFile(context: OperationPostersV1Context, sqlTa
 		//
 		// Write the shape data
 
-		await context.writers.shapes.write(data);
+		await stepsContext.step_2.writers.shapes.write(data);
 		await yieldToEventLoop(++exportedRows);
 	}
 
 	//
 	// Flush shapes.txt
 
-	await context.writers.shapes.flush();
+	await stepsContext.step_2.writers.shapes.flush();
 
 	Logger.info({ message: 'Exported shapes.txt file.' });
 }

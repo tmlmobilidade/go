@@ -9,7 +9,7 @@ import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportCalendarAssignmentsExtFile(context: OperationPostersV1Context, sections: PosterPeriodSection[]) {
+export async function exportCalendarAssignmentsExtFile(stepsContext: OperationPostersV1Context, sections: PosterPeriodSection[]) {
 	//
 
 	//
@@ -25,7 +25,7 @@ export async function exportCalendarAssignmentsExtFile(context: OperationPosters
 			for (const serviceId of dayType.service_ids) {
 				const assignment: CalendarAssignmentsExt = { day_type_id: dayType._id, service_id: serviceId };
 
-				await context.writers.calendar_assignments_ext.write(assignment);
+				await stepsContext.step_2.writers.calendar_assignments_ext.write(assignment);
 				await yieldToEventLoop(++exportedRows);
 			}
 		}
@@ -35,7 +35,7 @@ export async function exportCalendarAssignmentsExtFile(context: OperationPosters
 	// Flush calendar_assignmentsExt.txt when assignments exist
 
 	if (exportedRows) {
-		await context.writers.calendar_assignments_ext.flush();
+		await stepsContext.step_2.writers.calendar_assignments_ext.flush();
 	}
 
 	Logger.info({ message: exportedRows ? 'Exported calendar_assignmentsExt.txt file.' : 'Skipped calendar_assignmentsExt.txt file because no assignments were found.' });

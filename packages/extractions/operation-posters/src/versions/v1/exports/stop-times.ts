@@ -1,14 +1,15 @@
 /* * */
 
 import { StopTimesSchema } from '@tmlmobilidade/go-types-gtfs-hitouch';
+import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Context, type OperationPostersV1Tables } from '../steps/context/type.js';
+import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportStopTimesFile(context: OperationPostersV1Context, sqlTables: OperationPostersV1Tables) {
+export async function exportStopTimesFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables) {
 	//
 
 	//
@@ -37,14 +38,14 @@ export async function exportStopTimesFile(context: OperationPostersV1Context, sq
 			trip_id: stopTimeData.trip_id,
 		});
 
-		await context.writers.stop_times.write(data);
+		await stepsContext.step_2.writers.stop_times.write(data);
 		await yieldToEventLoop(++exportedRows);
 	}
 
 	//
 	// Flush the stop times file
 
-	await context.writers.stop_times.flush();
+	await stepsContext.step_2.writers.stop_times.flush();
 
 	Logger.info({ message: 'Exported stop_times.txt file.' });
 }

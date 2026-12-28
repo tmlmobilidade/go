@@ -9,7 +9,7 @@ import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportDayTypesFile(context: OperationPostersV1Context, sections: PosterPeriodSection[]) {
+export async function exportDayTypesFile(stepsContext: OperationPostersV1Context, sections: PosterPeriodSection[]) {
 	//
 
 	//
@@ -32,7 +32,7 @@ export async function exportDayTypesFile(context: OperationPostersV1Context, sec
 				wednesday: '',
 			};
 
-			await context.writers.day_types_ext.write(dayTypeExt);
+			await stepsContext.step_2.writers.day_types_ext.write(dayTypeExt);
 			await yieldToEventLoop(++exportedRows);
 		}
 	}
@@ -40,7 +40,7 @@ export async function exportDayTypesFile(context: OperationPostersV1Context, sec
 	//
 	// Flush the day types file
 
-	await context.writers.day_types_ext.flush();
+	await stepsContext.step_2.writers.day_types_ext.flush();
 
 	Logger.info({ message: 'Exported day_typesExt.txt file.' });
 }

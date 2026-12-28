@@ -2,15 +2,16 @@
 
 import { RoutesSchema } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { type GtfsStrictV30Routes } from '@tmlmobilidade/go-types-gtfs-strict';
+import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Context, type OperationPostersV1Tables } from '../steps/context/type.js';
+import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { getPosterRouteId } from '../utils/get-poster-route-id.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportRoutesFile(context: OperationPostersV1Context, sqlTables: OperationPostersV1Tables): Promise<Map<string, string>> {
+export async function exportRoutesFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables): Promise<Map<string, string>> {
 	//
 
 	//
@@ -55,14 +56,14 @@ export async function exportRoutesFile(context: OperationPostersV1Context, sqlTa
 		//
 		// Write the route data
 
-		await context.writers.routes.write(data);
+		await stepsContext.step_2.writers.routes.write(data);
 		await yieldToEventLoop(++exportedRows);
 	}
 
 	//
 	// Flush routes.txt
 
-	await context.writers.routes.flush();
+	await stepsContext.step_2.writers.routes.flush();
 
 	Logger.info({ message: 'Exported routes.txt file.' });
 
