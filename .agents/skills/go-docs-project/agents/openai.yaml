@@ -1,0 +1,4 @@
+interface:
+  display_name: "GO Docs Tools"
+  short_description: "Build and verify standalone tools for GO Docs"
+  default_prompt: "Use $go-docs-project to build a standalone tool with light and dark themes, prepare the HTML and Portuguese page for Ferramentas, and review security."

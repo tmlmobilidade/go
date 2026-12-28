@@ -1,0 +1,30 @@
+---
+title: Planeador GTFS
+description: Compara blocos de veículos e turnos, identifica ligações com pouca margem e testa alternativas sem alterar os horários das viagens.
+---
+
+<a href="/hub/docs/assets/tools/gtfs-planner/index.html" target="_blank" rel="noopener noreferrer">Abrir o Planeador GTFS</a>
+
+Escolhe **PT**, **EN** ou **ES** no cabeçalho. A mudança de idioma mantém o plano, as regras e os filtros. Os cabeçalhos e as explicações dos ficheiros CSV seguem o idioma selecionado.
+
+Para experimentar, seleciona **Cronologia** na linha **Plano de exemplo**. Em **Turnos**, pesquisa `S01A` e abre o turno. As primeiras quatro viagens da linha 101 estão encadeadas sem intervalo entre a chegada e a partida seguinte.
+
+## Comparar cenários
+
+1. Em **Planeador**, altera **Margem por viagem** e seleciona **Gerar cenários**. Compara o número de blocos e de turnos em cada cenário.
+2. Preenche **Blocos disponíveis** e **Turnos disponíveis** para assinalar os cenários que excedem os recursos disponíveis. Estes valores servem para comparar totais.
+3. Abre **Cronologia** no cenário que queres analisar. Consulta **Ocorrências** para identificar sobreposições e **Carga de trabalho** para comparar a duração dos turnos com o tempo ocupado em viagens e deslocações em vazio.
+
+O planeador estima os tempos de deslocação e gera turnos anónimos. Antes de aplicar um cenário, confirma os percursos em vazio, as rendições, as regras de trabalho e a disponibilidade dos veículos e motoristas.
+
+## Importar o plano do operador
+
+Em **Importar GTFS**, escolhe um ZIP com horários fixos, até 512 MiB. As tabelas lidas podem ocupar até 2 GiB após a descompressão. Se faltarem blocos ou turnos, o planeador pode gerá-los a partir das viagens.
+
+O navegador processa os ficheiros localmente. Para guardar uma cópia neste navegador, ativa **Guardar este plano neste navegador** antes de escolher o ZIP. Para a apagar, abre **Importar GTFS** e seleciona **Repor exemplo**.
+
+## Consultar dados em tempo real
+
+Em **GTFS-RT**, abre um ficheiro `.pb` até 32 MiB ou indica um URL HTTPS público direto, sem redirecionamentos, e seleciona **Consultar**. Cada consulta obtém uma única atualização. O fornecedor tem de permitir o acesso a partir do navegador.
+
+O planeador associa os dados pelo identificador da viagem e pela data de serviço. Uma posição isolada do veículo é insuficiente para confirmar um atraso.

@@ -20,3 +20,19 @@
 # Windows scripts can keep CRLF
 *.bat text eol=crlf
 *.ps1 text eol=crlf
+
+# GitHub Linguist: exclude standalone documentation bundles from language totals.
+modules/hub/apps/frontend-docs/public/assets/projects/**/index.html linguist-detectable=false
+modules/hub/apps/frontend-docs/public/assets/tools/**/index.html linguist-detectable=false
+
+# These CSS files contain embedded font binaries.
+modules/hub/apps/frontend-*/src/styles/*/font.css linguist-detectable=false
+packages/legacy/ui/src/styles/fonts/*-[0-9]*.css linguist-detectable=false
+packages/ui/styles/src/fonts/*/*-[0-9]*.css linguist-detectable=false
+
+# Generated registries, API bindings and validator rule IDs.
+packages/consts/registries/src/api.ts linguist-detectable=false
+packages/consts/registries/src/assets.ts linguist-detectable=false
+packages/consts/registries/src/pages.ts linguist-detectable=false
+packages/types/motis/src/generated/*.gen.ts linguist-detectable=false
+packages/types/gtfs-validator/src/rules/rule-ids.ts linguist-detectable=false

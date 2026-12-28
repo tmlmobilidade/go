@@ -5,11 +5,11 @@ description: Create or update Portuguese GTFS validation rule pages when rules a
 
 # GTFS rule documentation
 
-Create and maintain one MDX page per validator rule in the sibling TML docs checkout. Treat the requested rule IDs or supplied diff as the complete scope.
+Create and maintain one MDX page per validator rule in GO Hub Docs. Treat the requested rule IDs or supplied diff as the complete scope.
 
 ## Locate the source and page
 
-From the GO repository root, read the rule implementation under `packages/golang/gtfs-validator/src/rules/`, its helpers and focused tests. The docs target is usually `../docs/docs/reference/gtfs/validation-rules/<rule_id>.mdx`. Use paths supplied by the user when available. Read the current page and `meta.json` before editing. Find the rule's active ID from its source and confirm that it resolves through the validator's rule registry.
+From the GO repository root, read the rule implementation under `packages/golang/gtfs-validator/src/rules/`, its helpers and focused tests. The default target is `modules/hub/apps/frontend-docs/content/docs/gtfs/validation-rules/<rule_id>.mdx`. Use paths supplied by the user when available. Read the current page and `meta.json` before editing. Find the rule's active ID from its source and confirm that it resolves through the validator's rule registry.
 
 For a change request, use the supplied base, head, or patch to identify affected rules, including indirect behavior changes from shared helpers. If the change scope cannot be established, ask for the missing revision or rule IDs while continuing independent research. For removed or renamed rules, check references and existing URLs before changing pages. Preserve old URLs when a page moves unless migration is requested.
 
@@ -31,7 +31,7 @@ Replace every placeholder and authoring comment with verified rule-specific cont
 
 Use European Portuguese for feed producers and transport professionals. Prefer short, concrete language. Use `ficheiro`, `campo`, `preenchimento` and `paragem`. Put rule IDs, filenames, fields, configuration keys and literal values in backticks.
 
-Every page has YAML frontmatter with a human-readable title and one-sentence description, followed by these sections in this order:
+Every page has YAML frontmatter with the exact rule ID as the title and a one-sentence description, followed by these sections in this order:
 
 1. `## Propriedades da regra` — a Markdown table with `Rule ID`, affected `Ficheiro(s)`, `Campo(s)` when applicable, `Tipo de dado` when applicable, configured `Severidade` and `Dependências` or `Modificador` only when applicable. Do not include `Presença no GTFS` or `Unidade verificada`. For configurable properties, refer to them as configured values and link to the corresponding section of `/reference/gtfs/validation-rules` using `#severidades` or `#modificadores`. Do not put a particular configured value in the properties table.
 2. A short field description and verified link to the relevant GTFS Schedule page when a field is checked.

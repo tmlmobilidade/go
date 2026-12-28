@@ -9,7 +9,6 @@ import { type GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs
 export type OperationPostersV1Tables = GtfsStrictV30SQLTables;
 
 export interface OperationPostersV1Context {
-	run_id: string
 	workdir: {
 		path: string
 		remove: () => void

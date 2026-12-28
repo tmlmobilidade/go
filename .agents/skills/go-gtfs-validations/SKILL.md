@@ -19,7 +19,7 @@ If any intended behavior remains unclear, use **grill-me** (the **grilling** wor
 
 ## 2. Read the current exemplars
 
-Open the [shape-direction validation](../../../packages/golang/gtfs-validator/src/rules/file-validations/trips/trips_shape_id_uses_direction_id.go) for function layout, documentation, and findings. For field checks, inspect the matching examples in `src/rules/file-validations/agency/` and `src/rules/file-validations/trips/`. Use the current exemplar for formatting; derive behavior from the settled rule, not incidental behavior in a neighboring validation or stub.
+Open the [shape-direction validation](../../../packages/golang/gtfs-validator/src/rules/file-validations/trips/trips_shape_id_matches_route_id_and_direction_id.go) for function layout, documentation, and findings. For field checks, inspect the matching examples in `src/rules/file-validations/agency/` and `src/rules/file-validations/trips/`. Use the current exemplar for formatting; derive behavior from the settled rule, not incidental behavior in a neighboring validation or stub.
 
 Read `src/utils/fields/`, `src/utils/sql/`, and `src/utils/validators/` for applicable helpers. Read `src/types/rule.go`, `src/types/finding.go`, and `src/rules/run-validations.go` for the current configuration and execution contract.
 
@@ -66,6 +66,6 @@ Distinguish a method that always passes as a placeholder from an ID the runner c
 
 For implemented algorithms, add focused tests covering accepted and rejected data and the relevant boundaries: absence, malformed values, grouping, configuration, and source-row reporting. Reuse the SQLite setup and graph-execution patterns in the [agency limit test](../../../packages/golang/gtfs-validator/tests/agencies_max_entries_test.go) and `tests/sql_test.go`. Exercise the exact public ID through `NewValidationGraph` and assert the expected outcome and findings. For an inventory audit, use `TestRuleFilesAreExecutable` to detect IDs that return a missing-implementation warning.
 
-When the rule inventory changes, run `npm run repo:validator-rules` and check that the Go filename, TypeScript rule ID, and MDX filename and Rule ID agree. Run the relevant tests from the validator package, format changed Go files with `gofmt`, compile changed MDX pages, and run `git diff --check`. For comments/spacing-only work, verify formatting and that executable code is unchanged; algorithm tests need not be added for that edit. Report unrelated existing failures separately from failures caused by the change.
+When the rule inventory changes, run `bash scripts/generate-validator-rules.sh` and check that the Go filename, TypeScript rule ID, and MDX filename and Rule ID agree. Run the relevant tests from the validator package, format changed Go files with `gofmt`, compile changed MDX pages, and run `git diff --check`. For comments/spacing-only work, verify formatting and that executable code is unchanged; algorithm tests need not be added for that edit. Report unrelated existing failures separately from failures caused by the change.
 
 **Done:** the requested rules and findings are verified, no extra validation IDs were introduced, and the final response states the implemented behavior, checks performed, and any explicit stubs or unresolved blockers.

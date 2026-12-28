@@ -1,0 +1,40 @@
+---
+title: Comparador GTFS
+description: Compara quilómetros, sequências de paragens, nomes e coordenadas, viagens por traçado e dia de serviço e horas de início. Verifica também os tipos de dia e os períodos do calendário.
+---
+
+<a href="/hub/docs/assets/tools/gtfs-compare/index.html" target="_blank" rel="noopener noreferrer">Abrir o Comparador GTFS</a>
+
+Escolhe **PT**, **EN** ou **ES** no cabeçalho para mudar de idioma sem perder a comparação nem os filtros.
+
+Para experimentar, seleciona **Ver exemplo de relatório** e abre **Viagens por traçado**. Escolhe o traçado `101` e o dia 10 de junho de 2026. A oferta prevê 32 viagens e o operador prevê 14. A diferença é de −18 viagens.
+
+## Comparar dois ficheiros
+
+1. Em **GTFS da oferta**, escolhe o ZIP da oferta. Em **GTFS do operador**, escolhe o ZIP do operador.
+2. Em **Opções de comparação**, confirma as unidades de distância e indica o período a comparar. Se deixares as datas em branco, a ferramenta considera todos os dias de serviço dos dois ficheiros.
+3. Seleciona **Comparar ficheiros** e escolhe uma métrica. A diferença corresponde ao valor do operador menos o valor da oferta.
+
+## Verificar cada métrica
+
+- **Quilómetros** mostra os quilómetros por rota e percurso. Expande uma linha para consultar as extensões, a origem das distâncias e os avisos sobre estimativas.
+- **Sequências de paragens** indica a primeira posição em que as paragens diferem. Expande a linha para comparar as sequências completas.
+- **Atributos das paragens** compara o nome e as coordenadas de cada paragem e apresenta a distância entre as duas posições em metros.
+- **Viagens por traçado** conta as viagens por `shape_id` e dia de serviço. Os filtros **ID do traçado** e **Data de serviço** permitem isolar um traçado e uma data. Se faltar o identificador, o comparador assinala o agrupamento alternativo com um aviso.
+- **Horas de início** mostra as horas coincidentes, em falta, a mais ou com desvio. Cada linha agrupa as datas em que o mesmo resultado se repete. Expande uma linha para consultar os dias e as viagens. Um desvio até cinco minutos gera um aviso. Um desvio superior a cinco minutos gera um erro nos horários exatos.
+- **Tipos de dia** compara os valores de `day_type` ou `dia_tipo` por data de serviço.
+- **Períodos** compara os valores de `period` ou `periodo_ano` por data de serviço.
+
+Cada uma das duas últimas métricas aparece quando a respetiva coluna existe em pelo menos um dos ficheiros `calendar_dates.txt`. A comparação usa os valores distintos em cada data, mesmo quando os identificadores de serviço diferem ou o calendário inclui um dia sem viagens. Um valor diferente ou uma data em falta gera um erro. Uma coluna em falta ou um valor vazio gera um aviso.
+
+Cada métrica tem os filtros **Todos**, **Erros**, **Avisos** e **Correspondências**. As contagens referem-se às linhas da tabela. O resumo acompanha as linhas filtradas. As verificações de distância aparecem apenas em **Quilómetros**. A comparação das paragens e das sequências abrange os ficheiros completos.
+
+**Exportar Excel** e **JSON** incluem todas as tabelas. **Exportar CSV** guarda todas as linhas da tabela atual que correspondem aos filtros. Os cabeçalhos do Excel e do CSV seguem o idioma selecionado. O JSON mantém as chaves em inglês.
+
+## Como interpretar os resultados
+
+O comparador usa os identificadores das rotas e das paragens. Associa as viagens do mesmo percurso e dia pela hora na primeira paragem, com uma tolerância de 30 minutos. Confirma as correspondências quando os identificadores mudam.
+
+Os horários descrevem o serviço planeado. Para confirmar o serviço realizado, consulta os registos de operação.
+
+O navegador processa os ficheiros localmente. Cada ZIP pode ter até 512 MiB e as tabelas lidas podem ocupar até 2 GB após a descompressão.

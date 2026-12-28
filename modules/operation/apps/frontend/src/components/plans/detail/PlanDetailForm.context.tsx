@@ -21,7 +21,6 @@ import { usePlansDetailPlanId } from './use-plans-detail-plan-id';
 
 interface PlanDetailContextState extends DetailContextStateTemplate {
 	actions: DetailContextStateTemplate['actions'] & {
-		controllerReprocessPlan: () => void
 		deleteApexFile: () => void
 		setApexFileUpload: (file: File | null) => void
 	}
@@ -136,17 +135,6 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 		},
 	});
 
-	const { action: handleControllerReprocessPlan, isLoading: isReprocessing } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Plan>({ url: API_REGISTRY.operation.PLANS_DETAIL_CONTROLLER_REPROCESS(planId) }),
-		onSuccess: () => {
-			form.resetDirty();
-			planMutate();
-			operationGtfsMutate();
-			operationGtfsNormalizedMutate();
-			plansListMutate();
-		},
-	});
-
 	const { action: handleDeleteApexFile, isLoading: isDeletingApexFile } = useHandleAction({
 		fetchFn: async () => await fetchApiData<Attachment>({ method: 'DELETE', url: API_REGISTRY.operation.PLANS_DETAIL_APEX_CONFIG(planId) }),
 		onSuccess: () => {
@@ -167,7 +155,7 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 			value: planData?.agency_id ?? '',
 		}),
 		isDeleting: isDeleting || isDeletingApexFile,
-		isLoading: planLoading || isReprocessing,
+		isLoading: planLoading,
 		isLocked: planData?.is_locked,
 		isLocking: isLocking,
 		isSaving: isSaving,
@@ -182,7 +170,7 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 		}),
 		isDeleting: isDeleting || isDeletingApexFile,
 		isDirty: form.isDirty() || !!apexFileUpload,
-		isLoading: planLoading || isReprocessing,
+		isLoading: planLoading,
 		isLocked: planData?.is_locked,
 		isLocking: isLocking,
 		isValid: form.isValid(),
@@ -197,7 +185,7 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 		}),
 		isDeleting: isDeleting || isDeletingApexFile,
 		isDirty: form.isDirty() || !!apexFileUpload,
-		isLoading: planLoading || isReprocessing,
+		isLoading: planLoading,
 		isLocking: isLocking,
 		isValid: form.isValid(),
 	});
@@ -211,7 +199,7 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 		}),
 		isDeleting: isDeleting || isDeletingApexFile,
 		isDirty: form.isDirty() || !!apexFileUpload,
-		isLoading: planLoading || isReprocessing,
+		isLoading: planLoading,
 		isLocked: planData?.is_locked,
 		isLocking: isLocking,
 		isValid: form.isValid(),
@@ -223,7 +211,6 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 		!isLocking,
 		!isDeleting,
 		!isDeletingApexFile,
-		!isReprocessing,
 		!planLoading,
 		!isSaving,
 		meContext.actions.hasPermissionResource({
@@ -239,7 +226,6 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 
 	const contextValue: PlanDetailContextState = useMemo(() => ({
 		actions: {
-			controllerReprocessPlan: handleControllerReprocessPlan,
 			delete: handleDelete,
 			deleteApexFile: handleDeleteApexFile,
 			lock: handleLock,
@@ -265,7 +251,7 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 			isLoading: planLoading || operationGtfsLoading || operationGtfsNormalizedLoading,
 			isLocking,
 			isReadOnly,
-			isSaving: isSaving || isReprocessing,
+			isSaving: isSaving,
 		},
 	}), [
 		form,
@@ -281,7 +267,6 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 		apexFileResponse,
 		isDeleting,
 		operationGtfsNormalizedResponse,
-		isReprocessing,
 		planLoading,
 		isLocking,
 		isReadOnly,
@@ -297,6 +282,4 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 			{children}
 		</PlanDetailContext.Provider>
 	);
-
-	//
 };

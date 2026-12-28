@@ -1,0 +1,28 @@
+name: Repository checks
+
+on:
+  pull_request:
+  push:
+    branches: [prd]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install only the checkers' dependencies
+        run: |
+          npm install --prefix .agents --ignore-scripts --no-save --no-audit \
+            "marked@$(node -p 'require("./package.json").devDependencies.marked')" \
+            "typescript@$(node -p 'require("./package.json").devDependencies.typescript')" \
+            "yaml@$(node -p 'require("./package.json").devDependencies.yaml')"
+      - run: npm run repo:check

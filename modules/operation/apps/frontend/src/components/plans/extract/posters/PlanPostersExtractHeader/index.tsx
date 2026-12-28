@@ -31,7 +31,7 @@ export function PlanPostersExtractHeader() {
 				disabled={!context.flags.canSave}
 				icon={<IconFileTypePdf />}
 				label={t('default:posterExport.PlanPostersExtractHeader.exportButtonLabel')}
-				loading={context.flags.loading}
+				loading={context.flags.is_exporting}
 				onClick={context.actions.exportPosters}
 			/>
 		</Toolbar>

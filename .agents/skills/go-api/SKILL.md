@@ -5,6 +5,8 @@ description: GO module API conventions (modules/*/apps/api). Load when adding or
 
 Reference: `modules/core/apps/api/src/endpoints/agencies` is the canonical namespace. `routes.ts` registers; each handler in `handlers/` does one thing. When a rule here and the exemplar disagree, the exemplar wins: open it.
 
+Use [go-typescript](../go-typescript/SKILL.md) for shared file formatting. See [go-types](../go-types/SKILL.md) for writable schemas and [go-database](../go-database/SKILL.md) for collection methods and queries.
+
 ## Where things live
 
 ```
@@ -36,7 +38,7 @@ A nested group such as `platform/` has its own `index.ts` re-exporting each chil
 | Sub-resource list | `list-<entities>.ts` inside the parent namespace | `users/handlers/list-organizations.ts` |
 | Route path | REST-shaped | `/`, `/:id`, `/:id/lock`, `/list-agencies` |
 
-`API_ROUTES` is generated from these files: `npm run repo:registries` reads each `routes.ts`'s `NAMESPACE` and `instance.<method>` paths and writes `packages/consts/registries`. The key name derives from the namespace and path, so choose both with the resulting constant in mind (`/agencies` + `/:id/lock` → `AGENCIES_DETAIL_LOCK(id)`). Older namespaces use verb paths (`/list`, `/:id/update`); new namespaces follow agencies.
+`API_REGISTRY` is generated from these files: `npm run repo:registries` reads each `routes.ts`'s `NAMESPACE` and `instance.<method>` paths and writes `packages/consts/registries`. The key name derives from the namespace and path, so choose both with the resulting constant in mind (`/agencies` + `/:id/lock` → `AGENCIES_DETAIL_LOCK(id)`). Older namespaces use verb paths (`/list`, `/:id/update`); new namespaces follow agencies.
 
 ## routes.ts
 
@@ -167,5 +169,5 @@ Each line names a pattern still present in older namespaces or a tempting shortc
 2. Collection in godb if the entity is new.
 3. Handler file in `handlers/`, JSDoc first, then the sectioned body.
 4. Route in `routes.ts` with its `PermissionCatalog` preHandler. A new namespace also gets its line in `endpoints/index.ts`.
-5. `npm run repo:registries` at the repo root so `API_ROUTES` carries the new key, then rebuild `@tmlmobilidade/consts`.
+5. `npm run repo:registries` at the repo root so `API_REGISTRY` carries the new key in `@tmlmobilidade/go-consts-registries`.
 6. `npm run lint` in the app directory passes clean (eslint sorts imports and object keys; `tsc --noEmit` type-checks).

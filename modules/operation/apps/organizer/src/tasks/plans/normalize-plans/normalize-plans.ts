@@ -14,6 +14,8 @@ import { addMunicipalityIdsToStopsTxt } from './steps/add-municipality-ids.js';
 import { replaceAgencyTxtContents } from './steps/replace-agency.js';
 import { replaceFeedInfoTxtContents } from './steps/replace-feed-info.js';
 import { rewriteShapeIdsToPatternIds } from './steps/rewrite-shape-ids.js';
+import { getPlanSummaryRoutes } from './steps/routes.js';
+import { getPlanSummaryStops } from './steps/stops.js';
 
 /**
  * This task makes sure the associated GTFS files of plan documents have the correct
@@ -97,6 +99,12 @@ export async function normalizePlansTask() {
 			await addMunicipalityIdsToStopsTxt(context);
 
 			//
+			// Get the plan summary routes and stops
+
+			const routes = await getPlanSummaryRoutes(context);
+			const stops = await getPlanSummaryStops(context);
+
+			//
 			// Align the shape_id values of trips.txt and shapes.txt with the pattern_id
 			// of each trip. Both files are streamed through a temporary working directory,
 			// which the zip archive reads from while it is being generated below.
@@ -160,7 +168,11 @@ export async function normalizePlansTask() {
 						const plansCollection = await goDb.operation.plans.getCollection();
 						await plansCollection.updateOne(
 							{ _id: planData._id },
-							{ $set: { 'attachments.operation_gtfs_normalized': result._id } },
+							{ $set: {
+								'attachments.operation_gtfs_normalized': result._id,
+								'summary.routes': routes,
+								'summary.stops': stops,
+							} },
 							{ session },
 						);
 					},

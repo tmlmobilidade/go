@@ -1,0 +1,7 @@
+# Deliver a feature
+
+1. **Define the outcome.** Identify the actor, permission scope, expected behavior and observable success condition. Note any data volume, latency or compatibility constraints that change the design. Resolve ambiguity from nearby features and ask only when the choice affects the outcome.
+2. **Trace the path.** Find the [owner](../context/modules.md), closest working example and existing consumers. Follow a value from the input to storage and back. Identify what can be reused and what will change. For work spanning layers, share the intended sequence and how it will be tested.
+3. **Implement one complete path.** Start with the narrowest contract and implement only the layers it needs. For a stored resource, define writable fields and read projections, wire typed persistence, enforce action and resource permissions in the handler, then connect the consumer. Use the root [skill index](../../AGENTS.md) for each affected layer.
+4. **Integrate.** Check public exports, registry generation, translations and cache invalidation. Handle denied, empty, loading and error states. For workers, decide when work is durably complete and how a retry behaves. Preserve old readers during rollout.
+5. **Prove the outcome.** Exercise the original scenario and an adverse one. Review the diff for duplicated rules or avoidable dependencies. Apply the [Definition of Done](../rules/definition-of-done.md).
