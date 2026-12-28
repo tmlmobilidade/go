@@ -6,7 +6,7 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { type GtfsHitouchStopsToCanvasExt } from '../../gtfs-types/stops-to-canvas-ext/stops-to-canvas-ext.js';
 import { type StopCanvasGroup, type StopRouteDirection } from '../../types/interfaces.js';
 import { getPosterRouteId } from '../../steps/step-2/utils/get-poster-route-id.js';
-import { getAutomaticCanvasProfile } from '../helpers/get-automatic-canvas-profile.js';
+import { getAutomaticCanvasProfile } from '../../steps/step-2/utils/get-automatic-canvas-profile.js';
 
 /* * */
 
