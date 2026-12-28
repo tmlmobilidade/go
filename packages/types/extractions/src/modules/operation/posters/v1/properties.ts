@@ -9,6 +9,18 @@ const PosterPropertiesSchema = z.object({
 
 	agency_ids: z.array(z.string()),
 
+	calendar_dates: z.object({
+		esc_dom: OperationalDateIntSchema.nullable().default(null),
+		esc_du: OperationalDateIntSchema.nullable().default(null),
+		esc_sab: OperationalDateIntSchema.nullable().default(null),
+		fer_dom: OperationalDateIntSchema.nullable().default(null),
+		fer_du: OperationalDateIntSchema.nullable().default(null),
+		fer_sab: OperationalDateIntSchema.nullable().default(null),
+		ver_dom: OperationalDateIntSchema.nullable().default(null),
+		ver_du: OperationalDateIntSchema.nullable().default(null),
+		ver_sab: OperationalDateIntSchema.nullable().default(null),
+	}),
+
 	canvas_profile: z.enum(['auto', '0Master.A', '0Master.B', '0Master.C', '0Master.F']),
 
 	content: z.enum(['all', 'lines', 'stops']),
