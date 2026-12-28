@@ -18,7 +18,10 @@ export async function exportRoutesToCanvasExtFile(stepsContext: OperationPosters
 	// Skip route poster targets when exporting stop schedules
 	// Line filters also select stop schedules through stopsToCanvasExt.txt.
 
-	// TODO implement soluction for check if the content is all, stops or lines
+	if (properties.filters.mode === 'lines' || properties.filters.mode === 'stops') {
+		Logger.info({ message: 'Skipped routesToCanvasExt.txt file for stop schedule export.' });
+		return;
+	}
 
 	//
 	// Select and deduplicate route targets by poster route and direction
