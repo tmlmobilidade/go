@@ -6,11 +6,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
-import { generatePDF } from './controller/generate-pdf.js';
-import { generateToken } from './controller/generate-token.js';
 import { getPDFStatus } from './controller/get-pdf-status.js';
-import { generateParametersJson } from './generate-parameters-json.js';
 import { importPlans } from './import-plans.js';
+import { generateParametersJson } from './steps/step-3/generate-parameters.js';
+import { generatePDF } from './steps/step-3/generate-pdf.js';
+import { generateToken } from './steps/step-3/generate-token.js';
 import { PDF_STATUS_POLL_INTERVAL_MS } from './types/consts.js';
 import { type ExportHitouchConfig, type ExportHitouchOptions } from './types/export-hitouch-config.js';
 import { type PDFStatus } from './types/interfaces.js';

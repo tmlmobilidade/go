@@ -64,6 +64,7 @@ export async function operationPostersV1Extraction(context: ExtractionTaskContex
 	await pipeline(response.body, fs.createWriteStream(outputFilePath));
 
 	//
+	// Return the output file path as part of the extraction result
 
 	Logger.success(`Exported ${plans.length} plans posters in extraction ${extraction._id}.`);
 }

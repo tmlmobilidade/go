@@ -1,10 +1,14 @@
 /* * */
 
-import { goDb } from '@tmlmobilidade/go-interfaces-godb';
-import { storageProvider } from '@tmlmobilidade/go-providers-storage';
-import { type ExtractionTaskContext, type OperationPostersV1Extraction, OperationPostersV1ExtractionPropertiesSchema } from '@tmlmobilidade/go-types-extractions';
-import { type GtfsStrictV30SQLTables, importGtfsToDatabase } from '@tmlmobilidade/go-utils-import-gtfs';
-import { zipDirectory } from '@tmlmobilidade/go-utils-zip';
+import { type ExtractionTaskContext, type OperationPostersV1Extraction } from '@tmlmobilidade/go-types-extractions';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
+import fs from 'fs';
+import { pipeline } from 'stream/promises';
+
+import { generateParametersJson } from './generate-parameters.js';
+import { generatePDF } from './generate-pdf.js';
+import { generateToken } from './generate-token.js';
+import { getPDFStatus } from './get-pdf-status.js';
 
 /**
  * This function retrieves the requested plans from database and storage
@@ -14,6 +18,68 @@ import { zipDirectory } from '@tmlmobilidade/go-utils-zip';
  */
 export async function step3(context: ExtractionTaskContext, extraction: OperationPostersV1Extraction, step1ZipPath: string): Promise<string> {
 	//
+
+	//
+	// Generate a new access token
+
+	await generateToken();
+
+	//
+	// Prepare the parameters for this upload
+
+	const parameters = generateParametersJson(options?.start_date);
+
+	Logger.info({ message: `ZPHERES parameters.json: ${parameters}` });
+
+	//
+	// Submit the poster GTFS to ZPHERES
+
+	Logger.info({ message: `Submitting poster GTFS for export ${exportId} to ZPHERES.` });
+	const pdfId = await generatePDF(exportConfig, parameters);
+
+	Logger.info({ message: `Created ZPHERES PDF job ${pdfId} for poster export ${exportId}.` });
+
+	//
+	// Wait for the PDF status
+
+	let pdfStatus = await getPDFStatus(pdfId);
+
+	while (pdfStatus.status !== 'done') {
+		if (pdfStatus.status === 'error' || pdfStatus.status === 'failed') {
+			throw new Error(`PDF job ${pdfId} failed: ${JSON.stringify(pdfStatus).slice(0, 4_000)}. Request ZIP: ${preservedRequestZipPath}`);
+		}
+
+		Logger.info({ message: `ZPHERES PDF job ${pdfId} is ${pdfStatus.status}.` });
+
+		//
+		// Wait for 15 seconds between runs
+
+		await new Promise(resolve => setTimeout(resolve, 15_000));
+
+		pdfStatus = await getPDFStatus(pdfId);
+	}
+
+	//
+	// Return the download URL
+
+	if (!pdfStatus.downloadLink) {
+		throw new Error(`PDF job ${pdfId} completed without a download URL.`);
+	}
+
+	Logger.info({ message: `Poster export ${exportId} is ready for download from ZPHERES.` });
+
+	//
+	// Download the plan posters
+
+	const response = await fetch(pdfStatus.downloadLink);
+
+	if (!response.ok) throw new Error(`Poster ZIP download failed: HTTP ${response.status}.`);
+	if (!response.body) throw new Error('Poster ZIP download returned no body.');
+
+	//
+	// Write the plan posters to the output file
+
+	await pipeline(response.body, fs.createWriteStream(outputFilePath));
 
 	//
 	// Request the Hitouch API and send the GTFS file.

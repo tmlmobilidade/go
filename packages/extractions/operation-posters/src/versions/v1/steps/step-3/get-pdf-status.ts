@@ -1,7 +1,7 @@
 import { STATUS_TIMEOUT_MS } from '../types/consts.js';
 import { PDFStatus } from '../types/interfaces.js';
 import { getRequiredEnv } from '../utils/get-required-env.js';
-import { generateToken } from './generate-token.js';
+import { generateToken } from '../steps/step-3/generate-token.js';
 
 /**
 * Gets the status of a PDF generation in the API.
