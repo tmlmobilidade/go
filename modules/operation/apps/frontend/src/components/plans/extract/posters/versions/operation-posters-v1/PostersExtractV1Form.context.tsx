@@ -1,28 +1,28 @@
 'use client';
 
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { type Extraction, type OperationRidesV1ExtractionCreate, type OperationRidesV1ExtractionProperties, OperationRidesV1ExtractionPropertiesSchema, OperationRidesV1ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions';
+import { type Extraction, type OperationPostersV1ExtractionCreate, type OperationPostersV1ExtractionProperties, OperationPostersV1ExtractionPropertiesSchema, OperationPostersV1ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions';
 import { hasPermission } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, openExtractionsListModal, type StandardFormContextValue, useExtractionsListData, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
 
 import { useRidesListFilterAgency } from '../../../list/filters/RidesListFilterAgency/use-rides-list-filter-agency';
 import { useRidesListFilterDateRange } from '../../../list/filters/RidesListFilterDateRange/use-rides-list-filter-date-range';
-import { closeRidesExtractModal } from '../../RidesExtract.modal';
+import { closePostersExtractModal } from '../../PostersExtract.modal';
 
 /* * */
 
-const PlansPostersExtractV1FormContext = createContext<StandardFormContextValue<OperationRidesV1ExtractionProperties> | undefined>(undefined);
+const PostersExtractV1FormContext = createContext<StandardFormContextValue<OperationPostersV1ExtractionProperties> | undefined>(undefined);
 
-export function usePlansPostersExtractV1FormContext() {
-	const context = useContext(PlansPostersExtractV1FormContext);
-	if (!context) throw new Error('usePlansPostersExtractV1FormContext must be used within a PlansPostersExtractV1FormContextProvider');
+export function usePostersExtractV1FormContext() {
+	const context = useContext(PostersExtractV1FormContext);
+	if (!context) throw new Error('usePostersExtractV1FormContext must be used within a PostersExtractV1FormContextProvider');
 	return context;
 }
 
 /* * */
 
-export function PlansPostersExtractV1FormContextProvider({ children }: PropsWithChildren) {
+export function PostersExtractV1FormContextProvider({ children }: PropsWithChildren) {
 	//
 
 	//
@@ -38,7 +38,7 @@ export function PlansPostersExtractV1FormContextProvider({ children }: PropsWith
 	//
 	// B. Setup form
 
-	const initialProperties = useMemo((): null | OperationRidesV1ExtractionProperties => {
+	const initialProperties = useMemo((): null | OperationPostersV1ExtractionProperties => {
 		if (!filterDateRange.value_start || !filterDateRange.value_end) return null;
 		return {
 			agency_ids: filterAgency.value,
@@ -47,9 +47,9 @@ export function PlansPostersExtractV1FormContextProvider({ children }: PropsWith
 		};
 	}, [filterAgency.value, filterDateRange.value_end, filterDateRange.value_start]);
 
-	const { form, isDirty, isValid, unblock } = useStandardForm<OperationRidesV1ExtractionProperties, typeof OperationRidesV1ExtractionPropertiesSchema>({
+	const { form, isDirty, isValid, unblock } = useStandardForm<OperationPostersV1ExtractionProperties, typeof OperationPostersV1ExtractionPropertiesSchema>({
 		apiData: initialProperties,
-		schema: OperationRidesV1ExtractionPropertiesSchema,
+		schema: OperationPostersV1ExtractionPropertiesSchema,
 	});
 
 	const agencyIdsValue = useStandardFormWatch({ control: form.control, name: 'agency_ids' });
@@ -58,11 +58,11 @@ export function PlansPostersExtractV1FormContextProvider({ children }: PropsWith
 	// C. Handle actions
 
 	const { action: handleExtract, isLoading: isExtracting } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Extraction[], OperationRidesV1ExtractionCreate>({
+		fetchFn: async () => await fetchApiData<Extraction[], OperationPostersV1ExtractionCreate>({
 			body: {
 				properties: form.getValues(),
 				send_email_notification: false,
-				version: OperationRidesV1ExtractionVersionValue,
+				version: OperationPostersV1ExtractionVersionValue,
 			},
 			method: 'POST',
 			url: API_REGISTRY.core.EXTRACTIONS_CREATE,
@@ -70,7 +70,7 @@ export function PlansPostersExtractV1FormContextProvider({ children }: PropsWith
 		onSuccess: (response) => {
 			mutate(response);
 			unblock();
-			closeRidesExtractModal();
+			closePostersExtractModal();
 			openExtractionsListModal();
 		},
 	});
@@ -98,7 +98,7 @@ export function PlansPostersExtractV1FormContextProvider({ children }: PropsWith
 	//
 	// E. Return context value
 
-	const stateValue: StandardFormContextValue<OperationRidesV1ExtractionProperties> = useMemo(() => ({
+	const stateValue: StandardFormContextValue<OperationPostersV1ExtractionProperties> = useMemo(() => ({
 		actions: {
 			create: handleExtract,
 		},
@@ -116,8 +116,8 @@ export function PlansPostersExtractV1FormContextProvider({ children }: PropsWith
 	}), [createEnabled, editEnabled, form, handleExtract, isExtracting, isDirty, isValid, unblock]);
 
 	return (
-		<PlansPostersExtractV1FormContext.Provider value={stateValue}>
+		<PostersExtractV1FormContext.Provider value={stateValue}>
 			{children}
-		</PlansPostersExtractV1FormContext.Provider>
+		</PostersExtractV1FormContext.Provider>
 	);
 }

@@ -2,18 +2,18 @@
 
 import { closeModal, openModal } from '@tmlmobilidade/ui';
 
-import { PlansPostersExtract } from './PlansPostersExtract';
+import { PostersExtract } from './PostersExtract';
 
 /* * */
 
-const MODAL_ID = 'plans-posters-extract-modal';
+const MODAL_ID = 'posters-extract-modal';
 
 /* * */
 
-export const openPlansPostersExtractModal = () => {
+export const openPostersExtractModal = () => {
 	openModal({
 		children: (
-			<PlansPostersExtract />
+			<PostersExtract />
 		),
 		closeOnClickOutside: false,
 		closeOnEscape: false,
@@ -26,6 +26,6 @@ export const openPlansPostersExtractModal = () => {
 
 /* * */
 
-export const closePlansPostersExtractModal = () => {
+export const closePostersExtractModal = () => {
 	closeModal(MODAL_ID);
 };
