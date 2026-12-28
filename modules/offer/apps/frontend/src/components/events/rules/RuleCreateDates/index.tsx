@@ -2,8 +2,9 @@
 
 import { useRuleCreateContext } from '@/components/events/rules/RuleCreate.context';
 import { OperationalDateIntSchema } from '@tmlmobilidade/go-types-shared';
+import { MultiSelect } from '@tmlmobilidade/go-ui-components';
 import { formatDateWithWeekday } from '@tmlmobilidade/go-utils-offer';
-import { MultiSelect, Section, useLocaleContext } from '@tmlmobilidade/ui';
+import { Section, useLocaleContext } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

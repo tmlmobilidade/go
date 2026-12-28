@@ -1,7 +1,8 @@
 'use client';
 
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { type SelectDataItem, useFilterStateText } from '@tmlmobilidade/ui';
+import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
+import { useFilterStateText } from '@tmlmobilidade/ui';
 import { useCallback, useMemo } from 'react';
 
 import { usePeriodsAgenciesData } from '../shared/use-periods-agencies-data';

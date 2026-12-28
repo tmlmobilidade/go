@@ -1,7 +1,7 @@
 'use client';
 
 import { FARE_CURRENCY, FARE_PAYMENT_METHOD, FARE_TRANSFERS } from '@tmlmobilidade/go-types-offer';
-import { type SelectDataItem } from '@tmlmobilidade/ui';
+import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
