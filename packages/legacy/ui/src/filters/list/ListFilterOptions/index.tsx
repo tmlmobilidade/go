@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 import styles from './styles.module.css';
 
-import { type SelectDataItem } from '../../../components/inputs/Select';
+import { type SelectDataItem } from '../../../../../../ui/components/src/selects/Select';
 
 /* * */
 

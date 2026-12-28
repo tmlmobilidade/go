@@ -2,7 +2,7 @@
 
 import { Select as MantineSelect, type SelectProps as MantineSelectProps } from '@mantine/core';
 
-export type { ComboboxItem, ComboboxItemGroup } from '@mantine/core';
+export { type ComboboxItem, type ComboboxItemGroup } from '@mantine/core';
 
 /* * */
 

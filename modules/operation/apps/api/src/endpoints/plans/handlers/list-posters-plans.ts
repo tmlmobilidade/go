@@ -18,7 +18,7 @@ export async function listPostersPlansHandler(request: FastifyRequest<{ Body: un
 	//
 	// Get all distinct agency IDs from the database
 
-	const distinctAgencyIds = await goDb.operation.plans.distinct('agency_id');
+	const agenciesData = await goDb.core.agencies.findMany();
 
 	//
 	// Apply permission filters to the request body
@@ -28,7 +28,7 @@ export async function listPostersPlansHandler(request: FastifyRequest<{ Body: un
 		permissions: request.permissions,
 		resourceKey: 'agency_ids',
 		scope: 'plans',
-		values: distinctAgencyIds,
+		values: agenciesData.map(agency => agency._id),
 	});
 
 	//
@@ -70,7 +70,18 @@ export async function listPostersPlansHandler(request: FastifyRequest<{ Body: un
 	});
 
 	//
+	// Include agency short name in the results
+
+	const resultsWithAgencyShortName = resultsWithTemporalStatus.map((result) => {
+		const matchingAgency = agenciesData.find(agency => agency._id === result.agency_id);
+		return {
+			...result,
+			agency_short_name: matchingAgency?.short_name ?? matchingAgency?.name ?? '-',
+		};
+	});
+
+	//
 	// Send the response
 
-	return sendSuccessApiResponse(reply, resultsWithTemporalStatus);
+	return sendSuccessApiResponse(reply, resultsWithAgencyShortName);
 }

@@ -12,7 +12,7 @@ export * from './NumberInput';
 export * from './PasswordInput';
 export * from './SearchInput';
 export * from './SegmentedControl';
-export * from './Select';
+export * from '../../../../../ui/components/src/selects/Select';
 export * from './TagsInput';
 export * from './Textarea';
 export * from './TextInput';

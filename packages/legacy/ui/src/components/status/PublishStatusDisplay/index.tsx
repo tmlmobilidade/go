@@ -4,7 +4,7 @@ import { type PublishStatus, PublishStatusValues } from '@tmlmobilidade/go-types
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Select } from '../../inputs/Select';
+import { Select } from '../../../../../../ui/components/src/selects/Select';
 import { Tag } from '../../tags/Tag';
 
 /* * */

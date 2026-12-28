@@ -10,7 +10,7 @@ import useSWR from 'swr';
 
 import { useMePermissions, useMeUser } from '../../../auth';
 import { fetchApiData } from '../../../fetch';
-import { toAgencySelectItem } from '../../../filters/list/to-agency-select-item';
+import { toAgencySelectItem } from '../../../filters/list/utils/to-agency-select-item';
 import { useAgenciesData } from '../../../hooks/use-data/use-agencies-data';
 import { type CalendarScheduleEventType, type CalendarScheduleSources } from '../utils/calendar-schedule-events';
 
@@ -65,15 +65,27 @@ export function useCalendarScheduleData(selectedAgencyId: null | string): UseCal
 	const transformed = useMemo(() => {
 		const availableAgencies = agencies.data;
 		const accessibleIds = (scope: Permission['scope']) => new Set(filterPermissionResourceValues({
-			action: 'read', permissions: mePermissions ?? [], resourceKey: 'agency_ids', scope, values: availableAgencies.map(agency => agency._id),
+			action: 'read',
+			permissions: mePermissions ?? [],
+			resourceKey: 'agency_ids',
+			scope,
+			values: availableAgencies.map(agency => agency._id),
 		}));
 		const periodAgencyIds = new Set(filterPermissionResourceValues({
-			action: 'read', permissions: mePermissions ?? [], resourceKey: 'agency_ids', scope: scopes.year_periods.scope, values: selectedAgencyId ? [selectedAgencyId] : [],
+			action: 'read',
+			permissions: mePermissions ?? [],
+			resourceKey: 'agency_ids',
+			scope: scopes.year_periods.scope,
+			values: selectedAgencyId ? [selectedAgencyId] : [],
 		}));
 		const filterRecords = <T extends { agency_ids?: string[] }>(records: T[] | undefined, scope: Permission['scope']): T[] => {
 			// Filtering must not depend on the optional agency-label lookup.
 			const allowed = new Set(filterPermissionResourceValues({
-				action: 'read', permissions: mePermissions ?? [], resourceKey: 'agency_ids', scope, values: [...new Set((records ?? []).flatMap(record => record.agency_ids ?? []))],
+				action: 'read',
+				permissions: mePermissions ?? [],
+				resourceKey: 'agency_ids',
+				scope,
+				values: [...new Set((records ?? []).flatMap(record => record.agency_ids ?? []))],
 			}));
 			return (records ?? []).filter(record => selectedAgencyId
 				? allowed.has(selectedAgencyId) && record.agency_ids?.includes(selectedAgencyId)

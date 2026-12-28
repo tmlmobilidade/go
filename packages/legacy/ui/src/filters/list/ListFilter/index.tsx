@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
 
-import { type SelectDataItem } from '../../../components/inputs/Select';
+import { type SelectDataItem } from '../../../../../../ui/components/src/selects/Select';
 import { FilterWrapper, type FilterWrapperRef } from '../../shared/FilterWrapper';
 import { ListFilterOptions } from '../ListFilterOptions';
 

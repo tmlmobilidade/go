@@ -6,9 +6,9 @@ import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
 import useSWR from 'swr';
 
-import { SelectDataItem } from '../components/inputs/Select';
+import { SelectDataItem } from '../../../../ui/components/src/selects/Select';
 import { fetchApiData } from '../fetch/fetch-api-data';
-import { toAgencySelectItem } from '../filters/list/to-agency-select-item';
+import { toAgencySelectItem } from '../filters/list/utils/to-agency-select-item';
 
 /* * */
 

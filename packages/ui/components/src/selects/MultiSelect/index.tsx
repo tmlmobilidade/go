@@ -2,7 +2,7 @@
 
 import { MultiSelect as MantineMultiSelect, type MultiSelectProps as MantineMultiSelectProps } from '@mantine/core';
 
-import { useMultiSelectPaste } from '../../../hooks/useMultiSelectPaste';
+import { useMultiSelectPaste } from './use-multi-select-paste';
 
 /* * */
 

@@ -1,7 +1,8 @@
 'use client';
 
 import { usePostersPlansListData } from '@/components/plans/shared/use-posters-plans-list-data';
-import { MultiSelect, Section, StandardFormController } from '@tmlmobilidade/ui';
+import { IconCheck } from '@tabler/icons-react';
+import { IdTag, Label, MultiSelect, Section, type SelectProps, StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { usePostersExtractV1FormContext } from '../PostersExtractV1Form.context';
@@ -23,6 +24,14 @@ export function PostersExtractV1PropertiesPlanIds() {
 	//
 	// B. Render components
 
+	const renderSelectOption: SelectProps['renderOption'] = ({ checked, option }) => (
+		<Section alignItems="center" flexDirection="row" gap="sm" padding="sm">
+			<IdTag id={option.value} />
+			<Label size="md" singleLine>{option.label}</Label>
+			{checked && <IconCheck />}
+		</Section>
+	);
+
 	return (
 		<Section gap="md">
 			<StandardFormController
@@ -36,6 +45,7 @@ export function PostersExtractV1PropertiesPlanIds() {
 						label={t('plans:extract.PostersExtractV1PropertiesPlanIds.label')}
 						onChange={field.onChange}
 						placeholder={t('plans:extract.PostersExtractV1PropertiesPlanIds.placeholder')}
+						renderOption={renderSelectOption}
 						value={field.value ?? []}
 						w="100%"
 						withAsterisk
