@@ -1,14 +1,14 @@
 /* * */
 
+import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { generateRandomString } from '@tmlmobilidade/strings';
 
-import { type OperationPostersV1Tables } from '../../steps/context/type.js';
 import { type CalendarService, type DateGroup, type TripGroup } from '../../types/interfaces.js';
 
 /* * */
 
 /** Prepare a transaction that replaces each merged trip group and reuses matching services. */
-export function createTripReplacer(tables: OperationPostersV1Tables, services: Map<string, CalendarService>) {
+export function createTripReplacer(tables: GtfsStrictV30SQLTables, services: Map<string, CalendarService>) {
 	//
 
 	//

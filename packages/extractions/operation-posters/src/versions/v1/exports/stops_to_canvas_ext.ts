@@ -51,7 +51,7 @@ export async function exportStopsToCanvasExtFile(stepsContext: OperationPostersV
 	// B. Resolve the stop filter and reject empty poster selections
 
 	// const filteredRoutes = properties.content === 'stops'
-	// 	? await filterStopCanvasRoutes(servingRoutes, properties, agencyByRoute)
+	// 	? await filterStopCanvasRoutes(servingRoutes, properties)
 	// 	: servingRoutes;
 	// const targets = buildStopCanvasTargets(filteredRoutes, properties);
 

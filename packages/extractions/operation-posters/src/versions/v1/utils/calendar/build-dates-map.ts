@@ -4,16 +4,16 @@ import { type Holiday } from '@tmlmobilidade/go-types-dates';
 import { type Plan } from '@tmlmobilidade/go-types-operation';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
+import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Tables } from '../../steps/context/type.js';
 import { type DateGroup, type GtfsDate } from '../../types/interfaces.js';
 import { YEAR_PERIODS_CM } from '../../year-period.js';
 
 /**
  * Group each service's active calendar dates by its GTFS period code and day type.
  */
-export function buildDatesMap(tables: OperationPostersV1Tables, plan: Pick<Plan, '_id'>, holidays: Pick<Holiday, 'dates'>[]) {
+export function buildDatesMap(tables: GtfsStrictV30SQLTables, plan: Pick<Plan, '_id'>, holidays: Pick<Holiday, 'dates'>[]) {
 	//
 
 	//

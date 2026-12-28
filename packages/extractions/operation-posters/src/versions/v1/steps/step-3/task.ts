@@ -1,6 +1,6 @@
 /* * */
 
-import { type ExtractionTaskContext, type OperationPostersV1Extraction } from '@tmlmobilidade/go-types-extractions';
+import { type OperationPostersV1Extraction } from '@tmlmobilidade/go-types-extractions';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import fs from 'fs';
 import { pipeline } from 'stream/promises';
@@ -38,7 +38,7 @@ export async function step3(extraction: OperationPostersV1Extraction, stepsConte
 	Logger.info({ message: `Submitting poster GTFS for export ${stepsContext.step_1.output_zip_path} to ZPHERES.` });
 	const pdfId = await generatePDF(stepsContext.step_1.output_zip_path, parameters);
 
-	Logger.info({ message: `Created ZPHERES PDF job ${pdfId} for poster export ${exportId}.` });
+	Logger.info({ message: `Created ZPHERES PDF job ${pdfId}.` });
 
 	//
 	// Wait for the PDF status
@@ -47,7 +47,7 @@ export async function step3(extraction: OperationPostersV1Extraction, stepsConte
 
 	while (pdfStatus.status !== 'done') {
 		if (pdfStatus.status === 'error' || pdfStatus.status === 'failed') {
-			throw new Error(`PDF job ${pdfId} failed: ${JSON.stringify(pdfStatus).slice(0, 4_000)}. Request ZIP: ${preservedRequestZipPath}`);
+			throw new Error(`PDF job ${pdfId} failed: ${JSON.stringify(pdfStatus).slice(0, 4_000)}.`);
 		}
 
 		Logger.info({ message: `ZPHERES PDF job ${pdfId} is ${pdfStatus.status}.` });
@@ -67,7 +67,7 @@ export async function step3(extraction: OperationPostersV1Extraction, stepsConte
 		throw new Error(`PDF job ${pdfId} completed without a download URL.`);
 	}
 
-	Logger.info({ message: `Poster export ${exportId} is ready for download from ZPHERES.` });
+	Logger.info({ message: `Poster is ready for download from ZPHERES.` });
 
 	//
 	// Download the plan posters

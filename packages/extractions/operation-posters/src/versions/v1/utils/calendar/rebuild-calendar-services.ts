@@ -1,9 +1,9 @@
 /* * */
 
 import { type GtfsStrictV30StopTimes, type GtfsStrictV30Trips } from '@tmlmobilidade/go-types-gtfs-strict';
+import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Tables } from '../../steps/context/type.js';
 import { type CalendarService, type DateGroup } from '../../types/interfaces.js';
 import { yieldToEventLoop } from '../yield-to-event-loop.js';
 import { createTripReplacer } from './create-trip-replacer.js';
@@ -19,7 +19,7 @@ import { groupTripsByStopTimes } from './group-trips-by-stop-times.js';
  * @param tables - The tables to merge.
  * @returns The rebuilt services.
  */
-export async function rebuildCalendarServices(datesByService: ReadonlyMap<string, ReadonlyMap<string, DateGroup>>, tables: OperationPostersV1Tables): Promise<CalendarService[]> {
+export async function rebuildCalendarServices(datesByService: ReadonlyMap<string, ReadonlyMap<string, DateGroup>>, tables: GtfsStrictV30SQLTables): Promise<CalendarService[]> {
 	//
 
 	//
