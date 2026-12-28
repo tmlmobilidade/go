@@ -4,11 +4,11 @@ import { OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-
 import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Context } from '../steps/context/type.js';
-import { type StopRouteDirection } from '../types/interfaces.js';
-import { buildStopCanvasTargets } from '../utils/canvas/build-stop-canvas-targets.js';
-import { filterStopCanvasRoutes } from '../utils/canvas/filter-stop-canvas-routes.js';
-import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
+import { type OperationPostersV1Context } from '../../context/type.js';
+import { type StopRouteDirection } from '../../../types/interfaces.js';
+import { buildStopCanvasTargets } from '../../../utils/canvas/build-stop-canvas-targets.js';
+import { filterStopCanvasRoutes } from '../../../utils/canvas/filter-stop-canvas-routes.js';
+import { yieldToEventLoop } from '../../../utils/yield-to-event-loop.js';
 
 /* * */
 

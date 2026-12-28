@@ -4,10 +4,10 @@ import { type GtfsStrictV30Routes } from '@tmlmobilidade/go-types-gtfs-strict';
 import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { GtfsHitouchRoutesSchema } from '../gtfs-types/routes/routes.js';
-import { type OperationPostersV1Context } from '../steps/context/type.js';
-import { getPosterRouteId } from '../utils/get-poster-route-id.js';
-import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
+import { GtfsHitouchRoutesSchema } from '../../../gtfs-types/routes/routes.js';
+import { type OperationPostersV1Context } from '../../context/type.js';
+import { getPosterRouteId } from '../../../utils/get-poster-route-id.js';
+import { yieldToEventLoop } from '../../../utils/yield-to-event-loop.js';
 
 /* * */
 

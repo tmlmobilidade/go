@@ -2,8 +2,8 @@
 
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { GtfsHitouchAgencySchema } from '../gtfs-types/agency/agency.js';
-import { type OperationPostersV1Context } from '../steps/context/type.js';
+import { GtfsHitouchAgencySchema } from '../../../gtfs-types/agency/agency.js';
+import { type OperationPostersV1Context } from '../../context/type.js';
 
 /* * */
 

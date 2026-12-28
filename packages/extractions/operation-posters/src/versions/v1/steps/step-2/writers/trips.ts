@@ -3,9 +3,9 @@
 import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { GtfsHitouchTripsSchema } from '../gtfs-types/trips/trips.js';
-import { type OperationPostersV1Context } from '../steps/context/type.js';
-import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
+import { GtfsHitouchTripsSchema } from '../../../gtfs-types/trips/trips.js';
+import { yieldToEventLoop } from '../../../utils/yield-to-event-loop.js';
+import { type OperationPostersV1Context } from '../../context/type.js';
 
 /* * */
 

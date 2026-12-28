@@ -5,23 +5,23 @@ import { type GtfsStrictV30SQLTables, importGtfsToDatabase } from '@tmlmobilidad
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 import fs from 'node:fs';
 
-import { exportAgencyFile } from '../../exports/agency.js';
-import { exportCalendarAssignmentsExtFile } from '../../exports/calendar_assignments_ext.js';
-import { exportCalendarDatesFile } from '../../exports/calendar_dates.js';
-import { exportDayTypesFile } from '../../exports/day_types.js';
-import { exportRoutesFile } from '../../exports/routes.js';
-import { exportRoutesToCanvasExtFile } from '../../exports/routes_to_canvas_ext.js';
-import { exportShapesFile } from '../../exports/shapes.js';
-import { exportShapesExtFile } from '../../exports/shapes_ext.js';
-import { exportStopTimesFile } from '../../exports/stop-times.js';
-import { exportStopsFile } from '../../exports/stops.js';
-import { exportStopsToCanvasExtFile } from '../../exports/stops_to_canvas_ext.js';
-import { exportTripsFile } from '../../exports/trips.js';
 import { CalendarService } from '../../types/interfaces.js';
 import { buildShapeExtensions } from '../../utils/build-shape-extensions.js';
 import { buildPeriodSections } from '../../utils/calendar/build-period-sections.js';
 import { type OperationPostersV1Context } from '../context/type.js';
 import { createHitouchZip } from './create-hitouch-zip.js';
+import { exportAgencyFile } from './writers/agency.js';
+import { exportCalendarAssignmentsExtFile } from './writers/calendar_assignments_ext.js';
+import { exportCalendarDatesFile } from './writers/calendar_dates.js';
+import { exportDayTypesFile } from './writers/day_types.js';
+import { exportRoutesFile } from './writers/routes.js';
+import { exportRoutesToCanvasExtFile } from './writers/routes_to_canvas_ext.js';
+import { exportShapesFile } from './writers/shapes.js';
+import { exportShapesExtFile } from './writers/shapes_ext.js';
+import { exportStopTimesFile } from './writers/stop-times.js';
+import { exportStopsFile } from './writers/stops.js';
+import { exportStopsToCanvasExtFile } from './writers/stops_to_canvas_ext.js';
+import { exportTripsFile } from './writers/trips.js';
 
 /**
  * This function retrieves the requested plans from database and storage
