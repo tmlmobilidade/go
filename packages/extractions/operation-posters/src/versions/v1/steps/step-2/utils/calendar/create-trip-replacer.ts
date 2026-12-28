@@ -3,7 +3,7 @@
 import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { generateRandomString } from '@tmlmobilidade/strings';
 
-import { type CalendarService, type DateGroup, type TripGroup } from '../../types/interfaces.js';
+import { type CalendarService, type DateGroup, type TripGroup } from '../../../../types/interfaces.js';
 
 /* * */
 

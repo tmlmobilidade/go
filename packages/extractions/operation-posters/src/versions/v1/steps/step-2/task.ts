@@ -6,10 +6,10 @@ import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 import fs from 'node:fs';
 
 import { CalendarService } from '../../types/interfaces.js';
-import { buildPeriodSections } from '../../utils/calendar/build-period-sections.js';
 import { type OperationPostersV1Context } from '../context/type.js';
 import { createHitouchZip } from './create-hitouch-zip.js';
 import { buildShapeExtensions } from './utils/build-shape-extensions.js';
+import { buildPeriodSections } from './utils/calendar/build-period-sections.js';
 import { exportAgencyFile } from './writers/agency.js';
 import { exportCalendarAssignmentsExtFile } from './writers/calendar_assignments_ext.js';
 import { exportCalendarDatesFile } from './writers/calendar_dates.js';
