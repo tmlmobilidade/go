@@ -4,23 +4,6 @@ import { type GtfsStrictV30StopTimes, type GtfsStrictV30Trips } from '@tmlmobili
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 
 /**
- * A PDF status configuration.
- * */
-export interface PDFStatus {
-	[key: string]: unknown
-	downloadLink?: string
-	status: string
-}
-
-/**
- * A token response configuration.
- * */
-export interface TokenResponse {
-	access_token: string
-	expires_in: number
-}
-
-/**
  * A GTFS date configuration.
  * */
 export interface GtfsDate {

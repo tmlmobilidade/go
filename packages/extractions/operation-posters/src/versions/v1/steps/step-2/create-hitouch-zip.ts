@@ -5,8 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ZipFile } from 'yazl';
 
-import { ZIP_TIMEOUT_MS } from '../../types/consts.js';
 import { type OperationPostersV1Context } from '../context/type.js';
+import { ZIP_TIMEOUT_MS } from './types.js';
 
 /* * */
 

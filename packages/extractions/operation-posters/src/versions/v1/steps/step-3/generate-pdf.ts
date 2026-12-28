@@ -3,9 +3,9 @@ import fs from 'fs';
 import path from 'path';
 
 import { OperationPostersV1Context } from '../../steps/context/type.js';
-import { GENERATE_TIMEOUT_MS } from '../../types/consts.js';
 import { getRequiredEnv } from '../../utils/get-required-env.js';
 import { generateToken } from './generate-token.js';
+import { GENERATE_TIMEOUT_MS } from './types.js';
 
 /**
 * Creates a new poster in the API.
