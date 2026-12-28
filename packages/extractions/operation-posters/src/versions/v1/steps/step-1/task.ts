@@ -36,27 +36,37 @@ export async function step1(extraction: OperationPostersV1Extraction, stepsConte
 	//
 	// Import each plan to SQLite and export them as a single GTFS file
 
-	for (const planId of properties.plan_ids) {
+	for (const planData of foundPlans) {
 		//
 
-		const foundPlan = await goDb.operation.plans.findById(planId);
+		//
+		// Skip if there is no operation GTFS normalized
+		// attachment available for this plan
 
-		if (!foundPlan?.attachments.operation_gtfs_normalized) {
-			throw new Error(`Operation GTFS normalized attachment not found for plan ID: ${planId}`);
+		if (!planData?.attachments.operation_gtfs_normalized) {
+			throw new Error(`Operation GTFS normalized attachment not found for plan ID: ${planData._id}`);
 		}
 
+		//
+		// Retrieve a signed URL for the operation GTFS normalized
+		// attachment from the storage provider
+
 		const operationFileUrl = await storageProvider.getSignedUrl({
-			fileId: foundPlan?.attachments.operation_gtfs_normalized,
+			fileId: planData?.attachments.operation_gtfs_normalized,
 		});
 
-		const gtfsSqlTables = await importGtfsToDatabase<GtfsStrictV30SQLTables>({
+		//
+		// Perform the import to SQLite database
+		// using the validity dates of the current plan
+
+		const importGtfsResult = await importGtfsToDatabase<GtfsStrictV30SQLTables>({
 			source: {
 				url: operationFileUrl,
 			},
 			time_range: {
 				date_range: {
-					end: foundPlan.active_until,
-					start: foundPlan.active_from,
+					end: planData.active_until,
+					start: planData.active_from,
 				},
 			},
 		});
@@ -64,14 +74,12 @@ export async function step1(extraction: OperationPostersV1Extraction, stepsConte
 		//
 		// Write each file
 
-		// await stepsContext.writers.calendar_dates.write(gtfsSqlTables.calendar_dates);
-		// await stepsContext.writers.feed_info.write(gtfsSqlTables.feed_info);
-		// await stepsContext.writers.plans.write(gtfsSqlTables.plans);
-		// await stepsContext.writers.routes.write(gtfsSqlTables.routes);
-		// await stepsContext.writers.shapes.write(gtfsSqlTables.shapes);
-		// await stepsContext.writers.stop_times.write(gtfsSqlTables.stop_times);
-		// await stepsContext.writers.stops.write(gtfsSqlTables.stops);
-		// await stepsContext.writers.trips.write(gtfsSqlTables.trips);
+		await stepsContext.step_1.writers.calendar_dates.write(importGtfsResult.calendar_dates);
+		await stepsContext.step_1.writers.routes.write(importGtfsResult.routes);
+		await stepsContext.step_1.writers.shapes.write(importGtfsResult.shapes);
+		await stepsContext.step_1.writers.stop_times.write(importGtfsResult.stop_times);
+		await stepsContext.step_1.writers.stops.write(importGtfsResult.stops);
+		await stepsContext.step_1.writers.trips.write(importGtfsResult.trips);
 
 		//
 	}

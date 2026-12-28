@@ -1,0 +1,29 @@
+/* * */
+
+import { type Plan } from '@tmlmobilidade/go-types-operation';
+import { type GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
+
+import { type OperationPostersV1Context } from '../../context/type.js';
+
+/* * */
+
+export async function writeStep1CalendarDatesFile(stepsContext: OperationPostersV1Context, planData: Plan, sqlTables: GtfsStrictV30SQLTables) {
+	//
+
+	for (const [serviceId, calendarDatesList] of Object.entries(sqlTables.calendar_dates)) {
+		for (const calendarDate of calendarDatesList.sort()) {
+			const parsedCalendarDatesRow: HubV1GtfsCalendarDatesInput = {
+				date: calendarDate,
+				exception_type: '1',
+				service_id: getQualifiedServiceId(planData._id, planData.agency_id, serviceId),
+			};
+			const validatedCalendarDatesRow = HubV1GtfsCalendarDatesSchema.parse(parsedCalendarDatesRow);
+			await context.writers.calendar_dates.write(validatedCalendarDatesRow);
+		}
+	}
+
+	await context.writers.calendar_dates.flush();
+
+	Logger.info({ message: 'Exported calendar_dates.txt file.' });
+}
