@@ -2,7 +2,8 @@
 
 import { CreateTypologySchema } from '@tmlmobilidade/go-types-offer';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { Collapsible, ErrorDisplay, MultiSelect, Section, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { MultiSelect } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, ErrorDisplay, Section, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useTypologiesAgenciesData } from '../../shared/use-typologies-agencies-data';

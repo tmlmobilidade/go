@@ -2,7 +2,8 @@
 
 import { CreateYearPeriodSchema } from '@tmlmobilidade/go-types-offer';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { ColorInput, ErrorDisplay, MultiSelect, Section, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { MultiSelect } from '@tmlmobilidade/go-ui-components';
+import { ColorInput, ErrorDisplay, Section, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { usePeriodsAgenciesData } from '../../shared/use-periods-agencies-data';
