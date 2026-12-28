@@ -28,14 +28,14 @@ export function PostersExtractV1PropertiesFilters() {
 	// B. Transform data
 
 	const lineOptions = useMemo(() => {
-		const selectedPlansData = postersPlansData?.filter(plan => planIdsValue.includes(plan._id)) ?? [];
+		const selectedPlansData = postersPlansData?.filter(plan => planIdsValue?.includes(plan._id)) ?? [];
 		return selectedPlansData
 			.flatMap(plan => plan.summary.routes ?? [])
 			.map(route => ({ label: route.route_id, value: route.route_id }));
 	}, [postersPlansData, planIdsValue]);
 
 	const stopOptions = useMemo(() => {
-		const selectedPlansData = postersPlansData?.filter(plan => planIdsValue.includes(plan._id)) ?? [];
+		const selectedPlansData = postersPlansData?.filter(plan => planIdsValue?.includes(plan._id)) ?? [];
 		return selectedPlansData
 			.flatMap(plan => plan.summary.stops ?? [])
 			.map(stop => ({ label: stop.stop_id, value: stop.stop_id }));
