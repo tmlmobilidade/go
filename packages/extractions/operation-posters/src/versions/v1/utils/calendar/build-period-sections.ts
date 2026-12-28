@@ -2,7 +2,7 @@
 
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { DAY_TYPES } from '../../day-types.js';
+import { DAY_TYPES } from '../../steps/step-2/day-types.js';
 import { type CalendarService, type PosterPeriodSection } from '../../types/interfaces.js';
 
 /**

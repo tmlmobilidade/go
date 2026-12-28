@@ -1,6 +1,6 @@
 /* * */
 
-import { type YearPeriodCMConfig } from './types/interfaces.js';
+import { type YearPeriodCMConfig } from '../../types/interfaces.js';
 
 /* * */
 
