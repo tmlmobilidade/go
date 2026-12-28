@@ -6,8 +6,7 @@ import { hasPermission } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, openExtractionsListModal, type StandardFormContextValue, useExtractionsListData, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
 
-import { useRidesListFilterAgency } from '../../../list/filters/RidesListFilterAgency/use-rides-list-filter-agency';
-import { useRidesListFilterDateRange } from '../../../list/filters/RidesListFilterDateRange/use-rides-list-filter-date-range';
+import { usePlansListFilterAgency } from '../../../../list/filters/PlansListFilterAgency/use-plans-list-filter-agency';
 import { closePostersExtractModal } from '../../PostersExtract.modal';
 
 /* * */
@@ -32,27 +31,41 @@ export function PostersExtractV1FormContextProvider({ children }: PropsWithChild
 
 	const { mutate } = useExtractionsListData();
 
-	const filterAgency = useRidesListFilterAgency();
-	const filterDateRange = useRidesListFilterDateRange();
+	const filterAgency = usePlansListFilterAgency();
 
 	//
 	// B. Setup form
 
 	const initialProperties = useMemo((): null | OperationPostersV1ExtractionProperties => {
-		if (!filterDateRange.value_start || !filterDateRange.value_end) return null;
 		return {
-			agency_ids: filterAgency.value,
-			start_time_scheduled_end: filterDateRange.value_end,
-			start_time_scheduled_start: filterDateRange.value_start,
+			canvas_profile: 'auto',
+			filters: {
+				line_ids: [],
+				mode: null,
+				stop_ids: [],
+			},
+			plan_ids: [],
+			start_date: null,
+			template_dates: {
+				esc_dom: null,
+				esc_du: null,
+				esc_sab: null,
+				fer_dom: null,
+				fer_du: null,
+				fer_sab: null,
+				ver_dom: null,
+				ver_du: null,
+				ver_sab: null,
+			},
 		};
-	}, [filterAgency.value, filterDateRange.value_end, filterDateRange.value_start]);
+	}, []);
 
 	const { form, isDirty, isValid, unblock } = useStandardForm<OperationPostersV1ExtractionProperties, typeof OperationPostersV1ExtractionPropertiesSchema>({
 		apiData: initialProperties,
 		schema: OperationPostersV1ExtractionPropertiesSchema,
 	});
 
-	const agencyIdsValue = useStandardFormWatch({ control: form.control, name: 'agency_ids' });
+	const planIdsValue = useStandardFormWatch({ control: form.control, name: 'plan_ids' });
 
 	//
 	// C. Handle actions
@@ -79,7 +92,7 @@ export function PostersExtractV1FormContextProvider({ children }: PropsWithChild
 	// D. Setup flags
 
 	const hasExtractPermission = useMemo(() => {
-		return hasPermission(mePermissions, { action: 'analysis_read', scope: 'rides' });
+		return hasPermission(mePermissions, { action: 'export', scope: 'plans' });
 	}, [mePermissions]);
 
 	const { createEnabled, editEnabled } = useStandardFormCapabilities({
@@ -91,7 +104,7 @@ export function PostersExtractV1FormContextProvider({ children }: PropsWithChild
 			isDirty,
 			// The extraction query matches rides with has(agency_ids, agency_id),
 			// so an empty selection would always produce an empty file.
-			isValid: isValid && !!agencyIdsValue?.length,
+			isValid: isValid && !!planIdsValue?.length,
 		},
 	});
 
