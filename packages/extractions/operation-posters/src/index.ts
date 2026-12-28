@@ -1,1 +1,1 @@
-export * from './versions/v1/operation-posters-v1.js';
+export * from './versions/index.js';

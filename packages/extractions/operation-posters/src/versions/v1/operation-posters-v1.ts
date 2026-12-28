@@ -24,8 +24,9 @@ export async function operationPostersV1Extraction(context: ExtractionTaskContex
 		agency_id: { $in: properties.agency_ids },
 	});
 
-	if (!plans.length) throw new Error('No selected plans found for the selected agencies.');
-	if (plans.length !== properties.plan_ids.length) throw new Error('Some selected plans were not found for the selected agencies.');
+	if (!plans.length) {
+		throw new Error('No selected plans found for the selected agencies.');
+	}
 
 	//
 	// Set the attachment name
