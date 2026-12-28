@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 /* * */
 
-export const DayTypesExtSchema = z.object({
+export const GtfsHitouchDayTypesExtSchema = z.object({
 	day_type_id: z.string(),
 	friday: z.string(),
 	monday: z.string(),
@@ -17,4 +17,4 @@ export const DayTypesExtSchema = z.object({
 	wednesday: z.string(),
 });
 
-export type DayTypesExt = z.output<typeof DayTypesExtSchema>;
+export type GtfsHitouchDayTypesExt = z.output<typeof GtfsHitouchDayTypesExtSchema>;
