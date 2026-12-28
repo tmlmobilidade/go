@@ -1,9 +1,9 @@
 /* * */
 
-import { getQualifiedLineId } from '@tmlmobilidade/go-hub-pckg-utils';
 import { type EncodedPolyline } from '@tmlmobilidade/go-types-geo';
 import { type HubV1ApiPattern, type HubV1ApiPatternTrip, type HubV1GtfsRoutes, type HubV1GtfsTrips } from '@tmlmobilidade/go-types-hub';
 import { HexColorSchema, type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
+import { getQualifiedLineId } from '@tmlmobilidade/go-utils-gtfs-export';
 import crypto from 'node:crypto';
 
 import { type parseTripPath } from './parse-trip-path.js';
