@@ -17,6 +17,5 @@ export async function filterStopCanvasRoutes(rows: StopRouteDirection[], config:
 	//
 	// Apply Include or Exclude to the original GTFS rows
 
-	const exclude = config.filters.mode === 'exclude';
-	return rows.filter(row => selectedIds.has(row.stop_id) !== exclude);
+	return rows.filter(row => selectedIds.has(row.stop_id));
 }
