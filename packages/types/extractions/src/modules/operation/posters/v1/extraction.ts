@@ -8,6 +8,6 @@ import { OperationPostersV1ExtractionCreateSchema } from './create.js';
 /* * */
 
 export const OperationPostersV1ExtractionSchema = ExtractionBaseSchema
-	.merge(OperationPostersV1ExtractionCreateSchema);
+	.extend(OperationPostersV1ExtractionCreateSchema.shape);
 
 export type OperationPostersV1Extraction = z.infer<typeof OperationPostersV1ExtractionSchema>;
