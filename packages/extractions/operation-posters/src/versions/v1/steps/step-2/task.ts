@@ -3,10 +3,10 @@
 import { type OperationPostersV1Extraction, OperationPostersV1ExtractionPropertiesSchema } from '@tmlmobilidade/go-types-extractions';
 import { type GtfsStrictV30SQLTables, importGtfsToDatabase } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
+import { zipDirectory } from '@tmlmobilidade/go-utils-zip';
 import fs from 'node:fs';
 
 import { type OperationPostersV1Context } from '../context/type.js';
-import { createHitouchZip } from './create-hitouch-zip.js';
 import { buildShapeExtensions } from './utils/build-shape-extensions.js';
 import { exportAgencyFile } from './writers/agency.js';
 import { exportCalendarAssignmentAndDayTypesFile } from './writers/calendar_assignment_and_day_types.js';
@@ -26,7 +26,7 @@ import { exportTripsFile } from './writers/trips.js';
  * @param stepsContext The extraction task stepsContext containing metadata and output path information.
  * @param extraction The operation posters extraction object containing the extraction ID and properties.
  */
-export async function step2(extraction: OperationPostersV1Extraction, stepsContext: OperationPostersV1Context): Promise<string> {
+export async function step2(extraction: OperationPostersV1Extraction, stepsContext: OperationPostersV1Context) {
 	//
 
 	//
@@ -92,9 +92,9 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 	//
 	// Package all exported TXT files into one ZIP archive
 
-	const outputPath = await createHitouchZip(stepsContext);
+	const outputPath = await zipDirectory(stepsContext.step_2.workdir.path, stepsContext.step_2.output_zip_path);
 
-	Logger.info({ message: `Created combined HiTouch ZIP at ${outputPath} (${fs.statSync(outputPath).size} bytes).` });
+	Logger.info({ message: `Created combined HiTouch ZIP at ${stepsContext.step_2.output_zip_path} (${fs.statSync(stepsContext.step_2.output_zip_path).size} bytes).` });
 
 	//
 	// Return the zip file path
