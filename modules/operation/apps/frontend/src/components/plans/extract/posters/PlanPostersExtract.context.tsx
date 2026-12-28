@@ -74,6 +74,17 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 	const form = useForm<OperationPostersV1ExtractionProperties>({
 		initialValues: {
 			agency_ids: [],
+			calendar_dates: {
+				esc_dom: null,
+				esc_du: null,
+				esc_sab: null,
+				fer_dom: null,
+				fer_du: null,
+				fer_sab: null,
+				ver_dom: null,
+				ver_du: null,
+				ver_sab: null,
+			},
 			canvas_profile: 'auto',
 			content: 'all',
 			plan_ids: [],
