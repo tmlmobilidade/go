@@ -27,6 +27,7 @@
 		"@tmlmobilidade/go-types-motis": "*",
 		"@tmlmobilidade/go-types-operation": "*",
 		"@tmlmobilidade/go-types-shared": "*",
+		"@tmlmobilidade/go-ui-components": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-geo": "*",
 		"@tmlmobilidade/ui": "*",
