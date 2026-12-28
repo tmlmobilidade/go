@@ -7,6 +7,6 @@
 		},
 		"rootDir": "src"
 	},
-	"include": ["src"],
+	"include": ["src", "src/versions/v1/steps/step-2/writers/calendar_assignment_and_day_types.ts"],
 	"exclude": ["node_modules", "dist"]
 }

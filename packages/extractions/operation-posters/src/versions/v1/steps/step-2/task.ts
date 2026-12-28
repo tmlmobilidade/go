@@ -7,13 +7,10 @@ import fs from 'node:fs';
 
 import { type OperationPostersV1Context } from '../context/type.js';
 import { createHitouchZip } from './create-hitouch-zip.js';
-import { type CalendarService } from './types.js';
 import { buildShapeExtensions } from './utils/build-shape-extensions.js';
-import { buildPeriodSections } from './utils/calendar/build-period-sections.js';
 import { exportAgencyFile } from './writers/agency.js';
-import { exportCalendarAssignmentsExtFile } from './writers/calendar_assignments_ext.js';
+import { exportCalendarAssignmentAndDayTypesFile } from './writers/calendar_assignment_and_day_types.js';
 import { exportCalendarDatesFile } from './writers/calendar_dates.js';
-import { exportDayTypesFile } from './writers/day_types.js';
 import { exportRoutesFile } from './writers/routes.js';
 import { exportRoutesToCanvasExtFile } from './writers/routes_to_canvas_ext.js';
 import { exportShapesFile } from './writers/shapes.js';
@@ -36,11 +33,6 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 	// Setup timers
 
 	const exportTimer = new Timer();
-
-	//
-	// Initialize the context and collect calendar services and route agencies across plans
-
-	const services: CalendarService[] = [];
 
 	//
 	// Parse the extraction properties
@@ -69,7 +61,9 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 
 	Logger.info({ message: `Exporting to one HiTouch GTFS...` });
 
-	const sections = buildPeriodSections(services);
+	//
+	// Build shape extensions
+
 	const shapeExtensions = buildShapeExtensions(gtfsSqlTables.trips.all());
 
 	//
@@ -81,8 +75,8 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 	// Each exporter owns one output file; finish all writes before database cleanup.
 
 	await Promise.allSettled([
-		exportCalendarDatesFile(stepsContext, services),
-		exportCalendarAssignmentsExtFile(stepsContext, sections),
+		exportCalendarDatesFile(stepsContext),
+		exportCalendarAssignmentAndDayTypesFile(stepsContext),
 		exportRoutesToCanvasExtFile(stepsContext, gtfsSqlTables, properties, routeIds),
 		exportTripsFile(stepsContext, gtfsSqlTables, routeIds),
 		exportStopTimesFile(stepsContext, gtfsSqlTables),
@@ -91,7 +85,6 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 		exportStopsFile(stepsContext, gtfsSqlTables),
 		exportStopsToCanvasExtFile(stepsContext, gtfsSqlTables, properties),
 		exportAgencyFile(stepsContext),
-		exportDayTypesFile(stepsContext, sections),
 	]);
 
 	Logger.info({ message: `Exported files in ${exportTimer.get()} seconds` });

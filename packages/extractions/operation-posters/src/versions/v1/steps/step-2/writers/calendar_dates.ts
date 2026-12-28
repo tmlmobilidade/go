@@ -5,18 +5,19 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { type GtfsHitouchCalendarDates } from '../../../gtfs-types/calendar-dates/calendar-dates.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
-import { type CalendarService } from '../types.js';
+import { CalendarService } from '../types.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportCalendarDatesFile(stepsContext: OperationPostersV1Context, services: readonly CalendarService[]) {
+export async function exportCalendarDatesFile(stepsContext: OperationPostersV1Context) {
 	//
 
 	//
 	// Activate each rebuilt service's operating dates
 
 	let exportedDates = 0;
+	const services: CalendarService[] = [];
 
 	//
 	// Export the calendar dates
