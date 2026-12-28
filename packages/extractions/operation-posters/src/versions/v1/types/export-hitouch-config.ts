@@ -5,6 +5,7 @@ import { type OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-t
 /* * */
 
 export interface ExportHitouchConfig {
+	calendar_dates: OperationPostersV1ExtractionProperties['calendar_dates']
 	canvas_profile: OperationPostersV1ExtractionProperties['canvas_profile']
 	content: OperationPostersV1ExtractionProperties['content']
 	filter_mode?: OperationPostersV1ExtractionProperties['filter_mode']
@@ -18,4 +19,4 @@ export interface ExportHitouchConfig {
 /**
  * Optional selection settings accepted before the export workspace is initialized.
  */
-export type ExportHitouchOptions = Partial<Pick<OperationPostersV1ExtractionProperties, 'canvas_profile' | 'content' | 'filter_mode' | 'line_ids' | 'start_date' | 'stop_ids'>>;
+export type ExportHitouchOptions = Partial<Pick<OperationPostersV1ExtractionProperties, 'calendar_dates' | 'canvas_profile' | 'content' | 'filter_mode' | 'line_ids' | 'start_date' | 'stop_ids'>>;

@@ -18,6 +18,7 @@ interface PlanPostersExtractFormContextState {
 	actions: {
 		exportPosters: () => Promise<void>
 		setAgencyIds: (value: string[]) => void
+		setCalendarDates: (value: OperationPostersV1ExtractionProperties['calendar_dates']) => void
 		setCanvasProfile: (value: null | OperationPostersV1ExtractionProperties['canvas_profile']) => void
 		setContent: (value: OperationPostersV1ExtractionProperties['content']) => void
 		setFilterMode: (value: NonNullable<OperationPostersV1ExtractionProperties['filter_mode']>) => void
@@ -163,6 +164,10 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 		setValues({ filter_mode: value, line_ids: [], stop_ids: [] });
 	}, [setValues]);
 
+	const setCalendarDates = useCallback((value: OperationPostersV1ExtractionProperties['calendar_dates']) => {
+		setValues({ calendar_dates: value });
+	}, [setValues]);
+
 	//
 
 	const setCanvasProfile = useCallback((value: null | OperationPostersV1ExtractionProperties['canvas_profile']) => setFieldValue('canvas_profile', value ?? 'auto'), [setFieldValue]);
@@ -246,6 +251,7 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 		actions: {
 			exportPosters,
 			setAgencyIds,
+			setCalendarDates,
 			setCanvasProfile,
 			setContent,
 			setFilterMode,
@@ -269,7 +275,7 @@ export const PlanPostersExtractFormContextProvider = ({ children }: PropsWithChi
 			stopIds,
 		},
 		flags: { canSave, has_error: !!plansData.error, is_exporting: loading, is_loading: agenciesLoading || permissionsLoading || plansData.isLoading },
-	}), [agenciesLoading, agencyIds, agencyOptions, canSave, canvasProfile, contentMode, exportPosters, filterMode, form, lineIds, loading, permissionsLoading, planIds, plansData.data, plansData.error, plansData.isLoading, selectedPlans, setAgencyIds, setCanvasProfile, setContent, setFilterMode, setLineIds, setPlanId, setStartDate, setStopIds, startDate, stopIds]);
+	}), [agenciesLoading, agencyIds, agencyOptions, canSave, canvasProfile, contentMode, exportPosters, filterMode, form, lineIds, loading, permissionsLoading, planIds, plansData.data, plansData.error, plansData.isLoading, selectedPlans, setAgencyIds, setCalendarDates, setCanvasProfile, setContent, setFilterMode, setLineIds, setPlanId, setStartDate, setStopIds, startDate, stopIds]);
 
 	//
 	// G. Render components

@@ -2,6 +2,7 @@
 
 import { storageProvider } from '@tmlmobilidade/go-providers-storage';
 import { type Plan } from '@tmlmobilidade/go-types-operation';
+import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 import { importGtfsToDatabase } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { Timer } from '@tmlmobilidade/timer';
@@ -59,6 +60,17 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 	const runId = plans.map(plan => plan._id).join('-');
 
 	const exportConfig: ExportHitouchConfig = {
+		calendar_dates: options?.calendar_dates ?? {
+			esc_dom: null,
+			esc_du: null,
+			esc_sab: null,
+			fer_dom: null,
+			fer_du: null,
+			fer_sab: null,
+			ver_dom: null,
+			ver_du: null,
+			ver_sab: null,
+		},
 		canvas_profile: options?.canvas_profile ?? 'auto',
 		content: options?.content ?? 'all',
 		filter_mode: options?.content && options.content !== 'all' ? options.filter_mode ?? 'include' : undefined,
@@ -83,6 +95,18 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 	const agencyByRoute = new Map<string, string>();
 	const services: CalendarService[] = [];
 
+	const discreteDates: OperationalDateInt[] = [
+		exportConfig.calendar_dates.esc_du,
+		exportConfig.calendar_dates.esc_sab,
+		exportConfig.calendar_dates.esc_dom,
+		exportConfig.calendar_dates.fer_du,
+		exportConfig.calendar_dates.fer_sab,
+		exportConfig.calendar_dates.fer_dom,
+		exportConfig.calendar_dates.ver_du,
+		exportConfig.calendar_dates.ver_sab,
+		exportConfig.calendar_dates.ver_dom,
+	].filter(date => date !== null);
+
 	try {
 		for (const plan of plans) {
 			//
@@ -94,7 +118,7 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 
 			const importedGtfs = await importGtfsToDatabase<OperationPostersV1Tables>({
 				source: { url: operationFileUrl },
-				time_range: { discrete_dates: [plan.active_from, plan.active_until] },
+				time_range: { discrete_dates: discreteDates },
 			});
 
 			//
