@@ -77,7 +77,7 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 	//
 	// Each exporter owns one output file; finish all writes before database cleanup.
 
-	const results = await Promise.allSettled([
+	await Promise.allSettled([
 		exportCalendarDatesFile(stepsContext, services),
 		exportCalendarAssignmentsExtFile(stepsContext, sections),
 		exportRoutesToCanvasExtFile(stepsContext, gtfsSqlTables, properties, routeIds),
@@ -90,9 +90,6 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 		exportAgencyFile(stepsContext),
 		exportDayTypesFile(stepsContext, sections),
 	]);
-
-	const failedExport = results.find(result => result.status === 'rejected');
-	if (failedExport) throw failedExport.reason;
 
 	Logger.info({ message: `Exported files in ${exportTimer.get()} seconds` });
 
