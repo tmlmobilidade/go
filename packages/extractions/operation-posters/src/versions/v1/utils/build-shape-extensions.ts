@@ -1,9 +1,9 @@
 /* * */
 
-import { type ShapesExt } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { type GtfsStrictV30Trips } from '@tmlmobilidade/go-types-gtfs-strict';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
+import { type GtfsHitouchShapesExt } from '../gtfs-types/shapes-ext/shapes-ext.js';
 import { getPosterRouteId } from './get-poster-route-id.js';
 import { isBaseShape } from './helpers/is-base-shape.js';
 
@@ -14,7 +14,7 @@ import { isBaseShape } from './helpers/is-base-shape.js';
  * @param trips - Trips with their original route and shape IDs.
  * @returns Pattern ordering, priority and notes keyed by shape ID.
  */
-export function buildShapeExtensions(trips: GtfsStrictV30Trips[]): Map<string, ShapesExt> {
+export function buildShapeExtensions(trips: GtfsStrictV30Trips[]): Map<string, GtfsHitouchShapesExt> {
 	//
 
 	//
@@ -35,7 +35,7 @@ export function buildShapeExtensions(trips: GtfsStrictV30Trips[]): Map<string, S
 	//
 	// Order each group's patterns and build one extension per shape
 
-	const extensions = new Map<string, ShapesExt>();
+	const extensions = new Map<string, GtfsHitouchShapesExt>();
 	for (const { routeId, shapeIds } of groups.values()) {
 		//
 		// Place every _0 shape first, followed by the remaining distinct variants
