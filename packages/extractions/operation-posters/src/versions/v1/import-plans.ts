@@ -8,7 +8,7 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { Timer } from '@tmlmobilidade/timer';
 import fs from 'node:fs';
 
-import { createHitouchZip } from './create-hitouch-zip.js';
+import { createHitouchZip } from './steps/step-2/create-hitouch-zip.js';
 import { exportAgencyFile } from './exports/agency.js';
 import { exportCalendarAssignmentsExtFile } from './exports/calendar_assignments_ext.js';
 import { exportCalendarDatesFile } from './exports/calendar_dates.js';
@@ -21,8 +21,6 @@ import { exportStopTimesFile } from './exports/stop-times.js';
 import { exportStopsFile } from './exports/stops.js';
 import { exportStopsToCanvasExtFile } from './exports/stops_to_canvas_ext.js';
 import { exportTripsFile } from './exports/trips.js';
-import { type OperationPostersV1Tables } from './steps/context/type.js';
-import { type ExportHitouchConfig, type ExportHitouchOptions } from './steps/step-3/export-hitouch-config.js';
 import { type CalendarService } from './types/interfaces.js';
 import { buildShapeExtensions } from './utils/build-shape-extensions.js';
 import { buildPeriodSections } from './utils/calendar/build-period-sections.js';
@@ -168,10 +166,10 @@ export async function importPlans(plans: Plan[], options?: ExportHitouchOptions 
 			exportShapesFile(context, sqlGtfs, shapeExtensions),
 			exportShapesExtFile(context, sqlGtfs, shapeExtensions),
 			exportStopsFile(context, sqlGtfs),
-			exportStopsToCanvasExtFile(context, sqlGtfs, exportConfig, agencyByRoute),
+			exportStopsToCanvasExtFile(context, sqlGtfs, exportConfig),
 			(async () => {
 				// Keep writes to the shared agency file in plan order.
-				for (const plan of plans) await exportAgencyFile(context, plan);
+				for (const plan of plans) await exportAgencyFile(context);
 			})(),
 			exportDayTypesFile(context, sections),
 		]);

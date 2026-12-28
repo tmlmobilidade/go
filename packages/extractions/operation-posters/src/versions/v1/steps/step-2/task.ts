@@ -3,6 +3,7 @@
 import { type OperationPostersV1Extraction, OperationPostersV1ExtractionPropertiesSchema } from '@tmlmobilidade/go-types-extractions';
 import { type GtfsStrictV30SQLTables, importGtfsToDatabase } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
+import fs from 'node:fs';
 
 import { exportAgencyFile } from '../../exports/agency.js';
 import { exportCalendarAssignmentsExtFile } from '../../exports/calendar_assignments_ext.js';
@@ -93,6 +94,15 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 	if (failedExport) throw failedExport.reason;
 
 	Logger.info({ message: `Exported files in ${exportTimer.get()} seconds` });
+
+	//
+	// Package all exported TXT files into one ZIP archive
+
+	const outputPath = await createHitouchZip(stepsContext);
+
+	Logger.info({ message: `Created combined HiTouch ZIP at ${outputPath} (${fs.statSync(outputPath).size} bytes).` });
+
+	return outputPath;
 
 	//
 	// Zip the contents of the working directory into a single GTFS zip file

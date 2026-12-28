@@ -5,27 +5,27 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ZipFile } from 'yazl';
 
-import { type ExportHitouchConfig } from './steps/step-3/export-hitouch-config.js';
-import { ZIP_TIMEOUT_MS } from './types/consts.js';
+import { type OperationPostersV1Context } from '../context/type.js';
+import { ZIP_TIMEOUT_MS } from '../../types/consts.js';
 
 /* * */
 
 /**
  * Creates the HiTouch ZIP archive with all supported TXT files at the archive root.
  */
-export async function createHitouchZip(exportConfig: ExportHitouchConfig): Promise<string> {
+export async function createHitouchZip(stepsContext: OperationPostersV1Context): Promise<string> {
 	//
 
 	//
 	// Prepare the final and temporary archive paths
 
-	const outputPath = path.resolve(exportConfig.workdir, exportConfig.output);
+	const outputPath = path.resolve(stepsContext.step_2.workdir.path, stepsContext.step_2.workdir.path);
 	const temporaryOutputPath = `${outputPath}.tmp`;
 
 	//
 	// Collect supported TXT files and reject missing or empty input
 
-	const textFiles = fs.readdirSync(exportConfig.workdir, { withFileTypes: true })
+	const textFiles = fs.readdirSync(stepsContext.step_2.workdir.path, { withFileTypes: true })
 		.filter((entry) => {
 			const isTextFile = path.extname(entry.name).toLowerCase() === '.txt';
 			return entry.isFile() && isTextFile;
@@ -34,22 +34,22 @@ export async function createHitouchZip(exportConfig: ExportHitouchConfig): Promi
 		.sort();
 
 	if (!textFiles.length) {
-		throw new Error(`No TXT files found in ${exportConfig.workdir}.`);
+		throw new Error(`No TXT files found in ${stepsContext.step_2.workdir.path}.`);
 	}
 
 	//
 	// Reject empty TXT files
 
-	const emptyTextFiles = textFiles.filter(fileName => fs.statSync(path.join(exportConfig.workdir, fileName)).size === 0);
+	const emptyTextFiles = textFiles.filter(fileName => fs.statSync(path.join(stepsContext.step_2.workdir.path, fileName)).size === 0);
 
 	if (emptyTextFiles.length) {
-		throw new Error(`Empty TXT files found in ${exportConfig.workdir}: ${emptyTextFiles.join(', ')}.`);
+		throw new Error(`Empty TXT files found in ${stepsContext.step_2.workdir.path}: ${emptyTextFiles.join(', ')}.`);
 	}
 
 	//
 	// Prepare the archive with TXT files at its root
 
-	Logger.info({ message: `Zipping ${textFiles.length} HiTouch files from ${exportConfig.workdir}...` });
+	Logger.info({ message: `Zipping ${textFiles.length} HiTouch files from ${stepsContext.step_2.workdir.path}...` });
 
 	if (fs.existsSync(temporaryOutputPath)) {
 		fs.rmSync(temporaryOutputPath);
@@ -58,7 +58,7 @@ export async function createHitouchZip(exportConfig: ExportHitouchConfig): Promi
 	const outputZip = new ZipFile();
 
 	for (const fileName of textFiles) {
-		outputZip.addFile(path.join(exportConfig.workdir, fileName), fileName);
+		outputZip.addFile(path.join(stepsContext.step_2.workdir.path, fileName), fileName);
 	}
 
 	//
