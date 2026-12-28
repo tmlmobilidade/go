@@ -21,6 +21,7 @@ import { CalendarService } from '../../types/interfaces.js';
 import { buildShapeExtensions } from '../../utils/build-shape-extensions.js';
 import { buildPeriodSections } from '../../utils/calendar/build-period-sections.js';
 import { type OperationPostersV1Context } from '../context/type.js';
+import { createHitouchZip } from './create-hitouch-zip.js';
 
 /**
  * This function retrieves the requested plans from database and storage
