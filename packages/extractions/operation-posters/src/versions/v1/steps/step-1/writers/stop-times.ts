@@ -1,50 +1,37 @@
 /* * */
 
-import { StopTimesSchema } from '@tmlmobilidade/go-types-gtfs-hitouch';
+import { type GtfsStopTimes } from '@tmlmobilidade/go-types-gtfs';
+import { type Plan } from '@tmlmobilidade/go-types-operation';
+import { getQualifiedTripId } from '@tmlmobilidade/go-utils-gtfs-export';
+import { type GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Context, type OperationPostersV1Tables } from '../steps/context/type.js';
-import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
+import { type GtfsHitouchStopTimes, GtfsHitouchStopTimesSchema } from '../../../gtfs-types/stop-times/index.js';
+import { type OperationPostersV1Context } from '../../context/type.js';
 
 /* * */
 
-export async function exportStopTimesFile(context: OperationPostersV1Context, sqlTables: OperationPostersV1Tables) {
+export async function writeStep1StopTimesFile(stepsContext: OperationPostersV1Context, planData: Plan, sqlTables: GtfsStrictV30SQLTables) {
 	//
 
-	//
-	// Export stop times for the same selected routes as trips.txt.
-	// Use the final trip IDs from calendar processing.
-	// Pattern annotations belong to shapesExt.txt.
-
-	//
-	// Prepare the stop times filter
-
-	let exportedRows = 0;
-
-	//
-	// Export the stop times
-
-	for (const stopTimeData of sqlTables.stop_times.all(`ORDER BY trip_id ASC, CAST(stop_sequence AS INTEGER) ASC`, [])) {
-		const data = StopTimesSchema.parse({
+	for await (const stopTimeItem of sqlTables.stop_times.stream('ORDER BY trip_id ASC, CAST(stop_sequence AS INTEGER) ASC')) {
+		const stopTimeData: GtfsStopTimes = stopTimeItem;
+		const parsedTripsRow: GtfsHitouchStopTimes = {
 			arrival_time: stopTimeData.arrival_time,
 			departure_time: stopTimeData.departure_time,
-			drop_off_type: stopTimeData.drop_off_type ?? 0,
-			pickup_type: stopTimeData.pickup_type ?? 0,
-			shape_dist_traveled: Number(stopTimeData.shape_dist_traveled ?? 0),
+			drop_off_type: stopTimeData.drop_off_type ?? '0',
+			pickup_type: stopTimeData.pickup_type ?? '0',
+			shape_dist_traveled: stopTimeData.shape_dist_traveled ?? 0,
 			stop_id: stopTimeData.stop_id,
-			stop_sequence: Number(stopTimeData.stop_sequence ?? 0),
-			timepoint: stopTimeData.timepoint ?? 0,
-			trip_id: stopTimeData.trip_id,
-		});
-
-		await context.writers.stop_times.write(data);
-		await yieldToEventLoop(++exportedRows);
+			stop_sequence: stopTimeData.stop_sequence,
+			timepoint: stopTimeData.timepoint ?? '0',
+			trip_id: getQualifiedTripId(planData._id, planData.agency_id, stopTimeData.trip_id),
+		};
+		const validatedTripsRow = GtfsHitouchStopTimesSchema.parse(parsedTripsRow);
+		await stepsContext.step_1.writers.stop_times.write(validatedTripsRow);
 	}
 
-	//
-	// Flush the stop times file
-
-	await context.writers.stop_times.flush();
+	await stepsContext.step_1.writers.stop_times.flush();
 
 	Logger.info({ message: 'Exported stop_times.txt file.' });
 }
