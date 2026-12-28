@@ -128,43 +128,6 @@
 			}
 		}
 	},
-	"posterExport": {
-		"PlanPostersExtractBody": {
-			"canvasProfileAutomatic": "Automático",
-			"canvasProfileDescription": "Elija Automático para seleccionar el modelo por parada, o aplique un modelo fijo a los PDFs exportados.",
-			"canvasProfileLabel": "Modelo del PDF",
-			"canvas_profiles": {
-				"a": "Modelo A",
-				"b": "Modelo B",
-				"c": "Modelo C",
-				"f": "Modelo F"
-			},
-			"contentModeAll": "Todo",
-			"contentModeLabel": "Contenido a exportar",
-			"contentModeLines": "Líneas",
-			"contentModeStops": "Paradas",
-			"filterModeExclude": "Todas excepto seleccionadas",
-			"filterModeInclude": "Solo las seleccionadas",
-			"filterModeLabel": "Modo de filtrado",
-			"lineFilterLabel": "Filtro de líneas",
-			"startDateDescription": "Seleccione la fecha a partir de la cual los horarios son válidos.",
-			"startDateLabel": "Fecha de inicio de validez",
-			"stop_filter_label": "Filtro de paradas",
-			"stops_empty": "No se encontraron paradas",
-			"stops_placeholder": "Buscar y seleccionar paradas"
-		},
-		"PlanPostersExtractCalendars": {
-			"description": "Elija una fecha de ejemplo para cada tipo de día. Deje en blanco los que no correspondan."
-		},
-		"PlanPostersExtractHeader": {
-			"exportButtonLabel": "Generar",
-			"title": "Generar horarios"
-		},
-		"agenciesDescription": "Seleccione los operadores y elija un plan por operador.",
-		"agenciesLabel": "Seleccionar operadores",
-		"planDescription": "Seleccione un único plan para este operador.",
-		"planLabel": "Seleccionar plan"
-	},
 	"rides": {
 		"acceptance": {
 			"RideAcceptance": {

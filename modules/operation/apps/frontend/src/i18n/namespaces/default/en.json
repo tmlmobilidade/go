@@ -125,43 +125,6 @@
 			}
 		}
 	},
-	"posterExport": {
-		"PlanPostersExtractBody": {
-			"canvasProfileAutomatic": "Automatic",
-			"canvasProfileDescription": "Choose Automatic to select the model per stop, or apply a fixed model to the exported PDFs.",
-			"canvasProfileLabel": "PDF model",
-			"canvas_profiles": {
-				"a": "Model A",
-				"b": "Model B",
-				"c": "Model C",
-				"f": "Model F"
-			},
-			"contentModeAll": "Everything",
-			"contentModeLabel": "Content to export",
-			"contentModeLines": "Lines",
-			"contentModeStops": "Stops",
-			"filterModeExclude": "All except selected",
-			"filterModeInclude": "Only the selected",
-			"filterModeLabel": "Filter mode",
-			"lineFilterLabel": "Line filter",
-			"startDateDescription": "Select the date from which the schedules are valid.",
-			"startDateLabel": "Start of validity date",
-			"stop_filter_label": "Stops filter",
-			"stops_empty": "No stops found",
-			"stops_placeholder": "Search and select stops"
-		},
-		"PlanPostersExtractCalendars": {
-			"description": "Choose an example date for each day type. Leave the field blank if it doesn’t apply."
-		},
-		"PlanPostersExtractHeader": {
-			"exportButtonLabel": "Generate",
-			"title": "Generate Billboards"
-		},
-		"agenciesDescription": "Select operators and select a plan for each operator.",
-		"agenciesLabel": "Select operators",
-		"planDescription": "Select a single plan for this operator.",
-		"planLabel": "Select plan"
-	},
 	"rides": {
 		"acceptance": {
 			"RideAcceptance": {
