@@ -9,8 +9,8 @@ import { type GtfsStrictV30SQLTables, importGtfsToDatabase } from '@tmlmobilidad
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { zipDirectory } from '@tmlmobilidade/go-utils-zip';
 
-import { GtfsHitouchRoutes } from '../../gtfs-types/routes/index.js';
-import { GtfsHitouchStops } from '../../gtfs-types/stops/index.js';
+import { type GtfsHitouchRoutes } from '../../gtfs-types/routes/index.js';
+import { type GtfsHitouchStops } from '../../gtfs-types/stops/index.js';
 import { type OperationPostersV1Context } from '../context/type.js';
 import { writeStep1CalendarDatesFile } from './writers/calendar-dates.js';
 import { writeStep1RoutesFile } from './writers/routes.js';
