@@ -2,22 +2,22 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import fs from 'fs';
 import path from 'path';
 
+import { OperationPostersV1Context } from '../../steps/context/type.js';
 import { GENERATE_TIMEOUT_MS } from '../../types/consts.js';
-import { ExportHitouchConfig } from './export-hitouch-config.js';
 import { getRequiredEnv } from '../../utils/get-required-env.js';
 import { generateToken } from './generate-token.js';
 
 /**
 * Creates a new poster in the API.
 */
-export async function generatePDF(exportConfig: ExportHitouchConfig, parameters: string): Promise<string> {
+export async function generatePDF(stepsContext: OperationPostersV1Context, parameters: string): Promise<string> {
 	//
 
 	//
 	// A. Generate a new access token
 
 	const accessToken = await generateToken();
-	const gtfsZipPath = path.resolve(exportConfig.workdir, exportConfig.output);
+	const gtfsZipPath = path.resolve(stepsContext.step_2.workdir.path, stepsContext.step_2.output_zip_path);
 
 	//
 	// B. Verify the HiTouch ZIP file exists and is not empty

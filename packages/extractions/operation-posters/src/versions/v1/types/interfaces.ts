@@ -98,14 +98,3 @@ export interface StopRouteDirection {
 	stop_count: number
 	stop_id: string
 }
-
-/**
- * A writer options configuration.
- * */
-export interface PosterWriterOptions<T> {
-	batch_size?: number
-	fields?: Extract<keyof T, string>[]
-	include_bom?: boolean
-	newline?: string
-	quotes?: Papa.UnparseConfig['quotes']
-}
