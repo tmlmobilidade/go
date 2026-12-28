@@ -103,12 +103,8 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 
 	Logger.info({ message: `Created combined HiTouch ZIP at ${outputPath} (${fs.statSync(outputPath).size} bytes).` });
 
+	//
+	// Return the zip file path
+
 	return outputPath;
-
-	//
-	// Zip the contents of the working directory into a single GTFS zip file
-
-	return '';
-
-	//
 }

@@ -173,6 +173,7 @@ export function initOperationPostersV1Step2Context(): OperationPostersV1Context[
 	// Return the initialized context.
 
 	return {
+		output_zip_path: 'todo',
 		workdir: workdirContext,
 		writers: writers,
 	};

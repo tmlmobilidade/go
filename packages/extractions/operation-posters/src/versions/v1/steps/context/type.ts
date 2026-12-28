@@ -1,6 +1,6 @@
 /* * */
 
-import { type Agency, type CalendarAssignmentsExt, type CalendarDates, type Calendars, type DayTypesExt, type Routes, type RoutesToCanvasExt, type Shapes, type ShapesExt, type Stops, type StopTimes, type StopToCanvasExt, type Trips } from '@tmlmobilidade/go-types-gtfs-hitouch';
+import { type Agency, type CalendarAssignmentsExt, type CalendarDates, type DayTypesExt, type Routes, type RoutesToCanvasExt, type Shapes, type ShapesExt, type Stops, type StopTimes, type StopToCanvasExt, type Trips } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { type BatchWriter } from '@tmlmobilidade/go-utils-exec';
 
 /* * */
@@ -25,6 +25,7 @@ export interface OperationPostersV1Context {
 	}
 
 	step_2: {
+		output_zip_path: string
 		workdir: {
 			path: string
 			remove: () => void
