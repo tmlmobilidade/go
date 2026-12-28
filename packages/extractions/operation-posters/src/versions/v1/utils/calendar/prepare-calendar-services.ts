@@ -4,8 +4,8 @@ import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { type Plan } from '@tmlmobilidade/go-types-operation';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Tables } from '../types/context.js';
-import { type CalendarService } from '../types/interfaces.js';
+import { type OperationPostersV1Tables } from '../../types/context.js';
+import { type CalendarService } from '../../types/interfaces.js';
 import { buildDatesMap } from './build-dates-map.js';
 import { rebuildCalendarServices } from './rebuild-calendar-services.js';
 

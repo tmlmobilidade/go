@@ -10,7 +10,7 @@ import { type PosterWriterOptions } from '../types/interfaces.js';
 
 /* * */
 
-export function initContext(runId: string, workdirPath: string): OperationPostersV1Context {
+export function initContext(workdirPath: string): OperationPostersV1Context {
 	//
 
 	//
@@ -104,5 +104,5 @@ export function initContext(runId: string, workdirPath: string): OperationPoster
 	//
 	// Return the export context
 
-	return { run_id: runId, workdir, writers };
+	return { workdir, writers };
 }

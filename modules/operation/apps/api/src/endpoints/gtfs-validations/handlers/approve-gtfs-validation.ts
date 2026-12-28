@@ -81,6 +81,10 @@ export async function approveGtfsValidationHandler(request: FastifyRequest<{ Par
 		created_by: request.me._id,
 		hash: '',
 		is_locked: false,
+		summary: {
+			routes: [],
+			stops: [],
+		},
 	};
 
 	//

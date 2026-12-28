@@ -6,9 +6,9 @@ import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Tables } from '../types/context.js';
-import { type DateGroup, type GtfsDate } from '../types/interfaces.js';
-import { YEAR_PERIODS_CM } from '../year-period.js';
+import { type OperationPostersV1Tables } from '../../types/context.js';
+import { type DateGroup, type GtfsDate } from '../../types/interfaces.js';
+import { YEAR_PERIODS_CM } from '../../year-period.js';
 
 /**
  * Group each service's active calendar dates by its GTFS period code and day type.

@@ -1,10 +1,9 @@
 /* * */
 
-import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { generateRandomString } from '@tmlmobilidade/strings';
 
-import { type OperationPostersV1Tables } from '../types/context.js';
-import { type CalendarService, type DateGroup, type TripGroup } from '../types/interfaces.js';
+import { type OperationPostersV1Tables } from '../../types/context.js';
+import { type CalendarService, type DateGroup, type TripGroup } from '../../types/interfaces.js';
 
 /* * */
 
@@ -24,7 +23,7 @@ export function createTripReplacer(tables: OperationPostersV1Tables, services: M
 	//
 	// Delete source trips and commit all replacements in the same transaction
 
-	const replacer = database.transaction((group: TripGroup, dateGroups: DateGroup[]) => {
+	return database.transaction((group: TripGroup, dateGroups: DateGroup[]) => {
 		for (const tripId of group.tripIds) {
 			deleteTrip.run(tripId);
 			deleteStopTimes.run(tripId);
@@ -54,10 +53,4 @@ export function createTripReplacer(tables: OperationPostersV1Tables, services: M
 		tables.trips.flush();
 		tables.stop_times.flush();
 	});
-
-	//
-	// Return trip replacer
-
-	Logger.info({ message: `Created trip replacer for ${services.size} services.` });
-	return replacer;
 }

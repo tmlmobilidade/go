@@ -2,8 +2,8 @@
 
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { DAY_TYPES } from '../day-types.js';
-import { type CalendarService, type PosterPeriodSection } from '../types/interfaces.js';
+import { DAY_TYPES } from '../../day-types.js';
+import { type CalendarService, type PosterPeriodSection } from '../../types/interfaces.js';
 
 /**
  * Keep each period's three ordered day types together for both HiTouch writers.
