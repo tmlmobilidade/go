@@ -1,8 +1,8 @@
 /* * */
 
-import { type DayTypesExt } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
+import { type GtfsHitouchDayTypesExt } from '../gtfs-types/day-types-ext/day-types-ext.js';
 import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { type PosterPeriodSection } from '../types/interfaces.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
@@ -19,7 +19,7 @@ export async function exportDayTypesFile(stepsContext: OperationPostersV1Context
 
 	for (const { day_types: dayTypes, year_period: period } of sections) {
 		for (const dayType of dayTypes) {
-			const dayTypeExt: DayTypesExt = {
+			const dayTypeExt: GtfsHitouchDayTypesExt = {
 				day_type_id: dayType._id,
 				friday: '',
 				monday: '',

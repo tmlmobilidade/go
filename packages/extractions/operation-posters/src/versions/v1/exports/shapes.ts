@@ -1,15 +1,16 @@
 /* * */
 
-import { type ShapesExt, ShapesSchema } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
+import { type GtfsHitouchShapesExt } from '../gtfs-types/shapes-ext/shapes-ext.js';
+import { GtfsHitouchShapesSchema } from '../gtfs-types/shapes/shapes.js';
 import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportShapesFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables, shapeExtensions: ReadonlyMap<string, ShapesExt>) {
+export async function exportShapesFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables, shapeExtensions: ReadonlyMap<string, GtfsHitouchShapesExt>) {
 	//
 
 	//
@@ -25,7 +26,7 @@ export async function exportShapesFile(stepsContext: OperationPostersV1Context, 
 		// Validate the shape data
 
 		if (!shapeExtensions.has(shapeData.shape_id)) continue;
-		const data = ShapesSchema.parse({
+		const data = GtfsHitouchShapesSchema.parse({
 			...shapeData,
 			shape_dist_traveled: Number(shapeData.shape_dist_traveled ?? undefined),
 			shape_pt_lat: Number(shapeData.shape_pt_lat ?? undefined),

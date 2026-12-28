@@ -1,10 +1,10 @@
 /* * */
 
-import { RoutesSchema } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { type GtfsStrictV30Routes } from '@tmlmobilidade/go-types-gtfs-strict';
 import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
+import { GtfsHitouchRoutesSchema } from '../gtfs-types/routes/routes.js';
 import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { getPosterRouteId } from '../utils/get-poster-route-id.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
@@ -43,7 +43,7 @@ export async function exportRoutesFile(stepsContext: OperationPostersV1Context, 
 		//
 		// Validate the route data
 
-		const data = RoutesSchema.parse({
+		const data = GtfsHitouchRoutesSchema.parse({
 			agency_id: route.agency_id,
 			route_color: route.route_color ?? undefined,
 			route_id: routeId,

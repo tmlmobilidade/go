@@ -1,8 +1,8 @@
 /* * */
 
-import { AgencySchema } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
+import { GtfsHitouchAgencySchema } from '../gtfs-types/agency/agency.js';
 import { type OperationPostersV1Context } from '../steps/context/type.js';
 
 /* * */
@@ -13,7 +13,7 @@ export async function exportAgencyFile(stepsContext: OperationPostersV1Context) 
 	//
 	// Get the agency from the context
 
-	const agency = AgencySchema.parse({
+	const agency = GtfsHitouchAgencySchema.parse({
 		agency_email: '',
 		agency_fare_url: 'https://www.carrismetropolitana.pt',
 		agency_id: 'tml',

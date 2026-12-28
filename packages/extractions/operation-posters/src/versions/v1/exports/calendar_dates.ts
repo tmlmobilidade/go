@@ -1,9 +1,9 @@
 /* * */
 
-import { type CalendarDates } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { OperationalDateIntSchema } from '@tmlmobilidade/go-types-shared';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
+import { type GtfsHitouchCalendarDates } from '../gtfs-types/calendar-dates/calendar-dates.js';
 import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { type CalendarService } from '../types/interfaces.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
@@ -23,7 +23,7 @@ export async function exportCalendarDatesFile(stepsContext: OperationPostersV1Co
 
 	for (const service of services) {
 		for (const date of service.dates) {
-			const calendarDate: CalendarDates = {
+			const calendarDate: GtfsHitouchCalendarDates = {
 				date: OperationalDateIntSchema.parse(date),
 				exception_type: '1',
 				service_id: service._id,

@@ -1,9 +1,9 @@
 /* * */
 
-import { StopsSchema } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
+import { GtfsHitouchStopsSchema } from '../gtfs-types/stops/stops.js';
 import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
@@ -24,7 +24,7 @@ export async function exportStopsFile(stepsContext: OperationPostersV1Context, s
 		//
 		// Validate the stop data
 
-		const data = StopsSchema.parse({
+		const data = GtfsHitouchStopsSchema.parse({
 			location_type: stopData.location_type ?? '0',
 			parent_station: stopData.parent_station ?? '',
 			platform_code: stopData.platform_code ?? '',

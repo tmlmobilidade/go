@@ -1,9 +1,9 @@
 /* * */
 
-import { StopTimesSchema } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
+import { GtfsHitouchStopTimesSchema } from '../gtfs-types/stop-times/stop-times.js';
 import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
@@ -26,7 +26,7 @@ export async function exportStopTimesFile(stepsContext: OperationPostersV1Contex
 	// Export the stop times
 
 	for (const stopTimeData of sqlTables.stop_times.all(`ORDER BY trip_id ASC, CAST(stop_sequence AS INTEGER) ASC`, [])) {
-		const data = StopTimesSchema.parse({
+		const data = GtfsHitouchStopTimesSchema.parse({
 			arrival_time: stopTimeData.arrival_time,
 			departure_time: stopTimeData.departure_time,
 			drop_off_type: stopTimeData.drop_off_type ?? 0,

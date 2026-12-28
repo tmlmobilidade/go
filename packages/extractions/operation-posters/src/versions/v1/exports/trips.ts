@@ -1,9 +1,9 @@
 /* * */
 
-import { TripsSchema } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
+import { GtfsHitouchTripsSchema } from '../gtfs-types/trips/trips.js';
 import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
@@ -30,7 +30,7 @@ export async function exportTripsFile(stepsContext: OperationPostersV1Context, s
 		//
 		// Validate and write the trip
 
-		const data = TripsSchema.parse({
+		const data = GtfsHitouchTripsSchema.parse({
 			direction_id: '0',
 			route_id: routeId,
 			service_id: tripData.service_id,

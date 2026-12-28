@@ -1,15 +1,15 @@
 /* * */
 
-import { type ShapesExt } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
+import { type GtfsHitouchShapesExt } from '../gtfs-types/shapes-ext/shapes-ext.js';
 import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportShapesExtFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables, shapeExtensions: ReadonlyMap<string, ShapesExt>) {
+export async function exportShapesExtFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables, shapeExtensions: ReadonlyMap<string, GtfsHitouchShapesExt>) {
 	//
 
 	//

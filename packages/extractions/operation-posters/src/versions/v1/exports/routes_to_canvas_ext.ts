@@ -1,10 +1,10 @@
 /* * */
 
 import { OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
-import { type RoutesToCanvasExt } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
+import { type GtfsHitouchRoutesToCanvasExt } from '../gtfs-types/routes-to-canvas-ext/routes-to-canvas-ext.js';
 import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
@@ -28,7 +28,7 @@ export async function exportRoutesToCanvasExtFile(stepsContext: OperationPosters
 		ORDER BY trips.route_id ASC, trips.direction_id ASC `,
 		[],
 	);
-	const targets = new Map<string, RoutesToCanvasExt>();
+	const targets = new Map<string, GtfsHitouchRoutesToCanvasExt>();
 	for (const row of directions) {
 		const routeId = routeIds.get(row.route_id);
 		if (!routeId) throw new Error(`Cannot export canvas target: route ${row.route_id} was not exported.`);

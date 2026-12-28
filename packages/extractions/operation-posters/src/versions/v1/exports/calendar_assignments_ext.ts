@@ -1,8 +1,8 @@
 /* * */
 
-import { type CalendarAssignmentsExt } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
+import { type GtfsHitouchCalendarAssignmentsExt } from '../gtfs-types/calendar-assignments-ext/calendar-assignments-ext.js';
 import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { type PosterPeriodSection } from '../types/interfaces.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
@@ -23,7 +23,7 @@ export async function exportCalendarAssignmentsExtFile(stepsContext: OperationPo
 	for (const section of sections) {
 		for (const dayType of section.day_types) {
 			for (const serviceId of dayType.service_ids) {
-				const assignment: CalendarAssignmentsExt = { day_type_id: dayType._id, service_id: serviceId };
+				const assignment: GtfsHitouchCalendarAssignmentsExt = { day_type_id: dayType._id, service_id: serviceId };
 
 				await stepsContext.step_2.writers.calendar_assignments_ext.write(assignment);
 				await yieldToEventLoop(++exportedRows);
