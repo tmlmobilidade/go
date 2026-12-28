@@ -8,8 +8,9 @@ import { AgencyType } from '@/constants';
 import { useNetworkContext } from '@/contexts/Network.context';
 import { parsePerformanceFilterDate } from '@/utils/filter-date';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
+import { MultiSelect } from '@tmlmobilidade/go-ui-components';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { DateInput, MonthPicker, MultiSelect, Section, SegmentedControl, Spacer, YearPicker } from '@tmlmobilidade/ui';
+import { DateInput, MonthPicker, Section, SegmentedControl, Spacer, YearPicker } from '@tmlmobilidade/ui';
 import { useEffect, useMemo, useState } from 'react';
 
 /* * */
