@@ -5,7 +5,7 @@ import { type LocationGroupsOption, type LocationItem, summarizeLocations } from
 
 import styles from './styles.module.css';
 
-import { Tooltip } from '../../common/Tooltip';
+import { Tooltip } from '../../overlays/Tooltip';
 import { TagGroup } from '../TagGroup';
 
 /* * */

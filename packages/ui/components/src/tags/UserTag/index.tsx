@@ -1,10 +1,10 @@
 'use client';
 
+import { type SimplifiedUser } from '@tmlmobilidade/go-types-core';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { useMemo } from 'react';
 
-import { useDataSimplifiedUser } from '../../../hooks/use-data/use-data-simplified-user';
-import { Inline } from '../../display/Inline';
+import { Inline } from '../../text/Inline';
 import { Tag } from '../Tag';
 import { UserTagCard } from '../UserTagCard';
 
@@ -12,19 +12,15 @@ import { UserTagCard } from '../UserTagCard';
 
 interface UserTagProps {
 	showFullName?: boolean
-	userId: string
+	simplifiedUserData?: SimplifiedUser
+	userId?: string
 	variant?: 'inline' | 'tag'
 }
 
 /* * */
 
-export function UserTag({ showFullName = true, userId, variant = 'tag' }: UserTagProps) {
+export function UserTag({ showFullName = true, simplifiedUserData, userId, variant = 'tag' }: UserTagProps) {
 	//
-
-	//
-	// A. Fetch data
-
-	const { data: simplifiedUserData } = useDataSimplifiedUser({ _id: userId });
 
 	//
 	// B. Transform data

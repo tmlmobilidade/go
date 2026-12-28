@@ -8,7 +8,7 @@ import { type PropsWithChildren, useEffect, useState } from 'react';
 import styles from './styles.module.css';
 
 import { Indicator, type IndicatorProps } from '../../display/Indicator';
-import { Label } from '../../display/Label';
+import { Label } from '../../text/Label';
 
 /* * */
 

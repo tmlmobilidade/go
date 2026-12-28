@@ -5,8 +5,6 @@ export * from './DraggableList';
 export * from './Flex';
 export * from './Grid';
 export * from './Group';
-export * from './Section';
 export * from './Space';
 export * from './Spacer';
-export * from './Surface';
 export * from './WhenMode';

@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 
 import styles from './styles.module.css';
 
-import { Label } from '../../display/Label';
+import { Label } from '../../text/Label';
 import { IdTag } from '../IdTag';
 import { Tag } from '../Tag';
 

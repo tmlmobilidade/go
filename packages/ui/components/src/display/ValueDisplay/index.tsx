@@ -4,7 +4,8 @@ import { Skeleton } from '@mantine/core';
 
 import styles from './styles.module.css';
 
-import { Section, type SectionProps, Surface, type SurfaceProps } from '../../layout';
+import { Section, type SectionProps } from '../../layout/Section';
+import { Surface, type SurfaceProps } from '../../layout/Surface';
 
 /* * */
 

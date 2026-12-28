@@ -4,9 +4,9 @@ import { useMemo } from 'react';
 
 import styles from './styles.module.css';
 
-import { Label } from '../../display/Label';
 import { ValueDisplay } from '../../display/ValueDisplay';
-import { type SurfaceProps } from '../../layout';
+import { type SurfaceProps } from '../../layout/Surface';
+import { Label } from '../../text/Label';
 import { Tag, type TagProps } from '../Tag';
 
 /* * */
