@@ -2,7 +2,8 @@
 
 import { useRouteDetailContext } from '@/components/routes/detail/RouteDetail.context';
 import { RoutePathTypeValues, RouteSchema } from '@tmlmobilidade/go-types-offer';
-import { Collapsible, Section, Select, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { Select } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, Section, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 /* * */

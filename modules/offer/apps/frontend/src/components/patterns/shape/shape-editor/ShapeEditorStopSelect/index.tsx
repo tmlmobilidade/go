@@ -5,7 +5,8 @@
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PatternsStopSearchItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { type Stop, type StopId } from '@tmlmobilidade/go-types-infrastructure';
-import { fetchApiData, Select, useToast } from '@tmlmobilidade/ui';
+import { Select } from '@tmlmobilidade/go-ui-components';
+import { fetchApiData, useToast } from '@tmlmobilidade/ui';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
