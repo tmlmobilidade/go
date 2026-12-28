@@ -1,5 +1,8 @@
 'use client';
 
+import namespaceSchoolsEn from '@/i18n/namespaces/schools/en.json' with { type: 'json' };
+import namespaceSchoolsEs from '@/i18n/namespaces/schools/es.json' with { type: 'json' };
+import namespaceSchoolsPt from '@/i18n/namespaces/schools/pt.json' with { type: 'json' };
 import namespaceStopsEn from '@/i18n/namespaces/stops/en.json' with { type: 'json' };
 import namespaceStopsEs from '@/i18n/namespaces/stops/es.json' with { type: 'json' };
 import namespaceStopsPt from '@/i18n/namespaces/stops/pt.json' with { type: 'json' };
@@ -14,6 +17,7 @@ import { i18nResourceKeysEnShared, i18nResourceKeysEsShared, i18nResourceKeysPtS
  */
 export const i18nResourceKeysPt = {
 	...i18nResourceKeysPtShared,
+	schools: namespaceSchoolsPt,
 	stops: namespaceStopsPt,
 } as const;
 
@@ -22,6 +26,7 @@ export const i18nResourceKeysPt = {
  */
 export const i18nResourceKeysEs = {
 	...i18nResourceKeysEsShared,
+	schools: namespaceSchoolsEs,
 	stops: namespaceStopsEs,
 } as const;
 
@@ -30,5 +35,6 @@ export const i18nResourceKeysEs = {
  */
 export const i18nResourceKeysEn = {
 	...i18nResourceKeysEnShared,
+	schools: namespaceSchoolsEn,
 	stops: namespaceStopsEn,
 } as const;

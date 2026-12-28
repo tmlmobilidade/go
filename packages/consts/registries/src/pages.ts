@@ -91,6 +91,10 @@ export const PAGE_REGISTRY = Object.freeze({
 		// BASE
 		BASE: `${getModuleConfig('infrastructure', 'frontend_url')}`,
 
+		// SCHOOLS
+		SCHOOLS_DETAIL: (schoolId: string) => `${getModuleConfig('infrastructure', 'frontend_url')}/schools/${encodeURIComponent(schoolId)}`,
+		SCHOOLS_LIST: `${getModuleConfig('infrastructure', 'frontend_url')}/schools`,
+
 		// STOPS
 		STOPS_DETAIL: (stopId: string) => `${getModuleConfig('infrastructure', 'frontend_url')}/stops/${encodeURIComponent(stopId)}`,
 		STOPS_LIST: `${getModuleConfig('infrastructure', 'frontend_url')}/stops`,
