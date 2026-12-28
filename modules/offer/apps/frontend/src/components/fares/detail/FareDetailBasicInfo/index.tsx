@@ -2,7 +2,8 @@
 
 import { FareSchema } from '@tmlmobilidade/go-types-offer';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { ErrorDisplay, MultiSelect, NumberInput, Section, Select, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { MultiSelect, Select } from '@tmlmobilidade/go-ui-components';
+import { ErrorDisplay, NumberInput, Section, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useFaresAgenciesData } from '../../shared/use-fares-agencies-data';
