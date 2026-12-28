@@ -40,10 +40,12 @@ interface PathStopEntry {
 /* * */
 
 function createStopPoint(pathItem: PatternsDetailPathItem): RoutePreviewPoint {
+	const position = pathItem.stop?.stop_position ?? pathItem.stop;
+
 	return {
 		key: `stop:${pathItem._id}`,
-		lat: pathItem.stop?.latitude ?? 0,
-		lon: pathItem.stop?.longitude ?? 0,
+		lat: position?.latitude ?? 0,
+		lon: position?.longitude ?? 0,
 		type: 'break',
 	};
 }

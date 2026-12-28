@@ -8,4 +8,5 @@ export * from './road-type.js';
 export * from './shelter.js';
 export * from './stop-area.js';
 export * from './stop-id.js';
+export * from './stop-position.js';
 export * from './stop.js';

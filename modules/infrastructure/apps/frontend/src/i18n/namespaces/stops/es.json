@@ -187,8 +187,22 @@
 			},
 			"title": "Refugio"
 		},
+		"StopsDetailPosition": {
+			"edit": "Editar punto de paso",
+			"help": "Indican el punto de la calzada por el que pasa el autobús y se usan para calcular el recorrido. Si no se indican, se usan las coordenadas de la parada.",
+			"source_manual": "Definida manualmente",
+			"source_osm": "Importada de OpenStreetMap",
+			"title": "Coordenadas de paso del autobús",
+			"uses_stop_coordinates": "Alineadas con las coordenadas de la parada"
+		},
+		"StopsDetailPositionModal": {
+			"clear": "Usar el lugar de espera",
+			"instructions": "Haz clic en la calzada o introduce las coordenadas del punto que se usará para calcular el recorrido.",
+			"save": "Guardar punto de paso",
+			"title": "Editar punto de paso"
+		},
 		"StopsDetailUpdateCoordinates": {
-			"coordinates": "Coordenadas",
+			"coordinates": "Coordenadas de la parada",
 			"edit_link": "Editar",
 			"not_available": "N/A",
 			"open_in_google_maps": "Abrir en Google Maps"

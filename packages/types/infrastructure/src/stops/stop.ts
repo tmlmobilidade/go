@@ -6,6 +6,7 @@ import { StopFlagSchema } from '@/stops/flag.js';
 import { StopJurisdictionSchema } from '@/stops/jurisdiction.js';
 import { StopShelterSchema } from '@/stops/shelter.js';
 import { StopIdSchema } from '@/stops/stop-id.js';
+import { StopPositionSchema } from '@/stops/stop-position.js';
 import { LatitudeSchema, LongitudeSchema } from '@tmlmobilidade/go-types-geo';
 import { LocationSchema } from '@tmlmobilidade/go-types-locations';
 import { BaseDocumentSchema, CommentSchema, LifecycleStatusSchema, partialWithoutDefaults } from '@tmlmobilidade/go-types-shared';
@@ -38,6 +39,8 @@ export const StopSchema = BaseDocumentSchema.extend({
 	latitude: LatitudeSchema,
 	location: LocationSchema,
 	longitude: LongitudeSchema,
+	// Missing positions are eligible for OSM import. Null represents an explicit clear.
+	stop_position: StopPositionSchema.nullable().optional(),
 
 	//
 	// Shelter
