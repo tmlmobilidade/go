@@ -27,3 +27,17 @@
 	line-height: 1.2;
 	color: #000;
 }
+
+.anchoredTarget {
+	width: 14px;
+	height: 14px;
+	pointer-events: none;
+	background: var(--color-primary);
+	border: 2px solid var(--color-secondary);
+	border-radius: 50%;
+	box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+}
+
+.anchoredDropdown {
+	pointer-events: auto;
+}

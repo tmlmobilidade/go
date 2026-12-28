@@ -10,7 +10,6 @@ import styles from './styles.module.css';
 
 import { useShapeEditorContext } from '../ShapeEditor.context';
 import { ShapeEditorContent } from '../ShapeEditorContent';
-import { ShapeEditorFooter } from '../ShapeEditorFooter';
 
 /* * */
 
@@ -48,11 +47,6 @@ export function ShapeEditor() {
 				{/* Scrollable Content */}
 				<div className={styles.content}>
 					<ShapeEditorContent />
-				</div>
-
-				{/* Footer */}
-				<div className={styles.footer}>
-					<ShapeEditorFooter />
 				</div>
 
 				{/* Migration Warning Modal */}

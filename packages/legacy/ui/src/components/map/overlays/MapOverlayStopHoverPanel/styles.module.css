@@ -1,0 +1,10 @@
+/* Invisible anchor: map layers already render the stop; this only positions the popover. */
+.target {
+	width: 1px;
+	height: 1px;
+	pointer-events: none;
+}
+
+.dropdown {
+	pointer-events: auto;
+}

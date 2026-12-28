@@ -1,0 +1,11 @@
+.popup {
+	width: 100%;
+}
+
+.sequence {
+	color: var(--color-system-text-200);
+}
+
+.hint {
+	color: var(--color-system-text-300);
+}

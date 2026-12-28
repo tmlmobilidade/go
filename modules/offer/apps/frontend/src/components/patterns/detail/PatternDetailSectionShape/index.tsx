@@ -4,11 +4,15 @@ import StatCard from '@/components/common/StatCard';
 import { useLinesListContext } from '@/components/lines/list/LinesList.context';
 import { usePatternDetailContext } from '@/components/patterns/detail/PatternDetail.context';
 import { openGtfsImportModal } from '@/components/patterns/detail/PatternDetailSectionGtfs/GtfsImport.modal';
+import { ShapeEditorMapStopPopup } from '@/components/patterns/shape/shape-editor/ShapeEditorMapStopPopup';
 import { ShapeEditorModal } from '@/components/patterns/shape/shape-editor/ShapeEditor.modal';
+import { buildPathStopsById } from '@/utils/build-path-stops-by-id';
 import { IconFileZip, IconShape } from '@tabler/icons-react';
 import { type PatternsDetail } from '@tmlmobilidade/go-offer-pckg-types';
-import { Button, Collapsible, Grid, MapOverlayPatternShape, MapView, Section, useToast } from '@tmlmobilidade/ui';
-import { useEffect, useMemo, useState } from 'react';
+import { formatDistanceMeters } from '@tmlmobilidade/go-utils-offer';
+import { Button, Collapsible, Grid, MapOverlayPatternShape, type MapOverlayPatternShapeStopsDataProps, MapView, Section, useToast } from '@tmlmobilidade/ui';
+import { type Feature, type Point } from 'geojson';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 /* * */
@@ -30,8 +34,7 @@ export function PatternDetailSectionShape() {
 
 	const shapeExtensionCardValue = useMemo(() => {
 		if (!patternDetailContext.data.shape?.extension) return null;
-		if (patternDetailContext.data.shape?.extension > 1000) return `${(patternDetailContext.data.shape.extension / 1000).toFixed(3)} km`;
-		else return `${patternDetailContext.data.shape.extension} m`;
+		return formatDistanceMeters(patternDetailContext.data.shape.extension, { kmFractionDigits: 3 });
 	}, [patternDetailContext.data]);
 
 	const agencyData = useMemo(() => {
@@ -44,6 +47,24 @@ export function PatternDetailSectionShape() {
 		const shapeCostRaw = shapeExtensionInKm * agencyData.financials.price_per_km;
 		return `${shapeCostRaw.toFixed(2)} €`;
 	}, [agencyData, patternDetailContext.data]);
+
+	const pathStopsById = useMemo(
+		() => buildPathStopsById(patternDetailContext.data.path),
+		[patternDetailContext.data.path],
+	);
+
+	const patternStopCount = patternDetailContext.geojson.pattern_stops?.features.length ?? 0;
+
+	const renderSequenceStopPopup = useCallback((feature: Feature<Point, MapOverlayPatternShapeStopsDataProps>) => (
+		<ShapeEditorMapStopPopup
+			canEdit={false}
+			isLoading={false}
+			mode="view"
+			sequence={feature.properties.sequence}
+			sequenceCount={patternStopCount}
+			stop={pathStopsById.get(feature.properties.id) ?? null}
+		/>
+	), [pathStopsById, patternStopCount]);
 
 	//
 	// C. Handle actions
@@ -94,6 +115,7 @@ export function PatternDetailSectionShape() {
 						id="pattern-shape"
 						lineColor={patternDetailContext.data.typologyData?.color || undefined}
 						lineData={patternDetailContext.geojson.pattern_line}
+						renderStopPopup={renderSequenceStopPopup}
 						stopsData={patternDetailContext.geojson.pattern_stops}
 					/>
 				</MapView>

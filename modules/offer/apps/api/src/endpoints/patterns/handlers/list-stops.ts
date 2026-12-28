@@ -1,30 +1,33 @@
 /* * */
 
-import { createPatternStopsSearchFilter, PATTERN_STOPS_SEARCH_PROJECTION } from '@/utils/pattern-stops-search.js';
-import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
+import { type FastifyReply, type FastifyRequest, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
-import { type PatternsStopSearchItem, PatternsStopSearchItemSchema, type PatternsStopSearchQuery, PatternsStopSearchQuerySchema } from '@tmlmobilidade/go-offer-pckg-types';
+import { locationPermissionMatch } from '@tmlmobilidade/go-interfaces-locationsdb';
+import { type PatternsStopListItem, PatternsStopListItemSchema } from '@tmlmobilidade/go-offer-pckg-types';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 
 /**
- * Searches Stops by ID or name and returns a bounded list of compact results.
+ * Returns compact map and search data for Stops readable through the user's location permissions.
  * @param request The request object
  * @param reply The reply object
  */
-export async function listPatternsStopsHandler(request: FastifyRequest<{ Querystring: PatternsStopSearchQuery }>, reply: FastifyReply<PatternsStopSearchItem[]>) {
+export async function listPatternsStopsHandler(request: FastifyRequest, reply: FastifyReply<PatternsStopListItem[]>) {
 	//
 
-	const parsedQuery = PatternsStopSearchQuerySchema.safeParse(request.query);
-	if (!parsedQuery.success) {
-		return sendErrorApiResponse(reply, { error: parsedQuery.error, status_code: '400' });
-	}
+	const locationAccess = PermissionCatalog.getPermissionResourceAccess({
+		checks: [{ action: PermissionCatalog.all.stops.actions.read, scope: PermissionCatalog.all.stops.scope }],
+		permissions: request.permissions,
+		resource_key: 'location_ids',
+	});
+
+	if (!locationAccess.allowAll && !locationAccess.values.length) return sendSuccessApiResponse(reply, []);
 
 	const foundStops = await goDb.infrastructure.stops.findMany(
-		createPatternStopsSearchFilter(parsedQuery.data.query),
+		locationAccess.allowAll ? {} : locationPermissionMatch(locationAccess.values),
 		{
-			limit: parsedQuery.data.limit,
-			projection: PATTERN_STOPS_SEARCH_PROJECTION,
+			projection: Object.fromEntries(Object.keys(PatternsStopListItemSchema.shape).map(key => [key, 1])),
 		},
 	);
 
-	return sendSuccessApiResponse(reply, PatternsStopSearchItemSchema.array().parse(foundStops));
+	return sendSuccessApiResponse(reply, PatternsStopListItemSchema.array().parse(foundStops));
 }

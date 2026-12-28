@@ -2,6 +2,7 @@ export * from './MapOverlayGeofences';
 export * from './MapOverlayMultipleStops';
 export * from './MapOverlayObservedPath';
 export * from './MapOverlayPatternShape';
+export * from './MapOverlayStopHoverPanel';
 export * from './MapOverlayPins';
 export * from './MapOverlayPolygon';
 export * from './MapOverlayScheduledPath';

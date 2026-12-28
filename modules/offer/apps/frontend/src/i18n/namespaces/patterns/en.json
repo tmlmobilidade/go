@@ -112,14 +112,28 @@
 		"RuleCreateSchedule": {
 			"timepoint_example": "E.g. 08:30 or 0830 + Enter"
 		},
+		"ShapeEditorMapStopPopup": {
+			"add_to_route": "Add to route",
+			"remove_from_route": "Remove from route",
+			"sequence_position": "Stop {sequence} of {count}",
+			"shape_not_editable": "Recalculate the route before editing stops."
+		},
 		"ShapeEditorContent": {
 			"add_detour_failed": "Could not add detour",
+			"add_stop_failed": "Could not add stop",
+			"add_stop_far_from_route": "Stop is about {distance} from the shape. Position was estimated — use undo if wrong.",
+			"add_stop_success": "Stop added to the sequence",
 			"detour_error": "Error adding detour",
 			"missing_segment": "Could not identify the segment between stops.",
-			"not_editable_shape": "This shape is not ready for detours. Recalculate the route first."
+			"not_editable_shape": "This shape is not ready for detours. Recalculate the route first.",
+			"loading_stops": "Loading stops",
+			"show_stops": "Show stops"
 		},
 		"ShapeEditorStopSelect": {
+			"agencies": "Operators",
 			"load_stop_error": "Error loading stop",
+			"min_search_hint": "Type at least 2 characters",
+			"no_results": "No stops found",
 			"search_stop": "Search stops…"
 		},
 		"ShapeEditorStopsItem": {
