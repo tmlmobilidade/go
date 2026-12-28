@@ -1,7 +1,7 @@
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { getRequiredEnv } from '../../utils/get-required-env.js';
 import { TOKEN_TIMEOUT_MS, TokenResponse } from './types.js';
+import { getRequiredEnv } from './utils/get-required-env.js';
 
 let ACCESS_TOKEN: string | undefined;
 let TOKEN_EXPIRES_AT = 0;

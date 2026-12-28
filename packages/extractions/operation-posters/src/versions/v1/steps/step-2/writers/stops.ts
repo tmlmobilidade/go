@@ -5,7 +5,7 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { GtfsHitouchStopsSchema } from '../../../gtfs-types/stops/stops.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
-import { yieldToEventLoop } from '../../../utils/yield-to-event-loop.js';
+import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 

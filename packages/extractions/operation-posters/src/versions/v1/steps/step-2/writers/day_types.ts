@@ -5,7 +5,7 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { type GtfsHitouchDayTypesExt } from '../../../gtfs-types/day-types-ext/day-types-ext.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
 import { type PosterPeriodSection } from '../../../types/interfaces.js';
-import { yieldToEventLoop } from '../../../utils/yield-to-event-loop.js';
+import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 

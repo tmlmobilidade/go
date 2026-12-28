@@ -6,7 +6,7 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { type GtfsHitouchShapesExt } from '../../../gtfs-types/shapes-ext/shapes-ext.js';
 import { GtfsHitouchShapesSchema } from '../../../gtfs-types/shapes/shapes.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
-import { yieldToEventLoop } from '../../../utils/yield-to-event-loop.js';
+import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 

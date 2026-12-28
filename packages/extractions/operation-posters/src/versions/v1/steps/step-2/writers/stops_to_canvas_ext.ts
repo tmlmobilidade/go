@@ -8,7 +8,7 @@ import { type OperationPostersV1Context } from '../../context/type.js';
 import { type StopRouteDirection } from '../../../types/interfaces.js';
 import { buildStopCanvasTargets } from '../../../utils/canvas/build-stop-canvas-targets.js';
 import { filterStopCanvasRoutes } from '../../../utils/canvas/filter-stop-canvas-routes.js';
-import { yieldToEventLoop } from '../../../utils/yield-to-event-loop.js';
+import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 

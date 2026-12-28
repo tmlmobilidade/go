@@ -7,7 +7,7 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { GtfsHitouchRoutesSchema } from '../../../gtfs-types/routes/routes.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
 import { getPosterRouteId } from '../../../utils/get-poster-route-id.js';
-import { yieldToEventLoop } from '../../../utils/yield-to-event-loop.js';
+import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 

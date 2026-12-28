@@ -1,6 +1,6 @@
-import { getRequiredEnv } from '../../utils/get-required-env.js';
 import { generateToken } from './generate-token.js';
 import { PDFStatus, STATUS_TIMEOUT_MS } from './types.js';
+import { getRequiredEnv } from './utils/get-required-env.js';
 
 /**
 * Gets the status of a PDF generation in the API.
