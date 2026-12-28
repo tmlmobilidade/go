@@ -1,6 +1,7 @@
 'use client';
 
-import { Collapsible, Grid, MultiSelect, Section, Select, StandardFormController } from '@tmlmobilidade/ui';
+import { MultiSelect, Select } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, Grid, Section, StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useUsersOrganizationsData } from '../../shared/use-users-organizations-data';
