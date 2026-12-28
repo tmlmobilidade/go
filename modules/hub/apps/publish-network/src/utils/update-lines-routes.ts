@@ -1,8 +1,8 @@
 /* * */
 
-import { getQualifiedLineId } from '@tmlmobilidade/go-hub-pckg-utils';
 import { type HubV1ApiLine, type HubV1ApiRoute, type HubV1GtfsRoutes, type HubV1GtfsTrips } from '@tmlmobilidade/go-types-hub';
 import { HexColorSchema } from '@tmlmobilidade/go-types-shared';
+import { getQualifiedLineId } from '@tmlmobilidade/go-utils-gtfs-export';
 
 import { type NetworkContext } from '../types/network.js';
 import { type parseTripPath } from './parse-trip-path.js';
