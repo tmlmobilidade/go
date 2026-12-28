@@ -36,7 +36,7 @@ export async function operationPostersV1Extraction(context: ExtractionTaskContex
 	//
 	// Move the final output ZIP to the designated output path
 
-	fs.renameSync(stepsContext.step_3.output_zip_path, context.output_path);
+	fs.renameSync(stepsContext.step_3.workdir.path, context.output_path);
 
 	//
 	// Return the output file path as part of the extraction result

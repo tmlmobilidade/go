@@ -78,9 +78,9 @@ export async function step3(extraction: OperationPostersV1Extraction, stepsConte
 	if (!response.body) throw new Error('Poster ZIP download returned no body.');
 
 	//
-	// Write the plan posters to the output file
+	// Write the plan posters to the workdir file
 
-	await pipeline(response.body, fs.createWriteStream(context.output_path));
+	await pipeline(response.body, fs.createWriteStream(stepsContext.step_3.workdir.path));
 
 	//
 	// Request the Hitouch API and send the GTFS file.
