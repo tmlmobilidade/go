@@ -24,7 +24,7 @@ export function VehiclesCreateHeader() {
 	return (
 		<Toolbar>
 			<CloseButton onClick={closeVehiclesCreateModal} type="close" />
-			<Tag label={t('default:vehicles.create.VehiclesCreateHeader.title')} variant="secondary" />
+			<Tag label={t('vehicles:create.VehiclesCreateHeader.title')} variant="secondary" />
 			<Spacer />
 			<CreateButton
 				isDisabled={!capabilities.createEnabled}

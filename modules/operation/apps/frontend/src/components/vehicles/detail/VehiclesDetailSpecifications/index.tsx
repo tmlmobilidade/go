@@ -1,8 +1,10 @@
 'use client';
 
-import { CreateVehicleSchema, VehicleEmissionValues, VehiclePropulsionValues, VehicleTypeValues } from '@tmlmobilidade/go-types-operation';
-import { Collapsible, Grid, NumberInput, Section, Select, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { VehicleEmissionValues, VehiclePropulsionValues, VehicleTypeValues } from '@tmlmobilidade/go-types-operation';
+import { Collapsible, Section, Select, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
+
+import styles from '../VehiclesDetail/styles.module.css';
 
 import { useVehiclesDetailFormContext } from '../VehiclesDetailForm.context';
 
@@ -14,126 +16,66 @@ export function VehiclesDetailSpecifications() {
 	//
 	// A. Setup variables
 
-	const { t } = useTranslation();
-
+	const { t } = useTranslation('vehicles', { keyPrefix: 'detail.VehiclesDetailSpecifications' });
+	const { t: tEnums } = useTranslation('vehicle-enums');
 	const { capabilities, form } = useVehiclesDetailFormContext();
+
+	const selectFields = [
+		{ data: VehicleTypeValues.map(value => ({ label: tEnums(`vehicle_type.${value}`), value })), name: 'vehicle_type' },
+		{ data: VehiclePropulsionValues.map(value => ({ label: tEnums(`propulsion.${value}`), value })), name: 'propulsion' },
+		{ data: VehicleEmissionValues.map(value => ({ label: tEnums(`emission.${value}`), value })), name: 'emission' },
+	] as const;
 
 	//
 	// B. Render components
 
 	return (
-		<Collapsible
-			description={t('default:vehicles.detail.VehiclesDetailSpecifications.description')}
-			title={t('default:vehicles.detail.VehiclesDetailSpecifications.title')}
-		>
+		<Collapsible title={t('title')} defaultOpen>
 			<Section>
-				<Grid columns="ab" gap="md">
-					<StandardFormController
-						control={form.control}
-						name="make"
-						render={({ field, fieldState }) => (
-							<TextInput
-								error={fieldState.error?.message}
-								label={t('default:vehicles.detail.VehiclesDetailSpecifications.fields.make.label')}
-								onChange={e => field.onChange(e.currentTarget.value)}
-								readOnly={!capabilities.editEnabled}
-								value={field.value ?? ''}
-								withAsterisk={!CreateVehicleSchema.shape.make.isOptional()}
-							/>
-						)}
-					/>
-					<StandardFormController
-						control={form.control}
-						name="model"
-						render={({ field, fieldState }) => (
-							<TextInput
-								error={fieldState.error?.message}
-								label={t('default:vehicles.detail.VehiclesDetailSpecifications.fields.model.label')}
-								onChange={e => field.onChange(e.currentTarget.value)}
-								readOnly={!capabilities.editEnabled}
-								value={field.value ?? ''}
-								withAsterisk={!CreateVehicleSchema.shape.model.isOptional()}
-							/>
-						)}
-					/>
-					<StandardFormController
-						control={form.control}
-						name="available_seats"
-						render={({ field, fieldState }) => (
-							<NumberInput
-								error={fieldState.error?.message}
-								label={t('default:vehicles.detail.VehiclesDetailSpecifications.fields.available_seats.label')}
-								onChange={field.onChange}
-								readOnly={!capabilities.editEnabled}
-								value={field.value ?? undefined}
-							/>
-						)}
-					/>
-					<StandardFormController
-						control={form.control}
-						name="available_standing"
-						render={({ field, fieldState }) => (
-							<NumberInput
-								error={fieldState.error?.message}
-								label={t('default:vehicles.detail.VehiclesDetailSpecifications.fields.available_standing.label')}
-								onChange={field.onChange}
-								readOnly={!capabilities.editEnabled}
-								value={field.value ?? undefined}
-							/>
-						)}
-					/>
-					<StandardFormController
-						control={form.control}
-						name="typology"
-						render={({ field, fieldState }) => (
-							<Select
-								error={fieldState.error?.message}
-								label={t('default:vehicles.detail.VehiclesDetailSpecifications.fields.typology.label')}
-								onChange={field.onChange}
-								readOnly={!capabilities.editEnabled}
-								value={field.value}
-								data={VehicleTypeValues.map(value => ({
-									label: t(`default:vehicles.shared.typology.${value}`),
-									value,
-								}))}
-							/>
-						)}
-					/>
-					<StandardFormController
-						control={form.control}
-						name="propulsion"
-						render={({ field, fieldState }) => (
-							<Select
-								error={fieldState.error?.message}
-								label={t('default:vehicles.detail.VehiclesDetailSpecifications.fields.propulsion.label')}
-								onChange={field.onChange}
-								readOnly={!capabilities.editEnabled}
-								value={field.value}
-								data={VehiclePropulsionValues.map(value => ({
-									label: t(`default:vehicles.shared.propulsion.${value}`),
-									value,
-								}))}
-							/>
-						)}
-					/>
-					<StandardFormController
-						control={form.control}
-						name="emission"
-						render={({ field, fieldState }) => (
-							<Select
-								error={fieldState.error?.message}
-								label={t('default:vehicles.detail.VehiclesDetailSpecifications.fields.emission.label')}
-								onChange={field.onChange}
-								readOnly={!capabilities.editEnabled}
-								value={field.value}
-								data={VehicleEmissionValues.map(value => ({
-									label: t(`default:vehicles.shared.emission.${value}`),
-									value,
-								}))}
-							/>
-						)}
-					/>
-				</Grid>
+				<div className={styles.specifications}>
+					{(['make', 'model'] as const).map(name => (
+						<StandardFormController
+							key={name}
+							control={form.control}
+							name={name}
+							render={({ field, fieldState }) => (
+								<TextInput
+									ref={field.ref}
+									error={fieldState.error?.message}
+									label={t(`fields.${name}.label`)}
+									onBlur={field.onBlur}
+									onChange={event => field.onChange(event.currentTarget.value)}
+									placeholder={t(`fields.${name}.placeholder`)}
+									readOnly={!capabilities.editEnabled}
+									value={field.value ?? ''}
+									withAsterisk
+								/>
+							)}
+						/>
+					))}
+					{selectFields.map(({ data, name }) => (
+						<StandardFormController
+							key={name}
+							control={form.control}
+							name={name}
+							render={({ field, fieldState }) => (
+								<Select
+									ref={field.ref}
+									clearable={false}
+									data={data}
+									error={fieldState.error?.message}
+									label={t(`fields.${name}.label`)}
+									onBlur={field.onBlur}
+									onChange={field.onChange}
+									placeholder={t(`fields.${name}.placeholder`)}
+									readOnly={!capabilities.editEnabled}
+									value={field.value ?? null}
+									withAsterisk
+								/>
+							)}
+						/>
+					))}
+				</div>
 			</Section>
 		</Collapsible>
 	);

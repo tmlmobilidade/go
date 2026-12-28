@@ -7,6 +7,7 @@ import { extractOfferZonesV1 } from '@tmlmobilidade/go-extractions-offer-zones';
 import { extractOperationAlertsV1 } from '@tmlmobilidade/go-extractions-operation-alerts';
 import { operationPostersV1Extraction } from '@tmlmobilidade/go-extractions-operation-posters';
 import { operationRidesV1Extraction, operationRidesV2Extraction, operationRidesV3Extraction } from '@tmlmobilidade/go-extractions-operation-rides';
+import { operationVehiclesV1Extraction } from '@tmlmobilidade/go-extractions-operation-vehicles';
 import { type Extraction, type ExtractionTaskContext, type ExtractionTaskResult } from '@tmlmobilidade/go-types-extractions';
 
 /* * */
@@ -22,4 +23,5 @@ export const VERSIONS_MAP: Record<Extraction['version'], (context: ExtractionTas
 	'operation-rides-v1': operationRidesV1Extraction,
 	'operation-rides-v2': operationRidesV2Extraction,
 	'operation-rides-v3': operationRidesV3Extraction,
+	'operation-vehicles-v1': operationVehiclesV1Extraction,
 };
