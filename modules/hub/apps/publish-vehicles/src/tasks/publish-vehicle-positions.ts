@@ -1,6 +1,5 @@
 /* * */
 
-import { getQualifiedPatternId, getQualifiedRouteId, getQualifiedShapeId, getQualifiedTripId, getQualifiedVehicleId } from '@tmlmobilidade/go-hub-pckg-utils';
 import { cacheDb } from '@tmlmobilidade/go-interfaces-cachedb';
 import { labDb } from '@tmlmobilidade/go-interfaces-labdb';
 import { type GtfsRtFeedEntity, GtfsRtFeedEntitySchema, type GtfsRtFeedMessage, GtfsRtFeedMessageSchema } from '@tmlmobilidade/go-types-gtfs-rt';
@@ -10,6 +9,7 @@ import { DegreesSchema, OperationalDateIntSchema, toCalendarDate, UnixSecondsSch
 import { type SimplifiedVehicleEvent } from '@tmlmobilidade/go-types-vehicle-events';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { calculateBearingInDegrees, getDistanceBetweenPositions } from '@tmlmobilidade/go-utils-geo';
+import { getQualifiedPatternId, getQualifiedRouteId, getQualifiedShapeId, getQualifiedTripId, getQualifiedVehicleId } from '@tmlmobilidade/go-utils-gtfs-export';
 import { sqlPath } from '@tmlmobilidade/go-utils-sql';
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 
@@ -19,8 +19,7 @@ import { getVehiclesMetadataMap } from '../utils/get-vehicles-metadata-map.js';
 
 type QueryResult =
   Pick<Ride, 'direction_id' | 'operational_date' | 'plan_id' | 'route_id' | 'route_short_name' | 'shape_id'>
-  & Pick<SimplifiedVehicleEvent,
-  | '_id'
+  & Pick<SimplifiedVehicleEvent, | '_id'
   | 'agency_id'
   | 'bearing'
   | 'created_at'
@@ -32,8 +31,7 @@ type QueryResult =
   | 'speed'
   | 'stop_id'
   | 'trip_id'
-  | 'vehicle_id'
-  >
+  | 'vehicle_id'>
   & { ride_id: string };
 
 /* * */
