@@ -5,9 +5,9 @@ import { type GtfsStrictV30SQLTables, importGtfsToDatabase } from '@tmlmobilidad
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 import fs from 'node:fs';
 
-import { CalendarService } from '../../types/interfaces.js';
 import { type OperationPostersV1Context } from '../context/type.js';
 import { createHitouchZip } from './create-hitouch-zip.js';
+import { type CalendarService } from './types.js';
 import { buildShapeExtensions } from './utils/build-shape-extensions.js';
 import { buildPeriodSections } from './utils/calendar/build-period-sections.js';
 import { exportAgencyFile } from './writers/agency.js';
