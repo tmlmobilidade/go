@@ -1,9 +1,9 @@
 /* * */
 
-import { getQualifiedRouteId, getQualifiedTripId } from '@tmlmobilidade/go-hub-pckg-utils';
 import { labDb } from '@tmlmobilidade/go-interfaces-labdb';
 import { type GtfsRtEntitySelector } from '@tmlmobilidade/go-types-gtfs-rt';
 import { type Alert, type Ride } from '@tmlmobilidade/go-types-operation';
+import { getQualifiedRouteId, getQualifiedTripId } from '@tmlmobilidade/go-utils-gtfs-export';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */

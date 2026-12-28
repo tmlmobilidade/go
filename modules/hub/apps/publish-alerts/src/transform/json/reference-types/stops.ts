@@ -1,8 +1,8 @@
 /* * */
 
-import { getQualifiedLineId } from '@tmlmobilidade/go-hub-pckg-utils';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { type Alert, type AlertReference } from '@tmlmobilidade/go-types-operation';
+import { getQualifiedLineId } from '@tmlmobilidade/go-utils-gtfs-export';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */

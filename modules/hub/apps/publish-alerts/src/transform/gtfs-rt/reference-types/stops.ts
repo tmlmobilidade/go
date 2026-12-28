@@ -1,12 +1,12 @@
 /* * */
 
-import { getQualifiedRouteId } from '@tmlmobilidade/go-hub-pckg-utils';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { labDb } from '@tmlmobilidade/go-interfaces-labdb';
 import { type GtfsRtEntitySelector } from '@tmlmobilidade/go-types-gtfs-rt';
 import { type Alert } from '@tmlmobilidade/go-types-operation';
 import { UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
+import { getQualifiedRouteId } from '@tmlmobilidade/go-utils-gtfs-export';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 /* * */
