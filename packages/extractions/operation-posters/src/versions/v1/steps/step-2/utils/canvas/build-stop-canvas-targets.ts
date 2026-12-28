@@ -11,7 +11,7 @@ import { getPosterRouteId } from '../get-poster-route-id.js';
 /* * */
 
 /** Choose a Canvas profile from all routes serving each stop. */
-export function buildStopCanvasTargets(rows: StopRouteDirection[], config: Pick<OperationPostersV1ExtractionProperties, 'canvas_profile' | 'filters'>): GtfsHitouchStopsToCanvasExt[] {
+export function buildStopCanvasTargets(rows: StopRouteDirection[], properties: Pick<OperationPostersV1ExtractionProperties, 'canvas_profile' | 'filters'>): GtfsHitouchStopsToCanvasExt[] {
 	//
 
 	//
@@ -35,10 +35,9 @@ export function buildStopCanvasTargets(rows: StopRouteDirection[], config: Pick<
 
 	const targets: GtfsHitouchStopsToCanvasExt[] = [];
 	for (const [stopId, stop] of stops) {
-		// TODO: Check if user select to export all stops
-		const canvasProfile = config.canvas_profile === 'auto'
+		const canvasProfile = properties.filters.mode === 'stops' && properties.canvas_profile === 'auto'
 			? getAutomaticCanvasProfile(stop.routes.size, stop.stopCount)
-			: config.canvas_profile;
+			: properties.canvas_profile;
 
 		for (const directionId of stop.directions) {
 			targets.push({ canvas_profile: canvasProfile, direction_id: directionId, stop_id: stopId });
@@ -49,5 +48,6 @@ export function buildStopCanvasTargets(rows: StopRouteDirection[], config: Pick<
 	// Return stop canvas targets
 
 	Logger.info({ message: `Built ${targets.length} stop canvas targets for ${stops.size} stops.` });
+
 	return targets;
 }
