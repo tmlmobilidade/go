@@ -6,7 +6,6 @@ import { hasPermission } from '@tmlmobilidade/go-types-permissions';
 import { fetchApiData, openExtractionsListModal, type StandardFormContextValue, useExtractionsListData, useHandleAction, useMePermissions, useStandardForm, useStandardFormCapabilities, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
 
-import { usePlansListFilterAgency } from '../../../../list/filters/PlansListFilterAgency/use-plans-list-filter-agency';
 import { closePostersExtractModal } from '../../PostersExtract.modal';
 
 /* * */
@@ -30,8 +29,6 @@ export function PostersExtractV1FormContextProvider({ children }: PropsWithChild
 	const { data: mePermissions } = useMePermissions();
 
 	const { mutate } = useExtractionsListData();
-
-	const filterAgency = usePlansListFilterAgency();
 
 	//
 	// B. Setup form
