@@ -1,6 +1,6 @@
 /* * */
 
-import { type ExportHitouchConfig } from '../../types/export-hitouch-config.js';
+import { type ExportHitouchConfig } from '../../steps/step-3/export-hitouch-config.js';
 
 /* * */
 

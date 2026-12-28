@@ -1,13 +1,13 @@
 /* * */
 
-import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { type ExtractionTaskContext, type ExtractionTaskResult, type OperationPostersV1Extraction, OperationPostersV1ExtractionPropertiesSchema } from '@tmlmobilidade/go-types-extractions';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
-import fs from 'node:fs';
-import path from 'node:path';
-import { pipeline } from 'node:stream/promises';
+import fs from 'fs';
 
-import { generatePlanDownload } from './generate-plan-download.js';
+import { initOperationPostersV1StepsContext } from './steps/context/init-steps-context.js';
+import { step1 } from './steps/step-1/task.js';
+import { step2 } from './steps/step-2/task.js';
+import { step3 } from './steps/step-3/task.js';
 
 /* * */
 
@@ -20,51 +20,26 @@ export async function operationPostersV1Extraction(context: ExtractionTaskContex
 	const properties = OperationPostersV1ExtractionPropertiesSchema.parse(extraction.properties);
 
 	//
-	// Find the selected plans and validate them
+	// Initiate the extraction context for the operation posters V1 process
 
-	const plans = await goDb.operation.plans.findMany({
-		_id: { $in: properties.plan_ids },
-		agency_id: { $in: properties.agency_ids },
-	});
-
-	if (!plans.length) {
-		throw new Error('No selected plans found for the selected agencies.');
-	}
+	const stepsContext = initOperationPostersV1StepsContext();
 
 	//
-	// Set the attachment name
+	// Run each step in sequence
 
-	context.attachment_name = `posters-v1-${extraction._id}.zip`;
+	await step1(extraction, stepsContext);
 
-	//
-	// Export the plans posters
+	await step2(extraction, stepsContext);
 
-	const downloadUrl = await generatePlanDownload(plans, extraction._id, {
-		canvas_profile: properties.canvas_profile ?? 'auto',
-		content: properties.content,
-		filter_mode: properties.filter_mode,
-		line_ids: properties.line_ids ?? [],
-		start_date: properties.start_date,
-		stop_ids: properties.stop_ids ?? [],
-	});
+	await step3(extraction, stepsContext);
 
 	//
-	// Download the plan posters
+	// Move the final output ZIP to the designated output path
 
-	const outputFilePath = path.join(context.output_path, `posters-${extraction._id}.zip`);
-
-	const response = await fetch(downloadUrl);
-
-	if (!response.ok) throw new Error(`Poster ZIP download failed: HTTP ${response.status}.`);
-	if (!response.body) throw new Error('Poster ZIP download returned no body.');
-
-	//
-	// Write the plan posters to the output file
-
-	await pipeline(response.body, fs.createWriteStream(outputFilePath));
+	fs.renameSync(stepsContext.step_3.output_zip_path, context.output_path);
 
 	//
 	// Return the output file path as part of the extraction result
 
-	Logger.success(`Exported ${plans.length} plans posters in extraction ${extraction._id}.`);
+	Logger.success(`Exported ${properties.plan_ids.length} plans posters in extraction ${extraction._id}.`);
 }

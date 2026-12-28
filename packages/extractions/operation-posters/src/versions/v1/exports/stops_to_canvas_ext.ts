@@ -2,8 +2,8 @@
 
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Context, type OperationPostersV1Tables } from '../types/context.js';
-import { type ExportHitouchConfig } from '../types/export-hitouch-config.js';
+import { type OperationPostersV1Context, type OperationPostersV1Tables } from '../steps/context/type.js';
+import { type ExportHitouchConfig } from '../steps/step-3/export-hitouch-config.js';
 import { type StopRouteDirection } from '../types/interfaces.js';
 import { buildStopCanvasTargets } from '../utils/canvas/build-stop-canvas-targets.js';
 import { filterStopCanvasRoutes } from '../utils/canvas/filter-stop-canvas-routes.js';

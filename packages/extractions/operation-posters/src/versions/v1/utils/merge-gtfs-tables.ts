@@ -1,6 +1,6 @@
 /* * */
 
-import { type OperationPostersV1Tables } from '../types/context.js';
+import { type OperationPostersV1Tables } from '../steps/context/type.js';
 import { getPosterRouteId } from './get-poster-route-id.js';
 import { quoteIdentifier } from './quote-identifier.js';
 

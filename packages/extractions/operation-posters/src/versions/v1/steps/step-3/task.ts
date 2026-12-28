@@ -5,6 +5,7 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import fs from 'fs';
 import { pipeline } from 'stream/promises';
 
+import { type OperationPostersV1Context } from '../context/type.js';
 import { generateParametersJson } from './generate-parameters.js';
 import { generatePDF } from './generate-pdf.js';
 import { generateToken } from './generate-token.js';
@@ -16,7 +17,7 @@ import { getPDFStatus } from './get-pdf-status.js';
  * @param context The extraction task context containing metadata and output path information.
  * @param extraction The operation posters extraction object containing the extraction ID and properties.
  */
-export async function step3(context: ExtractionTaskContext, extraction: OperationPostersV1Extraction, step1ZipPath: string): Promise<string> {
+export async function step3(extraction: OperationPostersV1Extraction, stepsContext: OperationPostersV1Context) {
 	//
 
 	//
@@ -27,15 +28,15 @@ export async function step3(context: ExtractionTaskContext, extraction: Operatio
 	//
 	// Prepare the parameters for this upload
 
-	const parameters = generateParametersJson(options?.start_date);
+	const parameters = generateParametersJson(extraction.properties.start_date);
 
 	Logger.info({ message: `ZPHERES parameters.json: ${parameters}` });
 
 	//
 	// Submit the poster GTFS to ZPHERES
 
-	Logger.info({ message: `Submitting poster GTFS for export ${exportId} to ZPHERES.` });
-	const pdfId = await generatePDF(exportConfig, parameters);
+	Logger.info({ message: `Submitting poster GTFS for export ${stepsContext.step_1.output_zip_path} to ZPHERES.` });
+	const pdfId = await generatePDF(stepsContext.step_1.output_zip_path, parameters);
 
 	Logger.info({ message: `Created ZPHERES PDF job ${pdfId} for poster export ${exportId}.` });
 
@@ -79,7 +80,7 @@ export async function step3(context: ExtractionTaskContext, extraction: Operatio
 	//
 	// Write the plan posters to the output file
 
-	await pipeline(response.body, fs.createWriteStream(outputFilePath));
+	await pipeline(response.body, fs.createWriteStream(context.output_path));
 
 	//
 	// Request the Hitouch API and send the GTFS file.

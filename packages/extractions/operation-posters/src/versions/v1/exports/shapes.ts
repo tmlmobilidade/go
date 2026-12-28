@@ -3,7 +3,7 @@
 import { type ShapesExt, ShapesSchema } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Context, type OperationPostersV1Tables } from '../types/context.js';
+import { type OperationPostersV1Context, type OperationPostersV1Tables } from '../steps/context/type.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */

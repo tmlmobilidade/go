@@ -3,7 +3,7 @@
 import { type CalendarAssignmentsExt } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Context } from '../types/context.js';
+import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { type PosterPeriodSection } from '../types/interfaces.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 

@@ -3,7 +3,7 @@
 import { type GtfsStrictV30StopTimes, type GtfsStrictV30Trips } from '@tmlmobilidade/go-types-gtfs-strict';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Tables } from '../../types/context.js';
+import { type OperationPostersV1Tables } from '../../steps/context/type.js';
 import { type CalendarService, type DateGroup } from '../../types/interfaces.js';
 import { yieldToEventLoop } from '../yield-to-event-loop.js';
 import { createTripReplacer } from './create-trip-replacer.js';

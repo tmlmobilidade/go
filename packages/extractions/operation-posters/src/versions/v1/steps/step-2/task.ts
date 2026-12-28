@@ -1,10 +1,9 @@
 /* * */
 
-import { goDb } from '@tmlmobilidade/go-interfaces-godb';
-import { storageProvider } from '@tmlmobilidade/go-providers-storage';
-import { type ExtractionTaskContext, type OperationPostersV1Extraction, OperationPostersV1ExtractionPropertiesSchema } from '@tmlmobilidade/go-types-extractions';
+import { type OperationPostersV1Extraction, OperationPostersV1ExtractionPropertiesSchema } from '@tmlmobilidade/go-types-extractions';
 import { type GtfsStrictV30SQLTables, importGtfsToDatabase } from '@tmlmobilidade/go-utils-import-gtfs';
-import { zipDirectory } from '@tmlmobilidade/go-utils-zip';
+
+import { type OperationPostersV1Context } from '../context/type.js';
 
 /**
  * This function retrieves the requested plans from database and storage
@@ -12,7 +11,7 @@ import { zipDirectory } from '@tmlmobilidade/go-utils-zip';
  * @param context The extraction task context containing metadata and output path information.
  * @param extraction The operation posters extraction object containing the extraction ID and properties.
  */
-export async function step2(context: ExtractionTaskContext, extraction: OperationPostersV1Extraction, step1ZipPath: string): Promise<string> {
+export async function step2(extraction: OperationPostersV1Extraction, stepsContext: OperationPostersV1Context): Promise<string> {
 	//
 
 	//
@@ -30,7 +29,7 @@ export async function step2(context: ExtractionTaskContext, extraction: Operatio
 
 	const gtfsSqlTables = await importGtfsToDatabase<GtfsStrictV30SQLTables>({
 		source: {
-			path: step1ZipPath,
+			path: stepsContext.step_1.output_zip_path,
 		},
 		time_range: {
 			discrete_dates: exampleDates,

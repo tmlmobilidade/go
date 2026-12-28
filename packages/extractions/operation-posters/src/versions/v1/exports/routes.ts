@@ -4,7 +4,7 @@ import { RoutesSchema } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { type GtfsStrictV30Routes } from '@tmlmobilidade/go-types-gtfs-strict';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Context, type OperationPostersV1Tables } from '../types/context.js';
+import { type OperationPostersV1Context, type OperationPostersV1Tables } from '../steps/context/type.js';
 import { getPosterRouteId } from '../utils/get-poster-route-id.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 

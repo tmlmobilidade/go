@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Papa from 'papaparse';
 
-import { type OperationPostersV1Context } from '../types/context.js';
+import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { type PosterWriterOptions } from '../types/interfaces.js';
 
 /* * */

@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 
 import { GENERATE_TIMEOUT_MS } from '../../types/consts.js';
-import { ExportHitouchConfig } from '../../types/export-hitouch-config.js';
+import { ExportHitouchConfig } from './export-hitouch-config.js';
 import { getRequiredEnv } from '../../utils/get-required-env.js';
 import { generateToken } from './generate-token.js';
 

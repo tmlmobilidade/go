@@ -4,7 +4,7 @@ import { type CalendarDates } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { OperationalDateIntSchema } from '@tmlmobilidade/go-types-shared';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Context } from '../types/context.js';
+import { type OperationPostersV1Context } from '../steps/context/type.js';
 import { type CalendarService } from '../types/interfaces.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 

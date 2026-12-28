@@ -5,7 +5,7 @@ import { AgencySchema } from '@tmlmobilidade/go-types-gtfs-hitouch';
 import { type Plan } from '@tmlmobilidade/go-types-operation';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type OperationPostersV1Context } from '../types/context.js';
+import { type OperationPostersV1Context } from '../steps/context/type.js';
 
 /* * */
 
