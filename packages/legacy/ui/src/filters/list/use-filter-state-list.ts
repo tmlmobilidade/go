@@ -1,9 +1,9 @@
 'use client';
 
+import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
 import { useQueryState } from 'nuqs';
 import { useEffect, useMemo } from 'react';
 
-import { type SelectDataItem } from '../../components';
 import { parseAsArrayOfStringsWithNone } from '../../utils';
 
 /* * */

@@ -1,7 +1,8 @@
 'use client';
 
 import { type GtfsValidationRuleSeverity, GtfsValidatorRuleSeveritySchema, GtfsValidatorRuleSeverityValues } from '@tmlmobilidade/go-types-gtfs-validator';
-import { type SelectDataItem, useFilterStateText, type UseFilterStateTextReturnType } from '@tmlmobilidade/ui';
+import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
+import { useFilterStateText, type UseFilterStateTextReturnType } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -4,7 +4,8 @@ import { hasRolePermission } from '@/lib/permission-helpers';
 import { PermissionConfigAction } from '@/lib/permissions';
 import { type Role } from '@tmlmobilidade/go-types-core';
 import { type Permission, PermissionSchema } from '@tmlmobilidade/go-types-permissions';
-import { Grid, type SelectDataItem, type TreeSelectDataItem } from '@tmlmobilidade/ui';
+import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
+import { Grid, type TreeSelectDataItem } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 
 import { AgencyPermissionMultiselect } from '../AgencyPermissionMultiselect';
