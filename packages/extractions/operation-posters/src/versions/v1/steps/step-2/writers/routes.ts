@@ -11,21 +11,19 @@ import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportRoutesFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables): Promise<Map<string, string>> {
+export async function exportRoutesFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables) {
 	//
 
 	//
 	// Map the source routes to poster routes
 
 	const posterRoutes = new Map<string, GtfsStrictV30Routes>();
-	const routeIds = new Map<string, string>();
 
 	//
 	// Export the routes
 
 	for (const route of sqlTables.routes.all('ORDER BY route_id ASC')) {
 		const routeId = getPosterRouteId(route.route_id);
-		routeIds.set(route.route_id, routeId);
 		if (!posterRoutes.has(routeId) || route.route_id === `${routeId}_0`) {
 			posterRoutes.set(routeId, route);
 		}
@@ -66,6 +64,4 @@ export async function exportRoutesFile(stepsContext: OperationPostersV1Context, 
 	await stepsContext.step_2.writers.routes.flush();
 
 	Logger.info({ message: 'Exported routes.txt file.' });
-
-	return routeIds;
 }

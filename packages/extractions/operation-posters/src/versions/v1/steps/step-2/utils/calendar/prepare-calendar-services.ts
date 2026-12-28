@@ -1,23 +1,20 @@
 /* * */
 
-import { type Plan } from '@tmlmobilidade/go-types-operation';
 import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type CalendarService } from '../../types.js';
 import { buildDatesMap } from './build-dates-map.js';
 import { rebuildCalendarServices } from './rebuild-calendar-services.js';
 
 /* * */
 
-export async function prepareCalendarServices(sqlTables: GtfsStrictV30SQLTables, plan: Plan): Promise<CalendarService[]> {
+export async function prepareCalendarServices(sqlTables: GtfsStrictV30SQLTables) {
 	//
 
 	//
 	// Classify active GTFS dates using the plan agency's holidays
 
-	// const holidays = await goDb.dates.holidays.findMany({ agency_ids: { $in: [plan.agency_id] } });
-	const dates = buildDatesMap(sqlTables, plan, []);
+	const dates = buildDatesMap(sqlTables, []);
 
 	//
 	// Rebuild calendar services
@@ -27,6 +24,6 @@ export async function prepareCalendarServices(sqlTables: GtfsStrictV30SQLTables,
 	//
 	// Return calendar services
 
-	Logger.info({ message: `Rebuilt ${services.length} poster services for plan ${plan._id}.` });
+	Logger.info({ message: `Rebuilt ${services.length} poster services.` });
 	return services;
 }

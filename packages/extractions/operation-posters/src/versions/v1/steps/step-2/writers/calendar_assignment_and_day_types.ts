@@ -5,9 +5,32 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { type GtfsHitouchCalendarAssignmentsExt } from '../../../gtfs-types/calendar-assignments-ext/calendar-assignments-ext.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
-import { CalendarService } from '../types.js';
+import { CalendarService, type DayTypeConfig } from '../types.js';
 import { buildPeriodSections } from '../utils/calendar/build-period-sections.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
+
+/* * */
+
+export const DAY_TYPES: DayTypeConfig[] = [
+	{
+		_id: 'DT_DU',
+		day_type: '1',
+		index: 1,
+		name: 'Dias Úteis',
+	},
+	{
+		_id: 'DT_SAB',
+		day_type: '2',
+		index: 2,
+		name: 'Sábados',
+	},
+	{
+		_id: 'DT_DOM',
+		day_type: '3',
+		index: 3,
+		name: 'Domingos e Feriados',
+	},
+];
 
 /* * */
 
@@ -23,7 +46,7 @@ export async function exportCalendarAssignmentAndDayTypesFile(stepsContext: Oper
 	//
 	// Build period sections
 
-	const periodSections = buildPeriodSections(services);
+	const periodSections = buildPeriodSections(services, DAY_TYPES);
 
 	//
 	// Export calendar_assignmentsExt.txt file

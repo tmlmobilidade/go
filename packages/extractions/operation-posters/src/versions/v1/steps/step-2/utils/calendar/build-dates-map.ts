@@ -1,23 +1,38 @@
 /* * */
 
 import { type Holiday } from '@tmlmobilidade/go-types-dates';
-import { type Plan } from '@tmlmobilidade/go-types-operation';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { type DateGroup, type GtfsDate } from '../../types.js';
-import { YEAR_PERIODS_CM } from '../../year-period.js';
+import { type DateGroup, type GtfsDate, YearPeriodCMConfig } from '../../types.js';
+
+/* * */
+
+export const YEAR_PERIODS_CM: YearPeriodCMConfig[] = [
+	{
+		code: '1',
+		name: 'Período Escolar',
+	},
+	{
+		code: '2',
+		name: 'Período de Férias Escolares',
+	},
+	{
+		code: '3',
+		name: 'Período de Verão',
+	},
+];
 
 /**
  * Group each service's active calendar dates by its GTFS period code and day type.
  */
-export function buildDatesMap(tables: GtfsStrictV30SQLTables, plan: Pick<Plan, '_id'>, holidays: Pick<Holiday, 'dates'>[]) {
+export function buildDatesMap(tables: GtfsStrictV30SQLTables, holidays: Pick<Holiday, 'dates'>[]) {
 	//
 
 	//
-	// Resolve periods per service row and calculate each date's day type once per plan.
+	// Resolve periods per service row and calculate each date's day type.
 
 	const periodsByCode = new Map(YEAR_PERIODS_CM.map(period => [period.code, period]));
 	const holidayDates = new Set(holidays.flatMap(holiday => holiday.dates));
@@ -41,7 +56,7 @@ export function buildDatesMap(tables: GtfsStrictV30SQLTables, plan: Pick<Plan, '
 		// Get year period
 
 		const yearPeriod = period && periodsByCode.get(period);
-		if (!yearPeriod) throw new Error(`Unknown year period "${period}" for plan ${plan._id}, service ${serviceId} on ${date}.`);
+		if (!yearPeriod) throw new Error(`Unknown year period "${period}" for service ${serviceId} on ${date}.`);
 
 		//
 		// Get day type
@@ -74,6 +89,6 @@ export function buildDatesMap(tables: GtfsStrictV30SQLTables, plan: Pick<Plan, '
 	//
 	// Return dates by service
 
-	Logger.info({ message: `Grouped active dates for ${datesByService.size} services in plan ${plan._id}.` });
+	Logger.info({ message: `Grouped active dates for ${datesByService.size} services.` });
 	return datesByService;
 }

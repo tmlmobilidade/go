@@ -6,11 +6,12 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { type GtfsHitouchRoutesToCanvasExt } from '../../../gtfs-types/routes-to-canvas-ext/routes-to-canvas-ext.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
+import { getPosterRouteId } from '../utils/get-poster-route-id.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportRoutesToCanvasExtFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables, properties: OperationPostersV1ExtractionProperties, routeIds: ReadonlyMap<string, string>) {
+export async function exportRoutesToCanvasExtFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables, properties: OperationPostersV1ExtractionProperties) {
 	//
 
 	//
@@ -28,10 +29,18 @@ export async function exportRoutesToCanvasExtFile(stepsContext: OperationPosters
 		ORDER BY trips.route_id ASC, trips.direction_id ASC `,
 		[],
 	);
+
 	const targets = new Map<string, GtfsHitouchRoutesToCanvasExt>();
 	for (const row of directions) {
-		const routeId = routeIds.get(row.route_id);
+		//
+		// Get the route ID
+
+		const routeId = properties.filters.line_ids?.includes(row.route_id) ? (row.route_id) : getPosterRouteId(row.route_id);
 		if (!routeId) throw new Error(`Cannot export canvas target: route ${row.route_id} was not exported.`);
+
+		//
+		// Set the route target
+
 		targets.set(JSON.stringify([routeId, row.direction_id]), {
 			canvas_profile: '08.01.RouteTimeTable.001',
 			direction_id: row.direction_id,

@@ -7,14 +7,12 @@ import { zipDirectory } from '@tmlmobilidade/go-utils-zip';
 import fs from 'node:fs';
 
 import { type OperationPostersV1Context } from '../context/type.js';
-import { buildShapeExtensions } from './utils/build-shape-extensions.js';
 import { exportAgencyFile } from './writers/agency.js';
 import { exportCalendarAssignmentAndDayTypesFile } from './writers/calendar_assignment_and_day_types.js';
 import { exportCalendarDatesFile } from './writers/calendar_dates.js';
 import { exportRoutesFile } from './writers/routes.js';
 import { exportRoutesToCanvasExtFile } from './writers/routes_to_canvas_ext.js';
 import { exportShapesFile } from './writers/shapes.js';
-import { exportShapesExtFile } from './writers/shapes_ext.js';
 import { exportStopTimesFile } from './writers/stop-times.js';
 import { exportStopsFile } from './writers/stops.js';
 import { exportStopsToCanvasExtFile } from './writers/stops_to_canvas_ext.js';
@@ -62,26 +60,16 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 	Logger.info({ message: `Exporting to one HiTouch GTFS...` });
 
 	//
-	// Build shape extensions
-
-	const shapeExtensions = buildShapeExtensions(gtfsSqlTables.trips.all());
-
-	//
-	// Export the routes into a map of route IDs
-
-	const routeIds = await exportRoutesFile(stepsContext, gtfsSqlTables);
-
-	//
 	// Each exporter owns one output file; finish all writes before database cleanup.
 
 	await Promise.allSettled([
+		exportRoutesFile(stepsContext, gtfsSqlTables),
 		exportCalendarDatesFile(stepsContext),
 		exportCalendarAssignmentAndDayTypesFile(stepsContext),
-		exportRoutesToCanvasExtFile(stepsContext, gtfsSqlTables, properties, routeIds),
-		exportTripsFile(stepsContext, gtfsSqlTables, routeIds),
+		exportRoutesToCanvasExtFile(stepsContext, gtfsSqlTables, properties),
+		exportTripsFile(stepsContext, gtfsSqlTables),
 		exportStopTimesFile(stepsContext, gtfsSqlTables),
-		exportShapesFile(stepsContext, gtfsSqlTables, shapeExtensions),
-		exportShapesExtFile(stepsContext, gtfsSqlTables, shapeExtensions),
+		exportShapesFile(stepsContext, gtfsSqlTables),
 		exportStopsFile(stepsContext, gtfsSqlTables),
 		exportStopsToCanvasExtFile(stepsContext, gtfsSqlTables, properties),
 		exportAgencyFile(stepsContext),

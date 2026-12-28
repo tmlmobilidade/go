@@ -2,8 +2,7 @@
 
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { DAY_TYPES } from '../../day-types.js';
-import { type CalendarService, type PosterPeriodSection } from '../../types.js';
+import { type CalendarService, type DayTypeConfig, type PosterPeriodSection } from '../../types.js';
 
 /**
  * Keep each period's three ordered day types together for both HiTouch writers.
@@ -11,7 +10,7 @@ import { type CalendarService, type PosterPeriodSection } from '../../types.js';
  * @param services - The calendar services to build sections from.
  * @returns The sections.
  */
-export function buildPeriodSections(services: CalendarService[]): PosterPeriodSection[] {
+export function buildPeriodSections(services: CalendarService[], dayTypes: DayTypeConfig[]): PosterPeriodSection[] {
 	//
 
 	//
@@ -36,7 +35,7 @@ export function buildPeriodSections(services: CalendarService[]): PosterPeriodSe
 
 		if (!section) {
 			section = {
-				day_types: [...DAY_TYPES].sort((a, b) => a.index - b.index).map(dayType => ({
+				day_types: [...dayTypes].sort((a, b) => a.index - b.index).map(dayType => ({
 					...dayType,
 					_id: `${period.code}|${dayType._id}`,
 					service_ids: [],
@@ -46,11 +45,6 @@ export function buildPeriodSections(services: CalendarService[]): PosterPeriodSe
 			};
 			sections.set(period.code, section);
 		}
-
-		//
-		// Update section first date if needed
-
-		if (firstDate < section.first_date) section.first_date = firstDate;
 
 		//
 		// Add service to day type

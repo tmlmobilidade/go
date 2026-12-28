@@ -9,7 +9,7 @@ import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export async function exportTripsFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables, routeIds: ReadonlyMap<string, string>) {
+export async function exportTripsFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables) {
 	//
 
 	//
@@ -22,17 +22,11 @@ export async function exportTripsFile(stepsContext: OperationPostersV1Context, s
 
 	for (const tripData of sqlTables.trips.all(`ORDER BY trip_id ASC`, [])) {
 		//
-		// Get the route ID
-
-		const routeId = routeIds.get(tripData.route_id);
-		if (!routeId) throw new Error(`Cannot export trip ${tripData.trip_id}: route ${tripData.route_id} was not exported.`);
-
-		//
 		// Validate and write the trip
 
 		const data = GtfsHitouchTripsSchema.parse({
 			direction_id: '0',
-			route_id: routeId,
+			route_id: tripData.route_id,
 			service_id: tripData.service_id,
 			shape_id: tripData.shape_id,
 			trip_headsign: tripData.trip_headsign ?? undefined,
