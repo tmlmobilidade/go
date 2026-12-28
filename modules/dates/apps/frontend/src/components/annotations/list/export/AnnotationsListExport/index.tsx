@@ -1,7 +1,8 @@
 'use client';
 
 import { DatesAnnotationsV1ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions';
-import { CloseButton, Divider, Label, Pane, Section, Select, Toolbar } from '@tmlmobilidade/ui';
+import { Select } from '@tmlmobilidade/go-ui-components';
+import { CloseButton, Divider, Label, Pane, Section, Toolbar } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { AnnotationsListExportFooter } from '../AnnotationsListExportFooter';
