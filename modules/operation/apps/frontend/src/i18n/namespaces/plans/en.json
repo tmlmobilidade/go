@@ -1,5 +1,15 @@
 {
 	"extract": {
+		"PostersExtract": {
+			"fields": {
+				"version": {
+					"label": "Version"
+				}
+			}
+		},
+		"PostersExtractHeader": {
+			"title": "Export PDF timetables"
+		},
 		"PostersExtractV1Footer": {
 			"button_label": "Generate"
 		},

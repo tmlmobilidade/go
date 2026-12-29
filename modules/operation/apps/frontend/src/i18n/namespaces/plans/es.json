@@ -1,5 +1,15 @@
 {
 	"extract": {
+		"PostersExtract": {
+			"fields": {
+				"version": {
+					"label": "Versión"
+				}
+			}
+		},
+		"PostersExtractHeader": {
+			"title": "Exportar horarios PDF"
+		},
 		"PostersExtractV1Footer": {
 			"button_label": "Generar"
 		},

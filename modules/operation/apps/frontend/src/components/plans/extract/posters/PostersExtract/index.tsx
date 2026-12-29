@@ -27,7 +27,7 @@ export function PostersExtract() {
 		<Pane header={[<PostersExtractHeader key="header" />]}>
 			<Section>
 				<Select
-					label={t('default:rides.extract.PostersExtract.fields.version.label')}
+					label={t('plans:extract.PostersExtract.fields.version.label')}
 					onChange={setSelectedVersion}
 					value={selectedVersion}
 					data={[

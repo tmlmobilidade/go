@@ -22,7 +22,7 @@ export function PostersExtractHeader() {
 	return (
 		<Toolbar>
 			<CloseButton onClick={closePostersExtractModal} type="close" />
-			<Label size="lg" singleLine>{t('default:plans.extract.PostersExtractHeader.title')}</Label>
+			<Label size="lg" singleLine>{t('plans:extract.PostersExtractHeader.title')}</Label>
 		</Toolbar>
 	);
 }
