@@ -6,8 +6,6 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { GtfsHitouchRoutesSchema } from '../../../gtfs-types/routes/routes.js';
 import { type GtfsHitouchRoutes } from '../../../gtfs-types/routes/routes.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
-import { getPosterRouteId } from '../utils/get-poster-route-id.js';
-import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
@@ -22,17 +20,12 @@ export async function exportRoutesFile(stepsContext: OperationPostersV1Context, 
 	//
 	// Export the routes
 
-	for (const route of sqlTables.routes.all('ORDER BY route_id ASC')) {
-		const routeId = getPosterRouteId(route.route_id);
-		if (!posterRoutes.has(routeId) || route.route_id === `${routeId}_0`) {
-			posterRoutes.set(routeId, route);
-		}
-	}
-
-	//
-	// Validate and write routes.txt
-
-	let exportedRows = 0;
+	// for (const route of sqlTables.routes.all('ORDER BY route_id ASC')) {
+	// 	const routeId = getPosterRouteId(route.route_id);
+	// 	if (!posterRoutes.has(routeId) || route.route_id === `${routeId}_0`) {
+	// 		posterRoutes.set(routeId, route);
+	// 	}
+	// }
 
 	//
 	// Export the routes
@@ -42,9 +35,8 @@ export async function exportRoutesFile(stepsContext: OperationPostersV1Context, 
 		// Validate the route data
 
 		const data = GtfsHitouchRoutesSchema.parse({
-			agency_id: 'tml',
 			route_color: route.route_color ?? undefined,
-			route_id: routeId,
+			route_id: route.route_id,
 			route_long_name: route.route_long_name ?? undefined,
 			route_short_name: route.route_short_name ?? undefined,
 			route_text_color: route.route_text_color ?? undefined,
@@ -55,7 +47,6 @@ export async function exportRoutesFile(stepsContext: OperationPostersV1Context, 
 		// Write the route data
 
 		await stepsContext.step_2.writers.routes.write(data);
-		await yieldToEventLoop(++exportedRows);
 	}
 
 	//
