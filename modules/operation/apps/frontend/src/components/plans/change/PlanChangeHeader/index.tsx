@@ -1,8 +1,7 @@
 'use client';
 
-import { closePlanChangeModal } from '@/components/plans/change/PlanChange.modal';
-import { usePlanChangeContext } from '@/components/plans/change/PlanChangeForm.context';
-import { CloseButton, Label, Spacer, Toolbar, UpdateButton } from '@tmlmobilidade/ui';
+import { closePlanChangeModal } from '@/components/plans/change/PlanChange.modal'; import { usePlanChangeContext } from '@/components/plans/change/PlanChangeForm.context'; import { CloseButton, Spacer, Toolbar, UpdateButton } from '@tmlmobilidade/ui';
+import { Label } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 

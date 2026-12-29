@@ -1,11 +1,6 @@
 'use client';
 
-import { PermissionSectionItem } from '@/components/permissions/PermissionSectionItem';
-import { PermissionConfigAction } from '@/lib/permissions';
-import { type Role } from '@tmlmobilidade/go-types-core';
-import { type Permission } from '@tmlmobilidade/go-types-permissions';
-import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
-import { Collapsible, Grid, Section, type TreeSelectDataItem } from '@tmlmobilidade/ui';
+import { PermissionSectionItem } from '@/components/permissions/PermissionSectionItem'; import { PermissionConfigAction } from '@/lib/permissions'; import { type Role } from '@tmlmobilidade/go-types-core'; import { type Permission } from '@tmlmobilidade/go-types-permissions'; import { Section, type SelectDataItem } from '@tmlmobilidade/go-ui-components'; import { Collapsible, Grid, type TreeSelectDataItem } from '@tmlmobilidade/ui';
 
 /* * */
 

@@ -1,7 +1,7 @@
 'use client';
 
-import { type DelayStatus, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
-import { DelayStatusDisplay, displayDuration, displayUnixMilliseconds, Section, Tag } from '@tmlmobilidade/ui';
+import { type DelayStatus, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared'; import { DelayStatusDisplay, displayDuration, displayUnixMilliseconds } from '@tmlmobilidade/ui';
+import { Section, Tag } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 
 /* * */

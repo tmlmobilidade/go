@@ -1,7 +1,7 @@
 'use client';
 
-import { IconMail, IconPhone } from '@tabler/icons-react';
-import { Collapsible, Grid, Section, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { IconMail, IconPhone } from '@tabler/icons-react'; import { Collapsible, Grid, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { useUsersDetailFormContext } from '../UsersDetailForm.context';

@@ -1,6 +1,5 @@
-import { useVehiclesImportContext } from '@/components/vehicles/import/VehiclesImport.context';
-import { translateFormValue } from '@/utils/translateFormValue';
-import { Divider, Grid, Label, Section, ValueDisplay } from '@tmlmobilidade/ui';
+import { useVehiclesImportContext } from '@/components/vehicles/import/VehiclesImport.context'; import { translateFormValue } from '@/utils/translateFormValue'; import { Divider, Grid } from '@tmlmobilidade/ui';
+import { Label, Section, ValueDisplay } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 

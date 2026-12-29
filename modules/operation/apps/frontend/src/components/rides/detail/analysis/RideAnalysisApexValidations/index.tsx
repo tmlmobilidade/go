@@ -1,10 +1,7 @@
 'use client';
 
-import { ApexValidationIsPassengerTag } from '@/components/common/ApexValidationIsPassengerTag';
-import { ApexValidationStatusTag } from '@/components/common/ApexValidationStatusTag';
-import { useRidesDetailApexValidationsData } from '@/components/rides/detail/shared/use-rides-detail-apex-validations-data';
-import { type SimplifiedApexValidation } from '@tmlmobilidade/go-types-apex';
-import { Collapsible, DataTable, DataTableColumn, DataTableScroller, IdTag, NumberDisplay, UnixMillisecondsDisplay } from '@tmlmobilidade/ui';
+import { ApexValidationIsPassengerTag } from '@/components/common/ApexValidationIsPassengerTag'; import { ApexValidationStatusTag } from '@/components/common/ApexValidationStatusTag'; import { useRidesDetailApexValidationsData } from '@/components/rides/detail/shared/use-rides-detail-apex-validations-data'; import { type SimplifiedApexValidation } from '@tmlmobilidade/go-types-apex'; import { Collapsible, DataTable, DataTableColumn, DataTableScroller, NumberDisplay, UnixMillisecondsDisplay } from '@tmlmobilidade/ui';
+import { IdTag } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,7 +1,7 @@
 'use client';
 
-import { type Latitude, type Longitude } from '@tmlmobilidade/go-types-geo';
-import { CoordinatesInput, ErrorDisplay, Pane, Section, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { type Latitude, type Longitude } from '@tmlmobilidade/go-types-geo'; import { CoordinatesInput, ErrorDisplay, Pane, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { useStopsDetailUpdateCoordinatesFormContext } from '../StopsDetailUpdateCoordinatesForm.context';

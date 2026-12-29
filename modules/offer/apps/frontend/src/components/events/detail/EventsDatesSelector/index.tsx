@@ -1,9 +1,7 @@
 'use client';
 
-import { useEventsDetailFormContext } from '@/components/events/detail/EventsDetailForm.context';
-import { type OperationalDateInt, OperationalDateIntSchema, toCalendarDate } from '@tmlmobilidade/go-types-shared';
-import { formatOperationalDateWeekday } from '@tmlmobilidade/go-utils-offer';
-import { Button, MiniCalendar, Section, Text, TimeChip, useLocaleContext, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { useEventsDetailFormContext } from '@/components/events/detail/EventsDetailForm.context'; import { type OperationalDateInt, OperationalDateIntSchema, toCalendarDate } from '@tmlmobilidade/go-types-shared'; import { formatOperationalDateWeekday } from '@tmlmobilidade/go-utils-offer'; import { Button, MiniCalendar, Text, TimeChip, useLocaleContext, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import dayjs from 'dayjs';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -2,7 +2,7 @@
 
 import { IconApi, IconArrowRight, IconCalendarTime, IconPlugConnected, IconTicket } from '@tabler/icons-react';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { Label } from '@tmlmobilidade/ui';
+import { Label } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

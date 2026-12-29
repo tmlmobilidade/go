@@ -1,8 +1,7 @@
 /* * */
 
-import { useSamsDetailContext } from '@/contexts/SamDetail.context';
-import { translateFilterValue } from '@/lib/translations';
-import { Collapsible, ErrorDisplay, Grid, LoadingOverlay, Section, ValueDisplay } from '@tmlmobilidade/ui';
+import { useSamsDetailContext } from '@/contexts/SamDetail.context'; import { translateFilterValue } from '@/lib/translations'; import { Collapsible, ErrorDisplay, Grid, LoadingOverlay } from '@tmlmobilidade/ui';
+import { Section, ValueDisplay } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 /* * */

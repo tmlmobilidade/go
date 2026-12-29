@@ -5,7 +5,7 @@ import { useStopsDetailContext } from '@/components/stops/detail/StopsDetail.con
 import { StopsDetailViewTimetableRow } from '@/components/stops/detail/StopsDetailViewTimetableRow';
 import { useOperationalDate } from '@/hooks/transit/useOperationalDate';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { Section } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

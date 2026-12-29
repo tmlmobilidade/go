@@ -2,7 +2,8 @@
 
 /* * */
 
-import { NoDataLabel, Surface } from '@tmlmobilidade/ui';
+import { NoDataLabel } from '@tmlmobilidade/ui';
+import { Surface } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { type AlertReferenceType } from '@tmlmobilidade/go-types-operation';
-import { Tag } from '@tmlmobilidade/ui';
+import { Tag } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 /* * */

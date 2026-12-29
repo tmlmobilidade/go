@@ -1,9 +1,6 @@
 'use client';
 
-import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { AlertCauseValues, type RideAcceptance, type RideJustification } from '@tmlmobilidade/go-types-operation';
-import { Select } from '@tmlmobilidade/go-ui-components';
-import { Button, fetchApiData, Section, Textarea, TextInput, useHandleAction } from '@tmlmobilidade/ui';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { AlertCauseValues, type RideAcceptance, type RideJustification } from '@tmlmobilidade/go-types-operation'; import { Section, Select } from '@tmlmobilidade/go-ui-components'; import { Button, fetchApiData, Textarea, TextInput, useHandleAction } from '@tmlmobilidade/ui';
 import { type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 

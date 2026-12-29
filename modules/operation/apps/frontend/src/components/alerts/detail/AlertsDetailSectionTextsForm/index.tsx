@@ -1,7 +1,7 @@
 'use client';
 
-import { IconLink } from '@tabler/icons-react';
-import { Grid, Section, StandardFormController, Textarea, TextInput, UploadImage } from '@tmlmobilidade/ui';
+import { IconLink } from '@tabler/icons-react'; import { Grid, StandardFormController, Textarea, TextInput, UploadImage } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { useAlertsDetailFormContext } from '../AlertsDetailForm.context';

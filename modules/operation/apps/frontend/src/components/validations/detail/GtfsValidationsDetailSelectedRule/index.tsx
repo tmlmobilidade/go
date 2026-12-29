@@ -1,7 +1,7 @@
 'use client';
 
-import { GtfsValidationOutputMessage } from '@tmlmobilidade/go-types-gtfs-validator';
-import { DataTable, type DataTableColumn, IdTag, Inline, Label, NoDataLabel, Pane, Section, SeverityTag, Text, Toolbar } from '@tmlmobilidade/ui';
+import { GtfsValidationOutputMessage } from '@tmlmobilidade/go-types-gtfs-validator'; import { DataTable, type DataTableColumn, NoDataLabel, Pane, Text, Toolbar } from '@tmlmobilidade/ui';
+import { IdTag, Inline, Label, Section, SeverityTag } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { useGtfsValidationsDetailResultsContext } from '../GtfsValidationsDetailResults.context';

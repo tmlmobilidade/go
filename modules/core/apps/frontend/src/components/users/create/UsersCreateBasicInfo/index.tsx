@@ -1,9 +1,7 @@
 'use client';
 
-import { useUsersCreateFormContext } from '@/components/users/create/UsersCreateForm.context';
-import { IconMail } from '@tabler/icons-react';
-import { UsersCreateItemRequestSchema } from '@tmlmobilidade/go-core-pckg-types';
-import { Grid, Section, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { useUsersCreateFormContext } from '@/components/users/create/UsersCreateForm.context'; import { IconMail } from '@tabler/icons-react'; import { UsersCreateItemRequestSchema } from '@tmlmobilidade/go-core-pckg-types'; import { Grid, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 /* * */

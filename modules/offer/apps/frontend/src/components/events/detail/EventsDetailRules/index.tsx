@@ -1,8 +1,7 @@
 'use client';
 
-import { type EventRule } from '@tmlmobilidade/go-types-offer';
-import { generateRandomString } from '@tmlmobilidade/strings';
-import { Button, Divider, ErrorDisplay, Section, Text, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { type EventRule } from '@tmlmobilidade/go-types-offer'; import { generateRandomString } from '@tmlmobilidade/strings'; import { Button, Divider, ErrorDisplay, Text, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 

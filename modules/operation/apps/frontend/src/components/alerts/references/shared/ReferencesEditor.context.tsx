@@ -2,7 +2,8 @@
 
 import { type AlertReference, type AlertReferenceType } from '@tmlmobilidade/go-types-operation';
 import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
-import { Label, openConfirmModal } from '@tmlmobilidade/ui';
+import { openConfirmModal } from '@tmlmobilidade/ui';
+import { Label } from '@tmlmobilidade/go-ui-components';
 import { createContext, type PropsWithChildren, useCallback, useContext, useMemo } from 'react';
 
 /* * */

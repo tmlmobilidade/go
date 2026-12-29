@@ -1,7 +1,7 @@
 'use client';
 
-import { closeVehiclesImportModal } from '@/components/vehicles/import/VehiclesImport.modal';
-import { CloseButton, Spacer, Tag, Toolbar } from '@tmlmobilidade/ui';
+import { closeVehiclesImportModal } from '@/components/vehicles/import/VehiclesImport.modal'; import { CloseButton, Spacer, Toolbar } from '@tmlmobilidade/ui';
+import { Tag } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 /* * */

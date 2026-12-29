@@ -1,9 +1,6 @@
 'use client';
 
-import { CreateVehicleSchema } from '@tmlmobilidade/go-types-operation';
-import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
-import { Select } from '@tmlmobilidade/go-ui-components';
-import { Collapsible, DateInput, Grid, Section, StandardFormController, TextInput, useAgenciesData } from '@tmlmobilidade/ui';
+import { CreateVehicleSchema } from '@tmlmobilidade/go-types-operation'; import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared'; import { Section, Select } from '@tmlmobilidade/go-ui-components'; import { Collapsible, DateInput, Grid, StandardFormController, TextInput, useAgenciesData } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useVehiclesDetailFormContext } from '../VehiclesDetailForm.context';

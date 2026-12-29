@@ -1,8 +1,7 @@
 'use client';
 
-import { AlertReferenceTypeValues } from '@tmlmobilidade/go-types-operation';
-import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { Divider, Grid, Section, SegmentedControl, useMeContext } from '@tmlmobilidade/ui';
+import { AlertReferenceTypeValues } from '@tmlmobilidade/go-types-operation'; import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { Divider, Grid, SegmentedControl, useMeContext } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { useReferencesEditorContext } from '../../shared/ReferencesEditor.context';

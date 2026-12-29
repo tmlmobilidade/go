@@ -2,7 +2,7 @@
 
 import { useTranslation } from 'react-i18next';
 
-import { Tooltip } from '../../../../../ui/components/src/overlays/Tooltip';
+import { Tooltip } from '@tmlmobilidade/go-ui-components';
 import { Button } from '../Button';
 
 /* * */

@@ -1,6 +1,7 @@
 'use client';
 
-import { Collapsible, Section, StandardFormController, Switch } from '@tmlmobilidade/ui';
+import { Collapsible, StandardFormController, Switch } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { useOrganizationsDetailFormContext } from '../OrganizationsDetailForm.context';

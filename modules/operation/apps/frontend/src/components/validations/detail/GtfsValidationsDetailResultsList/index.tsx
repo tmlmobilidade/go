@@ -1,6 +1,7 @@
 'use client';
 
-import { DataTable, type DataTableColumn, Pane, SeverityTag } from '@tmlmobilidade/ui';
+import { DataTable, type DataTableColumn, Pane } from '@tmlmobilidade/ui';
+import { SeverityTag } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

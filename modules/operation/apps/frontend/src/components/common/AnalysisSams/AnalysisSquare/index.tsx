@@ -4,7 +4,7 @@
 
 // External imports
 import { type SamAnalysis } from '@tmlmobilidade/go-types-operation';
-import { Tooltip } from '@tmlmobilidade/ui';
+import { Tooltip } from '@tmlmobilidade/go-ui-components';
 
 // Style import
 import styles from './styles.module.css';

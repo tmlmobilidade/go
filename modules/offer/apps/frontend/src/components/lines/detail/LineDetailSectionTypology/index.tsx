@@ -1,11 +1,6 @@
 /* * */
 
-import { useLineDetailContext } from '@/components/lines/detail/LineDetail.context';
-import { useFaresContext } from '@/contexts/Fares.context';
-import { useTypologiesContext } from '@/contexts/Typologies.context';
-import { FARE_PAYMENT_METHOD, INTERCHANGE_MODE, LineSchema } from '@tmlmobilidade/go-types-offer';
-import { MultiSelect, Select } from '@tmlmobilidade/go-ui-components';
-import { Collapsible, openConfirmModal, Section, StandardFormController, Text, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { useLineDetailContext } from '@/components/lines/detail/LineDetail.context'; import { useFaresContext } from '@/contexts/Fares.context'; import { useTypologiesContext } from '@/contexts/Typologies.context'; import { FARE_PAYMENT_METHOD, INTERCHANGE_MODE, LineSchema } from '@tmlmobilidade/go-types-offer'; import { MultiSelect, Section, Select } from '@tmlmobilidade/go-ui-components'; import { Collapsible, openConfirmModal, StandardFormController, Text, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

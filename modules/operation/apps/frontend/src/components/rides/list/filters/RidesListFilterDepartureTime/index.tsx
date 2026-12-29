@@ -1,6 +1,7 @@
 'use client';
 
-import { FilterWrapper, Label, Section, Spacer, TimeInput } from '@tmlmobilidade/ui';
+import { FilterWrapper, Spacer, TimeInput } from '@tmlmobilidade/ui';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { useRidesListFilterDepartureTime } from './use-rides-list-filter-departure-time';

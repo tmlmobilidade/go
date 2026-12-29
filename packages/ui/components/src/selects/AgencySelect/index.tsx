@@ -1,12 +1,17 @@
 'use client';
 
 import { Select as MantineSelect, type SelectProps as MantineSelectProps } from '@mantine/core';
+import { IconCheck } from '@tabler/icons-react';
 
 export { type ComboboxItem, type ComboboxItemGroup } from '@mantine/core';
 
+import { Section } from '../../layout';
+import { IdTag } from '../../tags';
+import { Label } from '../../text';
+
 /* * */
 
-export interface SelectDataItem {
+export interface AgencySelectDataItem {
 	checked?: boolean
 	description?: string
 	disabled?: boolean
@@ -18,7 +23,7 @@ export interface SelectDataItem {
 
 /* * */
 
-export interface SelectProps extends MantineSelectProps {
+export interface AgencySelectProps extends MantineSelectProps {
 
 	/**
 	 * The data items to be displayed in the Select component.
@@ -28,7 +33,7 @@ export interface SelectProps extends MantineSelectProps {
 
 };
 
-const renderSelectOption: SelectProps['renderOption'] = ({ checked, option }) => (
+const renderSelectOption: AgencySelectProps['renderOption'] = ({ checked, option }) => (
 	<Section alignItems="center" flexDirection="row" gap="sm" padding="sm">
 		<IdTag id={option.value} />
 		<Label size="md" singleLine>{option.label}</Label>
@@ -39,7 +44,7 @@ const renderSelectOption: SelectProps['renderOption'] = ({ checked, option }) =>
 /**
  * Renders a Select component with customized default props.
  */
-export function AgencySelect(props: SelectProps) {
+export function AgencySelect(props: AgencySelectProps) {
 	return (
 		<MantineSelect
 			allowDeselect={props.clearable ?? true}
@@ -50,6 +55,7 @@ export function AgencySelect(props: SelectProps) {
 			searchable
 			withAlignedLabels
 			{...props}
+			renderOption={props.renderOption ?? renderSelectOption}
 		/>
 	);
 }

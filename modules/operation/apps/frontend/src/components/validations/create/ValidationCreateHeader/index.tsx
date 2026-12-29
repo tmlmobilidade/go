@@ -1,7 +1,7 @@
 'use client';
 
-import { closeCreateValidationModal } from '@/components/validations/create/ValidationCreate.modal';
-import { AgencyTag, Button, CloseButton, Label, Spacer, Toolbar } from '@tmlmobilidade/ui';
+import { closeCreateValidationModal } from '@/components/validations/create/ValidationCreate.modal'; import { Button, CloseButton, Spacer, Toolbar } from '@tmlmobilidade/ui';
+import { AgencyTag, Label } from '@tmlmobilidade/go-ui-components';
 
 import { useGtfsValidationsAgenciesData } from '../../shared/use-gtfs-validations-agencies-data';
 import { useValidationCreateContext } from '../ValidationCreateForm.context';

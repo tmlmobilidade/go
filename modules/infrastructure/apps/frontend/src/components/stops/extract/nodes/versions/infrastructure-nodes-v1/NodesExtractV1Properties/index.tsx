@@ -1,10 +1,6 @@
 'use client';
 
-import { useStopsListFilterLifecycleStatus } from '@/components/stops/list/filters/StopsListFilterLifecycleStatus/use-stops-list-filter-lifecycle-status';
-import { useStopsAgenciesData } from '@/components/stops/shared/use-stops-agencies-data';
-import { useStopsLocationsData } from '@/components/stops/shared/use-stops-locations-data';
-import { MultiSelect } from '@tmlmobilidade/go-ui-components';
-import { CoordinatesInput, Section, StandardFormController, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { useStopsListFilterLifecycleStatus } from '@/components/stops/list/filters/StopsListFilterLifecycleStatus/use-stops-list-filter-lifecycle-status'; import { useStopsAgenciesData } from '@/components/stops/shared/use-stops-agencies-data'; import { useStopsLocationsData } from '@/components/stops/shared/use-stops-locations-data'; import { MultiSelect, Section } from '@tmlmobilidade/go-ui-components'; import { CoordinatesInput, StandardFormController, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useNodesExtractV1FormContext } from '../NodesExtractV1Form.context';

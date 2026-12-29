@@ -1,10 +1,7 @@
 'use client';
 
-import { AuthenticationForm } from '@/components/auth/AuthenticationForm';
-import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { AuthSendPasswordResetEmailRequest } from '@tmlmobilidade/go-core-pckg-types';
-import { type Session } from '@tmlmobilidade/go-types-core';
-import { fetchApiData, Label, Section, Surface, TextInput, useHandleAction, useQueryState, useToast } from '@tmlmobilidade/ui';
+import { AuthenticationForm } from '@/components/auth/AuthenticationForm'; import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { AuthSendPasswordResetEmailRequest } from '@tmlmobilidade/go-core-pckg-types'; import { type Session } from '@tmlmobilidade/go-types-core'; import { fetchApiData, TextInput, useHandleAction, useQueryState, useToast } from '@tmlmobilidade/ui';
+import { Label, Section, Surface } from '@tmlmobilidade/go-ui-components';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

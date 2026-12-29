@@ -1,11 +1,7 @@
 'use client';
 
-import { useLinesOverviewContext } from '@/components/lines/overview/LinesOverview.context';
-import { LinesOverviewMapHover } from '@/components/lines/overview/LinesOverviewMapHover';
-import { LinesOverviewMapLayer } from '@/components/lines/overview/LinesOverviewMapLayer';
-import { LinesOverviewMapPopup } from '@/components/lines/overview/LinesOverviewMapPopup';
-import { LinesOverviewMapStatus } from '@/components/lines/overview/LinesOverviewMapStatus';
-import { MapView, Section } from '@tmlmobilidade/ui';
+import { useLinesOverviewContext } from '@/components/lines/overview/LinesOverview.context'; import { LinesOverviewMapHover } from '@/components/lines/overview/LinesOverviewMapHover'; import { LinesOverviewMapLayer } from '@/components/lines/overview/LinesOverviewMapLayer'; import { LinesOverviewMapPopup } from '@/components/lines/overview/LinesOverviewMapPopup'; import { LinesOverviewMapStatus } from '@/components/lines/overview/LinesOverviewMapStatus'; import { MapView } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 

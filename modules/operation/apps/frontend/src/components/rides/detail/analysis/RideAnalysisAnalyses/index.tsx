@@ -1,8 +1,7 @@
 'use client';
 
-import { useRidesDetailRideAnalysesData } from '@/components/rides/detail/shared/use-rides-detail-ride-analyses-data';
-import { type RideAnalysesRegistry } from '@tmlmobilidade/go-types-operation';
-import { Collapsible, DataTable, DataTableColumn, DataTableScroller, GradeStatusDisplay, Label, Section, Text } from '@tmlmobilidade/ui';
+import { useRidesDetailRideAnalysesData } from '@/components/rides/detail/shared/use-rides-detail-ride-analyses-data'; import { type RideAnalysesRegistry } from '@tmlmobilidade/go-types-operation'; import { Collapsible, DataTable, DataTableColumn, DataTableScroller, GradeStatusDisplay, Text } from '@tmlmobilidade/ui';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

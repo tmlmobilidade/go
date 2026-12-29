@@ -1,8 +1,6 @@
 'use client';
 
-import { CreateVehicleSchema, VehicleEmissionValues, VehiclePropulsionValues, VehicleTypeValues } from '@tmlmobilidade/go-types-operation';
-import { Select } from '@tmlmobilidade/go-ui-components';
-import { Collapsible, Grid, NumberInput, Section, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { CreateVehicleSchema, VehicleEmissionValues, VehiclePropulsionValues, VehicleTypeValues } from '@tmlmobilidade/go-types-operation'; import { Section, Select } from '@tmlmobilidade/go-ui-components'; import { Collapsible, Grid, NumberInput, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useVehiclesDetailFormContext } from '../VehiclesDetailForm.context';

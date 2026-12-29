@@ -1,7 +1,7 @@
 'use client';
 
-import { closeRolesCreateModal } from '@/components/roles/create/RolesCreate.modal';
-import { CloseButton, CreateButton, Spacer, Tag, Toolbar } from '@tmlmobilidade/ui';
+import { closeRolesCreateModal } from '@/components/roles/create/RolesCreate.modal'; import { CloseButton, CreateButton, Spacer, Toolbar } from '@tmlmobilidade/ui';
+import { Tag } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { useRolesCreateFormContext } from '../RolesCreateForm.context';

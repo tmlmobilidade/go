@@ -1,6 +1,7 @@
 'use client';
 
-import { Collapsible, Grid, Section, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { Collapsible, Grid, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { useRolesDetailFormContext } from '../RolesDetailForm.context';

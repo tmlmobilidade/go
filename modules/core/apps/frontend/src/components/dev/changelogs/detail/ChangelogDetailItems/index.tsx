@@ -1,8 +1,7 @@
 'use client';
 
-import { IconPlus } from '@tabler/icons-react';
-import { type ChangelogItemCategory, ChangelogItemCategoryValues } from '@tmlmobilidade/go-types-core';
-import { Button, CHANGELOG_CATEGORY_ICONS, Collapsible, Label, Section, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { IconPlus } from '@tabler/icons-react'; import { type ChangelogItemCategory, ChangelogItemCategoryValues } from '@tmlmobilidade/go-types-core'; import { Button, CHANGELOG_CATEGORY_ICONS, Collapsible, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

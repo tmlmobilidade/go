@@ -1,7 +1,7 @@
 'use client';
 
-import { getStopShortName, getStopTtsName } from '@tmlmobilidade/go-infrastructure-pckg-utils';
-import { Divider, Pane, Section, StandardFormController, TextInput, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { getStopShortName, getStopTtsName } from '@tmlmobilidade/go-infrastructure-pckg-utils'; import { Divider, Pane, StandardFormController, TextInput, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

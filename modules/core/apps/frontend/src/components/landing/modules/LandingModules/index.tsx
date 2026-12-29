@@ -1,6 +1,7 @@
 'use client';
 
-import { Button, IdTag, Section } from '@tmlmobilidade/ui';
+import { Button } from '@tmlmobilidade/ui';
+import { IdTag, Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

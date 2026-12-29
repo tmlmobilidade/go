@@ -1,7 +1,7 @@
 'use client';
 
-import { getBaseGeoJsonFeatureCollection } from '@tmlmobilidade/geo';
-import { Collapsible, Grid, MapOverlayMultipleStops, MapOverlayMultipleStopsDataProps, MapView, Section, Surface, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { getBaseGeoJsonFeatureCollection } from '@tmlmobilidade/geo'; import { Collapsible, Grid, MapOverlayMultipleStops, MapOverlayMultipleStopsDataProps, MapView, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Section, Surface } from '@tmlmobilidade/go-ui-components';
 import { Point } from 'geojson';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

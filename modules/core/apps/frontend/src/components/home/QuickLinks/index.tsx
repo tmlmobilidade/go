@@ -1,8 +1,7 @@
 'use client';
 
-import { iconMap } from '@/lib/icons';
-import { IconFileInfo } from '@tabler/icons-react';
-import { Grid, LargeButton, Section } from '@tmlmobilidade/ui';
+import { iconMap } from '@/lib/icons'; import { IconFileInfo } from '@tabler/icons-react'; import { Grid, LargeButton } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 
 import { useQuickLinksData } from '../use-quick-links-data';

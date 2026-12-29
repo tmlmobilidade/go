@@ -1,7 +1,7 @@
 'use client';
 
-import { TypologySchema } from '@tmlmobilidade/go-types-offer';
-import { Collapsible, ColorInput, Grid, LineDisplay, Section, Spacer, StandardFormController, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { TypologySchema } from '@tmlmobilidade/go-types-offer'; import { Collapsible, ColorInput, Grid, LineDisplay, Spacer, StandardFormController, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { useTypologiesDetailFormContext } from '../TypologiesDetailForm.context';

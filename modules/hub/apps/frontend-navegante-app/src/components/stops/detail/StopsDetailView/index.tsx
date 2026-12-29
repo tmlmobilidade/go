@@ -1,13 +1,7 @@
 'use client';
 
-import { BusyStatus } from '@/components/common/display/BusyStatus';
-import { DetailUnavailable } from '@/components/common/display/DetailUnavailable';
-import { FeedbackForm } from '@/components/feedback/FeedbackForm';
-import { useStopsDetailContext } from '@/components/stops/detail/StopsDetail.context';
-import { StopsDetailAlerts } from '@/components/stops/detail/StopsDetailAlerts';
-import { StopsDetailViewHeader } from '@/components/stops/detail/StopsDetailViewHeader';
-import { StopsDetailViewTimetable } from '@/components/stops/detail/StopsDetailViewTimetable';
-import { Divider, Section } from '@tmlmobilidade/ui';
+import { BusyStatus } from '@/components/common/display/BusyStatus'; import { DetailUnavailable } from '@/components/common/display/DetailUnavailable'; import { FeedbackForm } from '@/components/feedback/FeedbackForm'; import { useStopsDetailContext } from '@/components/stops/detail/StopsDetail.context'; import { StopsDetailAlerts } from '@/components/stops/detail/StopsDetailAlerts'; import { StopsDetailViewHeader } from '@/components/stops/detail/StopsDetailViewHeader'; import { StopsDetailViewTimetable } from '@/components/stops/detail/StopsDetailViewTimetable'; import { Divider } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 

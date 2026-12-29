@@ -1,7 +1,6 @@
 'use client';
 
-import { Select } from '@tmlmobilidade/go-ui-components';
-import { Pane, Section } from '@tmlmobilidade/ui';
+import { Section, Select } from '@tmlmobilidade/go-ui-components'; import { Pane } from '@tmlmobilidade/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

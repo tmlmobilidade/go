@@ -1,7 +1,8 @@
 'use client';
 
 import { type Annotation } from '@tmlmobilidade/go-types-dates';
-import { LocationsTagGroup, Text } from '@tmlmobilidade/ui';
+import { Text } from '@tmlmobilidade/ui';
+import { LocationsTagGroup } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 /* * */

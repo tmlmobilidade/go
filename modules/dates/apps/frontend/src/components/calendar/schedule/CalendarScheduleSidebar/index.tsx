@@ -1,10 +1,6 @@
 'use client';
 
-import { openCalendarDayCounterModal } from '@/components/calendar/day-counter/CalendarDayCounterModal/CalendarDayCounter.modal';
-import { IconCalculator } from '@tabler/icons-react';
-import { type CalendarDate, toCalendarDate } from '@tmlmobilidade/go-types-shared';
-import { Select } from '@tmlmobilidade/go-ui-components';
-import { Button, type CalendarScheduleEventType, Checkbox, ColorSwatch, DatePicker, EVENT_TYPE_DEFS, Tooltip } from '@tmlmobilidade/ui';
+import { openCalendarDayCounterModal } from '@/components/calendar/day-counter/CalendarDayCounterModal/CalendarDayCounter.modal'; import { IconCalculator } from '@tabler/icons-react'; import { type CalendarDate, toCalendarDate } from '@tmlmobilidade/go-types-shared'; import { Select, Tooltip } from '@tmlmobilidade/go-ui-components'; import { Button, type CalendarScheduleEventType, Checkbox, ColorSwatch, DatePicker, EVENT_TYPE_DEFS } from '@tmlmobilidade/ui';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

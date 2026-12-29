@@ -1,8 +1,7 @@
 'use client';
 
-import { type GtfsFeedInfo } from '@tmlmobilidade/go-types-gtfs';
-import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { Grid, ValueDisplay } from '@tmlmobilidade/ui';
+import { type GtfsFeedInfo } from '@tmlmobilidade/go-types-gtfs'; import { Dates } from '@tmlmobilidade/go-utils-dates'; import { Grid } from '@tmlmobilidade/ui';
+import { ValueDisplay } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 
 /* * */

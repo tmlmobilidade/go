@@ -1,9 +1,6 @@
 'use client';
 
-import { CreateYearPeriodSchema } from '@tmlmobilidade/go-types-offer';
-import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { MultiSelect } from '@tmlmobilidade/go-ui-components';
-import { ColorInput, ErrorDisplay, Grid, Section, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { CreateYearPeriodSchema } from '@tmlmobilidade/go-types-offer'; import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { MultiSelect, Section } from '@tmlmobilidade/go-ui-components'; import { ColorInput, ErrorDisplay, Grid, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { usePeriodsAgenciesData } from '../../shared/use-periods-agencies-data';

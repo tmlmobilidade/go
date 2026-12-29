@@ -1,6 +1,7 @@
 'use client';
 
-import { CoordinatesInput, FilterWrapper, Label, Section } from '@tmlmobilidade/ui';
+import { CoordinatesInput, FilterWrapper } from '@tmlmobilidade/ui';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { useStopsListFilterCoordinates } from './use-stops-list-filter-coordinates';

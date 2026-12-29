@@ -1,6 +1,7 @@
 'use client';
 
-import { DateInput, Section, StandardFormController } from '@tmlmobilidade/ui';
+import { DateInput, StandardFormController } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { usePostersExtractV1FormContext } from '../PostersExtractV1Form.context';

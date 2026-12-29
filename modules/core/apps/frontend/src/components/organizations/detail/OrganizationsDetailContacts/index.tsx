@@ -1,7 +1,7 @@
 'use client';
 
-import { IconPlus } from '@tabler/icons-react';
-import { Button, Collapsible, Label, Section, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { IconPlus } from '@tabler/icons-react'; import { Button, Collapsible, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { OrganizationsDetailContactFields } from '../OrganizationsDetailContactFields';

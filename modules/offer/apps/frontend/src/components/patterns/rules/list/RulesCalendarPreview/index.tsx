@@ -1,16 +1,7 @@
 'use client';
 
-import { RulesDrawerLayout } from '@/components/patterns/rules/shared/RulesDrawerLayout';
-import { useAnnotationsContext } from '@/contexts/Annotations.context';
-import { useEventsContext } from '@/contexts/Events.context';
-import { useHolidaysContext } from '@/contexts/Holidays.context';
-import { usePeriodsContext } from '@/contexts/Periods.context';
-import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { type HHMM, type ScheduleRule } from '@tmlmobilidade/go-types-offer';
-import { CalendarDate, toCalendarDate } from '@tmlmobilidade/go-types-shared';
-import { Dates, datesFromCalendarKey } from '@tmlmobilidade/go-utils-dates';
-import { buildAffectedDaysDetails } from '@tmlmobilidade/go-utils-offer';
-import { buildCalendarScheduleRuleImpactEvents, CalendarSchedule, CalendarScheduleSources, DayPeriodsTimepoints, Divider, isCalendarSchedulePayload, Pane, ScheduleEventData, Section, Surface, Text } from '@tmlmobilidade/ui';
+import { RulesDrawerLayout } from '@/components/patterns/rules/shared/RulesDrawerLayout'; import { useAnnotationsContext } from '@/contexts/Annotations.context'; import { useEventsContext } from '@/contexts/Events.context'; import { useHolidaysContext } from '@/contexts/Holidays.context'; import { usePeriodsContext } from '@/contexts/Periods.context'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { type HHMM, type ScheduleRule } from '@tmlmobilidade/go-types-offer'; import { CalendarDate, toCalendarDate } from '@tmlmobilidade/go-types-shared'; import { Dates, datesFromCalendarKey } from '@tmlmobilidade/go-utils-dates'; import { buildAffectedDaysDetails } from '@tmlmobilidade/go-utils-offer'; import { buildCalendarScheduleRuleImpactEvents, CalendarSchedule, CalendarScheduleSources, DayPeriodsTimepoints, Divider, isCalendarSchedulePayload, Pane, ScheduleEventData, Text } from '@tmlmobilidade/ui';
+import { Section, Surface } from '@tmlmobilidade/go-ui-components';
 import { useLocaleContext } from '@tmlmobilidade/ui';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

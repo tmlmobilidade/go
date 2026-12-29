@@ -1,9 +1,6 @@
 'use client';
 
-import { CreateVehicleSchema, VehicleEmissionValues, VehiclePropulsionValues, VehicleTypeValues } from '@tmlmobilidade/go-types-operation';
-import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
-import { Select } from '@tmlmobilidade/go-ui-components';
-import { Checkbox, DateInput, NumberInput, Section, Spacer, StandardFormController, TextInput, useAgenciesData } from '@tmlmobilidade/ui';
+import { CreateVehicleSchema, VehicleEmissionValues, VehiclePropulsionValues, VehicleTypeValues } from '@tmlmobilidade/go-types-operation'; import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared'; import { Section, Select } from '@tmlmobilidade/go-ui-components'; import { Checkbox, DateInput, NumberInput, Spacer, StandardFormController, TextInput, useAgenciesData } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useVehiclesCreateFormContext } from '../VehiclesCreateForm.context';

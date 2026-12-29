@@ -1,8 +1,7 @@
 'use client';
 
-import { type HomeQuickLink } from '@tmlmobilidade/go-types-core';
-import { isUrl } from '@tmlmobilidade/strings';
-import { Button, closeModal, Divider, Grid, openModal, Section, TextInput } from '@tmlmobilidade/ui';
+import { type HomeQuickLink } from '@tmlmobilidade/go-types-core'; import { isUrl } from '@tmlmobilidade/strings'; import { Button, closeModal, Divider, Grid, openModal, TextInput } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

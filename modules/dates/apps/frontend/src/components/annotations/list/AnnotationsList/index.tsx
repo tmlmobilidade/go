@@ -1,12 +1,7 @@
 'use client';
 
-import { AnnotationsListCellAgencies } from '@/components/annotations/list/AnnotationsListCellAgencies';
-import { AnnotationsListCellDates } from '@/components/annotations/list/AnnotationsListCellDates';
-import { AnnotationsListFiltersBar } from '@/components/annotations/list/AnnotationsListFiltersBar';
-import { AnnotationsListHeader } from '@/components/annotations/list/AnnotationsListHeader';
-import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { type Annotation } from '@tmlmobilidade/go-types-dates';
-import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, LoadingOverlay, Pane } from '@tmlmobilidade/ui';
+import { AnnotationsListCellAgencies } from '@/components/annotations/list/AnnotationsListCellAgencies'; import { AnnotationsListCellDates } from '@/components/annotations/list/AnnotationsListCellDates'; import { AnnotationsListFiltersBar } from '@/components/annotations/list/AnnotationsListFiltersBar'; import { AnnotationsListHeader } from '@/components/annotations/list/AnnotationsListHeader'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { type Annotation } from '@tmlmobilidade/go-types-dates'; import { DataTable, type DataTableColumn, ErrorDisplay, LoadingOverlay, Pane } from '@tmlmobilidade/ui';
+import { IdTag } from '@tmlmobilidade/go-ui-components';
 import { keepUrlParams } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';

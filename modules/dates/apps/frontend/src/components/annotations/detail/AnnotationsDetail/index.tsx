@@ -1,6 +1,7 @@
 'use client';
 
-import { ErrorDisplay, Grid, Pane, Section } from '@tmlmobilidade/ui';
+import { ErrorDisplay, Grid, Pane } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 
 import { AnnotationsDatesSelector } from '../AnnotationsDatesSelector';
 import { AnnotationsDetailBasicInfo } from '../AnnotationsDetailBasicInfo';

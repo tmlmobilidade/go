@@ -1,9 +1,7 @@
 'use client';
 
-import { usePeriodDatesEditorContext } from '@/components/year-periods/date-management/PeriodDatesEditor.context';
-import { usePeriodsDetailFormContext } from '@/components/year-periods/detail/PeriodsDetailForm.context';
-import { PeriodsAssignmentReview } from '@/components/year-periods/shared/PeriodsAssignmentReview';
-import { Button, Label, Section, Spacer, Text, Toolbar } from '@tmlmobilidade/ui';
+import { usePeriodDatesEditorContext } from '@/components/year-periods/date-management/PeriodDatesEditor.context'; import { usePeriodsDetailFormContext } from '@/components/year-periods/detail/PeriodsDetailForm.context'; import { PeriodsAssignmentReview } from '@/components/year-periods/shared/PeriodsAssignmentReview'; import { Button, Spacer, Text, Toolbar } from '@tmlmobilidade/ui';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 

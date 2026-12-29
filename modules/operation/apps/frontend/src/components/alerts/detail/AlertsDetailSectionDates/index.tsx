@@ -1,7 +1,7 @@
 'use client';
 
-import { hasPermissionResource } from '@tmlmobilidade/go-types-permissions';
-import { Collapsible, DateTimeInput, Divider, Grid, Label, Section, StandardFormController, Text, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { hasPermissionResource } from '@tmlmobilidade/go-types-permissions'; import { Collapsible, DateTimeInput, Divider, Grid, StandardFormController, Text, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 
 import { useAlertsDetailFormContext } from '../AlertsDetailForm.context';

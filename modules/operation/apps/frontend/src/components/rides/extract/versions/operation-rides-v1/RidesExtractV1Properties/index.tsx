@@ -1,8 +1,6 @@
 'use client';
 
-import { useRidesAgenciesData } from '@/components/rides/shared/use-rides-agencies-data';
-import { MultiSelect } from '@tmlmobilidade/go-ui-components';
-import { DateTimeInput, Grid, Section, StandardFormController } from '@tmlmobilidade/ui';
+import { useRidesAgenciesData } from '@/components/rides/shared/use-rides-agencies-data'; import { MultiSelect, Section } from '@tmlmobilidade/go-ui-components'; import { DateTimeInput, Grid, StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useRidesExtractV1FormContext } from '../RidesExtractV1Form.context';

@@ -2,7 +2,7 @@
 
 import { AlertsCarousel } from '@/components/lines/common/AlertsCarousel';
 import { useLinesDetailContext } from '@/components/lines/detail/LinesDetail.context';
-import { Surface } from '@tmlmobilidade/ui';
+import { Surface } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 

@@ -1,7 +1,7 @@
 'use client';
 
-import { CreateRoleSchema } from '@tmlmobilidade/go-types-core';
-import { Grid, Section, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { CreateRoleSchema } from '@tmlmobilidade/go-types-core'; import { Grid, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { useRolesCreateFormContext } from '../RolesCreateForm.context';

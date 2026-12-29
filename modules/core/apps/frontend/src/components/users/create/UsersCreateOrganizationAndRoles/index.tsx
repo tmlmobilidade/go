@@ -1,7 +1,6 @@
 'use client';
 
-import { MultiSelect, Select } from '@tmlmobilidade/go-ui-components';
-import { Grid, Section, StandardFormController } from '@tmlmobilidade/ui';
+import { MultiSelect, Section, Select } from '@tmlmobilidade/go-ui-components'; import { Grid, StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useUsersOrganizationsData } from '../../shared/use-users-organizations-data';

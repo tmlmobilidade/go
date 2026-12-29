@@ -1,7 +1,7 @@
 'use client';
 
-import { ASSET_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { Image, Section, WhenMode } from '@tmlmobilidade/ui';
+import { ASSET_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { Image, WhenMode } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { type HTMLAttributeAnchorTarget } from 'react';
 import { useTranslation } from 'react-i18next';
 

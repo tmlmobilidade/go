@@ -1,12 +1,6 @@
 /* * */
 
-import { useAgenciesData } from '@/components/common/use-agencies-data';
-import { useLineDetailContext } from '@/components/lines/detail/LineDetail.context';
-import { useTypologiesContext } from '@/contexts/Typologies.context';
-import { LineSchema, TransportTypeValues } from '@tmlmobilidade/go-types-offer';
-import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { Select } from '@tmlmobilidade/go-ui-components';
-import { Collapsible, Grid, Section, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { useAgenciesData } from '@/components/common/use-agencies-data'; import { useLineDetailContext } from '@/components/lines/detail/LineDetail.context'; import { useTypologiesContext } from '@/contexts/Typologies.context'; import { LineSchema, TransportTypeValues } from '@tmlmobilidade/go-types-offer'; import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { Section, Select } from '@tmlmobilidade/go-ui-components'; import { Collapsible, Grid, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 /* * */
 

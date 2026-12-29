@@ -1,6 +1,7 @@
 'use client';
 
-import { Alert, Button, ErrorDisplay, Section, Text } from '@tmlmobilidade/ui';
+import { Alert, Button, ErrorDisplay, Text } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { type UsePeriodsAssignmentReviewReturnType } from '../use-periods-assignment-review';

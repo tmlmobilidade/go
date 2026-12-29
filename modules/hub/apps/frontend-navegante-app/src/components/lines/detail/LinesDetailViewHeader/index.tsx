@@ -1,9 +1,6 @@
 'use client';
 
-import { LineBadge } from '@/components/lines/common/LineBadge';
-import { useLinesDetailContext } from '@/components/lines/detail/LinesDetail.context';
-import { getAgencyLogo } from '@/lib/agency-catalog';
-import { Section, Surface } from '@tmlmobilidade/ui';
+import { LineBadge } from '@/components/lines/common/LineBadge'; import { useLinesDetailContext } from '@/components/lines/detail/LinesDetail.context'; import { getAgencyLogo } from '@/lib/agency-catalog'; import { Section, Surface } from '@tmlmobilidade/go-ui-components';
 import Image from 'next/image';
 
 import styles from './styles.module.css';

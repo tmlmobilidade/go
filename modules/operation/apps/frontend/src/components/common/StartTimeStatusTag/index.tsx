@@ -1,7 +1,6 @@
 /* * */
 
-import { type DelayStatus } from '@tmlmobilidade/go-types-shared';
-import { Section, Tag } from '@tmlmobilidade/ui';
+import { type DelayStatus } from '@tmlmobilidade/go-types-shared'; import { Section, Tag } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 

@@ -1,8 +1,8 @@
 'use client';
 
 import { CreateOrganizationSchema, OrganizationTypeSchema } from '@tmlmobilidade/go-types-core';
-import { MultiSelect, Select } from '@tmlmobilidade/go-ui-components';
-import { Grid, Section, StandardFormController, Switch, TextInput } from '@tmlmobilidade/ui';
+import { MultiSelect, Section, Select } from '@tmlmobilidade/go-ui-components';
+import { Grid, StandardFormController, Switch, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useOrganizationsAgenciesData } from '../../shared/use-organizations-agencies-data';

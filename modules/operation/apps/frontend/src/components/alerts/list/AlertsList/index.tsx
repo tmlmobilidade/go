@@ -3,7 +3,8 @@
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type AlertsListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { AgencyTag, DataTable, type DataTableColumn, ErrorDisplay, keepUrlParams, Pane, PublishStatusDisplay, UnixMillisecondsDisplay } from '@tmlmobilidade/ui';
+import { DataTable, type DataTableColumn, ErrorDisplay, keepUrlParams, Pane, PublishStatusDisplay, UnixMillisecondsDisplay } from '@tmlmobilidade/ui';
+import { AgencyTag } from '@tmlmobilidade/go-ui-components';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 

@@ -1,16 +1,7 @@
 'use client';
 
-import { BusyStatus } from '@/components/common/display/BusyStatus';
-import { CopyBadge } from '@/components/common/display/CopyBadge';
-import { DetailUnavailable } from '@/components/common/display/DetailUnavailable';
-import { useLinesData } from '@/components/lines/use-lines-data';
-import { useVehiclesDetailContext } from '@/components/vehicles/detail/VehiclesDetail.context';
-import { useVehiclePatternData } from '@/components/vehicles/use-vehicle-pattern-data';
-import { useBottomSheet } from '@/hooks/bottom-sheet/useBottomSheet';
-import { getAgencyLogo } from '@/lib/agency-catalog';
-import { findVehicleLine, getVehiclePatternId } from '@/utils/transit/vehicle-detail';
-import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { LineBadge, LineName, Section, Skeleton } from '@tmlmobilidade/ui';
+import { BusyStatus } from '@/components/common/display/BusyStatus'; import { CopyBadge } from '@/components/common/display/CopyBadge'; import { DetailUnavailable } from '@/components/common/display/DetailUnavailable'; import { useLinesData } from '@/components/lines/use-lines-data'; import { useVehiclesDetailContext } from '@/components/vehicles/detail/VehiclesDetail.context'; import { useVehiclePatternData } from '@/components/vehicles/use-vehicle-pattern-data'; import { useBottomSheet } from '@/hooks/bottom-sheet/useBottomSheet'; import { getAgencyLogo } from '@/lib/agency-catalog'; import { findVehicleLine, getVehiclePatternId } from '@/utils/transit/vehicle-detail'; import { Dates } from '@tmlmobilidade/go-utils-dates'; import { LineBadge, LineName, Skeleton } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import Image from 'next/image';
 import { type KeyboardEvent, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

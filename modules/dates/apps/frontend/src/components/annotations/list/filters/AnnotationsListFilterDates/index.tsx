@@ -1,7 +1,7 @@
 'use client';
 
-import { toCalendarDate } from '@tmlmobilidade/go-types-shared';
-import { DateInput, FilterWrapper, Section } from '@tmlmobilidade/ui';
+import { toCalendarDate } from '@tmlmobilidade/go-types-shared'; import { DateInput, FilterWrapper } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { useAnnotationsListFilterDates } from './use-annotations-list-filter-dates';

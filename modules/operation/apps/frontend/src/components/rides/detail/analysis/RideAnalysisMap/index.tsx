@@ -1,11 +1,7 @@
 'use client';
 
-import { ReplayEvents } from '@/components/common/ReplayEvents';
-import { getBaseGeoJsonFeature, getBaseGeoJsonFeatureCollection, getGeofenceOnPosition } from '@tmlmobilidade/geo';
-import { type SimplifiedApexValidation } from '@tmlmobilidade/go-types-apex';
-import { Dates, fromOperationalDateTimeToUnixMilliseconds } from '@tmlmobilidade/go-utils-dates';
-import { fromEncodedPolylineToGeoJsonLineString } from '@tmlmobilidade/go-utils-geo';
-import { Collapsible, Divider, getCssVariableValue, MapOverlayGeofences, type MapOverlayGeofencesPolygonDataProps, MapOverlayObservedPath, type MapOverlayObservedPathLineDataProps, type MapOverlayObservedPathPointsDataProps, MapOverlayScheduledPath, type MapOverlayScheduledPathLineDataProps, type MapOverlayScheduledPathPointsDataProps, MapView, Section, Switch } from '@tmlmobilidade/ui';
+import { ReplayEvents } from '@/components/common/ReplayEvents'; import { getBaseGeoJsonFeature, getBaseGeoJsonFeatureCollection, getGeofenceOnPosition } from '@tmlmobilidade/geo'; import { type SimplifiedApexValidation } from '@tmlmobilidade/go-types-apex'; import { Dates, fromOperationalDateTimeToUnixMilliseconds } from '@tmlmobilidade/go-utils-dates'; import { fromEncodedPolylineToGeoJsonLineString } from '@tmlmobilidade/go-utils-geo'; import { Collapsible, Divider, getCssVariableValue, MapOverlayGeofences, type MapOverlayGeofencesPolygonDataProps, MapOverlayObservedPath, type MapOverlayObservedPathLineDataProps, type MapOverlayObservedPathPointsDataProps, MapOverlayScheduledPath, type MapOverlayScheduledPathLineDataProps, type MapOverlayScheduledPathPointsDataProps, MapView, Switch } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { type FeatureCollection, type LineString, type Point, type Polygon } from 'geojson';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -2,9 +2,8 @@
 
 /* * */
 
-import { useParameterCreateContext } from '@/components/patterns/shape/parameters/create/ParameterCreate.context';
-import { closeCreateParameterModal } from '@/components/patterns/shape/parameters/create/ParameterCreate.modal';
-import { CloseButton, DeleteButton, Section, Tag, Toolbar } from '@tmlmobilidade/ui';
+import { useParameterCreateContext } from '@/components/patterns/shape/parameters/create/ParameterCreate.context'; import { closeCreateParameterModal } from '@/components/patterns/shape/parameters/create/ParameterCreate.modal'; import { CloseButton, DeleteButton, Toolbar } from '@tmlmobilidade/ui';
+import { Section, Tag } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { ParameterCreateSummaryCard } from '../ParameterCreateSummaryCard';

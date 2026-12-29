@@ -1,9 +1,7 @@
 'use client';
 
-import { OrganizationsListHeader } from '@/components/organizations/list/OrganizationsListHeader';
-import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { OrganizationsListItem } from '@tmlmobilidade/go-core-pckg-types';
-import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, keepUrlParams, Pane, ProcessingStatusDisplay } from '@tmlmobilidade/ui';
+import { OrganizationsListHeader } from '@/components/organizations/list/OrganizationsListHeader'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { OrganizationsListItem } from '@tmlmobilidade/go-core-pckg-types'; import { DataTable, type DataTableColumn, ErrorDisplay, keepUrlParams, Pane, ProcessingStatusDisplay } from '@tmlmobilidade/ui';
+import { IdTag } from '@tmlmobilidade/go-ui-components';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 

@@ -1,8 +1,7 @@
 'use client';
 
-import { IconClock, IconGauge } from '@tabler/icons-react';
-import { type HubV1ApiVehiclePosition } from '@tmlmobilidade/go-types-hub';
-import { IdTag, Image, LineBadge, Surface, Tag, type TagProps } from '@tmlmobilidade/ui';
+import { IconClock, IconGauge } from '@tabler/icons-react'; import { type HubV1ApiVehiclePosition } from '@tmlmobilidade/go-types-hub'; import { Image, LineBadge, type TagProps } from '@tmlmobilidade/ui';
+import { IdTag, Surface, Tag } from '@tmlmobilidade/go-ui-components';
 import { Popup } from '@vis.gl/react-maplibre';
 import { useTranslation } from 'react-i18next';
 

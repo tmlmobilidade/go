@@ -1,9 +1,6 @@
 'use client';
 
-import { AlertEffectIcon } from '@/components/alerts/common/AlertEffectIcon';
-import { getAgencyDisplayInfo, getAgencyLogo } from '@/lib/agency-catalog';
-import { GtfsRtEffect } from '@tmlmobilidade/go-types-gtfs-rt';
-import { Section, Surface } from '@tmlmobilidade/ui';
+import { AlertEffectIcon } from '@/components/alerts/common/AlertEffectIcon'; import { getAgencyDisplayInfo, getAgencyLogo } from '@/lib/agency-catalog'; import { GtfsRtEffect } from '@tmlmobilidade/go-types-gtfs-rt'; import { Section, Surface } from '@tmlmobilidade/go-ui-components';
 import Image from 'next/image';
 
 import styles from './styles.module.css';

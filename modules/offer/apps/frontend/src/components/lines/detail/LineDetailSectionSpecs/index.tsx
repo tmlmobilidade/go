@@ -1,8 +1,7 @@
 /* * */
 
-import { useLineDetailContext } from '@/components/lines/detail/LineDetail.context';
-import { LineSchema } from '@tmlmobilidade/go-types-offer';
-import { Collapsible, Grid, Section, StandardFormController, Switch } from '@tmlmobilidade/ui';
+import { useLineDetailContext } from '@/components/lines/detail/LineDetail.context'; import { LineSchema } from '@tmlmobilidade/go-types-offer'; import { Collapsible, Grid, StandardFormController, Switch } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 /* * */

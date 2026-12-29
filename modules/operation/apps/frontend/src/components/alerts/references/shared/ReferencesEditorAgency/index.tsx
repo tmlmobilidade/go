@@ -1,6 +1,6 @@
 'use client';
 
-import { Label, Section } from '@tmlmobilidade/ui';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 
 import { useReferencesEditorContext } from '../ReferencesEditor.context';
 

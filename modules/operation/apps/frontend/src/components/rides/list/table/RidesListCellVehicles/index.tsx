@@ -1,7 +1,8 @@
 'use client';
 
 import { IconBus } from '@tabler/icons-react';
-import { TagGroup, TagProps } from '@tmlmobilidade/ui';
+import { TagProps } from '@tmlmobilidade/ui';
+import { TagGroup } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 
 /* * */

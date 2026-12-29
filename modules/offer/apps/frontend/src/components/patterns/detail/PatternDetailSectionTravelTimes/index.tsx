@@ -1,6 +1,7 @@
 /* * */
 
-import { Collapsible, Section } from '@tmlmobilidade/ui';
+import { Collapsible } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { ParametersListView } from '../../shape/parameters/list/ParametersListView';

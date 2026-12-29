@@ -1,7 +1,7 @@
 'use client';
 
-import { ZoneSchema } from '@tmlmobilidade/go-types-offer';
-import { Collapsible, GeoJsonInput, MapOverlayPolygon, MapView, Section, StandardFormController, useCssVariable, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { ZoneSchema } from '@tmlmobilidade/go-types-offer'; import { Collapsible, GeoJsonInput, MapOverlayPolygon, MapView, StandardFormController, useCssVariable, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

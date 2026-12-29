@@ -1,13 +1,7 @@
 /* * */
 
-import { RecordCard } from '@/components/layout/RecordCard';
-import { AgencyType } from '@/constants';
-import { useAgenciesContext } from '@/contexts/Agencies.context';
-import { filterDataByAgencies } from '@/utils/metrics/handlers/ChartTransformers';
-import { buildMetricUrl } from '@/utils/metrics/handlers/MetricRouteResolver';
-import { RawMetricData } from '@/utils/metrics/types/metricData';
-import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { Grid, Section, Skeleton, Surface } from '@tmlmobilidade/ui';
+import { RecordCard } from '@/components/layout/RecordCard'; import { AgencyType } from '@/constants'; import { useAgenciesContext } from '@/contexts/Agencies.context'; import { filterDataByAgencies } from '@/utils/metrics/handlers/ChartTransformers'; import { buildMetricUrl } from '@/utils/metrics/handlers/MetricRouteResolver'; import { RawMetricData } from '@/utils/metrics/types/metricData'; import { Dates } from '@tmlmobilidade/go-utils-dates'; import { Grid, Skeleton } from '@tmlmobilidade/ui';
+import { Section, Surface } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 import useSWR from 'swr';
 

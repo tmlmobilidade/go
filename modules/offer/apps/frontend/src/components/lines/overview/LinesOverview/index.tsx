@@ -1,7 +1,7 @@
 'use client';
 
 import { LinesOverviewMap } from '@/components/lines/overview/LinesOverviewMap';
-import { Surface } from '@tmlmobilidade/ui';
+import { Surface } from '@tmlmobilidade/go-ui-components';
 
 import styles from './styles.module.css';
 

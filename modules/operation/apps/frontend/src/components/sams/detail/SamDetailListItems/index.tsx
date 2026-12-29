@@ -1,8 +1,7 @@
 /* * */
 
-import { useSamsDetailContext } from '@/contexts/SamDetail.context';
-import { SamAnalysis } from '@tmlmobilidade/go-types-operation';
-import { DataTable, DataTableColumn, Label, UnixMillisecondsDisplay } from '@tmlmobilidade/ui';
+import { useSamsDetailContext } from '@/contexts/SamDetail.context'; import { SamAnalysis } from '@tmlmobilidade/go-types-operation'; import { DataTable, DataTableColumn, UnixMillisecondsDisplay } from '@tmlmobilidade/ui';
+import { Label } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 
 /* * */

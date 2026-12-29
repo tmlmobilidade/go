@@ -2,7 +2,8 @@
 
 import { useCalendarDayCounterContext } from '@/components/calendar/day-counter/CalendarDayCounter.context';
 import { getCompactMonthOptions } from '@tmlmobilidade/go-utils-dates';
-import { Section, SegmentedMultiSelect, Text, useLocaleContext } from '@tmlmobilidade/ui';
+import { SegmentedMultiSelect, Text, useLocaleContext } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

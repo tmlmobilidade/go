@@ -1,6 +1,6 @@
 'use client';
 
-import { Tooltip } from '@tmlmobilidade/ui';
+import { Tooltip } from '@tmlmobilidade/go-ui-components';
 import { DateTime } from 'luxon';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';

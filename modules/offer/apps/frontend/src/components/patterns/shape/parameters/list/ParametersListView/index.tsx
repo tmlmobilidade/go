@@ -2,10 +2,8 @@
 
 /* * */
 
-import { usePatternDetailContext } from '@/components/patterns/detail/PatternDetail.context';
-import ParametersListViewCard from '@/components/patterns/shape/parameters/list/ParametersListViewCard';
-import { IconPlus } from '@tabler/icons-react';
-import { Button, Section, Text } from '@tmlmobilidade/ui';
+import { usePatternDetailContext } from '@/components/patterns/detail/PatternDetail.context'; import ParametersListViewCard from '@/components/patterns/shape/parameters/list/ParametersListViewCard'; import { IconPlus } from '@tabler/icons-react'; import { Button, Text } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 /* * */

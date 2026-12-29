@@ -1,14 +1,7 @@
 /* * */
 
-import { AgenciesSelector } from '@/components/layout/AgenciesSelector';
-import { Circulations } from '@/components/visualizations/Circulations';
-import RecordSupply from '@/components/visualizations/RecordVkms';
-import { VmksScheduled } from '@/components/visualizations/VkmsScheduled';
-import { AgencyType } from '@/constants';
-import { parsePerformanceFilterDate } from '@/utils/filter-date';
-import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
-import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { DateInput, MonthPicker, Section, SegmentedControl, Spacer, YearPicker } from '@tmlmobilidade/ui';
+import { AgenciesSelector } from '@/components/layout/AgenciesSelector'; import { Circulations } from '@/components/visualizations/Circulations'; import RecordSupply from '@/components/visualizations/RecordVkms'; import { VmksScheduled } from '@/components/visualizations/VkmsScheduled'; import { AgencyType } from '@/constants'; import { parsePerformanceFilterDate } from '@/utils/filter-date'; import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared'; import { Dates } from '@tmlmobilidade/go-utils-dates'; import { DateInput, MonthPicker, SegmentedControl, Spacer, YearPicker } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useMemo, useState } from 'react';
 
 /* * */

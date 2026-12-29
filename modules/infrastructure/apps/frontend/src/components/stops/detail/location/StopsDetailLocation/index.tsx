@@ -1,8 +1,7 @@
 'use client';
 
-import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-data';
-import { IconBuildingCommunity } from '@tabler/icons-react';
-import { Divider, Label, Section, Surface, Text } from '@tmlmobilidade/ui';
+import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-data'; import { IconBuildingCommunity } from '@tabler/icons-react'; import { Divider, Text } from '@tmlmobilidade/ui';
+import { Label, Section, Surface } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

@@ -1,9 +1,7 @@
 'use client';
 
-import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context';
-import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { Button, Collapsible, fetchApiData, FileItem, FileUpload, HasPermission, NoDataLabel, Section, useHandleAction, useMeContext } from '@tmlmobilidade/ui';
+import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context'; import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { Button, Collapsible, fetchApiData, FileItem, FileUpload, HasPermission, NoDataLabel, useHandleAction, useMeContext } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 
 /* * */

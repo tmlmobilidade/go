@@ -1,8 +1,7 @@
 'use client';
 
-import { IconCircleFilled } from '@tabler/icons-react';
-import { type BannerKind, type BannerSeverity } from '@tmlmobilidade/go-types-core';
-import { BANNER_KIND_ICONS, Section } from '@tmlmobilidade/ui';
+import { IconCircleFilled } from '@tabler/icons-react'; import { type BannerKind, type BannerSeverity } from '@tmlmobilidade/go-types-core'; import { BANNER_KIND_ICONS } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { type ReactNode } from 'react';
 
 /* * */

@@ -1,6 +1,7 @@
 'use client';
 
-import { Checkbox, Collapsible, Grid, Section, StandardFormController } from '@tmlmobilidade/ui';
+import { Checkbox, Collapsible, Grid, StandardFormController } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { useVehiclesDetailFormContext } from '../VehiclesDetailForm.context';

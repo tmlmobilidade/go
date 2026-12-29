@@ -2,7 +2,7 @@
 
 import { IconAlertCircle, IconCheck, IconClock, IconX } from '@tabler/icons-react';
 import { type RideAcceptanceStatus } from '@tmlmobilidade/go-types-operation';
-import { Tag } from '@tmlmobilidade/ui';
+import { Tag } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 /* * */

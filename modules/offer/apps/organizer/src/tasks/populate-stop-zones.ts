@@ -48,7 +48,8 @@ export async function populateStopZonesTask() {
 		{
 			projection: { _id: 1, line_id: 1, path: 1, route_id: 1, updated_at: 1 },
 			sort: { _id: 1 },
-		}).batchSize(BATCH_SIZE);
+		},
+	).batchSize(BATCH_SIZE);
 
 	const patternsStream: AsyncIterable<Pick<Pattern, '_id' | 'line_id' | 'path' | 'route_id' | 'updated_at'>> = cursor.stream();
 

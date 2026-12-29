@@ -1,9 +1,8 @@
 'use client';
 
 /* * */
-import { AlertActivePeriodStart } from '@/components/alerts/common/AlertActivePeriod';
-import { type HubV1ApiAlert } from '@tmlmobilidade/go-types-hub';
-import { Image, Section } from '@tmlmobilidade/ui';
+import { AlertActivePeriodStart } from '@/components/alerts/common/AlertActivePeriod'; import { type HubV1ApiAlert } from '@tmlmobilidade/go-types-hub'; import { Image } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 
 import styles from './styles.module.css';
 

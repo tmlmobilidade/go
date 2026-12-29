@@ -1,9 +1,6 @@
 'use client';
 
-import { CreateAgencySchema } from '@tmlmobilidade/go-types-core';
-import { LanguageTagValues, TimezoneIdentifiedValues } from '@tmlmobilidade/go-types-shared';
-import { Select } from '@tmlmobilidade/go-ui-components';
-import { Collapsible, Grid, Label, Section, StandardFormController, TagGroup, TextInput } from '@tmlmobilidade/ui';
+import { CreateAgencySchema } from '@tmlmobilidade/go-types-core'; import { LanguageTagValues, TimezoneIdentifiedValues } from '@tmlmobilidade/go-types-shared'; import { Label, Section, Select, TagGroup } from '@tmlmobilidade/go-ui-components'; import { Collapsible, Grid, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useAgenciesDetailFormContext } from '../AgenciesDetailForm.context';

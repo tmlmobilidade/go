@@ -1,6 +1,7 @@
 /* * */
 
-import { Tag, useAgenciesData } from '@tmlmobilidade/ui';
+import { useAgenciesData } from '@tmlmobilidade/ui';
+import { Tag } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 

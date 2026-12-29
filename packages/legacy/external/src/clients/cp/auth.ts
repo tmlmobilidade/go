@@ -1,7 +1,7 @@
 /* * */
 
-import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { cpSshTunnel, SshTunnel } from '@tmlmobilidade/go-clients-ssh';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { asyncSingletonProxy } from '@tmlmobilidade/utils';
 import { IncomingMessage } from 'node:http';
 import https from 'node:https';

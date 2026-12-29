@@ -1,8 +1,6 @@
 'use client';
 
-import { IconArrowLoopRight } from '@tabler/icons-react';
-import { MultiSelect } from '@tmlmobilidade/go-ui-components';
-import { Grid, SearchField, Section, SegmentedControl } from '@tmlmobilidade/ui';
+import { IconArrowLoopRight } from '@tabler/icons-react'; import { MultiSelect, Section } from '@tmlmobilidade/go-ui-components'; import { Grid, SearchField, SegmentedControl } from '@tmlmobilidade/ui';
 
 import { useReferencesEditorContext } from '../../shared/ReferencesEditor.context';
 

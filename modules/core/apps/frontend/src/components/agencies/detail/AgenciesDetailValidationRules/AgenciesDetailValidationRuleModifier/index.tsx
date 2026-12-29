@@ -1,7 +1,6 @@
 'use client';
 
-import { Select } from '@tmlmobilidade/go-ui-components';
-import { KeyValueListInput, Label, NumberInput, Section, TagsInput, TextInput } from '@tmlmobilidade/ui';
+import { Label, Section, Select } from '@tmlmobilidade/go-ui-components'; import { KeyValueListInput, NumberInput, TagsInput, TextInput } from '@tmlmobilidade/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

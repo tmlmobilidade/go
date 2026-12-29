@@ -1,6 +1,7 @@
 'use client';
 
-import { Button, EnvironmentTag, keepUrlParams, Label, Section, Surface, TMLogoDark, TMLogoLight, WhenMode } from '@tmlmobilidade/ui';
+import { Button, keepUrlParams, TMLogoDark, TMLogoLight, WhenMode } from '@tmlmobilidade/ui';
+import { EnvironmentTag, Label, Section, Surface } from '@tmlmobilidade/go-ui-components';
 import { type PropsWithChildren, type SubmitEvent } from 'react';
 
 import styles from './styles.module.css';

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
 
-import { Tooltip } from '../../../../../../ui/components/src/overlays/Tooltip';
+import { Tooltip } from '@tmlmobilidade/go-ui-components';
 import { Label } from '../../../components/display/Label';
 import { Toolbar } from '../../toolbar/Toolbar';
 

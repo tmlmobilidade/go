@@ -1,10 +1,6 @@
 'use client';
 
-import { useAlertsAgenciesData } from '@/components/alerts/shared/use-alerts-agencies-data';
-import { type Alert } from '@tmlmobilidade/go-types-operation';
-import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { Select } from '@tmlmobilidade/go-ui-components';
-import { Grid, Label, openConfirmModal, Section, StandardFormController } from '@tmlmobilidade/ui';
+import { useAlertsAgenciesData } from '@/components/alerts/shared/use-alerts-agencies-data'; import { type Alert } from '@tmlmobilidade/go-types-operation'; import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { Label, Section, Select } from '@tmlmobilidade/go-ui-components'; import { Grid, openConfirmModal, StandardFormController } from '@tmlmobilidade/ui';
 
 import { useAlertsCreateFormContext } from '../../AlertsCreateForm.context';
 

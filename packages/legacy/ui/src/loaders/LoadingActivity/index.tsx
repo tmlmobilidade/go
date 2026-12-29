@@ -2,7 +2,8 @@
 
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
-import { Indicator, IndicatorProps, Loader } from '@tmlmobilidade/ui';
+import { IndicatorProps, Loader } from '@tmlmobilidade/ui';
+import { Indicator } from '@tmlmobilidade/go-ui-components';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

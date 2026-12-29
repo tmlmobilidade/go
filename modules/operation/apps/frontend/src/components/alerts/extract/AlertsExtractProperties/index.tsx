@@ -1,11 +1,6 @@
 'use client';
 
-import { OperationAlertsV1ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions';
-import { AlertCauseValues, AlertEffectValues, type AlertReferenceType, AlertReferenceTypeValues } from '@tmlmobilidade/go-types-operation';
-import { filterPermissionResourceValues, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { PublishStatusValues } from '@tmlmobilidade/go-types-shared';
-import { MultiSelect, Select } from '@tmlmobilidade/go-ui-components';
-import { DateTimeInput, Grid, Section, StandardFormController, TextInput, useMePermissions } from '@tmlmobilidade/ui';
+import { OperationAlertsV1ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions'; import { AlertCauseValues, AlertEffectValues, type AlertReferenceType, AlertReferenceTypeValues } from '@tmlmobilidade/go-types-operation'; import { filterPermissionResourceValues, PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { PublishStatusValues } from '@tmlmobilidade/go-types-shared'; import { MultiSelect, Section, Select } from '@tmlmobilidade/go-ui-components'; import { DateTimeInput, Grid, StandardFormController, TextInput, useMePermissions } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

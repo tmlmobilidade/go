@@ -4,7 +4,7 @@ import { type ProcessingStatus, ProcessingStatusValues } from '@tmlmobilidade/go
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Select } from '../../../../../../ui/components/src/selects/Select';
+import { Select } from '@tmlmobilidade/go-ui-components';
 import { Tag } from '../../tags/Tag';
 
 /* * */

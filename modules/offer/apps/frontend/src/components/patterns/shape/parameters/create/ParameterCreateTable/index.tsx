@@ -2,8 +2,8 @@
 
 /* * */
 
-import { IconClockHour4, IconClockPause, IconPlayerTrackNext, IconSortAscendingNumbers } from '@tabler/icons-react';
-import { NumberInput, StandardFormController, Text, TextInput, Tooltip } from '@tmlmobilidade/ui';
+import { IconClockHour4, IconClockPause, IconPlayerTrackNext, IconSortAscendingNumbers } from '@tabler/icons-react'; import { NumberInput, StandardFormController, Text, TextInput } from '@tmlmobilidade/ui';
+import { Tooltip } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

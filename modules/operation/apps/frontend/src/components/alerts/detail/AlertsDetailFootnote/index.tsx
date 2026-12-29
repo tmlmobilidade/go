@@ -1,7 +1,6 @@
 /* * */
 
-import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { Label, Section, UserTag } from '@tmlmobilidade/ui';
+import { Dates } from '@tmlmobilidade/go-utils-dates'; import { Label, Section, UserTag } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 
 import { useAlertsDetailData } from '../use-alerts-detail-data';

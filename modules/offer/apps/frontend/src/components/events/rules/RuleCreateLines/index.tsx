@@ -3,8 +3,8 @@
 import { useRuleCreateContext } from '@/components/events/rules/RuleCreate.context';
 import { useLinesContext } from '@/contexts/Lines.context';
 import { type LinesMode } from '@tmlmobilidade/go-types-offer';
-import { MultiSelect } from '@tmlmobilidade/go-ui-components';
-import { Section, SegmentedControl } from '@tmlmobilidade/ui';
+import { MultiSelect, Section } from '@tmlmobilidade/go-ui-components';
+import { SegmentedControl } from '@tmlmobilidade/ui';
 import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

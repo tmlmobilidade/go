@@ -1,14 +1,7 @@
 'use client';
 
-import { useRuleCreateContext } from '@/components/patterns/rules/create/RuleCreate.context';
-import { RuleCreateBasicInfo } from '@/components/patterns/rules/create/RuleCreateBasicInfo';
-import { RuleCreateFooter } from '@/components/patterns/rules/create/RuleCreateFooter';
-import { RuleCreateHeader } from '@/components/patterns/rules/create/RuleCreateHeader';
-import { RulePreviewCalendar } from '@/components/patterns/rules/create/RulePreviewCalendar';
-import { RulesDrawerLayout } from '@/components/patterns/rules/shared/RulesDrawerLayout';
-import { RuleTimepointCount } from '@/components/patterns/rules/shared/RuleTimepointCount';
-import { RuleLabelTag } from '@/components/shared/rules/RuleLabelTag';
-import { CalendarAffectedDaysCount, Surface } from '@tmlmobilidade/ui';
+import { useRuleCreateContext } from '@/components/patterns/rules/create/RuleCreate.context'; import { RuleCreateBasicInfo } from '@/components/patterns/rules/create/RuleCreateBasicInfo'; import { RuleCreateFooter } from '@/components/patterns/rules/create/RuleCreateFooter'; import { RuleCreateHeader } from '@/components/patterns/rules/create/RuleCreateHeader'; import { RulePreviewCalendar } from '@/components/patterns/rules/create/RulePreviewCalendar'; import { RulesDrawerLayout } from '@/components/patterns/rules/shared/RulesDrawerLayout'; import { RuleTimepointCount } from '@/components/patterns/rules/shared/RuleTimepointCount'; import { RuleLabelTag } from '@/components/shared/rules/RuleLabelTag'; import { CalendarAffectedDaysCount } from '@tmlmobilidade/ui';
+import { Surface } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

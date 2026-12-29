@@ -1,9 +1,6 @@
 'use client';
 
-import { usePeriodsData } from '@/components/year-periods/shared/use-periods-data';
-import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { Select } from '@tmlmobilidade/go-ui-components';
-import { ErrorDisplay, keepUrlParams, LoadingOverlay, Pane, Section, Text } from '@tmlmobilidade/ui';
+import { usePeriodsData } from '@/components/year-periods/shared/use-periods-data'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { Section, Select } from '@tmlmobilidade/go-ui-components'; import { ErrorDisplay, keepUrlParams, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

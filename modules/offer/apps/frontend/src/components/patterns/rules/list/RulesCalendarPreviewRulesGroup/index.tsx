@@ -2,15 +2,8 @@
 
 /* * */
 
-import { RuleTimepointCount } from '@/components/patterns/rules/shared/RuleTimepointCount';
-import { RuleEventEffect } from '@/components/shared/rules/RuleEventEffect';
-import { RuleLabelTag } from '@/components/shared/rules/RuleLabelTag';
-import { useEventsContext } from '@/contexts/Events.context';
-import { usePeriodsContext } from '@/contexts/Periods.context';
-import { IconCalendarCancel, IconCalendarCheck } from '@tabler/icons-react';
-import { type HHMM, type ScheduleRule } from '@tmlmobilidade/go-types-offer';
-import { buildRuleSummary, type DayRuleDetail, getTimepointsRemovedByEventRestriction } from '@tmlmobilidade/go-utils-offer';
-import { DayPeriodsTimepoints, Section, Text, TimeChip, useLocaleContext } from '@tmlmobilidade/ui';
+import { RuleTimepointCount } from '@/components/patterns/rules/shared/RuleTimepointCount'; import { RuleEventEffect } from '@/components/shared/rules/RuleEventEffect'; import { RuleLabelTag } from '@/components/shared/rules/RuleLabelTag'; import { useEventsContext } from '@/contexts/Events.context'; import { usePeriodsContext } from '@/contexts/Periods.context'; import { IconCalendarCancel, IconCalendarCheck } from '@tabler/icons-react'; import { type HHMM, type ScheduleRule } from '@tmlmobilidade/go-types-offer'; import { buildRuleSummary, type DayRuleDetail, getTimepointsRemovedByEventRestriction } from '@tmlmobilidade/go-utils-offer'; import { DayPeriodsTimepoints, Text, TimeChip, useLocaleContext } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
