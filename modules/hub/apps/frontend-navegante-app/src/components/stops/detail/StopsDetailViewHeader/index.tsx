@@ -1,6 +1,14 @@
 'use client';
 
-import { SelectOperationalDate } from '@/components/common/operational-date/SelectOperationalDate'; import { useRoutePlannerContext } from '@/components/routes/RoutePlanner.context'; import { useStopsDetailContext } from '@/components/stops/detail/StopsDetail.context'; import { StopsDetailViewHeaderAssociatedLines } from '@/components/stops/detail/StopsDetailViewHeaderAssociatedLines'; import { StopsDetailViewHeaderMetadata } from '@/components/stops/detail/StopsDetailViewHeaderMetadata'; import { StopsDetailViewName } from '@/components/stops/detail/StopsDetailViewName'; import { formatStopLocation } from '@/utils/transit/format-stop-location'; import { IconDirections } from '@tabler/icons-react'; import { Section, Surface } from '@tmlmobilidade/go-ui-components';
+import { SelectOperationalDate } from '@/components/common/operational-date/SelectOperationalDate';
+import { useRoutePlannerContext } from '@/components/routes/RoutePlanner.context';
+import { useStopsDetailContext } from '@/components/stops/detail/StopsDetail.context';
+import { StopsDetailViewHeaderAssociatedLines } from '@/components/stops/detail/StopsDetailViewHeaderAssociatedLines';
+import { StopsDetailViewHeaderMetadata } from '@/components/stops/detail/StopsDetailViewHeaderMetadata';
+import { StopsDetailViewName } from '@/components/stops/detail/StopsDetailViewName';
+import { formatStopLocation } from '@/utils/transit/format-stop-location';
+import { IconDirections } from '@tabler/icons-react';
+import { Section, Surface } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

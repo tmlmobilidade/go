@@ -18,8 +18,11 @@
 		"test": "node --import tsx --test tests/*/*.test.ts"
 	},
 	"dependencies": {
-		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-clients-fastify": "*",
+		"@tmlmobilidade/go-clients-mongo": "*",
+		"@tmlmobilidade/go-clients-oci-storage": "*",
+		"@tmlmobilidade/go-clients-redis": "*",
+		"@tmlmobilidade/go-consts-configs": "*",
 		"@tmlmobilidade/go-interfaces-cachedb": "*",
 		"@tmlmobilidade/go-interfaces-godb": "*",
 		"@tmlmobilidade/go-interfaces-labdb": "*",
@@ -30,9 +33,6 @@
 		"@tmlmobilidade/go-types-shared": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-telemetry": "*",
-		"@tmlmobilidade/go-clients-mongo": "*",
-		"@tmlmobilidade/go-clients-oci-storage": "*",
-		"@tmlmobilidade/go-clients-redis": "*",
 		"@tmlmobilidade/gtfs-rt": "*",
 		"@tmlmobilidade/rss": "*"
 	},

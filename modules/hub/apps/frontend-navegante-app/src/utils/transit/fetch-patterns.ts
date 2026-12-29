@@ -1,7 +1,5 @@
 'use client';
 
-/* * */
-
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type HubV1ApiPattern } from '@tmlmobilidade/go-types-hub';
 import { fetchApiData } from '@tmlmobilidade/ui';
