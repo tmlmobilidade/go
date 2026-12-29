@@ -1,10 +1,10 @@
 /* * */
 
-import { type GtfsStrictV30Routes } from '@tmlmobilidade/go-types-gtfs-strict';
 import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { GtfsHitouchRoutesSchema } from '../../../gtfs-types/routes/routes.js';
+import { type GtfsHitouchRoutes } from '../../../gtfs-types/routes/routes.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
 import { getPosterRouteId } from '../utils/get-poster-route-id.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
@@ -17,7 +17,7 @@ export async function exportRoutesFile(stepsContext: OperationPostersV1Context, 
 	//
 	// Map the source routes to poster routes
 
-	const posterRoutes = new Map<string, GtfsStrictV30Routes>();
+	const posterRoutes = new Map<string, GtfsHitouchRoutes>();
 
 	//
 	// Export the routes
