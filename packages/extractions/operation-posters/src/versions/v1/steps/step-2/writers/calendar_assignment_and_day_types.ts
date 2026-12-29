@@ -38,32 +38,32 @@ export const CALENDAR_ASSIGNMENTS_CONFIG: Record<string, DayTypeConfig> = {
 	fer_dom: {
 		day_type_id: 'FER_DOM',
 		name: 'Férias Escolares - Domingos e Feriados',
-		sequence_number: 3,
+		sequence_number: 6,
 	},
 	fer_du: {
 		day_type_id: 'FER_DU',
 		name: 'Férias Escolares - Dias Úteis',
-		sequence_number: 1,
+		sequence_number: 4,
 	},
 	fer_sab: {
 		day_type_id: 'FER_SAB',
 		name: 'Férias Escolares - Sábados',
-		sequence_number: 2,
+		sequence_number: 5,
 	},
 	ver_dom: {
 		day_type_id: 'VER_DOM',
 		name: 'Verão - Domingos e Feriados',
-		sequence_number: 3,
+		sequence_number: 9,
 	},
 	ver_du: {
 		day_type_id: 'VER_DU',
 		name: 'Verão - Dias Úteis',
-		sequence_number: 1,
+		sequence_number: 7,
 	},
 	ver_sab: {
 		day_type_id: 'VER_SAB',
 		name: 'Verão - Sábados',
-		sequence_number: 2,
+		sequence_number: 8,
 	},
 };
 
