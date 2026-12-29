@@ -11,7 +11,9 @@ import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { DataTable, type DataTableColumn, ErrorDisplay, Pane, ProcessingStatusDisplay } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
 import { useParams, useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
+import { openPostersExtractModal } from '../../extract/posters/PostersExtract.modal';
 import { usePlansListData } from '../use-plans-list-data';
 
 /* * */
@@ -28,6 +30,10 @@ export function PlansList() {
 	const plansData = usePlansListData();
 
 	const { data: agenciesData, isLoading: agenciesLoading } = usePlansAgenciesData();
+
+	useEffect(() => {
+		openPostersExtractModal();
+	}, []);
 
 	const columns: DataTableColumn<PlansListItem>[] = [
 		{

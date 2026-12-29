@@ -1,6 +1,6 @@
 'use client';
 
-import { Label, Section } from '@tmlmobilidade/go-ui-components';
+import { Alert, Label, Section } from '@tmlmobilidade/go-ui-components';
 import { DateInput, Grid, StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -23,8 +23,13 @@ export function PostersExtractV1PropertiesTemplateDates() {
 
 	return (
 		<Section gap="md">
+
 			<Label caps>{t('plans:extract.PostersExtractV1PropertiesTemplateDates.title')}</Label>
+
+			<Alert message="iudhfsiu" status="warning" title="sdiuhdsui" />
+
 			<Label size="sm">{t('plans:extract.PostersExtractV1PropertiesTemplateDates.description')}</Label>
+
 			<Grid columns="abc" gap="sm">
 
 				{/* Período Escolar */}
