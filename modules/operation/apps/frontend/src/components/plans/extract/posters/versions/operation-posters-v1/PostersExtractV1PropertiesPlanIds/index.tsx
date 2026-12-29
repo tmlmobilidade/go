@@ -29,6 +29,7 @@ export function PostersExtractV1PropertiesPlanIds() {
 		<Section alignItems="center" flexDirection="row" gap="sm" padding="sm">
 			<IdTag id={option.value} />
 			<Label size="md" singleLine>{option.label}</Label>
+			<pre>{JSON.stringify(option, null, 2)}</pre>
 			{checked && <IconCheck />}
 		</Section>
 	);

@@ -5,9 +5,9 @@ import { IconCheck } from '@tabler/icons-react';
 
 export { type ComboboxItem, type ComboboxItemGroup } from '@mantine/core';
 
-import { Section } from '../../layout';
-import { IdTag } from '../../tags';
-import { Label } from '../../text';
+import { Section } from '../../../../layout';
+import { IdTag } from '../../../../tags';
+import { Label } from '../../../../text';
 
 /* * */
 
@@ -33,7 +33,7 @@ export interface AgencySelectProps extends MantineSelectProps {
 
 };
 
-const renderSelectOption: AgencySelectProps['renderOption'] = ({ checked, option }) => (
+const renderSelectOption: MantineSelectProps['renderOption'] = ({ checked, option }) => (
 	<Section alignItems="center" flexDirection="row" gap="sm" padding="sm">
 		<IdTag id={option.value} />
 		<Label size="md" singleLine>{option.label}</Label>
@@ -44,7 +44,7 @@ const renderSelectOption: AgencySelectProps['renderOption'] = ({ checked, option
 /**
  * Renders a Select component with customized default props.
  */
-export function AgencySelect(props: AgencySelectProps) {
+export function PlanMultiSelect(props: AgencySelectProps) {
 	return (
 		<MantineSelect
 			allowDeselect={props.clearable ?? true}
