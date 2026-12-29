@@ -76,7 +76,7 @@ export async function exportCalendarAssignmentAndDayTypesFile(stepsContext: Oper
 	// Get the calendar dates from the database
 
 	const dayTypesExt: Map<string, GtfsHitouchDayTypesExt> = new Map();
-	const calendarAssignmentsExt: Map<string, GtfsHitouchCalendarAssignmentsExt> = new Map();
+	const calendarAssignmentsExt: GtfsHitouchCalendarAssignmentsExt[] = [];
 
 	// const serviceIdToDayType: Record<string, DayTypeConfig> = {};
 	// const serviceIdToYearPeriod: Record<string, YearPeriodCMConfig> = {};
@@ -97,16 +97,16 @@ export async function exportCalendarAssignmentAndDayTypesFile(stepsContext: Oper
 				// Push the day type and period to the day type extension
 				dayTypesExt.set(dayTypeConfig.day_type_id, { ...dayTypeConfig, friday: '', monday: '', saturday: '', sunday: '', thursday: '', tuesday: '', wednesday: '' });
 				// Push the calendar assignment to the calendar assignments extension
-				calendarAssignmentsExt.set(dayTypeConfig.day_type_id, { day_type_id: dayTypeConfig.day_type_id, service_id: serviceId });
+				calendarAssignmentsExt.push({ day_type_id: dayTypeConfig.day_type_id, service_id: serviceId });
 			}
 		}
 	}
 
-	await stepsContext.step_2.writers.calendar_assignments_ext.write(Array.from(calendarAssignmentsExt.values()));
-	await stepsContext.step_2.writers.calendar_assignments_ext.flush();
-
 	await stepsContext.step_2.writers.day_types_ext.write(Array.from(dayTypesExt.values()));
 	await stepsContext.step_2.writers.day_types_ext.flush();
+
+	await stepsContext.step_2.writers.calendar_assignments_ext.write(calendarAssignmentsExt);
+	await stepsContext.step_2.writers.calendar_assignments_ext.flush();
 
 	Logger.info({ message: 'Exported calendar_assignmentsExt.txt and day_typesExt.txt files.' });
 }
