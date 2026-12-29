@@ -20,7 +20,8 @@ server.register(
 		instance.get(
 			'/quick-links',
 			{ preHandler: authorizationMiddleware(PermissionCatalog.all.home.scope, [PermissionCatalog.all.home.actions.read_links]) },
-			quickLinksHandler);
+			quickLinksHandler,
+		);
 
 		next();
 	},

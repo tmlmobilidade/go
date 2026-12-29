@@ -53,8 +53,7 @@ function mergeObjectsObject(target: Record<string, any>, source: Record<string, 
 	for (const key of Object.keys(source)) {
 		if (key in target) {
 			result[key] = mergeObjects(target[key], source[key]);
-		}
-		else {
+		} else {
 			result[key] = source[key];
 		}
 	}

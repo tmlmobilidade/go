@@ -1,7 +1,8 @@
 'use client';
 
-import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { CloseButton, CreateButton, HasPermission, Pane, Spacer, StandardFormController, TextInput, Toolbar, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { Label, Section, Tag } from '@tmlmobilidade/go-ui-components';
+import { CloseButton, CreateButton, HasPermission, Pane, Spacer, StandardFormController, TextInput, Toolbar, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { closeBannersCreateModal } from '../BannersCreate.modal';

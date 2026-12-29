@@ -1,7 +1,7 @@
 'use client';
 
-import { Button, Grid, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, Grid, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

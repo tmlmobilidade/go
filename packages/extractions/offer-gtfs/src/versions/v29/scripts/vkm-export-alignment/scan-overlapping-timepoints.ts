@@ -30,7 +30,13 @@ import { writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
 
 const WEEKDAY_LABEL: Record<number, string> = {
-	1: 'Seg', 2: 'Ter', 3: 'Qua', 4: 'Qui', 5: 'Sex', 6: 'Sáb', 7: 'Dom',
+	1: 'Seg',
+	2: 'Ter',
+	3: 'Qua',
+	4: 'Qui',
+	5: 'Sex',
+	6: 'Sáb',
+	7: 'Dom',
 };
 const ALL_WEEKDAYS = [1, 2, 3, 4, 5, 6, 7];
 const ALL_MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
@@ -275,7 +281,8 @@ async function main() {
 
 	const totalConflicts = reports.reduce((n, r) => n + r.conflicts.length, 0);
 	const subsetConflicts = reports.reduce(
-		(n, r) => n + r.conflicts.filter(c => c.kind === 'subset').length, 0,
+		(n, r) => n + r.conflicts.filter(c => c.kind === 'subset').length,
+		0,
 	);
 
 	console.log('=== Overlapping include-rule timepoints ===');
@@ -314,8 +321,16 @@ async function main() {
 
 	if (csv) {
 		const header = [
-			'pattern', 'line_id', 'timepoint', 'kind',
-			'rule_name', 'rule_weekdays', 'rule_periods', 'rule_months', 'rule_timepoints', 'action',
+			'pattern',
+			'line_id',
+			'timepoint',
+			'kind',
+			'rule_name',
+			'rule_weekdays',
+			'rule_periods',
+			'rule_months',
+			'rule_timepoints',
+			'action',
 		].join(',');
 		const csvLines: string[] = [];
 		for (const report of reports) {
@@ -323,10 +338,16 @@ async function main() {
 				for (const r of c.rules) {
 					const action = r.id === c.dropFromRuleId ? 'drop' : r.id === c.keepRuleId ? 'keep' : 'review';
 					csvLines.push([
-						report.code, report.lineId, c.timepoint, c.kind,
-						JSON.stringify(r.name), JSON.stringify(r.weekdaysLabel),
-						JSON.stringify(r.periodsLabel), JSON.stringify(r.monthsLabel),
-						r.timepointCount, action,
+						report.code,
+						report.lineId,
+						c.timepoint,
+						c.kind,
+						JSON.stringify(r.name),
+						JSON.stringify(r.weekdaysLabel),
+						JSON.stringify(r.periodsLabel),
+						JSON.stringify(r.monthsLabel),
+						r.timepointCount,
+						action,
 					].join(','));
 				}
 			}

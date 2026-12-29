@@ -1,7 +1,7 @@
 'use client';
 
-import { Collapsible, PanesManager } from '@tmlmobilidade/ui';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, PanesManager } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

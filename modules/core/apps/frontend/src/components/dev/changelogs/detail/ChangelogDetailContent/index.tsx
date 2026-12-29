@@ -1,7 +1,7 @@
 'use client';
 
-import { Collapsible, StandardFormController, Textarea, TextInput } from '@tmlmobilidade/ui';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, StandardFormController, Textarea, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { ContentScope } from '../../../shared/ContentScope';

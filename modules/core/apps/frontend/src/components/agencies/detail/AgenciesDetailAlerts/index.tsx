@@ -1,7 +1,8 @@
 'use client';
 
-import { type AlertCause, AlertCauseValues, type AlertEffect, AlertEffectValues, type AlertReferenceType, AlertReferenceTypeValues } from '@tmlmobilidade/go-types-operation'; import { Checkbox, Collapsible, Divider, Grid, Table, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { type AlertCause, AlertCauseValues, type AlertEffect, AlertEffectValues, type AlertReferenceType, AlertReferenceTypeValues } from '@tmlmobilidade/go-types-operation';
 import { Inline, Section, Surface } from '@tmlmobilidade/go-ui-components';
+import { Checkbox, Collapsible, Divider, Grid, Table, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useAgenciesDetailFormContext } from '../AgenciesDetailForm.context';

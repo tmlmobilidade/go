@@ -1,5 +1,5 @@
-import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { createSshTunnelFactory, SshTunnel, SshTunnelType } from '@tmlmobilidade/go-clients-ssh';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { MongoClient, type MongoClientOptions } from 'mongodb';
 
 /**

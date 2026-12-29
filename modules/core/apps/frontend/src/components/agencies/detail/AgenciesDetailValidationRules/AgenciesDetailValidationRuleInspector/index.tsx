@@ -1,7 +1,7 @@
 'use client';
 
+import { IdTag, Section } from '@tmlmobilidade/go-ui-components';
 import { CloseButton } from '@tmlmobilidade/ui';
-import { IdTag, Label, Section } from '@tmlmobilidade/go-ui-components';
 
 import { AgenciesDetailValidationRuleDependencies } from '../AgenciesDetailValidationRuleDependencies';
 import { AgenciesDetailValidationRuleModifier } from '../AgenciesDetailValidationRuleModifier';

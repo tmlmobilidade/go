@@ -1,7 +1,7 @@
 'use client';
 
-import { Collapsible, Divider, Grid, NumberInput, StandardFormController, Text, TextInput, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, Divider, Grid, NumberInput, StandardFormController, Text, TextInput, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useAgenciesDetailFormContext } from '../AgenciesDetailForm.context';
@@ -19,8 +19,18 @@ export function AgenciesDetailFinancials() {
 	const { capabilities, form } = useAgenciesDetailFormContext();
 
 	const months = [
-		'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
-		'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
+		'Janeiro',
+		'Fevereiro',
+		'Março',
+		'Abril',
+		'Maio',
+		'Junho',
+		'Julho',
+		'Agosto',
+		'Setembro',
+		'Outubro',
+		'Novembro',
+		'Dezembro',
 	];
 
 	//

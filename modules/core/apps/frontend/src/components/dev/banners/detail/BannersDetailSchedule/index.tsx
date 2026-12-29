@@ -1,7 +1,7 @@
 'use client';
 
-import { Checkbox, Collapsible, DateTimeInput, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { Checkbox, Collapsible, DateTimeInput, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useBannersDetailFormContext } from '../BannersDetailForm.context';

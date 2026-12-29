@@ -1,6 +1,8 @@
 'use client';
 
-import { BannerKindSchema, BannerKindValues, BannerSeveritySchema, BannerSeverityValues } from '@tmlmobilidade/go-types-core'; import { Section, Select } from '@tmlmobilidade/go-ui-components'; import { Collapsible, StandardFormController, Textarea, TextInput } from '@tmlmobilidade/ui';
+import { BannerKindSchema, BannerKindValues, BannerSeveritySchema, BannerSeverityValues } from '@tmlmobilidade/go-types-core';
+import { Section, Select } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, StandardFormController, Textarea, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { ContentScope } from '../../../shared/ContentScope';

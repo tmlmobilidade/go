@@ -1,7 +1,10 @@
 'use client';
 
-import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { type ChangelogListItem } from '@tmlmobilidade/go-core-pckg-types'; import { ChangelogItemCategoryValues } from '@tmlmobilidade/go-types-core'; import { DataTable, type DataTableColumn, ErrorDisplay, keepUrlParams, Pane, PublishStatusDisplay } from '@tmlmobilidade/ui';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type ChangelogListItem } from '@tmlmobilidade/go-core-pckg-types';
+import { ChangelogItemCategoryValues } from '@tmlmobilidade/go-types-core';
 import { IdTag } from '@tmlmobilidade/go-ui-components';
+import { DataTable, type DataTableColumn, ErrorDisplay, keepUrlParams, Pane, PublishStatusDisplay } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 

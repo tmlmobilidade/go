@@ -1,7 +1,7 @@
 /* * */
 
-import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type UsersCreateItemRequest, UsersCreateItemRequestSchema, type UsersCreateItemResponse } from '@tmlmobilidade/go-core-pckg-types';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { hashAuthToken } from '@tmlmobilidade/go-providers-auth';

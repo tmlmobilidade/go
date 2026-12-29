@@ -1,7 +1,12 @@
 'use client';
 
-import { AuthenticationForm } from '@/components/auth/AuthenticationForm'; import { IconCheck, IconX } from '@tabler/icons-react'; import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { type AuthChangePasswordRequest, passwordRequirementsConditions, passwordRequirementsKeys, PasswordRequirementsSchema } from '@tmlmobilidade/go-core-pckg-types'; import { type Session } from '@tmlmobilidade/go-types-core'; import { fetchApiData, PasswordInput, TextInput, useHandleAction, useQueryState } from '@tmlmobilidade/ui';
+import { AuthenticationForm } from '@/components/auth/AuthenticationForm';
+import { IconCheck, IconX } from '@tabler/icons-react';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type AuthChangePasswordRequest, passwordRequirementsConditions, passwordRequirementsKeys, PasswordRequirementsSchema } from '@tmlmobilidade/go-core-pckg-types';
+import { type Session } from '@tmlmobilidade/go-types-core';
 import { Label, Section, Surface } from '@tmlmobilidade/go-ui-components';
+import { fetchApiData, PasswordInput, TextInput, useHandleAction, useQueryState } from '@tmlmobilidade/ui';
 import { useToast } from '@tmlmobilidade/ui';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
