@@ -5,14 +5,14 @@
 		"placeholder": "Select one or more options..."
 	},
 	"PlanMultiSelect": {
-		"no_data": "No options available",
+		"no_data": "No plans available",
 		"nothing_found_message": "No results found",
-		"placeholder": "Select an option..."
+		"placeholder": "Select one or more plans..."
 	},
 	"PlanSelect": {
-		"no_data": "No options available",
+		"no_data": "No plans available",
 		"nothing_found_message": "No results found",
-		"placeholder": "Select an option..."
+		"placeholder": "Select a plan..."
 	},
 	"Select": {
 		"no_data": "No options available",
