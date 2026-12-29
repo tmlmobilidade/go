@@ -17,7 +17,7 @@ export async function exportAgencyFile(stepsContext: OperationPostersV1Context) 
 		agency_email: '',
 		agency_fare_url: 'https://www.carrismetropolitana.pt',
 		agency_id: 'tml',
-		agency_name: 'Carriço Metropolitano',
+		agency_name: 'Carris Metropolitano',
 		agency_timezone: 'Europe/Lisbon',
 		agency_url: 'https://www.carrismetropolitana.pt',
 	});
