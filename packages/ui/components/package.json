@@ -31,6 +31,7 @@
 	},
 	"dependencies": {
 		"@mantine/core": "9.9.2",
+		"@mantine/dates": "9.9.2",
 		"@mantine/hooks": "9.9.2",
 		"@tabler/icons-react": "3.63.0",
 		"@tmlmobilidade/go-consts-environment": "*",

@@ -1,0 +1,5 @@
+{
+	"DatePickerInputMulti": {
+		"multiple_selected": "{{count, plural, one {# seleccionada} other {# seleccionadas}}"
+	}
+}
