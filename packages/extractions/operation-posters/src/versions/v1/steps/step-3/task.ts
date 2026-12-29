@@ -73,6 +73,8 @@ export async function step3(extraction: OperationPostersV1Extraction, stepsConte
 	//
 	// Download the plan posters
 
+	console.log('downloadLink', pdfStatus.downloadLink);
+
 	const response = await fetch(pdfStatus.downloadLink);
 
 	if (!response.ok) throw new Error(`Poster ZIP download failed: HTTP ${response.status}.`);

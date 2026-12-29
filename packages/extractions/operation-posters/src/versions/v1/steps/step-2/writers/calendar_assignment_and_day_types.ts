@@ -95,7 +95,7 @@ export async function exportCalendarAssignmentAndDayTypesFile(stepsContext: Oper
 				// Find the matching day type and period config
 				const dayTypeConfig = CALENDAR_ASSIGNMENTS_CONFIG[yearPeriodDayTypeKey];
 				// Push the day type and period to the day type extension
-				dayTypesExt.push({ ...dayTypeConfig, friday: '0', monday: '0', saturday: '0', sunday: '0', thursday: '0', tuesday: '0', wednesday: '0' });
+				dayTypesExt.push({ ...dayTypeConfig, friday: '', monday: '', saturday: '', sunday: '', thursday: '', tuesday: '', wednesday: '' });
 				// Push the calendar assignment to the calendar assignments extension
 				calendarAssignmentsExt.push({ day_type_id: dayTypeConfig.day_type_id, service_id: serviceId });
 			}
