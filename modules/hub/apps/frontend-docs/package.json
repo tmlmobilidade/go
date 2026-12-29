@@ -42,6 +42,7 @@
 	},
 	"devDependencies": {
 		"@tailwindcss/postcss": "4.3.5",
+		"@tmlmobilidade/go-utils-eslint": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/mdx": "2.0.14",
 		"@types/node": "26.6.12",
