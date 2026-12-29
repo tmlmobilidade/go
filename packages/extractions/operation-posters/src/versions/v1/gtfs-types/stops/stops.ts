@@ -15,7 +15,7 @@ export const GtfsHitouchStopsSchema = z.object({
 	stop_lat: LatitudeSchema,
 	stop_lon: LongitudeSchema,
 	stop_name: z.string(),
-	wheelchair_boarding: GtfsTernarySchema.optional(),
+	wheelchair_boarding: GtfsTernarySchema.nullish(),
 });
 
 export type GtfsHitouchStops = z.output<typeof GtfsHitouchStopsSchema>;
