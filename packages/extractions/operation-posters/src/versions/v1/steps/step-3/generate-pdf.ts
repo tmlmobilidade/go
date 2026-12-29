@@ -17,7 +17,7 @@ export async function generatePDF(stepsContext: OperationPostersV1Context, param
 	// A. Generate a new access token
 
 	const accessToken = await generateToken();
-	const gtfsZipPath = path.resolve(stepsContext.step_2.workdir.path, stepsContext.step_2.output_zip_path);
+	const gtfsZipPath = stepsContext.step_2.output_zip_path;
 
 	//
 	// B. Verify the HiTouch ZIP file exists and is not empty

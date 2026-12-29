@@ -36,6 +36,7 @@ export async function step3(extraction: OperationPostersV1Extraction, stepsConte
 	// Submit the poster GTFS to ZPHERES
 
 	Logger.info({ message: `Submitting poster GTFS for export ${stepsContext.step_2.output_zip_path} to ZPHERES.` });
+
 	const pdfId = await generatePDF(stepsContext, parameters);
 
 	Logger.info({ message: `Created ZPHERES PDF job ${pdfId}.` });
