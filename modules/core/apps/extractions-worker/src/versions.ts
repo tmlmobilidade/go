@@ -2,7 +2,7 @@
 
 import { extractDatesAnnotationsV1 } from '@tmlmobilidade/go-extractions-dates-annotations';
 import { extractInfrastructureNodesV1, extractInfrastructureStopsV1 } from '@tmlmobilidade/go-extractions-infrastructure-stops';
-import { extractOfferGtfsV29 } from '@tmlmobilidade/go-extractions-offer-gtfs';
+import { extractOfferGtfsV29, extractOfferGtfsV30 } from '@tmlmobilidade/go-extractions-offer-gtfs';
 import { extractOfferZonesV1 } from '@tmlmobilidade/go-extractions-offer-zones';
 import { extractOperationAlertsV1 } from '@tmlmobilidade/go-extractions-operation-alerts';
 import { operationPostersV1Extraction } from '@tmlmobilidade/go-extractions-operation-posters';
@@ -16,6 +16,7 @@ export const VERSIONS_MAP: Record<Extraction['version'], (context: ExtractionTas
 	'infrastructure-nodes-v1': extractInfrastructureNodesV1,
 	'infrastructure-stops-v1': extractInfrastructureStopsV1,
 	'offer-gtfs-v29': extractOfferGtfsV29,
+	'offer-gtfs-v30': extractOfferGtfsV30,
 	'offer-zones-v1': extractOfferZonesV1,
 	'operation-alerts-v1': extractOperationAlertsV1,
 	'operation-posters-v1': operationPostersV1Extraction,

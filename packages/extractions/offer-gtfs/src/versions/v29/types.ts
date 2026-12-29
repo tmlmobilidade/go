@@ -1,7 +1,7 @@
 /* eslint-disable perfectionist/sort-interfaces */
 /* * */
 
-import { type GtfsStrictV29Agency, type GtfsStrictV29CalendarDates, type GtfsStrictV29FeedInfo, type GtfsStrictV29Routes, type GtfsStrictV29Shapes, type GtfsStrictV29Stops, type GtfsStrictV29StopTimes, type GtfsStrictV29Trips } from '@tmlmobilidade/go-types-gtfs-strict';
+import { type GtfsStrictV29Agency, type GtfsStrictV29CalendarDates, type GtfsStrictV29FeedInfo, type GtfsStrictV29Routes, type GtfsStrictV29Shapes, type GtfsStrictV29Stops, type GtfsStrictV29StopTimes, type GtfsStrictV29Trips, type GtfsStrictV30CalendarDates, type GtfsStrictV30Routes, type GtfsStrictV30Stops, type GtfsStrictV30StopTimes, type GtfsStrictV30Trips } from '@tmlmobilidade/go-types-gtfs-strict';
 import { OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 import { GtfsTMLFareAttributes, GtfsTMLFareRules } from '@tmlmobilidade/types';
 import { type CsvWriter } from '@tmlmobilidade/writers';
@@ -10,10 +10,16 @@ import { type getStopsLocationFilter } from './utils/get-stops-location-filter.j
 
 /* * */
 
+export type GtfsExportFormat = 'v29' | 'v30';
+
 /**
  * Configuration for GTFS v29 export
  */
 export interface GtfsV29ExportConfig {
+	/**
+	 * GTFS strict format variant to emit
+	 */
+	gtfs_format: GtfsExportFormat
 	/**
 	 * The agency IDs to export data for
 	 */
@@ -97,18 +103,18 @@ export interface GtfsV29ExportConfig {
  * CSV writers for all GTFS v29 files
  */
 export interface GtfsV29Writers {
-	afetacao: CsvWriter<ExportedAfetacaoRow>
+	afetacao?: CsvWriter<ExportedAfetacaoRow>
 	agency: CsvWriter<GtfsStrictV29Agency>
-	calendar_dates: CsvWriter<ExportedCalendarDatesRow>
+	calendar_dates: CsvWriter<ExportedCalendarDatesRow | GtfsStrictV30CalendarDates>
 	calendar_map?: CsvWriter<ExportedCalendarMapRow>
-	fare_attributes: CsvWriter<GtfsTMLFareAttributes>
-	fare_rules: CsvWriter<GtfsTMLFareRules>
+	fare_attributes?: CsvWriter<GtfsTMLFareAttributes>
+	fare_rules?: CsvWriter<GtfsTMLFareRules>
 	feed_info: CsvWriter<GtfsStrictV29FeedInfo>
-	routes: CsvWriter<GtfsStrictV29Routes>
+	routes: CsvWriter<GtfsStrictV29Routes | GtfsStrictV30Routes>
 	shapes: CsvWriter<GtfsStrictV29Shapes>
-	stop_times: CsvWriter<GtfsStrictV29StopTimes>
-	stops: CsvWriter<GtfsStrictV29Stops>
-	trips: CsvWriter<GtfsStrictV29Trips>
+	stop_times: CsvWriter<GtfsStrictV29StopTimes | GtfsStrictV30StopTimes>
+	stops: CsvWriter<GtfsStrictV29Stops | GtfsStrictV30Stops>
+	trips: CsvWriter<GtfsStrictV29Trips | GtfsStrictV30Trips>
 }
 
 /* * */

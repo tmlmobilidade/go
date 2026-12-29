@@ -77,6 +77,8 @@
 			"export": "Exportar",
 			"export_agencies_hint": "Seleccione uno o varios operadores para exportar sus datos",
 			"export_gtfs": "Exportar GTFS",
+			"gtfs_v29": "GTFS v29",
+			"gtfs_v30": "GTFS v30",
 			"feed_end": "Fecha final del feed",
 			"feed_end_hint": "El plan es válido hasta esta fecha",
 			"feed_start": "Fecha inicial del feed",

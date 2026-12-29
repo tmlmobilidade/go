@@ -4,7 +4,7 @@
 import { getTypologyDetails } from '@/versions/v29/fetchers/typology.js';
 import { type GtfsV29ExportConfig } from '@/versions/v29/types.js';
 import { type Agency } from '@tmlmobilidade/go-types-core';
-import { GtfsStrictV29Routes } from '@tmlmobilidade/go-types-gtfs-strict';
+import { GtfsStrictV29Routes, GtfsStrictV30Routes } from '@tmlmobilidade/go-types-gtfs-strict';
 import { Line, pathTypeMapper, Pattern, Route, transportTypeMapper, Typology } from '@tmlmobilidade/go-types-offer';
 
 /* * */
@@ -17,6 +17,26 @@ import { Line, pathTypeMapper, Pattern, Route, transportTypeMapper, Typology } f
  * @param typologyData - The typology data
  * @returns The formatted route row
  */
+export function parseRouteV30(
+	agencyData: Agency,
+	lineData: Line,
+	routeData: Route,
+	typologyData: Typology,
+): GtfsStrictV30Routes {
+	return {
+		agency_id: agencyData.code,
+		cemv_support: '0',
+		continuous_drop_off: '0',
+		continuous_pickup: '0',
+		route_color: typologyData.color.slice(1) as GtfsStrictV30Routes['route_color'],
+		route_id: routeData.code,
+		route_long_name: routeData.name.replaceAll(',', '').replace(/  +/g, ' ').trim(),
+		route_short_name: lineData.code.replace(/  +/g, ' ').trim(),
+		route_text_color: typologyData.text_color.slice(1) as GtfsStrictV30Routes['route_text_color'],
+		route_type: transportTypeMapper.toGtfs(lineData.transport_type),
+	};
+}
+
 export function parseRoute(
 	agencyData: Agency,
 	lineData: Line,
@@ -75,6 +95,8 @@ export async function exportRoute(
 		throw new Error(`Typology not found for line ${lineData.code}`);
 	}
 
-	const parsedRoute = parseRoute(agencyData, lineData, routeData, typologyData, patternsData || []);
+	const parsedRoute = exportConfig.gtfs_format === 'v30'
+		? parseRouteV30(agencyData, lineData, routeData, typologyData)
+		: parseRoute(agencyData, lineData, routeData, typologyData, patternsData || []);
 	await exportConfig.writers.routes.write(parsedRoute);
 }

@@ -137,5 +137,5 @@ export async function exportZoning(
 	exportConfig: GtfsV29ExportConfig,
 ) {
 	const parsedZoning = await parseZoning(agencyData, lineData, patternData, allStopsMap, allZonesMap, allFaresMap, typologyData, exportConfig);
-	await exportConfig.writers.afetacao.write(parsedZoning);
+	await exportConfig.writers.afetacao!.write(parsedZoning);
 }
