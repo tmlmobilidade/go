@@ -89,7 +89,7 @@ export function PostersExtractV1FormContextProvider({ children }: PropsWithChild
 	// D. Setup flags
 
 	const hasExtractPermission = useMemo(() => {
-		return hasPermission(mePermissions, { action: 'export', scope: 'plans' });
+		return hasPermission(mePermissions, { action: 'generate_pdf_posters', scope: 'plans' });
 	}, [mePermissions]);
 
 	const { createEnabled, editEnabled } = useStandardFormCapabilities({
