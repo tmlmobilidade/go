@@ -45,8 +45,9 @@ function toMantineDate(value: null | OperationalDateInt | undefined): null | str
 	return toCalendarDate(value);
 }
 
-/* * */
-
+/**
+ * @deprecated Use the new DateInput component from `@tmlmobilidade/go-ui-components` package instead.
+ */
 export function DateInput({ defaultValue, leftSection = <IconCalendar size={20} />, onChange, value, ...props }: DateInputProps) {
 	//
 
