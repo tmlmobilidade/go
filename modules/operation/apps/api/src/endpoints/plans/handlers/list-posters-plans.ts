@@ -24,7 +24,7 @@ export async function listPostersPlansHandler(request: FastifyRequest<{ Body: un
 	// Apply permission filters to the request body
 
 	const allowedAgencyIds = filterPermissionResourceValues<string>({
-		action: 'read',
+		action: 'generate_pdf_posters',
 		permissions: request.permissions,
 		resourceKey: 'agency_ids',
 		scope: 'plans',
