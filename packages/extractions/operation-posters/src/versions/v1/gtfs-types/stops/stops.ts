@@ -1,19 +1,21 @@
 /* * */
 
+import { LatitudeSchema, LongitudeSchema } from '@tmlmobilidade/go-types-geo';
+import { GtfsLocationTypeSchema, GtfsTernarySchema } from '@tmlmobilidade/go-types-gtfs';
 import { z } from 'zod';
 
 /* * */
 
 export const GtfsHitouchStopsSchema = z.object({
-	location_type: z.union([z.string(), z.number()]).default('0').transform(value => value === '' ? '0' : String(value)).pipe(z.enum(['0', '1', '2', '3', '4'])),
+	location_type: GtfsLocationTypeSchema.default('0'),
 	parent_station: z.string().default(''),
 	platform_code: z.string().default(''),
 	stop_code: z.string(),
 	stop_id: z.string(),
-	stop_lat: z.number().min(-90).max(90),
-	stop_lon: z.number().min(-180).max(180),
+	stop_lat: LatitudeSchema,
+	stop_lon: LongitudeSchema,
 	stop_name: z.string(),
-	wheelchair_boarding: z.union([z.string(), z.number()]).transform(String).pipe(z.enum(['0', '1', '2'])).optional(),
+	wheelchair_boarding: GtfsTernarySchema.optional(),
 });
 
 export type GtfsHitouchStops = z.output<typeof GtfsHitouchStopsSchema>;
