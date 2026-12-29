@@ -36,7 +36,7 @@ import './themes/street.css';
 /* * */
 
 import { Accordion, ActionIcon, Avatar, Button, Checkbox, CloseButton, ColorInput, createTheme, FileInput, Input, InputClearButton, MantineThemeOverride, Menu, MultiSelect, PasswordInput, Pill, PillGroup, Popover, Radio, SegmentedControl, Select, Skeleton, Slider, Stepper, Switch, TagsInput, Text, Textarea, TreeSelect } from '@mantine/core';
-import { TimePicker } from '@mantine/dates';
+import { DatePickerInput, TimePicker } from '@mantine/dates';
 import { Dropzone } from '@mantine/dropzone';
 import { IconCaretLeftFilled } from '@tabler/icons-react';
 
@@ -56,6 +56,7 @@ import CheckboxOverride from './mantine/overrides/Checkbox.module.css';
 import CheckboxGroupOverride from './mantine/overrides/CheckboxGroup.module.css';
 import CloseButtonOverride from './mantine/overrides/CloseButton.module.css';
 import ColorInputOverride from './mantine/overrides/ColorInput.module.css';
+import DatePickerInputOverride from './mantine/overrides/DatePickerInput.module.css';
 import DropzoneOverride from './mantine/overrides/Dropzone.module.css';
 import FileInputOverride from './mantine/overrides/FileInput.module.css';
 import InputClearButtonOverride from './mantine/overrides/InputClearButton.module.css';
@@ -130,6 +131,13 @@ export const themeData: MantineThemeOverride = createTheme({
 		ColorInput: ColorInput.extend({
 			classNames: {
 				...ColorInputOverride,
+			},
+		}),
+
+		DatePickerInput: DatePickerInput.extend({
+			classNames: {
+				...DropdownBase,
+				...DatePickerInputOverride,
 			},
 		}),
 

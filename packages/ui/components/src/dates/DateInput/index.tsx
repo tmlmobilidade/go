@@ -2,79 +2,75 @@
 
 import { DateInput as MantineDateInput, type DateInputProps as MantineDateInputProps } from '@mantine/dates';
 import { IconCalendar } from '@tabler/icons-react';
-import { CalendarDateSchema, type OperationalDateInt, OperationalDateIntSchema, toCalendarDate } from '@tmlmobilidade/go-types-shared';
+import { type OperationalDateInt, toCalendarDate } from '@tmlmobilidade/go-types-shared';
+import { useTranslation } from 'react-i18next';
+
+import { parseOperationalDate } from '../shared/date-parser';
+import { useDateParser } from '../shared/use-date-parser';
 
 /* * */
 
 export interface DateInputProps extends Omit<
 	MantineDateInputProps,
+	| 'dateParser'
 	| 'defaultValue'
 	| 'onChange'
 	| 'size'
 	| 'type'
 	| 'value'
+	| 'valueFormat'
 	| 'withTime'
 > {
 
-	/** Initial date for an uncontrolled input. */
-	defaultValue?: null | OperationalDateInt
-
-	/** Called with the selected operational date, or null when cleared. */
+	/**
+	 * Called with the selected operational date, or null when cleared.
+	 */
 	onChange?: (value: null | OperationalDateInt) => void
 
-	/** Selected date for a controlled input. Use null for an empty selection. */
-	value?: null | OperationalDateInt
+	/**
+	 * Selected date for a controlled input. Use null for an empty selection.
+	 */
+	value: null | OperationalDateInt
 
 }
 
-/* * */
-
-const DEFAULT_FORMAT = 'DD/MM/YYYY';
-
-function parseDisplayDate(input: string) {
-	const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(input.trim());
-	if (!match) return null;
-
-	const [, day, month, year] = match;
-	const result = CalendarDateSchema.safeParse(`${year}-${month}-${day}`);
-	return result.success ? result.data : null;
-}
-
-function toMantineDate(value: null | OperationalDateInt | undefined) {
-	if (value === undefined) return undefined;
-	if (value === null) return null;
-	return toCalendarDate(value);
-}
-
-/* * */
-
-export function DateInput({ dateParser, defaultValue, leftSection = <IconCalendar size={20} />, onChange, value, valueFormat = DEFAULT_FORMAT, ...props }: DateInputProps) {
+/**
+ * Date input component for selecting
+ * a single operational date.
+ */
+export function DateInput({ leftSection = <IconCalendar size={20} />, onChange, value, ...props }: DateInputProps) {
 	//
 
 	//
-	// A. Handle actions
+	// A. Setup variables
+
+	const { t } = useTranslation('ui-components');
+
+	const parser = useDateParser(props.locale);
+
+	//
+	// B. Handle actions
 
 	const handleChange = (date: null | string) => {
 		if (!onChange) return;
 		if (date === null) return onChange(null);
 
-		const result = OperationalDateIntSchema.safeParse(date);
-		if (!result.success) return;
-		onChange(result.data);
+		const parsed = parseOperationalDate(date);
+		if (parsed !== null) onChange(parsed);
 	};
 
 	//
-	// B. Render components
+	// C. Render components
 
 	return (
 		<MantineDateInput
-			{...props}
-			dateParser={dateParser ?? (valueFormat === DEFAULT_FORMAT ? parseDisplayDate : undefined)}
-			defaultValue={toMantineDate(defaultValue)}
 			leftSection={leftSection}
+			placeholder={t('dates.DateInput.placeholder')}
+			{...props}
+			dateParser={parser.parse}
 			onChange={handleChange}
-			value={toMantineDate(value)}
-			valueFormat={valueFormat}
+			value={value == null ? null : toCalendarDate(value)}
+			valueFormat={parser.format}
 		/>
 	);
 }
