@@ -353,7 +353,8 @@ export class Dates {
 
 	/**
 	 * Returns the date as a string in the specified format.
-	 * @param format The format string (see Luxon tokens documentation)
+	 * @param format The format string to use for parsing the date/time.
+	 *   See Luxon documentation for format tokens: https://moment.github.io/luxon/#/formatting?id=table-of-tokens
 	 * @param opts Optional formatting options (e.g., { locale: 'pt' })
 	 * @returns The date as a string in the specified format
 	 */
