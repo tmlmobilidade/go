@@ -66,7 +66,7 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 		exportAgencyFile(stepsContext),
 		exportRoutesFile(stepsContext, gtfsSqlTables),
 		exportCalendarDatesFile(stepsContext, gtfsSqlTables),
-		exportCalendarAssignmentAndDayTypesFile(stepsContext),
+		exportCalendarAssignmentAndDayTypesFile(stepsContext, gtfsSqlTables, properties),
 		exportRoutesToCanvasExtFile(stepsContext, gtfsSqlTables, properties),
 		exportTripsFile(stepsContext, gtfsSqlTables),
 		exportStopTimesFile(stepsContext, gtfsSqlTables),

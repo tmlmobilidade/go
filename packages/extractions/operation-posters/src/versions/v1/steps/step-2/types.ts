@@ -77,7 +77,7 @@ export interface PosterPeriodSection {
 /**
  * A calendar service configuration.
  * */
-export interface CalendarService extends GtfsDate {
+export interface CalendarService {
 	_id: string
 	dates: OperationalDateInt[]
 }

@@ -1,40 +1,18 @@
 /* * */
 
 import { GtfsHitouchDayTypesExt } from '@/versions/v1/gtfs-types/day-types-ext/day-types-ext.js';
+import { OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
+import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { type GtfsHitouchCalendarAssignmentsExt } from '../../../gtfs-types/calendar-assignments-ext/calendar-assignments-ext.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
-import { type DayTypeConfig } from '../types.js';
-import { buildPeriodSections } from '../utils/calendar/build-period-sections.js';
+import { buildDayTypes } from '../utils/build-day-types.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
-export const DAY_TYPES: DayTypeConfig[] = [
-	{
-		_id: 'DT_DU',
-		day_type: '1',
-		index: 1,
-		name: 'Dias Úteis',
-	},
-	{
-		_id: 'DT_SAB',
-		day_type: '2',
-		index: 2,
-		name: 'Sábados',
-	},
-	{
-		_id: 'DT_DOM',
-		day_type: '3',
-		index: 3,
-		name: 'Domingos e Feriados',
-	},
-];
-
-/* * */
-
-export async function exportCalendarAssignmentAndDayTypesFile(stepsContext: OperationPostersV1Context) {
+export async function exportCalendarAssignmentAndDayTypesFile(stepsContext: OperationPostersV1Context, gtfsSqlTables: GtfsStrictV30SQLTables, properties: OperationPostersV1ExtractionProperties) {
 	//
 
 	//
@@ -43,25 +21,40 @@ export async function exportCalendarAssignmentAndDayTypesFile(stepsContext: Oper
 	let exportedRows = 0;
 
 	//
-	// Build period sections
+	// Get the calendar dates from the database
 
-	const periodSections = buildPeriodSections(DAY_TYPES);
+	const calendarDates = gtfsSqlTables.calendar_dates;
+	const assignments: GtfsHitouchCalendarAssignmentsExt[] = [];
+
+	//
+	// Compare properties dates with calendar dates
+
+	for (const [serviceId, dates] of Object.entries(calendarDates)) {
+		for (const [yearDayType, date] of Object.entries(properties.template_dates)) {
+			if (!date) {
+				continue;
+			}
+
+			if (dates.includes(date)) {
+				assignments.push({
+					day_type_id: yearDayType,
+					service_id: serviceId,
+				});
+			}
+		}
+	}
 
 	//
 	// Export calendar_assignmentsExt.txt file
 
-	for (const section of periodSections) {
-		for (const dayType of section.day_types) {
-			for (const serviceId of dayType.service_ids) {
-				const assignment: GtfsHitouchCalendarAssignmentsExt = {
-					day_type_id: dayType._id,
-					service_id: serviceId,
-				};
+	for (const assignment of assignments) {
+		const calendarAssignmentExt: GtfsHitouchCalendarAssignmentsExt = {
+			day_type_id: assignment.day_type_id,
+			service_id: assignment.service_id,
+		};
 
-				await stepsContext.step_2.writers.calendar_assignments_ext.write(assignment);
-				await yieldToEventLoop(++exportedRows);
-			}
-		}
+		await stepsContext.step_2.writers.calendar_assignments_ext.write(calendarAssignmentExt);
+		await yieldToEventLoop(++exportedRows);
 	}
 
 	//
@@ -76,24 +69,43 @@ export async function exportCalendarAssignmentAndDayTypesFile(stepsContext: Oper
 	//
 	// Export day_typesExt.txt file
 
-	for (const { day_types: dayTypes, year_period: period } of periodSections) {
-		for (const dayType of dayTypes) {
-			const dayTypeExt: GtfsHitouchDayTypesExt = {
-				day_type_id: dayType._id,
-				friday: '',
-				monday: '',
-				name: `${period.name} | ${dayType.name}`,
-				saturday: '',
-				sequence_number: exportedRows + 1,
-				sunday: '',
-				thursday: '',
-				tuesday: '',
-				wednesday: '',
-			};
+	console.log('exporting day types...');
 
-			await stepsContext.step_2.writers.day_types_ext.write(dayTypeExt);
-			await yieldToEventLoop(++exportedRows);
+	for (const assignment of assignments) {
+		//
+		// Build day types and periods
+
+		const dayTypeAndPeriod = buildDayTypes(assignment);
+		console.log('dayTypeAndPeriod', dayTypeAndPeriod);
+
+		if (!dayTypeAndPeriod) {
+			console.log('no day type and period found');
+			continue;
 		}
+
+		const dayType = dayTypeAndPeriod.dayType;
+		const periodType = dayTypeAndPeriod.period;
+
+		console.log('dayType', dayType);
+		console.log('periodType', periodType);
+
+		//
+		// Export day_typesExt.txt file
+
+		const dayTypeExt: GtfsHitouchDayTypesExt = {
+			day_type_id: dayType._id,
+			friday: '',
+			monday: '',
+			name: `${periodType.name} | ${dayType.name}`,
+			saturday: '',
+			sequence_number: exportedRows + 1,
+			sunday: '',
+			thursday: '',
+			tuesday: '',
+			wednesday: '',
+		};
+
+		await stepsContext.step_2.writers.day_types_ext.write(dayTypeExt);
 	}
 
 	//

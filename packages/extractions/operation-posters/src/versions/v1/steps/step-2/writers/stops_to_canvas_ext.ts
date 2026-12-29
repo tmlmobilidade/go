@@ -8,7 +8,6 @@ import { type OperationPostersV1Context } from '../../context/type.js';
 import { type StopRouteDirection } from '../types.js';
 import { buildStopCanvasTargets } from '../utils/canvas/build-stop-canvas-targets.js';
 import { filterStopCanvasRoutes } from '../utils/canvas/filter-stop-canvas-routes.js';
-import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
@@ -51,13 +50,10 @@ export async function exportStopsToCanvasExtFile(stepsContext: OperationPostersV
 		: servingRoutes;
 	const targets = buildStopCanvasTargets(filteredRoutes, properties);
 
-	if (!targets.length) {
-		await stepsContext.step_2.writers.stops_to_canvas_ext.write(targets);
-		await yieldToEventLoop(targets.length);
-	}
+	//
+	// Flush stopsToCanvasExt.txt
 
-	// D. Flush stopsToCanvasExt.txt
-
+	await stepsContext.step_2.writers.stops_to_canvas_ext.write(targets);
 	await stepsContext.step_2.writers.stops_to_canvas_ext.flush();
 
 	Logger.info({ message: 'Exported stopsToCanvasExt.txt file.' });
