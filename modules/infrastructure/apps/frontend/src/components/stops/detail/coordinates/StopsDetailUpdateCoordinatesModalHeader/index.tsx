@@ -1,7 +1,7 @@
 'use client';
 
-import { Button, CloseButton, Spacer, Toolbar } from '@tmlmobilidade/ui';
 import { Label } from '@tmlmobilidade/go-ui-components';
+import { Button, CloseButton, Spacer, Toolbar } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { closeStopsDetailUpdateCoordinatesModal } from '../StopsDetailUpdateCoordinates.modal';

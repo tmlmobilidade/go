@@ -12,9 +12,7 @@
 	"types": "./dist/index.d.ts",
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
-		"dev": "ENVIRONMENT=development dotenv-run -f ./modules/offer/environments/staging/secrets/.env tsx watch src/index.ts",
-		"lint": "eslint ./src && tsc --noEmit",
-		"lint:fix": "eslint --fix ."
+		"dev": "ENVIRONMENT=development dotenv-run -f ./modules/offer/environments/staging/secrets/.env tsx watch src/index.ts"
 	},
 	"dependencies": {
 		"@tmlmobilidade/geo": "*",
@@ -24,6 +22,7 @@
 		"@tmlmobilidade/go-types-shared": "*",
 		"@tmlmobilidade/go-utils-telemetry": "*",
 		"@tmlmobilidade/strings": "*",
+		"@tmlmobilidade/types": "*",
 		"adm-zip": "0.6.1",
 		"papaparse": "5.7.2"
 	},

@@ -1,7 +1,8 @@
 'use client';
 
-import { getStopShortName, getStopTtsName } from '@tmlmobilidade/go-infrastructure-pckg-utils'; import { Divider, type TagProps, useStandardFormWatch } from '@tmlmobilidade/ui';
-import { Section, TagGroup, ValueDisplay } from '@tmlmobilidade/go-ui-components';
+import { getStopShortName, getStopTtsName } from '@tmlmobilidade/go-infrastructure-pckg-utils';
+import { Section, TagGroup, type TagProps, ValueDisplay } from '@tmlmobilidade/go-ui-components';
+import { Divider, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

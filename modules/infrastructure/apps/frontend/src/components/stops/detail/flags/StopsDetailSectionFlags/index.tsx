@@ -1,7 +1,9 @@
 'use client';
 
-import { useStopsDetailFormContext } from '@/components/stops/detail/StopsDetailForm.context'; import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-data'; import { Button, Collapsible, Grid, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { useStopsDetailFormContext } from '@/components/stops/detail/StopsDetailForm.context';
+import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-data';
 import { Section, ValueDisplay } from '@tmlmobilidade/go-ui-components';
+import { Button, Collapsible, Grid, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

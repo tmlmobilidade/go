@@ -1,7 +1,12 @@
 'use client';
 
-import { useStopsDetailFormContext } from '@/components/stops/detail/StopsDetailForm.context'; import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-data'; import { IconPencil } from '@tabler/icons-react'; import { locationSlotOsmIds } from '@tmlmobilidade/go-types-locations'; import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { Divider, IconButton, Text, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { useStopsDetailFormContext } from '@/components/stops/detail/StopsDetailForm.context';
+import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-data';
+import { IconPencil } from '@tabler/icons-react';
+import { locationSlotOsmIds } from '@tmlmobilidade/go-types-locations';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { Label, Section, Surface } from '@tmlmobilidade/go-ui-components';
+import { Divider, IconButton, Text, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

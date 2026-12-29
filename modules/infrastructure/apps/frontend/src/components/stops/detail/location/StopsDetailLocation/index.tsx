@@ -1,10 +1,9 @@
 'use client';
 
-import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-data'; import { IconBuildingCommunity } from '@tabler/icons-react'; import { Divider, Text } from '@tmlmobilidade/ui';
+import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-data';
 import { Label, Section, Surface } from '@tmlmobilidade/go-ui-components';
+import { Divider, Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
-
-import styles from './styles.module.css';
 
 /* * */
 
@@ -33,9 +32,6 @@ export function StopsDetailLocation() {
 			<Surface variant="bordered" withBackground>
 				<Section alignItems="flex-start" flexDirection="row" gap="md" padding="md">
 					<Section alignItems="flex-start" flexDirection="row" gap="md" padding="none">
-						{/* <div className={styles.iconWrapper} aria-hidden>
-							<IconBuildingCommunity size={22} stroke={1.5} />
-						</div> */}
 						<Section gap="sm" padding="none">
 							<Section gap="xs" padding="none">
 								<Label size="sm" variant="muted" caps>{t('stops:detail.StopsDetailLocation.fields.location_primary.label')}</Label>

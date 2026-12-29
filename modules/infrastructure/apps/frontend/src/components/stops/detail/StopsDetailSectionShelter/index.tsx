@@ -1,6 +1,9 @@
 'use client';
 
-import { useStopsDetailFormContext } from '@/components/stops/detail/StopsDetailForm.context'; import { ConditionStatusValues } from '@tmlmobilidade/go-types-shared'; import { Section, Select } from '@tmlmobilidade/go-ui-components'; import { Collapsible, DateTimeInput, Grid, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { useStopsDetailFormContext } from '@/components/stops/detail/StopsDetailForm.context';
+import { ConditionStatusValues } from '@tmlmobilidade/go-types-shared';
+import { Section, Select } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, DateTimeInput, Grid, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

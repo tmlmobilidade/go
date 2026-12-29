@@ -1,7 +1,14 @@
 'use client';
 
-import { useStopsDetailFormContext } from '@/components/stops/detail/StopsDetailForm.context'; import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-data'; import { useStopsDetailStopId } from '@/components/stops/detail/use-stops-detail-stop-id'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { locationSlotOsmIds } from '@tmlmobilidade/go-types-locations'; import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { type LifecycleStatus } from '@tmlmobilidade/go-types-shared'; import { CloseButton, DeleteButton, HasPermission, keepUrlParams, LifecycleStatusDisplay, LockButton, Spacer, Text, Toolbar, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { useStopsDetailFormContext } from '@/components/stops/detail/StopsDetailForm.context';
+import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-data';
+import { useStopsDetailStopId } from '@/components/stops/detail/use-stops-detail-stop-id';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { locationSlotOsmIds } from '@tmlmobilidade/go-types-locations';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
+import { type LifecycleStatus } from '@tmlmobilidade/go-types-shared';
 import { IdTag, Tag } from '@tmlmobilidade/go-ui-components';
+import { CloseButton, DeleteButton, HasPermission, keepUrlParams, LifecycleStatusDisplay, LockButton, Spacer, Text, Toolbar, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 

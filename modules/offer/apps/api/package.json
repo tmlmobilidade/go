@@ -21,10 +21,10 @@
 	},
 	"dependencies": {
 		"@fastify/multipart": "10.1.10",
-		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/geo": "*",
 		"@tmlmobilidade/go-clients-fastify": "*",
 		"@tmlmobilidade/go-clients-mongo": "*",
+		"@tmlmobilidade/go-consts-configs": "*",
 		"@tmlmobilidade/go-interfaces-godb": "*",
 		"@tmlmobilidade/go-offer-pckg-types": "*",
 		"@tmlmobilidade/go-offer-pckg-utils": "*",

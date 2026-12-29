@@ -1,6 +1,12 @@
 'use client';
 
-import { useStopsDetailFormContext } from '@/components/stops/detail/StopsDetailForm.context'; import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-data'; import { useStopsAgenciesData } from '@/components/stops/shared/use-stops-agencies-data'; import { IconEqual, IconEqualNot } from '@tabler/icons-react'; import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { MultiSelect, Section, Surface } from '@tmlmobilidade/go-ui-components'; import { Checkbox, DeleteButton, Grid, StandardFormController, TextInput, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { useStopsDetailFormContext } from '@/components/stops/detail/StopsDetailForm.context';
+import { useStopsDetailData } from '@/components/stops/detail/use-stops-detail-data';
+import { useStopsAgenciesData } from '@/components/stops/shared/use-stops-agencies-data';
+import { IconEqual, IconEqualNot } from '@tabler/icons-react';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
+import { MultiSelect, Section, Surface } from '@tmlmobilidade/go-ui-components';
+import { Checkbox, DeleteButton, Grid, StandardFormController, TextInput, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
