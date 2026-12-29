@@ -5,12 +5,13 @@ import { useTranslation } from 'react-i18next';
 
 /* * */
 
-type SelectProps = Pick<
+type SelectProps = Exclude<
 	MantineSelectProps,
-	| 'clearable'
-	| 'data'
-	| 'renderOption'
-	| 'w'
+	| 'allowDeselect'
+	| 'nothingFoundMessage'
+	| 'placeholder'
+	| 'searchable'
+	| 'withAlignedLabels'
 >;
 
 /**
@@ -29,14 +30,14 @@ export function Select(props: SelectProps) {
 
 	return (
 		<MantineSelect
-			allowDeselect={props.clearable ?? true}
 			clearable={props.clearable ?? true}
 			limit={25}
+			{...props}
+			allowDeselect={props.clearable ?? true}
 			nothingFoundMessage={props.data?.length === 0 ? t('selects.Select.no_data') : t('selects.Select.nothing_found_message')}
 			placeholder={t('selects.Select.placeholder')}
 			searchable
 			withAlignedLabels
-			{...props}
 		/>
 	);
 }
