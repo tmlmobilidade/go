@@ -1,6 +1,5 @@
 /* * */
 
-import { getQualifiedRouteId } from '@tmlmobilidade/go-utils-gtfs-export';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { type GtfsHitouchRoutes, GtfsHitouchRoutesSchema } from '../../../gtfs-types/routes/index.js';
@@ -15,9 +14,9 @@ export async function writeStep1RoutesFile(stepsContext: OperationPostersV1Conte
 
 	for (const routeData of sortedRoutesList) {
 		const parsedRouteRow: GtfsHitouchRoutes = {
-			agency_id: routeData.agency_id,
+			agency_id: 'tml',
 			route_color: routeData.route_color,
-			route_id: getQualifiedRouteId(routeData.agency_id, routeData.route_id),
+			route_id: routeData.route_id,
 			route_long_name: routeData.route_long_name,
 			route_short_name: routeData.route_short_name,
 			route_text_color: routeData.route_text_color,

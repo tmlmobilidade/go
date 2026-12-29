@@ -2,7 +2,7 @@
 
 import { type GtfsTrips } from '@tmlmobilidade/go-types-gtfs';
 import { type Plan } from '@tmlmobilidade/go-types-operation';
-import { getQualifiedRouteId, getQualifiedServiceId, getQualifiedShapeId, getQualifiedTripId } from '@tmlmobilidade/go-utils-gtfs-export';
+import { getQualifiedServiceId, getQualifiedShapeId, getQualifiedTripId } from '@tmlmobilidade/go-utils-gtfs-export';
 import { type GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
@@ -18,7 +18,7 @@ export async function writeStep1TripsFile(stepsContext: OperationPostersV1Contex
 		const tripData: GtfsTrips = tripItem;
 		const parsedTripsRow: GtfsHitouchTrips = {
 			direction_id: tripData.direction_id,
-			route_id: getQualifiedRouteId(planData.agency_id, tripData.route_id),
+			route_id: tripData.route_id,
 			service_id: getQualifiedServiceId(planData._id, planData.agency_id, tripData.service_id),
 			shape_id: getQualifiedShapeId(planData._id, planData.agency_id, tripData.shape_id),
 			trip_headsign: tripData.trip_headsign,

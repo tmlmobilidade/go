@@ -5,6 +5,7 @@ import { z } from 'zod';
 /* * */
 
 export const GtfsHitouchRoutesSchema = z.object({
+	agency_id: z.string(),
 	route_color: z.string().transform(value => value.replace(/^#/, '').toUpperCase()).pipe(z.string().regex(/^([0-9A-F]{6})?$/)).default(''),
 	route_id: z.string(),
 	route_long_name: z.string().default(''),

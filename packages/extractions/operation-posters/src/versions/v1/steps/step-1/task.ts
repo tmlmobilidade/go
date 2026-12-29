@@ -108,10 +108,7 @@ export async function step1(extraction: OperationPostersV1Extraction, stepsConte
 			const routeData: GtfsRoutes = routeItem;
 			const publicRouteId = getQualifiedRouteId(planData.agency_id, routeData.route_id);
 			if (!referencedRoutes.has(publicRouteId)) {
-				referencedRoutes.set(publicRouteId, {
-					...routeData,
-					agency_id: planData.agency_id,
-				});
+				referencedRoutes.set(publicRouteId, routeData);
 			}
 		}
 
