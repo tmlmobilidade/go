@@ -40,7 +40,10 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 	//
 	// Get unique dates from the extraction properties
 
-	const exampleDates = Object.values(properties.template_dates).filter(date => date !== null);
+	const exampleDates = Object
+		.values(properties.template_dates)
+		.filter(date => date !== null)
+		.flat();
 
 	//
 	// Import each plan to SQLite and export them as a single GTFS file
