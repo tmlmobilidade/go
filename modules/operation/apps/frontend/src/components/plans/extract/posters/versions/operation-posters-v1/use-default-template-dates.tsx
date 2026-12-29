@@ -23,114 +23,110 @@ interface useDefaultTemplateDatesReturnType {
 export function useDefaultTemplateDates(): useDefaultTemplateDatesReturnType {
 	//
 
-	const todaysDate = useMemo(() => {
-		// Set today's date and adjust it to noon
-		// to avoid timezone and operational date
-		// conversion issues.
-		const date = new Date();
-		date.setHours(12);
-		return date;
-	}, []);
-
 	//
 	// School Period
 
-	const defaultTemplateDateEscDu: OperationalDateInt = useMemo(() => {
+	const defaultTemplateDatesEscDu: OperationalDateInt[] = useMemo(() => {
 		// Get the first weekday of March
-		todaysDate.setMonth(2);
-		const weekday = todaysDate.getDay();
-		if (weekday === 6) todaysDate.setDate(3);
-		if (weekday === 0) todaysDate.setDate(2);
-		return Dates.fromISO(todaysDate.toISOString()).operational_date_int;
-	}, [todaysDate]);
+		const monday = Dates.now('local')
+			.set({ day: 7, month: 3 })
+			.startOf('week')
+			.set({ hour: 12 });
+		return Array.from({ length: 5 }, (_, days) => monday.plus({ days }).operational_date_int);
+	}, []);
 
-	const defaultTemplateDateEscSab: OperationalDateInt = useMemo(() => {
+	const defaultTemplateDatesEscSab: OperationalDateInt[] = useMemo(() => {
 		// Get the first saturday of March
-		todaysDate.setMonth(2);
-		const weekday = todaysDate.getDay();
-		if (weekday !== 6) todaysDate.setDate(6 - weekday + 2);
-		return Dates.fromISO(todaysDate.toISOString()).operational_date_int;
-	}, [todaysDate]);
+		// Get the first weekday of March
+		const monday = Dates.now('local')
+			.set({ day: 7, month: 3 })
+			.startOf('week')
+			.set({ hour: 12 });
+		return [monday.plus({ days: 5 }).operational_date_int];
+	}, []);
 
-	const defaultTemplateDateEscDom: OperationalDateInt = useMemo(() => {
+	const defaultTemplateDatesEscDom: OperationalDateInt[] = useMemo(() => {
 		// Get the first sunday of March
-		todaysDate.setMonth(2);
-		const weekday = todaysDate.getDay();
-		if (weekday !== 0) todaysDate.setDate(7 - weekday);
-		return Dates.fromISO(todaysDate.toISOString()).operational_date_int;
-	}, [todaysDate]);
+		// Get the first weekday of March
+		const monday = Dates.now('local')
+			.set({ day: 7, month: 3 })
+			.startOf('week')
+			.set({ hour: 12 });
+		return [monday.plus({ days: 6 }).operational_date_int];
+	}, []);
 
 	//
 	// Holiday Period
 
-	const defaultTemplateDateFerDu: OperationalDateInt = useMemo(() => {
+	const defaultTemplateDatesFerDu: OperationalDateInt[] = useMemo(() => {
 		// Get the first weekday after 21 December
-		todaysDate.setMonth(11);
-		todaysDate.setDate(21);
-		const weekday = todaysDate.getDay();
-		if (weekday === 6) todaysDate.setDate(22);
-		if (weekday === 0) todaysDate.setDate(21);
-		return Dates.fromISO(todaysDate.toISOString()).operational_date_int;
-	}, [todaysDate]);
+		const monday = Dates.now('local')
+			.set({ day: 7, month: 12 })
+			.startOf('week')
+			.set({ hour: 12 });
+		return [monday.plus({ days: 2 }).operational_date_int];
+	}, []);
 
-	const defaultTemplateDateFerSab: OperationalDateInt = useMemo(() => {
+	const defaultTemplateDatesFerSab: OperationalDateInt[] = useMemo(() => {
 		// Get the first saturday after 21 December
-		todaysDate.setMonth(11);
-		todaysDate.setDate(21);
-		const weekday = todaysDate.getDay();
-		if (weekday !== 6) todaysDate.setDate(6 - weekday + 21);
-		return Dates.fromISO(todaysDate.toISOString()).operational_date_int;
-	}, [todaysDate]);
+		const monday = Dates.now('local')
+			.set({ day: 7, month: 12 })
+			.startOf('week')
+			.set({ hour: 12 });
+		return [monday.plus({ days: 5 }).operational_date_int];
+	}, []);
 
-	const defaultTemplateDateFerDom: OperationalDateInt = useMemo(() => {
+	const defaultTemplateDatesFerDom: OperationalDateInt[] = useMemo(() => {
 		// Get the first sunday after 21 December
-		todaysDate.setMonth(11);
-		todaysDate.setDate(21);
-		const weekday = todaysDate.getDay();
-		if (weekday !== 0) todaysDate.setDate(7 - weekday + 21);
-		return Dates.fromISO(todaysDate.toISOString()).operational_date_int;
-	}, [todaysDate]);
+		const monday = Dates.now('local')
+			.set({ day: 7, month: 12 })
+			.startOf('week')
+			.set({ hour: 12 });
+		return [monday.plus({ days: 6 }).operational_date_int];
+	}, []);
 
 	//
 	// Summer Period
 
-	const defaultTemplateDateVerDu: OperationalDateInt = useMemo(() => {
-		// Get the first weekday of March
-		todaysDate.setMonth(2);
-		const weekday = todaysDate.getDay();
-		if (weekday === 6) todaysDate.setDate(3);
-		if (weekday === 0) todaysDate.setDate(2);
-		return Dates.fromISO(todaysDate.toISOString()).operational_date_int;
-	}, [todaysDate]);
+	const defaultTemplateDatesVerDu: OperationalDateInt[] = useMemo(() => {
+		// Get the first weekday of July
+		const monday = Dates.now('local')
+			.set({ day: 7, month: 7 })
+			.startOf('week')
+			.set({ hour: 12 });
+		return Array.from({ length: 5 }, (_, days) => monday.plus({ days }).operational_date_int);
+	}, []);
 
-	const defaultTemplateDateVerSab: OperationalDateInt = useMemo(() => {
-		// Get the first saturday of March
-		todaysDate.setMonth(2);
-		const weekday = todaysDate.getDay();
-		if (weekday !== 6) todaysDate.setDate(6 - weekday + 2);
-		return Dates.fromISO(todaysDate.toISOString()).operational_date_int;
-	}, [todaysDate]);
+	const defaultTemplateDatesVerSab: OperationalDateInt[] = useMemo(() => {
+		// Get the first saturday of July
+		const monday = Dates.now('local')
+			.set({ day: 7, month: 7 })
+			.startOf('week')
+			.set({ hour: 12 });
+		return [monday.plus({ days: 5 }).operational_date_int];
+	}, []);
 
-	const defaultTemplateDateVerDom: OperationalDateInt = useMemo(() => {
-		// Get the first sunday of March
-		todaysDate.setMonth(2);
-		const weekday = todaysDate.getDay();
-		if (weekday !== 0) todaysDate.setDate(7 - weekday);
-		return Dates.fromISO(todaysDate.toISOString()).operational_date_int;
-	}, [todaysDate]);
+	const defaultTemplateDatesVerDom: OperationalDateInt[] = useMemo(() => {
+		// Get the first sunday of July
+		const monday = Dates.now('local')
+			.set({ day: 7, month: 7 })
+			.startOf('week')
+			.set({ hour: 12 });
+		return [monday.plus({ days: 6 }).operational_date_int];
+	}, []);
 
 	//
 	// Return dates
 
 	return useMemo((): useDefaultTemplateDatesReturnType => ({
-		esc_dom: [defaultTemplateDateEscDom],
-		esc_du: [defaultTemplateDateEscDu],
-		esc_sab: [defaultTemplateDateEscSab],
-		fer_dom: [defaultTemplateDateFerDom],
-		fer_du: [defaultTemplateDateFerDu],
-		fer_sab: [defaultTemplateDateFerSab],
-		ver_dom: [defaultTemplateDateVerDom],
-		ver_du: [defaultTemplateDateVerDu],
-		ver_sab: [defaultTemplateDateVerSab],
-	}), [defaultTemplateDateEscDom, defaultTemplateDateEscDu, defaultTemplateDateEscSab, defaultTemplateDateFerDom, defaultTemplateDateFerDu, defaultTemplateDateFerSab, defaultTemplateDateVerDom, defaultTemplateDateVerDu, defaultTemplateDateVerSab]);
+		esc_dom: defaultTemplateDatesEscDom,
+		esc_du: defaultTemplateDatesEscDu,
+		esc_sab: defaultTemplateDatesEscSab,
+		fer_dom: defaultTemplateDatesFerDom,
+		fer_du: defaultTemplateDatesFerDu,
+		fer_sab: defaultTemplateDatesFerSab,
+		ver_dom: defaultTemplateDatesVerDom,
+		ver_du: defaultTemplateDatesVerDu,
+		ver_sab: defaultTemplateDatesVerSab,
+	}), [defaultTemplateDatesEscDom, defaultTemplateDatesEscDu, defaultTemplateDatesEscSab, defaultTemplateDatesFerDom, defaultTemplateDatesFerDu, defaultTemplateDatesFerSab, defaultTemplateDatesVerDom, defaultTemplateDatesVerDu, defaultTemplateDatesVerSab]);
 }
