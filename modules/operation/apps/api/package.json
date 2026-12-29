@@ -22,8 +22,8 @@
 	"dependencies": {
 		"@fastify/multipart": "10.1.10",
 		"@fastify/websocket": "11.3.8",
-		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-clients-fastify": "*",
+		"@tmlmobilidade/go-consts-configs": "*",
 		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-interfaces-godb": "*",
 		"@tmlmobilidade/go-interfaces-labdb": "*",
