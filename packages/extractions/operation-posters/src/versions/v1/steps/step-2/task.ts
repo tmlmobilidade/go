@@ -45,7 +45,6 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 	//
 	// Import each plan to SQLite and export them as a single GTFS file
 
-	console.log('Importing GTFS...', stepsContext.step_1.output_zip_path);
 	const gtfsSqlTables = await importGtfsToDatabase<GtfsStrictV30SQLTables>({
 		source: {
 			path: stepsContext.step_1.output_zip_path,
