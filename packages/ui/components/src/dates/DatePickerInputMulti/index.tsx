@@ -1,57 +1,45 @@
 'use client';
 
-import { type DateFormatter, DatePickerInput as MantineDatePickerInput, DatePickerInputProps as MantineDatePickerInputProps } from '@mantine/dates';
+import { type DateFormatter, getFormattedDate, DatePickerInput as MantineDatePickerInput, type DatePickerInputProps as MantineDatePickerInputProps } from '@mantine/dates';
 import { IconCalendar } from '@tabler/icons-react';
 import { type OperationalDateInt, OperationalDateIntSchema, toCalendarDate } from '@tmlmobilidade/go-types-shared';
 import { useTranslation } from 'react-i18next';
 
 /* * */
 
-export interface DatePickerInputMultiProps extends Omit<MantineDatePickerInputProps<'multiple'>, 'defaultValue' | 'onChange' | 'size' | 'type' | 'value'> {
+export interface DatePickerInputMultiProps extends Omit<
+	MantineDatePickerInputProps<'multiple'>,
+	| 'defaultValue'
+	| 'onChange'
+	| 'size'
+	| 'type'
+	| 'value'
+	| 'valueFormatter'
+> {
 
 	/**
-	 * The default value of the input.
-	 * Use this field for uncontrolled components.
-	 */
-	defaultValue?: null | OperationalDateInt[]
-
-	/**
-	 * The maximum number of dates that can be displayed.
+	 * Maximum number of dates displayed before
+	 * replacing the dates with a selection count.
+	 * @default 1
 	 */
 	displayLimit?: number
 
 	/**
-	 * Left section of the input.
-	 * @default <IconCalendar size={20} />
+	 * Called with the selected operational dates.
+	 * Returns an empty array when cleared.
 	 */
-	leftSection?: React.ReactNode
+	onChange?: (value: OperationalDateInt[]) => void
 
 	/**
-	 * Callback fired when the date is changed.
-	 * @param operationalDate The selected operational date
-	 * or null if the date is invalid or cleared.
+	 * Selected dates for controlled components.
 	 */
-	onChange?: (operationalDate: null | OperationalDateInt[]) => void
-
-	/**
-	 * The value of the input.
-	 * Use this field for controlled components.
-	 */
-	value?: null | OperationalDateInt[]
+	value?: OperationalDateInt[]
 
 }
 
 /* * */
 
-function toMantineDate(value: null | OperationalDateInt[] | undefined): null | string[] | undefined {
-	if (value === undefined) return undefined;
-	if (value === null) return null;
-	return value.map(toCalendarDate);
-}
-
-/* * */
-
-export function DatePickerInputMulti({ defaultValue, leftSection = <IconCalendar size={20} />, onChange, value, ...props }: DatePickerInputMultiProps) {
+export function DatePickerInputMulti({ displayLimit = 1, leftSection = <IconCalendar size={20} />, onChange, value, valueFormat = 'DD/MM/YYYY', ...props }: DatePickerInputMultiProps) {
 	//
 
 	//
@@ -62,34 +50,17 @@ export function DatePickerInputMulti({ defaultValue, leftSection = <IconCalendar
 	//
 	// B. Handle actions
 
-	const handleChange = (mantineValue: string[]) => {
-		// Skip if onChange is not provided
+	const handleChange = (dates: string[]) => {
 		if (!onChange) return;
-		// If value is null or undefined,
-		// call onChange with null
-		if (!mantineValue || !Array.isArray(mantineValue)) {
-			onChange(null);
-			return;
-		}
-		// Try to transform the value into a valid operational date
-		// If it succeeds, call onChange with the validated date
-		// If it fails, call onChange with null
-		try {
-			const parsedValue = OperationalDateIntSchema.array().parse(mantineValue);
-			onChange(parsedValue);
-			return;
-		} catch (error) {
-			console.error('DatePickerInput: Invalid date format', error);
-			onChange(null);
-			return;
-		}
+		const result = OperationalDateIntSchema.array().safeParse(dates);
+		if (!result.success) return;
+		onChange(result.data);
 	};
 
 	const formatDisplayValue: DateFormatter = (input) => {
-		if (!input.date) return '';
-		if (Array.isArray(input.date) && !input.date.length) return '';
-		if (Array.isArray(input.date) && input.date.length === 1) return input.date[0].toString();
-		if (Array.isArray(input.date)) return t('dates.DatePickerInputMulti.multiple_selected', { count: input.date.length });
+		if (!Array.isArray(input.date) || !input.date.length) return '';
+		if (input.date.length <= displayLimit) return getFormattedDate(input);
+		return t('dates.DatePickerInputMulti.multiple_selected', { count: input.date.length });
 	};
 
 	//
@@ -97,12 +68,12 @@ export function DatePickerInputMulti({ defaultValue, leftSection = <IconCalendar
 
 	return (
 		<MantineDatePickerInput
-			leftSection={leftSection}
 			{...props}
-			{...(defaultValue !== undefined ? { defaultValue: toMantineDate(defaultValue) } : {})}
-			{...(value !== undefined ? { value: toMantineDate(value) } : {})}
+			leftSection={leftSection}
 			onChange={handleChange}
 			type="multiple"
+			value={value?.map(toCalendarDate)}
+			valueFormat={valueFormat}
 			valueFormatter={formatDisplayValue}
 		/>
 	);
