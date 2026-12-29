@@ -3,10 +3,10 @@
 /* * */
 
 import { type SeverityStatus } from '@tmlmobilidade/go-types-shared';
+import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
 
-import { useUiTranslation } from '../../i18n/use-ui-translation';
 import { Tag } from '../Tag';
 
 /* * */
@@ -33,7 +33,7 @@ export function SeverityTag({ dimmed, label, onClick, selected, severity }: Seve
 	//
 	// A. Setup variables
 
-	const { t } = useUiTranslation();
+	const { t } = useTranslation('ui-components');
 
 	//
 	// B. Transform data

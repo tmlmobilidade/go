@@ -1,8 +1,8 @@
 'use client';
 
 import { MultiSelect as MantineMultiSelect, type MultiSelectProps as MantineMultiSelectProps } from '@mantine/core';
+import { useTranslation } from 'react-i18next';
 
-import { useUiTranslation } from '../../../../i18n/use-ui-translation';
 import { type PlanSelectOption } from '../shared/plan-select-option';
 import { renderPlanSelectOption } from '../shared/render-select-option';
 
@@ -37,7 +37,7 @@ export function PlanMultiSelect(props: PlanMultiSelectProps) {
 	//
 	// A. Setup variables
 
-	const { t } = useUiTranslation();
+	const { t } = useTranslation('ui-components');
 
 	//
 	// B. Render components

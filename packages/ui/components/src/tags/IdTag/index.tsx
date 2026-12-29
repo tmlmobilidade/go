@@ -3,10 +3,9 @@
 import { Tooltip } from '@mantine/core';
 import { useClipboard } from '@mantine/hooks';
 import { forwardRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
-
-import { useUiTranslation } from '../../i18n/use-ui-translation';
 
 /* * */
 
@@ -50,7 +49,7 @@ export function IdTag(props: IdTagProps) {
 
 	const clipboard = useClipboard({ timeout: 800 });
 
-	const { t } = useUiTranslation();
+	const { t } = useTranslation('ui-components');
 
 	//
 	// B. Handle actions

@@ -1,8 +1,7 @@
 'use client';
 
 import { Select as MantineSelect, type SelectProps as MantineSelectProps } from '@mantine/core';
-
-import { useUiTranslation } from '../../i18n/use-ui-translation';
+import { useTranslation } from 'react-i18next';
 
 /* * */
 
@@ -23,7 +22,7 @@ export function Select(props: SelectProps) {
 	//
 	// A. Setup variables
 
-	const { t } = useUiTranslation();
+	const { t } = useTranslation('ui-components');
 
 	//
 	// B. Render components

@@ -1,8 +1,8 @@
 'use client';
 
 import { MultiSelect as MantineMultiSelect, type MultiSelectProps as MantineMultiSelectProps } from '@mantine/core';
+import { useTranslation } from 'react-i18next';
 
-import { useUiTranslation } from '../../i18n/use-ui-translation';
 import { useMultiSelectPaste } from './use-multi-select-paste';
 
 /* * */
@@ -22,8 +22,26 @@ interface MultiSelectProps extends MantineMultiSelectProps {
  * Supports pasting comma-separated values; only values that exist in data are applied.
  */
 export function MultiSelect({ data, defaultValue, onChange, onPaste, value, ...props }: MultiSelectProps) {
-	const { t } = useUiTranslation();
-	const handlePaste = useMultiSelectPaste({ data, defaultValue, onChange, onPaste, value });
+	//
+
+	//
+	// A. Setup variables
+
+	const { t } = useTranslation('ui-components');
+
+	//
+	// B. Handle actions
+
+	const handlePaste = useMultiSelectPaste({
+		data,
+		defaultValue,
+		onChange,
+		onPaste,
+		value,
+	});
+
+	//
+	// C. Render components
 
 	return (
 		<MantineMultiSelect
