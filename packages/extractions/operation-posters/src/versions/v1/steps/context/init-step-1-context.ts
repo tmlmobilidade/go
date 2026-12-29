@@ -31,6 +31,11 @@ export function initOperationPostersV1Step1Context(): OperationPostersV1Context[
 	};
 
 	//
+	// Setup the Step 1 output ZIP path
+
+	const outputZipPath = `${workdirContext.path}/gtfs.zip`;
+
+	//
 	// Setup the Step 1 writers
 
 	const writers: OperationPostersV1Context['step_1']['writers'] = {
@@ -118,7 +123,7 @@ export function initOperationPostersV1Step1Context(): OperationPostersV1Context[
 	// Return the initialized context.
 
 	return {
-		output_zip_path: 'todo',
+		output_zip_path: outputZipPath,
 		workdir: workdirContext,
 		writers: writers,
 	};
