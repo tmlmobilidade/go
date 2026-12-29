@@ -1,6 +1,11 @@
 'use client';
 
-import { useCalendarDayCounterContext } from '@/components/calendar/day-counter/CalendarDayCounter.context'; import { CalendarDayCounterMonths } from '@/components/calendar/day-counter/CalendarDayCounterMonths'; import { CalendarDayCounterPeriods } from '@/components/calendar/day-counter/CalendarDayCounterPeriods'; import { CalendarDayCounterWeekdays } from '@/components/calendar/day-counter/CalendarDayCounterWeekdays'; import { Section, Select } from '@tmlmobilidade/go-ui-components'; import { Divider } from '@tmlmobilidade/ui';
+import { useCalendarDayCounterContext } from '@/components/calendar/day-counter/CalendarDayCounter.context';
+import { CalendarDayCounterMonths } from '@/components/calendar/day-counter/CalendarDayCounterMonths';
+import { CalendarDayCounterPeriods } from '@/components/calendar/day-counter/CalendarDayCounterPeriods';
+import { CalendarDayCounterWeekdays } from '@/components/calendar/day-counter/CalendarDayCounterWeekdays';
+import { Section, Select } from '@tmlmobilidade/go-ui-components';
+import { Divider } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

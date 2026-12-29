@@ -1,7 +1,7 @@
 'use client';
 
-import { NoDataLabel } from '@tmlmobilidade/ui';
 import { Surface } from '@tmlmobilidade/go-ui-components';
+import { NoDataLabel } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 /* * */

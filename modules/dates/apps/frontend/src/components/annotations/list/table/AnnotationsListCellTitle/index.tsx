@@ -1,7 +1,7 @@
 'use client';
 
-import { Text } from '@tmlmobilidade/ui';
 import { Tooltip } from '@tmlmobilidade/go-ui-components';
+import { Text } from '@tmlmobilidade/ui';
 
 import styles from './styles.module.css';
 

@@ -1,7 +1,9 @@
 'use client';
 
-import { IconPlus } from '@tabler/icons-react'; import { type AnnotationSource } from '@tmlmobilidade/go-types-dates'; import { Button, Text } from '@tmlmobilidade/ui';
+import { IconPlus } from '@tabler/icons-react';
+import { type AnnotationSource } from '@tmlmobilidade/go-types-dates';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { AnnotationsSourceRow } from '../AnnotationsSourceRow';

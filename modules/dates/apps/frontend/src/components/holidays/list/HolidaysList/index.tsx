@@ -1,7 +1,13 @@
 'use client';
 
-import { HolidaysListCellAgencies } from '@/components/holidays/list/HolidaysListCellAgencies'; import { HolidaysListCellDates } from '@/components/holidays/list/HolidaysListCellDates'; import { HolidaysListFiltersBar } from '@/components/holidays/list/HolidaysListFiltersBar'; import { HolidaysListHeader } from '@/components/holidays/list/HolidaysListHeader'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { type Holiday } from '@tmlmobilidade/go-types-dates'; import { DataTable, type DataTableColumn, ErrorDisplay, LoadingOverlay, Pane } from '@tmlmobilidade/ui';
+import { HolidaysListCellAgencies } from '@/components/holidays/list/HolidaysListCellAgencies';
+import { HolidaysListCellDates } from '@/components/holidays/list/HolidaysListCellDates';
+import { HolidaysListFiltersBar } from '@/components/holidays/list/HolidaysListFiltersBar';
+import { HolidaysListHeader } from '@/components/holidays/list/HolidaysListHeader';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type Holiday } from '@tmlmobilidade/go-types-dates';
 import { IdTag } from '@tmlmobilidade/go-ui-components';
+import { DataTable, type DataTableColumn, ErrorDisplay, LoadingOverlay, Pane } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';

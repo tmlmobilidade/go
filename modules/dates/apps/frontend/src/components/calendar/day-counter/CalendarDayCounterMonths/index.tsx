@@ -1,9 +1,9 @@
 'use client';
 
 import { useCalendarDayCounterContext } from '@/components/calendar/day-counter/CalendarDayCounter.context';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { getCompactMonthOptions } from '@tmlmobilidade/go-utils-dates';
 import { SegmentedMultiSelect, Text, useLocaleContext } from '@tmlmobilidade/ui';
-import { Section } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
