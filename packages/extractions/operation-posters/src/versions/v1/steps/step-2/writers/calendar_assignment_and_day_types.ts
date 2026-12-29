@@ -71,7 +71,7 @@ export async function exportCalendarAssignmentAndDayTypesFile(stepsContext: Oper
 		await stepsContext.step_2.writers.calendar_assignments_ext.flush();
 	}
 
-	Logger.info({ message: exportedRows ? 'Exported calendar_assignmentsExt.txt file.' : 'Skipped calendar_assignmentsExt.txt file because no assignments were found.' });
+	Logger.info({ message: 'Exported calendar_assignmentsExt.txt file.' });
 
 	//
 	// Export day_typesExt.txt file
@@ -103,5 +103,5 @@ export async function exportCalendarAssignmentAndDayTypesFile(stepsContext: Oper
 		await stepsContext.step_2.writers.day_types_ext.flush();
 	}
 
-	Logger.info({ message: exportedRows ? 'Exported day_typesExt.txt file.' : 'Skipped day_typesExt.txt file because no day types were found.' });
+	Logger.info({ message: 'Exported day_typesExt.txt file.' });
 }
