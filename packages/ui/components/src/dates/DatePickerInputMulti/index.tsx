@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 /* * */
 
-export interface DatePickerInputProps extends Omit<MantineDatePickerInputProps<'multiple'>, 'defaultValue' | 'onChange' | 'size' | 'type' | 'value'> {
+export interface DatePickerInputMultiProps extends Omit<MantineDatePickerInputProps<'multiple'>, 'defaultValue' | 'onChange' | 'size' | 'type' | 'value'> {
 
 	/**
 	 * The default value of the input.
@@ -51,7 +51,7 @@ function toMantineDate(value: null | OperationalDateInt[] | undefined): null | s
 
 /* * */
 
-export function DatePickerInputMulti({ defaultValue, leftSection = <IconCalendar size={20} />, onChange, value, ...props }: DatePickerInputProps) {
+export function DatePickerInputMulti({ defaultValue, leftSection = <IconCalendar size={20} />, onChange, value, ...props }: DatePickerInputMultiProps) {
 	//
 
 	//
@@ -89,7 +89,7 @@ export function DatePickerInputMulti({ defaultValue, leftSection = <IconCalendar
 		if (!input.date) return '';
 		if (Array.isArray(input.date) && !input.date.length) return '';
 		if (Array.isArray(input.date) && input.date.length === 1) return input.date[0].toString();
-		if (Array.isArray(input.date)) return t('DatePickerInputMulti.multiple_selected', '', { count: input.date.length });
+		if (Array.isArray(input.date)) return t('dates.DatePickerInputMulti.multiple_selected', { count: input.date.length });
 	};
 
 	//
@@ -103,12 +103,7 @@ export function DatePickerInputMulti({ defaultValue, leftSection = <IconCalendar
 			{...(value !== undefined ? { value: toMantineDate(value) } : {})}
 			onChange={handleChange}
 			type="multiple"
-			valueFormatter={(input) => {
-				if (!input.date) return '';
-				if (Array.isArray(input.date) && !input.date.length) return '';
-				if (Array.isArray(input.date) && input.date.length === 1) return input.date[0].toString();
-				if (Array.isArray(input.date)) return t('DatePickerInputMulti.multiple_selected', '', { count: input.date.length });
-			}}
+			valueFormatter={formatDisplayValue}
 		/>
 	);
 }
