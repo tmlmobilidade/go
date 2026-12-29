@@ -16,7 +16,7 @@
 		"build": "tsc && resolve-tspaths",
 		"dev": "tsx watch src/index.ts",
 		"lint": "eslint ./src && tsc --noEmit",
-		"lint:fix": "eslint --fix ./src",
+		"lint:fix": "eslint --fix .",
 		"start": "node dist/index.js",
 		"test": "node --experimental-test-module-mocks --import tsx --test tests/*.test.ts"
 	},

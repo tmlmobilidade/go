@@ -11,7 +11,7 @@
 		"build": "next build",
 		"dev": "next dev -p 51003",
 		"lint": "eslint ./src && tsc --noEmit",
-		"lint:fix": "eslint --fix ./src",
+		"lint:fix": "eslint --fix .",
 		"start": "next start"
 	},
 	"dependencies": {

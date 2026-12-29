@@ -13,7 +13,7 @@
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
 		"lint": "eslint ./src --fix && tsc --noEmit",
-		"lint:fix": "eslint --fix ./src",
+		"lint:fix": "eslint --fix .",
 		"start": "tsx src/index.ts"
 	},
 	"dependencies": {

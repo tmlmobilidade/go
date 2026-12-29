@@ -22,7 +22,7 @@
 	],
 	"scripts": {
 		"lint": "eslint ./src && tsc --noEmit",
-		"lint:fix": "eslint --fix ./src",
+		"lint:fix": "eslint --fix .",
 		"test": "node --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {

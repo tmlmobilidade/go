@@ -14,7 +14,7 @@
 		"build": "tsc && resolve-tspaths",
 		"dev": "tsx watch src/index.ts",
 		"lint": "eslint ./src && tsc --noEmit",
-		"lint:fix": "eslint --fix ./src"
+		"lint:fix": "eslint --fix ."
 	},
 	"dependencies": {
 		"@tmlmobilidade/go-hub-pckg-utils": "*",
