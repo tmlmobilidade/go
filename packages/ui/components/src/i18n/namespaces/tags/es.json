@@ -1,0 +1,24 @@
+{
+	"IdTag": {
+		"copied": "¡Copiado!",
+		"copy": "Haga clic para copiar"
+	},
+	"SeverityTag": {
+		"error": {
+			"filter": "Filtrar por errores",
+			"label": "Error"
+		},
+		"forbidden": {
+			"filter": "Filtrar por prohibidos",
+			"label": "Prohibido"
+		},
+		"info": {
+			"filter": "Filtrar por información",
+			"label": "Información"
+		},
+		"warning": {
+			"filter": "Filtrar por avisos",
+			"label": "Aviso"
+		}
+	}
+}

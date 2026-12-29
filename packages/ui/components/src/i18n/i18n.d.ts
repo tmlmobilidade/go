@@ -1,14 +1,7 @@
-/**
- * @file i18n TypeScript declarations
- * @description Declares custom types for i18next resources.
- * Include this file in your TypeScript project to enable
- * type checking for i18n resources.
- */
-
-import { i18nResourceKeysPt } from './resources';
+import { type uiComponentsResources } from './resources';
 
 declare module 'i18next' {
 	interface CustomTypeOptions {
-		resources: typeof i18nResourceKeysPt
+		resources: typeof uiComponentsResources.pt
 	}
 }

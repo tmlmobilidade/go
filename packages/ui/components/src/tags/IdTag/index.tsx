@@ -3,9 +3,10 @@
 import { Tooltip } from '@mantine/core';
 import { useClipboard } from '@mantine/hooks';
 import { forwardRef } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
+
+import { useUiTranslation } from '../../i18n/use-ui-translation';
 
 /* * */
 
@@ -49,7 +50,7 @@ export function IdTag(props: IdTagProps) {
 
 	const clipboard = useClipboard({ timeout: 800 });
 
-	const { t } = useTranslation();
+	const { t } = useUiTranslation();
 
 	//
 	// B. Handle actions
@@ -70,7 +71,7 @@ export function IdTag(props: IdTagProps) {
 	}
 
 	return (
-		<Tooltip label={clipboard.copied ? t('shared:components.tags.IdTag.copied') : t('shared:components.tags.IdTag.copy')} withArrow>
+		<Tooltip label={clipboard.copied ? t('tags.IdTag.copied') : t('tags.IdTag.copy')} withArrow>
 			<IdTagBody {...props} onClick={handleClick} />
 		</Tooltip>
 	);

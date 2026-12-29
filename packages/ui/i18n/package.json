@@ -1,6 +1,6 @@
 {
 	"name": "@tmlmobilidade/go-ui-i18n",
-	"description": "UI components for Transportes Metropolitanos de Lisboa (TML) web applications.",
+	"description": "Locale providers and translation configuration for GO applications.",
 	"version": "1.0.0",
 	"author": {
 		"email": "iso@tmlmobilidade.pt",
@@ -12,14 +12,6 @@
 		".": {
 			"types": "./src/index.ts",
 			"default": "./src/index.ts"
-		},
-		"./colors": {
-			"types": "./src/colors/index.ts",
-			"default": "./src/colors/index.ts"
-		},
-		"./fonts": {
-			"types": "./src/fonts/index.ts",
-			"default": "./src/fonts/index.ts"
 		}
 	},
 	"browserslist": [
@@ -34,26 +26,17 @@
 		"test": "node --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {
-		"@mantine/carousel": "9.9.2",
-		"@mantine/charts": "9.9.2",
-		"@mantine/core": "9.9.2",
-		"@mantine/dates": "9.9.2",
-		"@mantine/dropzone": "9.9.2",
-		"@mantine/form": "9.9.2",
 		"@mantine/hooks": "9.9.2",
-		"@mantine/modals": "9.9.2",
-		"@mantine/notifications": "9.9.2",
-		"@mantine/schedule": "9.9.2",
-		"@tabler/icons-react": "3.63.0",
-		"next": "16.5.3",
+		"i18next": "27.2.16",
+		"i18next-icu": "2.7.1",
 		"react": "19.3.1",
-		"react-dom": "19.3.1"
+		"react-dom": "19.3.1",
+		"react-i18next": "18.0.5"
 	},
 	"devDependencies": {
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
-		"postcss": "8.5.35",
 		"tsx": "4.23.16",
 		"typescript": "6.0.3"
 	}

@@ -2,7 +2,7 @@
 	"MultiSelect": {
 		"no_data": "No hay opciones disponibles",
 		"nothing_found_message": "No se encontraron resultados",
-		"placeholder": "Seleccione una opción..."
+		"placeholder": "Seleccione una o más opciones..."
 	},
 	"PlanMultiSelect": {
 		"no_data": "No hay opciones disponibles",

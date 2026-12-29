@@ -3,10 +3,10 @@
 /* * */
 
 import { type SeverityStatus } from '@tmlmobilidade/go-types-shared';
-import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
 
+import { useUiTranslation } from '../../i18n/use-ui-translation';
 import { Tag } from '../Tag';
 
 /* * */
@@ -33,7 +33,7 @@ export function SeverityTag({ dimmed, label, onClick, selected, severity }: Seve
 	//
 	// A. Setup variables
 
-	const { t } = useTranslation();
+	const { t } = useUiTranslation();
 
 	//
 	// B. Transform data
@@ -41,7 +41,7 @@ export function SeverityTag({ dimmed, label, onClick, selected, severity }: Seve
 	if (severity === 'ignore') return null;
 
 	const config = SEVERITY_CONFIG[severity];
-	const tag = <Tag label={label ?? t(`shared:components.tags.SeverityTag.${severity}.label`)} variant={config.variant} filled />;
+	const tag = <Tag label={label ?? t(`tags.SeverityTag.${severity}.label`)} variant={config.variant} filled />;
 
 	if (!onClick) return tag;
 
@@ -50,7 +50,7 @@ export function SeverityTag({ dimmed, label, onClick, selected, severity }: Seve
 
 	return (
 		<button
-			aria-label={t(`shared:components.tags.SeverityTag.${severity}.filter`)}
+			aria-label={t(`tags.SeverityTag.${severity}.filter`)}
 			aria-pressed={selected}
 			className={styles.clickable}
 			onClick={onClick}

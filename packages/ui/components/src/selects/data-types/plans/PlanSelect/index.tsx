@@ -1,8 +1,8 @@
 'use client';
 
 import { Select as MantineSelect, type SelectProps as MantineSelectProps } from '@mantine/core';
-import { useTranslation } from 'react-i18next';
 
+import { useUiTranslation } from '../../../../i18n/use-ui-translation';
 import { type PlanSelectOption } from '../shared/plan-select-option';
 import { renderPlanSelectOption } from '../shared/render-select-option';
 
@@ -37,7 +37,7 @@ export function PlanSelect(props: PlanSelectProps) {
 	//
 	// A. Setup variables
 
-	const { t } = useTranslation();
+	const { t } = useUiTranslation();
 
 	//
 	// B. Render components
@@ -48,8 +48,8 @@ export function PlanSelect(props: PlanSelectProps) {
 			clearable={props.clearable ?? true}
 			limit={25}
 			{...props}
-			nothingFoundMessage={props.data?.length === 0 ? t('selects:PlanSelect.no_data') : t('selects:PlanSelect.nothing_found_message')}
-			placeholder={t('selects:PlanSelect.placeholder')}
+			nothingFoundMessage={props.data?.length === 0 ? t('selects.PlanSelect.no_data') : t('selects.PlanSelect.nothing_found_message')}
+			placeholder={t('selects.PlanSelect.placeholder')}
 			renderOption={renderPlanSelectOption}
 			searchable
 			withAlignedLabels

@@ -12,6 +12,10 @@
 		".": {
 			"types": "./src/index.ts",
 			"default": "./src/index.ts"
+		},
+		"./i18n": {
+			"types": "./src/i18n/resources.ts",
+			"default": "./src/i18n/resources.ts"
 		}
 	},
 	"browserslist": [
@@ -33,6 +37,7 @@
 		"@tmlmobilidade/go-types-locations": "*",
 		"@tmlmobilidade/go-types-shared": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
+		"i18next": "27.2.16",
 		"next": "16.5.3",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",

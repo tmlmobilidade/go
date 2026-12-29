@@ -2,6 +2,7 @@
 
 import { MultiSelect as MantineMultiSelect, type MultiSelectProps as MantineMultiSelectProps } from '@mantine/core';
 
+import { useUiTranslation } from '../../i18n/use-ui-translation';
 import { useMultiSelectPaste } from './use-multi-select-paste';
 
 /* * */
@@ -21,6 +22,7 @@ interface MultiSelectProps extends MantineMultiSelectProps {
  * Supports pasting comma-separated values; only values that exist in data are applied.
  */
 export function MultiSelect({ data, defaultValue, onChange, onPaste, value, ...props }: MultiSelectProps) {
+	const { t } = useUiTranslation();
 	const handlePaste = useMultiSelectPaste({ data, defaultValue, onChange, onPaste, value });
 
 	return (
@@ -29,10 +31,10 @@ export function MultiSelect({ data, defaultValue, onChange, onPaste, value, ...p
 			data={data}
 			defaultValue={defaultValue}
 			limit={props.limit ?? 50}
-			nothingFoundMessage={props.nothingFoundMessage || 'Nenhum resultado encontrado'}
+			nothingFoundMessage={t('selects.MultiSelect.nothing_found_message')}
 			onChange={onChange}
 			onPaste={handlePaste}
-			placeholder="Selecione uma ou mais opções..."
+			placeholder={t('selects.MultiSelect.placeholder')}
 			value={value}
 			searchable
 			selectFirstOptionOnDropdownOpen
