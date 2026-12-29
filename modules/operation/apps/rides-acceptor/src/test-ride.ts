@@ -1,7 +1,7 @@
 /* * */
 
 import { type RideAcceptance } from '@tmlmobilidade/go-types-operation';
-import { type GradeStatus, GradeStatusSchema } from '@tmlmobilidade/go-types-shared';
+import { GradeStatusSchema } from '@tmlmobilidade/go-types-shared';
 
 import { REQUIRED_ANALYSES, type RideWithAnalyses } from './types/ride-with-analyses.js';
 
