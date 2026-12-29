@@ -1,6 +1,7 @@
 /* * */
 
 import { type OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
+import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { type GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
@@ -87,17 +88,33 @@ export async function exportCalendarAssignmentAndDayTypesFile(stepsContext: Oper
 
 	for (const [serviceId, serviceDates] of Object.entries(gtfsSqlTables.calendar_dates)) {
 		for (const serviceDate of serviceDates) {
-			for (const [yearPeriodDayTypeKey, yearPeriodDayTypeDate] of Object.entries(properties.template_dates)) {
-				// Skip assignment if a date was not selected
-				if (!yearPeriodDayTypeDate) continue;
-				// Skip assignment if the current service date does not match the template date
-				if (yearPeriodDayTypeDate !== serviceDate) continue;
-				// Find the matching day type and period config
-				const dayTypeConfig = CALENDAR_ASSIGNMENTS_CONFIG[yearPeriodDayTypeKey];
-				// Push the day type and period to the day type extension
-				dayTypesExt.set(dayTypeConfig.day_type_id, { ...dayTypeConfig, friday: '', monday: '', saturday: '', sunday: '', thursday: '', tuesday: '', wednesday: '' });
-				// Push the calendar assignment to the calendar assignments extension
-				calendarAssignmentsExt.push({ day_type_id: dayTypeConfig.day_type_id, service_id: serviceId });
+			for (const [yearPeriodDayTypeKey, yearPeriodDayTypeDates] of Object.entries(properties.template_dates)) {
+				for (const yearPeriodDayTypeDate of yearPeriodDayTypeDates) {
+					// Skip assignment if a date was not selected
+					if (!yearPeriodDayTypeDate) continue;
+					// Skip assignment if the current service date does not match the template date
+					if (yearPeriodDayTypeDate !== serviceDate) continue;
+					// Find the matching day type and period config
+					const dayTypeConfig = CALENDAR_ASSIGNMENTS_CONFIG[yearPeriodDayTypeKey];
+					// Get the weekday for the current service date
+					const weekday = Dates.fromOperationalDateInt(serviceDate, 'utc').toFormat('cccc').toLowerCase();
+					// Add the day type and period to the day type extension
+					dayTypesExt.set(dayTypeConfig.day_type_id, {
+						...dayTypeConfig,
+						friday: weekday === 'friday' ? '1' : '0',
+						monday: weekday === 'monday' ? '1' : '0',
+						saturday: weekday === 'saturday' ? '1' : '0',
+						sunday: weekday === 'sunday' ? '1' : '0',
+						thursday: weekday === 'thursday' ? '1' : '0',
+						tuesday: weekday === 'tuesday' ? '1' : '0',
+						wednesday: weekday === 'wednesday' ? '1' : '0',
+					});
+					// Push the calendar assignment to the calendar assignments extension
+					calendarAssignmentsExt.push({
+						day_type_id: dayTypeConfig.day_type_id,
+						service_id: serviceId,
+					});
+				}
 			}
 		}
 	}
