@@ -1,14 +1,71 @@
 /* * */
 
-import { GtfsHitouchDayTypesExt } from '@/versions/v1/gtfs-types/day-types-ext/day-types-ext.js';
-import { OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
-import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
+import { type OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
+import { type GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { type GtfsHitouchCalendarAssignmentsExt } from '../../../gtfs-types/calendar-assignments-ext/calendar-assignments-ext.js';
+import { type GtfsHitouchDayTypesExt } from '../../../gtfs-types/day-types-ext/day-types-ext.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
-import { buildDayTypes } from '../utils/build-day-types.js';
-import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
+
+/* * */
+
+/**
+ * A day type configuration.
+ * */
+export interface DayTypeConfig {
+	day_type_id: string
+	name: string
+	sequence_number: number
+}
+
+export const CALENDAR_ASSIGNMENTS_CONFIG: Record<string, DayTypeConfig> = {
+	esc_dom: {
+		day_type_id: 'ESC_DOM',
+		name: 'Período Escolar - Domingos e Feriados',
+		sequence_number: 3,
+	},
+	esc_du: {
+		day_type_id: 'ESC_DU',
+		name: 'Período Escolar - Dias Úteis',
+		sequence_number: 1,
+	},
+	esc_sab: {
+		day_type_id: 'ESC_SAB',
+		name: 'Período Escolar - Sábados',
+		sequence_number: 2,
+	},
+	fer_dom: {
+		day_type_id: 'FER_DOM',
+		name: 'Férias Escolares - Domingos e Feriados',
+		sequence_number: 3,
+	},
+	fer_du: {
+		day_type_id: 'FER_DU',
+		name: 'Férias Escolares - Dias Úteis',
+		sequence_number: 1,
+	},
+	fer_sab: {
+		day_type_id: 'FER_SAB',
+		name: 'Férias Escolares - Sábados',
+		sequence_number: 2,
+	},
+	ver_dom: {
+		day_type_id: 'VER_DOM',
+		name: 'Verão - Domingos e Feriados',
+		sequence_number: 3,
+	},
+	ver_du: {
+		day_type_id: 'VER_DU',
+		name: 'Verão - Dias Úteis',
+		sequence_number: 1,
+	},
+	ver_sab: {
+		day_type_id: 'VER_SAB',
+		name: 'Verão - Sábados',
+		sequence_number: 2,
+	},
+};
 
 /* * */
 
@@ -16,104 +73,40 @@ export async function exportCalendarAssignmentAndDayTypesFile(stepsContext: Oper
 	//
 
 	//
-	// Assign each rebuilt service to its matching day type
-
-	let exportedRows = 0;
-
-	//
 	// Get the calendar dates from the database
 
-	const calendarDates = gtfsSqlTables.calendar_dates;
-	const assignments: GtfsHitouchCalendarAssignmentsExt[] = [];
+	const dayTypesExt: GtfsHitouchDayTypesExt[] = [];
+	const calendarAssignmentsExt: GtfsHitouchCalendarAssignmentsExt[] = [];
+
+	// const serviceIdToDayType: Record<string, DayTypeConfig> = {};
+	// const serviceIdToYearPeriod: Record<string, YearPeriodCMConfig> = {};
 
 	//
-	// Compare properties dates with calendar dates
+	// Iterate on all calendar dates from the GTFS
+	// to build the calendar_assignmentsExt.txt file
 
-	for (const [serviceId, dates] of Object.entries(calendarDates)) {
-		for (const [yearDayType, date] of Object.entries(properties.template_dates)) {
-			if (!date) {
-				continue;
-			}
-
-			if (dates.includes(date)) {
-				assignments.push({
-					day_type_id: yearDayType,
-					service_id: serviceId,
-				});
+	for (const [serviceId, serviceDates] of Object.entries(gtfsSqlTables.calendar_dates)) {
+		for (const serviceDate of serviceDates) {
+			for (const [yearPeriodDayTypeKey, yearPeriodDayTypeDate] of Object.entries(properties.template_dates)) {
+				// Skip assignment if a date was not selected
+				if (!yearPeriodDayTypeDate) continue;
+				// Skip assignment if the current service date does not match the template date
+				if (yearPeriodDayTypeDate !== serviceDate) continue;
+				// Find the matching day type and period config
+				const dayTypeConfig = CALENDAR_ASSIGNMENTS_CONFIG[yearPeriodDayTypeKey];
+				// Push the day type and period to the day type extension
+				dayTypesExt.push({ ...dayTypeConfig, friday: '0', monday: '0', saturday: '0', sunday: '0', thursday: '0', tuesday: '0', wednesday: '0' });
+				// Push the calendar assignment to the calendar assignments extension
+				calendarAssignmentsExt.push({ day_type_id: dayTypeConfig.day_type_id, service_id: serviceId });
 			}
 		}
 	}
 
-	//
-	// Export calendar_assignmentsExt.txt file
+	await stepsContext.step_2.writers.calendar_assignments_ext.write(calendarAssignmentsExt);
+	await stepsContext.step_2.writers.calendar_assignments_ext.flush();
 
-	for (const assignment of assignments) {
-		const calendarAssignmentExt: GtfsHitouchCalendarAssignmentsExt = {
-			day_type_id: assignment.day_type_id,
-			service_id: assignment.service_id,
-		};
+	await stepsContext.step_2.writers.day_types_ext.write(dayTypesExt);
+	await stepsContext.step_2.writers.day_types_ext.flush();
 
-		await stepsContext.step_2.writers.calendar_assignments_ext.write(calendarAssignmentExt);
-		await yieldToEventLoop(++exportedRows);
-	}
-
-	//
-	// Flush calendar_assignmentsExt.txt when assignments exist
-
-	if (exportedRows) {
-		await stepsContext.step_2.writers.calendar_assignments_ext.flush();
-	}
-
-	Logger.info({ message: 'Exported calendar_assignmentsExt.txt file.' });
-
-	//
-	// Export day_typesExt.txt file
-
-	console.log('exporting day types...');
-
-	for (const assignment of assignments) {
-		//
-		// Build day types and periods
-
-		const dayTypeAndPeriod = buildDayTypes(assignment);
-		console.log('dayTypeAndPeriod', dayTypeAndPeriod);
-
-		if (!dayTypeAndPeriod) {
-			console.log('no day type and period found');
-			continue;
-		}
-
-		const dayType = dayTypeAndPeriod.dayType;
-		const periodType = dayTypeAndPeriod.period;
-
-		console.log('dayType', dayType);
-		console.log('periodType', periodType);
-
-		//
-		// Export day_typesExt.txt file
-
-		const dayTypeExt: GtfsHitouchDayTypesExt = {
-			day_type_id: dayType._id,
-			friday: '',
-			monday: '',
-			name: `${periodType.name} | ${dayType.name}`,
-			saturday: '',
-			sequence_number: exportedRows + 1,
-			sunday: '',
-			thursday: '',
-			tuesday: '',
-			wednesday: '',
-		};
-
-		await stepsContext.step_2.writers.day_types_ext.write(dayTypeExt);
-	}
-
-	//
-	// Flush day_typesExt.txt file
-
-	if (exportedRows) {
-		await stepsContext.step_2.writers.day_types_ext.flush();
-	}
-
-	Logger.info({ message: 'Exported day_typesExt.txt file.' });
+	Logger.info({ message: 'Exported calendar_assignmentsExt.txt and day_typesExt.txt files.' });
 }
