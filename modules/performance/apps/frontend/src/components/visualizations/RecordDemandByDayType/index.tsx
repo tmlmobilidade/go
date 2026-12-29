@@ -1,7 +1,17 @@
 /* * */
 
-import { AgenciesSelector } from '@/components/layout/AgenciesSelector'; import { LiveIcon } from '@/components/layout/LiveIcon'; import { RecordCard } from '@/components/layout/RecordCard'; import { VisualizationWrapper } from '@/components/layout/VisualizationWrapper'; import { AgencyType } from '@/constants'; import { useAgenciesContext } from '@/contexts/Agencies.context'; import { useDatesContext } from '@/contexts/Dates.context'; import { Routes } from '@/routes'; import { getMetricAgencyData } from '@/utils/agencies'; import { TopDemandByAgencyByDayType } from '@tmlmobilidade/go-types-performance'; import { BarChart, Grid, MetricsSkeleton, Skeleton } from '@tmlmobilidade/ui';
+import { AgenciesSelector } from '@/components/layout/AgenciesSelector';
+import { LiveIcon } from '@/components/layout/LiveIcon';
+import { RecordCard } from '@/components/layout/RecordCard';
+import { VisualizationWrapper } from '@/components/layout/VisualizationWrapper';
+import { AgencyType } from '@/constants';
+import { useAgenciesContext } from '@/contexts/Agencies.context';
+import { useDatesContext } from '@/contexts/Dates.context';
+import { Routes } from '@/routes';
+import { getMetricAgencyData } from '@/utils/agencies';
+import { TopDemandByAgencyByDayType } from '@tmlmobilidade/go-types-performance';
 import { Section, Surface } from '@tmlmobilidade/go-ui-components';
+import { BarChart, Grid, MetricsSkeleton, Skeleton } from '@tmlmobilidade/ui';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import useSWR from 'swr';

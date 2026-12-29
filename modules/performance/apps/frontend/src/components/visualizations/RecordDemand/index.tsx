@@ -1,7 +1,14 @@
 'use client';
 
-import { MetricCardSkeleton } from '@/components/layout/MetricCardSkeleton'; import { VisualizationWrapper } from '@/components/layout/VisualizationWrapper'; import { AgencyTypeWithAll } from '@/constants'; import { useHomeContext } from '@/contexts/Home.context'; import { MetricsRoutes } from '@/routes'; import { getMetricAgencyData } from '@/utils/agencies'; import { type RealtimeDemand, TopDemandByAgency } from '@tmlmobilidade/go-types-performance'; import { Progress } from '@tmlmobilidade/ui';
+import { MetricCardSkeleton } from '@/components/layout/MetricCardSkeleton';
+import { VisualizationWrapper } from '@/components/layout/VisualizationWrapper';
+import { AgencyTypeWithAll } from '@/constants';
+import { useHomeContext } from '@/contexts/Home.context';
+import { MetricsRoutes } from '@/routes';
+import { getMetricAgencyData } from '@/utils/agencies';
+import { type RealtimeDemand, TopDemandByAgency } from '@tmlmobilidade/go-types-performance';
 import { Tooltip } from '@tmlmobilidade/go-ui-components';
+import { Progress } from '@tmlmobilidade/ui';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import useSWR from 'swr';

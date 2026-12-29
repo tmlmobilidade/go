@@ -154,8 +154,7 @@ function filterData(
 	if (propertyFilter?.values?.length) {
 		filtered = filtered.filter(item =>
 			item.properties?.[propertyFilter.key]
-			&& propertyFilter.values?.includes(item.properties[propertyFilter.key] || ''),
-		);
+			&& propertyFilter.values?.includes(item.properties[propertyFilter.key] || ''));
 	}
 
 	// If no date filtering needed, return early

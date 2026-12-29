@@ -1,7 +1,10 @@
 /* * */
 
-import { useAgenciesContext } from '@/contexts/Agencies.context'; import { useHomeContext } from '@/contexts/Home.context'; import { StatusInfo } from '@/utils/systemStatus'; import { Skeleton } from '@tmlmobilidade/ui';
+import { useAgenciesContext } from '@/contexts/Agencies.context';
+import { useHomeContext } from '@/contexts/Home.context';
+import { StatusInfo } from '@/utils/systemStatus';
 import { Tooltip } from '@tmlmobilidade/go-ui-components';
+import { Skeleton } from '@tmlmobilidade/ui';
 import { useTranslations } from 'next-intl';
 
 import styles from './styles.module.css';

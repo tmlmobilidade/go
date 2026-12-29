@@ -1,6 +1,16 @@
 /* * */
 
-import { AgenciesSelector } from '@/components/layout/AgenciesSelector'; import { DemandByCategoryVisualization } from '@/components/visualizations/Demand/ByCategory'; import { DemandByProductVisualization } from '@/components/visualizations/Demand/ByProduct'; import { DemandVisualization } from '@/components/visualizations/Demand/DemandVisualization'; import { AgencyType } from '@/constants'; import { useNetworkContext } from '@/contexts/Network.context'; import { parsePerformanceFilterDate } from '@/utils/filter-date'; import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared'; import { MultiSelect, Section } from '@tmlmobilidade/go-ui-components'; import { Dates } from '@tmlmobilidade/go-utils-dates'; import { DateInput, MonthPicker, SegmentedControl, Spacer, YearPicker } from '@tmlmobilidade/ui';
+import { AgenciesSelector } from '@/components/layout/AgenciesSelector';
+import { DemandByCategoryVisualization } from '@/components/visualizations/Demand/ByCategory';
+import { DemandByProductVisualization } from '@/components/visualizations/Demand/ByProduct';
+import { DemandVisualization } from '@/components/visualizations/Demand/DemandVisualization';
+import { AgencyType } from '@/constants';
+import { useNetworkContext } from '@/contexts/Network.context';
+import { parsePerformanceFilterDate } from '@/utils/filter-date';
+import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
+import { MultiSelect, Section } from '@tmlmobilidade/go-ui-components';
+import { Dates } from '@tmlmobilidade/go-utils-dates';
+import { DateInput, MonthPicker, SegmentedControl, Spacer, YearPicker } from '@tmlmobilidade/ui';
 import { useEffect, useMemo, useState } from 'react';
 
 /* * */

@@ -1,8 +1,8 @@
 'use client';
 
+import 'dayjs/locale/pt';
 import { fetchPerformanceData } from '@/utils/fetch-performance-data';
 import { DatesProvider, type DatesProviderProps } from '@mantine/dates';
-import 'dayjs/locale/pt';
 import { SWRConfig } from 'swr';
 
 /* * */
