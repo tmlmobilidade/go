@@ -1,7 +1,7 @@
 'use client';
 
-import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { getBaseGeoJsonFeatureCollection, transformVehicleDataIntoGeoJsonFeature } from '@tmlmobilidade/geo';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type HubV1ApiVehiclePosition } from '@tmlmobilidade/go-types-hub';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData, useMeUser } from '@tmlmobilidade/ui';

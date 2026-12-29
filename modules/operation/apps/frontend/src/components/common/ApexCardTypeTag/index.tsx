@@ -1,6 +1,7 @@
 /* * */
 
-import { type SimplifiedApexOnBoardRefund, type SimplifiedApexOnBoardSale } from '@tmlmobilidade/go-types-apex'; import { Tag, TagGroup } from '@tmlmobilidade/go-ui-components';
+import { type SimplifiedApexOnBoardRefund, type SimplifiedApexOnBoardSale } from '@tmlmobilidade/go-types-apex';
+import { Tag, TagGroup } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 

@@ -1,7 +1,8 @@
 'use client';
 
-import { type RideAcceptance, type RideAnalysesRegistry } from '@tmlmobilidade/go-types-operation'; import { Text } from '@tmlmobilidade/ui';
+import { type RideAcceptance, type RideAnalysesRegistry } from '@tmlmobilidade/go-types-operation';
 import { Label, Section, Surface } from '@tmlmobilidade/go-ui-components';
+import { Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import acceptanceStyles from '../RideAcceptance/styles.module.css';

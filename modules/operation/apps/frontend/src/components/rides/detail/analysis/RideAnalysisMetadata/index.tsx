@@ -1,8 +1,7 @@
 'use client';
 
-import { Collapsible, displayDuration, displayUnixMilliseconds, Divider, Grid } from '@tmlmobilidade/ui';
 import { Section, ValueDisplay } from '@tmlmobilidade/go-ui-components';
-import { useMemo } from 'react';
+import { Collapsible, displayDuration, displayUnixMilliseconds, Divider, Grid } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useRidesDetailRideData } from '../../shared/use-rides-detail-ride-data';

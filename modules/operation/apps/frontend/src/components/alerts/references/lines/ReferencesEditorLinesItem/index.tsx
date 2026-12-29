@@ -1,6 +1,9 @@
 'use client';
 
-import { IconCornerDownRight, IconMinus } from '@tabler/icons-react'; import { type AlertReference } from '@tmlmobilidade/go-types-operation'; import { MultiSelect, Section, Select, type SelectDataItem, Surface } from '@tmlmobilidade/go-ui-components'; import { Button, Grid } from '@tmlmobilidade/ui';
+import { IconCornerDownRight, IconMinus } from '@tabler/icons-react';
+import { type AlertReference } from '@tmlmobilidade/go-types-operation';
+import { MultiSelect, Section, Select, type SelectDataItem, Surface } from '@tmlmobilidade/go-ui-components';
+import { Button, Grid } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 
 import { useReferencesEditorContext } from '../../shared/ReferencesEditor.context';

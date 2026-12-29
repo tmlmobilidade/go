@@ -1,7 +1,9 @@
 'use client';
 
-import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context'; import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { Collapsible, FileItem, Grid, NoDataLabel } from '@tmlmobilidade/ui';
+import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Label, Section } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, FileItem, Grid, NoDataLabel } from '@tmlmobilidade/ui';
 
 /* * */
 

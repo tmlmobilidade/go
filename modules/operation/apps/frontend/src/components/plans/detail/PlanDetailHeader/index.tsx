@@ -1,7 +1,12 @@
 'use client';
 
-import { openPlanChangeModal } from '@/components/plans/change/PlanChange.modal'; import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context'; import { IconRefresh } from '@tabler/icons-react'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { CloseButton, DeleteButton, HasPermission, IconButton, LockButton, Spacer, Toolbar, UpdateButton } from '@tmlmobilidade/ui';
+import { openPlanChangeModal } from '@/components/plans/change/PlanChange.modal';
+import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context';
+import { IconRefresh } from '@tabler/icons-react';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { AgencyTag, IdTag } from '@tmlmobilidade/go-ui-components';
+import { CloseButton, DeleteButton, HasPermission, IconButton, LockButton, Spacer, Toolbar, UpdateButton } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 

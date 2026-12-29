@@ -18,8 +18,7 @@ export function useRidesListFilterAnalysisAtLeastOneVehicleEventOnLastStop(): Us
 		GradeStatusFilterValues.map(item => ({
 			label: t(`shared:status.grade_status.${item}`),
 			value: item,
-		})),
-	[t]);
+		})), [t]);
 
 	return useFilterStateList(
 		'analysis_at_least_one_vehicle_event_on_last_stop',

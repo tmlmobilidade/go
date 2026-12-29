@@ -1,7 +1,9 @@
 /* * */
 
-import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { Plan } from '@tmlmobilidade/go-types-operation'; import { Button, Divider, fetchApiData, Grid, ProcessingStatusDisplay, useHandleAction, ValidityStatusDisplay } from '@tmlmobilidade/ui';
+import { API_REGISTRY, PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { Plan } from '@tmlmobilidade/go-types-operation';
 import { AgencyTag, Label, Section, Tooltip } from '@tmlmobilidade/go-ui-components';
+import { Button, Divider, fetchApiData, Grid, ProcessingStatusDisplay, useHandleAction, ValidityStatusDisplay } from '@tmlmobilidade/ui';
 
 import { AgencyDisplay } from '../../../common/AgencyDisplay';
 import { FeedInfoDisplay } from '../../../common/FeedInfoDisplay';

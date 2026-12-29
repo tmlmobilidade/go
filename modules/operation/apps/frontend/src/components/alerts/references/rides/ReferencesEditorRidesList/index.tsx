@@ -1,7 +1,8 @@
 'use client';
 
-import { AlertsRidesItem } from '@tmlmobilidade/go-operation-pckg-types'; import { Checkbox, DataTable, DataTableColumn, displayUnixMilliseconds, LoadingSection, NoDataLabel, OperationalDateDisplay, OperationalStatusDisplay, SeenStatusDisplay } from '@tmlmobilidade/ui';
+import { AlertsRidesItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { Label, Section, Surface, Tag } from '@tmlmobilidade/go-ui-components';
+import { Checkbox, DataTable, DataTableColumn, displayUnixMilliseconds, LoadingSection, NoDataLabel, OperationalDateDisplay, OperationalStatusDisplay, SeenStatusDisplay } from '@tmlmobilidade/ui';
 
 import { useReferencesEditorContext } from '../../shared/ReferencesEditor.context';
 

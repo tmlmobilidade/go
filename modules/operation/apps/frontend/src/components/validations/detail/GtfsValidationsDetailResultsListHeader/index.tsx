@@ -1,7 +1,7 @@
 'use client';
 
-import { SearchInput, Toolbar } from '@tmlmobilidade/ui';
 import { SeverityTag } from '@tmlmobilidade/go-ui-components';
+import { SearchInput, Toolbar } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

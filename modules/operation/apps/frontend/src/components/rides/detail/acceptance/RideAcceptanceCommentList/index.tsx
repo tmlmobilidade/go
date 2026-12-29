@@ -1,7 +1,12 @@
 'use client';
 
-import { IconAlertCircle, IconMessageCircle } from '@tabler/icons-react'; import { type ControllerRidesDetailRideItem } from '@tmlmobilidade/go-operation-pckg-types'; import { type UserDisplay } from '@tmlmobilidade/go-types-core'; import { type RideAcceptance, RideAcceptanceStatusSchema, type RideJustification, RideJustificationSchema } from '@tmlmobilidade/go-types-operation'; import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { HasPermission, Text } from '@tmlmobilidade/ui';
+import { IconAlertCircle, IconMessageCircle } from '@tabler/icons-react';
+import { type ControllerRidesDetailRideItem } from '@tmlmobilidade/go-operation-pckg-types';
+import { type UserDisplay } from '@tmlmobilidade/go-types-core';
+import { type RideAcceptance, RideAcceptanceStatusSchema, type RideJustification, RideJustificationSchema } from '@tmlmobilidade/go-types-operation';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { Label, Section, Surface, UserTag } from '@tmlmobilidade/go-ui-components';
+import { HasPermission, Text } from '@tmlmobilidade/ui';
 import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 

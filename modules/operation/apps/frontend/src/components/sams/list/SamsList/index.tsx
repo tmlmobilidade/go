@@ -1,7 +1,15 @@
 'use client';
 
-import { AnalysisTimeLineRow } from '@/components/common/AnalysisSams/AnalysisTimeLine'; import { SamsFilters } from '@/components/sams/list/SamsFilters'; import { SamsListHeader } from '@/components/sams/list/SamsHeader'; import { type SamsListItem, useSamsListContext } from '@/contexts/SamList.context'; import { getSamSystemStatus } from '@/lib/sam-status'; import { translateFilterValue } from '@/lib/translations'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { type Sam } from '@tmlmobilidade/go-types-operation'; import { DataTable, DataTableColumn, keepUrlParams, Pane } from '@tmlmobilidade/ui';
+import { AnalysisTimeLineRow } from '@/components/common/AnalysisSams/AnalysisTimeLine';
+import { SamsFilters } from '@/components/sams/list/SamsFilters';
+import { SamsListHeader } from '@/components/sams/list/SamsHeader';
+import { type SamsListItem, useSamsListContext } from '@/contexts/SamList.context';
+import { getSamSystemStatus } from '@/lib/sam-status';
+import { translateFilterValue } from '@/lib/translations';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type Sam } from '@tmlmobilidade/go-types-operation';
 import { AgencyTag, IdTag, Label, Tag } from '@tmlmobilidade/go-ui-components';
+import { DataTable, DataTableColumn, keepUrlParams, Pane } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo } from 'react';
 

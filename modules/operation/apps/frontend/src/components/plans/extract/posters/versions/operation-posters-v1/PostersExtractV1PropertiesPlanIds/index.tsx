@@ -1,6 +1,9 @@
 'use client';
 
-import { usePostersPlansListData } from '@/components/plans/shared/use-posters-plans-list-data'; import { IconCheck } from '@tabler/icons-react'; import { IdTag, Label, MultiSelect, Section, type SelectProps } from '@tmlmobilidade/go-ui-components'; import { StandardFormController } from '@tmlmobilidade/ui';
+import { usePostersPlansListData } from '@/components/plans/shared/use-posters-plans-list-data';
+import { IconCheck } from '@tabler/icons-react';
+import { IdTag, Label, MultiSelect, Section, type SelectProps } from '@tmlmobilidade/go-ui-components';
+import { StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { usePostersExtractV1FormContext } from '../PostersExtractV1Form.context';

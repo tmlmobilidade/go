@@ -1,7 +1,8 @@
 /* * */
 
-import { type GtfsAgency } from '@tmlmobilidade/go-types-gtfs'; import { Grid } from '@tmlmobilidade/ui';
+import { type GtfsAgency } from '@tmlmobilidade/go-types-gtfs';
 import { ValueDisplay } from '@tmlmobilidade/go-ui-components';
+import { Grid } from '@tmlmobilidade/ui';
 
 /* * */
 

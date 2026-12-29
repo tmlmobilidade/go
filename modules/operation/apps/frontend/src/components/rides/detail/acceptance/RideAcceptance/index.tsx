@@ -1,7 +1,12 @@
 'use client';
 
-import { IconLock, IconLockOpen } from '@tabler/icons-react'; import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { type RideAcceptance as RideAcceptanceData } from '@tmlmobilidade/go-types-operation'; import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { Dates } from '@tmlmobilidade/go-utils-dates'; import { ErrorDisplay, fetchApiData, Grid, HasPermission, LoadingOverlay, LockButton, Text, useHandleAction } from '@tmlmobilidade/ui';
+import { IconLock, IconLockOpen } from '@tabler/icons-react';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type RideAcceptance as RideAcceptanceData } from '@tmlmobilidade/go-types-operation';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { Dates } from '@tmlmobilidade/go-utils-dates';
+import { ErrorDisplay, fetchApiData, Grid, HasPermission, LoadingOverlay, LockButton, Text, useHandleAction } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

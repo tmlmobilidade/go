@@ -18,8 +18,7 @@ export function usePlansListFilterTemporalStatus(): UseFilterStateListReturnType
 		TemporalStatusValues.map(item => ({
 			label: t(`shared:status.temporal_status.${item}`),
 			value: item,
-		})),
-	[t]);
+		})), [t]);
 
 	return useFilterStateList(
 		'temporal_status',

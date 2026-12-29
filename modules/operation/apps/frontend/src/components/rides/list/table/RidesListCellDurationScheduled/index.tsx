@@ -1,7 +1,8 @@
 'use client';
 
-import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared'; import { displayDuration } from '@tmlmobilidade/ui';
+import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { Tag } from '@tmlmobilidade/go-ui-components';
+import { displayDuration } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 
 /* * */

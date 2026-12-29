@@ -1,7 +1,9 @@
 'use client';
 
-import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { type Plan } from '@tmlmobilidade/go-types-operation'; import { Button, fetchApiData, ProcessingStatusDisplay, useHandleAction } from '@tmlmobilidade/ui';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type Plan } from '@tmlmobilidade/go-types-operation';
 import { IdTag, Label, Section, Surface, Tag } from '@tmlmobilidade/go-ui-components';
+import { Button, fetchApiData, ProcessingStatusDisplay, useHandleAction } from '@tmlmobilidade/ui';
 
 import { usePlansDetailData } from '../use-plans-detail-data';
 import { usePlansDetailPlanId } from '../use-plans-detail-plan-id';

@@ -1,6 +1,8 @@
 /* * */
 
-import { useValidationsDetailContext } from '@/components/validations/detail/ValidationsDetailForm.context'; import { Dates } from '@tmlmobilidade/dates'; import { Label, Section, UserTag } from '@tmlmobilidade/go-ui-components';
+import { useValidationsDetailContext } from '@/components/validations/detail/ValidationsDetailForm.context';
+import { Dates } from '@tmlmobilidade/dates';
+import { Label, Section, UserTag } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 
 /* * */

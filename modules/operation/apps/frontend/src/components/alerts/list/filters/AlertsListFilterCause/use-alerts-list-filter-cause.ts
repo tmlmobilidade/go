@@ -18,8 +18,7 @@ export function useAlertsListFilterCause(): UseFilterStateListReturnType<AlertCa
 		AlertCauseValues.map(item => ({
 			label: t(`causes:${item}`),
 			value: item,
-		})),
-	[t]);
+		})), [t]);
 
 	return useFilterStateList(
 		'cause',

@@ -1,7 +1,9 @@
 /* * */
 
-import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context'; import { hasPermissionResource } from '@tmlmobilidade/go-types-permissions'; import { Collapsible, DateInput, Grid, useMeContext } from '@tmlmobilidade/ui';
+import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context';
+import { hasPermissionResource } from '@tmlmobilidade/go-types-permissions';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, DateInput, Grid, useMeContext } from '@tmlmobilidade/ui';
 
 /* * */
 

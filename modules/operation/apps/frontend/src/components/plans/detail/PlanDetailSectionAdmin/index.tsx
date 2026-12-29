@@ -1,7 +1,8 @@
 'use client';
 
-import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context'; import { Collapsible } from '@tmlmobilidade/ui';
+import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context';
 import { IdTag, Label, Section, Surface } from '@tmlmobilidade/go-ui-components';
+import { Collapsible } from '@tmlmobilidade/ui';
 
 import { PlanDetailSectionAdminOrganizer } from '../PlanDetailSectionAdminOrganizer';
 import { PlanDetailSectionAdminRidesFeeder } from '../PlanDetailSectionAdminRidesFeeder';

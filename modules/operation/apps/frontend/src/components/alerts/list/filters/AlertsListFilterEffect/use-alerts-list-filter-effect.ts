@@ -18,8 +18,7 @@ export function useAlertsListFilterEffect(): UseFilterStateListReturnType<AlertE
 		AlertEffectValues.map(item => ({
 			label: t(`effects:${item}`),
 			value: item,
-		})),
-	[t]);
+		})), [t]);
 
 	return useFilterStateList(
 		'effect',

@@ -1,6 +1,8 @@
 'use client';
 
-import { useRidesAgenciesData } from '@/components/rides/shared/use-rides-agencies-data'; import { MultiSelect, Section } from '@tmlmobilidade/go-ui-components'; import { DateTimeInput, StandardFormController, TagsInput, TextInput } from '@tmlmobilidade/ui';
+import { useRidesAgenciesData } from '@/components/rides/shared/use-rides-agencies-data';
+import { MultiSelect, Section } from '@tmlmobilidade/go-ui-components';
+import { DateTimeInput, StandardFormController, TagsInput, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useRidesListFilterAnalysisAtLeastOneVehicleEventOnLastStop } from '../../../../list/filters/RidesListFilterAnalysisAtLeastOneVehicleEventOnLastStop/use-rides-list-filter-analysis-at-least-one-vehicle-event-on-last-stop';

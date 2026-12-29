@@ -1,7 +1,9 @@
 /* * */
 
-import { AnalysisCalendar } from '@/components/common/AnalysisSams/AnalysisCalendar'; import { useSamsDetailContext } from '@/contexts/SamDetail.context'; import { Collapsible } from '@tmlmobilidade/ui';
+import { AnalysisCalendar } from '@/components/common/AnalysisSams/AnalysisCalendar';
+import { useSamsDetailContext } from '@/contexts/SamDetail.context';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { Collapsible } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 /* * */

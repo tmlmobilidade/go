@@ -1,7 +1,11 @@
 'use client';
 
-import { ReferencesEditor } from '@/components/alerts/references/shared/ReferencesEditor'; import { useAlertsAgenciesData } from '@/components/alerts/shared/use-alerts-agencies-data'; import { type Alert, AlertReferenceTypeValues } from '@tmlmobilidade/go-types-operation'; import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { LoadingSection, NoDataLabel, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { ReferencesEditor } from '@/components/alerts/references/shared/ReferencesEditor';
+import { useAlertsAgenciesData } from '@/components/alerts/shared/use-alerts-agencies-data';
+import { type Alert, AlertReferenceTypeValues } from '@tmlmobilidade/go-types-operation';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { LoadingSection, NoDataLabel, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

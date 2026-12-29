@@ -1,7 +1,11 @@
 'use client';
 
-import { useVehiclesDetailVehicleId } from '@/components/vehicles/detail/use-vehicles-detail-vehicle-id'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { type VehiclesListItem } from '@tmlmobilidade/go-operation-pckg-types'; import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared'; import { DataTable, type DataTableColumn, ErrorDisplay, keepUrlParams, OperationalDateDisplay, Pane } from '@tmlmobilidade/ui';
+import { useVehiclesDetailVehicleId } from '@/components/vehicles/detail/use-vehicles-detail-vehicle-id';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type VehiclesListItem } from '@tmlmobilidade/go-operation-pckg-types';
+import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
 import { IdTag } from '@tmlmobilidade/go-ui-components';
+import { DataTable, type DataTableColumn, ErrorDisplay, keepUrlParams, OperationalDateDisplay, Pane } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 

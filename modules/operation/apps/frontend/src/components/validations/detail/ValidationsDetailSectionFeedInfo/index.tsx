@@ -1,7 +1,10 @@
 'use client';
 
-import { FeedInfoDisplay } from '@/components/common/FeedInfoDisplay'; import { useValidationsDetailContext } from '@/components/validations/detail/ValidationsDetailForm.context'; import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { Collapsible, FileItem, useToast } from '@tmlmobilidade/ui';
+import { FeedInfoDisplay } from '@/components/common/FeedInfoDisplay';
+import { useValidationsDetailContext } from '@/components/validations/detail/ValidationsDetailForm.context';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Label, Section } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, FileItem, useToast } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 /* * */

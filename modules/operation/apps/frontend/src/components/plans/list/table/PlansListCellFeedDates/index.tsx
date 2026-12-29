@@ -1,7 +1,9 @@
 /* * */
 
-import { IconAlertTriangle, IconArrowRight } from '@tabler/icons-react'; import { type OperationalDateInt, type TemporalStatus } from '@tmlmobilidade/go-types-shared'; import { OperationalDateDisplay } from '@tmlmobilidade/ui';
+import { IconAlertTriangle, IconArrowRight } from '@tabler/icons-react';
+import { type OperationalDateInt, type TemporalStatus } from '@tmlmobilidade/go-types-shared';
 import { Indicator, Tooltip } from '@tmlmobilidade/go-ui-components';
+import { OperationalDateDisplay } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
