@@ -1,8 +1,10 @@
-/** @type {import('stylelint').Config} */
+/* * */
+
+import { Config } from 'stylelint';
 
 /* * */
 
-export default {
+const cssConfig: Config = {
 	extends: [
 		'stylelint-config-standard',
 		'stylelint-config-recess-order',
@@ -29,3 +31,7 @@ export default {
 		'unit-allowed-list': ['px', '%', 'fr', 'ms', 'deg', 'vh', 'vw'],
 	},
 };
+
+/* * */
+
+export default cssConfig;
