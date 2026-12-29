@@ -3,6 +3,7 @@
 import { type OperationPostersV1Extraction } from '@tmlmobilidade/go-types-extractions';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import fs from 'fs';
+import path from 'path';
 import { pipeline } from 'stream/promises';
 
 import { type OperationPostersV1Context } from '../context/type.js';
@@ -83,7 +84,9 @@ export async function step3(extraction: OperationPostersV1Extraction, stepsConte
 	//
 	// Write the plan posters to the workdir file
 
-	await pipeline(response.body, fs.createWriteStream(stepsContext.step_3.workdir.path));
+	const outputZipPath = path.join(stepsContext.step_3.workdir.path, 'posters.zip');
+
+	await pipeline(response.body, fs.createWriteStream(outputZipPath));
 
 	//
 	// Request the Hitouch API and send the GTFS file.

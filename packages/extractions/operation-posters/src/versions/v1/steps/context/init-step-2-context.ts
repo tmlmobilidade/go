@@ -54,7 +54,7 @@ export function initOperationPostersV1Step2Context(): OperationPostersV1Context[
 		calendar_assignments_ext: new BatchWriter({
 			batch_size: 100_000,
 			insertFn: async (data) => {
-				const dirPath = `${workdirContext.path}/calendar_assignments_ext.txt`;
+				const dirPath = `${workdirContext.path}/calendar_assignmentsExt.txt`;
 				const fileAlreadyExists = fs.existsSync(dirPath);
 				const csvData = csvStringify(data, { header: !fileAlreadyExists });
 				fs.appendFileSync(dirPath, csvData, { encoding: 'utf-8', flush: true });
@@ -76,7 +76,7 @@ export function initOperationPostersV1Step2Context(): OperationPostersV1Context[
 		day_types_ext: new BatchWriter({
 			batch_size: 100_000,
 			insertFn: async (data) => {
-				const dirPath = `${workdirContext.path}/day_types_ext.txt`;
+				const dirPath = `${workdirContext.path}/day_typesExt.txt`;
 				const fileAlreadyExists = fs.existsSync(dirPath);
 				const csvData = csvStringify(data, { header: !fileAlreadyExists });
 				fs.appendFileSync(dirPath, csvData, { encoding: 'utf-8', flush: true });
@@ -98,7 +98,7 @@ export function initOperationPostersV1Step2Context(): OperationPostersV1Context[
 		routes_to_canvas_ext: new BatchWriter({
 			batch_size: 100_000,
 			insertFn: async (data) => {
-				const dirPath = `${workdirContext.path}/routes_to_canvas_ext.txt`;
+				const dirPath = `${workdirContext.path}/routes_to_canvasExt.txt`;
 				const fileAlreadyExists = fs.existsSync(dirPath);
 				const csvData = csvStringify(data, { header: !fileAlreadyExists });
 				fs.appendFileSync(dirPath, csvData, { encoding: 'utf-8', flush: true });
@@ -120,7 +120,7 @@ export function initOperationPostersV1Step2Context(): OperationPostersV1Context[
 		shapes_ext: new BatchWriter({
 			batch_size: 100_000,
 			insertFn: async (data) => {
-				const dirPath = `${workdirContext.path}/shapes_ext.txt`;
+				const dirPath = `${workdirContext.path}/shapesExt.txt`;
 				const fileAlreadyExists = fs.existsSync(dirPath);
 				const csvData = csvStringify(data, { header: !fileAlreadyExists });
 				fs.appendFileSync(dirPath, csvData, { encoding: 'utf-8', flush: true });
@@ -153,7 +153,7 @@ export function initOperationPostersV1Step2Context(): OperationPostersV1Context[
 		stops_to_canvas_ext: new BatchWriter({
 			batch_size: 100_000,
 			insertFn: async (data) => {
-				const dirPath = `${workdirContext.path}/stops_to_canvas_ext.txt`;
+				const dirPath = `${workdirContext.path}/stopsToCanvasExt.txt`;
 				const fileAlreadyExists = fs.existsSync(dirPath);
 				const csvData = csvStringify(data, { header: !fileAlreadyExists });
 				fs.appendFileSync(dirPath, csvData, { encoding: 'utf-8', flush: true });
