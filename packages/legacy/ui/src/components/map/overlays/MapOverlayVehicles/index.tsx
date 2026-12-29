@@ -1,12 +1,11 @@
 'use client';
 
 import { getBaseGeoJsonFeatureCollection } from '@tmlmobilidade/geo';
+import { Indicator } from '@tmlmobilidade/go-ui-components';
 import { Layer, Source } from '@vis.gl/react-maplibre';
 import { useEffect, useRef, useState } from 'react';
 
 import styles from './styles.module.css';
-
-import { Indicator } from '../../../display/Indicator';
 
 /* * */
 

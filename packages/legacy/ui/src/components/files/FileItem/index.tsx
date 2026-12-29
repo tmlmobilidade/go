@@ -4,12 +4,11 @@ import { Menu } from '@mantine/core';
 import { openConfirmModal } from '@mantine/modals';
 import { IconDownload, IconFileTypeZip, IconTrash } from '@tabler/icons-react';
 import { mimeTypes } from '@tmlmobilidade/consts';
+import { Label } from '@tmlmobilidade/go-ui-components';
 import { type ComponentPropsWithRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
-
-import { Label } from '../../display/Label';
 
 /* * */
 

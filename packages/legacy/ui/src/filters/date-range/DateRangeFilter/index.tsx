@@ -1,8 +1,9 @@
 /* * */
 
 import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 
-import { DateTimeInput, Label, Section, Spacer } from '../../../components';
+import { DateTimeInput, Spacer } from '../../../components';
 import { FilterWrapper } from '../../shared';
 
 /* * */

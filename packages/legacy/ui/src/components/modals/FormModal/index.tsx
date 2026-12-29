@@ -1,10 +1,9 @@
 /* * */
 
+import { Surface } from '@tmlmobilidade/go-ui-components';
 import { type PropsWithChildren } from 'react';
 
 import styles from './styles.module.css';
-
-import { Surface } from '../../layout/Surface';
 
 /* * */
 

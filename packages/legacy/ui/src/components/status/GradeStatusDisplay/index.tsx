@@ -1,9 +1,8 @@
 'use client';
 
 import { type GradeStatus } from '@tmlmobilidade/go-types-shared';
+import { Tag } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
-
-import { Tag } from '../../tags/Tag';
 
 /* * */
 

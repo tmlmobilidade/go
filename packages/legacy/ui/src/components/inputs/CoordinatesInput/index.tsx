@@ -1,11 +1,10 @@
 'use client';
 
 import { clampCoordinate } from '@tmlmobilidade/geo';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 import { type ClipboardEvent, type FocusEvent, useCallback, useEffect, useRef, useState } from 'react';
 
 import { Description } from '../../common';
-import { Label } from '../../display/Label';
-import { Section } from '../../layout/Section';
 import { NumberInput } from '../NumberInput';
 
 /**

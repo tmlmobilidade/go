@@ -1,12 +1,11 @@
 'use client';
 
 import { IconFileZip } from '@tabler/icons-react';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 import { useEffect, useState } from 'react';
 
 import { useToast } from '../../../hooks';
 import { ComponentWrapper } from '../../common';
-import { Label } from '../../display';
-import { Section } from '../../layout';
 import { FileButton, FileButtonProps } from '../FileButton';
 
 /* * */

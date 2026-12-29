@@ -1,10 +1,10 @@
 'use client';
 
+import { Surface } from '@tmlmobilidade/go-ui-components';
 import { type CSSProperties } from 'react';
 
 import styles from './styles.module.css';
 
-import { Surface } from '../../layout/Surface';
 import { useSidebarContext } from '../Sidebar.context';
 import { SidebarFooter } from '../SidebarFooter';
 import { SidebarHeader } from '../SidebarHeader';

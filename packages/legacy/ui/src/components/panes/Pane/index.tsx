@@ -1,9 +1,10 @@
 /* * */
 
+import { Surface } from '@tmlmobilidade/go-ui-components';
+
 import styles from './styles.module.css';
 
 import { LoadingSection } from '../../../loaders';
-import { Surface } from '../../layout/Surface';
 
 /* * */
 

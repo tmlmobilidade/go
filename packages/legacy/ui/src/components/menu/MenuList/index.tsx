@@ -2,12 +2,10 @@
 
 /* * */
 
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 import { createElement, type Key, useMemo, useState } from 'react';
 
 import styles from './styles.module.css';
-
-import { Label } from '../../display/Label';
-import { Section } from '../../layout/Section';
 
 /* * */
 

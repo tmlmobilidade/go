@@ -1,11 +1,10 @@
 'use client';
 
 import { type ValidityStatus, ValidityStatusValues } from '@tmlmobilidade/go-types-shared';
+import { Select } from '@tmlmobilidade/go-ui-components';
+import { Tag } from '@tmlmobilidade/go-ui-components';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { Select } from '@tmlmobilidade/go-ui-components';
-import { Tag } from '../../tags/Tag';
 
 /* * */
 
