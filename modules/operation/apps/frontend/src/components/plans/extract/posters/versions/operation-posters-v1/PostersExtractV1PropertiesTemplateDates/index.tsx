@@ -26,9 +26,11 @@ export function PostersExtractV1PropertiesTemplateDates() {
 
 			<Label caps>{t('plans:extract.PostersExtractV1PropertiesTemplateDates.title')}</Label>
 
-			<Alert message="iudhfsiu" status="warning" title="sdiuhdsui" />
-
-			<Label size="sm">{t('plans:extract.PostersExtractV1PropertiesTemplateDates.description')}</Label>
+			<Alert
+				message={t('plans:extract.PostersExtractV1PropertiesTemplateDates.description')}
+				status="warning"
+				title={t('plans:extract.PostersExtractV1PropertiesTemplateDates.title')}
+			/>
 
 			<Grid columns="abc" gap="sm">
 
@@ -41,7 +43,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.esc_du')}
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.esc_du')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -56,7 +58,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.esc_sab')}
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.esc_sab')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -71,7 +73,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.esc_dom')}
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.esc_dom')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -88,7 +90,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.fer_du')}
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.fer_du')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -103,7 +105,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.fer_sab')}
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.fer_sab')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -118,7 +120,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.fer_dom')}
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.fer_dom')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -135,7 +137,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.ver_du')}
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.ver_du')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -150,7 +152,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.ver_sab')}
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.ver_sab')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
@@ -165,7 +167,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 						<DateInput
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
-							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.ver_dom')}
+							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.ver_dom')}
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"

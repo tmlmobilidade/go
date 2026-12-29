@@ -40,16 +40,19 @@
 		},
 		"PostersExtractV1PropertiesTemplateDates": {
 			"description": "Escolha uma data de exemplo para cada tipo de dia. Deixe em branco os que não se aplicam.",
-			"esc_dom": "Escolar - Domingo",
-			"esc_du": "Escolar - Dia Útil",
-			"esc_sab": "Escolar - Sábado",
-			"fer_dom": "Férias - Domingo",
-			"fer_du": "Férias - Dia Útil",
-			"fer_sab": "Férias - Sábado",
-			"title": "Datas Exemplo",
-			"ver_dom": "Verão - Domingo",
-			"ver_du": "Verão - Dia Útil",
-			"ver_sab": "Verão - Sábado"
+			"inputs": {
+				"esc_dom": "Escolar - Domingo",
+				"esc_du": "Escolar - Dia Útil",
+				"esc_sab": "Escolar - Sábado",
+				"fer_dom": "Férias - Domingo",
+				"fer_du": "Férias - Dia Útil",
+				"fer_sab": "Férias - Sábado",
+				"title": "Datas Exemplo",
+				"ver_dom": "Verão - Domingo",
+				"ver_du": "Verão - Dia Útil",
+				"ver_sab": "Verão - Sábado"
+			},
+			"title": "Datas Exemplo"
 		}
 	}
 }

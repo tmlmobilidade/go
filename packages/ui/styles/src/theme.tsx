@@ -37,6 +37,7 @@ import './themes/street.css';
 
 import { Accordion, ActionIcon, Avatar, Button, Checkbox, CloseButton, ColorInput, createTheme, FileInput, Input, InputClearButton, MantineThemeOverride, Menu, MultiSelect, PasswordInput, Pill, PillGroup, Popover, Radio, SegmentedControl, Select, Skeleton, Slider, Stepper, Switch, TagsInput, Text, Textarea, TreeSelect } from '@mantine/core';
 import { TimePicker } from '@mantine/dates';
+import { Dropzone } from '@mantine/dropzone';
 import { IconCaretLeftFilled } from '@tabler/icons-react';
 
 /* * */
@@ -46,8 +47,6 @@ import InputBase from './mantine/base/input.module.css';
 import MultiSelectBase from './mantine/base/multi-select-input.module.css';
 
 /* * */
-
-import { Dropzone } from '@mantine/dropzone';
 
 import AccordionOverride from './mantine/overrides/Accordion.module.css';
 import ActionIconOverride from './mantine/overrides/ActionIcon.module.css';
