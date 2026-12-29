@@ -30,17 +30,18 @@ export async function exportRoutesFile(stepsContext: OperationPostersV1Context, 
 	//
 	// Export the routes
 
-	for (const [routeId, route] of posterRoutes) {
+	for (const routeData of sqlTables.routes.all('ORDER BY route_id ASC')) {
 		//
 		// Validate the route data
 
 		const data = GtfsHitouchRoutesSchema.parse({
-			route_color: route.route_color ?? undefined,
-			route_id: route.route_id,
-			route_long_name: route.route_long_name ?? undefined,
-			route_short_name: route.route_short_name ?? undefined,
-			route_text_color: route.route_text_color ?? undefined,
-			route_type: route.route_type,
+			agency_id: 'tml',
+			route_color: routeData.route_color ?? undefined,
+			route_id: routeData.route_id,
+			route_long_name: routeData.route_long_name ?? undefined,
+			route_short_name: routeData.route_short_name ?? undefined,
+			route_text_color: routeData.route_text_color ?? undefined,
+			route_type: routeData.route_type,
 		});
 
 		//

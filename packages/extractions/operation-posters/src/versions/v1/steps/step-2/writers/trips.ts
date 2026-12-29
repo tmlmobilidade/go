@@ -1,21 +1,15 @@
 /* * */
 
-import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
+import { type GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { GtfsHitouchTripsSchema } from '../../../gtfs-types/trips/trips.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
-import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
 export async function exportTripsFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables) {
 	//
-
-	//
-	// Export trips.txt
-
-	let exportedRows = 0;
 
 	//
 	// Export the trips
@@ -34,7 +28,6 @@ export async function exportTripsFile(stepsContext: OperationPostersV1Context, s
 			wheelchair_accessible: tripData.wheelchair_accessible ?? '0',
 		});
 		await stepsContext.step_2.writers.trips.write(data);
-		await yieldToEventLoop(++exportedRows);
 	}
 
 	//
