@@ -1,13 +1,13 @@
 'use client';
 
+import { IdTag, Label, Section, Surface } from '@tmlmobilidade/go-ui-components';
 import { Popup } from '@vis.gl/react-maplibre';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
 
-import { Label, Text } from '../../../display';
-import { Divider, Section, Surface } from '../../../layout';
-import { IdTag } from '../../../tags';
+import { Text } from '../../../display';
+import { Divider } from '../../../layout';
 
 /* * */
 
