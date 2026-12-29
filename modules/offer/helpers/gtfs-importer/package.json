@@ -23,7 +23,7 @@
 		"@tmlmobilidade/go-utils-telemetry": "*",
 		"@tmlmobilidade/strings": "*",
 		"@tmlmobilidade/types": "*",
-		"adm-zip": "0.6.1",
+		"adm-zip": "0.7.2",
 		"papaparse": "5.7.2"
 	},
 	"devDependencies": {

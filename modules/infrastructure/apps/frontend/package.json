@@ -15,7 +15,7 @@
 		"start": "next start"
 	},
 	"dependencies": {
-		"@tabler/icons-react": "3.61.0",
+		"@tabler/icons-react": "3.63.0",
 		"@tmlmobilidade/geo": "*",
 		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-infrastructure-pckg-types": "*",
@@ -39,7 +39,7 @@
 		"next": "16.5.3",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
-		"react-i18next": "18.0.4",
+		"react-i18next": "18.0.5",
 		"swr": "2.5.1"
 	},
 	"devDependencies": {
