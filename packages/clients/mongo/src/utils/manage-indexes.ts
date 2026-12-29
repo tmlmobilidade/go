@@ -1,8 +1,8 @@
 /* * */
 
-import type { SimplifiedMongoIndex } from '@/types/index.js';
+import { type CreateIndexOptions, type IndexDescriptionInfo } from 'mongodb';
 
-import { CreateIndexesOptions, IndexDescriptionInfo } from 'mongodb';
+import { type SimplifiedMongoIndex } from '../types/index.js';
 
 /**
  * Prepares MongoDB index options by extracting relevant properties
@@ -11,11 +11,11 @@ import { CreateIndexesOptions, IndexDescriptionInfo } from 'mongodb';
  * @param idx A simplified index description defined by the user.
  * @returns An object containing valid MongoDB index options based on the provided description.
  */
-export function prepareMongoIndexOptions<T>(idx: SimplifiedMongoIndex<T>): CreateIndexesOptions {
-	const result: CreateIndexesOptions = {};
-	if (idx.expireAfterSeconds !== undefined) result.expireAfterSeconds = idx.expireAfterSeconds;
-	if (idx.sparse !== undefined) result.sparse = idx.sparse;
-	if (idx.unique !== undefined) result.unique = idx.unique;
+export function prepareMongoIndexOptions<T>(idx: SimplifiedMongoIndex<T>): CreateIndexOptions {
+	const result: CreateIndexOptions = {};
+	// if (idx.expireAfterSeconds !== undefined) result.expireAfterSeconds = idx.expireAfterSeconds;
+	// if (idx.sparse !== undefined) result.sparse = idx.sparse;
+	// if (idx.unique !== undefined) result.unique = idx.unique;
 	return result;
 }
 
