@@ -5,7 +5,7 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { type GtfsHitouchCalendarAssignmentsExt } from '../../../gtfs-types/calendar-assignments-ext/calendar-assignments-ext.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
-import { CalendarService, type DayTypeConfig } from '../types.js';
+import { type DayTypeConfig } from '../types.js';
 import { buildPeriodSections } from '../utils/calendar/build-period-sections.js';
 import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
@@ -41,12 +41,11 @@ export async function exportCalendarAssignmentAndDayTypesFile(stepsContext: Oper
 	// Assign each rebuilt service to its matching day type
 
 	let exportedRows = 0;
-	const services: CalendarService[] = [];
 
 	//
 	// Build period sections
 
-	const periodSections = buildPeriodSections(services, DAY_TYPES);
+	const periodSections = buildPeriodSections(DAY_TYPES);
 
 	//
 	// Export calendar_assignmentsExt.txt file

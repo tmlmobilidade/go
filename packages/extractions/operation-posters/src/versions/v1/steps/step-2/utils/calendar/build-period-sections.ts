@@ -7,16 +7,17 @@ import { type CalendarService, type DayTypeConfig, type PosterPeriodSection } fr
 /**
  * Keep each period's three ordered day types together for both HiTouch writers.
  *
- * @param services - The calendar services to build sections from.
+ * @param dayTypes - The day types to build sections from.
  * @returns The sections.
  */
-export function buildPeriodSections(services: CalendarService[], dayTypes: DayTypeConfig[]): PosterPeriodSection[] {
+export function buildPeriodSections(dayTypes: DayTypeConfig[]) {
 	//
 
 	//
 	// Initialize sections map
 
 	const sections = new Map<string, PosterPeriodSection>();
+	const services: CalendarService[] = [];
 
 	//
 	// Add services to sections
