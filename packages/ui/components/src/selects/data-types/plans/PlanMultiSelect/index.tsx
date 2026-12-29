@@ -3,8 +3,8 @@
 import { MultiSelect as MantineMultiSelect, type MultiSelectProps as MantineMultiSelectProps } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 
+import { renderPlanSelectOption } from '../RenderPlanSelectOption';
 import { type PlanSelectOption } from '../shared/plan-select-option';
-import { renderPlanSelectOption } from '../shared/render-select-option';
 
 /* * */
 

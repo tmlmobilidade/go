@@ -3,8 +3,8 @@
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PostersPlansListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
-import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
-import { fetchApiData, toPlanSelectItem } from '@tmlmobilidade/ui';
+import { type SelectDataItem, toPlanSelectOption } from '@tmlmobilidade/go-ui-components';
+import { fetchApiData } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import useSWR from 'swr';
 
@@ -36,7 +36,7 @@ export function usePostersPlansListData(): UsePostersPlansListDataReturnType {
 	const posterPlansAsSelectOptions = useMemo(() => {
 		return [...data?.data ?? []]
 			.sort((a, b) => b.active_from - a.active_from)
-			.map(toPlanSelectItem);
+			.map(toPlanSelectOption);
 	}, [data?.data]);
 
 	//

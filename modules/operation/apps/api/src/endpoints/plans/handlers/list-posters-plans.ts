@@ -76,7 +76,8 @@ export async function listPostersPlansHandler(request: FastifyRequest<{ Body: un
 		const matchingAgency = agenciesData.find(agency => agency._id === result.agency_id);
 		return {
 			...result,
-			agency_short_name: matchingAgency?.short_name ?? matchingAgency?.name ?? '-',
+			agency_name: matchingAgency?.name ?? 'unknown agency',
+			agency_short_name: matchingAgency?.short_name,
 		};
 	});
 

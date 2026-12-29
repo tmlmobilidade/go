@@ -7,7 +7,8 @@ import { z } from 'zod';
 /* * */
 
 export const PostersPlansListItemSchema = PlanSchema.extend({
-	agency_short_name: z.string(),
+	agency_name: z.string(),
+	agency_short_name: z.string().nullish(),
 	temporal_status: TemporalStatusSchema,
 });
 

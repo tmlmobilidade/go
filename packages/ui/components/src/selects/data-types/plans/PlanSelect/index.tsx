@@ -3,8 +3,8 @@
 import { Select as MantineSelect, type SelectProps as MantineSelectProps } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 
+import { renderPlanSelectOption } from '../RenderPlanSelectOption';
 import { type PlanSelectOption } from '../shared/plan-select-option';
-import { renderPlanSelectOption } from '../shared/render-select-option';
 
 /* * */
 
