@@ -40,16 +40,18 @@
 		},
 		"PostersExtractV1PropertiesTemplateDates": {
 			"description": "Choose an example date for each day type. Leave the field blank if it doesn’t apply.",
-			"esc_dom": "School term - Sunday",
-			"esc_du": "School term - Weekday",
-			"esc_sab": "School term - Saturday",
-			"fer_dom": "School holidays - Sunday",
-			"fer_du": "School holidays - Weekday",
-			"fer_sab": "School holidays - Saturday",
-			"title": "Example dates",
-			"ver_dom": "Summer - Sunday",
-			"ver_du": "Summer - Weekday",
-			"ver_sab": "Summer - Saturday"
+			"inputs": {
+				"esc_dom": "School term - Sunday",
+				"esc_du": "School term - Weekday",
+				"esc_sab": "School term - Saturday",
+				"fer_dom": "School holidays - Sunday",
+				"fer_du": "School holidays - Weekday",
+				"fer_sab": "School holidays - Saturday",
+				"ver_dom": "Summer - Sunday",
+				"ver_du": "Summer - Weekday",
+				"ver_sab": "Summer - Saturday"
+			},
+			"title": "Example dates"
 		}
 	}
 }

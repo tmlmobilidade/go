@@ -40,16 +40,18 @@
 		},
 		"PostersExtractV1PropertiesTemplateDates": {
 			"description": "Elija una fecha de ejemplo para cada tipo de día. Deje en blanco los que no correspondan.",
-			"esc_dom": "Periodo escolar - Domingo",
-			"esc_du": "Periodo escolar - Día laborable",
-			"esc_sab": "Periodo escolar - Sábado",
-			"fer_dom": "Vacaciones escolares - Domingo",
-			"fer_du": "Vacaciones escolares - Día laborable",
-			"fer_sab": "Vacaciones escolares - Sábado",
-			"title": "Fechas de ejemplo",
-			"ver_dom": "Verano - Domingo",
-			"ver_du": "Verano - Día laborable",
-			"ver_sab": "Verano - Sábado"
+			"inputs": {
+				"esc_dom": "Periodo escolar - Domingo",
+				"esc_du": "Periodo escolar - Día laborable",
+				"esc_sab": "Periodo escolar - Sábado",
+				"fer_dom": "Vacaciones escolares - Domingo",
+				"fer_du": "Vacaciones escolares - Día laborable",
+				"fer_sab": "Vacaciones escolares - Sábado",
+				"ver_dom": "Verano - Domingo",
+				"ver_du": "Verano - Día laborable",
+				"ver_sab": "Verano - Sábado"
+			},
+			"title": "Fechas de ejemplo"
 		}
 	}
 }
