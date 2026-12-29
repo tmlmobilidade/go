@@ -1,7 +1,11 @@
 /* * */
 
-import { useLineDetailContext } from '@/components/lines/detail/LineDetail.context'; import LineDetailRoute from '@/components/lines/detail/LineDetailRoute'; import { openCreateRouteModal } from '@/components/routes/create/RouteCreate.modal'; import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { Button, Collapsible, HasPermission } from '@tmlmobilidade/ui';
+import { useLineDetailContext } from '@/components/lines/detail/LineDetail.context';
+import LineDetailRoute from '@/components/lines/detail/LineDetailRoute';
+import { openCreateRouteModal } from '@/components/routes/create/RouteCreate.modal';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, Collapsible, HasPermission } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 /* * */

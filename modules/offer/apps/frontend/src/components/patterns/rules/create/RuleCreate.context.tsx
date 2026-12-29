@@ -98,8 +98,7 @@ export const RuleCreateContextProvider = ({ children, initialValues, onDelete, o
 		locale,
 		periods: periodsContext.data.raw,
 		t,
-	}),
-	[eventsContext.data.raw, values, periodsContext.data.raw, locale, t]);
+	}), [eventsContext.data.raw, values, periodsContext.data.raw, locale, t]);
 
 	const ruleImpact = useMemo(() => {
 		const startDate = toCalendarDate(`${previewYear}-01-01`);

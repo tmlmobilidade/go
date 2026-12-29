@@ -2,8 +2,10 @@
 
 /* * */
 
-import { IconArrowBarToDown, IconArrowBarUp, IconClock } from '@tabler/icons-react'; import { PatternsDetailPathItem } from '@tmlmobilidade/go-offer-pckg-types'; import { DeleteButton, Text } from '@tmlmobilidade/ui';
+import { IconArrowBarToDown, IconArrowBarUp, IconClock } from '@tabler/icons-react';
+import { PatternsDetailPathItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { Section, Tag } from '@tmlmobilidade/go-ui-components';
+import { DeleteButton, Text } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

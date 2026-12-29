@@ -1,8 +1,8 @@
 'use client';
 
 import { WEEKDAYS } from '@tmlmobilidade/go-types-shared';
-import { SelectChipGroup, Text, WeekdaySelector } from '@tmlmobilidade/ui';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { SelectChipGroup, Text, WeekdaySelector } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useRuleCreateContext } from '../RuleCreate.context';

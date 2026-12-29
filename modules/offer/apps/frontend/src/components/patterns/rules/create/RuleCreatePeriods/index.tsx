@@ -2,8 +2,8 @@
 
 import { useRuleCreateContext } from '@/components/patterns/rules/create/RuleCreate.context';
 import { usePeriodsContext } from '@/contexts/Periods.context';
-import { SegmentedMultiSelect, SelectChipGroup, Text } from '@tmlmobilidade/ui';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { SegmentedMultiSelect, SelectChipGroup, Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { RuleAsteriskField } from '../../shared/RuleAsteriskField';

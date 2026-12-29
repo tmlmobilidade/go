@@ -2,8 +2,10 @@
 
 /* * */
 
-import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { type PatternsDetail, PatternsDetailSchema, PatternsImportGtfsRequestSchema } from '@tmlmobilidade/go-offer-pckg-types'; import { Button, closeModal, Divider, fetchApiData, Grid, Text, useToast } from '@tmlmobilidade/ui';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type PatternsDetail, PatternsDetailSchema, PatternsImportGtfsRequestSchema } from '@tmlmobilidade/go-offer-pckg-types';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, closeModal, Divider, fetchApiData, Grid, Text, useToast } from '@tmlmobilidade/ui';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

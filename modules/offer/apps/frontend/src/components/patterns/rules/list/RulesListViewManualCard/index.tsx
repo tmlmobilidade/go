@@ -1,7 +1,13 @@
 'use client';
 
-import { usePatternDetailContext } from '@/components/patterns/detail/PatternDetail.context'; import { RuleTimepointCount } from '@/components/patterns/rules/shared/RuleTimepointCount'; import { RuleLabelTag } from '@/components/shared/rules/RuleLabelTag'; import { IconCalendarCancel, IconCalendarCheck, IconCopy, IconDots, IconPencil, IconTrash } from '@tabler/icons-react'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { type ManualRule, type ScheduleRule } from '@tmlmobilidade/go-types-offer'; import { DayPeriodsTimepoints, Menu, MenuDivider, MenuItem, openConfirmModal, Text } from '@tmlmobilidade/ui';
+import { usePatternDetailContext } from '@/components/patterns/detail/PatternDetail.context';
+import { RuleTimepointCount } from '@/components/patterns/rules/shared/RuleTimepointCount';
+import { RuleLabelTag } from '@/components/shared/rules/RuleLabelTag';
+import { IconCalendarCancel, IconCalendarCheck, IconCopy, IconDots, IconPencil, IconTrash } from '@tabler/icons-react';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type ManualRule, type ScheduleRule } from '@tmlmobilidade/go-types-offer';
 import { Section, Tag } from '@tmlmobilidade/go-ui-components';
+import { DayPeriodsTimepoints, Menu, MenuDivider, MenuItem, openConfirmModal, Text } from '@tmlmobilidade/ui';
 import Link from 'next/link';
 import { MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';

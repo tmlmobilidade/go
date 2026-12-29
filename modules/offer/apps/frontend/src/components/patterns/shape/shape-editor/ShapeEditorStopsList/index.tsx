@@ -2,8 +2,11 @@
 
 /* * */
 
-import { ShapeEditorStopsItem } from '@/components/patterns/shape/shape-editor/ShapeEditorStopsItem'; import { PatternsDetailPathItem } from '@tmlmobilidade/go-offer-pckg-types'; import { type Stop } from '@tmlmobilidade/go-types-infrastructure'; import { DraggableList, Text } from '@tmlmobilidade/ui';
+import { ShapeEditorStopsItem } from '@/components/patterns/shape/shape-editor/ShapeEditorStopsItem';
+import { PatternsDetailPathItem } from '@tmlmobilidade/go-offer-pckg-types';
+import { type Stop } from '@tmlmobilidade/go-types-infrastructure';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { DraggableList, Text } from '@tmlmobilidade/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

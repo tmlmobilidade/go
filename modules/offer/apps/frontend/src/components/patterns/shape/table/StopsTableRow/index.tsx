@@ -2,8 +2,12 @@
 
 /* * */
 
-import { StopsTableTableColumnDistance } from '@/components/patterns/shape/table/StopsTableColumnDistance'; import { PathTableColumnStop } from '@/components/patterns/shape/table/StopsTableColumnStop'; import { StopsTableTableColumnZones } from '@/components/patterns/table/StopsTableColumnZones'; import { PatternsDetailPathItem } from '@tmlmobilidade/go-offer-pckg-types'; import { Checkbox, CheckboxProps, StandardFormController, Text } from '@tmlmobilidade/ui';
+import { StopsTableTableColumnDistance } from '@/components/patterns/shape/table/StopsTableColumnDistance';
+import { PathTableColumnStop } from '@/components/patterns/shape/table/StopsTableColumnStop';
+import { StopsTableTableColumnZones } from '@/components/patterns/table/StopsTableColumnZones';
+import { PatternsDetailPathItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { Tooltip } from '@tmlmobilidade/go-ui-components';
+import { Checkbox, CheckboxProps, StandardFormController, Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from '../styles.module.css';

@@ -1,7 +1,12 @@
 'use client';
 
-import { TypologiesListFiltersBar } from '@/components/typologies/list/filters/TypologiesListFiltersBar'; import { TypologiesListCellAgencies } from '@/components/typologies/list/TypologiesListCellAgencies'; import { TypologiesListHeader } from '@/components/typologies/list/TypologiesListHeader'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { Typology } from '@tmlmobilidade/go-types-offer'; import { DataTable, type DataTableColumn, ErrorDisplay, LineBadge, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
+import { TypologiesListFiltersBar } from '@/components/typologies/list/filters/TypologiesListFiltersBar';
+import { TypologiesListCellAgencies } from '@/components/typologies/list/TypologiesListCellAgencies';
+import { TypologiesListHeader } from '@/components/typologies/list/TypologiesListHeader';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { Typology } from '@tmlmobilidade/go-types-offer';
 import { IdTag } from '@tmlmobilidade/go-ui-components';
+import { DataTable, type DataTableColumn, ErrorDisplay, LineBadge, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';

@@ -1,7 +1,11 @@
 /* * */
 
-import { openCreatePatternModal } from '@/components/patterns/create/PatternCreate.modal'; import { useRouteDetailContext } from '@/components/routes/detail/RouteDetail.context'; import RouteDetailPattern from '@/components/routes/detail/RouteDetailPattern'; import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { Button, Collapsible, HasPermission } from '@tmlmobilidade/ui';
+import { openCreatePatternModal } from '@/components/patterns/create/PatternCreate.modal';
+import { useRouteDetailContext } from '@/components/routes/detail/RouteDetail.context';
+import RouteDetailPattern from '@/components/routes/detail/RouteDetailPattern';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, Collapsible, HasPermission } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 /* * */

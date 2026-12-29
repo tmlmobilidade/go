@@ -1,7 +1,10 @@
 'use client';
 
-import { useRuleCreateContext } from '@/components/patterns/rules/create/RuleCreate.context'; import { closeCreateRuleModal } from '@/components/patterns/rules/create/RuleCreate.modal'; import { IconCalendar } from '@tabler/icons-react'; import { Button, Toolbar } from '@tmlmobilidade/ui';
+import { useRuleCreateContext } from '@/components/patterns/rules/create/RuleCreate.context';
+import { closeCreateRuleModal } from '@/components/patterns/rules/create/RuleCreate.modal';
+import { IconCalendar } from '@tabler/icons-react';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, Toolbar } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

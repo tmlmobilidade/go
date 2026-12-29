@@ -2,8 +2,9 @@
 
 /* * */
 
-import { type Stop } from '@tmlmobilidade/go-types-infrastructure'; import { MapOverlayPatternShape, MapView, Text } from '@tmlmobilidade/ui';
+import { type Stop } from '@tmlmobilidade/go-types-infrastructure';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { MapOverlayPatternShape, MapView, Text } from '@tmlmobilidade/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

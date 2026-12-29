@@ -1,7 +1,13 @@
 'use client';
 
-import { EventsListCellAgencies } from '@/components/events/list/EventsListCellAgencies'; import { EventsListCellDates } from '@/components/events/list/EventsListCellDates'; import { EventsListFiltersBar } from '@/components/events/list/EventsListFiltersBar'; import { EventsListHeader } from '@/components/events/list/EventsListHeader'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { type Event } from '@tmlmobilidade/go-types-offer'; import { DataTable, type DataTableColumn, ErrorDisplay, LoadingOverlay, Pane } from '@tmlmobilidade/ui';
+import { EventsListCellAgencies } from '@/components/events/list/EventsListCellAgencies';
+import { EventsListCellDates } from '@/components/events/list/EventsListCellDates';
+import { EventsListFiltersBar } from '@/components/events/list/EventsListFiltersBar';
+import { EventsListHeader } from '@/components/events/list/EventsListHeader';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type Event } from '@tmlmobilidade/go-types-offer';
 import { IdTag } from '@tmlmobilidade/go-ui-components';
+import { DataTable, type DataTableColumn, ErrorDisplay, LoadingOverlay, Pane } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';

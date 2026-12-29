@@ -1,7 +1,11 @@
 'use client';
 
-import { LineTag } from '@/components/common/LineTag'; import { useLineDetailContext } from '@/components/lines/detail/LineDetail.context'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { CloseButton, DeleteButton, HasPermission, LockButton, Toolbar, UpdateButton } from '@tmlmobilidade/ui';
+import { LineTag } from '@/components/common/LineTag';
+import { useLineDetailContext } from '@/components/lines/detail/LineDetail.context';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { CloseButton, DeleteButton, HasPermission, LockButton, Toolbar, UpdateButton } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';

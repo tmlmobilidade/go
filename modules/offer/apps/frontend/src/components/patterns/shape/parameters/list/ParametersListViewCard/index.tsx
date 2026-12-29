@@ -1,7 +1,11 @@
 'use client';
 
-import { usePatternDetailContext } from '@/components/patterns/detail/PatternDetail.context'; import { StopsParameterExtended } from '@/utils/stops-parameters'; import { IconArrowRight } from '@tabler/icons-react'; import { StopsParameter } from '@tmlmobilidade/go-types-offer'; import { IconButton, Text } from '@tmlmobilidade/ui';
+import { usePatternDetailContext } from '@/components/patterns/detail/PatternDetail.context';
+import { StopsParameterExtended } from '@/utils/stops-parameters';
+import { IconArrowRight } from '@tabler/icons-react';
+import { StopsParameter } from '@tmlmobilidade/go-types-offer';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { IconButton, Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

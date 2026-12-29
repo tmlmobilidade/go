@@ -1,6 +1,9 @@
 'use client';
 
-import { FareSchema } from '@tmlmobilidade/go-types-offer'; import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions'; import { MultiSelect, Section, Select } from '@tmlmobilidade/go-ui-components'; import { ErrorDisplay, NumberInput, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { FareSchema } from '@tmlmobilidade/go-types-offer';
+import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
+import { MultiSelect, Section, Select } from '@tmlmobilidade/go-ui-components';
+import { ErrorDisplay, NumberInput, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useFaresAgenciesData } from '../../shared/use-fares-agencies-data';

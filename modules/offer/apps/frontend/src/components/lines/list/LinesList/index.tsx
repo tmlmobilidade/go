@@ -1,7 +1,15 @@
 'use client';
 
-import { LineTag } from '@/components/common/LineTag'; import { useLinesDetailLineId } from '@/components/lines/detail/use-lines-detail-line-id'; import { useLinesListContext } from '@/components/lines/list/LinesList.context'; import { LinesListCellAgency } from '@/components/lines/list/LinesListCellAgency'; import { LinesListFiltersBar } from '@/components/lines/list/LinesListFiltersBar'; import { LinesListHeader } from '@/components/lines/list/LinesListHeader'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { type Line } from '@tmlmobilidade/go-types-offer'; import { DataTable, type DataTableColumn, ErrorDisplay, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
+import { LineTag } from '@/components/common/LineTag';
+import { useLinesDetailLineId } from '@/components/lines/detail/use-lines-detail-line-id';
+import { useLinesListContext } from '@/components/lines/list/LinesList.context';
+import { LinesListCellAgency } from '@/components/lines/list/LinesListCellAgency';
+import { LinesListFiltersBar } from '@/components/lines/list/LinesListFiltersBar';
+import { LinesListHeader } from '@/components/lines/list/LinesListHeader';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type Line } from '@tmlmobilidade/go-types-offer';
 import { IdTag } from '@tmlmobilidade/go-ui-components';
+import { DataTable, type DataTableColumn, ErrorDisplay, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';

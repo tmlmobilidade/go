@@ -8,7 +8,7 @@ import { Pane } from '@tmlmobilidade/ui';
 
 export function PatternCreate() {
 	return (
-		<Pane header={[<PatternCreateHeader />]}>
+		<Pane header={[<PatternCreateHeader key="header" />]}>
 			<PatternCreateBasicInfo />
 		</Pane>
 	);

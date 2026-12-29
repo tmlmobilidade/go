@@ -2,8 +2,8 @@
 
 import { usePatternCreateContext } from '@/components/patterns/create/PatternCreate.context';
 import { PatternSchema } from '@tmlmobilidade/go-types-offer';
-import { StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 /* * */

@@ -1,7 +1,9 @@
 'use client';
 
-import { IconPlus } from '@tabler/icons-react'; import { HHMM, HHMMSchema, normalizeOperationalHhmmInput, timeToMinutes } from '@tmlmobilidade/go-types-offer'; import { Button, DayPeriodsTimepoints, TextInput } from '@tmlmobilidade/ui';
+import { IconPlus } from '@tabler/icons-react';
+import { HHMM, HHMMSchema, normalizeOperationalHhmmInput, timeToMinutes } from '@tmlmobilidade/go-types-offer';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, DayPeriodsTimepoints, TextInput } from '@tmlmobilidade/ui';
 import { DragEvent, KeyboardEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

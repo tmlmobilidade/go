@@ -1,7 +1,10 @@
 'use client';
 
-import { useRuleCreateContext } from '@/components/events/rules/RuleCreate.context'; import { IconClockPlay } from '@tabler/icons-react'; import { type HHMM } from '@tmlmobilidade/go-types-offer'; import { Checkbox, Divider, Grid, SegmentedControl, StandardFormController, Switch, Text, TextInput } from '@tmlmobilidade/ui';
+import { useRuleCreateContext } from '@/components/events/rules/RuleCreate.context';
+import { IconClockPlay } from '@tabler/icons-react';
+import { type HHMM } from '@tmlmobilidade/go-types-offer';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { Checkbox, Divider, Grid, SegmentedControl, StandardFormController, Switch, Text, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

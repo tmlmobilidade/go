@@ -4,9 +4,9 @@
 
 import { useParameterCreateContext } from '@/components/patterns/shape/parameters/create/ParameterCreate.context';
 import { DayPeriod } from '@tmlmobilidade/go-types-offer';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { getDayPeriodLabels } from '@tmlmobilidade/go-utils-offer';
 import { SegmentedMultiSelect, Text } from '@tmlmobilidade/ui';
-import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 /* * */

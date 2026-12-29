@@ -1,7 +1,10 @@
 /* * */
 
-import { usePatternDetailContext } from '@/components/patterns/detail/PatternDetail.context'; import { buildRoutePreviewModel } from '@/utils/route-preview'; import { PatternsDetailPathItem } from '@tmlmobilidade/go-offer-pckg-types'; import { MapOverlayPatternShape, type MapOverlayPatternShapeLineData, MapView, useToast } from '@tmlmobilidade/ui';
+import { usePatternDetailContext } from '@/components/patterns/detail/PatternDetail.context';
+import { buildRoutePreviewModel } from '@/utils/route-preview';
+import { PatternsDetailPathItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { MapOverlayPatternShape, type MapOverlayPatternShapeLineData, MapView, useToast } from '@tmlmobilidade/ui';
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -152,8 +155,7 @@ export function ShapeEditorContent() {
 		if (draggingAnchorId !== null) {
 			// Moving an existing anchor — swap its position in the anchors array
 			const nextAnchors = anchors.map(a =>
-				a._id === draggingAnchorId ? { ...a, lat: anchor.lat, lon: anchor.lon } : a,
-			);
+				a._id === draggingAnchorId ? { ...a, lat: anchor.lat, lon: anchor.lon } : a);
 			await shapeEditorContext.actions.previewRoute(path as PatternsDetailPathItem[], nextAnchors);
 		} else if (anchor.segment?.from_index !== undefined && anchor.segment?.to_index !== undefined) {
 			// Dropping a new anchor — build a temporary anchor for preview
@@ -169,8 +171,7 @@ export function ShapeEditorContent() {
 				lat: anchor.lat,
 				lon: anchor.lon,
 				sequence: anchors.filter(a =>
-					a.after_path_item_id === afterPathItem._id && a.before_path_item_id === beforePathItem._id,
-				).length,
+					a.after_path_item_id === afterPathItem._id && a.before_path_item_id === beforePathItem._id).length,
 				type: 'via' as const,
 			};
 

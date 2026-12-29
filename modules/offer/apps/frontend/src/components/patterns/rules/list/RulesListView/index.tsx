@@ -7,9 +7,9 @@ import RulesListViewEventCard from '@/components/patterns/rules/list/RulesListVi
 import RulesListViewManualCard from '@/components/patterns/rules/list/RulesListViewManualCard';
 import { usePeriodsContext } from '@/contexts/Periods.context';
 import { type EventReplacementRule } from '@tmlmobilidade/go-types-offer';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { sortRulesBySection } from '@tmlmobilidade/go-utils-offer';
 import { Text } from '@tmlmobilidade/ui';
-import { Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
@@ -31,8 +31,7 @@ export function RulesListView() {
 
 	const includeRules = sortRulesBySection(
 		mergedRules.filter(rule =>
-			rule.kind === 'manual' && rule.operating_mode === 'include',
-		),
+			rule.kind === 'manual' && rule.operating_mode === 'include'),
 		'include',
 		totalYearPeriods,
 	);
@@ -40,8 +39,7 @@ export function RulesListView() {
 	const excludeRules = sortRulesBySection(
 		mergedRules.filter(rule =>
 			(rule.kind === 'manual' && rule.operating_mode === 'exclude')
-			|| rule.kind === 'event_restriction',
-		),
+			|| rule.kind === 'event_restriction'),
 		'exclude',
 		totalYearPeriods,
 	);

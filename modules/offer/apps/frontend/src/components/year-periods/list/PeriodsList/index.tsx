@@ -1,7 +1,11 @@
 'use client';
 
-import { PeriodsListCellAgency } from '@/components/year-periods/list/PeriodsListCellAgency'; import { PeriodsListHeader } from '@/components/year-periods/list/PeriodsListHeader'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { type YearPeriod } from '@tmlmobilidade/go-types-offer'; import { ColorSwatch, DataTable, type DataTableColumn, ErrorDisplay, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
+import { PeriodsListCellAgency } from '@/components/year-periods/list/PeriodsListCellAgency';
+import { PeriodsListHeader } from '@/components/year-periods/list/PeriodsListHeader';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type YearPeriod } from '@tmlmobilidade/go-types-offer';
 import { IdTag } from '@tmlmobilidade/go-ui-components';
+import { ColorSwatch, DataTable, type DataTableColumn, ErrorDisplay, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';

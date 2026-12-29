@@ -1,7 +1,12 @@
 'use client';
 
-import { ZonesListFiltersBar } from '@/components/zones/list/filters/ZonesListFiltersBar'; import { ZonesListCellAgencies } from '@/components/zones/list/ZonesListCellAgencies'; import { ZonesListHeader } from '@/components/zones/list/ZonesListHeader'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { Zone } from '@tmlmobilidade/go-types-offer'; import { DataTable, type DataTableColumn, ErrorDisplay, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
+import { ZonesListFiltersBar } from '@/components/zones/list/filters/ZonesListFiltersBar';
+import { ZonesListCellAgencies } from '@/components/zones/list/ZonesListCellAgencies';
+import { ZonesListHeader } from '@/components/zones/list/ZonesListHeader';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { Zone } from '@tmlmobilidade/go-types-offer';
 import { IdTag } from '@tmlmobilidade/go-ui-components';
+import { DataTable, type DataTableColumn, ErrorDisplay, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';

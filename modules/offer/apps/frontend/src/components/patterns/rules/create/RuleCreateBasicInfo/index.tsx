@@ -1,7 +1,14 @@
 'use client';
 
-import { useRuleCreateContext } from '@/components/patterns/rules/create/RuleCreate.context'; import { RuleCreateEvents } from '@/components/patterns/rules/create/RuleCreateEvents'; import { RuleCreateMonths } from '@/components/patterns/rules/create/RuleCreateMonths'; import { RuleCreatePeriods } from '@/components/patterns/rules/create/RuleCreatePeriods'; import { RuleCreateSchedule } from '@/components/patterns/rules/create/RuleCreateSchedule'; import { RuleCreateWeekdays } from '@/components/patterns/rules/create/RuleCreateWeekdays'; import { hhmm } from '@tmlmobilidade/go-types-offer'; import { Divider, StandardFormController, Switch, Text } from '@tmlmobilidade/ui';
+import { useRuleCreateContext } from '@/components/patterns/rules/create/RuleCreate.context';
+import { RuleCreateEvents } from '@/components/patterns/rules/create/RuleCreateEvents';
+import { RuleCreateMonths } from '@/components/patterns/rules/create/RuleCreateMonths';
+import { RuleCreatePeriods } from '@/components/patterns/rules/create/RuleCreatePeriods';
+import { RuleCreateSchedule } from '@/components/patterns/rules/create/RuleCreateSchedule';
+import { RuleCreateWeekdays } from '@/components/patterns/rules/create/RuleCreateWeekdays';
+import { hhmm } from '@tmlmobilidade/go-types-offer';
 import { Section } from '@tmlmobilidade/go-ui-components';
+import { Divider, StandardFormController, Switch, Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

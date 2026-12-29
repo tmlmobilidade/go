@@ -1,7 +1,12 @@
 'use client';
 
-import { FaresListCellAgencies } from '@/components/fares/list/FaresListCellAgencies'; import { FaresListHeader } from '@/components/fares/list/FaresListHeader'; import { FaresListFiltersBar } from '@/components/fares/list/filters/FaresListFiltersBar'; import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { type Fare } from '@tmlmobilidade/go-types-offer'; import { DataTable, type DataTableColumn, ErrorDisplay, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
+import { FaresListCellAgencies } from '@/components/fares/list/FaresListCellAgencies';
+import { FaresListHeader } from '@/components/fares/list/FaresListHeader';
+import { FaresListFiltersBar } from '@/components/fares/list/filters/FaresListFiltersBar';
+import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type Fare } from '@tmlmobilidade/go-types-offer';
 import { IdTag } from '@tmlmobilidade/go-ui-components';
+import { DataTable, type DataTableColumn, ErrorDisplay, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
