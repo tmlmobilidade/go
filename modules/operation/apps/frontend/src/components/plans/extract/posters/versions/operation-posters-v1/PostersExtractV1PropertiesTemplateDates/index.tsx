@@ -47,6 +47,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 							onChange={field.onChange}
 							value={field.value}
 							w="100%"
+							multiple
 						/>
 					)}
 				/>

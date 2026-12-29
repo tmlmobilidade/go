@@ -7,15 +7,15 @@ import { useMemo } from 'react';
 /* * */
 
 interface useDefaultTemplateDatesReturnType {
-	esc_dom: null | OperationalDateInt
-	esc_du: null | OperationalDateInt
-	esc_sab: null | OperationalDateInt
-	fer_dom: null | OperationalDateInt
-	fer_du: null | OperationalDateInt
-	fer_sab: null | OperationalDateInt
-	ver_dom: null | OperationalDateInt
-	ver_du: null | OperationalDateInt
-	ver_sab: null | OperationalDateInt
+	esc_dom: OperationalDateInt[]
+	esc_du: OperationalDateInt[]
+	esc_sab: OperationalDateInt[]
+	fer_dom: OperationalDateInt[]
+	fer_du: OperationalDateInt[]
+	fer_sab: OperationalDateInt[]
+	ver_dom: OperationalDateInt[]
+	ver_du: OperationalDateInt[]
+	ver_sab: OperationalDateInt[]
 }
 
 /* * */
@@ -123,14 +123,14 @@ export function useDefaultTemplateDates(): useDefaultTemplateDatesReturnType {
 	// Return dates
 
 	return useMemo((): useDefaultTemplateDatesReturnType => ({
-		esc_dom: defaultTemplateDateEscDom,
-		esc_du: defaultTemplateDateEscDu,
-		esc_sab: defaultTemplateDateEscSab,
-		fer_dom: defaultTemplateDateFerDom,
-		fer_du: defaultTemplateDateFerDu,
-		fer_sab: defaultTemplateDateFerSab,
-		ver_dom: defaultTemplateDateVerDom,
-		ver_du: defaultTemplateDateVerDu,
-		ver_sab: defaultTemplateDateVerSab,
+		esc_dom: [defaultTemplateDateEscDom],
+		esc_du: [defaultTemplateDateEscDu],
+		esc_sab: [defaultTemplateDateEscSab],
+		fer_dom: [defaultTemplateDateFerDom],
+		fer_du: [defaultTemplateDateFerDu],
+		fer_sab: [defaultTemplateDateFerSab],
+		ver_dom: [defaultTemplateDateVerDom],
+		ver_du: [defaultTemplateDateVerDu],
+		ver_sab: [defaultTemplateDateVerSab],
 	}), [defaultTemplateDateEscDom, defaultTemplateDateEscDu, defaultTemplateDateEscSab, defaultTemplateDateFerDom, defaultTemplateDateFerDu, defaultTemplateDateFerSab, defaultTemplateDateVerDom, defaultTemplateDateVerDu, defaultTemplateDateVerSab]);
 }
