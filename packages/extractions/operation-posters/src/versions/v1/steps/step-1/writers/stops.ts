@@ -15,14 +15,11 @@ export async function writeStep1StopsFile(stepsContext: OperationPostersV1Contex
 	for (const stopData of sortedStopsList) {
 		const parsedStopRow: GtfsHitouchStops = {
 			location_type: stopData.location_type,
-			parent_station: stopData.parent_station,
-			platform_code: stopData.platform_code,
 			stop_code: stopData.stop_code,
 			stop_id: stopData.stop_id,
 			stop_lat: stopData.stop_lat,
 			stop_lon: stopData.stop_lon,
 			stop_name: stopData.stop_name,
-			wheelchair_boarding: stopData.wheelchair_boarding,
 		};
 		const validatedStopRow = GtfsHitouchStopsSchema.parse(parsedStopRow);
 		await stepsContext.step_1.writers.stops.write(validatedStopRow);
