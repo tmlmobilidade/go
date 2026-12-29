@@ -29,6 +29,9 @@
 
 .input::placeholder {
 	color: var(--color-system-text-300);
+	text-overflow: ellipsis;
+	overflow: hidden;
+	white-space: nowrap;
 }
 
 .input:disabled {
