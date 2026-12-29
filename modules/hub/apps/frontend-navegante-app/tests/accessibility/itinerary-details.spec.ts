@@ -8,14 +8,32 @@ test('itinerary connects transport and waiting steps and ends at the destination
 	const response = (data: unknown) => ({ data, error: null, timestamp: Date.now() });
 	await page.route('**/v1/**', async route => await route.fulfill({ json: response([]) }));
 	await page.route('**/v1/network/lines', async route => await route.fulfill({ json: response([{
-		_id: '2790', agency_id: 'test', color: '#c61d23', district_ids: [], district_names: [], facilities: [], locality_ids: [], locality_names: [], long_name: 'Sacavém - Oriente', municipality_ids: [], municipality_names: [], parish_ids: [], parish_names: [], pattern_ids: [], route_ids: [], short_name: '2790', stop_ids: [], text_color: '#ffffff', tts_name: '2790',
+		_id: '2790',
+		agency_id: 'test',
+		color: '#c61d23',
+		district_ids: [],
+		district_names: [],
+		facilities: [],
+		locality_ids: [],
+		locality_names: [],
+		long_name: 'Sacavém - Oriente',
+		municipality_ids: [],
+		municipality_names: [],
+		parish_ids: [],
+		parish_names: [],
+		pattern_ids: [],
+		route_ids: [],
+		short_name: '2790',
+		stop_ids: [],
+		text_color: '#ffffff',
+		tts_name: '2790',
 	}]) }));
 	await page.route('**/v1/motis/geocode?**', async route => await route.fulfill({
 		json: response([{ lat: 38.9, lon: -9.05, name: 'Alverca de teste', type: 'PLACE' }]),
 	}));
 	await page.route('**/v1/motis/plan?**', async route => await route.fulfill({ json: response({ itineraries: [createItinerary()] }) }));
 	await page.goto('/hub/navegante-app');
-	await page.getByRole('button', { name: 'Pesquisar', exact: true }).click();
+	await page.getByRole('button', { exact: true, name: 'Pesquisar' }).click();
 	await page.getByRole('textbox', { name: 'Pesquisar linhas, paragens, alertas e locais' }).fill('Alverca');
 	await page.getByRole('button', { name: /Alverca de teste/ }).click();
 	const choice = page.getByRole('button', { name: /^Selecionar percurso/ });
@@ -38,7 +56,7 @@ test('itinerary connects transport and waiting steps and ends at the destination
 	await expect(steps.nth(1)).toContainText('Esperar 4 min');
 	await expect(steps.nth(4)).toContainText('Esperar 2 min');
 	await expect(steps.nth(3).getByText('2 min', { exact: true })).toBeVisible();
-	const walkingAlignment = await steps.nth(3).evaluate(element => {
+	const walkingAlignment = await steps.nth(3).evaluate((element) => {
 		const marker = element.querySelector('[data-start-node]');
 		const duration = element.querySelector('[class*="durationChip"]');
 		if (!marker || !duration) return null;
@@ -66,7 +84,7 @@ test('itinerary connects transport and waiting steps and ends at the destination
 	await expect(headsign.locator('svg')).toHaveCount(0);
 	await expect(timeline.getByText('0 min', { exact: true })).toHaveCount(0);
 	await expect(steps.first().getByText('5 min', { exact: true })).toBeVisible();
-	const firstWalkAlignment = await steps.first().evaluate(element => {
+	const firstWalkAlignment = await steps.first().evaluate((element) => {
 		const marker = element.querySelector('[class*="modeMarker"]');
 		const duration = element.querySelector('[class*="durationChip"]');
 		if (!marker || !duration) return null;
@@ -76,7 +94,7 @@ test('itinerary connects transport and waiting steps and ends at the destination
 	});
 	expect(firstWalkAlignment).toBeTruthy();
 	if (firstWalkAlignment) expect(firstWalkAlignment.durationCenter).toBeCloseTo(firstWalkAlignment.markerCenter, 0);
-	const layout = await busStep.evaluate(element => {
+	const layout = await busStep.evaluate((element) => {
 		const originRow = element.querySelector('[data-origin]');
 		const destinationRow = element.querySelector('[data-destination]');
 		const originName = originRow?.querySelector('strong');
@@ -120,7 +138,7 @@ test('itinerary connects transport and waiting steps and ends at the destination
 	for (const index of [0, 1, 3, 4]) {
 		await expect(steps.nth(index).locator(':scope > span[aria-hidden="true"]')).toHaveCount(0);
 	}
-	const colorAlignment = await busStep.evaluate(element => {
+	const colorAlignment = await busStep.evaluate((element) => {
 		const stripe = element.querySelector(':scope > span[aria-hidden="true"]');
 		const nextMarker = element.querySelector('[data-end-node]');
 		if (!stripe || !nextMarker) return null;

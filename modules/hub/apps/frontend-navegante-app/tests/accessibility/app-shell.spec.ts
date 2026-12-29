@@ -19,7 +19,7 @@ test('app shell exposes its language and no untracked axe violations', async ({ 
 	await expect(page.locator('html')).toHaveCSS('touch-action', 'auto');
 	await expect(page.locator('h1')).toHaveCSS('user-select', 'text');
 
-	const mapTouchAction = await page.locator('canvas').evaluate(canvas => {
+	const mapTouchAction = await page.locator('canvas').evaluate((canvas) => {
 		let surface = canvas.parentElement;
 		while (surface && getComputedStyle(surface).touchAction !== 'none') surface = surface.parentElement;
 		return surface ? getComputedStyle(surface).touchAction : '';
