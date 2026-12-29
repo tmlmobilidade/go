@@ -54,7 +54,7 @@ export function buildDayTypes(assignments: GtfsHitouchCalendarAssignmentsExt) {
 	//
 	// identify day types and periods
 
-	for (const [yearDayType] of Object.entries(assignments)) {
+	for (const yearDayType of Object.values(assignments)) {
 		if (yearDayType === 'esc_dom') {
 			dayType = { _id: 'DT_DOM', day_type: '3', index: 3, name: 'Domingos e Feriados' };
 			period = { code: '1', name: 'Período Escolar' };
@@ -101,4 +101,6 @@ export function buildDayTypes(assignments: GtfsHitouchCalendarAssignmentsExt) {
 			return { dayType, period };
 		}
 	}
+
+	return null;
 }
