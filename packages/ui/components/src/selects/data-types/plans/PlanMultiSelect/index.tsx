@@ -1,61 +1,57 @@
 'use client';
 
-import { Select as MantineSelect, type SelectProps as MantineSelectProps } from '@mantine/core';
-import { IconCheck } from '@tabler/icons-react';
+import { MultiSelect as MantineMultiSelect, type MultiSelectProps as MantineMultiSelectProps } from '@mantine/core';
+import { useTranslation } from 'react-i18next';
 
-export { type ComboboxItem, type ComboboxItemGroup } from '@mantine/core';
-
-import { Section } from '../../../../layout';
-import { IdTag } from '../../../../tags';
-import { Label } from '../../../../text';
+import { type PlanSelectOption } from '../shared/plan-select-option';
+import { renderPlanSelectOption } from '../shared/render-select-option';
 
 /* * */
 
-export interface AgencySelectDataItem {
-	checked?: boolean
-	description?: string
-	disabled?: boolean
-	keywords?: string
-	label: string
-	sortLabel?: string
-	value: string
-};
-
-/* * */
-
-export interface AgencySelectProps extends MantineSelectProps {
-
+type PlanMultiSelectProps = Pick<
+	MantineMultiSelectProps,
+	| 'clearable'
+	| 'data'
+	| 'disabled'
+	| 'error'
+	| 'label'
+	| 'limit'
+	| 'onChange'
+	| 'value'
+	| 'w'
+	| 'withAsterisk'
+> & {
 	/**
 	 * The data items to be displayed in the Select component.
-	 * Supports Mantine's grouped options as well as `SelectDataItem` values.
+	 * Use `toPlanSelectOption()` to convert your plan data into `PlanSelectOption` items.
 	 */
-	data?: MantineSelectProps['data']
-
+	data?: PlanSelectOption[]
 };
 
-const renderSelectOption: MantineSelectProps['renderOption'] = ({ checked, option }) => (
-	<Section alignItems="center" flexDirection="row" gap="sm" padding="sm">
-		<IdTag id={option.value} />
-		<Label size="md" singleLine>{option.label}</Label>
-		{checked && <IconCheck />}
-	</Section>
-);
-
 /**
- * Renders a Select component with customized default props.
+ * Renders a MultiSelect component with customized default props.
  */
-export function PlanMultiSelect(props: AgencySelectProps) {
+export function PlanMultiSelect(props: PlanMultiSelectProps) {
+	//
+
+	//
+	// A. Setup variables
+
+	const { t } = useTranslation();
+
+	//
+	// B. Render components
+
 	return (
-		<MantineSelect
-			allowDeselect={props.clearable ?? true}
+		<MantineMultiSelect
 			clearable={props.clearable ?? true}
 			limit={25}
-			nothingFoundMessage={props.nothingFoundMessage || 'Nenhum resultado encontrado'}
-			placeholder="Selecione uma opção..."
+			{...props}
+			nothingFoundMessage={props.data?.length === 0 ? t('selects:PlanMultiSelect.no_data') : t('selects:PlanMultiSelect.nothing_found_message')}
+			placeholder={t('selects:PlanMultiSelect.placeholder')}
+			renderOption={renderPlanSelectOption}
 			searchable
 			withAlignedLabels
-			{...props}
-			renderOption={props.renderOption ?? renderSelectOption}
 		/>
 	);
 }

@@ -1,44 +1,39 @@
 'use client';
 
 import { Select as MantineSelect, type SelectProps as MantineSelectProps } from '@mantine/core';
-
-export { type ComboboxItem, type ComboboxItemGroup } from '@mantine/core';
-
-/* * */
-
-export interface SelectDataItem {
-	checked?: boolean
-	description?: string
-	disabled?: boolean
-	keywords?: string
-	label: string
-	sortLabel?: string
-	value: string
-};
+import { useTranslation } from 'react-i18next';
 
 /* * */
 
-export interface SelectProps extends MantineSelectProps {
-
-	/**
-	 * The data items to be displayed in the Select component.
-	 * Supports Mantine's grouped options as well as `SelectDataItem` values.
-	 */
-	data?: MantineSelectProps['data']
-
-};
+type SelectProps = Pick<
+	MantineSelectProps,
+	| 'clearable'
+	| 'data'
+	| 'renderOption'
+	| 'w'
+>;
 
 /**
  * Renders a Select component with customized default props.
  */
 export function Select(props: SelectProps) {
+	//
+
+	//
+	// A. Setup variables
+
+	const { t } = useTranslation();
+
+	//
+	// B. Render components
+
 	return (
 		<MantineSelect
 			allowDeselect={props.clearable ?? true}
 			clearable={props.clearable ?? true}
 			limit={25}
-			nothingFoundMessage={props.nothingFoundMessage || 'Nenhum resultado encontrado'}
-			placeholder="Selecione uma opção..."
+			nothingFoundMessage={props.data?.length === 0 ? t('selects:Select.no_data') : t('selects:Select.nothing_found_message')}
+			placeholder={t('selects:Select.placeholder')}
 			searchable
 			withAlignedLabels
 			{...props}
