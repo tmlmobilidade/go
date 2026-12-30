@@ -22,6 +22,4 @@ export function PatternDetailSectionTravelTimes() {
 			</Section>
 		</Collapsible>
 	);
-
-	//
 }

@@ -2,8 +2,7 @@
 
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { IdTag, Label } from '@tmlmobilidade/go-ui-components';
-import { keepUrlParams, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
-import { CloseButton, Spacer, Toolbar } from '@tmlmobilidade/ui';
+import { CloseButton, keepUrlParams, Spacer, Toolbar, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 
 import { useAgenciesDetailFormContext } from '../AgenciesDetailForm.context';

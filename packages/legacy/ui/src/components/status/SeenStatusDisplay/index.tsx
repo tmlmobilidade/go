@@ -1,5 +1,6 @@
 /* * */
 
+/* * */
 import { type SeenStatus } from '@tmlmobilidade/go-types-shared';
 import { Indicator } from '@tmlmobilidade/go-ui-components';
 

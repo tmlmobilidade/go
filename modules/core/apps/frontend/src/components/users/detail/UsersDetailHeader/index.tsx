@@ -3,8 +3,7 @@
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { IdTag, Label } from '@tmlmobilidade/go-ui-components';
-import { DeleteButton, HasPermission, keepUrlParams, LockButton, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
-import { CloseButton, Spacer, Toolbar } from '@tmlmobilidade/ui';
+import { CloseButton, DeleteButton, HasPermission, keepUrlParams, LockButton, Spacer, Toolbar, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 

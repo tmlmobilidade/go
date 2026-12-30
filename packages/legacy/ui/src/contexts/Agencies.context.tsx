@@ -3,10 +3,10 @@
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Agency } from '@tmlmobilidade/go-types-core';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
+import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
 import useSWR from 'swr';
 
-import { SelectDataItem } from '@tmlmobilidade/go-ui-components';
 import { fetchApiData } from '../fetch/fetch-api-data';
 import { toAgencySelectItem } from '../filters/list/utils/to-agency-select-item';
 

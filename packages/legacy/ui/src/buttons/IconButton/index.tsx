@@ -1,7 +1,6 @@
 'use client';
 
 import { ActionIcon, FloatingPosition } from '@mantine/core';
-
 import { Tooltip } from '@tmlmobilidade/go-ui-components';
 
 /* * */

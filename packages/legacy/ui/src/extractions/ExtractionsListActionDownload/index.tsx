@@ -1,7 +1,9 @@
 'use client';
 
-import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries'; import { type Extraction } from '@tmlmobilidade/go-types-extractions'; import { Button, Spacer } from '@tmlmobilidade/ui';
+import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
+import { type Extraction } from '@tmlmobilidade/go-types-extractions';
 import { Label } from '@tmlmobilidade/go-ui-components';
+import { Button, Spacer } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 /* * */

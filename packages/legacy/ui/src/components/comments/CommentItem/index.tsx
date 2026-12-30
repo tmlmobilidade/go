@@ -1,5 +1,6 @@
 /* * */
 
+/* * */
 import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { Label, Section } from '@tmlmobilidade/go-ui-components';
 
