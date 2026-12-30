@@ -19,7 +19,7 @@ export function RidesExtract() {
 
 	const { t } = useTranslation();
 
-	const [selectedVersion, setSelectedVersion] = useState<string>('operation-rides-v1');
+	const [selectedVersion, setSelectedVersion] = useState<null | string | undefined>('operation-rides-v1');
 
 	//
 	// B. Render components
