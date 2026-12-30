@@ -15,7 +15,6 @@ import { exportValidationsAggregated, type ValidationGroupField } from '@/tasks/
 import { exportValidationsRaw } from '@/tasks/apex-validations/validations-raw.js';
 // import { exportHashedShapesGeoJSON } from '@/tasks/hashed-shapes/hashed-shapes-geojson.js';
 // import { exportRidesRaw } from '@/tasks/rides/rides-raw.js';
-import { exportSamsRaw } from '@/tasks/sams/sams-raw.js';
 // import { exportVehicleEventsRaw } from '@/tasks/vehicle-events/vehicle-events-raw.js';
 import { exportTypeLabels, exportTypesWithoutEntityFilters, exportTypesWithoutFilters } from '@/types.js';
 import { initExportContext } from '@/utils/init-context.js';
@@ -134,16 +133,12 @@ await (async function main() {
 		// 	title: exportTypeLabels['hashed-shapes-geojson'],
 		// },
 
-		{
-			enabled: exportTypes.includes('sams-raw'),
-			task: async message => await exportSamsRaw({ context, message }),
-			title: exportTypeLabels['sams-raw'],
-		},
 		// {
 		// 	enabled: exportTypes.includes('executive-summary'),
 		// 	task: async message => await exportExecutiveSummary({ context, message }),
 		// 	title: exportTypeLabels['executive-summary'],
 		// },
+
 		// {
 		// 	enabled: exportTypes.includes('validations-p-municipalities'),
 		// 	task: async message => await exportValidationsPMunicipalities({ context, message }),
