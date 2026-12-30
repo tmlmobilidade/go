@@ -6,7 +6,7 @@ import { Tag } from '@tmlmobilidade/go-ui-components';
 /* * */
 
 interface RidesListCellPassengersProps {
-	value: number | number
+	value: null | number | undefined
 }
 
 /* * */
