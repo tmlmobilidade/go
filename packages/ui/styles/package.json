@@ -30,7 +30,7 @@
 	],
 	"scripts": {
 		"lint": "eslint . && tsc --noEmit",
-		"lint:fix": "eslint . --fix",
+		"lint:fix": "eslint --fix .",
 		"test": "node --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {

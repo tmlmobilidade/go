@@ -19,7 +19,7 @@
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
 		"lint": "eslint . && tsc --noEmit",
-		"lint:fix": "eslint . --fix",
+		"lint:fix": "eslint --fix .",
 		"start": "tsc && resolve-tspaths && node dist/index.js"
 	},
 	"dependencies": {
