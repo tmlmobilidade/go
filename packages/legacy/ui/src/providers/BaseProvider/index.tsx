@@ -3,6 +3,7 @@
 import { MantineProvider, MantineProviderProps } from '@mantine/core';
 import { ModalsProvider } from '@mantine/modals';
 import { Notifications } from '@mantine/notifications';
+import { themeData } from '@tmlmobilidade/go-ui-styles';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { type PropsWithChildren, Suspense } from 'react';
 import { SWRConfig, type SWRConfiguration } from 'swr';
@@ -10,7 +11,6 @@ import { SWRConfig, type SWRConfiguration } from 'swr';
 import { type LocaleContextProps, LocaleContextProvider } from '../../contexts/Locale.context';
 import { type VersionContextProps, VersionContextProvider } from '../../contexts/Version.context';
 import { LoadingSection } from '../../loaders';
-import { themeData } from '../../styles/theme';
 import { LocalizedDatesProvider } from '../LocalizedDatesProvider';
 
 /* * */
