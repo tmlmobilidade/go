@@ -12,16 +12,14 @@ import { MapOverlayObservedPathPopup } from '../MapOverlayObservedPathPopup';
 /* * */
 
 export type MapOverlayObservedPathPointsDataProps =
-  Pick<SimplifiedVehicleEvent,
-  | '_id'
+  Pick<SimplifiedVehicleEvent, | '_id'
   | 'bearing'
   | 'created_at'
   | 'driver_id'
   | 'received_at'
   | 'speed'
   | 'stop_id'
-  | 'vehicle_id'
-  >
+  | 'vehicle_id'>
   & { index_position: number };
 
 export interface MapOverlayObservedPathLineDataProps {
@@ -314,7 +312,8 @@ export function MapOverlayObservedPath({ id, lineData, pointsData, visible = tru
 							15, // max radius
 						],
 						'circle-stroke-color': '#ffffff',
-						'circle-stroke-width': ['interpolate',
+						'circle-stroke-width': [
+							'interpolate',
 							['linear'],
 							['zoom'],
 							10, // min zoom level

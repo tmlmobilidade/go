@@ -88,8 +88,7 @@ export function createDocCollection<T extends SearchableDocument<T>>(docs: T[], 
 			const v = doc[key];
 			if (typeof v === 'string') {
 				normalizedDoc[key as KeyWithStringOrStringArrayValue<T>] = normalizeString(v);
-			}
-			else if (Array.isArray(v)) {
+			} else if (Array.isArray(v)) {
 				normalizedDoc[key as KeyWithStringOrStringArrayValue<T>] = (v as string[]).filter(v => v != null).map(normalizeString);
 			}
 		}
@@ -159,7 +158,8 @@ const isPrefixMatch = (word: string, prefix: string): boolean => {
  * @returns Filtered and sorted documents based on relevance to the query.
  */
 function searchDocuments<T extends SearchableDocument<T>>(
-	query: string, docs: {
+	query: string,
+	docs: {
 		doc: T
 		normalized: Record<KeyWithStringOrStringArrayValue<T>, string | string[]>
 	}[],
@@ -185,9 +185,7 @@ function searchDocuments<T extends SearchableDocument<T>>(
 
 			const documentWordScores = documentSearchedWords.map((word: string) => {
 				// If the word is a prefix match, match, else fuzzy search and give lower score
-				if (isPrefixMatch(word, queryWord)) {
-					return 1;
-				}
+				if (isPrefixMatch(word, queryWord)) return 1;
 				// Check if the query is of enough size to be searched
 				else if (options.useLevenshtein === true && queryWord.length > options.minimumQueryLength && word.length > options.minimumQueryLength) {
 					// If the query is a number, we don't want to do a fuzzy search
@@ -227,8 +225,7 @@ function searchDocuments<T extends SearchableDocument<T>>(
 						totalScore += matchWord(documentStrings, queryWord) * multiplier * lengthPenalty;
 					});
 				}
-			}
-			else if (typeof documentValue === 'string') {
+			} else if (typeof documentValue === 'string') {
 				const documentWords = documentValue.split(' ');
 				queryWords.forEach((queryWord: string) => {
 					// See above

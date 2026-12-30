@@ -159,8 +159,7 @@ export function LineSelect({ data = [], label, loading, nothingFound = 'Nenhuma 
 									<LineDisplay lineData={item} />
 								</div>
 							</Combobox.Option>
-						),
-						)}
+						))}
 				</Combobox.Options>
 			</Combobox.Dropdown>
 		</Combobox>

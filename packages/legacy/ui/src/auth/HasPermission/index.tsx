@@ -56,8 +56,7 @@ export function HasPermission({ action, children, fallback, resourceKey, scope, 
 
 		// Check if user has permission for at least one value
 		const hasAnyPermission = value.some(val =>
-			meContext.actions.hasPermissionResource({ action, resource_key: resourceKey, scope, value: val }),
-		);
+			meContext.actions.hasPermissionResource({ action, resource_key: resourceKey, scope, value: val }));
 
 		if (hasAnyPermission) {
 			return <>{children}</>;

@@ -18,8 +18,7 @@ export function useExtractionsListFilterVersion(): UseFilterStateListReturnType 
 		ExtractionVersionValues.map(item => ({
 			label: t(`shared:extractions.versions.${item}.title`),
 			value: item,
-		})),
-	[t]);
+		})), [t]);
 
 	return useFilterStateList(
 		'version',

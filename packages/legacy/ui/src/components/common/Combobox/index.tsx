@@ -161,8 +161,7 @@ export default function ComboboxComponent(props: Props) {
 						.includes(search.trim().toLowerCase())
 					: item.label
 						.toLowerCase()
-						.includes(search.trim().toLowerCase()),
-			)
+						.includes(search.trim().toLowerCase()))
 			: data;
 	}
 
