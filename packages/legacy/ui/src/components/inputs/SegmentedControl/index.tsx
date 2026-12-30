@@ -54,7 +54,7 @@ export function SegmentedControl({ data, description, fullWidth, label, style, .
 			{label && <p className={styles.label}>{label}</p>}
 			{description && <p className={styles.description}>{description}</p>}
 			<MantineSegmentedControl
-				data={data}
+				data={data ?? []}
 				style={segmentedControlStyle}
 				{...props}
 			/>

@@ -88,7 +88,7 @@ export function MapOverlayScheduledPath({ id, lineData, pointsData, visible = tr
 					arrivalTime={hoveredFeature.properties.arrival_time}
 					latitude={hoveredFeature.geometry.coordinates[1] ?? 0}
 					longitude={hoveredFeature.geometry.coordinates[0] ?? 0}
-					passengersObserved={hoveredFeature.properties.passengers_observed}
+					passengersObserved={hoveredFeature.properties.passengers_observed ?? 0}
 					pathLength={pointsData.features.length}
 					stopId={hoveredFeature.properties.id}
 					stopName={hoveredFeature.properties.name}
@@ -240,7 +240,8 @@ export function MapOverlayScheduledPath({ id, lineData, pointsData, visible = tr
 							25, // max radius
 						],
 						'circle-stroke-color': '#ffffff',
-						'circle-stroke-width': ['interpolate',
+						'circle-stroke-width': [
+							'interpolate',
 							['linear'],
 							['zoom'],
 							10, // min zoom level
