@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 interface LoadingActivityProps {
 	isLoading: boolean
 	isValidating: boolean
-	timestamp: (null | UnixMilliseconds)[] | null | UnixMilliseconds
+	timestamp: (null | undefined | UnixMilliseconds)[] | null | undefined | UnixMilliseconds
 }
 
 /* * */
@@ -35,7 +35,7 @@ export function LoadingActivity({ isLoading, isValidating, timestamp }: LoadingA
 		if (timestamp === null) return;
 		if (Array.isArray(timestamp)) {
 			return timestamp.reduce<null | UnixMilliseconds>((earliest, value) => {
-				if (value === null) return earliest;
+				if (value === null || value === undefined) return earliest;
 				return earliest === null || value < earliest ? value : earliest;
 			}, null);
 		} else return timestamp;
