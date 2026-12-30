@@ -11,7 +11,7 @@
 		"build": "next build",
 		"dev": "next dev -p 51000",
 		"lint": "eslint . && tsc --noEmit",
-		"lint:fix": "eslint --fix ./src"
+		"lint:fix": "eslint --fix ."
 	},
 	"dependencies": {
 		"@tabler/icons-react": "3.64.0",
