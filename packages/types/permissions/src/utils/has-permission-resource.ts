@@ -36,7 +36,7 @@ interface HasPermissionResourceRequirements {
  * @param requirements The requirements to check for.
  * @returns True if the permission is found, false otherwise.
  */
-export function hasPermissionResource(userPermissions: Permission[], { requiredPermission, requiredValue, resourceKey }: HasPermissionResourceRequirements) {
+export function hasPermissionResource(userPermissions: null | Permission[] | undefined, { requiredPermission, requiredValue, resourceKey }: HasPermissionResourceRequirements) {
 	//
 
 	//

@@ -195,7 +195,7 @@ export function RideAnalysisPath() {
 				return {
 					passengers_observed: validationPassengers + bankingPassengers,
 					passengers_observed_banking_taps_qty: bankingTaps.length,
-					passengers_observed_prepaid_amount: validations.filter(validation => validation.category === 'prepaid' && validation.is_passenger).reduce((acc, validation) => acc + validation.units_qty, 0),
+					passengers_observed_prepaid_amount: validations.filter(validation => validation.category === 'prepaid' && validation.is_passenger).reduce((acc, validation) => acc + (validation.units_qty ?? 0), 0),
 					passengers_observed_prepaid_qty: validations.filter(validation => validation.category === 'prepaid' && validation.is_passenger).length,
 					passengers_observed_sales_amount: sales.filter(sale => sale.is_passenger).reduce((acc, sale) => acc + (sale.price * sale.product_quantity), 0),
 					passengers_observed_sales_qty: validations.filter(validation => validation.category === 'on_board_sale' && validation.is_passenger).length,

@@ -12,7 +12,7 @@ import { useRidesDetailRideId } from './use-rides-detail-ride-id';
 /* * */
 
 interface UseRidesDetailHashedTripDataReturnType {
-	data: HashedTrip[]
+	data: HashedTrip[] | null | undefined
 	error: null | string
 	isLoading: boolean
 	isValidating: boolean

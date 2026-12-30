@@ -12,7 +12,7 @@ import { useRidesDetailRideId } from './use-rides-detail-ride-id';
 /* * */
 
 interface UseRidesDetailRideAnalysesDataReturnType {
-	data: RideAnalysesRegistry
+	data: null | RideAnalysesRegistry | undefined
 	error: null | string
 	isLoading: boolean
 	isValidating: boolean
