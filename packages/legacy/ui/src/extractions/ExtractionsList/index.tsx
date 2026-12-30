@@ -1,7 +1,8 @@
 'use client';
 
 import { type Extraction } from '@tmlmobilidade/go-types-extractions';
-import { DataTable, type DataTableColumn, DataTableScroller, ErrorDisplay, IdTag, Pane, ProcessingStatusDisplay, UnixMillisecondsDisplay } from '@tmlmobilidade/ui';
+import { IdTag } from '@tmlmobilidade/go-ui-components';
+import { DataTable, type DataTableColumn, DataTableScroller, ErrorDisplay, Pane, ProcessingStatusDisplay, UnixMillisecondsDisplay } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { ExtractionsListActionDelete } from '../ExtractionsListActionDelete';
