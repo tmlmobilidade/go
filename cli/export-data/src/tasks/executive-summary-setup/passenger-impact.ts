@@ -45,6 +45,8 @@ export async function calculateAffectedPassengers({ context, message }: TaskProp
 
 	const results = new Map<string, PaxAffectedByFailuresResult>(); // key = `${date}-${agencyId}`
 
+	if (!context.dates.start || !context.dates.end) throw new Error('Start and end dates are required');
+
 	const startDate = yyyymmddToDashed(context.dates.start);
 	const endDate = yyyymmddToDashed(context.dates.end);
 
@@ -70,6 +72,7 @@ export async function calculateAffectedPassengers({ context, message }: TaskProp
 
 			// Add estimated affected passengers
 			const entry = results.get(key);
+			if (!entry) continue;
 			entry.estimatedpax_affected_by_failures += dayData.estimated_affected_passengers;
 		}
 	}

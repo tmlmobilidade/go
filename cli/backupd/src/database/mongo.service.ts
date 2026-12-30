@@ -111,13 +111,11 @@ export class MongoDbService implements IDatabaseService {
      * Connect to MongoDB and return the database instance.
      */
 	async connect(): Promise<MongoClient> {
-		if (!this._client) {
-			try {
-				await this._client.connect();
-				console.log('⤷ Connected to MongoDB.');
-			} catch (error) {
-				throw new Error('Error connecting to MongoDB', { cause: error });
-			}
+		try {
+			await this._client.connect();
+			console.log('⤷ Connected to MongoDB.');
+		} catch (error) {
+			throw new Error('Error connecting to MongoDB', { cause: error });
 		}
 		return this._client;
 	}

@@ -50,6 +50,8 @@ export async function calculateSupplyMetrics({ context, message }: TaskProps): P
 
 	const results = new Map<string, SupplyMetricResult>();
 
+	if (!context.dates.start || !context.dates.end) throw new Error('Start and end dates are required');
+
 	const startDate = yyyymmddToDashed(context.dates.start);
 	const endDate = yyyymmddToDashed(context.dates.end);
 
@@ -74,6 +76,7 @@ export async function calculateSupplyMetrics({ context, message }: TaskProps): P
 			}
 
 			const entry = results.get(key);
+			if (!entry) continue;
 
 			entry.vkmsobserved += dayData.vkms_observed;
 			entry.vkmsscheduled += dayData.vkms_scheduled;

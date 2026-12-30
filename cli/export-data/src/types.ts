@@ -39,8 +39,8 @@ export interface ExportContext {
 	_id: string
 	app_version: string
 	dates: {
-		end: OperationalDate
-		start: OperationalDate
+		end: OperationalDate | undefined
+		start: OperationalDate | undefined
 	}
 	filters: {
 		agency_ids: string[]
