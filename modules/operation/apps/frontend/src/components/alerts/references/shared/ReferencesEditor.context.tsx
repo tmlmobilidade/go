@@ -9,8 +9,8 @@ import { createContext, type PropsWithChildren, useCallback, useContext, useMemo
 /* * */
 
 export interface ReferencesEditorContextProps {
-	activePeriodEndDate: undefined | UnixMilliseconds
-	activePeriodStartDate: undefined | UnixMilliseconds
+	activePeriodEndDate: UnixMilliseconds
+	activePeriodStartDate: UnixMilliseconds
 	enabledReferenceTypes: AlertReferenceType[]
 	onChangeReferences: (references: AlertReference[]) => void
 	onChangeReferenceType: (type: AlertReferenceType) => void
