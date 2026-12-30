@@ -1,0 +1,6 @@
+/* * */
+/* LEVELS GROUP */
+
+.levelsGroup * {
+	user-select: none;
+}

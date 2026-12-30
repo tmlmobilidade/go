@@ -9,45 +9,29 @@ import '@mantine/dropzone/styles.layer.css';
 
 /* * */
 
+import './colors';
+import './fonts';
+
 import './system/reset.css';
-import './system/color.css';
 import './system/size.css';
 import './system/utils.css';
 
 /* * */
 
-import './fonts/jetbrains-mono-700.css';
-import './fonts/jetbrains-mono-900.css';
-import './fonts/work-sans-500.css';
-import './fonts/work-sans-600.css';
-import './fonts/work-sans-700.css';
-import './fonts/work-sans-900.css';
-import './fonts/font.css';
-
-/* * */
-
-import './themes/ocean.css';
-import './themes/park.css';
-import './themes/path.css';
-import './themes/pool.css';
-import './themes/royal.css';
-import './themes/street.css';
-
-/* * */
-
 import { Accordion, ActionIcon, Avatar, Button, Checkbox, CloseButton, ColorInput, createTheme, FileInput, Input, InputClearButton, MantineThemeOverride, Menu, MultiSelect, PasswordInput, Pill, PillGroup, Popover, Radio, SegmentedControl, Select, Skeleton, Slider, Stepper, Switch, TagsInput, Text, Textarea, TreeSelect } from '@mantine/core';
-import { TimePicker } from '@mantine/dates';
+import { DatePickerInput, TimePicker } from '@mantine/dates';
+import { Dropzone } from '@mantine/dropzone';
 import { IconCaretLeftFilled } from '@tabler/icons-react';
 
 /* * */
 
 import DropdownBase from './mantine/base/dropdown.module.css';
+import InputPlaceholderBase from './mantine/base/input-placeholder.module.css';
+import InputWrapperBase from './mantine/base/input-wrapper.module.css';
 import InputBase from './mantine/base/input.module.css';
 import MultiSelectBase from './mantine/base/multi-select-input.module.css';
 
 /* * */
-
-import { Dropzone } from '@mantine/dropzone';
 
 import AccordionOverride from './mantine/overrides/Accordion.module.css';
 import ActionIconOverride from './mantine/overrides/ActionIcon.module.css';
@@ -57,6 +41,7 @@ import CheckboxOverride from './mantine/overrides/Checkbox.module.css';
 import CheckboxGroupOverride from './mantine/overrides/CheckboxGroup.module.css';
 import CloseButtonOverride from './mantine/overrides/CloseButton.module.css';
 import ColorInputOverride from './mantine/overrides/ColorInput.module.css';
+import DatePickerInputOverride from './mantine/overrides/DatePickerInput.module.css';
 import DropzoneOverride from './mantine/overrides/Dropzone.module.css';
 import FileInputOverride from './mantine/overrides/FileInput.module.css';
 import InputClearButtonOverride from './mantine/overrides/InputClearButton.module.css';
@@ -134,6 +119,13 @@ export const themeData: MantineThemeOverride = createTheme({
 			},
 		}),
 
+		DatePickerInput: DatePickerInput.extend({
+			classNames: {
+				...DropdownBase,
+				...DatePickerInputOverride,
+			},
+		}),
+
 		Dropzone: Dropzone.extend({
 			classNames: {
 				...DropzoneOverride,
@@ -159,6 +151,18 @@ export const themeData: MantineThemeOverride = createTheme({
 			},
 			defaultProps: {
 				variant: 'subtle',
+			},
+		}),
+
+		InputPlaceholder: Input.Placeholder.extend({
+			classNames: {
+				...InputPlaceholderBase,
+			},
+		}),
+
+		InputWrapper: Input.Wrapper.extend({
+			classNames: {
+				...InputWrapperBase,
 			},
 		}),
 
