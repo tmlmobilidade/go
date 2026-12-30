@@ -14,6 +14,7 @@ import { getRideAnalysesHandler } from './handlers/get-ride-analyses.js';
 import { getRideHandler } from './handlers/get-ride.js';
 import { getSimplifiedVehicleEventsHandler } from './handlers/get-vehicle-events.js';
 import { listAgenciesHandler } from './handlers/list-agencies.js';
+import { listRidesMapHandler } from './handlers/list-rides-map.js';
 import { listRidesHandler } from './handlers/list-rides.js';
 import { updateProcessingStatusHandler } from './handlers/update-processing-status.js';
 
@@ -32,6 +33,8 @@ server.register(
 		await instance.register(fastifyWebsocket);
 
 		instance.post('/list', { preHandler: authorizationMiddleware('rides', ['analysis_read']) }, listRidesHandler);
+
+		instance.post('/vehicles-map', { preHandler: authorizationMiddleware('rides', ['analysis_read']) }, listRidesMapHandler);
 
 		instance.get('/list-agencies', { preHandler: authorizationMiddleware('rides', ['analysis_read']) }, listAgenciesHandler);
 
