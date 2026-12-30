@@ -159,8 +159,7 @@ export function sortRulesBySection(
 
 	if (section === 'overwrite') {
 		return sortedRules.sort((a, b) =>
-			compareOverwriteRules(a as EventReplacementRule, b as EventReplacementRule),
-		);
+			compareOverwriteRules(a as EventReplacementRule, b as EventReplacementRule));
 	}
 
 	return sortedRules.sort((a, b) => compareIncludeExcludeRules(a, b, totalYearPeriods));

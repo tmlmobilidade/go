@@ -156,8 +156,7 @@ export function collectNormalDayContributionsReconciled(
 				!!rule
 				&& rule.kind === 'manual'
 				&& rule.operating_mode === 'include'
-				&& (rule.timepoints ?? []).includes(timepoint),
-			);
+				&& (rule.timepoints ?? []).includes(timepoint));
 
 		if (ownerRule) {
 			contributions.push({ kind: 'operating', rule: ownerRule, timepoint });

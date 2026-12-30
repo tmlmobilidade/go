@@ -25,6 +25,7 @@ const SESSION_REPLAY_QUEUE: { tail: Promise<void> } = { tail: Promise.resolve() 
 function enqueueSessionReplayTask(task: () => Promise<void> | void) {
 	SESSION_REPLAY_QUEUE.tail = SESSION_REPLAY_QUEUE.tail
 		.then(task)
+		// eslint-disable-next-line no-console
 		.catch(error => console.error('[analytics] Session replay failed:', error));
 }
 

@@ -73,7 +73,7 @@ export function decodePolylineToGeoJson(
 	let longitude = 0;
 
 	while (index < encodedPolyline.length) {
-		let byte = 0;
+		let byte: number;
 		let result = 0;
 		let shift = 1;
 

@@ -1,0 +1,28 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"compilerOptions": {
+		"isolatedModules": true,
+		"jsx": "react-jsx",
+		"lib": ["ES2022"],
+		"module": "NodeNext",
+		"moduleDetection": "force",
+		"noImplicitOverride": true,
+		"outDir": "${configDir}/dist",
+		"paths": {
+			"#/package.json": ["${configDir}/package.json"],
+			"@/*": ["${configDir}/src/*"]
+		},
+		"resolveJsonModule": true,
+		"rootDir": "${configDir}/src",
+		"skipLibCheck": true,
+		"strict": false,
+		"strictNullChecks": true,
+		"target": "ES2022",
+		"types": ["node"]
+	},
+	"exclude": [
+		"${configDir}/node_modules",
+		"${configDir}/dist"
+	],
+	"include": ["${configDir}/src"]
+}

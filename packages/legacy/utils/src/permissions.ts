@@ -52,6 +52,7 @@ export interface HasPermissionResourceArgs {
  * @returns The permission.
  * @deprecated Use hasPermissionResource instead.
  */
+// eslint-disable-next-line @typescript-eslint/naming-convention
 export function hasPermissionResource({ action, permissions, resource_key, scope, value }: HasPermissionResourceArgs) {
 	//
 

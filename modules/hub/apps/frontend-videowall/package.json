@@ -10,16 +10,16 @@
 	"scripts": {
 		"build": "next build",
 		"dev": "next dev -p 51102",
-		"lint": "eslint ./src && tsc --noEmit",
-		"lint:fix": "eslint --fix ./src"
+		"lint": "eslint . && tsc --noEmit",
+		"lint:fix": "eslint --fix ."
 	},
 	"dependencies": {
 		"@tabler/icons-react": "3.64.0",
-		"@tmlmobilidade/consts": "*",
+		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-types-performance": "*",
 		"@tmlmobilidade/go-types-shared": "*",
-		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-ui-utils": "*",
+		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/ui": "*",
 		"@tmlmobilidade/utils": "*",
 		"next": "16.5.3",
@@ -31,11 +31,13 @@
 		"swr": "2.5.1"
 	},
 	"devDependencies": {
+		"@tmlmobilidade/go-utils-eslint": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/geojson": "7946.0.16",
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
-		"typescript": "6.0.3"
+		"@typescript/native": "npm:typescript@7.1.2",
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

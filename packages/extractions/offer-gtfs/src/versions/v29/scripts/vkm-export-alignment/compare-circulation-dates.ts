@@ -105,8 +105,7 @@ function findTripMeta(
 	return trips.find(trip =>
 		trip.isOff === off
 		&& trip.timepoint === timepoint
-		&& serviceDates.get(trip.serviceId)?.has(String(date)),
-	);
+		&& serviceDates.get(trip.serviceId)?.has(String(date)));
 }
 
 function analyzePattern(
@@ -300,8 +299,7 @@ function writeCsv(path: string, rows: MissingSlot[]) {
 			r.distanceKm,
 			r.goCount,
 			r.gtfsCount,
-		].join(','),
-	).join('\n');
+		].join(',')).join('\n');
 	writeFileSync(path, header + body, 'utf8');
 	console.log(`\nCSV: ${rows.length} rows written to ${path}`);
 }

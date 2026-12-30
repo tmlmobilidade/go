@@ -13,7 +13,7 @@
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
 		"dev": "ENVIRONMENT=development dotenv-run -f ./modules/offer/environments/staging/secrets/.env tsx watch src/index.ts",
-		"lint": "eslint ./src && tsc --noEmit",
+		"lint": "eslint . && tsc --noEmit",
 		"lint:fix": "eslint --fix ."
 	},
 	"dependencies": {
@@ -24,6 +24,7 @@
 		"@tmlmobilidade/go-types-shared": "*",
 		"@tmlmobilidade/go-utils-telemetry": "*",
 		"@tmlmobilidade/strings": "*",
+		"@tmlmobilidade/types": "*",
 		"adm-zip": "0.7.2",
 		"papaparse": "5.7.2"
 	},
@@ -31,8 +32,9 @@
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.12",
 		"@types/papaparse": "5.5.3",
+		"@typescript/native": "npm:typescript@7.1.2",
 		"resolve-tspaths": "0.8.23",
 		"tsx": "4.23.18",
-		"typescript": "6.0.3"
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

@@ -10,8 +10,8 @@
 	"scripts": {
 		"build": "next build",
 		"dev": "next dev -p 51010",
-		"lint": "eslint ./src ./tests && tsc --noEmit",
-		"lint:fix": "eslint --fix ./src ./tests",
+		"lint": "eslint . && tsc --noEmit",
+		"lint:fix": "eslint --fix .",
 		"start": "next start",
 		"test": "node --import tsx --test tests/*.test.ts"
 	},
@@ -44,12 +44,14 @@
 		"swr": "2.5.1"
 	},
 	"devDependencies": {
+		"@tmlmobilidade/go-utils-eslint": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/geojson": "7946.0.16",
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
+		"@typescript/native": "npm:typescript@7.1.2",
 		"tsx": "4.23.18",
-		"typescript": "6.0.3"
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

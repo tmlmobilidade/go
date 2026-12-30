@@ -31,8 +31,7 @@ export default function AgenciesStatus() {
 				systemStatus,
 				...agency,
 			};
-		}),
-	[agenciesContext.data.systemStatuses, t]);
+		}), [agenciesContext.data.systemStatuses, t]);
 
 	// C. Render components
 
@@ -47,8 +46,7 @@ export default function AgenciesStatus() {
 							{label}
 						</div>
 
-					),
-					)}
+					))}
 				</>
 			) : (
 				<Skeleton height={40} width="40%" />

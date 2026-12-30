@@ -1,7 +1,6 @@
 'use client';
 
 import { Collapsible, displayDuration, displayUnixMilliseconds, Divider, Grid, Section, ValueDisplay } from '@tmlmobilidade/ui';
-import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useRidesDetailRideData } from '../../shared/use-rides-detail-ride-data';
@@ -14,8 +13,9 @@ export function RideAnalysisMetadata() {
 	//
 	// A. Setup variables
 
-	const { data } = useRidesDetailRideData();
 	const { t } = useTranslation();
+
+	const { data } = useRidesDetailRideData();
 
 	//
 	// B. Render components
@@ -51,6 +51,4 @@ export function RideAnalysisMetadata() {
 			</Section>
 		</Collapsible>
 	);
-
-	//
 }

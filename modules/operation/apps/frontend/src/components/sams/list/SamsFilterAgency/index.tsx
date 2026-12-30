@@ -18,8 +18,7 @@ export function SamsFiltersAgency() {
 	const agencyOptionsById = useMemo(
 		() =>
 			[...samsListContext.filters.agency.options].sort((a, b) =>
-				a.value.localeCompare(b.value, undefined, { numeric: true }),
-			),
+				a.value.localeCompare(b.value, undefined, { numeric: true })),
 		[samsListContext.filters.agency.options],
 	);
 

@@ -1,11 +1,4 @@
 {
-	"calendar": {
-		"schedule": {
-			"periods": {
-				"selectAgency": "Select an operator to view periods."
-			}
-		}
-	},
 	"annotations": {
 		"create": {
 			"title": "New annotation"
@@ -39,6 +32,13 @@
 				"title": "Title"
 			},
 			"title": "Annotations"
+		}
+	},
+	"calendar": {
+		"schedule": {
+			"periods": {
+				"selectAgency": "Select an operator to view periods."
+			}
 		}
 	},
 	"holidays": {

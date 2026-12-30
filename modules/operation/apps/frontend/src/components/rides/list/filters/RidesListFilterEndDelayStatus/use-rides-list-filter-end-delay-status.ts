@@ -18,8 +18,7 @@ export function useRidesListFilterEndDelayStatus(): UseFilterStateListReturnType
 		DelayStatusFilterValues.map(item => ({
 			label: t(`shared:status.delay_status.${item}`),
 			value: item,
-		})),
-	[t]);
+		})), [t]);
 
 	return useFilterStateList(
 		'end_delay_status',

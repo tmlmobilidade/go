@@ -13,12 +13,12 @@
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
 		"dev": "tsx watch src/index.ts",
-		"lint": "eslint ./src && tsc --noEmit",
+		"lint": "eslint . && tsc --noEmit",
 		"lint:fix": "eslint --fix .",
 		"predev": "turbo run build --filter=@tmlmobilidade/go-utils-gtfs-validator"
 	},
 	"dependencies": {
-		"@tmlmobilidade/consts": "*",
+		"@tmlmobilidade/go-consts-configs": "*",
 		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-interfaces-godb": "*",
 		"@tmlmobilidade/go-providers-emails": "*",
@@ -34,8 +34,9 @@
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.12",
+		"@typescript/native": "npm:typescript@7.1.2",
 		"resolve-tspaths": "0.8.23",
 		"tsx": "4.23.18",
-		"typescript": "6.0.3"
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

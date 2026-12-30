@@ -113,8 +113,7 @@ export function collectReplacementDayContributions(
 				ownerRule = replacementOwner;
 				if (replacementOwner && effectiveReplacement.year_period_ids.length) {
 					effectivePeriodIds = effectiveReplacement.year_period_ids.filter(id =>
-						!replacementOwner.year_period_ids.length || replacementOwner.year_period_ids.includes(id),
-					);
+						!replacementOwner.year_period_ids.length || replacementOwner.year_period_ids.includes(id));
 				}
 			}
 

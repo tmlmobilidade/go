@@ -1,36 +1,18 @@
 {
 	"name": "@tmlmobilidade/go-ui-analytics",
+	"description": "UI components for Transportes Metropolitanos de Lisboa (TML) web applications.",
 	"version": "1.0.0",
 	"author": {
 		"email": "iso@tmlmobilidade.pt",
 		"name": "TML-ISO"
 	},
 	"license": "AGPL-3.0-or-later",
-	"homepage": "https://go.tmlmobilidade.pt",
-	"bugs": {
-		"url": "https://github.com/tmlmobilidade/go/issues"
-	},
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/tmlmobilidade/go.git"
-	},
-	"keywords": [
-		"public transit",
-		"tml",
-		"transportes metropolitanos de lisboa",
-		"go"
-	],
-	"publishConfig": {
-		"access": "public"
-	},
 	"type": "module",
-	"files": ["dist"],
-	"main": "./dist/index.js",
-	"types": "./dist/index.d.ts",
-	"scripts": {
-		"build": "tsc && resolve-tspaths",
-		"lint": "eslint ./src/ && tsc --noEmit",
-		"lint:fix": "eslint ./src/ --fix"
+	"exports": {
+		".": {
+			"types": "./src/index.ts",
+			"default": "./src/index.ts"
+		}
 	},
 	"browserslist": [
 		"chrome >= 123",
@@ -38,17 +20,25 @@
 		"firefox >= 120",
 		"safari >= 17.5"
 	],
+	"scripts": {
+		"lint": "eslint . && tsc --noEmit",
+		"lint:fix": "eslint --fix ."
+	},
 	"dependencies": {
 		"@amplitude/analytics-browser": "2.55.3",
 		"@amplitude/plugin-session-replay-browser": "1.40.1",
 		"@tmlmobilidade/go-types-core": "*",
-		"react": "19.3.1"
+		"next": "16.5.3",
+		"react": "19.3.1",
+		"react-dom": "19.3.1"
 	},
 	"devDependencies": {
+		"@tmlmobilidade/go-utils-eslint": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.4",
+		"@typescript/native": "npm:typescript@7.1.2",
 		"resolve-tspaths": "0.8.23",
-		"typescript": "6.0.3"
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

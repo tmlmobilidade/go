@@ -1,4 +1,4 @@
-/* * */
+/* eslint-disable @typescript-eslint/naming-convention */
 
 import { Permission, PermissionSchema } from './permissions.js';
 

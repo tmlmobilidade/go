@@ -18,8 +18,7 @@ export function useRidesListFilterAcceptanceStatus(): UseFilterStateListReturnTy
 		RideAcceptanceStatusFilterValues.map(item => ({
 			label: t(`ride_status:acceptance_status.${item}`),
 			value: item,
-		})),
-	[t]);
+		})), [t]);
 
 	return useFilterStateList(
 		'acceptance_status',

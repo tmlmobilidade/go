@@ -10,8 +10,8 @@
 	"scripts": {
 		"build": "next build",
 		"dev": "next dev -p 51000",
-		"lint": "eslint ./src && tsc --noEmit",
-		"lint:fix": "eslint --fix ./src"
+		"lint": "eslint . && tsc --noEmit",
+		"lint:fix": "eslint --fix ."
 	},
 	"dependencies": {
 		"@tabler/icons-react": "3.64.0",
@@ -41,10 +41,12 @@
 		"swr": "2.5.1"
 	},
 	"devDependencies": {
+		"@tmlmobilidade/go-utils-eslint": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
-		"typescript": "6.0.3"
+		"@typescript/native": "npm:typescript@7.1.2",
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

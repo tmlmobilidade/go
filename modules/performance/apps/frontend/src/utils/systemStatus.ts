@@ -1,4 +1,4 @@
-/* * */
+/* eslint-disable @typescript-eslint/naming-convention */
 
 import { SystemStatusType } from '@/constants';
 
@@ -45,16 +45,14 @@ export function getSystemStatusInfo(globalIndex: number, t): StatusInfo {
 			status: 'negative',
 			value: formattedHealth,
 		};
-	}
-	else if (formattedHealth < 90) {
+	} else if (formattedHealth < 90) {
 		return {
 			color: 'var(--color-status-warning-primary)',
 			label: t('systemStatus.warning', { value: `${healthPct}%` }),
 			status: 'warning',
 			value: formattedHealth,
 		};
-	}
-	else {
+	} else {
 		return {
 			color: 'var(--color-status-success-primary)',
 			label: t('systemStatus.positive', { value: `${healthPct}%` }),
@@ -89,26 +87,21 @@ function calculateTargetScore(baseNow: number, target: number | number[], goal: 
 		if (baseNow < targetMin) {
 			// Below target: penalize proportionally
 			return Math.max(0, baseNow / targetMin * 0.7); // 0–0.7
-		}
-		else if (baseNow >= targetMin && baseNow <= targetMax) {
+		} else if (baseNow >= targetMin && baseNow <= targetMax) {
 			// Inside target: moderate score 0.7–1
 			return 0.7 + ((baseNow - targetMin) / (targetMax - targetMin)) * 0.3;
-		}
-		else {
+		} else {
 			// Above target: full score
 			return 1;
 		}
-	}
-	else { // decrease
+	} else { // decrease
 		if (baseNow > targetMax) {
 			// Above target: penalize proportionally
 			return Math.max(0, (targetMax / baseNow) * 0.7);
-		}
-		else if (baseNow >= targetMin && baseNow <= targetMax) {
+		} else if (baseNow >= targetMin && baseNow <= targetMax) {
 			// Inside target: moderate score 0.7–1
 			return 0.7 + ((targetMax - baseNow) / (targetMax - targetMin)) * 0.3;
-		}
-		else {
+		} else {
 			// Below target: full score
 			return 1;
 		}
@@ -178,8 +171,7 @@ export function calculateSystemHealthIndex(metrics: MetricsData, { verbose = fal
 		let trendScore;
 		if (isIncrease) {
 			trendScore = change > 0 ? 1 : 1 + changePct / 100;
-		}
-		else {
+		} else {
 			trendScore = change < 0 ? 1 : 1 - changePct / 100;
 		}
 		trendScore = Math.min(1, Math.max(0, trendScore)); // clamp 0–1

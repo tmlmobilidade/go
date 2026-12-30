@@ -18,8 +18,7 @@ export function useAlertsListFilterPublishStatus(): UseFilterStateListReturnType
 		PublishStatusValues.map(item => ({
 			label: t(`shared:status.publish_status.${item}`),
 			value: item,
-		})),
-	[t]);
+		})), [t]);
 
 	return useFilterStateList(
 		'publish_status',

@@ -171,9 +171,18 @@ export const DatesContextProvider = ({ children }: { children: React.ReactNode }
 		const day = match[1];
 		const monthName = match[2].toLowerCase();
 		const monthMap: Record<string, string> = {
-			abril: '04', agosto: '08', dezembro: '12', fevereiro: '02', janeiro: '01',
-			julho: '07', junho: '06', maio: '05', março: '03', novembro: '11',
-			outubro: '10', setembro: '09',
+			abril: '04',
+			agosto: '08',
+			dezembro: '12',
+			fevereiro: '02',
+			janeiro: '01',
+			julho: '07',
+			junho: '06',
+			maio: '05',
+			março: '03',
+			novembro: '11',
+			outubro: '10',
+			setembro: '09',
 		};
 		const month = monthMap[monthName] ?? '??';
 		const weekdayMatch = label.match(/^([^\s,]+)/);

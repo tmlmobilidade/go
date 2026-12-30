@@ -1,7 +1,7 @@
 import { ZipArchive } from 'archiver';
 import { exec } from 'child_process';
 import fs from 'fs';
-import { Collection, Db, DbOptions, MongoClient, MongoClientOptions } from 'mongodb';
+import { Collection, Db, DbOptions, Document, MongoClient, MongoClientOptions } from 'mongodb';
 import path from 'path';
 
 import { IDatabaseService } from './database.interface.js';
@@ -111,13 +111,11 @@ export class MongoDbService implements IDatabaseService {
      * Connect to MongoDB and return the database instance.
      */
 	async connect(): Promise<MongoClient> {
-		if (!this._client) {
-			try {
-				await this._client.connect();
-				console.log('⤷ Connected to MongoDB.');
-			} catch (error) {
-				throw new Error('Error connecting to MongoDB', { cause: error });
-			}
+		try {
+			await this._client.connect();
+			console.log('⤷ Connected to MongoDB.');
+		} catch (error) {
+			throw new Error('Error connecting to MongoDB', { cause: error });
 		}
 		return this._client;
 	}
@@ -148,7 +146,7 @@ export class MongoDbService implements IDatabaseService {
      * @param collectionName - The name of the collection to retrieve.
      * @returns The collection instance.
      */
-	async getCollection<T>(db: Db, collectionName: string): Promise<Collection<T>> {
+    async getCollection<T extends Document>(db: Db, collectionName: string): Promise<Collection<T>> {
 		return db.collection<T>(collectionName);
 	}
 

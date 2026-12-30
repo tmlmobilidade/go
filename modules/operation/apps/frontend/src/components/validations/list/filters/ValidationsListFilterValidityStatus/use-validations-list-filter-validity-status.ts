@@ -18,9 +18,7 @@ export function useValidationsListFilterValidityStatus(): UseFilterStateListRetu
 		ValidityStatusValues.map(item => ({
 			label: t(`shared:status.validity_status.${item}`),
 			value: item,
-		})),
-	[t],
-	);
+		})), [t]);
 
 	return useFilterStateList(
 		'validity_status',

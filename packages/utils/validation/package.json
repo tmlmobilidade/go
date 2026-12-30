@@ -40,8 +40,8 @@
 	"scripts": {
 		"build": "npm run check:translations && tsc && resolve-tspaths",
 		"check:translations": "node --import tsx --test tests/catalogs.test.ts",
-		"lint": "eslint ./src ./tests && tsc -p tsconfig.check.json --noEmit",
-		"lint:fix": "eslint ./src/ --fix",
+		"lint": "eslint . && tsc --noEmit",
+		"lint:fix": "eslint --fix .",
 		"test": "node --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {
@@ -53,9 +53,10 @@
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.12",
+		"@typescript/native": "npm:typescript@7.1.2",
 		"intl-messageformat": "13.1.0",
 		"resolve-tspaths": "0.8.23",
 		"tsx": "4.23.18",
-		"typescript": "6.0.3"
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

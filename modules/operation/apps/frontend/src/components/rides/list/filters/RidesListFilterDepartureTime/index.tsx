@@ -27,18 +27,18 @@ export function RidesListFilterDepartureTime() {
 			<Section gap="sm" height="auto" padding="md" width="auto">
 				<Label size="md">{t('default:list.RidesListFilterDepartureTime.start')}</Label>
 				<TimeInput
-					deletable
 					onChange={filterDepartureTime.setStart}
 					onDelete={() => filterDepartureTime.setStart('')}
 					value={filterDepartureTime.start || undefined}
+					deletable
 				/>
 				<Spacer />
 				<Label size="md">{t('default:list.RidesListFilterDepartureTime.end')}</Label>
 				<TimeInput
-					deletable
 					onChange={filterDepartureTime.setEnd}
 					onDelete={() => filterDepartureTime.setEnd('')}
 					value={filterDepartureTime.end || undefined}
+					deletable
 				/>
 			</Section>
 		</FilterWrapper>

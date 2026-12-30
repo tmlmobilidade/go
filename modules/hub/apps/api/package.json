@@ -13,13 +13,16 @@
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
 		"dev": "tsx watch src/index.ts",
-		"lint": "eslint ./src && tsc --noEmit",
-		"lint:fix": "eslint ./src --fix",
+		"lint": "eslint . && tsc --noEmit",
+		"lint:fix": "eslint --fix .",
 		"test": "node --import tsx --test tests/*/*.test.ts"
 	},
 	"dependencies": {
-		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-clients-fastify": "*",
+		"@tmlmobilidade/go-clients-mongo": "*",
+		"@tmlmobilidade/go-clients-oci-storage": "*",
+		"@tmlmobilidade/go-clients-redis": "*",
+		"@tmlmobilidade/go-consts-configs": "*",
 		"@tmlmobilidade/go-interfaces-cachedb": "*",
 		"@tmlmobilidade/go-interfaces-godb": "*",
 		"@tmlmobilidade/go-interfaces-labdb": "*",
@@ -30,17 +33,15 @@
 		"@tmlmobilidade/go-types-shared": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-telemetry": "*",
-		"@tmlmobilidade/go-clients-mongo": "*",
-		"@tmlmobilidade/go-clients-oci-storage": "*",
-		"@tmlmobilidade/go-clients-redis": "*",
 		"@tmlmobilidade/gtfs-rt": "*",
 		"@tmlmobilidade/rss": "*"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.12",
+		"@typescript/native": "npm:typescript@7.1.2",
 		"resolve-tspaths": "0.8.23",
 		"tsx": "4.23.18",
-		"typescript": "6.0.3"
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

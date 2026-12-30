@@ -14,8 +14,13 @@ async function main() {
 		type: config.database.type,
 	};
 
+	const ociConfig = config.storage.oci_config;
+	if (!ociConfig) throw new Error('OCI storage configuration is required');
+
+	if (!config.email) throw new Error('Email configuration is required');
+
 	const storageConfig: StorageConfiguration = {
-		oci_config: config.storage.oci_config,
+		oci_config: ociConfig,
 		type: config.storage.type,
 	};
 

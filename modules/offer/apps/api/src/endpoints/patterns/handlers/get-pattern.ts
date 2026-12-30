@@ -40,8 +40,7 @@ export async function getPatternHandler(request: FastifyRequest<{ Params: { id: 
 
 	if (patternData.path && patternData.path.length > 0) {
 		const populatedPath = await populatePatternPath(patternData.path, stopIds =>
-			goDb.infrastructure.stops.findMany({ _id: { $in: stopIds } }),
-		);
+			goDb.infrastructure.stops.findMany({ _id: { $in: stopIds } }));
 
 		// Return pattern with populated path
 		return sendSuccessApiResponse(reply, { ...merged, path: populatedPath });

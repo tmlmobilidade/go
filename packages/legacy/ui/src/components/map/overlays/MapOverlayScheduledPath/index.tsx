@@ -240,7 +240,8 @@ export function MapOverlayScheduledPath({ id, lineData, pointsData, visible = tr
 							25, // max radius
 						],
 						'circle-stroke-color': '#ffffff',
-						'circle-stroke-width': ['interpolate',
+						'circle-stroke-width': [
+							'interpolate',
 							['linear'],
 							['zoom'],
 							10, // min zoom level

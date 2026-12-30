@@ -19,8 +19,7 @@ import { getVehiclesMetadataMap } from '../utils/get-vehicles-metadata-map.js';
 
 type QueryResult =
   Pick<Ride, 'direction_id' | 'operational_date' | 'plan_id' | 'route_id' | 'route_short_name' | 'shape_id'>
-  & Pick<SimplifiedVehicleEvent,
-  | '_id'
+  & Pick<SimplifiedVehicleEvent, | '_id'
   | 'agency_id'
   | 'bearing'
   | 'created_at'
@@ -32,8 +31,7 @@ type QueryResult =
   | 'speed'
   | 'stop_id'
   | 'trip_id'
-  | 'vehicle_id'
-  >
+  | 'vehicle_id'>
   & { ride_id: string };
 
 /* * */

@@ -23,5 +23,5 @@
 	"publishConfig": {
 		"access": "public"
 	},
-	"main": "./base.json"
+	"files": ["src"]
 }

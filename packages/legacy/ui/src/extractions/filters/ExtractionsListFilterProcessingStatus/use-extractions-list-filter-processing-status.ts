@@ -18,8 +18,7 @@ export function useExtractionsListFilterProcessingStatus(): UseFilterStateListRe
 		ProcessingStatusValues.map(item => ({
 			label: t(`shared:status.processing_status.${item}`),
 			value: item,
-		})),
-	[t]);
+		})), [t]);
 
 	return useFilterStateList(
 		'processing_status',

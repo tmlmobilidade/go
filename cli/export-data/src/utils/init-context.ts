@@ -20,6 +20,8 @@ export function initExportContext(): ExportContext {
 	// Get the app version from the package.json file
 
 	const pjsonPath = findPackageJSON('@tmlmobilidade/export-data', import.meta.url);
+	if (!pjsonPath) throw new Error('package.json not found for @tmlmobilidade/export-data');
+
 	const pjsonFile = readFileSync(pjsonPath, 'utf-8');
 	const appVersion = JSON.parse(pjsonFile).version;
 

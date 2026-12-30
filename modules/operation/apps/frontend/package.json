@@ -10,8 +10,8 @@
 	"scripts": {
 		"build": "next build",
 		"dev": "next dev -p 51004",
-		"lint": "eslint ./src && tsc --noEmit",
-		"lint:fix": "eslint --fix ./src",
+		"lint": "eslint . && tsc --noEmit",
+		"lint:fix": "eslint --fix .",
 		"start": "next start"
 	},
 	"dependencies": {
@@ -39,8 +39,11 @@
 		"@tmlmobilidade/strings": "*",
 		"@tmlmobilidade/ui": "*",
 		"@tmlmobilidade/utils": "*",
+		"@turf/turf": "7.5.1",
 		"jszip": "3.10.2",
+		"luxon": "3.7.2",
 		"next": "16.5.3",
+		"nuqs": "2.10.3",
 		"papaparse": "5.7.2",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
@@ -48,12 +51,14 @@
 		"swr": "2.5.1"
 	},
 	"devDependencies": {
+		"@tmlmobilidade/go-utils-eslint": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.12",
 		"@types/papaparse": "5.5.3",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
+		"@typescript/native": "npm:typescript@7.1.2",
 		"tsx": "4.23.18",
-		"typescript": "6.0.3"
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

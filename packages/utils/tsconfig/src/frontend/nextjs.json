@@ -1,0 +1,24 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"compilerOptions": {
+		"incremental": true,
+		"isolatedModules": true,
+		"jsx": "react-jsx",
+		"lib": ["ES2023", "DOM", "DOM.Iterable"],
+		"module": "ESNext",
+		"moduleDetection": "force",
+		"moduleResolution": "Bundler",
+		"noEmit": true,
+		"noImplicitOverride": true,
+		"plugins": [
+			{ "name": "next" }
+		],
+		"resolveJsonModule": true,
+		"rootDir": "${configDir}",
+		"skipLibCheck": true,
+		"strict": false,
+		"target": "ES2022",
+		"tsBuildInfoFile": "${configDir}/.tsbuildinfo",
+		"types": ["node"]
+	}
+}

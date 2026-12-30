@@ -19,6 +19,8 @@ export async function calculateOnBoardSales({ context, message }: TaskProps): Pr
 	const start = context.dates.start;
 	const end = context.dates.end;
 
+	if (!start || !end) throw new Error('Start and end dates are required');
+
 	const startDate = Dates.fromOperationalDate(start, 'Europe/Lisbon').unix_milliseconds;
 	const endDate = Dates.fromOperationalDate(end, 'Europe/Lisbon').unix_milliseconds;
 

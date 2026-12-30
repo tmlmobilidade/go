@@ -10,8 +10,8 @@
 	"scripts": {
 		"build": "next build",
 		"dev": "next dev -p 51006",
-		"lint": "eslint ./src && tsc --noEmit",
-		"lint:fix": "eslint --fix ./src",
+		"lint": "eslint . && tsc --noEmit",
+		"lint:fix": "eslint --fix .",
 		"start": "next start"
 	},
 	"dependencies": {
@@ -26,6 +26,7 @@
 		"@tmlmobilidade/go-ui-utils": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/ui": "*",
+		"dayjs": "1.11.23",
 		"luxon": "3.7.2",
 		"next": "16.5.3",
 		"next-intl": "4.17.5",
@@ -33,11 +34,13 @@
 		"swr": "2.5.1"
 	},
 	"devDependencies": {
+		"@tmlmobilidade/go-utils-eslint": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/luxon": "3.7.6",
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
-		"typescript": "6.0.3"
+		"@typescript/native": "npm:typescript@7.1.2",
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

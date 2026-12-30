@@ -26,8 +26,7 @@ export async function listAgenciesHandler(request: FastifyRequest<{ Body: GtfsVa
 
 	const resourceAgencyIds = validatedFilters.permissions.actions?.flatMap(action => request.permissions
 		.filter(permission => permission.scope === validatedFilters.permissions.scope && permission.action === action)
-		.flatMap(permission => 'resources' in permission ? permission.resources.agency_ids ?? [] : []),
-	) ?? [];
+		.flatMap(permission => 'resources' in permission ? permission.resources.agency_ids ?? [] : [])) ?? [];
 
 	//
 	// Build aggregation pipeline

@@ -31,7 +31,7 @@
 		"build": "tsc && resolve-tspaths",
 		"dev": "email dev -p 53001 --dir ./src/templates",
 		"export": "email export --dir ./src/templates",
-		"lint": "eslint ./src/ && tsc --noEmit"
+		"lint": "eslint . && tsc --noEmit"
 	},
 	"dependencies": {
 		"@tmlmobilidade/go-consts-registries": "*",
@@ -47,6 +47,7 @@
 		"@types/node": "26.6.12",
 		"@types/nodemailer": "8.0.2",
 		"resolve-tspaths": "0.8.23",
-		"typescript": "6.0.3"
+		"@typescript/native": "npm:typescript@7.1.2",
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

@@ -23,6 +23,8 @@ export async function exportValidationsRaw({ context, message }: TaskProps): Pro
 
 	const filterQuery: Filter<SimplifiedApexValidation> = {};
 
+	if (!context.dates.start || !context.dates.end) throw new Error('Start and end dates are required');
+
 	filterQuery.created_at = {
 		$gte: Dates.fromOperationalDate(context.dates.start, 'Europe/Lisbon').unix_milliseconds,
 		$lt: Dates.fromOperationalDate(context.dates.end, 'Europe/Lisbon').unix_milliseconds,

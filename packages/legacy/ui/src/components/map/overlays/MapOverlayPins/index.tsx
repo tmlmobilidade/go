@@ -42,7 +42,7 @@ export function MapOverlayPins({ focusOnChange, id, pinsData, visible = true }: 
 		return () => {
 			mapViewContext.actions.unregisterOverlaySource(`${id}:pins:source:points`);
 		};
-	}, [pinsData]);
+	}, [id, mapViewContext.actions, pinsData]);
 
 	useEffect(() => {
 		// Skip if focus on change is disabled
@@ -59,17 +59,13 @@ export function MapOverlayPins({ focusOnChange, id, pinsData, visible = true }: 
 			// Disable auto zoom (to prevent collisions)
 			mapViewContext.actions.toggleAutoZoom(false);
 			// If there is more than one feature, center the map on them
-			if (pinsData.features.length > 1) {
-				centerMapView(map, pinsData.features);
-			}
+			if (pinsData.features.length > 1) centerMapView(map, pinsData.features);
 			// If there is only one feature, move the map to it
-			else if (pinsData.features[0]) {
-				moveMapView(map, pinsData.features[0].geometry.coordinates);
-			}
+			else if (pinsData.features[0]) moveMapView(map, pinsData.features[0].geometry.coordinates);
 		}, 100);
 
 		return () => window.clearTimeout(timer);
-	}, [focusOnChange, mapViewContext.flags.loading, pinsData]);
+	}, [focusOnChange, mapViewContext.actions, mapViewContext.flags.loading, mapViewContext.ref.map, pinsData]);
 
 	//
 	// C. Render components

@@ -1,5 +1,6 @@
 /* * */
 
+import pjson from '#/package.json' with { type: 'json' };
 import { SYSTEM_ERROR_MESSAGES } from '@/consts/system-errors.js';
 import { applyDynamicOptions } from '@/dynamic-options/index.js';
 import { SYSTEM_CONTACT_EMAIL } from '@tmlmobilidade/go-consts-configs';
@@ -17,7 +18,6 @@ import { mkdtempDisposable } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
-import pjson from 'pjson' with { type: 'json' };
 
 /* * */
 

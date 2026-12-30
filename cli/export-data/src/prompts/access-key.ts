@@ -29,13 +29,11 @@ export async function promptAccessKey(): Promise<void> {
 		s.start('A remover credenciais guardadas...');
 		await deleteCredential(CREDENTIAL_KEY);
 		s.stop('Credenciais removidas. A começar de novo...');
-	}
-	else if (existingKey) {
+	} else if (existingKey) {
 		s.stop('Chave de acesso encontrada no armazenamento seguro do sistema.');
 		process.env.DATABASE_URI = existingKey;
 		return;
-	}
-	else {
+	} else {
 		s.stop('Nenhuma chave de acesso encontrada.');
 	}
 
@@ -80,8 +78,7 @@ export async function promptAccessKey(): Promise<void> {
 	try {
 		await setCredential(CREDENTIAL_KEY, accessKey);
 		s.stop('Chave de acesso guardada com sucesso no armazenamento seguro do sistema.');
-	}
-	catch (error) {
+	} catch (error) {
 		s.stop('Erro ao guardar a chave de acesso.');
 		cancel(`Erro: ${error instanceof Error ? error.message : 'Erro desconhecido'}`);
 		process.exit(1);

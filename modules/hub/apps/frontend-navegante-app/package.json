@@ -10,9 +10,9 @@
 	"scripts": {
 		"build": "next build",
 		"dev": "next dev -p 51101",
-		"lint": "eslint ./src --quiet && npm run lint:accessibility && tsc --noEmit",
+		"lint": "eslint . --quiet && npm run lint:accessibility && tsc --noEmit",
 		"lint:accessibility": "node scripts/check-accessibility-lint.mjs",
-		"lint:fix": "eslint --fix ./src",
+		"lint:fix": "eslint --fix .",
 		"test": "node --import tsx --test tests/*/*.test.ts",
 		"test:accessibility": "playwright test"
 	},
@@ -64,6 +64,7 @@
 		"@types/react-dom": "19.3.0",
 		"eslint-plugin-jsx-a11y": "6.10.2",
 		"playwright-core": "1.66.1",
-		"typescript": "6.0.3"
+		"@typescript/native": "npm:typescript@7.1.2",
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

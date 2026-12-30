@@ -12,8 +12,8 @@
 		"dev": "next dev -p 51100",
 		"edit": "npm run link-assets && npx --yes @fumadocs-editor/studio",
 		"link-assets": "bash ./scripts/link-studio-assets.sh",
-		"lint": "eslint ./src && tsc --noEmit",
-		"lint:fix": "eslint --fix ./src",
+		"lint": "eslint . && tsc --noEmit",
+		"lint:fix": "eslint --fix .",
 		"types:check": "next typegen && tsc --noEmit"
 	},
 	"browserslist": [
@@ -42,13 +42,15 @@
 	},
 	"devDependencies": {
 		"@tailwindcss/postcss": "4.3.5",
+		"@tmlmobilidade/go-utils-eslint": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/mdx": "2.0.14",
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
+		"@typescript/native": "npm:typescript@7.1.2",
 		"postcss": "8.5.35",
 		"tailwindcss": "4.3.5",
-		"typescript": "6.0.3"
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

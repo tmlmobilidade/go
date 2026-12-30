@@ -8,13 +8,10 @@ class TickManager {
 
 	private fps = 60;
 	private fpsEstimateInterval = 300000; // Recalculate every 5 minutes
-
 	private frameCounter = 0;
 	private frameId: null | number = null;
-
 	private framesPerTick = 1;
 	private lastFpsEstimateTime = 0;
-
 	private targetFPS = 60;
 	private tickCallbacks = new Set<TickCallback>();
 
@@ -58,8 +55,7 @@ class TickManager {
 					const fps = (frames * 1000) / (now - start);
 					console.log('Estimated FPS:', Math.round(fps));
 					resolve(Math.round(fps));
-				}
-				else {
+				} else {
 					requestAnimationFrame(measure);
 				}
 			};

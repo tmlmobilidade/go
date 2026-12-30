@@ -1,29 +1,4 @@
 {
-	"calendar": {
-		"schedule": {
-			"periods": {
-				"selectAgency": "Seleccione un operador para ver los períodos."
-			},
-			"allAgencies": "Todos los operadores",
-			"filtersTitle": "Filtrar eventos",
-			"countDays": "Contar días"
-		},
-		"dayCounter": {
-			"title": "Contar días del calendario",
-			"description": "Seleccione los criterios para calcular los días afectados.",
-			"clearCriteria": "Borrar criterios",
-			"done": "Finalizar",
-			"selectAgency": "Seleccione un operador",
-			"selectAgencyFirst": "Seleccione primero un operador.",
-			"noPeriods": "No hay períodos disponibles para este operador.",
-			"all": "Todos",
-			"months": "Meses",
-			"dayType": "Tipo de día",
-			"businessDays": "Días laborables",
-			"weekend": "Fin de semana",
-			"sundayAndHolidays": "{day} y festivos"
-		}
-	},
 	"annotations": {
 		"create": {
 			"title": "Nueva anotación"
@@ -57,6 +32,31 @@
 				"title": "Título"
 			},
 			"title": "Anotaciones"
+		}
+	},
+	"calendar": {
+		"dayCounter": {
+			"all": "Todos",
+			"businessDays": "Días laborables",
+			"clearCriteria": "Borrar criterios",
+			"dayType": "Tipo de día",
+			"description": "Seleccione los criterios para calcular los días afectados.",
+			"done": "Finalizar",
+			"months": "Meses",
+			"noPeriods": "No hay períodos disponibles para este operador.",
+			"selectAgency": "Seleccione un operador",
+			"selectAgencyFirst": "Seleccione primero un operador.",
+			"sundayAndHolidays": "{day} y festivos",
+			"title": "Contar días del calendario",
+			"weekend": "Fin de semana"
+		},
+		"schedule": {
+			"allAgencies": "Todos los operadores",
+			"countDays": "Contar días",
+			"filtersTitle": "Filtrar eventos",
+			"periods": {
+				"selectAgency": "Seleccione un operador para ver los períodos."
+			}
 		}
 	},
 	"holidays": {

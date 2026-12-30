@@ -20,8 +20,7 @@ export function CommentList({ data, maxHeight, reverse }: CommentListProps) {
 	return (
 		<div className={styles.container} data-reverse={reverse} style={{ maxHeight: maxHeight && `${maxHeight}px` }}>
 			{(reverse ? data.toReversed() : data).map((comment, index) =>
-				<CommentItem key={index} {...comment} reverse={reverse} />,
-			)}
+				<CommentItem key={index} {...comment} reverse={reverse} />)}
 		</div>
 	);
 }

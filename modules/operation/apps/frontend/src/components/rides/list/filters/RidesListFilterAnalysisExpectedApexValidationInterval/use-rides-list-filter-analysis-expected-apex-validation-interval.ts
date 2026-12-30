@@ -18,8 +18,7 @@ export function useRidesListFilterAnalysisExpectedApexValidationInterval(): UseF
 		GradeStatusFilterValues.map(item => ({
 			label: t(`shared:status.grade_status.${item}`),
 			value: item,
-		})),
-	[t]);
+		})), [t]);
 
 	return useFilterStateList(
 		'analysis_expected_apex_validation_interval',

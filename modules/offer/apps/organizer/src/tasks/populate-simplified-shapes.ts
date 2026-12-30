@@ -27,7 +27,8 @@ export async function populateSimplifiedShapesTask() {
 		{
 			projection: { '_id': 1, 'shape.encoded_polyline': 1, 'shape.encoded_polyline_simplified': 1 },
 			sort: { _id: 1 },
-		}).batchSize(BATCH_SIZE);
+		},
+	).batchSize(BATCH_SIZE);
 
 	//
 	// Batch conditional updates to limit database round trips

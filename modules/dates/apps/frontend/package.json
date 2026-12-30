@@ -10,14 +10,14 @@
 	"scripts": {
 		"build": "next build",
 		"dev": "next dev -p 51008",
-		"lint": "eslint ./src ./tests && tsc --noEmit",
-		"lint:fix": "eslint --fix ./src ./tests",
+		"lint": "eslint . && tsc --noEmit",
+		"lint:fix": "eslint --fix .",
 		"start": "next start",
 		"test": "node --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {
 		"@tabler/icons-react": "3.64.0",
-		"@tmlmobilidade/consts": "*",
+		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-dates-pckg-types": "*",
 		"@tmlmobilidade/go-types-core": "*",
 		"@tmlmobilidade/go-types-dates": "*",
@@ -41,11 +41,13 @@
 		"swr": "2.5.1"
 	},
 	"devDependencies": {
+		"@tmlmobilidade/go-utils-eslint": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
+		"@typescript/native": "npm:typescript@7.1.2",
 		"tsx": "4.23.18",
-		"typescript": "6.0.3"
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

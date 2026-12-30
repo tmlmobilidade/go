@@ -52,8 +52,7 @@ export function compareObjects<T extends object>(prev: T, curr: Partial<T>): Dif
 				if (typeof p === 'object' && typeof c === 'object' && p && c) {
 					const nestedDiff = compareObjects(p, c as any);
 					arrayDiff.push(nestedDiff);
-				}
-				else {
+				} else {
 					arrayDiff.push({ curr_value: c, prev_value: p });
 				}
 			}
@@ -61,8 +60,7 @@ export function compareObjects<T extends object>(prev: T, curr: Partial<T>): Dif
 			if (arrayDiff.length > 0) {
 				diff[key] = arrayDiff as Diff<T>[typeof key];
 			}
-		}
-		else if (
+		} else if (
 			prevVal
 			&& currVal
 			&& typeof prevVal === 'object'
@@ -72,8 +70,7 @@ export function compareObjects<T extends object>(prev: T, curr: Partial<T>): Dif
 			if (Object.keys(nestedDiff).length > 0) {
 				diff[key] = nestedDiff as Diff<T>[typeof key];
 			}
-		}
-		else {
+		} else {
 			diff[key] = { curr_value: currVal, prev_value: prevVal } as Diff<T>[typeof key];
 		}
 	});
