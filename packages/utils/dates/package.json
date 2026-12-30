@@ -46,6 +46,6 @@
 		"resolve-tspaths": "0.8.23",
 		"tsc-watch": "7.2.1",
 		"typescript": "6.0.3",
-		"tsx": "4.23.16"
+		"tsx": "4.23.18"
 	}
 }

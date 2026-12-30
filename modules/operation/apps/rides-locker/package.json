@@ -28,7 +28,7 @@
 		"@types/luxon": "3.7.6",
 		"@types/node": "26.6.12",
 		"resolve-tspaths": "0.8.23",
-		"tsx": "4.23.16",
+		"tsx": "4.23.18",
 		"typescript": "6.0.3"
 	}
 }
