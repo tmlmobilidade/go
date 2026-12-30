@@ -12,7 +12,7 @@ interface ProcessingStatusDisplayProps {
 	disabled?: boolean
 	onChange?: (value: ProcessingStatus) => void
 	onClick?: () => void
-	tooltip?: string
+	tooltip?: null | string
 	value?: null | ProcessingStatus
 }
 

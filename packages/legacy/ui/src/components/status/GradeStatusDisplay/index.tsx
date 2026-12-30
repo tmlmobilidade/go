@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 /* * */
 
 interface GradeStatusDisplayProps {
-	tooltip?: string
+	tooltip?: null | string
 	value?: GradeStatus | null
 }
 
