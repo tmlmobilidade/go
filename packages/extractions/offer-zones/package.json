@@ -13,8 +13,8 @@
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
 		"dev": "tsx watch src/index.ts",
-		"lint": "eslint ./src/ && tsc --noEmit",
-		"lint:fix": "eslint ./src/ --fix",
+		"lint": "eslint . && tsc --noEmit",
+		"lint:fix": "eslint --fix .",
 		"start": "node dist/index.js"
 	},
 	"dependencies": {
@@ -31,8 +31,9 @@
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.12",
+		"@typescript/native": "npm:typescript@7.1.2",
 		"resolve-tspaths": "0.8.23",
-		"tsx": "4.23.16",
-		"typescript": "6.0.3"
+		"tsx": "4.23.18",
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

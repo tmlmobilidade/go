@@ -24,7 +24,7 @@
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
 		"dev": "tsx src/index.ts",
-		"lint": "eslint ./src && tsc --noEmit",
+		"lint": "eslint . && tsc --noEmit",
 		"test": "echo \"Error: no test specified\" && exit 1"
 	},
 	"dependencies": {
@@ -41,6 +41,6 @@
 		"@types/archiver": "8.0.0",
 		"@types/node": "26.6.12",
 		"resolve-tspaths": "0.8.23",
-		"tsx": "4.23.16"
+		"tsx": "4.23.18"
 	}
 }

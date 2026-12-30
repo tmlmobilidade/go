@@ -37,11 +37,9 @@ export function SearchField({ onChange, placeholder, size = 'sm', tagPrefixes, v
 
 	const [focused, setFocused] = useState(false);
 	const [tags, setTags] = useState<string[]>(() =>
-		hasTags ? deserializeSearchTags(value ?? '', tagPrefixes ?? []).tags : [],
-	);
+		hasTags ? deserializeSearchTags(value ?? '', tagPrefixes ?? []).tags : []);
 	const [draft, setDraft] = useState(() =>
-		hasTags ? deserializeSearchTags(value ?? '', tagPrefixes ?? []).draft : '',
-	);
+		hasTags ? deserializeSearchTags(value ?? '', tagPrefixes ?? []).draft : '');
 
 	//
 	// B. Sync from controlled value when not editing

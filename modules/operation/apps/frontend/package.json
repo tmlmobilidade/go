@@ -10,12 +10,12 @@
 	"scripts": {
 		"build": "next build",
 		"dev": "next dev -p 51004",
-		"lint": "eslint ./src && tsc --noEmit",
+		"lint": "eslint . && tsc --noEmit",
 		"lint:fix": "eslint --fix .",
 		"start": "next start"
 	},
 	"dependencies": {
-		"@tabler/icons-react": "3.63.0",
+		"@tabler/icons-react": "3.64.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/dates": "*",
 		"@tmlmobilidade/geo": "*",
@@ -57,7 +57,8 @@
 		"@types/papaparse": "5.5.3",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
-		"tsx": "4.23.16",
-		"typescript": "6.0.3"
+		"@typescript/native": "npm:typescript@7.1.2",
+		"tsx": "4.23.18",
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

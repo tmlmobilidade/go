@@ -9,7 +9,7 @@ export function isValidLatitude(value: number): false | number {
 	const hasValue = value !== undefined && value !== null;
 	const isWithinPortugal = value >= 36.9 && value <= 42.0;
 	if (!hasValue || !isWithinPortugal) return false;
-	return clampCoordinate(value);
+	return clampCoordinate(value) ?? false;
 }
 
 /**
@@ -21,7 +21,7 @@ export function isValidLongitude(value: number): false | number {
 	const hasValue = value !== undefined && value !== null;
 	const isWithinPortugal = value >= -9.5 && value <= -6.0;
 	if (!hasValue || !isWithinPortugal) return false;
-	return clampCoordinate(value);
+	return clampCoordinate(value) ?? false;
 }
 
 /**
@@ -63,6 +63,6 @@ export const parseCoordinatePairString = (input: string, clamp = true): null | {
 	if (!match) return null;
 	const lat = parseFloat(match[1]);
 	const lng = parseFloat(match[2]);
-	if (clamp) return isValidCoordinatePair(lat, lng) ? { lat: clampCoordinate(lat), lng: clampCoordinate(lng) } : null;
+	if (clamp) return isValidCoordinatePair(lat, lng) ? { lat: clampCoordinate(lat) ?? 0, lng: clampCoordinate(lng) ?? 0 } : null;
 	else return isValidCoordinatePair(lat, lng) ? { lat, lng } : null;
 };

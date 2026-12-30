@@ -53,12 +53,12 @@ export function LifecycleStatusDisplay({ disabled, onChange, onClick, tooltip, v
 	if (isEditing && !disabled && onChange) {
 		return (
 			<Select
-				autoFocus
 				clearable={false}
 				data={lifecycleStatusOptions}
 				onChange={onChange}
 				onDropdownClose={() => setIsEditing(false)}
 				value={value}
+				autoFocus
 			/>
 		);
 	}
@@ -68,7 +68,7 @@ export function LifecycleStatusDisplay({ disabled, onChange, onClick, tooltip, v
 	return (
 		<>
 			{value === 'draft' && <Tag label={t('shared:status.lifecycle_status.draft')} onClick={canClick} tooltip={tooltip} variant="muted" />}
-			{value === 'active' && <Tag filled label={t('shared:status.lifecycle_status.active')} onClick={canClick} tooltip={tooltip} variant="success" />}
+			{value === 'active' && <Tag label={t('shared:status.lifecycle_status.active')} onClick={canClick} tooltip={tooltip} variant="success" filled />}
 			{value === 'inactive' && <Tag label={t('shared:status.lifecycle_status.inactive')} onClick={canClick} tooltip={tooltip} variant="muted" />}
 			{value === 'provisional' && <Tag label={t('shared:status.lifecycle_status.provisional')} onClick={canClick} tooltip={tooltip} variant="primary" />}
 			{value === 'seasonal' && <Tag label={t('shared:status.lifecycle_status.seasonal')} onClick={canClick} tooltip={tooltip} variant="secondary" />}

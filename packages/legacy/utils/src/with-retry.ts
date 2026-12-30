@@ -22,7 +22,8 @@ export interface RetryOptions {
  * @returns A Promise resolving to the function's return value.
  * @throws The last error thrown by the retried function after exhausting all attempts.
  */
-export async function withRetry<T>(fn: () => Promise<T>, options: RetryOptions = { baseDelayMs: 100, maxAttempts: 3, maxDelayMs: 2000 }): Promise<T> {
+export async function withRetry<T>(fn: () => Promise<T>, options: RetryOptions = {}): Promise<T> {
+	const { baseDelayMs = 100, maxAttempts = 3, maxDelayMs = 2000 } = options;
 	//
 	// Last error.
 	let lastError: unknown;
@@ -34,13 +35,13 @@ export async function withRetry<T>(fn: () => Promise<T>, options: RetryOptions =
 	//
 	// Main retry loop.
 
-	for (let attempt = 1; attempt <= options.maxAttempts; attempt++) {
+	for (let attempt = 1; attempt <= maxAttempts; attempt++) {
 		try {
 			return await fn();
 		} catch (error) {
 			lastError = error;
-			if (attempt >= options.maxAttempts) throw error;
-			const delay = Math.min(options.maxDelayMs, options.baseDelayMs * 2 ** (attempt - 1));
+			if (attempt >= maxAttempts) throw error;
+			const delay = Math.min(maxDelayMs, baseDelayMs * 2 ** (attempt - 1));
 			await sleep(delay);
 		}
 	}

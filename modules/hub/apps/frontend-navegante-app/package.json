@@ -10,7 +10,7 @@
 	"scripts": {
 		"build": "next build",
 		"dev": "next dev -p 51101",
-		"lint": "eslint ./src --quiet && npm run lint:accessibility && tsc --noEmit",
+		"lint": "eslint . --quiet && npm run lint:accessibility && tsc --noEmit",
 		"lint:accessibility": "node scripts/check-accessibility-lint.mjs",
 		"lint:fix": "eslint --fix .",
 		"test": "node --import tsx --test tests/*/*.test.ts",
@@ -18,7 +18,8 @@
 	},
 	"dependencies": {
 		"@amplitude/analytics-browser": "2.55.3",
-		"@tabler/icons-react": "3.63.0",
+		"@tabler/icons-react": "3.64.0",
+		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/geo": "*",
 		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-types-gtfs-rt": "*",
@@ -42,7 +43,7 @@
 		"embla-carousel-wheel-gestures": "8.1.0",
 		"i18next": "27.2.17",
 		"maplibre-gl": "5.24.0",
-		"motion": "15.0.3",
+		"motion": "15.0.4",
 		"next": "16.5.3",
 		"nuqs": "2.10.3",
 		"react": "19.3.1",
@@ -65,6 +66,7 @@
 		"@types/react-dom": "19.3.0",
 		"eslint-plugin-jsx-a11y": "6.10.2",
 		"playwright-core": "1.66.1",
-		"typescript": "6.0.3"
+		"@typescript/native": "npm:typescript@7.1.2",
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

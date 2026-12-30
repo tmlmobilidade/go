@@ -74,7 +74,6 @@ export const FilterWrapper = forwardRef<FilterWrapperRef, PropsWithChildren<Filt
 			</Popover.Dropdown>
 		</Popover>
 	);
-},
-);
+});
 
 FilterWrapper.displayName = 'FilterWrapper';

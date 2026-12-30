@@ -21,7 +21,7 @@ export async function promptFilterByDates(): Promise<{ end: OperationalDate, sta
 		placeholder: '20240101 ou 2024-01-01',
 		validate(value) {
 			try {
-				if (value.length === 0) return 'A data de início é obrigatória.';
+				if (!value?.length) return 'A data de início é obrigatória.';
 				const formattedValue = formatOperationalDateInput(value);
 				validateOperationalDate(formattedValue);
 				if (Number(formattedValue) < 20240101) return 'A data de início não pode ser anterior a 2024-01-01.';
@@ -43,7 +43,7 @@ export async function promptFilterByDates(): Promise<{ end: OperationalDate, sta
 		placeholder: '20240101 ou 2024-01-01',
 		validate(value) {
 			try {
-				if (value.length === 0) return 'A data de fim é obrigatória.';
+				if (!value?.length) return 'A data de fim é obrigatória.';
 				const formattedValue = formatOperationalDateInput(value);
 				validateOperationalDate(formattedValue);
 				if (Number(formattedValue) < Number(startDate)) return 'A data de fim não pode ser anterior à data de início.';

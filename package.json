@@ -198,7 +198,7 @@
 		"repo:docs": "npm run edit -w @tmlmobilidade/go-hub-frontend-docs",
 		"repo:init": "npm i && npm run repo:build && npm run repo:registries && npm run repo:build",
 		"repo:lint": "turbo lint",
-		"repo:lint:fix": "turbo lint:fix",
+		"repo:lint:fix": "turbo lint:fix --continue",
 		"repo:load-env-prd": "ENVIRONMENT=dev npx --yes @dotenv-run/cli -v -f ./environments/prd/.env.prd --",
 		"repo:load-env-stg": "ENVIRONMENT=dev npx --yes @dotenv-run/cli -v -f ./environments/stg/.env.stg --",
 		"repo:registries": "turbo run build --filter=@tmlmobilidade/repo-registries && node ./cli/repo-registries/dist/index.js && turbo run build --filter=@tmlmobilidade/go-consts-registries",
@@ -208,10 +208,11 @@
 		"@commitlint/cli": "21.3.0",
 		"@commitlint/config-conventional": "21.3.0",
 		"@tmlmobilidade/go-utils-eslint": "*",
+		"@typescript/native": "npm:typescript@7.1.2",
 		"husky": "9.1.7",
-		"marked": "18.4.4",
+		"marked": "18.4.5",
 		"turbo": "2.11.18",
-		"typescript": "6.0.3",
+		"typescript": "npm:@typescript/typescript6@6.0.2",
 		"yaml": "2.9.1"
 	},
 	"packageManager": "npm@12.2.3",
@@ -223,7 +224,7 @@
 	],
 	"overrides": {
 		"eslint": "10.9.1",
-		"i18next": "27.2.16",
+		"i18next": "27.2.17",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"zod": "4.6.7"

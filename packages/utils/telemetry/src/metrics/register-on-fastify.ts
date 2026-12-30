@@ -51,8 +51,8 @@ export async function registerPrometheusMetrics(
 			const elapsedSec = Number(process.hrtime.bigint() - started) / 1e9;
 			const method = request.method;
 			const route = request.routeOptions?.url ?? request.url.split('?')[0] ?? 'unknown';
-			const status_code = String(reply.statusCode);
-			const labels = { method, route, status_code };
+			const statusCode = String(reply.statusCode);
+			const labels = { method, route, status_code: statusCode };
 
 			http.duration.observe(labels, elapsedSec);
 			http.total.inc(labels);

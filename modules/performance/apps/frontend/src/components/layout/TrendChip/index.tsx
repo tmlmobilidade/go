@@ -50,7 +50,6 @@ export function TrendChip({ comparisonLabel = 'vs semana passada', comparisonPre
 		label = `${isPositive ? '+' : ''}${delta.toFixed(1)}%`;
 	} else {
 		// Fallback for missing data
-		delta = 0;
 		isPositive = true;
 		label = '0.0%';
 	}

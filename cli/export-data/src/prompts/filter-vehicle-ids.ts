@@ -17,7 +17,7 @@ export async function promptFilterByVehicleIds(): Promise<string[]> {
 		message: 'Vehicle IDs:',
 		placeholder: '1234,9876,etc...',
 		validate(value) {
-			if (value.length === 0) return;
+			if (!value?.length) return;
 			const ids = value.replace(/,$/, '').split(',').map(id => id.trim());
 			const invalidIds = ids.filter(id => !/^\d+$/.test(id));
 			if (invalidIds.length > 0) return `Estes IDs são inválidos: ${invalidIds.join(', ')}`;

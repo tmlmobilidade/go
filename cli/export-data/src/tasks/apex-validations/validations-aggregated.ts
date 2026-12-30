@@ -53,6 +53,8 @@ export async function exportValidationsAggregated({ context, groupFields, messag
 		is_passenger: true,
 	};
 
+	if (!context.dates.start || !context.dates.end) throw new Error('Start and end dates are required');
+
 	filterQuery.created_at = {
 		$gte: Dates.fromOperationalDate(context.dates.start, 'Europe/Lisbon').unix_milliseconds,
 		$lt: Dates.fromOperationalDate(context.dates.end, 'Europe/Lisbon').unix_milliseconds,
@@ -133,7 +135,7 @@ export async function exportValidationsAggregated({ context, groupFields, messag
 
 			// Add each selected group field
 			for (const field of groupFields) {
-				resultObj[field] = document[field];
+				resultObj[field] = document[field] ?? '';
 			}
 
 			// Always add validations count at the end

@@ -17,7 +17,7 @@ export async function promptFilterByPatternIds(): Promise<string[]> {
 		message: 'Pattern IDs:',
 		placeholder: '1001_0_1,1001_0_2,etc...',
 		validate(value) {
-			if (value.length === 0) return;
+			if (!value?.length) return;
 			const ids = value.replace(/,$/, '').split(',').map(id => id.trim());
 			const invalidIds = ids.filter(id => !/^\d{4}_\d_\d$/.test(id));
 			if (invalidIds.length > 0) return `Estes IDs são inválidos: ${invalidIds.join(', ')}`;

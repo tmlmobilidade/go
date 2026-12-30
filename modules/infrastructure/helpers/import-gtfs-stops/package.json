@@ -5,7 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"build": "tsc",
-		"lint": "eslint ./src && tsc --noEmit",
+		"lint": "eslint . && tsc --noEmit",
 		"lint:fix": "eslint --fix .",
 		"start": "node --import tsx src/index.ts",
 		"test": "node --import tsx --test src/import.test.ts"
@@ -24,7 +24,8 @@
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.12",
-		"tsx": "4.23.16",
-		"typescript": "6.0.3"
+		"@typescript/native": "npm:typescript@7.1.2",
+		"tsx": "4.23.18",
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

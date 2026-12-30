@@ -1,5 +1,6 @@
 /* * */
 
+import pjson from '#/package.json' with { type: 'json' };
 import { processValidation } from '@/tasks/process-validation.js';
 import { SYSTEM_CONTACT_EMAIL } from '@tmlmobilidade/go-consts-configs';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
@@ -7,7 +8,6 @@ import { sendSystemErrorEmail } from '@tmlmobilidade/go-providers-emails';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { runOnInterval } from '@tmlmobilidade/go-utils-exec';
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
-import pjson from 'pjson' with { type: 'json' };
 
 /* * */
 

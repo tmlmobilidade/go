@@ -48,8 +48,7 @@ export function PillGroup({ data, onChange, selected, size = 'md' }: PillGroupPr
 						onClick: () => {
 							if (selected?.includes(item.value)) {
 								onChange?.(selected.filter(value => value !== item.value));
-							}
-							else {
+							} else {
 								onChange?.([...(selected ?? []), item.value]);
 							}
 						},

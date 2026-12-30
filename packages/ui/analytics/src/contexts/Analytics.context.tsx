@@ -5,7 +5,7 @@
 import { type MeUser } from '@tmlmobilidade/go-types-core';
 import { createContext, type PropsWithChildren, useContext } from 'react';
 
-import { useSessionReplay } from '../hooks/use-session-replay.js';
+import { useSessionReplay } from '../hooks/use-session-replay';
 
 /* * */
 

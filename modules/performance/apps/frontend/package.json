@@ -10,14 +10,14 @@
 	"scripts": {
 		"build": "next build",
 		"dev": "next dev -p 51006",
-		"lint": "eslint ./src && tsc --noEmit",
+		"lint": "eslint . && tsc --noEmit",
 		"lint:fix": "eslint --fix .",
 		"start": "next start"
 	},
 	"dependencies": {
-		"@mantine/core": "9.9.2",
-		"@mantine/dates": "9.9.2",
-		"@tabler/icons-react": "3.63.0",
+		"@mantine/core": "9.9.3",
+		"@mantine/dates": "9.9.3",
+		"@tabler/icons-react": "3.64.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-types-core": "*",
@@ -41,6 +41,7 @@
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
-		"typescript": "6.0.3"
+		"@typescript/native": "npm:typescript@7.1.2",
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }

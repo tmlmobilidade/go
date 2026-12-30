@@ -43,10 +43,7 @@ export async function insertMany<T extends Document>(context: GoDbCollectionCont
 		// Save the new ID to the set of used IDs
 		currentlyUsedIds.add(unusedId);
 		// Add default values to the document
-		return { ...doc,
-			_id: unusedId,
-			created_at: Dates.now('utc').unix_milliseconds,
-			updated_at: Dates.now('utc').unix_milliseconds };
+		return { ...doc, _id: unusedId, created_at: Dates.now('utc').unix_milliseconds, updated_at: Dates.now('utc').unix_milliseconds };
 	});
 
 	//

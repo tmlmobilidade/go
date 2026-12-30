@@ -14,8 +14,9 @@ export function RideAnalysisMetadata() {
 	//
 	// A. Setup variables
 
-	const { data } = useRidesDetailRideData();
 	const { t } = useTranslation();
+
+	const { data } = useRidesDetailRideData();
 
 	//
 	// B. Render components
@@ -51,6 +52,4 @@ export function RideAnalysisMetadata() {
 			</Section>
 		</Collapsible>
 	);
-
-	//
 }

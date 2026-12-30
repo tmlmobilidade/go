@@ -16,15 +16,18 @@ export function createRssFeed(rawItems: RssRawItem[], options: CreateRssFeedOpti
 	//
 	// A. Create XML items
 
-	const itemsXml = rawItems.map(item => rssFeedItem({
-		contentHtml: item.contentHtml,
-		description: item.summary || item.description || '',
-		images: item.images,
-		link: item.link || '',
-		linkLabel: item.linkLabel,
-		publishDate: item.publishDate || item.publish_start_date || item.created_at ? new Date(item.publishDate || item.publish_start_date || item.created_at).toUTCString() : undefined,
-		title: item.title || '',
-	})).join('\n');
+	const itemsXml = rawItems.map((item) => {
+		const publishDate = item.publishDate || item.publish_start_date || item.created_at;
+		return rssFeedItem({
+			contentHtml: item.contentHtml,
+			description: item.summary || item.description || '',
+			images: item.images,
+			link: item.link || '',
+			linkLabel: item.linkLabel,
+			publishDate: publishDate ? new Date(publishDate).toUTCString() : undefined,
+			title: item.title || '',
+		});
+	}).join('\n');
 
 	//
 	// B. Create and return XML feed

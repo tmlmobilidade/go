@@ -153,8 +153,7 @@ export function StopSelect({ data = [], label, loading, nothingFound = 'Nenhuma 
 									<StopDisplay stopData={item} />
 								</div>
 							</Combobox.Option>
-						),
-						)}
+						))}
 				</Combobox.Options>
 			</Combobox.Dropdown>
 		</Combobox>

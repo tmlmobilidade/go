@@ -1,4 +1,4 @@
-/* * */
+/* eslint-disable @typescript-eslint/naming-convention */
 
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 import fs from 'node:fs';
@@ -21,7 +21,7 @@ export class CsvWriter<T> {
 	//
 
 	private CURRENT_BATCH_DATA: T[] = [];
-	private FILE_PATH = null;
+	private FILE_PATH: null | string = null;
 	private INCLUDE_BOM = false;
 	private INSTANCE_NAME = 'Unnamed Instance';
 	private LOGS = true;
@@ -97,7 +97,7 @@ export class CsvWriter<T> {
 
 			//
 		} catch (error) {
-			throw new Error(`Error at flush(): ${error.message}`);
+			throw new Error(`Error at flush(): ${error instanceof Error ? error.message : String(error)}`, { cause: error });
 		}
 	}
 

@@ -1,7 +1,7 @@
 /* * */
 
 import { IDatabaseService } from '@/database/database.interface.js';
-import { exec, spawn } from 'child_process';
+import { type ChildProcessWithoutNullStreams, exec, spawn } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import { Client, type ClientConfig } from 'pg';
@@ -32,14 +32,18 @@ export class PostgresService implements IDatabaseService {
 			}
 
 			// Prepare the pg_dump command arguments
+			const database = this.client.database;
+			if (database === undefined) {
+				throw new Error('PostgreSQL database name is not configured');
+			}
 			const args = [
-				'--dbname', this.client.database,
+				'--dbname', database,
 				'--format', 'custom',
 				'--file', outputPath,
 			];
 
 			// Spawn the pg_dump process
-			const dump = spawn('pg_dump', args);
+			const dump: ChildProcessWithoutNullStreams = spawn('pg_dump', args, { stdio: 'pipe' });
 
 			dump.stdout.on('data', (data) => {
 				console.log(`pg_dump stdout: ${data}`);
