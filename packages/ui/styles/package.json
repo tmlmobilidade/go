@@ -53,9 +53,8 @@
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
-		"@typescript/native": "npm:typescript@7.1.2",
+		"typescript": "7.1.2",
 		"postcss": "8.5.35",
-		"tsx": "4.23.18",
-		"typescript": "npm:@typescript/typescript6@6.0.2"
+		"tsx": "4.23.18"
 	}
 }
