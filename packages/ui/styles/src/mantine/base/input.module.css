@@ -1,17 +1,4 @@
 /* * */
-/* ROOT */
-
-.root,
-.wrapper {
-	--input-size: 36px;
-	--input-height: 36px;
-	--input-bg: var(--color-system-background-100);
-	width: 100%;
-	min-width: 200px;
-	overflow: visible;
-}
-
-/* * */
 /* INPUT */
 
 .input {
@@ -33,11 +20,6 @@ button.input {
 	overflow: hidden;
 }
 
-.placeholder {
-	min-width: 0;
-}
-
-.placeholder,
 .input::placeholder {
 	color: var(--color-system-text-300);
 	text-overflow: ellipsis;
@@ -50,11 +32,16 @@ button.input {
 	background-color: unset;
 }
 
-
 /* * */
 /* WRAPPER */
 
 .wrapper {
+	--input-size: 36px;
+	--input-height: 36px;
+	--input-bg: var(--color-system-background-100);
+	width: 100%;
+	min-width: 200px;
+	overflow: visible;
 	background-color: var(--input-bg);
 	border: 2px solid var(--color-system-border-100);
 	border-radius: 4px;
@@ -78,35 +65,9 @@ button.input {
 	opacity: 0.5;
 }
 
-
 /* * */
 /* SECTION */
 
 .section {
 	color: var(--color-system-text-300);
-}
-
-
-/* * */
-/* LABEL */
-
-.label {
-	padding: 0;
-	margin: 0;
-	font-size: var(--font-size-md);
-	font-weight: var(--font-weight-medium);
-	line-height: var(--font-line-height);
-	color: var(--color-system-text-100);
-}
-
-/* * */
-/* DESCRIPTION */
-
-.description {
-	padding: 0;
-	margin: 0;
-	font-size: var(--font-size-sm);
-	font-weight: var(--font-weight-medium);
-	line-height: var(--font-line-height);
-	color: var(--color-system-text-200);
 }

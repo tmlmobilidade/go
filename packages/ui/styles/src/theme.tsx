@@ -26,6 +26,8 @@ import { IconCaretLeftFilled } from '@tabler/icons-react';
 /* * */
 
 import DropdownBase from './mantine/base/dropdown.module.css';
+import InputPlaceholderBase from './mantine/base/input-placeholder.module.css';
+import InputWrapperBase from './mantine/base/input-wrapper.module.css';
 import InputBase from './mantine/base/input.module.css';
 import MultiSelectBase from './mantine/base/multi-select-input.module.css';
 
@@ -147,6 +149,18 @@ export const themeData: MantineThemeOverride = createTheme({
 			},
 			defaultProps: {
 				variant: 'subtle',
+			},
+		}),
+
+		InputPlaceholder: Input.Placeholder.extend({
+			classNames: {
+				...InputPlaceholderBase,
+			},
+		}),
+
+		InputWrapper: Input.Wrapper.extend({
+			classNames: {
+				...InputWrapperBase,
 			},
 		}),
 
