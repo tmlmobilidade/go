@@ -12,7 +12,7 @@ import { Tag } from '../Tag';
 /* * */
 
 interface AgencyTagProps {
-	agencyId: string
+	agencyId: null | string | undefined
 	copyOnClick?: boolean
 	data: Partial<Pick<Agency, '_id' | 'code' | 'name' | 'short_name'>>[]
 	showCode?: boolean

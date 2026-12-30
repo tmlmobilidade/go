@@ -12,7 +12,7 @@ import styles from './styles.module.css';
 export interface IdTagProps {
 	copyOnClick?: boolean
 	displayId?: string
-	id?: string
+	id?: null | string
 }
 
 /* * */
