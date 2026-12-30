@@ -40,7 +40,7 @@
 	],
 	"dependencies": {
 		"@amplitude/analytics-browser": "2.55.3",
-		"@amplitude/plugin-session-replay-browser": "1.40.0",
+		"@amplitude/plugin-session-replay-browser": "1.40.1",
 		"@tmlmobilidade/go-types-core": "*",
 		"react": "19.3.1"
 	},

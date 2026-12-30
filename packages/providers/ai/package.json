@@ -33,8 +33,8 @@
 		"lint:fix": "eslint --fix"
 	},
 	"dependencies": {
-		"oci-common": "2.150.0",
-		"oci-generativeaiinference": "2.150.0"
+		"oci-common": "2.150.1",
+		"oci-generativeaiinference": "2.150.1"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
