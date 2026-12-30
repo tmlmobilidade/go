@@ -1,3 +1,6 @@
 {
-	"extends": "@tmlmobilidade/go-utils-tsconfig/src/packages.json"
+	"extends": "@tmlmobilidade/go-utils-tsconfig/src/packages.json",
+	"compilerOptions": {
+		"strictNullChecks": false
+	}
 }

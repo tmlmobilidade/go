@@ -1,7 +1,21 @@
 {
 	"$schema": "https://json.schemastore.org/tsconfig",
 	"compilerOptions": {
-		"declaration": true
+		"declaration": true,
+		"lib": ["ES2022"],
+		"module": "NodeNext",
+		"outDir": "${configDir}/dist",
+		"paths": {
+			"@/*": ["${configDir}/src/*"]
+		},
+		"rootDir": "${configDir}/src",
+		"strictNullChecks": true,
+		"types": ["node"]
 	},
-	"extends": "./nodejs.json"
+	"exclude": [
+		"${configDir}/node_modules",
+		"${configDir}/dist"
+	],
+	"extends": "./base.json",
+	"include": ["${configDir}/src"]
 }

@@ -244,6 +244,7 @@ export class Dates {
 			return calendarJson;
 		} catch (error) {
 			console.error('Error fetching calendar data:', error);
+			return [];
 		}
 	}
 

@@ -21,7 +21,7 @@ export class CsvWriter<T> {
 	//
 
 	private CURRENT_BATCH_DATA: T[] = [];
-	private FILE_PATH = null;
+	private FILE_PATH: null | string = null;
 	private INCLUDE_BOM = false;
 	private INSTANCE_NAME = 'Unnamed Instance';
 	private LOGS = true;
