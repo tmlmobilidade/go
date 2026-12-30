@@ -11,7 +11,8 @@ import { exportAgencyFile } from './writers/agency.js';
 import { exportCalendarAssignmentsAndDayTypesFile } from './writers/calendar_assignments_and_day_types.js';
 import { exportCalendarDatesFile } from './writers/calendar_dates.js';
 import { exportRoutesFile } from './writers/routes.js';
-import { exportShapesAndExtFile } from './writers/shapes-and-Ext.js';
+import { exportShapesExtFile } from './writers/shapes-ext.js';
+import { exportShapesFile } from './writers/shapes.js';
 import { exportStopTimesFile } from './writers/stop-times.js';
 import { exportStopsFile } from './writers/stops.js';
 import { exportStopsToCanvasExtFile } from './writers/stops_to_canvas_ext.js';
@@ -70,7 +71,8 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 		exportCalendarAssignmentsAndDayTypesFile(stepsContext, gtfsSqlTables, properties),
 		exportTripsFile(stepsContext, gtfsSqlTables),
 		exportStopTimesFile(stepsContext, gtfsSqlTables),
-		exportShapesAndExtFile(stepsContext, gtfsSqlTables),
+		exportShapesFile(stepsContext, gtfsSqlTables),
+		exportShapesExtFile(stepsContext, gtfsSqlTables),
 		exportStopsFile(stepsContext, gtfsSqlTables),
 		exportStopsToCanvasExtFile(stepsContext, gtfsSqlTables, properties),
 	]);
