@@ -1,5 +1,7 @@
 'use client';
 
+import { uiComponentsResources } from '@tmlmobilidade/go-ui-components/i18n';
+
 import namespaceAlertsEn from './namespaces/alerts/en.json' with { type: 'json' };
 import namespaceAlertsEs from './namespaces/alerts/es.json' with { type: 'json' };
 import namespaceAlertsPt from './namespaces/alerts/pt.json' with { type: 'json' };
@@ -32,6 +34,7 @@ import namespaceStatusPt from './namespaces/status/pt.json' with { type: 'json' 
  * connects the i18n system to the actual translation strings.
  */
 export const i18nResourceKeysPtShared = {
+	...uiComponentsResources.pt,
 	shared: {
 		alerts: namespaceAlertsPt,
 		components: namespaceComponentsPt,
@@ -48,6 +51,7 @@ export const i18nResourceKeysPtShared = {
  * Resource keys for i18n translations in Spanish.
  */
 export const i18nResourceKeysEsShared = {
+	...uiComponentsResources.es,
 	shared: {
 		alerts: namespaceAlertsEs,
 		components: namespaceComponentsEs,
@@ -64,6 +68,7 @@ export const i18nResourceKeysEsShared = {
  * Resource keys for i18n translations in English.
  */
 export const i18nResourceKeysEnShared = {
+	...uiComponentsResources.en,
 	shared: {
 		alerts: namespaceAlertsEn,
 		components: namespaceComponentsEn,
