@@ -1,6 +1,6 @@
 /* * */
 
-import { AnyBulkWriteOperation, BulkWriteOptions, BulkWriteResult, Collection, CreateIndexesOptions, Db, Document, Filter, FindOptions, InsertOneOptions, isSameIndex, type OptionalUnlessRequiredId, prepareMongoIndexOptions, SimplifiedMongoIndex, WithId } from '@tmlmobilidade/go-clients-mongo';
+import { AnyBulkWriteOperation, BulkWriteOptions, BulkWriteResult, Collection, Db, Document, Filter, FindOptions, InsertOneOptions, isSameIndex, type OptionalUnlessRequiredId, prepareMongoIndexOptions, SimplifiedMongoIndex, WithId } from '@tmlmobilidade/go-clients-mongo';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { z } from 'zod';
 
@@ -206,7 +206,7 @@ export class MongoInterfaceTemplate<T extends Document, TCreate> {
 			// Create indexes (log only when something is actually added)
 			for (const idx of indexesToCreate) {
 				Logger.info({ message: `MONGODB [${this.collectionName}]: Creating index on keys ${JSON.stringify(idx.key)} with options ${JSON.stringify(prepareMongoIndexOptions(idx))}.` });
-				await this.collection.createIndex(idx.key, prepareMongoIndexOptions(idx) as CreateIndexesOptions);
+				await this.collection.createIndex(idx.key, prepareMongoIndexOptions(idx));
 				Logger.success(`MONGODB [${this.collectionName}]: Created index on keys ${JSON.stringify(idx.key)}.`);
 			}
 		} catch (error) {
