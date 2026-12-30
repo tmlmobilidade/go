@@ -11,7 +11,6 @@ import { HolidaysPermissionResourcesSchema } from './scopes/holidays/resources.j
 import { LinesPermissionResourcesSchema } from './scopes/lines/resources.js';
 import { PlansPermissionResourcesSchema } from './scopes/plans/resources.js';
 import { RidesPermissionResourcesSchema } from './scopes/rides/resources.js';
-import { SamsPermissionResourcesSchema } from './scopes/sams/resources.js';
 import { SchoolsPermissionResourcesSchema } from './scopes/schools/resources.js';
 import { StopsPermissionResourcesSchema } from './scopes/stops/resources.js';
 import { TypologiesPermissionResourcesSchema } from './scopes/typologies/resources.js';
@@ -30,7 +29,6 @@ export const PermissionsResourcesSchema = AlertsPermissionResourcesSchema
 	.extend(LinesPermissionResourcesSchema)
 	.extend(PlansPermissionResourcesSchema)
 	.extend(RidesPermissionResourcesSchema)
-	.extend(SamsPermissionResourcesSchema)
 	.extend(SchoolsPermissionResourcesSchema)
 	.extend(StopsPermissionResourcesSchema)
 	.extend(TypologiesPermissionResourcesSchema)
