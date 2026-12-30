@@ -1,7 +1,7 @@
 'use client';
 
 import { type GtfsValidationOutputMessage } from '@tmlmobilidade/go-types-gtfs-validator';
-import { TagGroup, type TagProps } from '@tmlmobilidade/ui';
+import { TagGroup, type TagProps } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 /* * */

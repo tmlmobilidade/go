@@ -1,8 +1,9 @@
 'use client';
 
 import { useRuleCreateContext } from '@/components/patterns/rules/create/RuleCreate.context';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { getCompactMonthOptions } from '@tmlmobilidade/go-utils-dates';
-import { Section, SegmentedMultiSelect, Text, useLocaleContext } from '@tmlmobilidade/ui';
+import { SegmentedMultiSelect, Text, useLocaleContext } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 /* * */

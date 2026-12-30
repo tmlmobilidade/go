@@ -2,7 +2,8 @@
 
 import { useRidesDetailVehicleEventsData } from '@/components/rides/detail/shared/use-rides-detail-vehicle-events-data';
 import { IconPlayerPauseFilled, IconPlayerPlayFilled } from '@tabler/icons-react';
-import { Button, Section, Slider } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, Slider } from '@tmlmobilidade/ui';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /* * */

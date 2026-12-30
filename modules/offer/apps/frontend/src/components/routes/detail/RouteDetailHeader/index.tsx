@@ -4,7 +4,8 @@ import { OfferBreadcrumbs } from '@/components/common/OfferBreadcrumbs';
 import { useRouteDetailContext } from '@/components/routes/detail/RouteDetail.context';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { CloseButton, DeleteButton, HasPermission, keepUrlParams, LockButton, Section, Toolbar, UpdateButton } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { CloseButton, DeleteButton, HasPermission, keepUrlParams, LockButton, Toolbar, UpdateButton } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 

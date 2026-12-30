@@ -2,8 +2,9 @@
 
 import { IconExternalLink, IconLink, IconTrash } from '@tabler/icons-react';
 import { type AnnotationSource, AnnotationSourceSchema, AnnotationSourceUrlSchema } from '@tmlmobilidade/go-types-dates';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { createValidationResolver } from '@tmlmobilidade/go-utils-validation';
-import { Button, Section, Text, TextInput } from '@tmlmobilidade/ui';
+import { Button, Text, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

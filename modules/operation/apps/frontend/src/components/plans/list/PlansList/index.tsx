@@ -6,8 +6,9 @@ import { PlansListCellFeedDates } from '@/components/plans/list/table/PlansListC
 import { usePlansAgenciesData } from '@/components/plans/shared/use-plans-agencies-data';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type PlansListItem } from '@tmlmobilidade/go-operation-pckg-types';
+import { AgencyTag, IdTag } from '@tmlmobilidade/go-ui-components';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { AgencyTag, DataTable, type DataTableColumn, ErrorDisplay, IdTag, Pane, ProcessingStatusDisplay } from '@tmlmobilidade/ui';
+import { DataTable, type DataTableColumn, ErrorDisplay, Pane, ProcessingStatusDisplay } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
 import { useParams, useRouter } from 'next/navigation';
 

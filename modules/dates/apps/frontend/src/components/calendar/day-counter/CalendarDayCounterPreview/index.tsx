@@ -2,7 +2,8 @@
 
 import { useCalendarDayCounterContext } from '@/components/calendar/day-counter/CalendarDayCounter.context';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { buildCalendarScheduleRuleImpactEvents, CalendarSchedule, isCalendarSchedulePayload, type ScheduleEventData, Surface, useLocaleContext } from '@tmlmobilidade/ui';
+import { Surface } from '@tmlmobilidade/go-ui-components';
+import { buildCalendarScheduleRuleImpactEvents, CalendarSchedule, isCalendarSchedulePayload, type ScheduleEventData, useLocaleContext } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 
 import styles from './styles.module.css';

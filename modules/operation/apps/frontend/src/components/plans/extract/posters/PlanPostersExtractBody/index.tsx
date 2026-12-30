@@ -1,7 +1,8 @@
 'use client';
 
+import { MultiSelect, Section, Select } from '@tmlmobilidade/go-ui-components';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { DateInput, Divider, MultiSelect, Section, SegmentedControl, Select } from '@tmlmobilidade/ui';
+import { DateInput, Divider, SegmentedControl } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

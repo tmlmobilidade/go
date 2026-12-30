@@ -2,7 +2,7 @@
 
 import { Dates } from '@tmlmobilidade/dates';
 import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
-import { Label } from '@tmlmobilidade/ui';
+import { Label } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 
 /* * */

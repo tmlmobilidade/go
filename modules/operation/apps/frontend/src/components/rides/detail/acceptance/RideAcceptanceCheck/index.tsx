@@ -2,7 +2,8 @@
 
 import { IconChevronDown } from '@tabler/icons-react';
 import { type RideAcceptance } from '@tmlmobilidade/go-types-operation';
-import { GradeStatusDisplay, Tag, Text } from '@tmlmobilidade/ui';
+import { Tag } from '@tmlmobilidade/go-ui-components';
+import { GradeStatusDisplay, Text } from '@tmlmobilidade/ui';
 import { type PropsWithChildren } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -2,7 +2,7 @@
 
 import { IconSteeringWheelFilled } from '@tabler/icons-react';
 import { type Ride } from '@tmlmobilidade/go-types-operation';
-import { TagGroup, TagProps } from '@tmlmobilidade/ui';
+import { TagGroup, TagProps } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 
 /* * */

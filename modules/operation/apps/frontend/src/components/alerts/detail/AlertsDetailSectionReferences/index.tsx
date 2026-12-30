@@ -1,7 +1,8 @@
 'use client';
 
 import { type Alert, AlertReferenceTypeValues } from '@tmlmobilidade/go-types-operation';
-import { Collapsible, LoadingSection, NoDataLabel, Section, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, LoadingSection, NoDataLabel, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

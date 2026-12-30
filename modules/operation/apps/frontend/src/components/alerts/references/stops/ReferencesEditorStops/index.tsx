@@ -1,7 +1,8 @@
 'use client';
 
 import { IconPlus } from '@tabler/icons-react';
-import { Button, LoadingSection, NoDataLabel, Section, Surface } from '@tmlmobilidade/ui';
+import { Section, Surface } from '@tmlmobilidade/go-ui-components';
+import { Button, LoadingSection, NoDataLabel } from '@tmlmobilidade/ui';
 
 import { useReferencesEditorContext } from '../../shared/ReferencesEditor.context';
 import { ReferencesEditorStopsItem } from '../ReferencesEditorStopsItem';

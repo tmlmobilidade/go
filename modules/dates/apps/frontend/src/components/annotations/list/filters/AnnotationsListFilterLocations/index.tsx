@@ -1,6 +1,7 @@
 'use client';
 
-import { Button, FilterWrapper, LocationsSelect, Section } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, FilterWrapper, LocationsSelect } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { ANNOTATIONS_WITHOUT_LOCATIONS, useAnnotationsListFilterLocations } from './use-annotations-list-filter-locations';

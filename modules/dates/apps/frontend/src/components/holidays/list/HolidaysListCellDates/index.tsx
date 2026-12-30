@@ -1,8 +1,8 @@
 /* * */
 
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
+import { TagGroup, type TagProps } from '@tmlmobilidade/go-ui-components';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { TagGroup, type TagProps } from '@tmlmobilidade/ui';
 
 /* * */
 

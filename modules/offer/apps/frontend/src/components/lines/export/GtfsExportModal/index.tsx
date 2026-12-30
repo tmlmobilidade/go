@@ -4,7 +4,8 @@ import { LinesListContextProvider, useLinesListContext } from '@/components/line
 import { GtfsExportModalContextProvider, useGtfsExportModalContext } from '@/contexts/GtfsExport.context';
 import { IconFileDownload } from '@tabler/icons-react';
 import { type LinesMode } from '@tmlmobilidade/go-types-offer';
-import { Button, Checkbox, CloseButton, closeModal, DateInput, Divider, Grid, Label, MeContextProvider, MultiSelect, NumberInput, openModal, Section, SegmentedControl, Spacer, Toolbar } from '@tmlmobilidade/ui';
+import { Label, MultiSelect, Section } from '@tmlmobilidade/go-ui-components';
+import { Button, Checkbox, CloseButton, closeModal, DateInput, Divider, Grid, MeContextProvider, NumberInput, openModal, SegmentedControl, Spacer, Toolbar } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

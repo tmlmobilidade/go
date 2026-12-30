@@ -7,7 +7,8 @@ import { useStopsDetailContext } from '@/components/stops/detail/StopsDetail.con
 import { StopsDetailAlerts } from '@/components/stops/detail/StopsDetailAlerts';
 import { StopsDetailViewHeader } from '@/components/stops/detail/StopsDetailViewHeader';
 import { StopsDetailViewTimetable } from '@/components/stops/detail/StopsDetailViewTimetable';
-import { Divider, Section } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Divider } from '@tmlmobilidade/ui';
 
 /* * */
 

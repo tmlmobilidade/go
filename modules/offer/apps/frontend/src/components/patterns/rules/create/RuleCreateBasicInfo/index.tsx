@@ -7,7 +7,8 @@ import { RuleCreatePeriods } from '@/components/patterns/rules/create/RuleCreate
 import { RuleCreateSchedule } from '@/components/patterns/rules/create/RuleCreateSchedule';
 import { RuleCreateWeekdays } from '@/components/patterns/rules/create/RuleCreateWeekdays';
 import { hhmm } from '@tmlmobilidade/go-types-offer';
-import { Divider, Section, StandardFormController, Switch, Text } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Divider, StandardFormController, Switch, Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

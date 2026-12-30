@@ -7,7 +7,8 @@ import { useRidesDetailApexValidationsData } from '@/components/rides/detail/sha
 import { useRidesDetailHashedTripData } from '@/components/rides/detail/shared/use-rides-detail-hashed-trip-data';
 import { type SimplifiedApexBankingTap, type SimplifiedApexOnBoardRefund, type SimplifiedApexOnBoardSale, type SimplifiedApexValidation } from '@tmlmobilidade/go-types-apex';
 import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
-import { Collapsible, DataTable, DataTableColumn, DataTableScroller, IdTag, Label, NumberDisplay, Section, UnixMillisecondsDisplay } from '@tmlmobilidade/ui';
+import { IdTag, Label, Section } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, DataTable, DataTableColumn, DataTableScroller, NumberDisplay, UnixMillisecondsDisplay } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

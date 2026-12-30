@@ -1,7 +1,7 @@
 /* * */
 
 import { useRoutesDetailData } from '@/components/routes/detail/use-routes-detail-data';
-import { Tag } from '@tmlmobilidade/ui';
+import { Tag } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 

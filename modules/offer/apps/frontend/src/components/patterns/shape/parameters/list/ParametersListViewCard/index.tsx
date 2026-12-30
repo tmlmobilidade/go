@@ -4,7 +4,8 @@ import { usePatternDetailContext } from '@/components/patterns/detail/PatternDet
 import { StopsParameterExtended } from '@/utils/stops-parameters';
 import { IconArrowRight } from '@tabler/icons-react';
 import { StopsParameter } from '@tmlmobilidade/go-types-offer';
-import { IconButton, Section, Text } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { IconButton, Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

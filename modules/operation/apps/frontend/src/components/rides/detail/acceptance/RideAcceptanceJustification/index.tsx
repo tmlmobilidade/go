@@ -2,7 +2,8 @@
 
 import { type RideAcceptance, RideAcceptanceStatusSchema } from '@tmlmobilidade/go-types-operation';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { HasPermission, Label, Section, Surface } from '@tmlmobilidade/ui';
+import { Label, Section, Surface } from '@tmlmobilidade/go-ui-components';
+import { HasPermission } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import acceptanceStyles from '../RideAcceptance/styles.module.css';

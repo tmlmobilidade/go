@@ -1,7 +1,7 @@
 /* * */
 
 import { type SimplifiedApexValidation } from '@tmlmobilidade/go-types-apex';
-import { Tag } from '@tmlmobilidade/ui';
+import { Tag } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 

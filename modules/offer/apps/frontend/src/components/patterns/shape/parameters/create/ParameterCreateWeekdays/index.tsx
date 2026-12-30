@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next';
 /* * */
 
 import { useParameterCreateContext } from '@/components/patterns/shape/parameters/create/ParameterCreate.context';
-import { Section, SelectChipGroup, Text, WeekdaySelector } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { SelectChipGroup, Text, WeekdaySelector } from '@tmlmobilidade/ui';
 
 /* * */
 

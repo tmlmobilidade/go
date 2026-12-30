@@ -1,6 +1,7 @@
 'use client';
 
-import { Button, Grid, Section } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, Grid } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { closeStopsCreateModal } from '../StopsCreate.modal';

@@ -7,7 +7,8 @@ import { type PlansListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type Extraction, type OperationPostersV1ExtractionCreate, type OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
 import { filterPermissionResourceValues, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { type OperationalDateInt } from '@tmlmobilidade/go-types-shared';
-import { fetchApiData, openExtractionsListModal, type SelectDataItem, useForm, type UseFormReturnType, useMePermissions, useToast } from '@tmlmobilidade/ui';
+import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
+import { fetchApiData, openExtractionsListModal, useForm, type UseFormReturnType, useMePermissions, useToast } from '@tmlmobilidade/ui';
 import { createContext, type PropsWithChildren, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 import { closePlanPostersExtractModal } from './PlanPostersExtract.modal';

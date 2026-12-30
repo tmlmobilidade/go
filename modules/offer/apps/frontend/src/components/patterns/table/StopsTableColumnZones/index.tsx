@@ -3,7 +3,8 @@
 import { usePatternDetailContext } from '@/components/patterns/detail/PatternDetail.context';
 import { useZonesData } from '@/components/zones/shared/use-zones-data';
 import { IconRotate2, IconTicket } from '@tabler/icons-react';
-import { IconButton, MultiSelect, StandardFormController } from '@tmlmobilidade/ui';
+import { MultiSelect } from '@tmlmobilidade/go-ui-components';
+import { IconButton, StandardFormController } from '@tmlmobilidade/ui';
 
 import styles from '../styles.module.css';
 

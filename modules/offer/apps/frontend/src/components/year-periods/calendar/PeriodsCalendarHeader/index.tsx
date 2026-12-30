@@ -3,7 +3,8 @@
 import { getPeriodsDateCoverage } from '@/components/year-periods/shared/periods-date-coverage';
 import { IconAlertTriangle, IconCheck } from '@tabler/icons-react';
 import { type CalendarDate } from '@tmlmobilidade/go-types-shared';
-import { ScheduleHeader, Tag, Text, Tooltip, useLocaleContext } from '@tmlmobilidade/ui';
+import { Tag, Tooltip } from '@tmlmobilidade/go-ui-components';
+import { ScheduleHeader, Text, useLocaleContext } from '@tmlmobilidade/ui';
 import { type CalendarScheduleSources } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

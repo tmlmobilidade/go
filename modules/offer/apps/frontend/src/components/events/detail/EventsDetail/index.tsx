@@ -1,6 +1,7 @@
 'use client';
 
-import { ErrorDisplay, Grid, LoadingOverlay, Pane, Section } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { ErrorDisplay, Grid, LoadingOverlay, Pane } from '@tmlmobilidade/ui';
 
 import { EventsDatesSelector } from '../EventsDatesSelector';
 import { EventsDetailBasicInfo } from '../EventsDetailBasicInfo';

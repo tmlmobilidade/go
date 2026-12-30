@@ -8,7 +8,8 @@ import { LinesDetailAlerts } from '@/components/lines/detail/LinesDetailAlerts';
 import { LinesDetailPath } from '@/components/lines/detail/LinesDetailPath';
 import { LinesDetailToolbar } from '@/components/lines/detail/LinesDetailToolbar';
 import { LinesDetailViewHeader } from '@/components/lines/detail/LinesDetailViewHeader';
-import { Divider, Section, Space } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Divider, Space } from '@tmlmobilidade/ui';
 
 /* * */
 

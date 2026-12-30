@@ -2,7 +2,8 @@
 
 import { AgencyDisplay } from '@/components/common/AgencyDisplay';
 import { useValidationsDetailContext } from '@/components/validations/detail/ValidationsDetailForm.context';
-import { Collapsible, Section } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Collapsible } from '@tmlmobilidade/ui';
 
 /* * */
 

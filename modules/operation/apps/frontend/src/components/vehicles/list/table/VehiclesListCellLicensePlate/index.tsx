@@ -1,7 +1,7 @@
 /* * */
 
 import { formatLicensePlate } from '@/utils/formatLicencePlate';
-import { Tag } from '@tmlmobilidade/ui';
+import { Tag } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 

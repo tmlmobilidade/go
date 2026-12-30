@@ -1,7 +1,8 @@
 'use client';
 
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { NoDataLabel, Pane, Surface, useMeContext } from '@tmlmobilidade/ui';
+import { Surface } from '@tmlmobilidade/go-ui-components';
+import { NoDataLabel, Pane, useMeContext } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 
 import { AlertCreateFooter } from '../../create/AlertCreateFooter';

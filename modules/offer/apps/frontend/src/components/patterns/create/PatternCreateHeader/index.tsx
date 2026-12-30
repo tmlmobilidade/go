@@ -3,7 +3,8 @@
 import { usePatternCreateContext } from '@/components/patterns/create/PatternCreate.context';
 import { closeCreatePatternModal } from '@/components/patterns/create/PatternCreate.modal';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { CloseButton, CreateButton, HasPermission, Label, Spacer, Tag, Toolbar, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Label, Tag } from '@tmlmobilidade/go-ui-components';
+import { CloseButton, CreateButton, HasPermission, Spacer, Toolbar, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 /* * */

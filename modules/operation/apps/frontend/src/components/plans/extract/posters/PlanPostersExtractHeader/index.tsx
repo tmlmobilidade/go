@@ -1,7 +1,8 @@
 'use client';
 
 import { IconFileTypePdf } from '@tabler/icons-react';
-import { Button, CloseButton, Label, Spacer, Toolbar } from '@tmlmobilidade/ui';
+import { Label } from '@tmlmobilidade/go-ui-components';
+import { Button, CloseButton, Spacer, Toolbar } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { usePlanPostersExtractFormContext } from '../PlanPostersExtract.context';

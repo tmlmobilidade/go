@@ -4,7 +4,8 @@ import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type TypologiesFareItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { FARE_PAYMENT_METHOD } from '@tmlmobilidade/go-types-offer';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
-import { fetchApiData, type SelectDataItem } from '@tmlmobilidade/ui';
+import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
+import { fetchApiData } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import useSWR from 'swr';
 

@@ -4,7 +4,8 @@ import { usePatternDetailContext } from '@/components/patterns/detail/PatternDet
 import { RulesListView } from '@/components/patterns/rules/list/RulesListView';
 import { RulesScheduleView } from '@/components/patterns/rules/list/RulesScheduleView';
 import { IconEye, IconPlus } from '@tabler/icons-react';
-import { Button, Collapsible, Section, SegmentedControl } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, Collapsible, SegmentedControl } from '@tmlmobilidade/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

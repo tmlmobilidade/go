@@ -8,7 +8,8 @@ import { RulePreviewCalendar } from '@/components/patterns/rules/create/RulePrev
 import { RulesDrawerLayout } from '@/components/patterns/rules/shared/RulesDrawerLayout';
 import { RuleTimepointCount } from '@/components/patterns/rules/shared/RuleTimepointCount';
 import { RuleLabelTag } from '@/components/shared/rules/RuleLabelTag';
-import { CalendarAffectedDaysCount, Surface } from '@tmlmobilidade/ui';
+import { Surface } from '@tmlmobilidade/go-ui-components';
+import { CalendarAffectedDaysCount } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

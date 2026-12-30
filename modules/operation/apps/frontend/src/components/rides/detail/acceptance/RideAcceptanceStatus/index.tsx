@@ -6,7 +6,8 @@ import { IconCheck, IconClock, IconEdit } from '@tabler/icons-react';
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type RideAcceptance, RideAcceptanceStatusSchema } from '@tmlmobilidade/go-types-operation';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { fetchApiData, IconButton, Section, Select, Tag, useHandleAction, useMePermissions } from '@tmlmobilidade/ui';
+import { Section, Select, Tag } from '@tmlmobilidade/go-ui-components';
+import { fetchApiData, IconButton, useHandleAction, useMePermissions } from '@tmlmobilidade/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

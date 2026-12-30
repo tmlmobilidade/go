@@ -2,8 +2,9 @@
 
 import { useCalendarDayCounterContext } from '@/components/calendar/day-counter/CalendarDayCounter.context';
 import { type IsoWeekday, WEEKDAYS } from '@tmlmobilidade/go-types-shared';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { getCompactWeekdayOptions } from '@tmlmobilidade/go-utils-dates';
-import { Section, SelectChipGroup, Text, useLocaleContext, WeekdaySelector } from '@tmlmobilidade/ui';
+import { SelectChipGroup, Text, useLocaleContext, WeekdaySelector } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

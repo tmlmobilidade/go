@@ -1,8 +1,8 @@
 /* * */
 
 import { usePlanDetailContext } from '@/components/plans/detail/PlanDetailForm.context';
+import { Label, Section, UserTag } from '@tmlmobilidade/go-ui-components';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { Label, Section, UserTag } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 
 /* * */

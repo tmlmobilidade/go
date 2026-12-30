@@ -7,7 +7,8 @@ import { openGtfsImportModal } from '@/components/patterns/detail/PatternDetailS
 import { ShapeEditorModal } from '@/components/patterns/shape/shape-editor/ShapeEditor.modal';
 import { IconFileZip, IconShape } from '@tabler/icons-react';
 import { type PatternsDetail } from '@tmlmobilidade/go-offer-pckg-types';
-import { Button, Collapsible, Grid, MapOverlayPatternShape, MapView, Section, useToast } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, Collapsible, Grid, MapOverlayPatternShape, MapView, useToast } from '@tmlmobilidade/ui';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

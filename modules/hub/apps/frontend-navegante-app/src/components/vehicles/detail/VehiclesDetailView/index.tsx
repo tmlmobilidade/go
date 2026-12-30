@@ -9,8 +9,9 @@ import { useVehiclePatternData } from '@/components/vehicles/use-vehicle-pattern
 import { useBottomSheet } from '@/hooks/bottom-sheet/useBottomSheet';
 import { getAgencyLogo } from '@/lib/agency-catalog';
 import { findVehicleLine, getVehiclePatternId } from '@/utils/transit/vehicle-detail';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { LineBadge, LineName, Section, Skeleton } from '@tmlmobilidade/ui';
+import { LineBadge, LineName, Skeleton } from '@tmlmobilidade/ui';
 import Image from 'next/image';
 import { type KeyboardEvent, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
