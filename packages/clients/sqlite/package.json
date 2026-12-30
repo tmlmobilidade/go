@@ -41,8 +41,8 @@
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/better-sqlite3": "9.6.0",
 		"@types/node": "26.6.12",
-		"resolve-tspaths": "0.8.23",
 		"@typescript/native": "npm:typescript@7.0.2",
+		"resolve-tspaths": "0.8.23",
 		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }
