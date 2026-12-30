@@ -11,16 +11,16 @@ import { type OperationalDateInt, OperationalDateIntSchema, toCalendarDate } fro
 export interface DateInputProps extends Omit<MantineDateInputProps, 'defaultValue' | 'onChange' | 'size' | 'type' | 'value'> {
 
 	/**
-	 * Left section of the input.
-	 * @default <IconCalendar size={20} />
-	 */
-	leftSection?: React.ReactNode
-
-	/**
 	 * The default value of the input.
 	 * Use this field for uncontrolled components.
 	 */
 	defaultValue?: null | OperationalDateInt
+
+	/**
+	 * Left section of the input.
+	 * @default <IconCalendar size={20} />
+	 */
+	leftSection?: React.ReactNode
 
 	/**
 	 * Callback fired when the date is changed.
@@ -45,9 +45,10 @@ function toMantineDate(value: null | OperationalDateInt | undefined): null | str
 	return toCalendarDate(value);
 }
 
-/* * */
-
-export function DateInput({ leftSection = <IconCalendar size={20} />, defaultValue, value, onChange, ...props }: DateInputProps) {
+/**
+ * @deprecated Use the new DateInput component from `@tmlmobilidade/go-ui-components` package instead.
+ */
+export function DateInput({ defaultValue, leftSection = <IconCalendar size={20} />, onChange, value, ...props }: DateInputProps) {
 	//
 
 	//
@@ -68,8 +69,7 @@ export function DateInput({ leftSection = <IconCalendar size={20} />, defaultVal
 		try {
 			onChange(OperationalDateIntSchema.parse(mantineValue));
 			return;
-		}
-		catch (error) {
+		} catch (error) {
 			console.error('DateInput: Invalid date format', error);
 			onChange(null);
 			return;
@@ -89,6 +89,4 @@ export function DateInput({ leftSection = <IconCalendar size={20} />, defaultVal
 			type="default"
 		/>
 	);
-
-	//
 }

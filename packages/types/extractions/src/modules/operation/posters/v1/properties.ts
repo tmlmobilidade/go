@@ -20,15 +20,15 @@ export const OperationPostersV1ExtractionPropertiesSchema = z.object({
 	start_date: OperationalDateIntSchema,
 
 	template_dates: z.object({
-		esc_dom: OperationalDateIntSchema.nullable().default(null),
-		esc_du: OperationalDateIntSchema.nullable().default(null),
-		esc_sab: OperationalDateIntSchema.nullable().default(null),
-		fer_dom: OperationalDateIntSchema.nullable().default(null),
-		fer_du: OperationalDateIntSchema.nullable().default(null),
-		fer_sab: OperationalDateIntSchema.nullable().default(null),
-		ver_dom: OperationalDateIntSchema.nullable().default(null),
-		ver_du: OperationalDateIntSchema.nullable().default(null),
-		ver_sab: OperationalDateIntSchema.nullable().default(null),
+		esc_dom: z.array(OperationalDateIntSchema).default([]),
+		esc_du: z.array(OperationalDateIntSchema).default([]),
+		esc_sab: z.array(OperationalDateIntSchema).default([]),
+		fer_dom: z.array(OperationalDateIntSchema).default([]),
+		fer_du: z.array(OperationalDateIntSchema).default([]),
+		fer_sab: z.array(OperationalDateIntSchema).default([]),
+		ver_dom: z.array(OperationalDateIntSchema).default([]),
+		ver_du: z.array(OperationalDateIntSchema).default([]),
+		ver_sab: z.array(OperationalDateIntSchema).default([]),
 	}),
 
 });

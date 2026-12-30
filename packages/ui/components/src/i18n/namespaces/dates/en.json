@@ -1,0 +1,9 @@
+{
+	"DateInput": {
+		"placeholder": "Select a date..."
+	},
+	"DatePickerInputMulti": {
+		"multiple_selected": "{count, plural, one {# selected} other {# selected}}",
+		"placeholder": "Select one or more dates..."
+	}
+}

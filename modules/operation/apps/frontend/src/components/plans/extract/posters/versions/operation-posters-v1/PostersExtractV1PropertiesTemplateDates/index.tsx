@@ -1,7 +1,7 @@
 'use client';
 
-import { Alert, Label, Section } from '@tmlmobilidade/go-ui-components';
-import { DateInput, Grid, StandardFormController } from '@tmlmobilidade/ui';
+import { Alert, DatePickerInputMulti, Label, Section } from '@tmlmobilidade/go-ui-components';
+import { Grid, StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { usePostersExtractV1FormContext } from '../PostersExtractV1Form.context';
@@ -40,7 +40,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					control={form.control}
 					name="template_dates.esc_du"
 					render={({ field, fieldState }) => (
-						<DateInput
+						<DatePickerInputMulti
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.esc_du')}
@@ -55,7 +55,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					control={form.control}
 					name="template_dates.esc_sab"
 					render={({ field, fieldState }) => (
-						<DateInput
+						<DatePickerInputMulti
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.esc_sab')}
@@ -70,7 +70,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					control={form.control}
 					name="template_dates.esc_dom"
 					render={({ field, fieldState }) => (
-						<DateInput
+						<DatePickerInputMulti
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.esc_dom')}
@@ -87,7 +87,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					control={form.control}
 					name="template_dates.fer_du"
 					render={({ field, fieldState }) => (
-						<DateInput
+						<DatePickerInputMulti
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.fer_du')}
@@ -102,7 +102,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					control={form.control}
 					name="template_dates.fer_sab"
 					render={({ field, fieldState }) => (
-						<DateInput
+						<DatePickerInputMulti
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.fer_sab')}
@@ -117,7 +117,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					control={form.control}
 					name="template_dates.fer_dom"
 					render={({ field, fieldState }) => (
-						<DateInput
+						<DatePickerInputMulti
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.fer_dom')}
@@ -134,7 +134,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					control={form.control}
 					name="template_dates.ver_du"
 					render={({ field, fieldState }) => (
-						<DateInput
+						<DatePickerInputMulti
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.ver_du')}
@@ -149,7 +149,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					control={form.control}
 					name="template_dates.ver_sab"
 					render={({ field, fieldState }) => (
-						<DateInput
+						<DatePickerInputMulti
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.ver_sab')}
@@ -164,7 +164,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					control={form.control}
 					name="template_dates.ver_dom"
 					render={({ field, fieldState }) => (
-						<DateInput
+						<DatePickerInputMulti
 							disabled={!capabilities.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.ver_dom')}
