@@ -59,8 +59,8 @@ export function PostersExtractV1PropertiesFilters() {
 						value={field.value}
 						w="100%"
 						data={[
-							{ disabled: true, label: t('plans:extract.PostersExtractV1PropertiesFilters.content_all'), value: 'all' },
-							{ disabled: true, label: t('plans:extract.PostersExtractV1PropertiesFilters.content_lines'), value: 'lines' },
+							{ disabled: false, label: t('plans:extract.PostersExtractV1PropertiesFilters.content_all'), value: 'all' },
+							{ disabled: false, label: t('plans:extract.PostersExtractV1PropertiesFilters.content_lines'), value: 'lines' },
 							{ disabled: false, label: t('plans:extract.PostersExtractV1PropertiesFilters.content_stops'), value: 'stops' },
 						]}
 						fullWidth
