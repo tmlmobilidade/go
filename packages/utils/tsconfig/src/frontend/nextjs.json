@@ -10,10 +10,6 @@
 		"moduleResolution": "Bundler",
 		"noEmit": true,
 		"noImplicitOverride": true,
-		"paths": {
-			"#/package.json": ["${configDir}/package.json"],
-			"@/*": ["${configDir}/src/*"]
-		},
 		"plugins": [
 			{ "name": "next" }
 		],
