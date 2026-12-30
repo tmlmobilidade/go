@@ -1,22 +1,16 @@
 /* * */
 
-import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
+import { type GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { GtfsHitouchShapesSchema } from '../../../gtfs-types/shapes/shapes.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
 import { buildShapeExtensions } from '../utils/build-shape-extensions.js';
-import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
 export async function exportShapesFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables) {
 	//
-
-	//
-	// Write geometry for patterns referenced by the rebuilt trips
-
-	let exportedRows = 0;
 
 	//
 	// Build shape extensions
@@ -43,7 +37,6 @@ export async function exportShapesFile(stepsContext: OperationPostersV1Context, 
 		// Write the shape data
 
 		await stepsContext.step_2.writers.shapes.write(data);
-		await yieldToEventLoop(++exportedRows);
 	}
 
 	//
@@ -67,7 +60,6 @@ export async function exportShapesFile(stepsContext: OperationPostersV1Context, 
 		// Write the shape extension
 
 		await stepsContext.step_2.writers.shapes_ext.write(extension);
-		await yieldToEventLoop(++exportedRows);
 	}
 
 	//

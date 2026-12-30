@@ -1,15 +1,15 @@
 /* * */
 
-import { GtfsHitouchStopsToCanvasExt } from '@/versions/v1/gtfs-types/stops-to-canvas-ext/stops-to-canvas-ext.js';
-import { OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
-import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
+import { type OperationPostersV1ExtractionProperties } from '@tmlmobilidade/go-types-extractions';
+import { type GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
+import { type GtfsHitouchStopsToCanvasExt } from '../../../gtfs-types/stops-to-canvas-ext/stops-to-canvas-ext.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
 
 /* * */
 
-export function exportStopsToCanvasExtFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables, properties: OperationPostersV1ExtractionProperties) {
+export async function exportStopsToCanvasExtFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables, properties: OperationPostersV1ExtractionProperties) {
 	//
 
 	//

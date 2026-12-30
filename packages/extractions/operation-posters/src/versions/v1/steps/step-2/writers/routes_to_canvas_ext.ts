@@ -7,7 +7,6 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { type GtfsHitouchRoutesToCanvasExt } from '../../../gtfs-types/routes-to-canvas-ext/routes-to-canvas-ext.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
 import { getPosterRouteId } from '../utils/get-poster-route-id.js';
-import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
@@ -27,7 +26,7 @@ export async function exportRoutesToCanvasExtFile(stepsContext: OperationPosters
 	// Select and deduplicate route targets by poster route and direction
 
 	const directions = sqlTables.trips.query<{ direction_id: number, route_id: string }>(
-		` SELECT DISTINCT trips.route_id, trips.direction_id
+		`SELECT DISTINCT trips.route_id, trips.direction_id
 		FROM trips
 		ORDER BY trips.route_id ASC, trips.direction_id ASC `,
 		[],
@@ -58,14 +57,8 @@ export async function exportRoutesToCanvasExtFile(stepsContext: OperationPosters
 	//
 	// Export the route targets
 
-	let exportedRows = 0;
-
 	for (const target of targets.values()) {
-		//
-		// Write the route target
-
 		await stepsContext.step_2.writers.routes_to_canvas_ext.write(target);
-		await yieldToEventLoop(++exportedRows);
 	}
 
 	//

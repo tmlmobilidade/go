@@ -1,11 +1,10 @@
 /* * */
 
-import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
+import { type GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { GtfsHitouchStopTimesSchema } from '../../../gtfs-types/stop-times/stop-times.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
-import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
@@ -16,11 +15,6 @@ export async function exportStopTimesFile(stepsContext: OperationPostersV1Contex
 	// Export stop times for the same selected routes as trips.txt.
 	// Use the final trip IDs from calendar processing.
 	// Pattern annotations belong to shapesExt.txt.
-
-	//
-	// Prepare the stop times filter
-
-	let exportedRows = 0;
 
 	//
 	// Export the stop times
@@ -39,7 +33,6 @@ export async function exportStopTimesFile(stepsContext: OperationPostersV1Contex
 		});
 
 		await stepsContext.step_2.writers.stop_times.write(data);
-		await yieldToEventLoop(++exportedRows);
 	}
 
 	//

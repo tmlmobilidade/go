@@ -8,7 +8,7 @@ import fs from 'node:fs';
 
 import { type OperationPostersV1Context } from '../context/type.js';
 import { exportAgencyFile } from './writers/agency.js';
-import { exportCalendarAssignmentAndDayTypesFile } from './writers/calendar_assignment_and_day_types.js';
+import { exportCalendarAssignmentsAndDayTypesFile } from './writers/calendar_assignments_and_day_types.js';
 import { exportCalendarDatesFile } from './writers/calendar_dates.js';
 import { exportRoutesFile } from './writers/routes.js';
 import { exportRoutesToCanvasExtFile } from './writers/routes_to_canvas_ext.js';
@@ -69,7 +69,7 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 		exportAgencyFile(stepsContext),
 		exportRoutesFile(stepsContext, gtfsSqlTables),
 		exportCalendarDatesFile(stepsContext, gtfsSqlTables),
-		exportCalendarAssignmentAndDayTypesFile(stepsContext, gtfsSqlTables, properties),
+		exportCalendarAssignmentsAndDayTypesFile(stepsContext, gtfsSqlTables, properties),
 		exportRoutesToCanvasExtFile(stepsContext, gtfsSqlTables, properties),
 		exportTripsFile(stepsContext, gtfsSqlTables),
 		exportStopTimesFile(stepsContext, gtfsSqlTables),

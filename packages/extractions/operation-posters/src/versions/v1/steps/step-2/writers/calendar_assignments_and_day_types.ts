@@ -70,7 +70,7 @@ export const CALENDAR_ASSIGNMENTS_CONFIG: Record<string, DayTypeConfig> = {
 
 /* * */
 
-export async function exportCalendarAssignmentAndDayTypesFile(stepsContext: OperationPostersV1Context, gtfsSqlTables: GtfsStrictV30SQLTables, properties: OperationPostersV1ExtractionProperties) {
+export async function exportCalendarAssignmentsAndDayTypesFile(stepsContext: OperationPostersV1Context, gtfsSqlTables: GtfsStrictV30SQLTables, properties: OperationPostersV1ExtractionProperties) {
 	//
 
 	//

@@ -1,21 +1,15 @@
 /* * */
 
-import { GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
+import { type GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { GtfsHitouchStopsSchema } from '../../../gtfs-types/stops/stops.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
-import { yieldToEventLoop } from '../utils/yield-to-event-loop.js';
 
 /* * */
 
 export async function exportStopsFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables) {
 	//
-
-	//
-	// Validate and write stops referenced by stop times
-
-	let exportedRows = 0;
 
 	//
 	// Export the stops
@@ -40,7 +34,6 @@ export async function exportStopsFile(stepsContext: OperationPostersV1Context, s
 		// Write the stop data
 
 		await stepsContext.step_2.writers.stops.write(data);
-		await yieldToEventLoop(++exportedRows);
 	}
 
 	//
