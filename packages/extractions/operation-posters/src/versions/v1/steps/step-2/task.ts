@@ -42,7 +42,6 @@ export async function step2(extraction: OperationPostersV1Extraction, stepsConte
 
 	const exampleDates = Object
 		.values(properties.template_dates)
-		.filter(date => date !== null)
 		.flat();
 
 	//
