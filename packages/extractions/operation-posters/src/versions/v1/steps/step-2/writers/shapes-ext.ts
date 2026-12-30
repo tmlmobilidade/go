@@ -12,9 +12,14 @@ export async function exportShapesExtFile(stepsContext: OperationPostersV1Contex
 	//
 
 	//
-	// Group the distinct trip shapes by line and direction
+	// Initialize maps
 
 	const groups = new Map<string, { isBase: boolean, routeShortName: string, shapeId: string }[]>();
+	const variants = new Map<string, { routeShortName: string, sequence: number }>();
+
+	//
+	// Create query to get the trip shapes
+
 	const tripShapes = sqlTables.trips.query<{ direction_id: string, route_short_name: string, shape_id: string }>(
 		`SELECT DISTINCT routes.route_short_name, trips.direction_id, trips.shape_id
 		FROM trips
@@ -22,20 +27,25 @@ export async function exportShapesExtFile(stepsContext: OperationPostersV1Contex
 		WHERE trips.shape_id IN (SELECT shape_id FROM shapes)`,
 	);
 
+	//
+	// Group the trip shapes by line and direction
+
 	for (const { direction_id: directionId, route_short_name: routeShortName, shape_id: shapeId } of tripShapes) {
 		// Step 1 prefixes shape IDs with [plan][agency].
 		const localId = shapeId.slice(shapeId.lastIndexOf(']') + 1);
+		// Base shapes are identified by their route short name and direction ID.
 		const isBase = localId === `${routeShortName}_0` || localId.startsWith(`${routeShortName}_0_`);
+		// Group the shapes by line and direction.
 		const key = JSON.stringify([routeShortName, directionId]);
+		// Get the group or create a new one.
 		const group = groups.get(key) ?? [];
+		// Add the shape to the group.
 		group.push({ isBase, routeShortName, shapeId });
 		groups.set(key, group);
 	}
 
 	//
 	// Base shapes count towards the sequence but only variants need a message
-
-	const variants = new Map<string, { routeShortName: string, sequence: number }>();
 
 	for (const group of groups.values()) {
 		group.sort((a, b) => Number(b.isBase) - Number(a.isBase) || a.shapeId.localeCompare(b.shapeId, undefined, { numeric: true }));
