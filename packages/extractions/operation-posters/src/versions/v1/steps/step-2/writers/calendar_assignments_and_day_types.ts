@@ -79,9 +79,6 @@ export async function exportCalendarAssignmentsAndDayTypesFile(stepsContext: Ope
 	const dayTypesExt: Map<string, GtfsHitouchDayTypesExt> = new Map();
 	const calendarAssignmentsExt: GtfsHitouchCalendarAssignmentsExt[] = [];
 
-	// const serviceIdToDayType: Record<string, DayTypeConfig> = {};
-	// const serviceIdToYearPeriod: Record<string, YearPeriodCMConfig> = {};
-
 	//
 	// Iterate on all calendar dates from the GTFS
 	// to build the calendar_assignmentsExt.txt file
@@ -90,8 +87,6 @@ export async function exportCalendarAssignmentsAndDayTypesFile(stepsContext: Ope
 		for (const serviceDate of serviceDates) {
 			for (const [yearPeriodDayTypeKey, yearPeriodDayTypeDates] of Object.entries(properties.template_dates)) {
 				for (const yearPeriodDayTypeDate of yearPeriodDayTypeDates) {
-					// Skip assignment if a date was not selected
-					if (!yearPeriodDayTypeDate) continue;
 					// Skip assignment if the current service date does not match the template date
 					if (yearPeriodDayTypeDate !== serviceDate) continue;
 					// Find the matching day type and period config

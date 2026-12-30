@@ -1,6 +1,6 @@
 /* * */
 
-import { type TemporalStatus } from '@tmlmobilidade/go-types-shared';
+import { type OperationalDateInt, type TemporalStatus } from '@tmlmobilidade/go-types-shared';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 
 import { type PlanSelectOption } from './plan-select-option';
@@ -11,8 +11,8 @@ import { type PlanSelectOption } from './plan-select-option';
  */
 export interface ToPlanSelectOptionSource {
 	_id: string
-	active_from: string
-	active_until: string
+	active_from: OperationalDateInt
+	active_until: OperationalDateInt
 	agency_id: string
 	agency_name: string
 	agency_short_name?: string

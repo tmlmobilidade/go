@@ -1,5 +1,5 @@
 import { generateToken } from './generate-token.js';
-import { PDFStatus, STATUS_TIMEOUT_MS } from './types.js';
+import { PDFStatus } from './types.js';
 import { getRequiredEnv } from './utils/get-required-env.js';
 
 /**
@@ -18,7 +18,6 @@ export async function getPDFStatus(id: string): Promise<PDFStatus> {
 			'ob2zphrs-customer': getRequiredEnv('OB_CUSTOMER'),
 			'ob2zphrs-user': getRequiredEnv('OB_USER'),
 		},
-		signal: AbortSignal.timeout(STATUS_TIMEOUT_MS),
 	});
 
 	if (!response.ok) {

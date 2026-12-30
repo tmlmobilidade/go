@@ -11,11 +11,6 @@ export const GENERATE_TIMEOUT_MS = 5 * 60_000; // 5 minutes
 export const TOKEN_TIMEOUT_MS = 30_000; // 30 seconds
 
 /**
- * Timeout for the status request.
- * */
-export const STATUS_TIMEOUT_MS = 30_000; // 30 seconds
-
-/**
  * A PDF status configuration.
  * */
 export interface PDFStatus {

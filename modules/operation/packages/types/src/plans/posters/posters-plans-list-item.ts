@@ -6,11 +6,18 @@ import { z } from 'zod';
 
 /* * */
 
-export const PostersPlansListItemSchema = PlanSchema.extend({
-	agency_name: z.string(),
-	agency_short_name: z.string().nullish(),
-	temporal_status: TemporalStatusSchema,
-});
+export const PostersPlansListItemSchema = PlanSchema
+	.pick({
+		_id: true,
+		active_from: true,
+		active_until: true,
+		agency_id: true,
+	})
+	.extend({
+		agency_name: z.string(),
+		agency_short_name: z.string().nullish(),
+		temporal_status: TemporalStatusSchema,
+	});
 
 /**
  * A read model combining the canonical plan data with derived data.

@@ -55,9 +55,9 @@ export async function step3(extraction: OperationPostersV1Extraction, stepsConte
 		Logger.info({ message: `ZPHERES PDF job ${pdfId} is ${pdfStatus.status}.` });
 
 		//
-		// Wait for 15 seconds between runs
+		// Wait for 10 seconds between runs
 
-		await new Promise(resolve => setTimeout(resolve, 15_000));
+		await new Promise(resolve => setTimeout(resolve, 10_000));
 
 		pdfStatus = await getPDFStatus(pdfId);
 	}
