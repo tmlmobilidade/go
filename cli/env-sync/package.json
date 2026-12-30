@@ -28,7 +28,7 @@
 		"test": "echo \"Error: no test specified\" && exit 1"
 	},
 	"dependencies": {
-		"@clack/prompts": "1.9.0",
+		"@clack/prompts": "1.9.1",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-consts-ascii": "*",
 		"archiver": "8.0.0",
