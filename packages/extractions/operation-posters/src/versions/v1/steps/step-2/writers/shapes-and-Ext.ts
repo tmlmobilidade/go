@@ -6,8 +6,6 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 import { type GtfsHitouchShapesExt } from '../../../gtfs-types/shapes-ext/shapes-ext.js';
 import { GtfsHitouchShapesSchema } from '../../../gtfs-types/shapes/shapes.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
-import { isBaseShape } from '../utils/is-base-shape.js';
-import { normalizeRouteId } from '../utils/normalize-route-id.js';
 
 /* * */
 
@@ -20,41 +18,69 @@ export async function exportShapesAndExtFile(stepsContext: OperationPostersV1Con
 	const shapeExtensions = new Map<string, GtfsHitouchShapesExt>();
 
 	//
-	// Group trips by poster route and direction
+	// Initialize the shape groups for each line and direction
 
-	const groups = new Map<string, { routeId: string, shapeIds: Set<string> }>();
-	for (const trip of sqlTables.trips.all()) {
-		const routeId = normalizeRouteId(trip.route_id);
-		const key = JSON.stringify([routeId, trip.direction_id]);
-		let group = groups.get(key);
+	const shapeGroups = new Map<string, { routeShortName: string, shapeIds: string[] }>();
+
+	//
+	// Get the distinct shapes used by trips
+
+	const tripShapes = sqlTables.trips.query<{ direction_id: string, route_short_name: string, shape_id: string }>(
+		`SELECT DISTINCT routes.route_short_name, trips.direction_id, trips.shape_id
+		FROM trips
+		JOIN routes ON routes.route_id = trips.route_id`,
+	);
+
+	//
+	// Group route variants by short name and direction
+
+	for (const tripShape of tripShapes) {
+		const key = JSON.stringify([tripShape.route_short_name, tripShape.direction_id]);
+		let group = shapeGroups.get(key);
+
 		if (!group) {
-			group = { routeId, shapeIds: new Set() };
-			groups.set(key, group);
+			group = { routeShortName: tripShape.route_short_name, shapeIds: [] };
+			shapeGroups.set(key, group);
 		}
-		group.shapeIds.add(trip.shape_id);
+
+		group.shapeIds.push(tripShape.shape_id);
 	}
 
 	//
-	// Order each group's patterns and build one extension per shape
+	// Build one extension per shape
 
-	for (const { routeId, shapeIds } of groups.values()) {
+	for (const { routeShortName, shapeIds } of shapeGroups.values()) {
 		//
-		// Place every _0 shape first, followed by the remaining distinct variants
+		// Base shapes may include a pattern ID after the _0 suffix
 
-		const orderedShapes = [...shapeIds].sort((a, b) =>
-			Number(isBaseShape(b, routeId)) - Number(isBaseShape(a, routeId)) || a.localeCompare(b, undefined, { numeric: true }));
+		const baseShapeId = `${routeShortName}_0`;
+		const isBaseShape = (shapeId: string) => shapeId === baseShapeId || shapeId.startsWith(`${baseShapeId}_`);
 
 		//
-		// Assign sequence, priority and the variant note
+		// Place base shapes first, then order variants numerically
 
-		for (const [index, shapeId] of orderedShapes.entries()) {
+		shapeIds.sort((a, b) => {
+			const baseOrder = Number(isBaseShape(b)) - Number(isBaseShape(a));
+			return baseOrder || a.localeCompare(b, undefined, { numeric: true });
+		});
+
+		for (const [index, shapeId] of shapeIds.entries()) {
+			//
+			// A shape shared by multiple groups must have the same sequence
+
 			const sequence = index + 1;
-			const isBase = isBaseShape(shapeId, routeId);
 			const existing = shapeExtensions.get(shapeId);
+
 			if (existing && existing.sequence_number !== sequence) throw new Error(`Shape ${shapeId} has conflicting variant orders.`);
+
+			//
+			// Assign the priority and note for the shape
+
+			const isBase = isBaseShape(shapeId);
+
 			shapeExtensions.set(shapeId, {
 				direction_description: '',
-				note: isBase ? '' : `Corresponde a outro percurso da linha ${routeId}`,
+				note: isBase ? '' : `Corresponde a outro percurso da linha ${routeShortName}`,
 				priority_number: isBase ? 1 : 2,
 				sequence_number: sequence,
 				shape_id: shapeId,
@@ -66,13 +92,14 @@ export async function exportShapesAndExtFile(stepsContext: OperationPostersV1Con
 	Logger.info({ message: `Built ${shapeExtensions.size} shape extensions.` });
 
 	//
-	// Export the shapes
+	// Export the shape points used by trips
 
 	for (const shapeData of sqlTables.shapes.all('ORDER BY shape_id ASC, CAST(shape_pt_sequence AS INTEGER) ASC')) {
+		if (!shapeExtensions.has(shapeData.shape_id)) continue;
+
 		//
 		// Validate the shape data
 
-		if (!shapeExtensions.has(shapeData.shape_id)) continue;
 		const data = GtfsHitouchShapesSchema.parse({
 			...shapeData,
 			shape_dist_traveled: Number(shapeData.shape_dist_traveled ?? undefined),
@@ -88,20 +115,26 @@ export async function exportShapesAndExtFile(stepsContext: OperationPostersV1Con
 	}
 
 	//
-	// Flush shapes.txt
+	// Flush the shapes file
 
 	await stepsContext.step_2.writers.shapes.flush();
 
 	Logger.info({ message: 'Exported shapes.txt file.' });
 
 	//
-	// Export the shapes extensions
+	// Get the distinct shape IDs in the same order as shapes.txt
 
-	for (const { shape_id: shapeId } of sqlTables.shapes.query<{ shape_id: string }>('SELECT DISTINCT shape_id FROM shapes ORDER BY shape_id ASC')) {
-		//
-		// Get the shape extension
+	const shapes = sqlTables.shapes.query<{ shape_id: string }>(
+		`SELECT DISTINCT shape_id
+		FROM shapes
+		ORDER BY shape_id ASC`,
+	);
 
-		const extension = shapeExtensions.get(shapeId);
+	//
+	// Export the shape extensions
+
+	for (const shape of shapes) {
+		const extension = shapeExtensions.get(shape.shape_id);
 		if (!extension) continue;
 
 		//
@@ -111,7 +144,7 @@ export async function exportShapesAndExtFile(stepsContext: OperationPostersV1Con
 	}
 
 	//
-	// Flush shapesExt.txt
+	// Flush the shape extensions file
 
 	await stepsContext.step_2.writers.shapes_ext.flush();
 
