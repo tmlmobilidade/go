@@ -41,6 +41,7 @@ export type ClickHouseDataType =
   | 'UInt32 CODEC(T64, ZSTD)'
   | 'UInt64'
   | 'UUID'
+  | `Array(Tuple(${string}))`
   | `DateTime64(3, 'UTC') CODEC(Delta, ZSTD)`
   | `Enum8(${string})`
   | `FixedString(${number})`;

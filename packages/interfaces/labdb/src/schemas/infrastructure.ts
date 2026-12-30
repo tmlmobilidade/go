@@ -7,6 +7,7 @@ import { type SimplifiedStop } from '@tmlmobilidade/go-types-infrastructure';
 
 export const simplifiedStopsTableSchema: ClickHouseTableSchema<SimplifiedStop> = {
 	_id: { type: 'String' },
+	agency_stop_ids: { type: 'Array(Tuple(agency_id String, stop_id String))' },
 	created_at: { type: 'Int64 CODEC(DoubleDelta, ZSTD)' },
 	is_deleted: { type: 'Bool' },
 	latitude: { type: 'Float32 CODEC(Gorilla, ZSTD)' },

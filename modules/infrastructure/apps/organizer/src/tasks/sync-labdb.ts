@@ -57,8 +57,24 @@ export async function syncLabdbTask() {
 
 		const stopData = stopItem as Stop;
 
+		//
+		// Only flags identify which agency uses a code. Legacy IDs can span unrelated networks.
+
+		const agencyStopIds: SimplifiedStop['agency_stop_ids'] = [];
+
+		for (const flag of stopData.flags ?? []) {
+			if (!flag.stop_id?.trim()) continue;
+
+			for (const agencyId of flag.agency_ids ?? []) {
+				if (!agencyId?.trim()) continue;
+				if (agencyStopIds.some(pair => pair.agency_id === agencyId && pair.stop_id === flag.stop_id)) continue;
+				agencyStopIds.push({ agency_id: agencyId, stop_id: flag.stop_id });
+			}
+		}
+
 		const simplifiedStopItem: SimplifiedStop = {
 			_id: stopData._id,
+			agency_stop_ids: agencyStopIds,
 			created_at: stopData.created_at,
 			is_deleted: stopData.is_deleted,
 			latitude: stopData.latitude,
