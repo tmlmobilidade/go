@@ -9,6 +9,10 @@ import { z } from 'zod';
 
 export const SimplifiedStopSchema = z.object({
 	_id: StopIdSchema,
+	agency_stop_ids: z.array(z.object({
+		agency_id: z.string().min(1),
+		stop_id: z.string().min(1),
+	})).default([]),
 	created_at: UnixMillisecondsSchema,
 	is_deleted: z.boolean(),
 	latitude: LatitudeSchema,
