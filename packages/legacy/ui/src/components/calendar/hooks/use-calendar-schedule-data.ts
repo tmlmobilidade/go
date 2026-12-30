@@ -78,7 +78,7 @@ export function useCalendarScheduleData(selectedAgencyId: null | string): UseCal
 			scope: scopes.year_periods.scope,
 			values: selectedAgencyId ? [selectedAgencyId] : [],
 		}));
-		const filterRecords = <T extends { agency_ids?: string[] }>(records: T[] | undefined, scope: Permission['scope']): T[] => {
+		const filterRecords = <T extends { agency_ids?: string[] }>(records: null | T[] | undefined, scope: Permission['scope']): T[] => {
 			// Filtering must not depend on the optional agency-label lookup.
 			const allowed = new Set(filterPermissionResourceValues({
 				action: 'read',
