@@ -1,7 +1,7 @@
 import { ZipArchive } from 'archiver';
 import { exec } from 'child_process';
 import fs from 'fs';
-import { Collection, Db, DbOptions, MongoClient, MongoClientOptions } from 'mongodb';
+import { Collection, Db, DbOptions, Document, MongoClient, MongoClientOptions } from 'mongodb';
 import path from 'path';
 
 import { IDatabaseService } from './database.interface.js';
@@ -148,7 +148,7 @@ export class MongoDbService implements IDatabaseService {
      * @param collectionName - The name of the collection to retrieve.
      * @returns The collection instance.
      */
-	async getCollection<T>(db: Db, collectionName: string): Promise<Collection<T>> {
+    async getCollection<T extends Document>(db: Db, collectionName: string): Promise<Collection<T>> {
 		return db.collection<T>(collectionName);
 	}
 

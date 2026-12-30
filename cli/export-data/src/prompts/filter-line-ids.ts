@@ -21,7 +21,7 @@ export async function promptFilterByLineIds(): Promise<string[]> {
 	const value = await text({
 		message: 'Line IDs:',
 		placeholder: '1001-1004 ou 1001,1002,...',
-		validate: v => (v.length ? validateIdListWithRanges(v, DIGITS) : undefined),
+		validate: v => (v?.length ? validateIdListWithRanges(v, DIGITS) : undefined),
 	});
 
 	return value ? parseIdListWithRanges(String(value), DIGITS) : [];
