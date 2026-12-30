@@ -44,7 +44,7 @@
 		"@tmlmobilidade/interfaces": "*",
 		"@tmlmobilidade/types": "*",
 		"@tmlmobilidade/writers": "*",
-		"adm-zip": "0.6.1"
+		"adm-zip": "0.7.2"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",

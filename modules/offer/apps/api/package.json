@@ -37,7 +37,7 @@
 		"@tmlmobilidade/go-utils-offer": "*",
 		"@tmlmobilidade/strings": "*",
 		"@tmlmobilidade/utils": "*",
-		"adm-zip": "0.6.1",
+		"adm-zip": "0.7.2",
 		"papaparse": "5.7.2"
 	},
 	"devDependencies": {
