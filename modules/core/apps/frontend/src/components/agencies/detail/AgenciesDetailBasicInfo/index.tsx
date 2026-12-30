@@ -2,7 +2,8 @@
 
 import { CreateAgencySchema } from '@tmlmobilidade/go-types-core';
 import { LanguageTagValues, TimezoneIdentifiedValues } from '@tmlmobilidade/go-types-shared';
-import { Collapsible, Grid, Label, Section, Select, StandardFormController, TagGroup, TextInput } from '@tmlmobilidade/ui';
+import { Label, Section, Select, TagGroup } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, Grid, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useAgenciesDetailFormContext } from '../AgenciesDetailForm.context';
