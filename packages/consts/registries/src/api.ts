@@ -12,8 +12,8 @@ export const API_REGISTRY = Object.freeze({
 		BASE: `${getModuleConfig('core', 'api_url')}`,
 
 		// AGENCIES
-		AGENCIES_DETAIL: (id: string) => `${getModuleConfig('core', 'api_url')}/agencies/${encodeURIComponent(id)}`,
-		AGENCIES_DETAIL_LOCK: (id: string) => `${getModuleConfig('core', 'api_url')}/agencies/${encodeURIComponent(id)}/lock`,
+		AGENCIES_DETAIL: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/agencies/${encodeURIComponent(id ?? false)}`,
+		AGENCIES_DETAIL_LOCK: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/agencies/${encodeURIComponent(id ?? false)}/lock`,
 		AGENCIES_LIST: `${getModuleConfig('core', 'api_url')}/agencies`,
 		AGENCIES_LOOKUP: `${getModuleConfig('core', 'api_url')}/platform/agencies/lookup`,
 		AGENCIES_VALIDATION_RULES_REPORT: `${getModuleConfig('core', 'api_url')}/agencies/validation-rules-report`,
@@ -29,24 +29,24 @@ export const API_REGISTRY = Object.freeze({
 
 		// BANNERS
 		BANNERS_ACTIVE: `${getModuleConfig('core', 'api_url')}/platform/banners/active`,
-		BANNERS_DETAIL: (id: string) => `${getModuleConfig('core', 'api_url')}/banners/${encodeURIComponent(id)}`,
-		BANNERS_DETAIL_DISMISS: (id: string) => `${getModuleConfig('core', 'api_url')}/platform/banners/${encodeURIComponent(id)}/dismiss`,
+		BANNERS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/banners/${encodeURIComponent(id ?? false)}`,
+		BANNERS_DETAIL_DISMISS: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/platform/banners/${encodeURIComponent(id ?? false)}/dismiss`,
 		BANNERS_LIST: `${getModuleConfig('core', 'api_url')}/banners`,
 
 		// CHANGELOGS
-		CHANGELOGS_DETAIL: (id: string) => `${getModuleConfig('core', 'api_url')}/changelogs/${encodeURIComponent(id)}`,
+		CHANGELOGS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/changelogs/${encodeURIComponent(id ?? false)}`,
 		CHANGELOGS_LIST: `${getModuleConfig('core', 'api_url')}/changelogs`,
 		CHANGELOGS_PUBLISHED: `${getModuleConfig('core', 'api_url')}/platform/changelogs/published`,
-		CHANGELOGS_PUBLISHED_DETAIL: (id: string) => `${getModuleConfig('core', 'api_url')}/platform/changelogs/published/${encodeURIComponent(id)}`,
+		CHANGELOGS_PUBLISHED_DETAIL: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/platform/changelogs/published/${encodeURIComponent(id ?? false)}`,
 		CHANGELOGS_SEEN: `${getModuleConfig('core', 'api_url')}/platform/changelogs/seen`,
 
 		// EXTRACTIONS
 		EXTRACTIONS_CREATE: `${getModuleConfig('core', 'api_url')}/platform/extractions/create`,
-		EXTRACTIONS_DELETE: (id: string) => `${getModuleConfig('core', 'api_url')}/platform/extractions/delete/${encodeURIComponent(id)}`,
-		EXTRACTIONS_DOWNLOAD: (id: string) => `${getModuleConfig('core', 'api_url')}/platform/extractions/download/${encodeURIComponent(id)}`,
+		EXTRACTIONS_DELETE: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/platform/extractions/delete/${encodeURIComponent(id ?? false)}`,
+		EXTRACTIONS_DOWNLOAD: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/platform/extractions/download/${encodeURIComponent(id ?? false)}`,
 		EXTRACTIONS_LIST: `${getModuleConfig('core', 'api_url')}/platform/extractions/list`,
-		EXTRACTIONS_LOCK: (id: string) => `${getModuleConfig('core', 'api_url')}/platform/extractions/lock/${encodeURIComponent(id)}`,
-		EXTRACTIONS_RELOAD: (id: string) => `${getModuleConfig('core', 'api_url')}/platform/extractions/reload/${encodeURIComponent(id)}`,
+		EXTRACTIONS_LOCK: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/platform/extractions/lock/${encodeURIComponent(id ?? false)}`,
+		EXTRACTIONS_RELOAD: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/platform/extractions/reload/${encodeURIComponent(id ?? false)}`,
 
 		// HOME
 		HOME_QUICK_LINKS: `${getModuleConfig('core', 'api_url')}/home/quick-links`,
@@ -61,40 +61,40 @@ export const API_REGISTRY = Object.freeze({
 
 		// ORGANIZATIONS
 		ORGANIZATIONS_CREATE: `${getModuleConfig('core', 'api_url')}/organizations/create`,
-		ORGANIZATIONS_DETAIL_DELETE: (id: string) => `${getModuleConfig('core', 'api_url')}/organizations/${encodeURIComponent(id)}/delete`,
-		ORGANIZATIONS_DETAIL_DELETE_IMAGE_VAR: (id: string, theme: string) => `${getModuleConfig('core', 'api_url')}/organizations/${encodeURIComponent(id)}/delete/image/${encodeURIComponent(theme)}`,
-		ORGANIZATIONS_DETAIL_DETAIL: (id: string) => `${getModuleConfig('core', 'api_url')}/organizations/${encodeURIComponent(id)}/detail`,
-		ORGANIZATIONS_DETAIL_DETAIL_IMAGE_VAR: (id: string, theme: string) => `${getModuleConfig('core', 'api_url')}/organizations/${encodeURIComponent(id)}/detail/image/${encodeURIComponent(theme)}`,
-		ORGANIZATIONS_DETAIL_LOCK: (id: string) => `${getModuleConfig('core', 'api_url')}/organizations/${encodeURIComponent(id)}/lock`,
-		ORGANIZATIONS_DETAIL_UPDATE: (id: string) => `${getModuleConfig('core', 'api_url')}/organizations/${encodeURIComponent(id)}/update`,
-		ORGANIZATIONS_DETAIL_UPDATE_IMAGE: (id: string) => `${getModuleConfig('core', 'api_url')}/organizations/${encodeURIComponent(id)}/update/image`,
+		ORGANIZATIONS_DETAIL_DELETE: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/organizations/${encodeURIComponent(id ?? false)}/delete`,
+		ORGANIZATIONS_DETAIL_DELETE_IMAGE_VAR: (id: null | string | undefined, theme: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/organizations/${encodeURIComponent(id ?? false)}/delete/image/${encodeURIComponent(theme ?? false)}`,
+		ORGANIZATIONS_DETAIL_DETAIL: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/organizations/${encodeURIComponent(id ?? false)}/detail`,
+		ORGANIZATIONS_DETAIL_DETAIL_IMAGE_VAR: (id: null | string | undefined, theme: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/organizations/${encodeURIComponent(id ?? false)}/detail/image/${encodeURIComponent(theme ?? false)}`,
+		ORGANIZATIONS_DETAIL_LOCK: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/organizations/${encodeURIComponent(id ?? false)}/lock`,
+		ORGANIZATIONS_DETAIL_UPDATE: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/organizations/${encodeURIComponent(id ?? false)}/update`,
+		ORGANIZATIONS_DETAIL_UPDATE_IMAGE: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/organizations/${encodeURIComponent(id ?? false)}/update/image`,
 		ORGANIZATIONS_LIST: `${getModuleConfig('core', 'api_url')}/organizations/list`,
 
 		// ROLES
 		ROLES_CREATE: `${getModuleConfig('core', 'api_url')}/roles/create`,
-		ROLES_DELETE: (id: string) => `${getModuleConfig('core', 'api_url')}/roles/delete/${encodeURIComponent(id)}`,
-		ROLES_DETAIL: (id: string) => `${getModuleConfig('core', 'api_url')}/roles/${encodeURIComponent(id)}`,
+		ROLES_DELETE: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/roles/delete/${encodeURIComponent(id ?? false)}`,
+		ROLES_DETAIL: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/roles/${encodeURIComponent(id ?? false)}`,
 		ROLES_LIST: `${getModuleConfig('core', 'api_url')}/roles/list`,
 		ROLES_LIST_AGENCIES: `${getModuleConfig('core', 'api_url')}/roles/list-agencies`,
 		ROLES_LIST_LOCATIONS: `${getModuleConfig('core', 'api_url')}/roles/list-locations`,
-		ROLES_LOCK: (id: string) => `${getModuleConfig('core', 'api_url')}/roles/lock/${encodeURIComponent(id)}`,
-		ROLES_UPDATE: (id: string) => `${getModuleConfig('core', 'api_url')}/roles/update/${encodeURIComponent(id)}`,
+		ROLES_LOCK: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/roles/lock/${encodeURIComponent(id ?? false)}`,
+		ROLES_UPDATE: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/roles/update/${encodeURIComponent(id ?? false)}`,
 
 		// SIDEBAR
 		SIDEBAR_LOGO: `${getModuleConfig('core', 'api_url')}/platform/sidebar/logo`,
 
 		// USERS
 		USERS_CREATE: `${getModuleConfig('core', 'api_url')}/users/create`,
-		USERS_DELETE: (id: string) => `${getModuleConfig('core', 'api_url')}/users/delete/${encodeURIComponent(id)}`,
-		USERS_DETAIL: (id: string) => `${getModuleConfig('core', 'api_url')}/users/${encodeURIComponent(id)}`,
-		USERS_DETAIL_SIMPLIFIED: (id: string) => `${getModuleConfig('core', 'api_url')}/users/${encodeURIComponent(id)}/simplified`,
+		USERS_DELETE: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/users/delete/${encodeURIComponent(id ?? false)}`,
+		USERS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/users/${encodeURIComponent(id ?? false)}`,
+		USERS_DETAIL_SIMPLIFIED: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/users/${encodeURIComponent(id ?? false)}/simplified`,
 		USERS_LIST: `${getModuleConfig('core', 'api_url')}/users/list`,
 		USERS_LIST_AGENCIES: `${getModuleConfig('core', 'api_url')}/users/list-agencies`,
 		USERS_LIST_LOCATIONS: `${getModuleConfig('core', 'api_url')}/users/list-locations`,
 		USERS_LIST_ORGANIZATIONS: `${getModuleConfig('core', 'api_url')}/users/list-organizations`,
 		USERS_LIST_ROLES: `${getModuleConfig('core', 'api_url')}/users/list-roles`,
-		USERS_LOCK: (id: string) => `${getModuleConfig('core', 'api_url')}/users/lock/${encodeURIComponent(id)}`,
-		USERS_UPDATE: (id: string) => `${getModuleConfig('core', 'api_url')}/users/update/${encodeURIComponent(id)}`,
+		USERS_LOCK: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/users/lock/${encodeURIComponent(id ?? false)}`,
+		USERS_UPDATE: (id: null | string | undefined) => `${getModuleConfig('core', 'api_url')}/users/update/${encodeURIComponent(id ?? false)}`,
 	},
 
 	dates: {
@@ -103,16 +103,16 @@ export const API_REGISTRY = Object.freeze({
 
 		// ANNOTATIONS
 		ANNOTATIONS_CREATE: `${getModuleConfig('dates', 'api_url')}/annotations/create`,
-		ANNOTATIONS_DETAIL: (id: string) => `${getModuleConfig('dates', 'api_url')}/annotations/${encodeURIComponent(id)}`,
-		ANNOTATIONS_DETAIL_LOCK: (id: string) => `${getModuleConfig('dates', 'api_url')}/annotations/${encodeURIComponent(id)}/lock`,
+		ANNOTATIONS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('dates', 'api_url')}/annotations/${encodeURIComponent(id ?? false)}`,
+		ANNOTATIONS_DETAIL_LOCK: (id: null | string | undefined) => `${getModuleConfig('dates', 'api_url')}/annotations/${encodeURIComponent(id ?? false)}/lock`,
 		ANNOTATIONS_LIST: `${getModuleConfig('dates', 'api_url')}/annotations/list`,
 		ANNOTATIONS_LIST_AGENCIES: `${getModuleConfig('dates', 'api_url')}/annotations/list-agencies`,
 		ANNOTATIONS_LIST_LOCATIONS: `${getModuleConfig('dates', 'api_url')}/annotations/list-locations`,
 
 		// HOLIDAYS
 		HOLIDAYS_CREATE: `${getModuleConfig('dates', 'api_url')}/holidays/create`,
-		HOLIDAYS_DETAIL: (id: string) => `${getModuleConfig('dates', 'api_url')}/holidays/${encodeURIComponent(id)}`,
-		HOLIDAYS_DETAIL_LOCK: (id: string) => `${getModuleConfig('dates', 'api_url')}/holidays/${encodeURIComponent(id)}/lock`,
+		HOLIDAYS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('dates', 'api_url')}/holidays/${encodeURIComponent(id ?? false)}`,
+		HOLIDAYS_DETAIL_LOCK: (id: null | string | undefined) => `${getModuleConfig('dates', 'api_url')}/holidays/${encodeURIComponent(id ?? false)}/lock`,
 		HOLIDAYS_LIST: `${getModuleConfig('dates', 'api_url')}/holidays`,
 		HOLIDAYS_LIST_AGENCIES: `${getModuleConfig('dates', 'api_url')}/holidays/list-agencies`,
 	},
@@ -122,13 +122,13 @@ export const API_REGISTRY = Object.freeze({
 		BASE: `${getModuleConfig('hub', 'api_url')}`,
 
 		// AGENCIES
-		AGENCIES_LIST: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/agencies`,
+		AGENCIES_LIST: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/agencies`,
 
 		// ALERTS
-		ALERTS_GTFS: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/alerts/gtfs`,
-		ALERTS_GTFS_PB: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/alerts/gtfs.pb`,
-		ALERTS_LIST: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/alerts`,
-		ALERTS_RSS: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/alerts.rss`,
+		ALERTS_GTFS: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/alerts/gtfs`,
+		ALERTS_GTFS_PB: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/alerts/gtfs.pb`,
+		ALERTS_LIST: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/alerts`,
+		ALERTS_RSS: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/alerts.rss`,
 
 		// CORE
 		CORE_ORGANIZATIONS_LIST: `${getModuleConfig('hub', 'api_url')}/v1/organizations`,
@@ -137,11 +137,11 @@ export const API_REGISTRY = Object.freeze({
 		DEBUG_TIME: `${getModuleConfig('hub', 'api_url')}/v1/debug/time`,
 
 		// ETA
-		ETA_BY_STOP: (organizationId: string, stopId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/eta/by-stop/${encodeURIComponent(stopId)}`,
-		ETA_BY_TRIP: (organizationId: string, tripId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/eta/by-trip/${encodeURIComponent(tripId)}`,
-		ETA_GTFS: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/eta/gtfs`,
-		ETA_GTFS_PB: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/eta/gtfs.pb`,
-		ETA_LIST: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/eta`,
+		ETA_BY_STOP: (organizationId: null | string | undefined, stopId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/eta/by-stop/${encodeURIComponent(stopId ?? false)}`,
+		ETA_BY_TRIP: (organizationId: null | string | undefined, tripId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/eta/by-trip/${encodeURIComponent(tripId ?? false)}`,
+		ETA_GTFS: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/eta/gtfs`,
+		ETA_GTFS_PB: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/eta/gtfs.pb`,
+		ETA_LIST: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/eta`,
 
 		// FEEDBACK
 		FEEDBACK_LIST: `${getModuleConfig('hub', 'api_url')}/v1/feedback`,
@@ -155,24 +155,24 @@ export const API_REGISTRY = Object.freeze({
 		MOTIS_PLAN: `${getModuleConfig('hub', 'api_url')}/v1/motis/plan`,
 
 		// NETWORK
-		NETWORK_LINES: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/network/lines`,
-		NETWORK_LINES_DETAIL: (organizationId: string, lineId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/network/lines/${encodeURIComponent(lineId)}`,
-		NETWORK_PATTERNS: (organizationId: string, patternId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/network/patterns/${encodeURIComponent(patternId)}`,
-		NETWORK_ROUTES: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/network/routes`,
-		NETWORK_ROUTES_DETAIL: (organizationId: string, routeId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/network/routes/${encodeURIComponent(routeId)}`,
-		NETWORK_SHAPES: (organizationId: string, shapeId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/network/shapes/${encodeURIComponent(shapeId)}`,
-		NETWORK_STOPS: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/network/stops`,
-		NETWORK_STOPS_DETAIL: (organizationId: string, stopId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/network/stops/${encodeURIComponent(stopId)}`,
+		NETWORK_LINES: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/network/lines`,
+		NETWORK_LINES_DETAIL: (organizationId: null | string | undefined, lineId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/network/lines/${encodeURIComponent(lineId ?? false)}`,
+		NETWORK_PATTERNS: (organizationId: null | string | undefined, patternId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/network/patterns/${encodeURIComponent(patternId ?? false)}`,
+		NETWORK_ROUTES: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/network/routes`,
+		NETWORK_ROUTES_DETAIL: (organizationId: null | string | undefined, routeId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/network/routes/${encodeURIComponent(routeId ?? false)}`,
+		NETWORK_SHAPES: (organizationId: null | string | undefined, shapeId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/network/shapes/${encodeURIComponent(shapeId ?? false)}`,
+		NETWORK_STOPS: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/network/stops`,
+		NETWORK_STOPS_DETAIL: (organizationId: null | string | undefined, stopId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/network/stops/${encodeURIComponent(stopId ?? false)}`,
 
 		// PLANS
-		PLANS_GTFS: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/plans/gtfs`,
-		PLANS_LIST: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/plans`,
+		PLANS_GTFS: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/plans/gtfs`,
+		PLANS_LIST: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/plans`,
 
 		// VEHICLES
-		VEHICLES_METADATA: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/vehicles/metadata`,
-		VEHICLES_POSITIONS: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/vehicles/positions`,
-		VEHICLES_POSITIONS_GTFS: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/vehicles/positions/gtfs`,
-		VEHICLES_POSITIONS_GTFS_PB: (organizationId: string) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId)}/vehicles/positions/gtfs.pb`,
+		VEHICLES_METADATA: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/vehicles/metadata`,
+		VEHICLES_POSITIONS: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/vehicles/positions`,
+		VEHICLES_POSITIONS_GTFS: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/vehicles/positions/gtfs`,
+		VEHICLES_POSITIONS_GTFS_PB: (organizationId: null | string | undefined) => `${getModuleConfig('hub', 'api_url')}/v1/${encodeURIComponent(organizationId ?? false)}/vehicles/positions/gtfs.pb`,
 	},
 
 	infrastructure: {
@@ -181,19 +181,19 @@ export const API_REGISTRY = Object.freeze({
 
 		// STOPS
 		STOPS_CREATE: `${getModuleConfig('infrastructure', 'api_url')}/stops/create`,
-		STOPS_DELETE: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/stops/delete/${encodeURIComponent(id)}`,
-		STOPS_DETAIL_PATTERNS: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/stops/${encodeURIComponent(id)}/patterns`,
-		STOPS_GET: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/stops/get/${encodeURIComponent(id)}`,
+		STOPS_DELETE: (id: null | string | undefined) => `${getModuleConfig('infrastructure', 'api_url')}/stops/delete/${encodeURIComponent(id ?? false)}`,
+		STOPS_DETAIL_PATTERNS: (id: null | string | undefined) => `${getModuleConfig('infrastructure', 'api_url')}/stops/${encodeURIComponent(id ?? false)}/patterns`,
+		STOPS_GET: (id: null | string | undefined) => `${getModuleConfig('infrastructure', 'api_url')}/stops/get/${encodeURIComponent(id ?? false)}`,
 		STOPS_GET_STOP_LOCATION: `${getModuleConfig('infrastructure', 'api_url')}/stops/get-stop-location`,
-		STOPS_GET_TTS: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/stops/get/tts/${encodeURIComponent(id)}`,
+		STOPS_GET_TTS: (id: null | string | undefined) => `${getModuleConfig('infrastructure', 'api_url')}/stops/get/tts/${encodeURIComponent(id ?? false)}`,
 		STOPS_GET_VALID_ID: `${getModuleConfig('infrastructure', 'api_url')}/stops/get/valid-id`,
 		STOPS_LIST: `${getModuleConfig('infrastructure', 'api_url')}/stops/list`,
 		STOPS_LIST_AGENCIES: `${getModuleConfig('infrastructure', 'api_url')}/stops/list-agencies`,
 		STOPS_LIST_LOCATIONS: `${getModuleConfig('infrastructure', 'api_url')}/stops/list-locations`,
-		STOPS_LOCK: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/stops/lock/${encodeURIComponent(id)}`,
-		STOPS_UPDATE: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/stops/update/${encodeURIComponent(id)}`,
-		STOPS_UPDATE_COORDINATES: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/stops/update-coordinates/${encodeURIComponent(id)}`,
-		STOPS_UPDATE_NAME: (id: string) => `${getModuleConfig('infrastructure', 'api_url')}/stops/update-name/${encodeURIComponent(id)}`,
+		STOPS_LOCK: (id: null | string | undefined) => `${getModuleConfig('infrastructure', 'api_url')}/stops/lock/${encodeURIComponent(id ?? false)}`,
+		STOPS_UPDATE: (id: null | string | undefined) => `${getModuleConfig('infrastructure', 'api_url')}/stops/update/${encodeURIComponent(id ?? false)}`,
+		STOPS_UPDATE_COORDINATES: (id: null | string | undefined) => `${getModuleConfig('infrastructure', 'api_url')}/stops/update-coordinates/${encodeURIComponent(id ?? false)}`,
+		STOPS_UPDATE_NAME: (id: null | string | undefined) => `${getModuleConfig('infrastructure', 'api_url')}/stops/update-name/${encodeURIComponent(id ?? false)}`,
 	},
 
 	offer: {
@@ -205,16 +205,16 @@ export const API_REGISTRY = Object.freeze({
 
 		// EVENTS
 		EVENTS_CREATE: `${getModuleConfig('offer', 'api_url')}/events/create`,
-		EVENTS_DETAIL: (id: string) => `${getModuleConfig('offer', 'api_url')}/events/${encodeURIComponent(id)}`,
-		EVENTS_DETAIL_LOCK: (id: string) => `${getModuleConfig('offer', 'api_url')}/events/${encodeURIComponent(id)}/lock`,
-		EVENTS_DETAIL_PATTERNS: (id: string) => `${getModuleConfig('offer', 'api_url')}/events/${encodeURIComponent(id)}/patterns`,
+		EVENTS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/events/${encodeURIComponent(id ?? false)}`,
+		EVENTS_DETAIL_LOCK: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/events/${encodeURIComponent(id ?? false)}/lock`,
+		EVENTS_DETAIL_PATTERNS: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/events/${encodeURIComponent(id ?? false)}/patterns`,
 		EVENTS_LIST: `${getModuleConfig('offer', 'api_url')}/events`,
 		EVENTS_LIST_AGENCIES: `${getModuleConfig('offer', 'api_url')}/events/list-agencies`,
 
 		// FARES
 		FARES_CREATE: `${getModuleConfig('offer', 'api_url')}/fares/create`,
-		FARES_DETAIL: (id: string) => `${getModuleConfig('offer', 'api_url')}/fares/${encodeURIComponent(id)}`,
-		FARES_DETAIL_LOCK: (id: string) => `${getModuleConfig('offer', 'api_url')}/fares/${encodeURIComponent(id)}/lock`,
+		FARES_DETAIL: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/fares/${encodeURIComponent(id ?? false)}`,
+		FARES_DETAIL_LOCK: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/fares/${encodeURIComponent(id ?? false)}/lock`,
 		FARES_LIST: `${getModuleConfig('offer', 'api_url')}/fares`,
 		FARES_LIST_AGENCIES: `${getModuleConfig('offer', 'api_url')}/fares/list-agencies`,
 
@@ -223,8 +223,8 @@ export const API_REGISTRY = Object.freeze({
 
 		// LINES
 		LINES_CREATE: `${getModuleConfig('offer', 'api_url')}/lines/create`,
-		LINES_DETAIL: (id: string) => `${getModuleConfig('offer', 'api_url')}/lines/${encodeURIComponent(id)}`,
-		LINES_DETAIL_LOCK: (id: string) => `${getModuleConfig('offer', 'api_url')}/lines/${encodeURIComponent(id)}/lock`,
+		LINES_DETAIL: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/lines/${encodeURIComponent(id ?? false)}`,
+		LINES_DETAIL_LOCK: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/lines/${encodeURIComponent(id ?? false)}/lock`,
 		LINES_LIST: `${getModuleConfig('offer', 'api_url')}/lines`,
 
 		// ORGANIZATIONS
@@ -232,27 +232,27 @@ export const API_REGISTRY = Object.freeze({
 
 		// PATTERNS
 		PATTERNS_CREATE: `${getModuleConfig('offer', 'api_url')}/patterns/create`,
-		PATTERNS_DETAIL: (id: string) => `${getModuleConfig('offer', 'api_url')}/patterns/${encodeURIComponent(id)}`,
-		PATTERNS_DETAIL_COMMENT: (id: string) => `${getModuleConfig('offer', 'api_url')}/patterns/${encodeURIComponent(id)}/comment`,
-		PATTERNS_DETAIL_IMPORT_GTFS: (id: string) => `${getModuleConfig('offer', 'api_url')}/patterns/${encodeURIComponent(id)}/import-gtfs`,
-		PATTERNS_DETAIL_LOCK: (id: string) => `${getModuleConfig('offer', 'api_url')}/patterns/${encodeURIComponent(id)}/lock`,
-		PATTERNS_DETAIL_RESOLVE_ZONES: (id: string) => `${getModuleConfig('offer', 'api_url')}/patterns/${encodeURIComponent(id)}/resolve-zones`,
+		PATTERNS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/patterns/${encodeURIComponent(id ?? false)}`,
+		PATTERNS_DETAIL_COMMENT: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/patterns/${encodeURIComponent(id ?? false)}/comment`,
+		PATTERNS_DETAIL_IMPORT_GTFS: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/patterns/${encodeURIComponent(id ?? false)}/import-gtfs`,
+		PATTERNS_DETAIL_LOCK: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/patterns/${encodeURIComponent(id ?? false)}/lock`,
+		PATTERNS_DETAIL_RESOLVE_ZONES: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/patterns/${encodeURIComponent(id ?? false)}/resolve-zones`,
 		PATTERNS_SHAPES: `${getModuleConfig('offer', 'api_url')}/patterns/shapes`,
 		PATTERNS_STOPS: `${getModuleConfig('offer', 'api_url')}/patterns/stops`,
-		PATTERNS_STOPS_DETAIL: (stopId: string) => `${getModuleConfig('offer', 'api_url')}/patterns/stops/${encodeURIComponent(stopId)}`,
+		PATTERNS_STOPS_DETAIL: (stopId: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/patterns/stops/${encodeURIComponent(stopId ?? false)}`,
 
 		// ROUTES
 		ROUTES_CREATE: `${getModuleConfig('offer', 'api_url')}/routes/create`,
-		ROUTES_DETAIL: (id: string) => `${getModuleConfig('offer', 'api_url')}/routes/${encodeURIComponent(id)}`,
-		ROUTES_DETAIL_LOCK: (id: string) => `${getModuleConfig('offer', 'api_url')}/routes/${encodeURIComponent(id)}/lock`,
+		ROUTES_DETAIL: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/routes/${encodeURIComponent(id ?? false)}`,
+		ROUTES_DETAIL_LOCK: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/routes/${encodeURIComponent(id ?? false)}/lock`,
 
 		// SHAPES
 		SHAPES_ROUTE_PREVIEW: `${getModuleConfig('offer', 'api_url')}/shapes/route-preview`,
 
 		// TYPOLOGIES
 		TYPOLOGIES_CREATE: `${getModuleConfig('offer', 'api_url')}/typologies/create`,
-		TYPOLOGIES_DETAIL: (id: string) => `${getModuleConfig('offer', 'api_url')}/typologies/${encodeURIComponent(id)}`,
-		TYPOLOGIES_DETAIL_LOCK: (id: string) => `${getModuleConfig('offer', 'api_url')}/typologies/${encodeURIComponent(id)}/lock`,
+		TYPOLOGIES_DETAIL: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/typologies/${encodeURIComponent(id ?? false)}`,
+		TYPOLOGIES_DETAIL_LOCK: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/typologies/${encodeURIComponent(id ?? false)}/lock`,
 		TYPOLOGIES_LIST: `${getModuleConfig('offer', 'api_url')}/typologies`,
 		TYPOLOGIES_LIST_AGENCIES: `${getModuleConfig('offer', 'api_url')}/typologies/list-agencies`,
 		TYPOLOGIES_LIST_FARES: `${getModuleConfig('offer', 'api_url')}/typologies/list-fares`,
@@ -263,16 +263,16 @@ export const API_REGISTRY = Object.freeze({
 		// YEAR-PERIODS
 		YEAR_PERIODS_CHECK_CONFLICTS: `${getModuleConfig('offer', 'api_url')}/year-periods/check-conflicts`,
 		YEAR_PERIODS_CREATE: `${getModuleConfig('offer', 'api_url')}/year-periods/create`,
-		YEAR_PERIODS_DETAIL: (id: string) => `${getModuleConfig('offer', 'api_url')}/year-periods/${encodeURIComponent(id)}`,
-		YEAR_PERIODS_DETAIL_DATES: (id: string) => `${getModuleConfig('offer', 'api_url')}/year-periods/${encodeURIComponent(id)}/dates`,
-		YEAR_PERIODS_DETAIL_LOCK: (id: string) => `${getModuleConfig('offer', 'api_url')}/year-periods/${encodeURIComponent(id)}/lock`,
+		YEAR_PERIODS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/year-periods/${encodeURIComponent(id ?? false)}`,
+		YEAR_PERIODS_DETAIL_DATES: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/year-periods/${encodeURIComponent(id ?? false)}/dates`,
+		YEAR_PERIODS_DETAIL_LOCK: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/year-periods/${encodeURIComponent(id ?? false)}/lock`,
 		YEAR_PERIODS_LIST: `${getModuleConfig('offer', 'api_url')}/year-periods`,
 		YEAR_PERIODS_LIST_AGENCIES: `${getModuleConfig('offer', 'api_url')}/year-periods/list-agencies`,
 
 		// ZONES
 		ZONES_CREATE: `${getModuleConfig('offer', 'api_url')}/zones/create`,
-		ZONES_DETAIL: (id: string) => `${getModuleConfig('offer', 'api_url')}/zones/${encodeURIComponent(id)}`,
-		ZONES_DETAIL_LOCK: (id: string) => `${getModuleConfig('offer', 'api_url')}/zones/${encodeURIComponent(id)}/lock`,
+		ZONES_DETAIL: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/zones/${encodeURIComponent(id ?? false)}`,
+		ZONES_DETAIL_LOCK: (id: null | string | undefined) => `${getModuleConfig('offer', 'api_url')}/zones/${encodeURIComponent(id ?? false)}/lock`,
 		ZONES_LIST: `${getModuleConfig('offer', 'api_url')}/zones`,
 		ZONES_LIST_AGENCIES: `${getModuleConfig('offer', 'api_url')}/zones/list-agencies`,
 	},
@@ -284,14 +284,14 @@ export const API_REGISTRY = Object.freeze({
 		// ALERTS
 		ALERTS_COMPOSE: `${getModuleConfig('operation', 'api_url')}/alerts/compose`,
 		ALERTS_CREATE: `${getModuleConfig('operation', 'api_url')}/alerts/create`,
-		ALERTS_DETAIL_DELETE: (id: string) => `${getModuleConfig('operation', 'api_url')}/alerts/${encodeURIComponent(id)}/delete`,
-		ALERTS_DETAIL_DELETE_IMAGE: (id: string) => `${getModuleConfig('operation', 'api_url')}/alerts/${encodeURIComponent(id)}/delete/image`,
-		ALERTS_DETAIL_DETAIL: (id: string) => `${getModuleConfig('operation', 'api_url')}/alerts/${encodeURIComponent(id)}/detail`,
-		ALERTS_DETAIL_DETAIL_IMAGE: (id: string) => `${getModuleConfig('operation', 'api_url')}/alerts/${encodeURIComponent(id)}/detail/image`,
-		ALERTS_DETAIL_DUPLICATE: (id: string) => `${getModuleConfig('operation', 'api_url')}/alerts/${encodeURIComponent(id)}/duplicate`,
-		ALERTS_DETAIL_LOCK: (id: string) => `${getModuleConfig('operation', 'api_url')}/alerts/${encodeURIComponent(id)}/lock`,
-		ALERTS_DETAIL_UPDATE: (id: string) => `${getModuleConfig('operation', 'api_url')}/alerts/${encodeURIComponent(id)}/update`,
-		ALERTS_DETAIL_UPDATE_IMAGE: (id: string) => `${getModuleConfig('operation', 'api_url')}/alerts/${encodeURIComponent(id)}/update/image`,
+		ALERTS_DETAIL_DELETE: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/alerts/${encodeURIComponent(id ?? false)}/delete`,
+		ALERTS_DETAIL_DELETE_IMAGE: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/alerts/${encodeURIComponent(id ?? false)}/delete/image`,
+		ALERTS_DETAIL_DETAIL: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/alerts/${encodeURIComponent(id ?? false)}/detail`,
+		ALERTS_DETAIL_DETAIL_IMAGE: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/alerts/${encodeURIComponent(id ?? false)}/detail/image`,
+		ALERTS_DETAIL_DUPLICATE: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/alerts/${encodeURIComponent(id ?? false)}/duplicate`,
+		ALERTS_DETAIL_LOCK: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/alerts/${encodeURIComponent(id ?? false)}/lock`,
+		ALERTS_DETAIL_UPDATE: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/alerts/${encodeURIComponent(id ?? false)}/update`,
+		ALERTS_DETAIL_UPDATE_IMAGE: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/alerts/${encodeURIComponent(id ?? false)}/update/image`,
 		ALERTS_LIST: `${getModuleConfig('operation', 'api_url')}/alerts/list`,
 		ALERTS_LIST_AGENCIES: `${getModuleConfig('operation', 'api_url')}/alerts/list-agencies`,
 		ALERTS_LIST_LINES: `${getModuleConfig('operation', 'api_url')}/alerts/list-lines`,
@@ -300,60 +300,60 @@ export const API_REGISTRY = Object.freeze({
 
 		// GTFS-VALIDATIONS
 		GTFS_VALIDATIONS_CREATE: `${getModuleConfig('operation', 'api_url')}/gtfs-validations/create`,
-		GTFS_VALIDATIONS_DETAIL: (id: string) => `${getModuleConfig('operation', 'api_url')}/gtfs-validations/${encodeURIComponent(id)}`,
-		GTFS_VALIDATIONS_DETAIL_APPROVE: (id: string) => `${getModuleConfig('operation', 'api_url')}/gtfs-validations/${encodeURIComponent(id)}/approve`,
-		GTFS_VALIDATIONS_DETAIL_FILE: (id: string) => `${getModuleConfig('operation', 'api_url')}/gtfs-validations/${encodeURIComponent(id)}/file`,
-		GTFS_VALIDATIONS_DETAIL_FILE_DOWNLOAD: (id: string) => `${getModuleConfig('operation', 'api_url')}/gtfs-validations/${encodeURIComponent(id)}/file/download`,
-		GTFS_VALIDATIONS_DETAIL_LOCK: (id: string) => `${getModuleConfig('operation', 'api_url')}/gtfs-validations/${encodeURIComponent(id)}/lock`,
-		GTFS_VALIDATIONS_DETAIL_PROCESSING_STATUS: (id: string) => `${getModuleConfig('operation', 'api_url')}/gtfs-validations/${encodeURIComponent(id)}/processing-status`,
-		GTFS_VALIDATIONS_DETAIL_REQUEST_APPROVAL: (id: string) => `${getModuleConfig('operation', 'api_url')}/gtfs-validations/${encodeURIComponent(id)}/request-approval`,
+		GTFS_VALIDATIONS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/gtfs-validations/${encodeURIComponent(id ?? false)}`,
+		GTFS_VALIDATIONS_DETAIL_APPROVE: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/gtfs-validations/${encodeURIComponent(id ?? false)}/approve`,
+		GTFS_VALIDATIONS_DETAIL_FILE: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/gtfs-validations/${encodeURIComponent(id ?? false)}/file`,
+		GTFS_VALIDATIONS_DETAIL_FILE_DOWNLOAD: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/gtfs-validations/${encodeURIComponent(id ?? false)}/file/download`,
+		GTFS_VALIDATIONS_DETAIL_LOCK: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/gtfs-validations/${encodeURIComponent(id ?? false)}/lock`,
+		GTFS_VALIDATIONS_DETAIL_PROCESSING_STATUS: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/gtfs-validations/${encodeURIComponent(id ?? false)}/processing-status`,
+		GTFS_VALIDATIONS_DETAIL_REQUEST_APPROVAL: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/gtfs-validations/${encodeURIComponent(id ?? false)}/request-approval`,
 		GTFS_VALIDATIONS_LIST: `${getModuleConfig('operation', 'api_url')}/gtfs-validations/list`,
 		GTFS_VALIDATIONS_LIST_AGENCIES: `${getModuleConfig('operation', 'api_url')}/gtfs-validations/list-agencies`,
 
 		// PLANS
-		PLANS_DETAIL: (id: string) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id)}`,
-		PLANS_DETAIL_ADMIN_ORGANIZER_CLEAR_HASH: (id: string) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id)}/admin-organizer-clear-hash`,
-		PLANS_DETAIL_ADMIN_RIDES_FEEDER_CLEAR_HASH: (id: string) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id)}/admin-rides-feeder-clear-hash`,
-		PLANS_DETAIL_APEX_CONFIG: (id: string) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id)}/apex-config`,
-		PLANS_DETAIL_APEX_CONFIG_DOWNLOAD: (id: string) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id)}/apex-config/download`,
-		PLANS_DETAIL_APEX_CONFIG_SEND_NOTIFICATION: (id: string) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id)}/apex-config/send-notification`,
-		PLANS_DETAIL_CHANGE_GTFS: (id: string) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id)}/change-gtfs`,
-		PLANS_DETAIL_LOCK: (id: string) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id)}/lock`,
-		PLANS_DETAIL_OPERATION_GTFS: (id: string) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id)}/operation-gtfs`,
-		PLANS_DETAIL_OPERATION_GTFS_DOWNLOAD: (id: string) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id)}/operation-gtfs/download`,
-		PLANS_DETAIL_OPERATION_GTFS_NORMALIZED: (id: string) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id)}/operation-gtfs-normalized`,
-		PLANS_DETAIL_OPERATION_GTFS_NORMALIZED_DOWNLOAD: (id: string) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id)}/operation-gtfs-normalized/download`,
+		PLANS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id ?? false)}`,
+		PLANS_DETAIL_ADMIN_ORGANIZER_CLEAR_HASH: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id ?? false)}/admin-organizer-clear-hash`,
+		PLANS_DETAIL_ADMIN_RIDES_FEEDER_CLEAR_HASH: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id ?? false)}/admin-rides-feeder-clear-hash`,
+		PLANS_DETAIL_APEX_CONFIG: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id ?? false)}/apex-config`,
+		PLANS_DETAIL_APEX_CONFIG_DOWNLOAD: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id ?? false)}/apex-config/download`,
+		PLANS_DETAIL_APEX_CONFIG_SEND_NOTIFICATION: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id ?? false)}/apex-config/send-notification`,
+		PLANS_DETAIL_CHANGE_GTFS: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id ?? false)}/change-gtfs`,
+		PLANS_DETAIL_LOCK: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id ?? false)}/lock`,
+		PLANS_DETAIL_OPERATION_GTFS: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id ?? false)}/operation-gtfs`,
+		PLANS_DETAIL_OPERATION_GTFS_DOWNLOAD: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id ?? false)}/operation-gtfs/download`,
+		PLANS_DETAIL_OPERATION_GTFS_NORMALIZED: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id ?? false)}/operation-gtfs-normalized`,
+		PLANS_DETAIL_OPERATION_GTFS_NORMALIZED_DOWNLOAD: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/plans/${encodeURIComponent(id ?? false)}/operation-gtfs-normalized/download`,
 		PLANS_LIST: `${getModuleConfig('operation', 'api_url')}/plans/list`,
 		PLANS_LIST_AGENCIES: `${getModuleConfig('operation', 'api_url')}/plans/list-agencies`,
 
 		// RIDE-ACCEPTANCES
-		RIDE_ACCEPTANCES_CHANGE_STATUS: (id: string) => `${getModuleConfig('operation', 'api_url')}/ride-acceptances/${encodeURIComponent(id)}/change-status`,
-		RIDE_ACCEPTANCES_COMMENT: (id: string) => `${getModuleConfig('operation', 'api_url')}/ride-acceptances/${encodeURIComponent(id)}/comment`,
-		RIDE_ACCEPTANCES_DETAIL: (id: string) => `${getModuleConfig('operation', 'api_url')}/ride-acceptances/${encodeURIComponent(id)}`,
-		RIDE_ACCEPTANCES_JUSTIFY: (id: string) => `${getModuleConfig('operation', 'api_url')}/ride-acceptances/${encodeURIComponent(id)}/justify`,
-		RIDE_ACCEPTANCES_LOCK: (id: string) => `${getModuleConfig('operation', 'api_url')}/ride-acceptances/${encodeURIComponent(id)}/lock`,
+		RIDE_ACCEPTANCES_CHANGE_STATUS: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/ride-acceptances/${encodeURIComponent(id ?? false)}/change-status`,
+		RIDE_ACCEPTANCES_COMMENT: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/ride-acceptances/${encodeURIComponent(id ?? false)}/comment`,
+		RIDE_ACCEPTANCES_DETAIL: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/ride-acceptances/${encodeURIComponent(id ?? false)}`,
+		RIDE_ACCEPTANCES_JUSTIFY: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/ride-acceptances/${encodeURIComponent(id ?? false)}/justify`,
+		RIDE_ACCEPTANCES_LOCK: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/ride-acceptances/${encodeURIComponent(id ?? false)}/lock`,
 
 		// RIDES
-		RIDES_DETAIL_ANALYSES: (id: string) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id)}/analyses`,
-		RIDES_DETAIL_APEX_BANKING_TAPS: (id: string) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id)}/apex-banking-taps`,
-		RIDES_DETAIL_APEX_LOCATIONS: (id: string) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id)}/apex-locations`,
-		RIDES_DETAIL_APEX_REFUNDS: (id: string) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id)}/apex-refunds`,
-		RIDES_DETAIL_APEX_SALES: (id: string) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id)}/apex-sales`,
-		RIDES_DETAIL_APEX_VALIDATIONS: (id: string) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id)}/apex-validations`,
-		RIDES_DETAIL_HASHED_SHAPE: (id: string) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id)}/hashed-shape`,
-		RIDES_DETAIL_HASHED_TRIP: (id: string) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id)}/hashed-trip`,
-		RIDES_DETAIL_PROCESSING_STATUS: (id: string) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id)}/processing-status`,
-		RIDES_DETAIL_RIDE: (id: string) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id)}/ride`,
-		RIDES_DETAIL_VEHICLE_EVENTS: (id: string) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id)}/vehicle-events`,
+		RIDES_DETAIL_ANALYSES: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id ?? false)}/analyses`,
+		RIDES_DETAIL_APEX_BANKING_TAPS: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id ?? false)}/apex-banking-taps`,
+		RIDES_DETAIL_APEX_LOCATIONS: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id ?? false)}/apex-locations`,
+		RIDES_DETAIL_APEX_REFUNDS: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id ?? false)}/apex-refunds`,
+		RIDES_DETAIL_APEX_SALES: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id ?? false)}/apex-sales`,
+		RIDES_DETAIL_APEX_VALIDATIONS: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id ?? false)}/apex-validations`,
+		RIDES_DETAIL_HASHED_SHAPE: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id ?? false)}/hashed-shape`,
+		RIDES_DETAIL_HASHED_TRIP: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id ?? false)}/hashed-trip`,
+		RIDES_DETAIL_PROCESSING_STATUS: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id ?? false)}/processing-status`,
+		RIDES_DETAIL_RIDE: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id ?? false)}/ride`,
+		RIDES_DETAIL_VEHICLE_EVENTS: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/rides/${encodeURIComponent(id ?? false)}/vehicle-events`,
 		RIDES_FAVORITES: `${getModuleConfig('operation', 'api_url')}/rides/favorites`,
 		RIDES_LIST: `${getModuleConfig('operation', 'api_url')}/rides/list`,
 		RIDES_LIST_AGENCIES: `${getModuleConfig('operation', 'api_url')}/rides/list-agencies`,
 
 		// VEHICLES
 		VEHICLES_CREATE: `${getModuleConfig('operation', 'api_url')}/vehicles/create`,
-		VEHICLES_DETAIL: (id: string) => `${getModuleConfig('operation', 'api_url')}/vehicles/${encodeURIComponent(id)}`,
-		VEHICLES_DETAIL_LAST_EVENT: (id: string) => `${getModuleConfig('operation', 'api_url')}/vehicles/${encodeURIComponent(id)}/last-event`,
-		VEHICLES_DETAIL_LOCK: (id: string) => `${getModuleConfig('operation', 'api_url')}/vehicles/${encodeURIComponent(id)}/lock`,
+		VEHICLES_DETAIL: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/vehicles/${encodeURIComponent(id ?? false)}`,
+		VEHICLES_DETAIL_LAST_EVENT: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/vehicles/${encodeURIComponent(id ?? false)}/last-event`,
+		VEHICLES_DETAIL_LOCK: (id: null | string | undefined) => `${getModuleConfig('operation', 'api_url')}/vehicles/${encodeURIComponent(id ?? false)}/lock`,
 		VEHICLES_LIST: `${getModuleConfig('operation', 'api_url')}/vehicles/list`,
 	},
 
@@ -365,7 +365,7 @@ export const API_REGISTRY = Object.freeze({
 		DATES_LIST: `${getModuleConfig('performance', 'api_url')}/dates`,
 
 		// METRICS
-		METRICS_DETAIL: (id: string) => `${getModuleConfig('performance', 'api_url')}/metrics/${encodeURIComponent(id)}`,
+		METRICS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('performance', 'api_url')}/metrics/${encodeURIComponent(id ?? false)}`,
 
 		// NETWORK
 		NETWORK_LINES: `${getModuleConfig('performance', 'api_url')}/network/lines`,
