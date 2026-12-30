@@ -349,15 +349,6 @@ export const API_REGISTRY = Object.freeze({
 		RIDES_LIST: `${getModuleConfig('operation', 'api_url')}/rides/list`,
 		RIDES_LIST_AGENCIES: `${getModuleConfig('operation', 'api_url')}/rides/list-agencies`,
 
-		// SAMS
-		SAMS_APEX_VERSIONS: `${getModuleConfig('operation', 'api_url')}/sams/apex-versions`,
-		SAMS_BASE: `${getModuleConfig('operation', 'api_url')}/sams/base`,
-		SAMS_DETAIL: (id: string) => `${getModuleConfig('operation', 'api_url')}/sams/${encodeURIComponent(id)}`,
-		SAMS_EXPORT_ANALYSIS: `${getModuleConfig('operation', 'api_url')}/sams/export/analysis`,
-		SAMS_FAVORITES: `${getModuleConfig('operation', 'api_url')}/sams/favorites`,
-		SAMS_LIST: `${getModuleConfig('operation', 'api_url')}/sams`,
-		SAMS_TIMELINE_SUMMARY: `${getModuleConfig('operation', 'api_url')}/sams/timeline-summary`,
-
 		// VEHICLES
 		VEHICLES_CREATE: `${getModuleConfig('operation', 'api_url')}/vehicles/create`,
 		VEHICLES_DETAIL: (id: string) => `${getModuleConfig('operation', 'api_url')}/vehicles/${encodeURIComponent(id)}`,

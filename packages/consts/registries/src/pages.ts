@@ -154,10 +154,6 @@ export const PAGE_REGISTRY = Object.freeze({
 		RIDES_DETAIL: (rideId: string) => `${getModuleConfig('operation', 'frontend_url')}/rides/${encodeURIComponent(rideId)}`,
 		RIDES_LIST: `${getModuleConfig('operation', 'frontend_url')}/rides`,
 
-		// SAMS
-		SAMS_DETAIL: (id: string) => `${getModuleConfig('operation', 'frontend_url')}/sams/${encodeURIComponent(id)}`,
-		SAMS_LIST: `${getModuleConfig('operation', 'frontend_url')}/sams`,
-
 		// VEHICLES
 		VEHICLES_DETAIL: (id: string) => `${getModuleConfig('operation', 'frontend_url')}/vehicles/${encodeURIComponent(id)}`,
 		VEHICLES_LIST: `${getModuleConfig('operation', 'frontend_url')}/vehicles`,
