@@ -13,8 +13,6 @@ legacy-dependency cli/export-data/src/tasks/apex-validations/validations-aggrega
 legacy-dependency cli/export-data/src/tasks/apex-validations/validations-raw.ts @tmlmobilidade/interfaces
 legacy-dependency cli/export-data/src/tasks/apex-validations/validations-raw.ts @tmlmobilidade/writers
 legacy-dependency cli/export-data/src/tasks/executive-summary-setup/on-board-sales.ts @tmlmobilidade/interfaces
-legacy-dependency cli/export-data/src/tasks/sams/sams-raw.ts @tmlmobilidade/interfaces
-legacy-dependency cli/export-data/src/tasks/sams/sams-raw.ts @tmlmobilidade/writers
 legacy-dependency modules/offer/helpers/gtfs-importer/src/utils/afetacao.ts @tmlmobilidade/types
 legacy-dependency modules/operation/apps/sync-datik/src/index.ts @tmlmobilidade/types
 legacy-dependency packages/extractions/offer-gtfs/package.json @tmlmobilidade/interfaces

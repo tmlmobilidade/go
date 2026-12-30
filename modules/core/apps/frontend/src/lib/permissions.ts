@@ -333,16 +333,6 @@ const vehiclesActions: PermissionConfig = {
 	title: 'Permissões de Veículos',
 };
 
-const samsActions: PermissionConfig = {
-	actions: [
-		{ action: 'read', description: 'Permite ver Sams', label: 'Ver Sams' },
-		{ action: 'export', description: 'Permite exportar análises de Sams', label: 'Exportar análises de Sams' },
-	],
-	description: 'As ações que o utilizador pode realizar na gestão de Sams.',
-	scope: PermissionCatalog.all.sams.scope,
-	title: 'Permissões de Sams',
-};
-
 /* * */
 
 export const permissionsConfig = [
@@ -366,7 +356,4 @@ export const permissionsConfig = [
 	eventsActions,
 	linesActions,
 	holidaysActions,
-	samsActions,
-	// topicActions,
-	// proposedChangesActions,
 ];

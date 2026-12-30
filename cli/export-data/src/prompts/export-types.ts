@@ -24,13 +24,10 @@ export async function promptExportTypes(): Promise<ExportType[]> {
 			'4. HashedShapes': [
 				{ label: exportTypeLabels['hashed-shapes-geojson'], value: 'hashed-shapes-geojson' },
 			],
-			'5. SAMs': [
-				{ label: exportTypeLabels['sams-raw'], value: 'sams-raw' },
-			],
-			'6. Sumário Executivo': [
+			'5. Sumário Executivo': [
 				{ label: exportTypeLabels['executive-summary'], value: 'executive-summary' },
 			],
-			'7. Validações por município': [
+			'6. Validações por município': [
 				{ label: exportTypeLabels['validations-p-municipalities'], value: 'validations-p-municipalities' },
 			],
 		},
