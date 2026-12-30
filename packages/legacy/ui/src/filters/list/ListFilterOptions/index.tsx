@@ -1,11 +1,10 @@
 'use client';
 
 import { Checkbox, ScrollArea, Text } from '@mantine/core';
+import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
 import { useState } from 'react';
 
 import styles from './styles.module.css';
-
-import { type SelectDataItem } from '../../../components/inputs/Select';
 
 /* * */
 

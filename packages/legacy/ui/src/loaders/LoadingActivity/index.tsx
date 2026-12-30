@@ -1,8 +1,9 @@
 'use client';
 
 import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
+import { Indicator, IndicatorProps } from '@tmlmobilidade/go-ui-components';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
-import { Indicator, IndicatorProps, Loader } from '@tmlmobilidade/ui';
+import { Loader } from '@tmlmobilidade/ui';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
