@@ -16,7 +16,7 @@ interface UseVehiclesPositionsDataReturnType {
 	geoJson: GeoJSON.FeatureCollection<GeoJSON.Point, GeoJSON.GeoJsonProperties> | undefined
 	isLoading: boolean
 	isValidating: boolean
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /**

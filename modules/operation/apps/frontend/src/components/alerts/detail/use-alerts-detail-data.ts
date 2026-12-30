@@ -17,7 +17,7 @@ interface UseAlertsDetailDataReturnType {
 	isLoading: boolean
 	isValidating: boolean
 	mutate: (newData?: ApiResponse<Alert>) => void
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

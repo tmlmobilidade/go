@@ -16,7 +16,7 @@ interface UseAlertsAgenciesDataReturnType {
 	ids: string[]
 	isLoading: boolean
 	options: SelectDataItem[]
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /**

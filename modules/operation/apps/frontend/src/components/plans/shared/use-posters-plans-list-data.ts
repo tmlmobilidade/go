@@ -17,7 +17,7 @@ interface UsePostersPlansListDataReturnType {
 	isValidating: boolean
 	mutate: () => void
 	options: PlanSelectOption[]
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */
