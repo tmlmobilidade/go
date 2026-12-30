@@ -1,4 +1,4 @@
-import { EventSchema, PatternSchema, ShapeSchema, YearPeriodSchema, type Route } from '@tmlmobilidade/go-types-offer';
+import { EventSchema, PatternSchema, type Route, ShapeSchema, YearPeriodSchema } from '@tmlmobilidade/go-types-offer';
 import { OperationalDateIntSchema } from '@tmlmobilidade/go-types-shared';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { createOfferTranslator } from '@tmlmobilidade/go-utils-offer';
@@ -27,12 +27,22 @@ const periods = [
 ];
 const pattern = PatternSchema.parse({
 	...document,
-	_id: 'pattern', code: '4426_0_2', destination: 'Destination', headsign: 'Destination', line_id: 'line', origin: 'Origin', route_id: 'route',
+	_id: 'pattern',
+	code: '4426_0_2',
+	destination: 'Destination',
+	headsign: 'Destination',
+	line_id: 'line',
+	origin: 'Origin',
+	route_id: 'route',
 	rules: [{ _id: 'manual', kind: 'manual', operating_mode: 'include', timepoints: ['07:50'], weekdays: [1, 2, 3, 4, 5], year_period_ids: ['holidays', 'summer'] }],
 });
 const event = EventSchema.parse({
 	...document,
-	_id: 'easter', agency_ids: [agencyId], code: 'PASCOA', dates: [date], rules: [{ _id: 'replacement', dates: [date], kind: 'event_replacement', lines_mode: 'all', same_weekday: true, weekdays: [], year_period_ids: ['holidays'] }],
+	_id: 'easter',
+	agency_ids: [agencyId],
+	code: 'PASCOA',
+	dates: [date],
+	rules: [{ _id: 'replacement', dates: [date], kind: 'event_replacement', lines_mode: 'all', same_weekday: true, weekdays: [], year_period_ids: ['holidays'] }],
 	title: 'Easter',
 });
 const t = await createOfferTranslator('pt');
@@ -137,9 +147,20 @@ test('single-period replacement results do not gain redundant overrides', () => 
 test('calendar_dates writes the explicit replacement period', async () => {
 	const workdir = mkdtempSync(path.join(tmpdir(), 'gtfs-event-periods-'));
 	const config: GtfsV29ExportConfig = {
-		agency_ids: [agencyId], calendars_clip_end_date: nextDate, calendars_clip_start_date: date, clip_calendars: true,
-		feed_end_date: nextDate, feed_start_date: date, lines_exclude: [], lines_include: [], numeric_calendar_codes: false,
-		stop_sequence_start: 1, stops_export_all: false, stops_location_filter: {}, version: 'test', workdir,
+		agency_ids: [agencyId],
+		calendars_clip_end_date: nextDate,
+		calendars_clip_start_date: date,
+		clip_calendars: true,
+		feed_end_date: nextDate,
+		feed_start_date: date,
+		lines_exclude: [],
+		lines_include: [],
+		numeric_calendar_codes: false,
+		stop_sequence_start: 1,
+		stops_export_all: false,
+		stops_location_filter: {},
+		version: 'test',
+		workdir,
 		writers: {
 			afetacao: new CsvWriter('afetacao.csv', path.join(workdir, 'afetacao.csv')),
 			agency: new CsvWriter('agency.txt', path.join(workdir, 'agency.txt')),

@@ -18,8 +18,7 @@ export function useAlertsListFilterReferenceType(): UseFilterStateListReturnType
 		AlertReferenceTypeValues.map(item => ({
 			label: t(`reference_types:${item}`),
 			value: item,
-		})),
-	[t]);
+		})), [t]);
 
 	return useFilterStateList(
 		'reference_type',

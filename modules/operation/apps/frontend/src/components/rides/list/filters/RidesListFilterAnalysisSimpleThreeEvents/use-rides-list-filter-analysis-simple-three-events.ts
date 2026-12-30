@@ -18,8 +18,7 @@ export function useRidesListFilterAnalysisSimpleThreeEvents(): UseFilterStateLis
 		GradeStatusFilterValues.map(item => ({
 			label: t(`shared:status.grade_status.${item}`),
 			value: item,
-		})),
-	[t]);
+		})), [t]);
 
 	return useFilterStateList(
 		'analysis_simple_three_events',

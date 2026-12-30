@@ -417,8 +417,7 @@ function resolveTripRows(
 					isOffRow: false,
 					// overlappingExcludeSchedules: [],
 					overlappingExcludeSchedules: excludeSchedules.filter(ex =>
-						overlappingExcludeSchedules.some(o => o.rule._id === ex.rule._id),
-					),
+						overlappingExcludeSchedules.some(o => o.rule._id === ex.rule._id)),
 				});
 			}
 
@@ -439,8 +438,7 @@ function resolveTripRows(
 						includeSchedule,
 						isOffRow: true,
 						overlappingExcludeSchedules: excludeSchedules.filter(ex =>
-							overlappingExcludeSchedules.some(o => o.rule._id === ex.rule._id),
-						),
+							overlappingExcludeSchedules.some(o => o.rule._id === ex.rule._id)),
 					});
 				}
 			}

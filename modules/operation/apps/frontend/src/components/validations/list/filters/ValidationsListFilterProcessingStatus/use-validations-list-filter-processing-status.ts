@@ -14,9 +14,7 @@ export function useValidationsListFilterProcessingStatus(): UseFilterStateListRe
 	const { t } = useTranslation();
 
 	const selectOptions = useMemo(() =>
-		ProcessingStatusValues.map(item => ({ label: t(`shared:status.processing_status.${item}`), value: item })),
-	[t],
-	);
+		ProcessingStatusValues.map(item => ({ label: t(`shared:status.processing_status.${item}`), value: item })), [t]);
 
 	return useFilterStateList(
 		'processing_status',

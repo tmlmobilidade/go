@@ -122,8 +122,7 @@ export function SamsListContextProvider({ children }: PropsWithChildren) {
 			label: `${item._id} - ${item.name}`,
 			sortLabel: `${item.code} - ${item.name}`,
 			value: item._id,
-		})),
-	[]);
+		})), []);
 
 	const filterAgency = useFilterStateList('agency_id', [], agencyOptions);
 
@@ -311,8 +310,7 @@ export function SamsListContextProvider({ children }: PropsWithChildren) {
 		if (!filterStatus.isActive || !filterStatus.value.length)
 			return listSourceRows;
 		return listSourceRows.filter(item =>
-			filterStatus.value.includes(item.system_status),
-		);
+			filterStatus.value.includes(item.system_status));
 	}, [filterStatus.isActive, filterStatus.value, listSourceRows]);
 
 	const listLoading = favoritesEnabled ? (allSamsLoading || samsFavoritesContext.flags.loading) : allSamsLoading;

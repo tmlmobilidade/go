@@ -20,9 +20,9 @@
 		"test": "node --import tsx --experimental-test-module-mocks --test tests/*.test.mjs"
 	},
 	"dependencies": {
-		"@tmlmobilidade/go-consts-configs": "*",
 		"@tmlmobilidade/go-clients-fastify": "*",
 		"@tmlmobilidade/go-clients-mongo": "*",
+		"@tmlmobilidade/go-consts-configs": "*",
 		"@tmlmobilidade/go-infrastructure-pckg-types": "*",
 		"@tmlmobilidade/go-infrastructure-pckg-utils": "*",
 		"@tmlmobilidade/go-interfaces-godb": "*",

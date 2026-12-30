@@ -18,8 +18,7 @@ export function useRidesListFilterOperationalStatus(): UseFilterStateListReturnT
 		OperationalStatusValues.map(item => ({
 			label: t(`shared:status.operational_status.${item}`),
 			value: item,
-		})),
-	[t]);
+		})), [t]);
 
 	return useFilterStateList(
 		'operational_status',
