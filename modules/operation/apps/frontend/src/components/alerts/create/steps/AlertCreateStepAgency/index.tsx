@@ -28,7 +28,8 @@ export function AlertCreateStepAgency() {
 	//
 	// B. Handle actions
 
-	const handleChangeAgencyId = (value: Alert['agency_id'], fieldOnChange: (v: Alert['agency_id']) => void) => {
+	const handleChangeAgencyId = (value: Alert['agency_id'] | null, fieldOnChange: (v: Alert['agency_id']) => void) => {
+		if (!value) return;
 		if (alertsCreateForm.getValues('references')?.length > 0) {
 			openConfirmModal({
 				cancelProps: { variant: 'danger' },
