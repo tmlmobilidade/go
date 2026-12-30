@@ -31,8 +31,7 @@
 		"build": "tsc && resolve-tspaths",
 		"dev": "email dev -p 53001 --dir ./src/templates",
 		"export": "email export --dir ./src/templates",
-		"lint": "eslint ./src/ && tsc --noEmit",
-		"watch": "tsc-watch --onSuccess 'resolve-tspaths'"
+		"lint": "eslint ./src/ && tsc --noEmit"
 	},
 	"dependencies": {
 		"@tmlmobilidade/go-consts-registries": "*",
