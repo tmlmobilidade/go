@@ -21,7 +21,7 @@ export async function promptFilterByStopIds(): Promise<string[]> {
 	const value = await text({
 		message: 'Stop IDs:',
 		placeholder: '010001-010004 ou 010101,020202,...',
-		validate: v => (v.length ? validateIdListWithRanges(v, DIGITS) : undefined),
+		validate: v => (v?.length ? validateIdListWithRanges(v, DIGITS) : undefined),
 	});
 
 	return value ? parseIdListWithRanges(String(value), DIGITS) : [];
