@@ -13,16 +13,6 @@ import BSQLite3, { type Database } from 'better-sqlite3';
 export class SQLiteMap<K extends string, V> {
 	//
 
-	/**
-	 * Returns the number of entries in the map.
-	 */
-	get size(): number {
-		const row = this.databaseInstance
-			.prepare(`SELECT COUNT(*) as count FROM map`)
-			.get() as { count: number };
-		return row.count;
-	}
-
 	private databaseInstance: Database;
 
 	constructor() {
@@ -46,6 +36,16 @@ export class SQLiteMap<K extends string, V> {
 			.run();
 
 		//
+	}
+
+	/**
+	 * Returns the number of entries in the map.
+	 */
+	get size(): number {
+		const row = this.databaseInstance
+			.prepare(`SELECT COUNT(*) as count FROM map`)
+			.get() as { count: number };
+		return row.count;
 	}
 
 	/**
