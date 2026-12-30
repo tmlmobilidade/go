@@ -1,7 +1,7 @@
 'use client';
 
 import { type DelayStatus } from '@tmlmobilidade/go-types-shared';
-import { Tag } from '@tmlmobilidade/ui';
+import { Tag } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 
