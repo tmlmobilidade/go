@@ -45,7 +45,7 @@ export function CalendarScheduleDaySummary({ date, events, locale, onEventClick 
 
 	const scheduleEvents = events.filter((event): event is ScheduleEventData<CalendarSchedulePayload> => isCalendarSchedulePayload(event.payload));
 	const groupedEvents = EVENT_TYPE_ORDER.map(type => ({
-		events: scheduleEvents.filter(event => event.payload.type === type),
+		events: scheduleEvents.filter(event => event.payload?.type === type),
 		label: t(`shared:components.calendar.types.${type}`),
 		type,
 	})).filter(group => group.events.length > 0);
@@ -67,7 +67,7 @@ export function CalendarScheduleDaySummary({ date, events, locale, onEventClick 
 					<div className={styles.eventList}>
 						{group.events.map((event) => {
 							const Icon = EVENT_TYPE_DEFS[group.type].icon;
-							const agencyNames = event.payload.agencyNames;
+							const agencyNames = event.payload?.agencyNames;
 
 							return (
 								<button
@@ -90,7 +90,7 @@ export function CalendarScheduleDaySummary({ date, events, locale, onEventClick 
 												{t(agencyNames.length === 1 ? 'shared:components.calendar.agency' : 'shared:components.calendar.agencies')}: {agencyNames.join(', ')}
 											</div>
 										)}
-										{event.payload.description && <div className={styles.eventMeta}>{event.payload.description}</div>}
+										{event.payload?.description && <div className={styles.eventMeta}>{event.payload.description}</div>}
 									</div>
 								</button>
 							);
