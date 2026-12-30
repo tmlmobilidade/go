@@ -39,7 +39,6 @@ import CheckboxOverride from './mantine/overrides/Checkbox.module.css';
 import CheckboxGroupOverride from './mantine/overrides/CheckboxGroup.module.css';
 import CloseButtonOverride from './mantine/overrides/CloseButton.module.css';
 import ColorInputOverride from './mantine/overrides/ColorInput.module.css';
-import DatePickerInputOverride from './mantine/overrides/DatePickerInput.module.css';
 import DropzoneOverride from './mantine/overrides/Dropzone.module.css';
 import FileInputOverride from './mantine/overrides/FileInput.module.css';
 import InputClearButtonOverride from './mantine/overrides/InputClearButton.module.css';
@@ -120,7 +119,6 @@ export const themeData: MantineThemeOverride = createTheme({
 		DatePickerInput: DatePickerInput.extend({
 			classNames: {
 				...DropdownBase,
-				...DatePickerInputOverride,
 			},
 		}),
 
