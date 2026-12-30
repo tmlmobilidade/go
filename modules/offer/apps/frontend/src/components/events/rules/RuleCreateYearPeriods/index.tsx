@@ -36,8 +36,7 @@ export function RuleCreateYearPeriods() {
 	// Filter periods by event's agency_ids
 	const eventAgencyIds = new Set(createRuleContext.eventData.agency_ids);
 	const filteredPeriods = periodsData.filter(period =>
-		period.agency_ids?.some(agencyId => eventAgencyIds.has(agencyId)),
-	);
+		period.agency_ids?.some(agencyId => eventAgencyIds.has(agencyId)));
 
 	const PERIOD_OPTIONS = filteredPeriods.map(period => ({
 		label: period.name,

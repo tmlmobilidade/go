@@ -57,8 +57,7 @@ export function usePatternsDetailSchedulingActions({ accessRef, agencyId, form, 
 		}
 		const currentRules = (form.getValues().rules ?? []) as ManualRule[];
 		const newRules = currentRules.map(r =>
-			r._id === rule._id ? rule : r,
-		);
+			r._id === rule._id ? rule : r);
 
 		form.setValue('rules', newRules, { shouldDirty: true, shouldValidate: true });
 	}, [accessRef, form, patternId]);
@@ -126,8 +125,7 @@ export function usePatternsDetailSchedulingActions({ accessRef, agencyId, form, 
 		}
 		const currentRules = (form.getValues().parameters ?? []) as StopsParameter[];
 		const newRules = currentRules.map(r =>
-			r._id === rule._id ? rule : r,
-		);
+			r._id === rule._id ? rule : r);
 
 		form.setValue('parameters', newRules, { shouldDirty: true, shouldValidate: true });
 	}, [accessRef, form, patternId]);

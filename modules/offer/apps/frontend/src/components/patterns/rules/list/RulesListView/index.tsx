@@ -30,8 +30,7 @@ export function RulesListView() {
 
 	const includeRules = sortRulesBySection(
 		mergedRules.filter(rule =>
-			rule.kind === 'manual' && rule.operating_mode === 'include',
-		),
+			rule.kind === 'manual' && rule.operating_mode === 'include'),
 		'include',
 		totalYearPeriods,
 	);
@@ -39,8 +38,7 @@ export function RulesListView() {
 	const excludeRules = sortRulesBySection(
 		mergedRules.filter(rule =>
 			(rule.kind === 'manual' && rule.operating_mode === 'exclude')
-			|| rule.kind === 'event_restriction',
-		),
+			|| rule.kind === 'event_restriction'),
 		'exclude',
 		totalYearPeriods,
 	);

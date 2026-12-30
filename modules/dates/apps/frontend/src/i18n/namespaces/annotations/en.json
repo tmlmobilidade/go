@@ -76,11 +76,11 @@
 		},
 		"AnnotationsListExportProperties": {
 			"all_categories": "All categories",
+			"all_locations": "All locations",
 			"all_operators": "All operators",
 			"categories": "Categories",
 			"locations": "Location",
-			"operators": "Operators",
-			"all_locations": "All locations"
+			"operators": "Operators"
 		},
 		"AnnotationsListFilterCategories": {
 			"label": "Category"

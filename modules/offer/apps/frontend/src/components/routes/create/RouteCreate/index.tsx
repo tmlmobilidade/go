@@ -8,7 +8,7 @@ import { Pane } from '@tmlmobilidade/ui';
 
 export function RouteCreate() {
 	return (
-		<Pane header={[<RouteCreateHeader />]}>
+		<Pane header={[<RouteCreateHeader key="header" />]}>
 			<RouteCreateBasicInfo />
 		</Pane>
 	);
