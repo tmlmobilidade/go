@@ -50,7 +50,7 @@ export function ReferencesEditorControls() {
 						data={availableReferenceTypeOptions}
 						onChange={referencesEditorContext.actions.changeReferenceType}
 						readOnly={referencesEditorContext.flags.isReadonly}
-						value={referencesEditorContext.data.selected_reference_type}
+						value={referencesEditorContext.data.selected_reference_type ?? undefined}
 						fullWidth
 					/>
 				</Grid>
