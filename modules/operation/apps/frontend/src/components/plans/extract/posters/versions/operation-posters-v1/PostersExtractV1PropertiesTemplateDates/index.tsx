@@ -1,6 +1,6 @@
 'use client';
 
-import { Alert, DatePickerInputMulti, Label, Section } from '@tmlmobilidade/go-ui-components';
+import { Alert, DatePickerInputMulti, Section } from '@tmlmobilidade/go-ui-components';
 import { Grid, StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -24,11 +24,9 @@ export function PostersExtractV1PropertiesTemplateDates() {
 	return (
 		<Section gap="md">
 
-			<Label caps>{t('plans:extract.PostersExtractV1PropertiesTemplateDates.title')}</Label>
-
 			<Alert
 				message={t('plans:extract.PostersExtractV1PropertiesTemplateDates.description')}
-				status="warning"
+				status="info"
 				title={t('plans:extract.PostersExtractV1PropertiesTemplateDates.title')}
 			/>
 

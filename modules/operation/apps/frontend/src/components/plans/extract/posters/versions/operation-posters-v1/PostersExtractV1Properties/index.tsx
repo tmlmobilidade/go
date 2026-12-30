@@ -14,6 +14,8 @@ export function PostersExtractV1Properties() {
 	return (
 		<>
 
+			<Divider />
+
 			<PostersExtractV1PropertiesPlanIds />
 
 			<Divider />

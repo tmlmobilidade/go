@@ -1,7 +1,7 @@
 'use client';
 
 import { usePostersPlansListData } from '@/components/plans/shared/use-posters-plans-list-data';
-import { PlanMultiSelect, Section } from '@tmlmobilidade/go-ui-components';
+import { Alert, PlanMultiSelect, Section } from '@tmlmobilidade/go-ui-components';
 import { StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -26,6 +26,13 @@ export function PostersExtractV1PropertiesPlanIds() {
 
 	return (
 		<Section gap="md">
+
+			<Alert
+				message={t('plans:extract.PostersExtractV1PropertiesTemplateDates.description')}
+				status="info"
+				title={t('plans:extract.PostersExtractV1PropertiesTemplateDates.title')}
+			/>
+
 			<StandardFormController
 				control={form.control}
 				name="plan_ids"
