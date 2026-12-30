@@ -1,6 +1,6 @@
 /* * */
 
-import { AlertsComposeRequest } from '@tmlmobilidade/go-operation-pckg-types';
+import { type AlertsComposeRequest } from '@tmlmobilidade/go-operation-pckg-types';
 import { hasPermissionResource } from '@tmlmobilidade/go-types-permissions';
 import { Inline, Label, Section, Surface } from '@tmlmobilidade/go-ui-components';
 import { Divider, LoadingThinking, StandardFormController, Switch, Text, TextInput, useDebouncedValue, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
@@ -151,8 +151,8 @@ export function AlertsDetailSectionTextsAi() {
 							{composeData && (
 								<Section gap="sm" padding="none">
 									<Label size="md" variant="muted" caps>Proposta</Label>
-									<Text weight="semibold">{composeData.pt.title}</Text>
-									<Text>{composeData.pt.description}</Text>
+									<Text weight="semibold">{composeData.pt?.title}</Text>
+									<Text>{composeData.pt?.description}</Text>
 									{!isProposalAccepted && <Inline onClick={handleAcceptProposal} dotted>Aceitar proposta</Inline>}
 								</Section>
 							)}
