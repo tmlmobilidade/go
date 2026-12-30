@@ -31,7 +31,7 @@ export function VehiclesImportFile() {
 				</>
 			)}
 
-			{vehiclesImportContext.data.importPreview && vehiclesImportContext.actions.setImportFile && (
+			{vehiclesImportContext.data.importPreview && (
 				<ImportPreview />
 			)}
 

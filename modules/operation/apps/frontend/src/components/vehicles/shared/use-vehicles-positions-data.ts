@@ -51,7 +51,7 @@ export function useVehiclesPositionsData(): UseVehiclesPositionsDataReturnType {
 	// D. Return value
 
 	return useMemo(() => ({
-		data: data?.data,
+		data: data?.data ?? [],
 		error: error?.error,
 		geoJson,
 		isLoading,

@@ -37,7 +37,7 @@ export function VehiclesDetailSpecifications() {
 								error={fieldState.error?.message}
 								label={t('default:vehicles.detail.VehiclesDetailSpecifications.fields.make.label')}
 								onChange={e => field.onChange(e.currentTarget.value)}
-								readOnly={!capabilities.editEnabled}
+								readOnly={!capabilities?.editEnabled}
 								value={field.value ?? ''}
 								withAsterisk={!CreateVehicleSchema.shape.make.isOptional()}
 							/>
@@ -51,7 +51,7 @@ export function VehiclesDetailSpecifications() {
 								error={fieldState.error?.message}
 								label={t('default:vehicles.detail.VehiclesDetailSpecifications.fields.model.label')}
 								onChange={e => field.onChange(e.currentTarget.value)}
-								readOnly={!capabilities.editEnabled}
+								readOnly={!capabilities?.editEnabled}
 								value={field.value ?? ''}
 								withAsterisk={!CreateVehicleSchema.shape.model.isOptional()}
 							/>
@@ -65,7 +65,7 @@ export function VehiclesDetailSpecifications() {
 								error={fieldState.error?.message}
 								label={t('default:vehicles.detail.VehiclesDetailSpecifications.fields.available_seats.label')}
 								onChange={field.onChange}
-								readOnly={!capabilities.editEnabled}
+								readOnly={!capabilities?.editEnabled}
 								value={field.value ?? undefined}
 							/>
 						)}
@@ -78,7 +78,7 @@ export function VehiclesDetailSpecifications() {
 								error={fieldState.error?.message}
 								label={t('default:vehicles.detail.VehiclesDetailSpecifications.fields.available_standing.label')}
 								onChange={field.onChange}
-								readOnly={!capabilities.editEnabled}
+								readOnly={!capabilities?.editEnabled}
 								value={field.value ?? undefined}
 							/>
 						)}
@@ -91,7 +91,7 @@ export function VehiclesDetailSpecifications() {
 								error={fieldState.error?.message}
 								label={t('default:vehicles.detail.VehiclesDetailSpecifications.fields.typology.label')}
 								onChange={field.onChange}
-								readOnly={!capabilities.editEnabled}
+								readOnly={!capabilities?.editEnabled}
 								value={field.value}
 								data={VehicleTypeValues.map(value => ({
 									label: t(`default:vehicles.shared.typology.${value}`),
@@ -108,7 +108,7 @@ export function VehiclesDetailSpecifications() {
 								error={fieldState.error?.message}
 								label={t('default:vehicles.detail.VehiclesDetailSpecifications.fields.propulsion.label')}
 								onChange={field.onChange}
-								readOnly={!capabilities.editEnabled}
+								readOnly={!capabilities?.editEnabled}
 								value={field.value}
 								data={VehiclePropulsionValues.map(value => ({
 									label: t(`default:vehicles.shared.propulsion.${value}`),
@@ -125,7 +125,7 @@ export function VehiclesDetailSpecifications() {
 								error={fieldState.error?.message}
 								label={t('default:vehicles.detail.VehiclesDetailSpecifications.fields.emission.label')}
 								onChange={field.onChange}
-								readOnly={!capabilities.editEnabled}
+								readOnly={!capabilities?.editEnabled}
 								value={field.value}
 								data={VehicleEmissionValues.map(value => ({
 									label: t(`default:vehicles.shared.emission.${value}`),
