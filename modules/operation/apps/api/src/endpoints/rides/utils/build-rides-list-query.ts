@@ -53,6 +53,9 @@ export function buildRidesListQuery(
 	if (hasEmptyFilter && !exactRideSearch) return null;
 	if (hasEmptyFilter && !validatedFilters.agency_ids.length) return null;
 
+	if (!validatedFilters.start_time_scheduled_start) return null;
+	if (!validatedFilters.start_time_scheduled_end) return null;
+
 	//
 	// Build query parameters
 
