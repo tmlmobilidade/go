@@ -6,7 +6,6 @@
 		"packageManager"
 	],
 	"reject": [
-		"maplibre-gl",
-		"mongodb"
+		"maplibre-gl"
 	]
 }
