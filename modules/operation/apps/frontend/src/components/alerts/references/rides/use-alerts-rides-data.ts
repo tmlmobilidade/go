@@ -50,7 +50,7 @@ export function useAlertsRidesData(): UseAlertsRidesDataReturnType {
 	// D. Return data
 
 	return useMemo(() => ({
-		data: data?.data,
+		data: data?.data ?? [],
 		error: error?.error,
 		isLoading,
 		isValidating,

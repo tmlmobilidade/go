@@ -95,6 +95,8 @@ export function AlertCreateStepSummaryAi() {
 	// C. Handle actions
 
 	const handleAcceptProposal = () => {
+		if (!composeData?.pt?.title) return;
+		if (!composeData?.pt?.description) return;
 		form.setValue('title', composeData?.pt?.title);
 		form.setValue('description', composeData?.pt?.description);
 	};
@@ -154,8 +156,8 @@ export function AlertCreateStepSummaryAi() {
 							{composeData && (
 								<Section gap="sm" padding="none">
 									<Label size="md" variant="muted" caps>{t('alerts:create.summary.generate_text.title')}</Label>
-									<Text weight="semibold">{composeData.pt.title}</Text>
-									<Text>{composeData.pt.description}</Text>
+									<Text weight="semibold">{composeData.pt?.title}</Text>
+									<Text>{composeData.pt?.description}</Text>
 									{!isProposalAccepted && <Inline onClick={handleAcceptProposal} dotted>{t('alerts:create.summary.generate_text.accept_proposal')}</Inline>}
 								</Section>
 							)}
