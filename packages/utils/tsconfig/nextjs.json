@@ -12,7 +12,7 @@
 		"moduleResolution": "bundler",
 		"noEmit": true,
 		"outDir": "dist",
-		"strictNullChecks": false
+		"strictNullChecks": false // TODO — Enable strict null checks once all code is updated to handle null and undefined properly
 	},
 	"extends": "./base.json"
 }

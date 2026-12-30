@@ -9,6 +9,7 @@
 			{ "name": "next" }
 		],
 		"rootDir": ".",
+		"strictNullChecks": true,
 		"types": ["node"]
 	},
 	"include": [
