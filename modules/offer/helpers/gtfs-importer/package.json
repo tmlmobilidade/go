@@ -24,7 +24,7 @@
 		"@tmlmobilidade/go-types-shared": "*",
 		"@tmlmobilidade/go-utils-telemetry": "*",
 		"@tmlmobilidade/strings": "*",
-		"adm-zip": "0.6.1",
+		"adm-zip": "0.7.2",
 		"papaparse": "5.7.2"
 	},
 	"devDependencies": {
@@ -32,7 +32,7 @@
 		"@types/node": "26.6.12",
 		"@types/papaparse": "5.5.3",
 		"resolve-tspaths": "0.8.23",
-		"tsx": "4.23.16",
+		"tsx": "4.23.18",
 		"typescript": "6.0.3"
 	}
 }

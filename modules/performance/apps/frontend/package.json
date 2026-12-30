@@ -15,9 +15,9 @@
 		"start": "next start"
 	},
 	"dependencies": {
-		"@mantine/core": "9.9.1",
-		"@mantine/dates": "9.9.1",
-		"@tabler/icons-react": "3.61.0",
+		"@mantine/core": "9.9.3",
+		"@mantine/dates": "9.9.3",
+		"@tabler/icons-react": "3.64.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-types-core": "*",
@@ -28,7 +28,7 @@
 		"@tmlmobilidade/ui": "*",
 		"luxon": "3.7.2",
 		"next": "16.5.3",
-		"next-intl": "4.17.4",
+		"next-intl": "4.17.5",
 		"react": "19.3.1",
 		"swr": "2.5.1"
 	},

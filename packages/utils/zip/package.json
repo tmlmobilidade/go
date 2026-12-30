@@ -32,8 +32,7 @@
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
 		"lint": "eslint ./src/ && tsc --noEmit",
-		"lint:fix": "eslint ./src/ --fix",
-		"watch": "tsc-watch --onSuccess 'resolve-tspaths'"
+		"lint:fix": "eslint ./src/ --fix"
 	},
 	"dependencies": {
 		"@tmlmobilidade/go-utils-fs": "*",
@@ -46,7 +45,6 @@
 		"@types/yauzl": "3.4.0",
 		"@types/yazl": "3.3.1",
 		"resolve-tspaths": "0.8.23",
-		"tsc-watch": "7.2.1",
 		"typescript": "6.0.3"
 	}
 }

@@ -31,24 +31,22 @@
 		"build": "tsc && resolve-tspaths",
 		"dev": "email dev -p 53001 --dir ./src/templates",
 		"export": "email export --dir ./src/templates",
-		"lint": "eslint ./src/ && tsc --noEmit",
-		"watch": "tsc-watch --onSuccess 'resolve-tspaths'"
+		"lint": "eslint ./src/ && tsc --noEmit"
 	},
 	"dependencies": {
 		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-exec": "*",
-		"nodemailer": "10.6.10",
+		"nodemailer": "11.4.1",
 		"react": "19.3.1",
-		"react-email": "6.11.21"
+		"react-email": "6.11.23"
 	},
 	"devDependencies": {
-		"@react-email/ui": "6.11.21",
+		"@react-email/ui": "6.11.23",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.12",
 		"@types/nodemailer": "8.0.2",
 		"resolve-tspaths": "0.8.23",
-		"tsc-watch": "7.2.1",
 		"typescript": "6.0.3"
 	}
 }

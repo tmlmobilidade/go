@@ -28,7 +28,7 @@
 		"test": "echo \"Error: no test specified\" && exit 1"
 	},
 	"dependencies": {
-		"@clack/prompts": "1.9.0",
+		"@clack/prompts": "1.9.1",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-consts-ascii": "*",
 		"archiver": "8.0.0",
@@ -41,6 +41,6 @@
 		"@types/archiver": "8.0.0",
 		"@types/node": "26.6.12",
 		"resolve-tspaths": "0.8.23",
-		"tsx": "4.23.16"
+		"tsx": "4.23.18"
 	}
 }
