@@ -1,6 +1,5 @@
 .root,
 .wrapper {
-	min-width: 200px;
 	overflow: visible;
 	transition: width 300ms ease-in-out
 }
