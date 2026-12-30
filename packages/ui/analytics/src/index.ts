@@ -1,2 +1,2 @@
-export * from './contexts/Analytics.context.js';
-export * from './hooks/use-session-replay.js';
+export * from './contexts';
+export * from './hooks';

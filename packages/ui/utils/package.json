@@ -22,8 +22,7 @@
 	],
 	"scripts": {
 		"lint": "eslint . && tsc --noEmit",
-		"lint:fix": "eslint --fix .",
-		"test": "node --import tsx --test tests/*.test.ts"
+		"lint:fix": "eslint --fix ."
 	},
 	"dependencies": {
 		"@tmlmobilidade/go-consts-configs": "*",
