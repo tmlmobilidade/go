@@ -1,0 +1,22 @@
+{
+	"MultiSelect": {
+		"no_data": "No hay opciones disponibles",
+		"nothing_found_message": "No se encontraron resultados",
+		"placeholder": "Seleccione una o más opciones..."
+	},
+	"PlanMultiSelect": {
+		"no_data": "No hay planes disponibles",
+		"nothing_found_message": "No se encontraron resultados",
+		"placeholder": "Seleccione uno o más planes..."
+	},
+	"PlanSelect": {
+		"no_data": "No hay planes disponibles",
+		"nothing_found_message": "No se encontraron resultados",
+		"placeholder": "Seleccione un plan..."
+	},
+	"Select": {
+		"no_data": "No hay opciones disponibles",
+		"nothing_found_message": "No se encontraron resultados",
+		"placeholder": "Seleccione una opción..."
+	}
+}
