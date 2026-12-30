@@ -1,5 +1,7 @@
 /* * */
 
+import { type FieldValues } from 'react-hook-form';
+
 import { type UseStandardFormReturnType } from '../standard-form/use-standard-form';
 import { type UseStandardFormCapabilitiesReturnType } from './use-standard-form-capabilities';
 
@@ -8,7 +10,7 @@ import { type UseStandardFormCapabilitiesReturnType } from './use-standard-form-
  * It extends the `UseStandardFormReturnType` interface and adds an `actions` section,
  * with a save, lock and delete method and a `capabilities` section, with capabilities for delete, duplicate, lock and save.
  */
-export interface StandardFormContextValue<T> extends UseStandardFormReturnType<T> {
+export interface StandardFormContextValue<T extends FieldValues> extends UseStandardFormReturnType<T> {
 
 	/**
 	 * The actions to perform on the form.
