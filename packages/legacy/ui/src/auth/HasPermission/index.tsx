@@ -13,7 +13,7 @@ interface HasPermissionProps {
 
 interface ResourceKeyAndValue {
 	resourceKey: string
-	value: string | string[]
+	value: null | string | string[] | undefined
 }
 
 interface NoResourceKeyOrValue {
