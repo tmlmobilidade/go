@@ -5,6 +5,7 @@ import { type AggregationPipeline } from '@tmlmobilidade/go-clients-mongo';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { type PostersPlansListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { getPlanTemporalStatus } from '@tmlmobilidade/go-operation-pckg-utils';
+import { type Plan } from '@tmlmobilidade/go-types-operation';
 import { filterPermissionResourceValues } from '@tmlmobilidade/go-types-permissions';
 
 /**
@@ -34,7 +35,7 @@ export async function listPostersPlansHandler(request: FastifyRequest<{ Body: un
 	//
 	// Build aggregation pipeline
 
-	const pipeline: AggregationPipeline<PostersPlansListItem> = [
+	const pipeline: AggregationPipeline<Plan> = [
 		{
 			$match: {
 				...{ agency_id: { $in: allowedAgencyIds ?? [] } },
@@ -49,7 +50,7 @@ export async function listPostersPlansHandler(request: FastifyRequest<{ Body: un
 	// Check overlaps before filtering so hidden plans still trigger the warning.
 	// Validity dates are inclusive, including plans sharing a boundary date.
 
-	const resultsWithTemporalStatus = aggregationResult.map((result: PostersPlansListItem) => {
+	const resultsWithTemporalStatus = aggregationResult.map((result: Plan) => {
 		//
 
 		//
