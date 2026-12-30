@@ -46,12 +46,11 @@ export async function exportStopsToCanvasExtFile(stepsContext: OperationPostersV
 	// Group stops by ID and count the number of lines serving each stop
 
 	const stopsById = new Map<string, StopCanvasGroup>();
-	const canvasProfile = properties.canvas_profile;
 
 	//
 	// Choose one canvas per stop using all the lines on its timetable
 
-	if (canvasProfile === 'auto' && stopIds.length) {
+	if (properties.canvas_profile === 'auto' && stopIds.length) {
 		//
 		// Count the whole trip before filtering to the stops being exported
 
@@ -91,7 +90,7 @@ export async function exportStopsToCanvasExtFile(stepsContext: OperationPostersV
 	const targets: GtfsHitouchStopsToCanvasExt[] = stopIds.map((stopId) => {
 		const stop = stopsById.get(stopId);
 		return {
-			canvas_profile: canvasProfile === 'auto' ? getAutomaticCanvasProfile(stop?.routes.size ?? 0, stop?.stopCount ?? 0) : canvasProfile,
+			canvas_profile: properties.canvas_profile === 'auto' ? getAutomaticCanvasProfile(stop?.routes.size ?? 0, stop?.stopCount ?? 0) : properties.canvas_profile,
 			direction_id: 0,
 			stop_id: stopId,
 		};
