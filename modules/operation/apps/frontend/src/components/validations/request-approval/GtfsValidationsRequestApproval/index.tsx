@@ -22,14 +22,17 @@ export function GtfsValidationsRequestApproval() {
 	const { data: gtfsValidationData, isLoading, mutate } = useGtfsValidationsDetailData();
 
 	const { data: agenciesData } = useGtfsValidationsAgenciesData({
-		permissions: { actions: ['request_approval'], scope: 'gtfs_validations' },
+		permissions: {
+			actions: ['request_approval'],
+			scope: 'gtfs_validations',
+		},
 	});
 
 	//
 	// B. Handle actions
 
 	const { action: handleRequestApprovalGtfsValidation, isLoading: isLoadingGtfsValidationRequestApproval } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Plan>({ method: 'GET', url: API_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL_REQUEST_APPROVAL(gtfsValidationData._id) }),
+		fetchFn: async () => await fetchApiData<Plan>({ method: 'GET', url: API_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL_REQUEST_APPROVAL(gtfsValidationData?._id) }),
 		onSuccess: () => {
 			mutate();
 			closeGtfsValidationsRequestApprovalModal();
@@ -43,19 +46,19 @@ export function GtfsValidationsRequestApproval() {
 		<>
 
 			<Section alignItems="center" flexDirection="row" gap="lg">
-				<ProcessingStatusDisplay value={gtfsValidationData.processing_status} />
-				<ValidityStatusDisplay value={gtfsValidationData.validity_status} />
+				<ProcessingStatusDisplay value={gtfsValidationData?.processing_status} />
+				<ValidityStatusDisplay value={gtfsValidationData?.validity_status} />
 				<AgencyTag
 					agencyId={gtfsValidationData?.agency_id}
 					data={agenciesData}
 					showShortName
 				/>
-				<Label size="md" caps>{gtfsValidationData._id}</Label>
+				<Label size="md" caps>{gtfsValidationData?._id}</Label>
 			</Section>
 
 			<Divider />
 
-			{gtfsValidationData.gtfs_agency && (
+			{gtfsValidationData?.gtfs_agency && (
 				<>
 					<Section gap="sm">
 						<Label size="lg">agency.txt</Label>
@@ -65,7 +68,7 @@ export function GtfsValidationsRequestApproval() {
 				</>
 			)}
 
-			{gtfsValidationData.gtfs_feed_info && (
+			{gtfsValidationData?.gtfs_feed_info && (
 				<>
 					<Section gap="sm">
 						<Label size="lg">feed_info.txt</Label>

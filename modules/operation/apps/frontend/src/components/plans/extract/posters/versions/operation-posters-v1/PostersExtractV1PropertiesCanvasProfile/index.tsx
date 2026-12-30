@@ -40,7 +40,7 @@ export function PostersExtractV1PropertiesCanvasProfile() {
 				render={({ field, fieldState }) => (
 					<Select
 						data={availableCanvasProfiles}
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('plans:extract.PostersExtractV1PropertiesCanvasProfile.label')}
 						onChange={field.onChange}

@@ -39,7 +39,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					name="template_dates.esc_du"
 					render={({ field, fieldState }) => (
 						<DatePickerInputMulti
-							disabled={!capabilities.editEnabled}
+							disabled={!capabilities?.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.esc_du')}
 							onChange={field.onChange}
@@ -54,7 +54,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					name="template_dates.esc_sab"
 					render={({ field, fieldState }) => (
 						<DatePickerInputMulti
-							disabled={!capabilities.editEnabled}
+							disabled={!capabilities?.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.esc_sab')}
 							onChange={field.onChange}
@@ -69,7 +69,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					name="template_dates.esc_dom"
 					render={({ field, fieldState }) => (
 						<DatePickerInputMulti
-							disabled={!capabilities.editEnabled}
+							disabled={!capabilities?.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.esc_dom')}
 							onChange={field.onChange}
@@ -86,7 +86,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					name="template_dates.fer_du"
 					render={({ field, fieldState }) => (
 						<DatePickerInputMulti
-							disabled={!capabilities.editEnabled}
+							disabled={!capabilities?.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.fer_du')}
 							onChange={field.onChange}
@@ -101,7 +101,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					name="template_dates.fer_sab"
 					render={({ field, fieldState }) => (
 						<DatePickerInputMulti
-							disabled={!capabilities.editEnabled}
+							disabled={!capabilities?.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.fer_sab')}
 							onChange={field.onChange}
@@ -116,7 +116,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					name="template_dates.fer_dom"
 					render={({ field, fieldState }) => (
 						<DatePickerInputMulti
-							disabled={!capabilities.editEnabled}
+							disabled={!capabilities?.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.fer_dom')}
 							onChange={field.onChange}
@@ -133,7 +133,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					name="template_dates.ver_du"
 					render={({ field, fieldState }) => (
 						<DatePickerInputMulti
-							disabled={!capabilities.editEnabled}
+							disabled={!capabilities?.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.ver_du')}
 							onChange={field.onChange}
@@ -148,7 +148,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					name="template_dates.ver_sab"
 					render={({ field, fieldState }) => (
 						<DatePickerInputMulti
-							disabled={!capabilities.editEnabled}
+							disabled={!capabilities?.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.ver_sab')}
 							onChange={field.onChange}
@@ -163,7 +163,7 @@ export function PostersExtractV1PropertiesTemplateDates() {
 					name="template_dates.ver_dom"
 					render={({ field, fieldState }) => (
 						<DatePickerInputMulti
-							disabled={!capabilities.editEnabled}
+							disabled={!capabilities?.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesTemplateDates.inputs.ver_dom')}
 							onChange={field.onChange}

@@ -28,7 +28,7 @@ export function PostersExtractV1PropertiesStartDate() {
 				name="start_date"
 				render={({ field, fieldState }) => (
 					<DateInput
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('plans:extract.PostersExtractV1PropertiesStartDate.label')}
 						onChange={field.onChange}

@@ -39,7 +39,7 @@ export function PostersExtractV1PropertiesPlanIds() {
 				render={({ field, fieldState }) => (
 					<PlanMultiSelect
 						data={postersPlansOptions}
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('plans:extract.PostersExtractV1PropertiesPlanIds.label')}
 						onChange={field.onChange}

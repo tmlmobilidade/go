@@ -53,7 +53,7 @@ export function PostersExtractV1PropertiesFilters() {
 				name="filters.mode"
 				render={({ field }) => (
 					<SegmentedControl
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						label={t('plans:extract.PostersExtractV1PropertiesFilters.content_label')}
 						onChange={field.onChange}
 						value={field.value}
@@ -75,7 +75,7 @@ export function PostersExtractV1PropertiesFilters() {
 					render={({ field, fieldState }) => (
 						<MultiSelect
 							data={lineOptions}
-							disabled={!capabilities.editEnabled}
+							disabled={!capabilities?.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesFilters.line_filter_label')}
 							onChange={field.onChange}
@@ -93,7 +93,7 @@ export function PostersExtractV1PropertiesFilters() {
 					render={({ field, fieldState }) => (
 						<MultiSelect
 							data={stopOptions}
-							disabled={!capabilities.editEnabled}
+							disabled={!capabilities?.editEnabled}
 							error={fieldState.error?.message}
 							label={t('plans:extract.PostersExtractV1PropertiesFilters.stop_filter_label')}
 							onChange={field.onChange}

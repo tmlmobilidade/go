@@ -42,7 +42,7 @@ export function RidesExtractV3Properties() {
 				render={({ field, fieldState }) => (
 					<MultiSelect
 						data={agenciesOptions}
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('default:rides.extract.RidesExtractV3Properties.fields.agency_ids.label')}
 						onChange={field.onChange}
@@ -59,7 +59,7 @@ export function RidesExtractV3Properties() {
 				name="start_time_scheduled_start"
 				render={({ field, fieldState }) => (
 					<DateTimeInput
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('default:rides.extract.RidesExtractV3Properties.fields.start_time_scheduled_start.label')}
 						onChange={field.onChange}
@@ -73,7 +73,7 @@ export function RidesExtractV3Properties() {
 				name="start_time_scheduled_end"
 				render={({ field, fieldState }) => (
 					<DateTimeInput
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('default:rides.extract.RidesExtractV3Properties.fields.start_time_scheduled_end.label')}
 						onChange={field.onChange}
@@ -87,7 +87,7 @@ export function RidesExtractV3Properties() {
 				name="search"
 				render={({ field, fieldState }) => (
 					<TextInput
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('default:rides.extract.RidesExtractV3Properties.fields.search.label')}
 						onChange={field.onChange}
@@ -104,7 +104,7 @@ export function RidesExtractV3Properties() {
 				render={({ field, fieldState }) => (
 					<MultiSelect
 						data={operationalStatusOptions}
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('default:rides.extract.RidesExtractV3Properties.fields.operational_statuses.label')}
 						onChange={field.onChange}
@@ -120,7 +120,7 @@ export function RidesExtractV3Properties() {
 				render={({ field, fieldState }) => (
 					<MultiSelect
 						data={delayStatusOptions}
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('default:rides.extract.RidesExtractV3Properties.fields.start_delay_statuses.label')}
 						onChange={field.onChange}
@@ -136,7 +136,7 @@ export function RidesExtractV3Properties() {
 				render={({ field, fieldState }) => (
 					<MultiSelect
 						data={delayStatusOptions}
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('default:rides.extract.RidesExtractV3Properties.fields.end_delay_statuses.label')}
 						onChange={field.onChange}
@@ -151,7 +151,7 @@ export function RidesExtractV3Properties() {
 				name="driver_ids"
 				render={({ field, fieldState }) => (
 					<TagsInput
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('default:rides.extract.RidesExtractV3Properties.fields.driver_ids.label')}
 						onChange={field.onChange}
@@ -167,7 +167,7 @@ export function RidesExtractV3Properties() {
 				name="vehicle_ids"
 				render={({ field, fieldState }) => (
 					<TagsInput
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('default:rides.extract.RidesExtractV3Properties.fields.vehicle_ids.label')}
 						onChange={field.onChange}
@@ -184,7 +184,7 @@ export function RidesExtractV3Properties() {
 				render={({ field, fieldState }) => (
 					<MultiSelect
 						data={gradeStatusOptions}
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('default:rides.extract.RidesExtractV3Properties.fields.analysis_simple_three_vehicle_events_grades.label')}
 						onChange={field.onChange}
@@ -200,7 +200,7 @@ export function RidesExtractV3Properties() {
 				render={({ field, fieldState }) => (
 					<MultiSelect
 						data={gradeStatusOptions}
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('default:rides.extract.RidesExtractV3Properties.fields.analysis_at_least_one_vehicle_event_on_last_stop_grades.label')}
 						onChange={field.onChange}
@@ -216,7 +216,7 @@ export function RidesExtractV3Properties() {
 				render={({ field, fieldState }) => (
 					<MultiSelect
 						data={gradeStatusOptions}
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('default:rides.extract.RidesExtractV3Properties.fields.analysis_expected_apex_validation_interval_grades.label')}
 						onChange={field.onChange}
@@ -232,7 +232,7 @@ export function RidesExtractV3Properties() {
 				render={({ field, fieldState }) => (
 					<MultiSelect
 						data={gradeStatusOptions}
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('default:rides.extract.RidesExtractV3Properties.fields.analysis_transaction_sequentiality_grades.label')}
 						onChange={field.onChange}

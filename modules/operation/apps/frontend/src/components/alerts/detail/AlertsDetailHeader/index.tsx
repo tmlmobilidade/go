@@ -77,14 +77,14 @@ export function AlertsDetailHeader() {
 				scope={PermissionCatalog.all.alerts.scope}
 			>
 				<DuplicateButton
-					isDisabled={!capabilities.duplicateEnabled}
+					isDisabled={!capabilities?.duplicateEnabled}
 					isLoading={status.isDuplicating}
 					onClick={actions.duplicate}
 				/>
 			</HasPermission>
 
 			<UpdateButton
-				isDisabled={!capabilities.updateEnabled}
+				isDisabled={!capabilities?.updateEnabled}
 				isLoading={status.isUpdating}
 				onClick={actions.update}
 			/>
@@ -94,7 +94,7 @@ export function AlertsDetailHeader() {
 				scope={PermissionCatalog.all.alerts.scope}
 			>
 				<LockButton
-					isDisabled={!capabilities.lockEnabled}
+					isDisabled={!capabilities?.lockEnabled}
 					isLoading={status.isLocking}
 					isLocked={alertData?.is_locked}
 					onClick={actions.lock}
@@ -108,7 +108,7 @@ export function AlertsDetailHeader() {
 				<DeleteButton
 					confirmMessage="Tem a certeza que pretende eliminar este Alerta? Esta ação é irreversível."
 					confirmTitle="Eliminar Alerta"
-					isDisabled={!capabilities.deleteEnabled}
+					isDisabled={!capabilities?.deleteEnabled}
 					isLoading={status.isDeleting}
 					onDelete={actions.delete}
 					showConfirmation={true}
