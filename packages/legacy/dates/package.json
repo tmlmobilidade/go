@@ -30,8 +30,7 @@
 	"scripts": {
 		"build": "tsc -p tsconfig.build.json && resolve-tspaths -p tsconfig.build.json",
 		"lint": "eslint ./src/ && tsc --noEmit",
-		"lint:fix": "eslint ./src/ --fix",
-		"watch": "tsc-watch -p tsconfig.build.json --onSuccess 'resolve-tspaths -p tsconfig.build.json'"
+		"lint:fix": "eslint ./src/ --fix"
 	},
 	"dependencies": {
 		"@tmlmobilidade/go-types-shared": "*",
