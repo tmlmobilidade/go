@@ -1,6 +1,7 @@
 /* * */
 
-import { Section } from '../../components/layout';
+import { Section } from '@tmlmobilidade/go-ui-components';
+
 import { Loader, type LoaderProps } from '../Loader';
 
 /* * */
