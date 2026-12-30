@@ -1,7 +1,7 @@
 'use client';
 
 import { type GtfsValidatorRuleId } from '@tmlmobilidade/go-types-gtfs-validator';
-import { Label, Section } from '@tmlmobilidade/ui';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 import { useId, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
