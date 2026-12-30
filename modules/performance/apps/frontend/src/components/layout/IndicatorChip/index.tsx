@@ -1,7 +1,7 @@
 'use client';
 
 import StatusCircle from '@/components/layout/StatusCircle';
-import { Tooltip } from '@tmlmobilidade/ui';
+import { Tooltip } from '@tmlmobilidade/go-ui-components';
 
 import styles from './styles.module.css';
 
