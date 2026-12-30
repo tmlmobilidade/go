@@ -19,13 +19,13 @@ interface UseAlertsComposeDataReturnType {
 
 /* * */
 
-export function useAlertsComposeData(requestBody: AlertsComposeRequest, enabled = true): UseAlertsComposeDataReturnType {
+export function useAlertsComposeData(requestBody: AlertsComposeRequest | null | undefined, enabled = true): UseAlertsComposeDataReturnType {
 	//
 
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<AlertsComposeResponse>>([enabled && API_REGISTRY.operation.ALERTS_COMPOSE, requestBody], {
+	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<AlertsComposeResponse>>([enabled && requestBody && API_REGISTRY.operation.ALERTS_COMPOSE, requestBody], {
 		fetcher: async ([url, requestBody]) => await fetchApiData<AlertsComposeResponse>({ body: requestBody, method: 'POST', url }),
 		refreshInterval: 0, // Disabled
 		revalidateIfStale: false,
