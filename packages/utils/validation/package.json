@@ -39,8 +39,7 @@
 	},
 	"scripts": {
 		"build": "npm run check:translations && tsc && resolve-tspaths",
-		"check:translations": "node --import tsx --test tests/catalogs.test.ts",
-		"lint": "eslint . && tsc -p tsconfig.check.json --noEmit",
+		"lint": "eslint . && tsc --noEmit",
 		"lint:fix": "eslint --fix .",
 		"test": "node --import tsx --test tests/*.test.ts"
 	},
