@@ -17,7 +17,7 @@ interface HasPermissionResourceRequirements {
 	/**
 	 * The required value to check.
 	 */
-	requiredValue: string
+	requiredValue: null | string | undefined
 
 	/**
 	 * The key of the resource.

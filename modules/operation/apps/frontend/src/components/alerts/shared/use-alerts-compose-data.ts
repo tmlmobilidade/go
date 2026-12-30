@@ -10,7 +10,7 @@ import useSWR from 'swr';
 /* * */
 
 interface UseAlertsComposeDataReturnType {
-	data: AlertsComposeResponse
+	data: AlertsComposeResponse | null | undefined
 	error: null | string
 	isLoading: boolean
 	isValidating: boolean
