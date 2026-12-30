@@ -8,7 +8,7 @@ import { type GtfsHitouchStopsToCanvasExt } from '../../../gtfs-types/stops-to-c
 import { type OperationPostersV1Context } from '../../context/type.js';
 import { type StopCanvasGroup } from '../types.js';
 import { getAutomaticCanvasProfile } from '../utils/get-automatic-canvas-profile.js';
-import { getPosterRouteId } from '../utils/get-poster-route-id.js';
+import { getPosterRouteId } from '../utils/normalize-route-id.js';
 
 /* * */
 
