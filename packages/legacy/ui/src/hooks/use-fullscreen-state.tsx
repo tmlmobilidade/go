@@ -7,13 +7,13 @@ import { useEffect, useState } from 'react';
  * @param refreshRate The rate at which to refresh the fullscreen state. Defaults to `100` ms.
  * @returns The current fullscreen state.
  */
-export function useFullscreenState(refreshRate?: number): [boolean | undefined, () => void] {
+export function useFullscreenState(refreshRate?: number): [boolean, () => void] {
 	//
 
 	//
 	// A. Setup variables
 
-	const [fullscreenValue, setFullscreenValue] = useState<boolean | undefined>();
+	const [fullscreenValue, setFullscreenValue] = useState<boolean>(false);
 
 	//
 	// B. Handle actions
@@ -27,7 +27,7 @@ export function useFullscreenState(refreshRate?: number): [boolean | undefined, 
 		updateFullscreenValue();
 		const interval = setInterval(updateFullscreenValue, refreshRate ?? 100);
 		return () => clearInterval(interval);
-	}, []);
+	}, [refreshRate]);
 
 	const toggleFullscreen = () => {
 		if (typeof document === 'undefined') return;

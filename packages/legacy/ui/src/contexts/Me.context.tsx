@@ -28,7 +28,7 @@ interface MeContextState {
 		user: MeUser | undefined
 	}
 	flags: {
-		error?: HttpException
+		error: HttpException | null
 		loading: boolean
 	}
 	mutate: {

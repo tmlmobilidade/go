@@ -1,7 +1,8 @@
 'use client';
 
-import { type Extraction } from '@tmlmobilidade/go-types-extractions'; import { DataTable, type DataTableColumn, DataTableScroller, ErrorDisplay, Pane, ProcessingStatusDisplay, UnixMillisecondsDisplay } from '@tmlmobilidade/ui';
+import { type Extraction } from '@tmlmobilidade/go-types-extractions';
 import { IdTag } from '@tmlmobilidade/go-ui-components';
+import { DataTable, type DataTableColumn, DataTableScroller, ErrorDisplay, Pane, ProcessingStatusDisplay, UnixMillisecondsDisplay } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { ExtractionsListActionDelete } from '../ExtractionsListActionDelete';
@@ -28,7 +29,7 @@ export function ExtractionsList() {
 		{
 			accessor: 'lock',
 			render: item => <ExtractionsListActionLock extractionItem={item} />,
-			title: null,
+			title: '',
 			width: 60,
 		},
 		{
@@ -58,13 +59,13 @@ export function ExtractionsList() {
 		{
 			accessor: 'reload',
 			render: item => <ExtractionsListActionReload extractionItem={item} />,
-			title: null,
+			title: '',
 			width: 70,
 		},
 		{
 			accessor: 'remove',
 			render: item => <ExtractionsListActionDelete extractionItem={item} />,
-			title: null,
+			title: '',
 			width: 70,
 		},
 	];
