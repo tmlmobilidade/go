@@ -12,11 +12,11 @@ import { useVehiclesDetailVehicleId } from './use-vehicles-detail-vehicle-id';
 /* * */
 
 interface UseVehiclesDetailPositionDataReturnType {
-	data: SimplifiedVehicleEvent
-	error: null | string
+	data: null | SimplifiedVehicleEvent | undefined
+	error: null | string | undefined
 	isLoading: boolean
 	isValidating: boolean
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

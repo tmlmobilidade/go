@@ -58,7 +58,7 @@ export function VehiclesCreateInfos() {
 						error={fieldState.error?.message}
 						label={t('default:vehicles.create.VehiclesCreateInfos.fields._id.label')}
 						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields._id.placeholder')}
-						readOnly={!capabilities.editEnabled}
+						readOnly={!capabilities?.editEnabled}
 						value={field.value ? Number(field.value) : undefined}
 						withAsterisk={!CreateVehicleSchema.shape._id.isOptional()}
 						onChange={(value) => {
@@ -79,7 +79,7 @@ export function VehiclesCreateInfos() {
 						label={t('default:vehicles.create.VehiclesCreateInfos.fields.owner.label')}
 						onChange={e => field.onChange(e.currentTarget.value)}
 						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.owner.placeholder')}
-						readOnly={!capabilities.editEnabled}
+						readOnly={!capabilities?.editEnabled}
 						value={field.value ?? ''}
 						withAsterisk={!CreateVehicleSchema.shape.owner.isOptional()}
 					/>
@@ -95,7 +95,7 @@ export function VehiclesCreateInfos() {
 						error={fieldState.error?.message}
 						label={t('default:vehicles.create.VehiclesCreateInfos.fields.agency_id.label')}
 						onChange={field.onChange}
-						readOnly={!capabilities.editEnabled}
+						readOnly={!capabilities?.editEnabled}
 						value={field.value}
 						withAsterisk={!CreateVehicleSchema.shape.agency_id.isOptional()}
 					/>
@@ -112,7 +112,7 @@ export function VehiclesCreateInfos() {
 						error={fieldState.error?.message}
 						label={t('default:vehicles.create.VehiclesCreateInfos.fields.registration_date.label')}
 						onChange={value => field.onChange(value != null ? String(value) : value)}
-						readOnly={!capabilities.editEnabled}
+						readOnly={!capabilities?.editEnabled}
 						value={field.value != null ? Number(field.value) as OperationalDateInt : null}
 					/>
 				)}
@@ -126,7 +126,7 @@ export function VehiclesCreateInfos() {
 						error={fieldState.error?.message}
 						label={t('default:vehicles.create.VehiclesCreateInfos.fields.start_date.label')}
 						onChange={value => field.onChange(value != null ? String(value) : value)}
-						readOnly={!capabilities.editEnabled}
+						readOnly={!capabilities?.editEnabled}
 						value={field.value != null ? Number(field.value) as OperationalDateInt : null}
 						withAsterisk={!CreateVehicleSchema.shape.start_date.isOptional()}
 					/>
@@ -143,7 +143,7 @@ export function VehiclesCreateInfos() {
 						maxLength={6}
 						onChange={e => field.onChange(e.currentTarget.value.toUpperCase())}
 						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.license_plate.placeholder')}
-						readOnly={!capabilities.editEnabled}
+						readOnly={!capabilities?.editEnabled}
 						value={field.value ?? ''}
 						withAsterisk={!CreateVehicleSchema.shape.license_plate.isOptional()}
 					/>
@@ -159,7 +159,7 @@ export function VehiclesCreateInfos() {
 						label={t('default:vehicles.create.VehiclesCreateInfos.fields.make.label')}
 						onChange={e => field.onChange(e.currentTarget.value)}
 						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.make.placeholder')}
-						readOnly={!capabilities.editEnabled}
+						readOnly={!capabilities?.editEnabled}
 						value={field.value ?? ''}
 						withAsterisk={!CreateVehicleSchema.shape.make.isOptional()}
 					/>
@@ -175,7 +175,7 @@ export function VehiclesCreateInfos() {
 						label={t('default:vehicles.create.VehiclesCreateInfos.fields.model.label')}
 						onChange={e => field.onChange(e.currentTarget.value)}
 						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.model.placeholder')}
-						readOnly={!capabilities.editEnabled}
+						readOnly={!capabilities?.editEnabled}
 						value={field.value ?? ''}
 						withAsterisk={!CreateVehicleSchema.shape.model.isOptional()}
 					/>
@@ -191,7 +191,7 @@ export function VehiclesCreateInfos() {
 						label={t('default:vehicles.create.VehiclesCreateInfos.fields.available_seats.label')}
 						onChange={field.onChange}
 						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.available_seats.placeholder')}
-						readOnly={!capabilities.editEnabled}
+						readOnly={!capabilities?.editEnabled}
 						value={field.value ?? undefined}
 					/>
 				)}
@@ -206,7 +206,7 @@ export function VehiclesCreateInfos() {
 						label={t('default:vehicles.create.VehiclesCreateInfos.fields.available_standing.label')}
 						onChange={field.onChange}
 						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.available_standing.placeholder')}
-						readOnly={!capabilities.editEnabled}
+						readOnly={!capabilities?.editEnabled}
 						value={field.value ?? undefined}
 					/>
 				)}
@@ -222,7 +222,7 @@ export function VehiclesCreateInfos() {
 					render={({ field }) => (
 						<Checkbox
 							checked={!!field.value}
-							disabled={!capabilities.editEnabled}
+							disabled={!capabilities?.editEnabled}
 							label={t(`default:vehicles.detail.VehiclesDetailFunctionalities.fields.${fieldName}.label`)}
 							onChange={event => field.onChange(event.currentTarget.checked)}
 						/>
@@ -241,7 +241,7 @@ export function VehiclesCreateInfos() {
 						label={t('default:vehicles.create.VehiclesCreateInfos.fields.typology.label')}
 						onChange={field.onChange}
 						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.typology.placeholder')}
-						readOnly={!capabilities.editEnabled}
+						readOnly={!capabilities?.editEnabled}
 						value={field.value}
 						data={VehicleTypeValues.map(value => ({
 							label: t(`default:vehicles.shared.typology.${value}`),
@@ -260,7 +260,7 @@ export function VehiclesCreateInfos() {
 						label={t('default:vehicles.create.VehiclesCreateInfos.fields.propulsion.label')}
 						onChange={field.onChange}
 						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.propulsion.placeholder')}
-						readOnly={!capabilities.editEnabled}
+						readOnly={!capabilities?.editEnabled}
 						value={field.value}
 						data={VehiclePropulsionValues.map(value => ({
 							label: t(`default:vehicles.shared.propulsion.${value}`),
@@ -279,7 +279,7 @@ export function VehiclesCreateInfos() {
 						label={t('default:vehicles.create.VehiclesCreateInfos.fields.emission.label')}
 						onChange={field.onChange}
 						placeholder={t('default:vehicles.create.VehiclesCreateInfos.fields.emission.placeholder')}
-						readOnly={!capabilities.editEnabled}
+						readOnly={!capabilities?.editEnabled}
 						value={field.value}
 						data={VehicleEmissionValues.map(value => ({
 							label: t(`default:vehicles.shared.emission.${value}`),
