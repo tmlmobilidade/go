@@ -12,8 +12,6 @@ Open the affected workspace’s package.json, inspect the test command and confi
 | Target | Starting point |
 | --- | --- |
 | Pure TypeScript logic | [Validation tests](../../../packages/utils/validation/tests/validation.test.ts) use `node:test`, `node:assert/strict` and local source imports. From the root run `npm test --workspace=@tmlmobilidade/go-utils-validation` for this package. |
-| Worker or API with external dependencies | [Agency cache test](../../../modules/hub/apps/publish-eta/tests/agency-cache.test.ts) replaces database interfaces before importing the task. Use the workspace’s module-mock flags. |
-| Frontend | [Holiday permissions](../../../modules/dates/apps/frontend/tests/holidays-permissions.test.ts) illustrates isolated logic. For interactive changes exercise the affected view and keyboard path. Check for an existing browser suite in that app. |
 | Go library or CLI | Run `go test ./...` from the relevant go.mod directory after checking integration requirements. For the validator use [go-gtfs-validations](../go-gtfs-validations/SKILL.md) for graph fixtures and public rule IDs. |
 
 ## Build a regression case
