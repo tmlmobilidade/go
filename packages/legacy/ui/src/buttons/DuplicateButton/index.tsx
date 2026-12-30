@@ -1,8 +1,8 @@
 'use client';
 
+import { Tooltip } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
-import { Tooltip } from '../../components/common/Tooltip';
 import { Button } from '../Button';
 
 /* * */

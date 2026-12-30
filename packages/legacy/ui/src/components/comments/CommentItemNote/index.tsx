@@ -2,10 +2,9 @@
 
 import { IconMessageCircle } from '@tabler/icons-react';
 import { NoteComment } from '@tmlmobilidade/go-types-shared';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 
 import { displayUnixMilliseconds } from '../../../utils';
-import { Label } from '../../display/Label';
-import { Section } from '../../layout/Section';
 import { CommentItem } from '../CommentItem';
 
 /* * */

@@ -2,6 +2,7 @@
 
 import { IconMoon, IconSun, IconSunset } from '@tabler/icons-react';
 import { type DayPeriod, type HHMM } from '@tmlmobilidade/go-types-offer';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { getDayPeriodLabels, groupTimesByDayPeriod } from '@tmlmobilidade/go-utils-offer';
 import React, { type JSX } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +10,6 @@ import { useTranslation } from 'react-i18next';
 import styles from './styles.module.css';
 
 import { Text } from '../../../display';
-import { Section } from '../../../layout';
 import { TimeChip } from '../TimeChip';
 
 /* * */

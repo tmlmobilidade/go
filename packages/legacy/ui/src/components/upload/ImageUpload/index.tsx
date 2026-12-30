@@ -1,6 +1,7 @@
 'use client';
 
 import { Image } from '@mantine/core';
+import { Label } from '@tmlmobilidade/go-ui-components';
 import { useEffect, useState } from 'react';
 
 import styles from './styles.module.css';
@@ -8,7 +9,6 @@ import styles from './styles.module.css';
 import { DeleteButton } from '../../../buttons';
 import { useToast } from '../../../hooks/toast';
 import { ComponentWrapper } from '../../common/ComponentWrapper';
-import { Label } from '../../display/Label';
 import { FileButton } from '../FileButton';
 
 /* * */

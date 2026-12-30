@@ -1,13 +1,12 @@
 'use client';
 
 import { IconPlus } from '@tabler/icons-react';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
 
 import { Button } from '../../../buttons/Button';
-import { Label } from '../../display/Label';
-import { Section } from '../../layout/Section';
 import { KeyValueListInputRow } from './KeyValueListInputRow';
 import { type KeyValueListInputProps, type KeyValuePair } from './types';
 

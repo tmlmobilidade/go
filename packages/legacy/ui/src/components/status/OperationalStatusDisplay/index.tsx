@@ -2,9 +2,8 @@
 
 import { IconFlag3Filled, IconPlayerPlayFilled, IconPlayerTrackNextFilled, IconX } from '@tabler/icons-react';
 import { type OperationalStatus } from '@tmlmobilidade/go-types-shared';
+import { Tag } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
-
-import { Tag } from '../../tags/Tag';
 
 /* * */
 

@@ -2,9 +2,9 @@
 
 /* * */
 
+/* * */
+import { Section } from '@tmlmobilidade/go-ui-components';
 import React from 'react';
-
-import { Section } from '../../layout/Section';
 
 /* * */
 

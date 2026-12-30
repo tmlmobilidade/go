@@ -3,9 +3,7 @@
 import { ActionIcon } from '@mantine/core';
 import { modals } from '@mantine/modals';
 import { IconReload } from '@tabler/icons-react';
-
-import { Tooltip } from '../../components/common/Tooltip';
-import { Label } from '../../components/display/Label';
+import { Label, Tooltip } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 
