@@ -1,9 +1,26 @@
 /* * */
+/* ROOT */
+
+.root,
+.root .wrapper {
+	min-width: 0;
+}
+
+/* * */
+/* INPUT */
+
+.input {
+	min-width: 0;
+	overflow: hidden;
+}
+
+/* * */
 /* PLACEHOLDER */
 
 .placeholder {
-	color: var(--color-system-text-300);
-	text-overflow: ellipsis;
+	min-width: 0;
 	overflow: hidden;
+	text-overflow: ellipsis;
 	white-space: nowrap;
+	color: var(--color-system-text-300);
 }

@@ -107,7 +107,7 @@
 }
 
 .container[data-columns='abc'] {
-	grid-template-columns: 1fr 1fr 1fr;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .container[data-columns='abcd'] {
@@ -129,7 +129,7 @@
 		grid-template-columns: 1fr 1fr;
 	}
 	.container[data-columns='abc'] {
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 	.container[data-columns='abcd'] {
 		grid-template-columns: 1fr 1fr;
@@ -150,7 +150,7 @@
 		grid-template-columns: 1fr;
 	}
 	.container[data-columns='abc'] {
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 	.container[data-columns='abcd'] {
 		grid-template-columns: 1fr 1fr;
@@ -162,7 +162,7 @@
 
 @container (max-width: 650px) {
 	.container[data-columns='abc'] {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 	.container[data-columns='abcd'] {
 		grid-template-columns: 1fr;
@@ -174,7 +174,7 @@
 
 @container (max-width: 450px) {
 	.container[data-columns='abc'] {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 	.container[data-columns='abcd'] {
 		grid-template-columns: 1fr;
