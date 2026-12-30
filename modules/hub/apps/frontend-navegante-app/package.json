@@ -17,7 +17,7 @@
 		"test:accessibility": "playwright test"
 	},
 	"dependencies": {
-		"@amplitude/analytics-browser": "2.55.2",
+		"@amplitude/analytics-browser": "2.55.3",
 		"@tabler/icons-react": "3.61.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/geo": "*",
