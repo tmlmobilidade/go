@@ -10,7 +10,7 @@ import { Button } from '../Button';
 interface UpdateButtonProps {
 	isDisabled?: boolean
 	isLoading?: boolean
-	onClick: () => void
+	onClick: (() => void) | undefined
 }
 
 /* * */
@@ -29,13 +29,13 @@ export function UpdateButton({ isDisabled, isLoading, onClick }: UpdateButtonPro
 	const handleClick = () => {
 		// If the button is loading or in read-only mode,
 		// do not trigger the onClick action
-		if (isLoading || isDisabled) return;
+		if (isLoading || isDisabled || !onClick) return;
 		// Trigger the onClick action
 		onClick();
 	};
 
 	useHotkeys([['mod+S', (event) => {
-		if (event.defaultPrevented) return;
+		if (!onClick || event.defaultPrevented) return;
 		event.preventDefault();
 		if (!event.repeat) handleClick();
 	}, { preventDefault: false }]], [], true);
@@ -45,7 +45,7 @@ export function UpdateButton({ isDisabled, isLoading, onClick }: UpdateButtonPro
 
 	return (
 		<Button
-			disabled={isDisabled}
+			disabled={isDisabled || !onClick}
 			label={t('shared:components.buttons.UpdateButton.label')}
 			loading={isLoading}
 			onClick={handleClick}

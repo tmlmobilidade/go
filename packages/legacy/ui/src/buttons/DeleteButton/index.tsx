@@ -28,7 +28,7 @@ interface DeleteButtonBaseProps {
 	/**
 	 * Callback function to execute when the delete action is confirmed.
 	 */
-	onDelete: () => void
+	onDelete: (() => void) | undefined
 
 	/**
 	 * Callback function to execute when the restore action is confirmed.
@@ -96,6 +96,7 @@ export function DeleteButton(props: DeleteButtonProps) {
 	// A. Handle actions
 
 	const handleDelete = () => {
+		if (!props.onDelete || props.isLoading || props.isDisabled) return;
 		if (props.showConfirmation) {
 			modals.openConfirmModal({
 				children: props.confirmMessage,
@@ -150,7 +151,7 @@ export function DeleteButton(props: DeleteButtonProps) {
 		>
 			<ActionIcon
 				color="var(--color-status-danger-primary)"
-				disabled={props.isDisabled}
+				disabled={props.isDisabled || !props.onDelete}
 				loading={props.isLoading}
 				onClick={handleDelete}
 				variant="subtle"

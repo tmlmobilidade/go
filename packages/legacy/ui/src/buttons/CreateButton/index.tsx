@@ -9,7 +9,7 @@ import { Button } from '../Button';
 interface CreateButtonProps {
 	isDisabled?: boolean
 	isLoading?: boolean
-	onClick: () => void
+	onClick: (() => void) | undefined
 }
 
 /* * */
@@ -28,7 +28,7 @@ export function CreateButton({ isDisabled, isLoading, onClick }: CreateButtonPro
 	const handleClick = () => {
 		// If the button is loading or in read-only mode,
 		// do not trigger the onClick action
-		if (isLoading || isDisabled) return;
+		if (isLoading || isDisabled || !onClick) return;
 		// Trigger the onClick action
 		onClick();
 	};
@@ -38,7 +38,7 @@ export function CreateButton({ isDisabled, isLoading, onClick }: CreateButtonPro
 
 	return (
 		<Button
-			disabled={isDisabled}
+			disabled={isDisabled || !onClick}
 			label={t('shared:components.buttons.CreateButton.label')}
 			loading={isLoading}
 			onClick={handleClick}
