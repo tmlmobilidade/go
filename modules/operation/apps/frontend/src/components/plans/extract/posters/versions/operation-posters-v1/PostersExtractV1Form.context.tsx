@@ -7,6 +7,7 @@ import { fetchApiData, openExtractionsListModal, type StandardFormContextValue, 
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
 
 import { closePostersExtractModal } from '../../PostersExtract.modal';
+import { useDefaultStartDate } from './use-default-start-date';
 import { useDefaultTemplateDates } from './use-default-template-dates';
 
 /* * */
@@ -31,6 +32,7 @@ export function PostersExtractV1FormContextProvider({ children }: PropsWithChild
 
 	const { mutate } = useExtractionsListData();
 
+	const defaultStartDate = useDefaultStartDate();
 	const defaultTemplateDates = useDefaultTemplateDates();
 
 	//
@@ -45,7 +47,7 @@ export function PostersExtractV1FormContextProvider({ children }: PropsWithChild
 				stop_ids: [],
 			},
 			plan_ids: [],
-			start_date: null,
+			start_date: defaultStartDate.start_date,
 			template_dates: {
 				esc_dom: defaultTemplateDates.esc_dom,
 				esc_du: defaultTemplateDates.esc_du,
@@ -58,7 +60,7 @@ export function PostersExtractV1FormContextProvider({ children }: PropsWithChild
 				ver_sab: defaultTemplateDates.ver_sab,
 			},
 		};
-	}, [defaultTemplateDates]);
+	}, [defaultStartDate.start_date, defaultTemplateDates.esc_dom, defaultTemplateDates.esc_du, defaultTemplateDates.esc_sab, defaultTemplateDates.fer_dom, defaultTemplateDates.fer_du, defaultTemplateDates.fer_sab, defaultTemplateDates.ver_dom, defaultTemplateDates.ver_du, defaultTemplateDates.ver_sab]);
 
 	const { form, isDirty, isValid, unblock } = useStandardForm<OperationPostersV1ExtractionProperties, typeof OperationPostersV1ExtractionPropertiesSchema>({
 		apiData: initialProperties,

@@ -18,7 +18,7 @@ export function PostersExtract() {
 
 	const { t } = useTranslation();
 
-	const [selectedVersion, setSelectedVersion] = useState<string>('operation-posters-v1');
+	const [selectedVersion, setSelectedVersion] = useState<null | string | undefined>('operation-posters-v1');
 
 	//
 	// B. Render components
