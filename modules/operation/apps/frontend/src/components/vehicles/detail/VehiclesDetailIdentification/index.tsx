@@ -53,7 +53,7 @@ export function VehiclesDetailIdentification() {
 								error={fieldState.error?.message}
 								label={t('default:vehicles.detail.VehiclesDetailIdentification.fields.owner.label')}
 								onChange={e => field.onChange(e.currentTarget.value)}
-								readOnly={!capabilities.editEnabled}
+								readOnly={!capabilities?.editEnabled}
 								value={field.value ?? ''}
 								withAsterisk={!CreateVehicleSchema.shape.owner.isOptional()}
 							/>
@@ -68,7 +68,7 @@ export function VehiclesDetailIdentification() {
 								error={fieldState.error?.message}
 								label={t('default:vehicles.detail.VehiclesDetailIdentification.fields.agency_id.label')}
 								onChange={field.onChange}
-								readOnly={!capabilities.editEnabled}
+								readOnly={!capabilities?.editEnabled}
 								value={field.value}
 								withAsterisk={!CreateVehicleSchema.shape.agency_id.isOptional()}
 							/>
@@ -82,7 +82,7 @@ export function VehiclesDetailIdentification() {
 								error={fieldState.error?.message}
 								label={t('default:vehicles.detail.VehiclesDetailIdentification.fields.registration_date.label')}
 								onChange={value => field.onChange(value != null ? String(value) : value)}
-								readOnly={!capabilities.editEnabled}
+								readOnly={!capabilities?.editEnabled}
 								value={field.value != null ? Number(field.value) as OperationalDateInt : null}
 							/>
 						)}
@@ -95,7 +95,7 @@ export function VehiclesDetailIdentification() {
 								error={fieldState.error?.message}
 								label={t('default:vehicles.detail.VehiclesDetailIdentification.fields.start_date.label')}
 								onChange={value => field.onChange(value != null ? String(value) : value)}
-								readOnly={!capabilities.editEnabled}
+								readOnly={!capabilities?.editEnabled}
 								value={field.value != null ? Number(field.value) as OperationalDateInt : null}
 								withAsterisk={!CreateVehicleSchema.shape.start_date.isOptional()}
 							/>
@@ -109,7 +109,7 @@ export function VehiclesDetailIdentification() {
 								error={fieldState.error?.message}
 								label={t('default:vehicles.detail.VehiclesDetailIdentification.fields.license_plate.label')}
 								onChange={e => field.onChange(e.currentTarget.value.toUpperCase())}
-								readOnly={!capabilities.editEnabled}
+								readOnly={!capabilities?.editEnabled}
 								value={field.value ?? ''}
 								withAsterisk={!CreateVehicleSchema.shape.license_plate.isOptional()}
 							/>
