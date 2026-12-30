@@ -14,7 +14,7 @@ export interface TagProps {
 	label?: number | string
 	onClick?: () => void
 	style?: React.CSSProperties
-	tooltip?: string
+	tooltip?: null | string
 	variant?: 'danger' | 'info' | 'muted' | 'primary' | 'secondary' | 'success' | 'warning'
 }
 

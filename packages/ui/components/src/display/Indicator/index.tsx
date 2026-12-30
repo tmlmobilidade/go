@@ -12,7 +12,7 @@ export interface IndicatorProps {
 	color?: string
 	filled?: boolean
 	size?: 'lg' | 'md' | 'sm'
-	tooltip?: string
+	tooltip?: null | string
 	variant?: 'danger' | 'muted' | 'primary' | 'secondary' | 'success' | 'warning'
 }
 

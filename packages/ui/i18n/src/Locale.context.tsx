@@ -79,7 +79,7 @@ export const LocaleContextProvider = ({ children, i18n }: PropsWithChildren<Loca
 			setLocale,
 		},
 		data: {
-			locale: localeState,
+			locale: localeState ?? DEFAULT_LOCALE_CODE,
 		},
 	}), [localeState, setLocale]);
 

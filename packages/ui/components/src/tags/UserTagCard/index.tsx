@@ -15,7 +15,7 @@ import { Label } from '../../text/Label';
 interface UserTagCardProps {
 	fullName: string
 	organizationName: string
-	seenLastAt: UnixMilliseconds
+	seenLastAt?: null | UnixMilliseconds
 }
 
 /* * */
@@ -33,8 +33,12 @@ export function UserTagCard({ children, fullName, organizationName, seenLastAt }
 	// C. Transform data
 
 	useEffect(() => {
+		if (seenLastAt == null) {
+			setSeenLastAtRelativeString('');
+			return;
+		}
 		const updateRelativeTimeString = () => {
-			const diff = Dates.now('utc').unix_milliseconds - (seenLastAt ?? 0);
+			const diff = Dates.now('utc').unix_milliseconds - seenLastAt;
 			if (diff < 60 * 1_000) return setSeenLastAtRelativeString('Online Agora');
 			if (diff < 60 * 60 * 1_000) return setSeenLastAtRelativeString(`Online há ${Math.floor(diff / 1000 / 60)} min`);
 			if (diff < 24 * 60 * 60 * 1_000) return setSeenLastAtRelativeString(`Online há ${Math.floor(diff / 1000 / 60 / 60)} h`);
@@ -46,8 +50,12 @@ export function UserTagCard({ children, fullName, organizationName, seenLastAt }
 	}, [seenLastAt]);
 
 	useEffect(() => {
+		if (seenLastAt == null) {
+			setIndicatorVariant('muted');
+			return;
+		}
 		const updateIndicatorVariant = () => {
-			const diff = Dates.now('utc').unix_milliseconds - (seenLastAt ?? 0);
+			const diff = Dates.now('utc').unix_milliseconds - seenLastAt;
 			if (diff < 60 * 1_000) return setIndicatorVariant('primary');
 			return setIndicatorVariant('muted');
 		};
