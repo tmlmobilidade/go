@@ -7,5 +7,6 @@
 	],
 	"reject": [
 		"maplibre-gl"
+		"mongodb"
 	]
 }
