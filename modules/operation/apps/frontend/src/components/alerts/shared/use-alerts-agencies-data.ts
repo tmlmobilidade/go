@@ -56,7 +56,7 @@ export function useAlertsAgenciesData(query: AlertsAgencyRequest): UseAlertsAgen
 	// D. Return value
 
 	return useMemo(() => ({
-		data: data?.data,
+		data: data?.data ?? [],
 		error: error?.error,
 		ids: idsData,
 		isLoading,
