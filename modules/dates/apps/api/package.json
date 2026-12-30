@@ -13,7 +13,7 @@
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
 		"dev": "tsx watch src/index.ts",
-		"lint": "eslint . && tsc -p tsconfig.check.json --noEmit",
+		"lint": "eslint . && tsc --noEmit",
 		"lint:fix": "eslint --fix .",
 		"test": "node --experimental-test-module-mocks --import tsx --test tests/*.test.ts"
 	},
