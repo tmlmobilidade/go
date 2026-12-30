@@ -15,7 +15,7 @@ export interface ToPlanSelectOptionSource {
 	active_until: OperationalDateInt
 	agency_id: string
 	agency_name: string
-	agency_short_name?: string
+	agency_short_name?: null | string
 	temporal_status: TemporalStatus
 }
 
