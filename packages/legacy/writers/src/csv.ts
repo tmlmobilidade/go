@@ -1,4 +1,4 @@
-/* * */
+/* eslint-disable @typescript-eslint/naming-convention */
 
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 import fs from 'node:fs';
