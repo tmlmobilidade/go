@@ -2,7 +2,8 @@
 
 import { iconMap } from '@/lib/icons';
 import { HomeQuickLink } from '@tmlmobilidade/go-types-core';
-import { Button, Collapsible, DataTable, DataTableColumn, DataTableScroller, DeleteButton, EditButton, Section, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, Collapsible, DataTable, DataTableColumn, DataTableScroller, DeleteButton, EditButton, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useCallback } from 'react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,7 +1,8 @@
 'use client';
 
 import { IconArrowDown, IconArrowUp, IconTrash } from '@tabler/icons-react';
-import { IconButton, Section, StandardFormController, Textarea, TextInput } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { IconButton, StandardFormController, Textarea, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

@@ -1,7 +1,8 @@
 'use client';
 
 import { type PublishStatus } from '@tmlmobilidade/go-types-shared';
-import { Button, closeModal, Label, openModal, Section } from '@tmlmobilidade/ui';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
+import { Button, closeModal, openModal } from '@tmlmobilidade/ui';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
