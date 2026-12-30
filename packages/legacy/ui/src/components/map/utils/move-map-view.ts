@@ -13,7 +13,7 @@ interface MoveMapViewOptions {
 	zoom?: number
 }
 
-const DEFAULT_OPTIONS: MoveMapViewOptions = {
+const DEFAULT_OPTIONS = {
 	padding: 3,
 	speed: 4000,
 	zoom: 12,
@@ -39,14 +39,14 @@ export function moveMapView(mapObject: MapRef, coordinates: Position, options?: 
 	//
 	// Override default options with the given options
 
-	options = { ...DEFAULT_OPTIONS, ...options };
+	const { bearing, padding = DEFAULT_OPTIONS.padding, speed = DEFAULT_OPTIONS.speed, zoom = DEFAULT_OPTIONS.zoom } = options ?? {};
 
 	//
 	// Get current zoom level and calculate the zoom thresholds
 
 	const currentZoom = mapObject.getZoom();
-	const currentZoomWithMargin = currentZoom + options.padding;
-	const thresholdZoomWithMargin = options.zoom + options.padding;
+	const currentZoomWithMargin = currentZoom + padding;
+	const thresholdZoomWithMargin = zoom + padding;
 	const currentBearing = mapObject.getBearing();
 
 	//
@@ -78,18 +78,18 @@ export function moveMapView(mapObject: MapRef, coordinates: Position, options?: 
 	if (isVisible && currentZoomWithMargin > (thresholdZoomWithMargin * 1.15)) {
 		// ...then simply ease to it.
 		mapObject.easeTo({
-			bearing: options.bearing ?? currentBearing,
+			bearing: bearing ?? currentBearing,
 			center: { lat: coordinates[1], lng: coordinates[0] },
-			duration: options.speed * 0.25,
+			duration: speed * 0.25,
 			zoom: thresholdZoomWithMargin,
 		});
 	} else {
 		// If the zoom is too far, or the given coordinates
 		// are not visible, then fly to it.
 		mapObject.flyTo({
-			bearing: options.bearing ?? currentBearing,
+			bearing: bearing ?? currentBearing,
 			center: { lat: coordinates[1], lng: coordinates[0] },
-			duration: options.speed,
+			duration: speed,
 			zoom: thresholdZoomWithMargin,
 		});
 	}

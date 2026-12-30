@@ -22,7 +22,7 @@ interface Props {
 
 /* * */
 
-const baseGeoJsonFeatureCollection = getBaseGeoJsonFeatureCollection<GeoJSON.Point, unknown>();
+const baseGeoJsonFeatureCollection = getBaseGeoJsonFeatureCollection<GeoJSON.Point, GeoJSON.GeoJsonProperties>();
 
 const ANIMATION_DURATION = 800; // ms
 

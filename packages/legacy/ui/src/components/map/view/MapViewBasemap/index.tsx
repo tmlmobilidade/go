@@ -35,7 +35,7 @@ export interface MapViewBasemapProps {
 	/** Camera applied before the map first renders. */
 	initialViewState?: MapProps['initialViewState']
 	interactiveLayerIds?: string[]
-	layers: MapViewBasemapLayers
+	layers?: MapViewBasemapLayers
 	onClick?: (e: MapLayerMouseEvent) => void
 	onContextMenu?: (e: MapLayerMouseEvent) => void
 	onDrag?: (e: ViewStateChangeEvent) => void
@@ -97,28 +97,29 @@ export function MapViewBasemap({ children, cursor, id, initialViewState, interac
 	const handleOnMouseEnter = useCallback((event: MapLayerMouseEvent) => {
 		mapViewContext.actions.toggleCursor('pointer');
 		if (onMouseEnter) onMouseEnter(event);
-	}, []);
+	}, [mapViewContext.actions, onMouseEnter]);
 
 	const handleOnContextMenu = useCallback((event: MapLayerMouseEvent) => {
+		// eslint-disable-next-line no-console
 		console.log('Map Right Click', event.lngLat);
 		if (onContextMenu) onContextMenu(event);
-	}, []);
+	}, [onContextMenu]);
 
 	const handleOnMouseLeave = useCallback((event: MapLayerMouseEvent) => {
 		mapViewContext.actions.toggleCursor(cursor ?? 'auto');
 		if (onMouseLeave) onMouseLeave(event);
-	}, []);
+	}, [cursor, mapViewContext.actions, onMouseLeave]);
 
 	const handleOnDragStart = useCallback((event: ViewStateChangeEvent) => {
 		mapViewContext.actions.toggleCursor('grabbing');
 		mapViewContext.actions.toggleAutoZoom(false);
 		if (onDragStart) onDragStart(event);
-	}, []);
+	}, [mapViewContext.actions, onDragStart]);
 
 	const handleOnDragEnd = useCallback((event: ViewStateChangeEvent) => {
 		mapViewContext.actions.toggleCursor(cursor ?? 'auto');
 		if (onDragEnd) onDragEnd(event);
-	}, []);
+	}, [cursor, mapViewContext.actions, onDragEnd]);
 
 	const handleOnWheel = useCallback((event: MapWheelEvent) => {
 		if (isScrollZoomEnabled) mapViewContext.actions.toggleAutoZoom(false);
