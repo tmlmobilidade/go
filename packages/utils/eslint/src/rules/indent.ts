@@ -11,6 +11,7 @@ export const indentConfig: Config[] = [
 		// files: ['**/*.*'], // Leave disabled to apply to all file types.
 		rules: {
 			'@stylistic/indent': ['error', 'tab'],
+			'@stylistic/indent-binary-ops': ['error', 'tab'],
 			'@stylistic/no-mixed-spaces-and-tabs': 'error',
 			'@stylistic/no-tabs': 'off',
 			'@stylistic/operator-linebreak': 'off',

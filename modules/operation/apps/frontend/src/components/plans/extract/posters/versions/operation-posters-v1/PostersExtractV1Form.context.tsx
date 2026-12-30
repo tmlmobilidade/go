@@ -66,6 +66,7 @@ export function PostersExtractV1FormContextProvider({ children }: PropsWithChild
 	});
 
 	const planIdsValue = useStandardFormWatch({ control: form.control, name: 'plan_ids' });
+	const startDateValue = useStandardFormWatch({ control: form.control, name: 'start_date' });
 
 	//
 	// C. Handle actions
@@ -104,7 +105,9 @@ export function PostersExtractV1FormContextProvider({ children }: PropsWithChild
 			isDirty,
 			// The extraction query matches rides with has(agency_ids, agency_id),
 			// so an empty selection would always produce an empty file.
-			isValid: isValid && !!planIdsValue?.length,
+			isValid: isValid
+				&& !!planIdsValue?.length
+				&& !!startDateValue,
 		},
 	});
 
