@@ -1,9 +1,9 @@
 {
 	"DateInput": {
-		"placeholder": "Seleciona uma data"
+		"placeholder": "Seleciona uma data..."
 	},
 	"DatePickerInputMulti": {
 		"multiple_selected": "{count, plural, one {# selecionada} other {# selecionadas}}",
-		"placeholder": "Seleciona uma ou mais datas"
+		"placeholder": "Seleciona uma ou mais datas..."
 	}
 }

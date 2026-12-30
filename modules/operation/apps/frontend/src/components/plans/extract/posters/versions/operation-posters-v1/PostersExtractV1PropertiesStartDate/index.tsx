@@ -1,7 +1,7 @@
 'use client';
 
-import { Section } from '@tmlmobilidade/go-ui-components';
-import { DateInput, StandardFormController } from '@tmlmobilidade/ui';
+import { DateInput, Section } from '@tmlmobilidade/go-ui-components';
+import { StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { usePostersExtractV1FormContext } from '../PostersExtractV1Form.context';
@@ -33,7 +33,6 @@ export function PostersExtractV1PropertiesStartDate() {
 						label={t('plans:extract.PostersExtractV1PropertiesStartDate.label')}
 						onChange={field.onChange}
 						value={field.value}
-						w="100%"
 					/>
 				)}
 			/>
