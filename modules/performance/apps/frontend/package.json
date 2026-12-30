@@ -26,6 +26,7 @@
 		"@tmlmobilidade/go-ui-utils": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/ui": "*",
+		"dayjs": "0.0.0",
 		"luxon": "3.7.2",
 		"next": "16.5.3",
 		"next-intl": "4.17.5",
