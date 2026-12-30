@@ -14,7 +14,6 @@
 	"types": "./dist/index.d.ts",
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
-		"watch": "tsc-watch --onSuccess 'resolve-tspaths'",
 		"lint": "eslint ./src && tsc --noEmit"
 	},
 	"dependencies": {

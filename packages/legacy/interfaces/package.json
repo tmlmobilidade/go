@@ -30,8 +30,7 @@
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
 		"lint": "eslint && tsc --noEmit",
-		"lint:fix": "eslint --fix",
-		"watch": "tsc-watch --onSuccess 'resolve-tspaths'"
+		"lint:fix": "eslint --fix"
 	},
 	"dependencies": {
 		"@tmlmobilidade/consts": "*",

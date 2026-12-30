@@ -33,8 +33,7 @@
 		"build": "tsc && resolve-tspaths",
 		"lint": "eslint ./src/ && tsc --noEmit",
 		"lint:fix": "eslint ./src/ --fix",
-		"test": "tsx --test tests/*.test.ts",
-		"watch": "tsc-watch --onSuccess 'resolve-tspaths'"
+		"test": "tsx --test tests/*.test.ts"
 	},
 	"dependencies": {
 		"@prometheus-io/client": "0.16.1",
