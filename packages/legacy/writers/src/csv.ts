@@ -97,7 +97,7 @@ export class CsvWriter<T> {
 
 			//
 		} catch (error) {
-			throw new Error(`Error at flush(): ${error.message}`);
+			throw new Error(`Error at flush(): ${error instanceof Error ? error.message : String(error)}`, { cause: error });
 		}
 	}
 
