@@ -1,7 +1,7 @@
 'use client';
 
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { type AlertsStopsFilters, type AlertsStopsItem } from '@tmlmobilidade/go-operation-pckg-types';
+import { type AlertsStopsFilters, AlertsStopsFiltersSchema, type AlertsStopsItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
@@ -32,11 +32,13 @@ export function useAlertsStopsData(): UseAlertsStopsDataReturnType {
 	//
 	// B. Transform data
 
-	const query = useMemo<AlertsStopsFilters>(() => ({
-		agency_id: referencesEditorContext.data.selected_agency_id,
-		start_time_scheduled_end: referencesEditorContext.data.active_period_end_date,
-		start_time_scheduled_start: referencesEditorContext.data.active_period_start_date,
-	}), [referencesEditorContext.data.active_period_end_date, referencesEditorContext.data.active_period_start_date, referencesEditorContext.data.selected_agency_id]);
+	const query = useMemo<AlertsStopsFilters>(() => {
+		return AlertsStopsFiltersSchema.parse({
+			agency_id: referencesEditorContext.data.selected_agency_id,
+			start_time_scheduled_end: referencesEditorContext.data.active_period_end_date,
+			start_time_scheduled_start: referencesEditorContext.data.active_period_start_date,
+		});
+	}, [referencesEditorContext.data.active_period_end_date, referencesEditorContext.data.active_period_start_date, referencesEditorContext.data.selected_agency_id]);
 
 	//
 	// C. Fetch data
