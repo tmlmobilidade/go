@@ -12,6 +12,7 @@ export const PostersPlansListItemSchema = PlanSchema
 		active_from: true,
 		active_until: true,
 		agency_id: true,
+		summary: true,
 	})
 	.extend({
 		agency_name: z.string(),
