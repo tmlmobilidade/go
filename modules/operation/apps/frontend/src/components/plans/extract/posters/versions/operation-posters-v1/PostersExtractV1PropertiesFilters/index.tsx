@@ -31,14 +31,14 @@ export function PostersExtractV1PropertiesFilters() {
 	const lineOptions = useMemo(() => {
 		const selectedPlansData = postersPlansData?.filter(plan => planIdsValue?.includes(plan._id)) ?? [];
 		return selectedPlansData
-			.flatMap(plan => plan.summary.routes ?? [])
+			.flatMap(plan => plan.summary?.routes ?? [])
 			.map(route => ({ label: route.route_id, value: route.route_id }));
 	}, [postersPlansData, planIdsValue]);
 
 	const stopOptions = useMemo(() => {
 		const selectedPlansData = postersPlansData?.filter(plan => planIdsValue?.includes(plan._id)) ?? [];
 		return selectedPlansData
-			.flatMap(plan => plan.summary.stops ?? [])
+			.flatMap(plan => plan.summary?.stops ?? [])
 			.map(stop => ({ label: stop.stop_id, value: stop.stop_id }));
 	}, [postersPlansData, planIdsValue]);
 
@@ -59,9 +59,9 @@ export function PostersExtractV1PropertiesFilters() {
 						value={field.value}
 						w="100%"
 						data={[
-							{ label: t('plans:extract.PostersExtractV1PropertiesFilters.content_all'), value: 'all' },
-							{ label: t('plans:extract.PostersExtractV1PropertiesFilters.content_lines'), value: 'lines' },
-							{ label: t('plans:extract.PostersExtractV1PropertiesFilters.content_stops'), value: 'stops' },
+							{ disabled: true, label: t('plans:extract.PostersExtractV1PropertiesFilters.content_all'), value: 'all' },
+							{ disabled: true, label: t('plans:extract.PostersExtractV1PropertiesFilters.content_lines'), value: 'lines' },
+							{ disabled: false, label: t('plans:extract.PostersExtractV1PropertiesFilters.content_stops'), value: 'stops' },
 						]}
 						fullWidth
 					/>

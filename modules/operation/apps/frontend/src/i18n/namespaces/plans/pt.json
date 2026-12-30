@@ -39,7 +39,7 @@
 			"label": "Data de início de validade"
 		},
 		"PostersExtractV1PropertiesTemplateDates": {
-			"description": "Escolha uma data de exemplo para cada tipo de dia. Deixe em branco os que não se aplicam.",
+			"description": "Escolhe um conjunto de datas representativas para cada dia-tipo e período. As datas não precisam de ser consecutivas e foram automaticamente selecionadas umas que normalmente fazem sentido. Os campos que deixares em branco não serão incluídos no horário final.",
 			"inputs": {
 				"esc_dom": "Escolar - Domingo",
 				"esc_du": "Escolar - Dia Útil",
@@ -52,7 +52,7 @@
 				"ver_du": "Verão - Dia Útil",
 				"ver_sab": "Verão - Sábado"
 			},
-			"title": "Datas Exemplo"
+			"title": "Datas Representativas"
 		}
 	}
 }
