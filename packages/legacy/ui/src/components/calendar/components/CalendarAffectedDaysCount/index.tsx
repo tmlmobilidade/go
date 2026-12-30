@@ -1,13 +1,12 @@
 'use client';
 
-import { Tooltip } from '@tmlmobilidade/go-ui-components';
+import { Surface, Tooltip } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
 
 import { CopyButton } from '../../../../buttons';
 import { Text } from '../../../display';
-import { Surface } from '../../../layout';
 
 /* * */
 
