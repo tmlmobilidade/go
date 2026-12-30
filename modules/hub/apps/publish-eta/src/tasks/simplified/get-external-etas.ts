@@ -52,8 +52,7 @@ export async function getExternalEtas(feed: ExternalFeedConfig): Promise<TripSto
 	const stopIds = [...new Set(tripUpdates.flatMap(tripUpdate =>
 		(tripUpdate.stop_time_update ?? [])
 			.map(stopTimeUpdate => stopTimeUpdate.stop_id)
-			.filter((stopId): stopId is string => Boolean(stopId)),
-	))];
+			.filter((stopId): stopId is string => Boolean(stopId))))];
 	const stopNames = await getStopNames(stopIds);
 	const etas = tripUpdatesToEtas(tripUpdates, stopNames, scheduleIndex);
 

@@ -33,6 +33,7 @@
 		"swr": "2.5.1"
 	},
 	"devDependencies": {
+		"@tmlmobilidade/go-utils-eslint": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/luxon": "3.7.6",
 		"@types/node": "26.6.12",

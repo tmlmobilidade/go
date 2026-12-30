@@ -44,8 +44,7 @@ export async function listLocationsHandler(request: FastifyRequest<{ Body: Stops
 
 	const allowedLocationIds = validatedFilters.data.permissions.actions?.flatMap(action => request.permissions
 		.filter(permission => permission.scope === validatedFilters.data.permissions.scope && permission.action === action)
-		.flatMap(permission => 'resources' in permission && 'location_ids' in permission.resources ? permission.resources.location_ids ?? [] : []),
-	) ?? [];
+		.flatMap(permission => 'resources' in permission && 'location_ids' in permission.resources ? permission.resources.location_ids ?? [] : [])) ?? [];
 
 	//
 	// Collect the distinct divisions of the stops the user can access

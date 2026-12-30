@@ -1,5 +1,4 @@
 {
-	"extends": "@tmlmobilidade/go-utils-tsconfig/lib.json",
 	"compilerOptions": {
 		"outDir": "dist",
 		"paths": {
@@ -7,6 +6,7 @@
 		},
 		"rootDir": "src"
 	},
-	"include": ["src"],
-	"exclude": ["node_modules", "dist"]
+	"exclude": ["node_modules", "dist"],
+	"extends": "@tmlmobilidade/go-utils-tsconfig/lib.json",
+	"include": ["src"]
 }

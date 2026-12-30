@@ -31,8 +31,7 @@ export async function listAgenciesHandler(request: FastifyRequest<{ Body: StopsA
 
 	const resourceAgencyIds = validatedFilters.data.permissions.actions?.flatMap(action => request.permissions
 		.filter(permission => permission.scope === validatedFilters.data.permissions.scope && permission.action === action)
-		.flatMap(permission => 'resources' in permission ? permission.resources.agency_ids ?? [] : []),
-	) ?? [];
+		.flatMap(permission => 'resources' in permission ? permission.resources.agency_ids ?? [] : [])) ?? [];
 
 	//
 	// Build aggregation pipeline
