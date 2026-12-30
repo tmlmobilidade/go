@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type DotPrefix<T extends string, U extends string> =
-  '' extends T ? U : `${T}.${U}`;
+	'' extends T ? U : `${T}.${U}`;
 
 type NestedKeys<T, Prefix extends string = ''> = {
 	[K in keyof T & string]:
