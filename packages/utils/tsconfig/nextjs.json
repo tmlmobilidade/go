@@ -2,16 +2,16 @@
 	"$schema": "https://json.schemastore.org/tsconfig",
 	"compilerOptions": {
 		"incremental": true,
-		"jsx": "preserve",
-		"lib": [
-			"es2023",
-			"dom",
-			"dom.iterable"
-		],
-		"module": "esnext",
-		"moduleResolution": "bundler",
+		"lib": ["ES2023", "DOM", "DOM.Iterable"],
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
 		"noEmit": true,
-		"outDir": "dist"
+		"plugins": [
+			{ "name": "next" }
+		],
+		"rootDir": "${configDir}",
+		"tsBuildInfoFile": "${configDir}/.tsbuildinfo",
+		"types": ["node"]
 	},
 	"extends": "./base.json"
 }
