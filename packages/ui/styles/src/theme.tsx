@@ -9,29 +9,12 @@ import '@mantine/dropzone/styles.layer.css';
 
 /* * */
 
+import './colors';
+import './fonts';
+
 import './system/reset.css';
-import './system/color.css';
 import './system/size.css';
 import './system/utils.css';
-
-/* * */
-
-import './fonts/jetbrains-mono-700.css';
-import './fonts/jetbrains-mono-900.css';
-import './fonts/work-sans-500.css';
-import './fonts/work-sans-600.css';
-import './fonts/work-sans-700.css';
-import './fonts/work-sans-900.css';
-import './fonts/font.css';
-
-/* * */
-
-import './themes/ocean.css';
-import './themes/park.css';
-import './themes/path.css';
-import './themes/pool.css';
-import './themes/royal.css';
-import './themes/street.css';
 
 /* * */
 

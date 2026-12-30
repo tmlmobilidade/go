@@ -56,6 +56,7 @@
 		"@tmlmobilidade/go-ui-analytics": "*",
 		"@tmlmobilidade/go-ui-components": "*",
 		"@tmlmobilidade/go-ui-i18n": "*",
+		"@tmlmobilidade/go-ui-styles": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-offer": "*",
 		"@tmlmobilidade/go-utils-validation": "*",
