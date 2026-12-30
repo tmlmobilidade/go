@@ -1,21 +1,18 @@
 {
-	"extends": "@tmlmobilidade/go-utils-tsconfig/nextjs.json",
+	"extends": "@tmlmobilidade/go-utils-tsconfig/src/frontend/nextjs.json",
 	"compilerOptions": {
-		"plugins": [
-			{
-				"name": "next"
-			}
-		],
-		"rootDir": ".",
-		"types": ["node"]
+		"paths": {
+			"#/package.json": ["./package.json"],
+			"@/*": ["./src/*"]
+		}
 	},
 	"include": [
 		"next-env.d.ts",
+		"**/*.mts",
 		"**/*.ts",
 		"**/*.tsx",
-		".next/types/**/*.ts"
+		".next/types/**/*.ts",
+		".next/dev/types/**/*.ts"
 	],
-	"exclude": [
-		"node_modules"
-	]
+	"exclude": ["node_modules"]
 }
