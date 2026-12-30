@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 interface LoadingActivityProps {
 	isLoading: boolean
 	isValidating: boolean
-	timestamp: null | UnixMilliseconds | UnixMilliseconds[]
+	timestamp: (null | UnixMilliseconds)[] | null | UnixMilliseconds
 }
 
 /* * */
@@ -32,16 +32,18 @@ export function LoadingActivity({ isLoading, isValidating, timestamp }: LoadingA
 	// B. Transform data
 
 	const effectiveTimestampValue = useMemo(() => {
-		if (!timestamp) return;
+		if (timestamp === null) return;
 		if (Array.isArray(timestamp)) {
-			const filteredTimestamps = [...timestamp].filter(Boolean);
-			return Math.min(...filteredTimestamps) as UnixMilliseconds;
+			return timestamp.reduce<null | UnixMilliseconds>((earliest, value) => {
+				if (value === null) return earliest;
+				return earliest === null || value < earliest ? value : earliest;
+			}, null);
 		} else return timestamp;
 	}, [timestamp]);
 
 	useEffect(() => {
 		const updateTooltipValue = () => {
-			if (!effectiveTimestampValue) return;
+			if (effectiveTimestampValue == null) return setTooltipValue('---');
 			const diff = Dates.now('local').unix_milliseconds - effectiveTimestampValue;
 			if (diff < 1000) return setTooltipValue(t('shared:components.loaders.LoadingActivity.just_now'));
 			if (diff < 60 * 1000) return setTooltipValue(t('shared:components.loaders.LoadingActivity.seconds_ago', '', { count: Math.floor(diff / 1000) }));
@@ -56,7 +58,7 @@ export function LoadingActivity({ isLoading, isValidating, timestamp }: LoadingA
 
 	useEffect(() => {
 		const updateIndicatorVariant = () => {
-			if (!effectiveTimestampValue) return;
+			if (effectiveTimestampValue == null) return setIndicatorVariant('muted');
 			const diff = Dates.now('local').unix_milliseconds - effectiveTimestampValue;
 			if (diff < 10_000) return setIndicatorVariant('primary');
 			return setIndicatorVariant('muted');

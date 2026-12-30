@@ -39,9 +39,7 @@ export function useDetailState(props: UseDetailStateProps): UseDetailStateReturn
 
 	const isEntityDeleted = useMemo(() => props.isDeleted ?? false, [props.isDeleted]);
 	const isEntityLocked = useMemo(() => props.isLocked ?? false, [props.isLocked]);
-	const isOperating = useMemo(() => {
-		return props.isLoading || props.isSaving || props.isLocking || props.isDeleting;
-	}, [props.isLoading, props.isSaving, props.isLocking, props.isDeleting]);
+	const isOperating = useMemo(() => Boolean(props.isLoading || props.isSaving || props.isLocking || props.isDeleting), [props.isLoading, props.isSaving, props.isLocking, props.isDeleting]);
 
 	//
 	// B. Compute capabilities

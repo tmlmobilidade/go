@@ -1,6 +1,6 @@
 /* * */
 
-import { type UseFormReturn } from 'react-hook-form';
+import { type FieldValues, type UseFormReturn } from 'react-hook-form';
 
 import { type UseFilterStateTextReturnType } from '../filters';
 
@@ -29,7 +29,7 @@ export interface ListContextStateTemplate {
  * You should add a `data: { ... }` and `form: { ... }` sections
  * and expand these defaults as needed.
  */
-export interface CreateContextStateTemplate<T = any> {
+export interface CreateContextStateTemplate<T extends FieldValues = FieldValues> {
 	actions: {
 		create: () => void
 	}
@@ -50,7 +50,7 @@ export interface CreateContextStateTemplate<T = any> {
  * and a `flags` section, with error, isSaving and loading flags.
  * You should add a `data: { ... }` section and expand these defaults as needed.
  */
-export interface DetailContextStateTemplate<T = unknown> {
+export interface DetailContextStateTemplate<T extends FieldValues = FieldValues> {
 	actions: {
 		delete?: () => void
 		duplicate?: () => void

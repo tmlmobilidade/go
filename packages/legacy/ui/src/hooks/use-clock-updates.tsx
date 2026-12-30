@@ -19,7 +19,7 @@ export function useClockUpdates(interval: 'day' | 'hour' | 'millisecond' | 'minu
 	//
 	// A. Setup variables
 
-	const [clockValue, setClockValue] = useState<Dates>();
+	const [clockValue, setClockValue] = useState(() => Dates.now('local'));
 
 	//
 	// B. Transform data
