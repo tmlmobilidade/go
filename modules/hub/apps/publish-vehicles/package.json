@@ -30,7 +30,6 @@
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-exec": "*",
 		"@tmlmobilidade/go-utils-geo": "*",
-		"@tmlmobilidade/go-utils-gtfs-export": "*",
 		"@tmlmobilidade/go-utils-sql": "*",
 		"@tmlmobilidade/go-utils-telemetry": "*"
 	},
