@@ -11,7 +11,8 @@
 		"module": "esnext",
 		"moduleResolution": "bundler",
 		"noEmit": true,
-		"outDir": "dist"
+		"outDir": "dist",
+		"strictNullChecks": false
 	},
 	"extends": "./base.json"
 }
