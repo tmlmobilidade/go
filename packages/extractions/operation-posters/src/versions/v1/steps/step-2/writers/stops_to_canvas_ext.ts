@@ -6,6 +6,9 @@ import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
 import { type GtfsHitouchStopsToCanvasExt } from '../../../gtfs-types/stops-to-canvas-ext/stops-to-canvas-ext.js';
 import { type OperationPostersV1Context } from '../../context/type.js';
+import { type StopCanvasGroup } from '../types.js';
+import { getAutomaticCanvasProfile } from '../utils/get-automatic-canvas-profile.js';
+import { getPosterRouteId } from '../utils/get-poster-route-id.js';
 
 /* * */
 
@@ -13,69 +16,92 @@ export async function exportStopsToCanvasExtFile(stepsContext: OperationPostersV
 	//
 
 	//
-	// Get the line and stop IDs
+	// Select stops by exact route ID before considering all lines serving each stop
 
-	const lineIds = properties.filters.line_ids ?? [];
-	const stopIds = properties.filters.stop_ids ?? [];
+	const { line_ids: lineIds = [] } = properties.filters;
+	const { stop_ids: selectedStopIds = [] } = properties.filters;
 
-	//
-	// Initialize the stops to canvas ext array
+	let stopIds = properties.filters.mode === 'stops' ? selectedStopIds : [];
 
-	const stopsToCanvasExt: GtfsHitouchStopsToCanvasExt[] = [];
-
-	//
-	// Build the stop canvas targets for stops mode
-
-	if (properties.filters.mode === 'stops') {
+	if (properties.filters.mode === 'lines') {
 		//
-		// Get the stop canvas targets for the stops
-
-		for (const stopId of stopIds) {
-			// const canvasProfile = properties.filters.mode === 'stops' && properties.canvas_profile === 'auto'
-			// 	? getAutomaticCanvasProfile()
-			// 	: properties.canvas_profile;
-
-			stopsToCanvasExt.push({
-				canvas_profile: '0Master.C',
-				direction_id: 0,
-				stop_id: stopId,
-			});
-		}
-	}
-
-	//
-	// Build the stop canvas targets for lines mode
-
-	if (properties.filters.mode === 'lines' && lineIds.length) {
-		//
-		// Select each stop once across the selected routes and directions
+		// Select stops by exact line ID before considering all lines serving each stop
 
 		const stops = sqlTables.stop_times.query<{ stop_id: string }>(
-			` SELECT DISTINCT stop_times.stop_id
+			`SELECT DISTINCT stop_times.stop_id
 			FROM stop_times
-			INNER JOIN trips ON trips.trip_id = stop_times.trip_id
+			JOIN trips ON trips.trip_id = stop_times.trip_id
 			WHERE trips.route_id IN (${lineIds.map(() => '?').join(', ')})
-			ORDER BY stop_times.stop_id ASC `,
+			ORDER BY stop_times.stop_id ASC`,
 			lineIds,
 		);
 
 		//
-		// Build the stop canvas targets
+		// Get the stop IDs
 
-		for (const { stop_id: stopId } of stops) {
-			stopsToCanvasExt.push({
-				canvas_profile: '0Master.C',
-				direction_id: 0,
-				stop_id: stopId,
-			});
+		stopIds = stops.map(stop => stop.stop_id);
+	}
+
+	//
+	// Group stops by ID and count the number of lines serving each stop
+
+	const stopsById = new Map<string, StopCanvasGroup>();
+	const canvasProfile = properties.canvas_profile;
+
+	//
+	// Choose one canvas per stop using all the lines on its timetable
+
+	if (canvasProfile === 'auto' && stopIds.length) {
+		//
+		// Count the whole trip before filtering to the stops being exported
+
+		const rows = sqlTables.stop_times.query<{ route_id: string, stop_count: number, stop_id: string }>(
+			`WITH trip_sizes AS (
+				SELECT trip_id, COUNT(*) AS stop_count
+				FROM stop_times
+				GROUP BY trip_id
+			)
+			SELECT st.stop_id, trips.route_id, MAX(trip_sizes.stop_count) AS stop_count
+			FROM stop_times st
+			JOIN trips ON trips.trip_id = st.trip_id
+			JOIN trip_sizes ON trip_sizes.trip_id = st.trip_id
+			WHERE st.stop_id IN (${stopIds.map(() => '?').join(', ')})
+			GROUP BY st.stop_id, trips.route_id`,
+			stopIds,
+		);
+
+		//
+		// Variants and opposite directions share a line on the poster
+
+		for (const row of rows) {
+			let stop = stopsById.get(row.stop_id);
+			if (!stop) {
+				stop = { routes: new Set(), stopCount: 0 };
+				stopsById.set(row.stop_id, stop);
+			}
+
+			stop.routes.add(getPosterRouteId(row.route_id));
+			stop.stopCount = Math.max(stop.stopCount, row.stop_count);
 		}
 	}
 
 	//
-	// Flush stopsToCanvasExt.txt
+	// Keep the selected order and the direction used in trips.txt
 
-	stepsContext.step_2.writers.stops_to_canvas_ext.write(stopsToCanvasExt);
-	stepsContext.step_2.writers.stops_to_canvas_ext.flush();
+	const targets: GtfsHitouchStopsToCanvasExt[] = stopIds.map((stopId) => {
+		const stop = stopsById.get(stopId);
+		return {
+			canvas_profile: canvasProfile === 'auto' ? getAutomaticCanvasProfile(stop?.routes.size ?? 0, stop?.stopCount ?? 0) : canvasProfile,
+			direction_id: 0,
+			stop_id: stopId,
+		};
+	});
+
+	//
+	// Write stopsToCanvasExt.txt
+
+	await stepsContext.step_2.writers.stops_to_canvas_ext.write(targets);
+	await stepsContext.step_2.writers.stops_to_canvas_ext.flush();
 
 	Logger.info({ message: 'Exported stopsToCanvasExt.txt file.' });
 }

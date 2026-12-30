@@ -9,7 +9,6 @@ export const ZIP_TIMEOUT_MS = 2 * 60_000; // 2 minutes
  * A stop canvas group configuration.
  * */
 export interface StopCanvasGroup {
-	directions: Set<number>
 	routes: Set<string>
 	stopCount: number
 }
