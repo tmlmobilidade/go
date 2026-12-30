@@ -11,7 +11,7 @@ import styles from './styles.module.css';
 export interface TagProps {
 	filled?: boolean
 	icon?: React.ReactNode
-	label: null | number | string | undefined
+	label?: null | number | string
 	onClick?: () => void
 	style?: React.CSSProperties
 	tooltip?: null | string
