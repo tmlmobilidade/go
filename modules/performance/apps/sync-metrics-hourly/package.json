@@ -15,7 +15,7 @@
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
 		"dev": "tsx watch src/index.ts",
-		"lint": "eslint --fix . && tsc --noEmit",
+		"lint": "eslint . && tsc --noEmit",
 		"lint:fix": "eslint . --fix",
 		"test": "tsx ./src/tests/index.ts"
 	},

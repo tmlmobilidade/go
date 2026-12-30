@@ -18,7 +18,7 @@
 	"types": "./dist/index.d.ts",
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
-		"lint": "eslint --fix . && tsc --noEmit",
+		"lint": "eslint . && tsc --noEmit",
 		"lint:fix": "eslint . --fix",
 		"prepack": "npm run build && chmod +x dist/index.js",
 		"start": "tsc && resolve-tspaths && node dist/index.js"
