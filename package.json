@@ -208,7 +208,7 @@
 		"@commitlint/cli": "21.3.0",
 		"@commitlint/config-conventional": "21.3.0",
 		"@tmlmobilidade/go-utils-eslint": "*",
-		"@typescript/native": "npm:typescript@7.0.2",
+		"@typescript/native": "npm:typescript@7.1.2",
 		"husky": "9.1.7",
 		"marked": "18.4.5",
 		"turbo": "2.11.18",
