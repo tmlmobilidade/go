@@ -79,7 +79,7 @@ export async function importGtfs(options: ImportOptions): Promise<ImportSummary>
 	//
 	// E. Process each line: build all data, then insert line → routes → patterns → schedules
 
-	for (const [lineCodeKey, lineRoutes] of gtfsRoutesByLineCode.entries()) {
+	for (const [, lineRoutes] of gtfsRoutesByLineCode.entries()) {
 		const [primaryRoute] = lineRoutes;
 		if (!primaryRoute) continue;
 
