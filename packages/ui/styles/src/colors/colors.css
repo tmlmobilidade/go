@@ -19,8 +19,8 @@
 		--color-system-text-300: light-dark(#BEBEC8, #9696A5);
 
 		/* STATUS / INFO */
-		--color-status-info-primary: light-dark(#1971C2, #74C0FC);
-		--color-status-info-contrast: light-dark(#EFF6FF, #102A43);
+		--color-status-info-primary: light-dark(#005ADC, #2864B9);
+		--color-status-info-contrast: light-dark(#E6F0FF, #1E283C);
 
 		/* STATUS / SUCCESS */
 		--color-status-success-primary: light-dark(#00B932, #329150);
