@@ -46,6 +46,6 @@
 		"@tmlmobilidade/go-golang-import-gtfs": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.12",
-		"typescript": "6.0.3"
+		"typescript": "7.1.2"
 	}
 }

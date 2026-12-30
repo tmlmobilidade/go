@@ -87,6 +87,6 @@
 		"@types/react-dom": "19.3.0",
 		"postcss": "8.5.35",
 		"tsx": "4.23.16",
-		"typescript": "6.0.3"
+		"typescript": "7.1.2"
 	}
 }

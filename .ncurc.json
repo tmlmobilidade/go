@@ -6,7 +6,6 @@
 		"packageManager"
 	],
 	"reject": [
-		"maplibre-gl",
-		"typescript"
+		"maplibre-gl"
 	]
 }

@@ -28,6 +28,6 @@
 	"devDependencies": {
 		"@types/node": "26.6.12",
 		"resolve-tspaths": "0.8.23",
-		"typescript": "6.0.3"
+		"typescript": "7.1.2"
 	}
 }
