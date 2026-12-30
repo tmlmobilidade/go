@@ -31,7 +31,7 @@
 	"types": "./dist/index.d.ts",
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
-		"lint": "eslint ./src",
+		"lint": "eslint .",
 		"lint:fix": "eslint --fix .",
 		"test": "node --import tsx --test tests/*.test.ts"
 	},

@@ -5,8 +5,8 @@
 	"type": "module",
 	"scripts": {
 		"build": "tsc",
-		"lint": "eslint ./src && tsc --noEmit",
-		"lint:fix": "eslint ./src --fix",
+		"lint": "eslint . && tsc --noEmit",
+		"lint:fix": "eslint . --fix",
 		"start": "node --import tsx src/index.ts",
 		"test": "node --import tsx --test src/import.test.ts"
 	},

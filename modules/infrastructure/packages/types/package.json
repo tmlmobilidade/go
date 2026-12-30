@@ -12,7 +12,7 @@
 	"types": "./dist/index.d.ts",
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
-		"lint": "eslint ./src && tsc --noEmit"
+		"lint": "eslint . && tsc --noEmit"
 	},
 	"dependencies": {
 		"@tmlmobilidade/go-types-core": "*",

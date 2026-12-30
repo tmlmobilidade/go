@@ -10,7 +10,7 @@
 	"scripts": {
 		"build": "next build",
 		"dev": "next dev -p 51101",
-		"lint": "eslint ./src --quiet && npm run lint:accessibility && tsc --noEmit",
+		"lint": "eslint . --quiet && npm run lint:accessibility && tsc --noEmit",
 		"lint:accessibility": "node scripts/check-accessibility-lint.mjs",
 		"lint:fix": "eslint --fix ./src",
 		"test": "node --import tsx --test tests/*/*.test.ts",

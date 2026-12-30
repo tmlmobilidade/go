@@ -32,7 +32,7 @@
 	"scripts": {
 		"build": "tsc && resolve-tspaths",
 		"lint": "eslint . && tsc -p tsconfig.check.json --noEmit",
-		"lint:fix": "eslint ./src --fix",
+		"lint:fix": "eslint . --fix",
 		"test": "node --import tsx --test tests/*.test.ts"
 	},
 	"dependencies": {

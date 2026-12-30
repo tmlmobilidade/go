@@ -10,7 +10,7 @@
 	"scripts": {
 		"build": "next build",
 		"dev": "next dev -p 51102",
-		"lint": "eslint ./src && tsc --noEmit",
+		"lint": "eslint . && tsc --noEmit",
 		"lint:fix": "eslint --fix ./src"
 	},
 	"dependencies": {
