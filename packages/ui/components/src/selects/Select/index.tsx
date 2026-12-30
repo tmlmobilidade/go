@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 /* * */
 
-type SelectProps = Exclude<
+export type SelectProps = Exclude<
 	MantineSelectProps,
 	| 'allowDeselect'
 	| 'nothingFoundMessage'
