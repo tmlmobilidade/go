@@ -10,7 +10,7 @@ export function emitRouteLine(route: RouteEntry): string {
 	if (route.type === 'api') {
 		const cleanApiPath = route.path.replace(new RegExp(`^/${route.moduleName}/api/?`), '');
 		if (route.variables.length > 0) {
-			const params = route.variables.map(v => `${v}: string`).join(', ');
+			const params = route.variables.map(v => `${v}: null | string | undefined`).join(', ');
 			const encoded = encodeRouteParams(cleanApiPath);
 			return `\t\t${route.name}: (${params}) => \`` + configCall + '/' + encoded + '`,';
 		}
@@ -19,7 +19,7 @@ export function emitRouteLine(route: RouteEntry): string {
 
 	const cleanFrontendPath = route.path.replace(/^\//, '');
 	if (route.variables.length > 0) {
-		const params = [...new Set(route.variables)].map(v => `${v}: string`).join(', ');
+		const params = [...new Set(route.variables)].map(v => `${v}: null | string | undefined`).join(', ');
 		const encoded = encodeRouteParams(cleanFrontendPath);
 		return `\t\t${route.name}: (${params}) => \`` + configCall + '/' + encoded + '`,';
 	}
