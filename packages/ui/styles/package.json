@@ -33,14 +33,10 @@
 		"lint:fix": "eslint --fix ."
 	},
 	"dependencies": {
-		"@mantine/carousel": "9.9.3",
 		"@mantine/charts": "9.9.3",
 		"@mantine/core": "9.9.3",
 		"@mantine/dates": "9.9.3",
 		"@mantine/dropzone": "9.9.3",
-		"@mantine/form": "9.9.3",
-		"@mantine/hooks": "9.9.3",
-		"@mantine/modals": "9.9.3",
 		"@mantine/notifications": "9.9.3",
 		"@mantine/schedule": "9.9.3",
 		"@tabler/icons-react": "3.65.0",
