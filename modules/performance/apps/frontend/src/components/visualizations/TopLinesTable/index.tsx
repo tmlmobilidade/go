@@ -6,7 +6,7 @@ import { VisualizationWrapper } from '@/components/layout/VisualizationWrapper';
 import { Routes } from '@/routes';
 import { Center, Skeleton, Table, Text } from '@mantine/core';
 import { type TopLines30DayPerformance } from '@tmlmobilidade/go-types-performance';
-import { Section } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 import useSWR from 'swr';
 

@@ -5,7 +5,8 @@ import { LinesOverviewMapHover } from '@/components/lines/overview/LinesOverview
 import { LinesOverviewMapLayer } from '@/components/lines/overview/LinesOverviewMapLayer';
 import { LinesOverviewMapPopup } from '@/components/lines/overview/LinesOverviewMapPopup';
 import { LinesOverviewMapStatus } from '@/components/lines/overview/LinesOverviewMapStatus';
-import { MapView, Section } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { MapView } from '@tmlmobilidade/ui';
 
 /* * */
 

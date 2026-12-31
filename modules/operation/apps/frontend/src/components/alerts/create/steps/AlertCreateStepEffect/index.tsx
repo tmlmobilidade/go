@@ -2,7 +2,8 @@
 
 import { type AlertEffect, AlertEffectValues } from '@tmlmobilidade/go-types-operation';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { AlertEffectIcons, Grid, LargeButton, LoadingSection, NoDataLabel, Section, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { AlertEffectIcons, Grid, LargeButton, LoadingSection, NoDataLabel, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

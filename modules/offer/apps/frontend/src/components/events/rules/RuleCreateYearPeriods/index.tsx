@@ -2,7 +2,8 @@
 
 import { useRuleCreateContext } from '@/components/events/rules/RuleCreate.context';
 import { usePeriodsData } from '@/components/year-periods/shared/use-periods-data';
-import { Section, SegmentedMultiSelect, SelectChipGroup, Text } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { SegmentedMultiSelect, SelectChipGroup, Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 /* * */

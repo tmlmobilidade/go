@@ -4,7 +4,8 @@ import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type TypologiesAgencyItem } from '@tmlmobilidade/go-offer-pckg-types';
 import { filterPermissionResourceValues, type PermissionsRegistry } from '@tmlmobilidade/go-types-permissions';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
-import { fetchApiData, type SelectDataItem, toAgencySelectItem, useMePermissions } from '@tmlmobilidade/ui';
+import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
+import { fetchApiData, toAgencySelectItem, useMePermissions } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import useSWR from 'swr';
 

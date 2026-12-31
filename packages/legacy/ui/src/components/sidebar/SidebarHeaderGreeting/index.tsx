@@ -1,10 +1,10 @@
 'use client';
 
 import { Skeleton } from '@mantine/core';
+import { Label } from '@tmlmobilidade/go-ui-components';
 import { useState } from 'react';
 
 import { useMeContext } from '../../../contexts/Me.context';
-import { Label } from '../../display/Label';
 
 /* * */
 

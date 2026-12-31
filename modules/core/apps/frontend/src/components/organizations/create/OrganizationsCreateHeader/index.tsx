@@ -1,7 +1,8 @@
 'use client';
 
 import { closeOrganizationsCreateModal } from '@/components/organizations/create/OrganizationsCreate.modal';
-import { CloseButton, CreateButton, Spacer, Tag, Toolbar } from '@tmlmobilidade/ui';
+import { Tag } from '@tmlmobilidade/go-ui-components';
+import { CloseButton, CreateButton, Spacer, Toolbar } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useOrganizationsCreateFormContext } from '../OrganizationsCreateForm.context';

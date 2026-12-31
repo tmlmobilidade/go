@@ -2,7 +2,8 @@
 
 import { usePeriodsData } from '@/components/year-periods/shared/use-periods-data';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { ErrorDisplay, keepUrlParams, LoadingOverlay, Pane, Section, Select, Text } from '@tmlmobilidade/ui';
+import { Section, Select } from '@tmlmobilidade/go-ui-components';
+import { ErrorDisplay, keepUrlParams, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

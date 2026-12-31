@@ -3,7 +3,8 @@
 /* * */
 
 import { IconAlertTriangle } from '@tabler/icons-react';
-import { AlertMessage, Button, Modal, Section, Text } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { AlertMessage, Button, Modal, Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

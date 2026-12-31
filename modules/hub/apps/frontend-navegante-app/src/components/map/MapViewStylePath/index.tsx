@@ -94,14 +94,7 @@ export function MapViewStylePath({ idPrefix = 'default', presentBeforeId, shapeD
 							15,
 						],
 						'circle-stroke-color': ['get', 'color'],
-						'circle-stroke-width': ['interpolate',
-							['linear'],
-							['zoom'],
-							9,
-							1,
-							26,
-							7,
-						],
+						'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 1, 26, 7],
 					}}
 				/>
 			</Source>

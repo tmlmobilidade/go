@@ -23,6 +23,7 @@
 		"@tmlmobilidade/go-types-core": "*",
 		"@tmlmobilidade/go-types-performance": "*",
 		"@tmlmobilidade/go-types-shared": "*",
+		"@tmlmobilidade/go-ui-components": "*",
 		"@tmlmobilidade/go-ui-utils": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/ui": "*",

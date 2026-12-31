@@ -7,8 +7,9 @@ import { useEventsContext } from '@/contexts/Events.context';
 import { useHolidaysContext } from '@/contexts/Holidays.context';
 import { usePeriodsContext } from '@/contexts/Periods.context';
 import { IconCancel, IconCheck, IconSwitchHorizontal } from '@tabler/icons-react';
+import { Section, Tooltip } from '@tmlmobilidade/go-ui-components';
 import { buildRuleSummary, computeRuleTimePoints } from '@tmlmobilidade/go-utils-offer';
-import { Section, Text, Tooltip, useLocaleContext } from '@tmlmobilidade/ui';
+import { Text, useLocaleContext } from '@tmlmobilidade/ui';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

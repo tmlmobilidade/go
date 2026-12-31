@@ -5,7 +5,8 @@ import { useLineCreateContext } from '@/components/lines/create/LineCreate.conte
 import { useTypologiesContext } from '@/contexts/Typologies.context';
 import { LineSchema } from '@tmlmobilidade/go-types-offer';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { Section, Select, StandardFormController, TextInput, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Section, Select } from '@tmlmobilidade/go-ui-components';
+import { StandardFormController, TextInput, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

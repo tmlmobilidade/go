@@ -8,7 +8,7 @@ import { StopsDetailViewHeaderMetadata } from '@/components/stops/detail/StopsDe
 import { StopsDetailViewName } from '@/components/stops/detail/StopsDetailViewName';
 import { formatStopLocation } from '@/utils/transit/format-stop-location';
 import { IconDirections } from '@tabler/icons-react';
-import { Section, Surface } from '@tmlmobilidade/ui';
+import { Section, Surface } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

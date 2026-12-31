@@ -2,7 +2,8 @@
 
 import { IconPlus } from '@tabler/icons-react';
 import { HHMM, HHMMSchema, normalizeOperationalHhmmInput, timeToMinutes } from '@tmlmobilidade/go-types-offer';
-import { Button, DayPeriodsTimepoints, Section, TextInput } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, DayPeriodsTimepoints, TextInput } from '@tmlmobilidade/ui';
 import { KeyboardEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,6 +1,7 @@
 'use client';
 
-import { Label, Section } from '../../../components';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
+
 import { FilterWrapper } from '../../shared/FilterWrapper';
 import { SearchField } from '../SearchField';
 

@@ -6,7 +6,8 @@ import { HolidaysListFiltersBar } from '@/components/holidays/list/HolidaysListF
 import { HolidaysListHeader } from '@/components/holidays/list/HolidaysListHeader';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type Holiday } from '@tmlmobilidade/go-types-dates';
-import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, LoadingOverlay, Pane } from '@tmlmobilidade/ui';
+import { IdTag } from '@tmlmobilidade/go-ui-components';
+import { DataTable, type DataTableColumn, ErrorDisplay, LoadingOverlay, Pane } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';

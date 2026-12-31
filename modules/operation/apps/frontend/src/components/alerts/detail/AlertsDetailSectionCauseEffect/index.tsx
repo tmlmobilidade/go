@@ -2,7 +2,8 @@
 
 import { AlertCauseValues, AlertEffectValues } from '@tmlmobilidade/go-types-operation';
 import { hasPermissionResource } from '@tmlmobilidade/go-types-permissions';
-import { AlertCauseIcons, AlertEffectIcons, Collapsible, Grid, Section, Select, StandardFormController, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Section, Select } from '@tmlmobilidade/go-ui-components';
+import { AlertCauseIcons, AlertEffectIcons, Collapsible, Grid, StandardFormController, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

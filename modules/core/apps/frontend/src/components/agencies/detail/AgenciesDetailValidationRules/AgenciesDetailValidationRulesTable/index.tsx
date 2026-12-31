@@ -1,6 +1,7 @@
 'use client';
 
-import { Surface, Table } from '@tmlmobilidade/ui';
+import { Surface } from '@tmlmobilidade/go-ui-components';
+import { Table } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

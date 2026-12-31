@@ -2,12 +2,12 @@
 
 /* * */
 
+/* * */
 import { ActionIcon, Menu as MantineMenu, type MenuProps as MantineMenuProps } from '@mantine/core';
+import { Tooltip } from '@tmlmobilidade/go-ui-components';
 import { createElement, type PropsWithChildren } from 'react';
 
 import styles from './styles.module.css';
-
-import { Tooltip } from '../../common/Tooltip';
 
 /* * */
 

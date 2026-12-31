@@ -1,6 +1,7 @@
 'use client';
 
-import { Grid, Section, useStandardFormWatch, ValueDisplay } from '@tmlmobilidade/ui';
+import { Section, ValueDisplay } from '@tmlmobilidade/go-ui-components';
+import { Grid, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useStopsGetLocationData } from '../../shared/use-stops-get-location-data';

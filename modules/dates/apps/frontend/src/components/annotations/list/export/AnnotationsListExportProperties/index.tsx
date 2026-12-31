@@ -3,7 +3,8 @@
 import { AnnotationCategoryValues } from '@tmlmobilidade/go-types-dates';
 import { DatesAnnotationsV1WithoutAgencyValue, DatesAnnotationsV1WithoutCategoryValue, DatesAnnotationsV1WithoutLocationValue } from '@tmlmobilidade/go-types-extractions';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { Button, ErrorDisplay, LocationsSelect, MultiSelect, Section, StandardFormController } from '@tmlmobilidade/ui';
+import { MultiSelect, Section } from '@tmlmobilidade/go-ui-components';
+import { Button, ErrorDisplay, LocationsSelect, StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useAnnotationsAgenciesData } from '../../../shared/use-annotations-agencies-data';

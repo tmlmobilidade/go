@@ -1,9 +1,10 @@
 'use client';
 
+import { EnvironmentTag } from '@tmlmobilidade/go-ui-components';
+
 import styles from './styles.module.css';
 
 import { Spacer } from '../../layout/Spacer';
-import { EnvironmentTag } from '../../tags/EnvironmentTag';
 import { useSidebarContext } from '../Sidebar.context';
 import { SidebarExtractions } from '../SidebarExtractions';
 import { SidebarNews } from '../SidebarNews';

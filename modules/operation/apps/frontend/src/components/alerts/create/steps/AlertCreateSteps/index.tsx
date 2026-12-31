@@ -8,7 +8,8 @@ import { AlertCreateStepEffect } from '@/components/alerts/create/steps/AlertCre
 import { AlertCreateStepReferences } from '@/components/alerts/create/steps/AlertCreateStepReferences';
 import { AlertCreateStepSummary } from '@/components/alerts/create/steps/AlertCreateStepSummary';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { NoDataLabel, Surface, useMeContext } from '@tmlmobilidade/ui';
+import { Surface } from '@tmlmobilidade/go-ui-components';
+import { NoDataLabel, useMeContext } from '@tmlmobilidade/ui';
 
 /* * */
 

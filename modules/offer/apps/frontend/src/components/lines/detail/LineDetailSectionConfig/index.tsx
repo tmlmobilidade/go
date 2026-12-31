@@ -5,7 +5,8 @@ import { useLineDetailContext } from '@/components/lines/detail/LineDetail.conte
 import { useTypologiesContext } from '@/contexts/Typologies.context';
 import { LineSchema, TransportTypeValues } from '@tmlmobilidade/go-types-offer';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { Collapsible, Grid, Section, Select, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { Section, Select } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, Grid, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 /* * */
 

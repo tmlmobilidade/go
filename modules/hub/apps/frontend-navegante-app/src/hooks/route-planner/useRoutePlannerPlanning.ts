@@ -4,7 +4,7 @@ import { useUserLocation } from '@/contexts/UserLocation.context';
 import { useRoutePlannerOrigin } from '@/hooks/route-planner/useRoutePlannerOrigin';
 import { useRoutePlannerPlanData } from '@/hooks/route-planner/useRoutePlannerPlanData';
 import { type RoutePlannerContextState, type RoutePlannerPlanOptions } from '@/types/route-planner/context';
-import { type RoutePlannerLocation, type RoutePlannerTravelTime } from '@/types/route-planner/models';
+import { type RoutePlannerTravelTime } from '@/types/route-planner/models';
 import { type PersistedActiveTrip, type PersistedRoute } from '@/utils/persistence/app-state';
 import { type RoutePlannerState, type RoutePlannerStateAction } from '@/utils/route-planner/planning/state';
 import { type Dispatch, useCallback, useEffect, useMemo, useRef, useState } from 'react';

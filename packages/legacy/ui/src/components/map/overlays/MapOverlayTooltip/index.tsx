@@ -1,11 +1,9 @@
 'use client';
 
+import { Label, Section, Surface } from '@tmlmobilidade/go-ui-components';
 import { Popup } from '@vis.gl/react-maplibre';
 
 import styles from './styles.module.css';
-
-import { Label } from '../../../display';
-import { Section, Surface } from '../../../layout';
 
 interface MapOverlayTooltipProps {
 	label: string

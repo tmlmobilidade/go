@@ -2,7 +2,7 @@
 
 import { SelectOperationalDate } from '@/components/common/operational-date/SelectOperationalDate';
 import { SelectActivePatternGroup } from '@/components/lines/detail/SelectActivePatternGroup';
-import { Section, Surface } from '@tmlmobilidade/ui';
+import { Section, Surface } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 

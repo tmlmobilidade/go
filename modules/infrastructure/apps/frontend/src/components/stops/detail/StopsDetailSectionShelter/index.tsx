@@ -2,7 +2,8 @@
 
 import { useStopsDetailFormContext } from '@/components/stops/detail/StopsDetailForm.context';
 import { ConditionStatusValues } from '@tmlmobilidade/go-types-shared';
-import { Collapsible, DateTimeInput, Grid, Section, Select, StandardFormController, TextInput } from '@tmlmobilidade/ui';
+import { Section, Select } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, DateTimeInput, Grid, StandardFormController, TextInput } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

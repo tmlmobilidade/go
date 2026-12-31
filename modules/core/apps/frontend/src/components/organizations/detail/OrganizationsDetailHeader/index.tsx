@@ -4,7 +4,8 @@ import { useOrganizationsDetailFormContext } from '@/components/organizations/de
 import { useOrganizationsDetailOrganizationId } from '@/components/organizations/detail/use-organizations-detail-organization-id';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { CloseButton, DeleteButton, HasPermission, IdTag, keepUrlParams, Label, LockButton, Spacer, Toolbar, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { IdTag, Label } from '@tmlmobilidade/go-ui-components';
+import { CloseButton, DeleteButton, HasPermission, keepUrlParams, LockButton, Spacer, Toolbar, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 

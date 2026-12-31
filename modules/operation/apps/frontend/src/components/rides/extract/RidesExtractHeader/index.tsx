@@ -1,6 +1,7 @@
 'use client';
 
-import { CloseButton, Label, Toolbar } from '@tmlmobilidade/ui';
+import { Label } from '@tmlmobilidade/go-ui-components';
+import { CloseButton, Toolbar } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { closeRidesExtractModal } from '../RidesExtract.modal';

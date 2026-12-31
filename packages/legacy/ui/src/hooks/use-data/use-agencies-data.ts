@@ -3,10 +3,10 @@
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type AgencyReference } from '@tmlmobilidade/go-types-core';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
+import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 import useSWR, { type KeyedMutator } from 'swr';
 
-import { type SelectDataItem } from '../../components/inputs/Select';
 import { fetchApiData } from '../../fetch/fetch-api-data';
 import { toAgencySelectItem } from '../../filters/list/to-agency-select-item';
 

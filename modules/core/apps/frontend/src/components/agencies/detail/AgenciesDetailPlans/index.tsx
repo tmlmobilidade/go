@@ -1,6 +1,7 @@
 'use client';
 
-import { Collapsible, Grid, Section, StandardFormController, TagsInput } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, Grid, StandardFormController, TagsInput } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useAgenciesDetailFormContext } from '../AgenciesDetailForm.context';

@@ -4,7 +4,8 @@ import { StopsListFiltersBar } from '@/components/stops/list/filters/StopsListFi
 import { StopsListHeader } from '@/components/stops/list/StopsListHeader';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type StopsListItem } from '@tmlmobilidade/go-infrastructure-pckg-types';
-import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, keepUrlParams, Pane } from '@tmlmobilidade/ui';
+import { IdTag } from '@tmlmobilidade/go-ui-components';
+import { DataTable, type DataTableColumn, ErrorDisplay, keepUrlParams, Pane } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 

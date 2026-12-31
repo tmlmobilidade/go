@@ -1,5 +1,6 @@
 'use client';
 
+import { IdTag, Label, Section, Surface } from '@tmlmobilidade/go-ui-components';
 import { Popup } from '@vis.gl/react-maplibre';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,9 +8,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './styles.module.css';
 
 import { UnixMillisecondsDisplay } from '../../../../display';
-import { Label } from '../../../display';
-import { Divider, Section, Surface } from '../../../layout';
-import { IdTag } from '../../../tags';
+import { Divider } from '../../../layout';
 import { type MapOverlayObservedPathPointsDataProps } from '../MapOverlayObservedPath';
 
 /* * */

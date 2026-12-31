@@ -2,12 +2,12 @@
 
 import { Checkbox, Divider, TextInput } from '@mantine/core';
 import { IconSearch } from '@tabler/icons-react';
+import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
 
-import { type SelectDataItem } from '../../../components/inputs/Select';
 import { FilterWrapper, type FilterWrapperRef } from '../../shared/FilterWrapper';
 import { ListFilterOptions } from '../ListFilterOptions';
 

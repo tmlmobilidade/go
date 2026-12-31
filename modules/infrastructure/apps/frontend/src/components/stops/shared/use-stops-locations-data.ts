@@ -3,7 +3,8 @@
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type StopsLocationRequest, type StopsLocationResponse } from '@tmlmobilidade/go-infrastructure-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
-import { fetchApiData, type SelectDataItem } from '@tmlmobilidade/ui';
+import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
+import { fetchApiData } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import useSWRImmutable from 'swr/immutable';
 

@@ -2,7 +2,7 @@
 
 import { IconTag } from '@tabler/icons-react';
 import { type AnnotationCategory } from '@tmlmobilidade/go-types-dates';
-import { Tag } from '@tmlmobilidade/ui';
+import { Tag } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import { annotationCategoryIcons } from '../annotation-category-icons';

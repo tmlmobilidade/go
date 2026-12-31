@@ -2,12 +2,12 @@
 
 import { IconEdit, IconRestore } from '@tabler/icons-react';
 import { FieldChange, FieldChangedComment } from '@tmlmobilidade/go-types-shared';
+import { Label } from '@tmlmobilidade/go-ui-components';
 
 import styles from './styles.module.css';
 
 import { IconButton } from '../../../buttons';
 import { displayUnixMilliseconds } from '../../../utils';
-import { Label } from '../../display/Label';
 
 /* * */
 

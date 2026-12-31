@@ -1,9 +1,9 @@
 'use client';
 
 import { TagsInput } from '@mantine/core';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
-import { Label, Section } from '../../../components';
 import { FilterWrapper } from '../../shared';
 
 /* * */

@@ -12,18 +12,18 @@ export const PAGE_REGISTRY = Object.freeze({
 		BASE: `${getModuleConfig('core', 'frontend_url')}`,
 
 		// AGENCIES
-		AGENCIES_DETAIL: (agencyId: string) => `${getModuleConfig('core', 'frontend_url')}/agencies/${encodeURIComponent(agencyId)}`,
+		AGENCIES_DETAIL: (agencyId: null | string | undefined) => `${getModuleConfig('core', 'frontend_url')}/agencies/${encodeURIComponent(agencyId ?? false)}`,
 		AGENCIES_LIST: `${getModuleConfig('core', 'frontend_url')}/agencies`,
 
 		// CHANGE_PASSWORD
 		CHANGE_PASSWORD_LIST: `${getModuleConfig('core', 'frontend_url')}/change-password`,
 
 		// DEV_BANNERS
-		DEV_BANNERS_DETAIL: (bannerId: string) => `${getModuleConfig('core', 'frontend_url')}/dev/banners/${encodeURIComponent(bannerId)}`,
+		DEV_BANNERS_DETAIL: (bannerId: null | string | undefined) => `${getModuleConfig('core', 'frontend_url')}/dev/banners/${encodeURIComponent(bannerId ?? false)}`,
 		DEV_BANNERS_LIST: `${getModuleConfig('core', 'frontend_url')}/dev/banners`,
 
 		// DEV_CHANGELOGS
-		DEV_CHANGELOGS_DETAIL: (releaseId: string) => `${getModuleConfig('core', 'frontend_url')}/dev/changelogs/${encodeURIComponent(releaseId)}`,
+		DEV_CHANGELOGS_DETAIL: (releaseId: null | string | undefined) => `${getModuleConfig('core', 'frontend_url')}/dev/changelogs/${encodeURIComponent(releaseId ?? false)}`,
 		DEV_CHANGELOGS_LIST: `${getModuleConfig('core', 'frontend_url')}/dev/changelogs`,
 
 		// HOME
@@ -33,18 +33,18 @@ export const PAGE_REGISTRY = Object.freeze({
 		LOGIN_LIST: `${getModuleConfig('core', 'frontend_url')}/login`,
 
 		// ORGANIZATIONS
-		ORGANIZATIONS_DETAIL: (organizationId: string) => `${getModuleConfig('core', 'frontend_url')}/organizations/${encodeURIComponent(organizationId)}`,
+		ORGANIZATIONS_DETAIL: (organizationId: null | string | undefined) => `${getModuleConfig('core', 'frontend_url')}/organizations/${encodeURIComponent(organizationId ?? false)}`,
 		ORGANIZATIONS_LIST: `${getModuleConfig('core', 'frontend_url')}/organizations`,
 
 		// RESET_PASSWORD
 		RESET_PASSWORD_LIST: `${getModuleConfig('core', 'frontend_url')}/reset-password`,
 
 		// ROLES
-		ROLES_DETAIL: (roleId: string) => `${getModuleConfig('core', 'frontend_url')}/roles/${encodeURIComponent(roleId)}`,
+		ROLES_DETAIL: (roleId: null | string | undefined) => `${getModuleConfig('core', 'frontend_url')}/roles/${encodeURIComponent(roleId ?? false)}`,
 		ROLES_LIST: `${getModuleConfig('core', 'frontend_url')}/roles`,
 
 		// USERS
-		USERS_DETAIL: (userId: string) => `${getModuleConfig('core', 'frontend_url')}/users/${encodeURIComponent(userId)}`,
+		USERS_DETAIL: (userId: null | string | undefined) => `${getModuleConfig('core', 'frontend_url')}/users/${encodeURIComponent(userId ?? false)}`,
 		USERS_LIST: `${getModuleConfig('core', 'frontend_url')}/users`,
 	},
 
@@ -53,14 +53,14 @@ export const PAGE_REGISTRY = Object.freeze({
 		BASE: `${getModuleConfig('dates', 'frontend_url')}`,
 
 		// ANNOTATIONS
-		ANNOTATIONS_DETAIL: (id: string) => `${getModuleConfig('dates', 'frontend_url')}/annotations/${encodeURIComponent(id)}`,
+		ANNOTATIONS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('dates', 'frontend_url')}/annotations/${encodeURIComponent(id ?? false)}`,
 		ANNOTATIONS_LIST: `${getModuleConfig('dates', 'frontend_url')}/annotations`,
 
 		// CALENDAR
 		CALENDAR_LIST: `${getModuleConfig('dates', 'frontend_url')}/calendar`,
 
 		// HOLIDAYS
-		HOLIDAYS_DETAIL: (id: string) => `${getModuleConfig('dates', 'frontend_url')}/holidays/${encodeURIComponent(id)}`,
+		HOLIDAYS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('dates', 'frontend_url')}/holidays/${encodeURIComponent(id ?? false)}`,
 		HOLIDAYS_LIST: `${getModuleConfig('dates', 'frontend_url')}/holidays`,
 	},
 
@@ -92,7 +92,7 @@ export const PAGE_REGISTRY = Object.freeze({
 		BASE: `${getModuleConfig('infrastructure', 'frontend_url')}`,
 
 		// STOPS
-		STOPS_DETAIL: (stopId: string) => `${getModuleConfig('infrastructure', 'frontend_url')}/stops/${encodeURIComponent(stopId)}`,
+		STOPS_DETAIL: (stopId: null | string | undefined) => `${getModuleConfig('infrastructure', 'frontend_url')}/stops/${encodeURIComponent(stopId ?? false)}`,
 		STOPS_LIST: `${getModuleConfig('infrastructure', 'frontend_url')}/stops`,
 	},
 
@@ -101,36 +101,36 @@ export const PAGE_REGISTRY = Object.freeze({
 		BASE: `${getModuleConfig('offer', 'frontend_url')}`,
 
 		// EVENTS
-		EVENTS_DETAIL: (id: string) => `${getModuleConfig('offer', 'frontend_url')}/events/${encodeURIComponent(id)}`,
+		EVENTS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('offer', 'frontend_url')}/events/${encodeURIComponent(id ?? false)}`,
 		EVENTS_LIST: `${getModuleConfig('offer', 'frontend_url')}/events`,
 
 		// FARES
-		FARES_DETAIL: (id: string) => `${getModuleConfig('offer', 'frontend_url')}/fares/${encodeURIComponent(id)}`,
+		FARES_DETAIL: (id: null | string | undefined) => `${getModuleConfig('offer', 'frontend_url')}/fares/${encodeURIComponent(id ?? false)}`,
 		FARES_LIST: `${getModuleConfig('offer', 'frontend_url')}/fares`,
 
 		// LINES
-		LINES_DETAIL: (id: string) => `${getModuleConfig('offer', 'frontend_url')}/lines/${encodeURIComponent(id)}`,
+		LINES_DETAIL: (id: null | string | undefined) => `${getModuleConfig('offer', 'frontend_url')}/lines/${encodeURIComponent(id ?? false)}`,
 		LINES_LIST: `${getModuleConfig('offer', 'frontend_url')}/lines`,
 
 		// PATTERN
-		PATTERN_DETAIL: (id: string, routeId: string, patternId: string) => `${getModuleConfig('offer', 'frontend_url')}/lines/${encodeURIComponent(id)}/${encodeURIComponent(routeId)}/${encodeURIComponent(patternId)}`,
+		PATTERN_DETAIL: (id: null | string | undefined, routeId: null | string | undefined, patternId: null | string | undefined) => `${getModuleConfig('offer', 'frontend_url')}/lines/${encodeURIComponent(id ?? false)}/${encodeURIComponent(routeId ?? false)}/${encodeURIComponent(patternId ?? false)}`,
 
 		// ROUTE
-		ROUTE_DETAIL: (id: string, routeId: string) => `${getModuleConfig('offer', 'frontend_url')}/lines/${encodeURIComponent(id)}/${encodeURIComponent(routeId)}`,
+		ROUTE_DETAIL: (id: null | string | undefined, routeId: null | string | undefined) => `${getModuleConfig('offer', 'frontend_url')}/lines/${encodeURIComponent(id ?? false)}/${encodeURIComponent(routeId ?? false)}`,
 
 		// TYPOLOGIES
-		TYPOLOGIES_DETAIL: (id: string) => `${getModuleConfig('offer', 'frontend_url')}/typologies/${encodeURIComponent(id)}`,
+		TYPOLOGIES_DETAIL: (id: null | string | undefined) => `${getModuleConfig('offer', 'frontend_url')}/typologies/${encodeURIComponent(id ?? false)}`,
 		TYPOLOGIES_LIST: `${getModuleConfig('offer', 'frontend_url')}/typologies`,
 
 		// YEAR_PERIODS_DATES
-		YEAR_PERIODS_DATES_DETAIL: (id: string) => `${getModuleConfig('offer', 'frontend_url')}/year-periods/${encodeURIComponent(id)}/dates`,
+		YEAR_PERIODS_DATES_DETAIL: (id: null | string | undefined) => `${getModuleConfig('offer', 'frontend_url')}/year-periods/${encodeURIComponent(id ?? false)}/dates`,
 
 		// YEAR_PERIODS
-		YEAR_PERIODS_DETAIL: (id: string) => `${getModuleConfig('offer', 'frontend_url')}/year-periods/${encodeURIComponent(id)}`,
+		YEAR_PERIODS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('offer', 'frontend_url')}/year-periods/${encodeURIComponent(id ?? false)}`,
 		YEAR_PERIODS_LIST: `${getModuleConfig('offer', 'frontend_url')}/year-periods`,
 
 		// ZONES
-		ZONES_DETAIL: (id: string) => `${getModuleConfig('offer', 'frontend_url')}/zones/${encodeURIComponent(id)}`,
+		ZONES_DETAIL: (id: null | string | undefined) => `${getModuleConfig('offer', 'frontend_url')}/zones/${encodeURIComponent(id ?? false)}`,
 		ZONES_LIST: `${getModuleConfig('offer', 'frontend_url')}/zones`,
 	},
 
@@ -139,23 +139,23 @@ export const PAGE_REGISTRY = Object.freeze({
 		BASE: `${getModuleConfig('operation', 'frontend_url')}`,
 
 		// ALERTS
-		ALERTS_DETAIL: (alertId: string) => `${getModuleConfig('operation', 'frontend_url')}/alerts/${encodeURIComponent(alertId)}`,
+		ALERTS_DETAIL: (alertId: null | string | undefined) => `${getModuleConfig('operation', 'frontend_url')}/alerts/${encodeURIComponent(alertId ?? false)}`,
 		ALERTS_LIST: `${getModuleConfig('operation', 'frontend_url')}/alerts`,
 
 		// GTFS_VALIDATIONS
-		GTFS_VALIDATIONS_DETAIL: (id: string) => `${getModuleConfig('operation', 'frontend_url')}/gtfs-validations/${encodeURIComponent(id)}`,
+		GTFS_VALIDATIONS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('operation', 'frontend_url')}/gtfs-validations/${encodeURIComponent(id ?? false)}`,
 		GTFS_VALIDATIONS_LIST: `${getModuleConfig('operation', 'frontend_url')}/gtfs-validations`,
 
 		// PLANS
-		PLANS_DETAIL: (id: string) => `${getModuleConfig('operation', 'frontend_url')}/plans/${encodeURIComponent(id)}`,
+		PLANS_DETAIL: (id: null | string | undefined) => `${getModuleConfig('operation', 'frontend_url')}/plans/${encodeURIComponent(id ?? false)}`,
 		PLANS_LIST: `${getModuleConfig('operation', 'frontend_url')}/plans`,
 
 		// RIDES
-		RIDES_DETAIL: (rideId: string) => `${getModuleConfig('operation', 'frontend_url')}/rides/${encodeURIComponent(rideId)}`,
+		RIDES_DETAIL: (rideId: null | string | undefined) => `${getModuleConfig('operation', 'frontend_url')}/rides/${encodeURIComponent(rideId ?? false)}`,
 		RIDES_LIST: `${getModuleConfig('operation', 'frontend_url')}/rides`,
 
 		// VEHICLES
-		VEHICLES_DETAIL: (id: string) => `${getModuleConfig('operation', 'frontend_url')}/vehicles/${encodeURIComponent(id)}`,
+		VEHICLES_DETAIL: (id: null | string | undefined) => `${getModuleConfig('operation', 'frontend_url')}/vehicles/${encodeURIComponent(id ?? false)}`,
 		VEHICLES_LIST: `${getModuleConfig('operation', 'frontend_url')}/vehicles`,
 	},
 

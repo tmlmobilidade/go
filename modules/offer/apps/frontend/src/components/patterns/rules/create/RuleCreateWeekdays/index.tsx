@@ -2,7 +2,8 @@
 
 import { useRuleCreateContext } from '@/components/patterns/rules/create/RuleCreate.context';
 import { WEEKDAYS } from '@tmlmobilidade/go-types-shared';
-import { Section, SelectChipGroup, Text, WeekdaySelector } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { SelectChipGroup, Text, WeekdaySelector } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { RuleAsteriskField } from '../../shared/RuleAsteriskField';

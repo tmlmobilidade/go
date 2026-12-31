@@ -4,7 +4,8 @@
 
 import { usePatternDetailContext } from '@/components/patterns/detail/PatternDetail.context';
 import { StopsTable } from '@/components/patterns/table/StopsTable';
-import { Collapsible, Section, Text } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 /* * */

@@ -1,6 +1,6 @@
 'use client';
 
-import { Section, Select } from '@tmlmobilidade/ui';
+import { Section, Select } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 

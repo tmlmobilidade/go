@@ -1,11 +1,9 @@
 'use client';
 
 import { type LifecycleStatus, LifecycleStatusValues } from '@tmlmobilidade/go-types-shared';
+import { Select, Tag } from '@tmlmobilidade/go-ui-components';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { Select } from '../../inputs/Select';
-import { Tag } from '../../tags/Tag';
 
 /* * */
 

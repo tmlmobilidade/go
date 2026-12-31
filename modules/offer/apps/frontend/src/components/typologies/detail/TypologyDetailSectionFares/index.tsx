@@ -1,6 +1,7 @@
 'use client';
 
-import { Collapsible, ErrorDisplay, MultiSelect, Section, Select, StandardFormController } from '@tmlmobilidade/ui';
+import { MultiSelect, Section, Select } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, ErrorDisplay, StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useTypologiesFaresData } from '../../shared/use-typologies-fares-data';

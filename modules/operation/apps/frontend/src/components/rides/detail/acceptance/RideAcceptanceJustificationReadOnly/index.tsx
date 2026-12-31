@@ -4,7 +4,8 @@ import { IconArrowUpRight } from '@tabler/icons-react';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type RideJustification } from '@tmlmobilidade/go-types-operation';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { Button, HasPermission, Section, Tag, Text } from '@tmlmobilidade/ui';
+import { Section, Tag } from '@tmlmobilidade/go-ui-components';
+import { Button, HasPermission, Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

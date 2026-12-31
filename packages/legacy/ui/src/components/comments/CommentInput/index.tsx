@@ -1,15 +1,14 @@
 'use client';
 
 import { IconSend } from '@tabler/icons-react';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 import { useCallback, useState } from 'react';
 
 import styles from './styles.module.css';
 
 import { IconButton } from '../../../buttons';
 import { isPlatformMac } from '../../../utils';
-import { Label } from '../../display/Label';
 import { Textarea } from '../../inputs';
-import { Section } from '../../layout/Section';
 
 /* * */
 

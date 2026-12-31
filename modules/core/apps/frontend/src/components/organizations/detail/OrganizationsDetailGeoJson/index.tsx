@@ -2,7 +2,8 @@
 
 import { toOrganizationPolygonPreview } from '@/lib/organization-geojson';
 import { OrganizationSchema } from '@tmlmobilidade/go-types-core';
-import { Collapsible, GeoJsonInput, MapOverlayPolygon, MapView, Section, StandardFormController, useCssVariable, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Collapsible, GeoJsonInput, MapOverlayPolygon, MapView, StandardFormController, useCssVariable, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

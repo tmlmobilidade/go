@@ -2,7 +2,7 @@
 
 import { IconArrowRight } from '@tabler/icons-react';
 import { type AlertCause, type AlertEffect } from '@tmlmobilidade/go-types-operation';
-import { Tag } from '@tmlmobilidade/ui';
+import { Tag } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

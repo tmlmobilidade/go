@@ -2,13 +2,13 @@
 
 import { ActionIcon } from '@mantine/core';
 import { IconSparkles } from '@tabler/icons-react';
+import { Tooltip } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
 
 import { openChangelogListModal } from '../../../changelogs/list/ChangelogList.modal';
 import { useChangelogListData } from '../../../changelogs/list/use-changelog-list-data';
-import { Tooltip } from '../../common/Tooltip';
 
 /* * */
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { IconSortAscendingNumbers } from '@tabler/icons-react';
-import { Tooltip } from '@tmlmobilidade/ui';
+import { Tooltip } from '@tmlmobilidade/go-ui-components';
 import { useTranslation } from 'react-i18next';
 
 import styles from '../styles.module.css';

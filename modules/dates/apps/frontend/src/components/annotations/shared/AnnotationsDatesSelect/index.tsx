@@ -1,7 +1,8 @@
 'use client';
 
 import { type OperationalDateInt, OperationalDateIntSchema, toCalendarDate } from '@tmlmobilidade/go-types-shared';
-import { Button, MiniCalendar, Section, Text, TimeChip } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, MiniCalendar, Text, TimeChip } from '@tmlmobilidade/ui';
 import dayjs from 'dayjs';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -3,7 +3,8 @@
 /* * */
 
 import { IconDownload } from '@tabler/icons-react';
-import { Button, DataTable, type DataTableColumn, IconButton, Section } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, DataTable, type DataTableColumn, IconButton } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { GtfsTrip } from './GtfsImport.modal';

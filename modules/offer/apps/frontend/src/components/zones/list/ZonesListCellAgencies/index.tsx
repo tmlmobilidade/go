@@ -1,6 +1,6 @@
 'use client';
 
-import { AgencyTagGroup } from '@tmlmobilidade/ui';
+import { AgencyTagGroup } from '@tmlmobilidade/go-ui-components';
 
 import { useZonesAgenciesData } from '../../shared/use-zones-agencies-data';
 

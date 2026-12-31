@@ -1,0 +1,56 @@
+{
+	"name": "@tmlmobilidade/go-ui-components",
+	"description": "UI components for Transportes Metropolitanos de Lisboa (TML) web applications.",
+	"version": "1.0.0",
+	"author": {
+		"email": "iso@tmlmobilidade.pt",
+		"name": "TML-ISO"
+	},
+	"license": "AGPL-3.0-or-later",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./src/index.ts",
+			"default": "./src/index.ts"
+		},
+		"./i18n": {
+			"types": "./src/i18n/resources.ts",
+			"default": "./src/i18n/resources.ts"
+		}
+	},
+	"browserslist": [
+		"chrome >= 123",
+		"edge >= 123",
+		"firefox >= 120",
+		"safari >= 17.5"
+	],
+	"scripts": {
+		"lint": "eslint ./src && tsc --noEmit",
+		"lint:fix": "eslint --fix .",
+		"test": "node --import tsx --test tests/*.test.ts"
+	},
+	"dependencies": {
+		"@mantine/core": "9.9.3",
+		"@mantine/dates": "9.9.3",
+		"@mantine/hooks": "9.9.3",
+		"@tabler/icons-react": "3.63.0",
+		"@tmlmobilidade/go-consts-environment": "*",
+		"@tmlmobilidade/go-types-locations": "*",
+		"@tmlmobilidade/go-types-shared": "*",
+		"@tmlmobilidade/go-utils-dates": "*",
+		"i18next": "27.2.16",
+		"next": "16.5.3",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"react-i18next": "18.0.5"
+	},
+	"devDependencies": {
+		"@tmlmobilidade/go-utils-eslint": "*",
+		"@tmlmobilidade/go-utils-tsconfig": "*",
+		"@types/node": "26.6.12",
+		"@types/react": "19.3.4",
+		"@types/react-dom": "19.3.0",
+		"tsx": "4.23.16",
+		"typescript": "6.0.3"
+	}
+}

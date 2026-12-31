@@ -2,7 +2,8 @@
 
 import { IconMapPin } from '@tabler/icons-react';
 import { type LocationItem } from '@tmlmobilidade/go-types-locations';
-import { Button, LocationsSelect, Section } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { Button, LocationsSelect } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

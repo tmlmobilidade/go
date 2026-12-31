@@ -2,7 +2,8 @@
 
 import { useStopsAgenciesData } from '@/components/stops/shared/use-stops-agencies-data';
 import { useStopsLocationsData } from '@/components/stops/shared/use-stops-locations-data';
-import { CoordinatesInput, Grid, MultiSelect, Section, StandardFormController, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { MultiSelect, Section } from '@tmlmobilidade/go-ui-components';
+import { CoordinatesInput, Grid, StandardFormController, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useStopsExtractV1FormContext } from '../StopsExtractV1Form.context';

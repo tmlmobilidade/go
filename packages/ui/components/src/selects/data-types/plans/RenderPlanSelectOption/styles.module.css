@@ -1,0 +1,15 @@
+/* * */
+/* ARROW */
+
+.arrow {
+	flex-shrink: 0;
+	color: var(--color-system-text-200);
+}
+
+/* * */
+/* DATE */
+
+.date {
+	font-family: var(--font-family-monospace);
+	color: var(--color-system-text-200);
+}

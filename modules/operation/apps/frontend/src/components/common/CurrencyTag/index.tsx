@@ -1,6 +1,6 @@
 /* * */
 
-import { Tag } from '@tmlmobilidade/ui';
+import { Tag } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 
 /* * */

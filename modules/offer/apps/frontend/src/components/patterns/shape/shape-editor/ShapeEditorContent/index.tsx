@@ -3,7 +3,8 @@
 import { usePatternDetailContext } from '@/components/patterns/detail/PatternDetail.context';
 import { buildRoutePreviewModel } from '@/utils/route-preview';
 import { PatternsDetailPathItem } from '@tmlmobilidade/go-offer-pckg-types';
-import { MapOverlayPatternShape, type MapOverlayPatternShapeLineData, MapView, Section, useToast } from '@tmlmobilidade/ui';
+import { Section } from '@tmlmobilidade/go-ui-components';
+import { MapOverlayPatternShape, type MapOverlayPatternShapeLineData, MapView, useToast } from '@tmlmobilidade/ui';
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

@@ -1,14 +1,13 @@
 'use client';
 
 import { Notification } from '@tmlmobilidade/go-types-core';
+import { Label, Section } from '@tmlmobilidade/go-ui-components';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
 
 import { DeleteButton } from '../../../buttons';
-import { Label } from '../../display/Label';
-import { Section } from '../../layout/Section';
 import { getSidebarNotificationScopeIcon } from './sidebar-notification-scope-icon';
 
 /* * */

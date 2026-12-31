@@ -5,7 +5,8 @@ import { TypologiesListCellAgencies } from '@/components/typologies/list/Typolog
 import { TypologiesListHeader } from '@/components/typologies/list/TypologiesListHeader';
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { Typology } from '@tmlmobilidade/go-types-offer';
-import { DataTable, type DataTableColumn, ErrorDisplay, IdTag, LineBadge, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
+import { IdTag } from '@tmlmobilidade/go-ui-components';
+import { DataTable, type DataTableColumn, ErrorDisplay, LineBadge, LoadingOverlay, Pane, Text } from '@tmlmobilidade/ui';
 import { keepUrlParams } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';

@@ -1,6 +1,6 @@
 'use client';
 
-import { AgencyTagGroup } from '@tmlmobilidade/ui';
+import { AgencyTagGroup } from '@tmlmobilidade/go-ui-components';
 
 import { useHolidaysAgenciesData } from '../../shared/use-holidays-agencies-data';
 

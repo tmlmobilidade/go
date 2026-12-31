@@ -3,7 +3,7 @@
 /* * */
 
 import { useLinesListContext } from '@/components/lines/list/LinesList.context';
-import { AgencyTag } from '@tmlmobilidade/ui';
+import { AgencyTag } from '@tmlmobilidade/go-ui-components';
 
 /* * */
 

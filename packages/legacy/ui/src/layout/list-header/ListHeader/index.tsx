@@ -1,12 +1,11 @@
 'use client';
 
+import { Label, Tooltip } from '@tmlmobilidade/go-ui-components';
 import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';
 
-import { Tooltip } from '../../../components/common/Tooltip';
-import { Label } from '../../../components/display/Label';
 import { Toolbar } from '../../toolbar/Toolbar';
 
 /* * */

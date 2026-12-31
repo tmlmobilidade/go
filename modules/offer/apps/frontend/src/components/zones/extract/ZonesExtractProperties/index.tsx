@@ -2,7 +2,8 @@
 
 import { OfferZonesV1ExtractionVersionValue } from '@tmlmobilidade/go-types-extractions';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { MultiSelect, Section, Select, StandardFormController } from '@tmlmobilidade/ui';
+import { MultiSelect, Section, Select } from '@tmlmobilidade/go-ui-components';
+import { StandardFormController } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useZonesAgenciesData } from '../../shared/use-zones-agencies-data';

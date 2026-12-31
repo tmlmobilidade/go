@@ -3,7 +3,8 @@
 import { PAGE_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { ChangelogSchema } from '@tmlmobilidade/go-types-core';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { Button, CloseButton, DeleteButton, HasPermission, IdTag, keepUrlParams, openChangelogPreviewModal, PublishStatusDisplay, Spacer, Toolbar, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
+import { IdTag } from '@tmlmobilidade/go-ui-components';
+import { Button, CloseButton, DeleteButton, HasPermission, keepUrlParams, openChangelogPreviewModal, PublishStatusDisplay, Spacer, Toolbar, UpdateButton, useStandardFormWatch } from '@tmlmobilidade/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 

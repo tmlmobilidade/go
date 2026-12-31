@@ -7,8 +7,9 @@ import RulesListViewEventCard from '@/components/patterns/rules/list/RulesListVi
 import RulesListViewManualCard from '@/components/patterns/rules/list/RulesListViewManualCard';
 import { usePeriodsContext } from '@/contexts/Periods.context';
 import { type EventReplacementRule } from '@tmlmobilidade/go-types-offer';
+import { Section } from '@tmlmobilidade/go-ui-components';
 import { sortRulesBySection } from '@tmlmobilidade/go-utils-offer';
-import { Section, Text } from '@tmlmobilidade/ui';
+import { Text } from '@tmlmobilidade/ui';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles.module.css';

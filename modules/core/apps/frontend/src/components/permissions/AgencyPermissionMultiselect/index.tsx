@@ -1,7 +1,7 @@
 /* * */
 
 import { AllowAllFlagValue } from '@tmlmobilidade/go-types-permissions';
-import { MultiSelect, type SelectDataItem } from '@tmlmobilidade/ui';
+import { MultiSelect, type SelectDataItem } from '@tmlmobilidade/go-ui-components';
 import { useMemo } from 'react';
 
 /* * */
