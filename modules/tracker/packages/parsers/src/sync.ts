@@ -41,7 +41,7 @@ export interface HandleSyncRawVehicleEventIntoSimplifiedVehicleEventParams {
 	/**
 	 * The callback to be called when the batch writer is flushed.
 	 */
-	flushCallback: (data: SimplifiedVehicleEvent[]) => Promise<void>
+	flushCallback: (data?: SimplifiedVehicleEvent[]) => Promise<void>
 
 	/**
 	 * The time chunk to sync the data for.
