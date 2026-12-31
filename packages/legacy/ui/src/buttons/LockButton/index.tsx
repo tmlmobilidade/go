@@ -23,9 +23,11 @@ export function LockButton({ isDisabled, isLoading, isLocked, onClick, tooltip }
 	// A. Handle actions
 
 	const handleClick = () => {
+		// Skip if onClick is not provided
+		if (!onClick) return;
 		// If the button is loading or in read-only mode,
 		// do not trigger the onClick action
-		if (isLoading || isDisabled || isLocked === undefined || !onClick) return;
+		if (isLoading || isDisabled || isLocked === undefined) return;
 		// Trigger the onClick action
 		onClick();
 	};
