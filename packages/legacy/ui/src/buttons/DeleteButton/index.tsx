@@ -135,7 +135,7 @@ export function DeleteButton(props: DeleteButtonProps) {
 			>
 				<ActionIcon
 					color="var(--color-status-warning-primary)"
-					disabled={props.isDisabled}
+					disabled={props.isDisabled || !props.onRestore}
 					loading={props.isLoading}
 					onClick={handleRestore}
 					variant="subtle"
