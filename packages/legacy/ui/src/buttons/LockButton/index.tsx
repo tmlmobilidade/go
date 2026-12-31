@@ -14,8 +14,10 @@ interface LockButtonProps {
 	tooltip?: string
 }
 
-/* * */
-
+/**
+ * A button component that represents a lock state.
+ * It can be either locked or unlocked and triggers an action when clicked.
+ */
 export function LockButton({ isDisabled, isLoading, isLocked, onClick, tooltip }: LockButtonProps) {
 	//
 
@@ -46,7 +48,7 @@ export function LockButton({ isDisabled, isLoading, isLocked, onClick, tooltip }
 					<ActionIcon
 						aria-label={tooltip ?? 'Desbloquear'}
 						color="var(--color-status-success-primary)"
-						disabled={isDisabled}
+						disabled={isDisabled || isLocked === undefined || !onClick}
 						loading={isLoading}
 						onClick={handleClick}
 						variant="subtle"
