@@ -30,6 +30,7 @@
 		"@tmlmobilidade/go-core-pckg-types": "*",
 		"@tmlmobilidade/go-core-pckg-utils": "*",
 		"@tmlmobilidade/go-interfaces-godb": "*",
+		"@tmlmobilidade/go-interfaces-cachedb": "*",
 		"@tmlmobilidade/go-providers-auth": "*",
 		"@tmlmobilidade/go-providers-emails": "*",
 		"@tmlmobilidade/go-providers-locations": "*",
