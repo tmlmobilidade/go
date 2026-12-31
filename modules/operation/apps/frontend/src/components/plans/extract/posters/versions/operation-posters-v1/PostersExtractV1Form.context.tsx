@@ -7,8 +7,8 @@ import { fetchApiData, openExtractionsListModal, type StandardFormContextValue, 
 import { createContext, type PropsWithChildren, useContext, useMemo } from 'react';
 
 import { closePostersExtractModal } from '../../PostersExtract.modal';
-import { useDefaultStartDate } from './use-default-start-date';
-import { useDefaultTemplateDates } from './use-default-template-dates';
+import { usePostersDefaultStartDate } from './use-posters-default-start-date';
+import { usePostersDefaultTemplateDates } from './use-posters-default-template-dates';
 
 /* * */
 
@@ -32,8 +32,8 @@ export function PostersExtractV1FormContextProvider({ children }: PropsWithChild
 
 	const { mutate } = useExtractionsListData();
 
-	const defaultStartDate = useDefaultStartDate();
-	const defaultTemplateDates = useDefaultTemplateDates();
+	const defaultStartDate = usePostersDefaultStartDate();
+	const defaultTemplateDates = usePostersDefaultTemplateDates();
 
 	//
 	// B. Setup form

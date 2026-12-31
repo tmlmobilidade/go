@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 
 /* * */
 
-interface useDefaultTemplateDatesReturnType {
+interface usePostersDefaultTemplateDatesReturnType {
 	esc_dom: OperationalDateInt[]
 	esc_du: OperationalDateInt[]
 	esc_sab: OperationalDateInt[]
@@ -20,7 +20,7 @@ interface useDefaultTemplateDatesReturnType {
 
 /* * */
 
-export function useDefaultTemplateDates(): useDefaultTemplateDatesReturnType {
+export function usePostersDefaultTemplateDates(): usePostersDefaultTemplateDatesReturnType {
 	//
 
 	//
@@ -118,7 +118,7 @@ export function useDefaultTemplateDates(): useDefaultTemplateDatesReturnType {
 	//
 	// Return dates
 
-	return useMemo((): useDefaultTemplateDatesReturnType => ({
+	return useMemo((): usePostersDefaultTemplateDatesReturnType => ({
 		esc_dom: defaultTemplateDatesEscDom,
 		esc_du: defaultTemplateDatesEscDu,
 		esc_sab: defaultTemplateDatesEscSab,

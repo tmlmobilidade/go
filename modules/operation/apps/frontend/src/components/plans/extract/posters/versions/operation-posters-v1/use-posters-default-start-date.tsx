@@ -6,13 +6,13 @@ import { useMemo } from 'react';
 
 /* * */
 
-interface useDefaultStartDateReturnType {
+interface UsePostersDefaultStartDateReturnType {
 	start_date: OperationalDateInt
 }
 
 /* * */
 
-export function useDefaultStartDate(): useDefaultStartDateReturnType {
+export function usePostersDefaultStartDate(): UsePostersDefaultStartDateReturnType {
 	//
 
 	//
@@ -29,7 +29,7 @@ export function useDefaultStartDate(): useDefaultStartDateReturnType {
 	//
 	// Return dates
 
-	return useMemo((): useDefaultStartDateReturnType => ({
+	return useMemo((): UsePostersDefaultStartDateReturnType => ({
 		start_date: defaultStartDate,
 	}), [defaultStartDate]);
 }
