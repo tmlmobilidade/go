@@ -18,7 +18,7 @@
 		"strict": false,
 		"strictBindCallApply": false,
 		"strictBuiltinIteratorReturn": false,
-		"strictFunctionTypes": false,
+		"strictFunctionTypes": true,
 		"strictNullChecks": true,
 		"strictPropertyInitialization": false,
 		"target": "ES2022",
