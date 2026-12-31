@@ -24,7 +24,6 @@
 	],
 	"dependencies": {
 		"@tabler/icons-react": "3.65.0",
-		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-consts-registries": "*",
 		"@tmlmobilidade/go-ui-styles": "*",
 		"@tmlmobilidade/go-ui-utils": "*",
