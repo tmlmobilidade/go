@@ -2,9 +2,9 @@
 
 import { fetchProtobuf } from '@/protobuf.js';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
-import { composeAlertTitleAndDescription } from '@tmlmobilidade/go-operation-pckg-compose-alert';
-import { type CreateAlertDto } from '@tmlmobilidade/go-types-operation';
-import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
+// import { composeAlertTitleAndDescription } from '@tmlmobilidade/go-operation-pckg-compose-alert';
+// import { type CreateAlertDto } from '@tmlmobilidade/go-types-operation';
+// import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { runOnInterval } from '@tmlmobilidade/go-utils-exec';
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 import { type ServiceAlertResponse } from '@tmlmobilidade/types';
@@ -52,19 +52,19 @@ async function main() {
 			}
 
 			//
-			const alertDescribeResult = await composeAlertTitleAndDescription({
-				active_period_end_date: serviceAlert.alert.active_period?.[0]?.end as UnixMilliseconds,
-				active_period_start_date: serviceAlert.alert.active_period?.[0]?.start as UnixMilliseconds,
-				agency_id: '43',
-				cause: serviceAlert.alert.cause as CreateAlertDto['cause'],
-				effect: serviceAlert.alert.effect as CreateAlertDto['effect'],
-				reference_type: 'rides',
-				references: serviceAlert.alert.informed_entity.map(entity => ({
-					child_ids: [],
-					parent_id: entity.trip?.trip_id ?? '',
-				})),
-				user_instructions: '',
-			});
+			// const alertDescribeResult = await composeAlertTitleAndDescription({
+			// 	active_period_end_date: serviceAlert.alert.active_period?.[0]?.end as UnixMilliseconds,
+			// 	active_period_start_date: serviceAlert.alert.active_period?.[0]?.start as UnixMilliseconds,
+			// 	agency_id: '43',
+			// 	cause: serviceAlert.alert.cause as CreateAlertDto['cause'],
+			// 	effect: serviceAlert.alert.effect as CreateAlertDto['effect'],
+			// 	reference_type: 'rides',
+			// 	references: serviceAlert.alert.informed_entity.map(entity => ({
+			// 		child_ids: [],
+			// 		parent_id: entity.trip?.trip_id ?? '',
+			// 	})),
+			// 	user_instructions: '',
+			// });
 
 			// const alertRealtime = await goDb.operation.alerts.insertOne({
 			// 	active_period_end_date: null,
