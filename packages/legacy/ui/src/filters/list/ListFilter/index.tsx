@@ -3,7 +3,6 @@
 import { Checkbox, Divider, TextInput } from '@mantine/core';
 import { IconSearch } from '@tabler/icons-react';
 import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
-import { type SelectDataItem } from '@tmlmobilidade/go-ui-components';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
