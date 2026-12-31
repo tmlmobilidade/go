@@ -22,9 +22,7 @@
 		"@tmlmobilidade/go-clients-fastify": "*",
 		"@tmlmobilidade/go-consts-configs": "*",
 		"@tmlmobilidade/go-performance-pckg-scripts": "*",
-		"@tmlmobilidade/go-types-performance": "*",
-		"@tmlmobilidade/go-types-permissions": "*",
-		"@tmlmobilidade/go-utils-telemetry": "*"
+		"@tmlmobilidade/go-types-permissions": "*"
 	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",

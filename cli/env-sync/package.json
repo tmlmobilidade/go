@@ -29,7 +29,6 @@
 	},
 	"dependencies": {
 		"@clack/prompts": "1.9.1",
-		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-consts-ascii": "*",
 		"archiver": "8.0.0",
 		"chalk": "6.0.1",

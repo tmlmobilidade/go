@@ -35,11 +35,6 @@
 		"lint": "eslint . && tsc --noEmit",
 		"lint:fix": "eslint --fix ."
 	},
-	"dependencies": {
-		"@tmlmobilidade/go-consts-configs": "*",
-		"@tmlmobilidade/go-types-shared": "*",
-		"@tmlmobilidade/go-utils-dates": "*"
-	},
 	"devDependencies": {
 		"@tmlmobilidade/go-utils-tsconfig": "*",
 		"@types/node": "26.6.12",

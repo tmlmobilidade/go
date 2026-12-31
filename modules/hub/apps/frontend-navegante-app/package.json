@@ -18,7 +18,7 @@
 	},
 	"dependencies": {
 		"@amplitude/analytics-browser": "2.55.3",
-		"@tabler/icons-react": "3.64.0",
+		"@tabler/icons-react": "3.65.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/geo": "*",
 		"@tmlmobilidade/go-consts-registries": "*",

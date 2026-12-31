@@ -33,7 +33,6 @@
 		"@tmlmobilidade/go-utils-zip": "*",
 		"@tmlmobilidade/strings": "*",
 		"@tmlmobilidade/timer": "*",
-		"@tmlmobilidade/writers": "*",
 		"papaparse": "5.7.2",
 		"yazl": "3.3.1",
 		"zod": "4.6.7"
