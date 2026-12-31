@@ -37,7 +37,6 @@
 	},
 	"dependencies": {
 		"@clack/prompts": "1.9.1",
-		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/dates": "*",
 		"@tmlmobilidade/go-consts-ascii": "*",
 		"@tmlmobilidade/go-interfaces-godb": "*",

@@ -28,7 +28,6 @@
 		"@tmlmobilidade/go-types-permissions": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
 		"@tmlmobilidade/go-utils-exec": "*",
-		"@tmlmobilidade/go-utils-telemetry": "*",
 		"@turf/turf": "7.5.1",
 		"csv-stringify": "6.9.0",
 		"zod": "4.6.7"
