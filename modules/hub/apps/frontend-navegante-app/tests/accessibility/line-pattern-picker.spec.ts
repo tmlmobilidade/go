@@ -21,13 +21,26 @@ test('line pattern picker contains focus, selects by keyboard, and restores its 
 	}));
 	await page.route('**/v1/**', async route => await route.fulfill({ json: response([]) }));
 	await page.route('**/v1/network/lines', async route => await route.fulfill({ json: response([{
-		_id: 'line-test', agency_id: 'test-agency', color: '#0055AA', long_name: 'Linha de teste', pattern_ids: patterns.map(pattern => pattern._id), route_ids: ['route-test'], short_name: '999', stop_ids: ['stop-test'], text_color: '#FFFFFF',
+		_id: 'line-test',
+		agency_id: 'test-agency',
+		color: '#0055AA',
+		long_name: 'Linha de teste',
+		pattern_ids: patterns.map(pattern => pattern._id),
+		route_ids: ['route-test'],
+		short_name: '999',
+		stop_ids: ['stop-test'],
+		text_color: '#FFFFFF',
 	}]) }));
 	await page.route('**/v1/network/routes', async route => await route.fulfill({ json: response([{ _id: 'route-test', long_name: 'Percurso de teste' }]) }));
 	await page.route('**/v1/network/stops', async route => await route.fulfill({ json: response([{ _id: 'stop-test', agency_ids: [], latitude: 38.7, locality_name: 'Lisboa', longitude: -9.1, municipality_name: 'Lisboa', name: 'Paragem de teste' }]) }));
 	await page.route('**/v1/network/patterns/*', async route => await route.fulfill({ json: response(patterns.filter(pattern => route.request().url().endsWith(`/${pattern._id}`))) }));
 	await page.addInitScript(() => window.localStorage.setItem('navegante:app-session:v1', JSON.stringify({
-		isMapFiltersOpen: false, route: null, savedAt: Date.now(), sheets: [{ entityId: 'line-test', view: 'lines-detail' }], snapIndex: 2, version: 1,
+		isMapFiltersOpen: false,
+		route: null,
+		savedAt: Date.now(),
+		sheets: [{ entityId: 'line-test', view: 'lines-detail' }],
+		snapIndex: 2,
+		version: 1,
 	})));
 	await page.goto('/hub/navegante-app');
 	const line = page.getByRole('dialog', { includeHidden: true, name: 'Detalhes da linha' });

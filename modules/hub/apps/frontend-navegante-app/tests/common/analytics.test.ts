@@ -41,17 +41,17 @@ describe('Amplitude active WebView heartbeat', () => {
 		let nextIntervalId = 1;
 
 		const stopHeartbeat = startAnalyticsHeartbeat({
-			addVisibilityChangeListener: listener => {
+			addVisibilityChangeListener: (listener) => {
 				visibilityChangeListener = listener;
 			},
-			clearInterval: intervalId => {
+			clearInterval: (intervalId) => {
 				intervals.delete(intervalId);
 			},
 			isVisible: () => isVisible,
-			removeVisibilityChangeListener: listener => {
+			removeVisibilityChangeListener: (listener) => {
 				if (visibilityChangeListener === listener) visibilityChangeListener = undefined;
 			},
-			setInterval: callback => {
+			setInterval: (callback) => {
 				const intervalId = nextIntervalId;
 				nextIntervalId += 1;
 				intervals.set(intervalId, callback);
@@ -87,7 +87,7 @@ describe('Amplitude active WebView heartbeat', () => {
 		let visibilityChangeListener: (() => void) | undefined;
 
 		const stopHeartbeat = startAnalyticsHeartbeat({
-			addVisibilityChangeListener: listener => {
+			addVisibilityChangeListener: (listener) => {
 				visibilityChangeListener = listener;
 			},
 			clearInterval: () => undefined,

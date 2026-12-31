@@ -12,7 +12,11 @@ test('endpoint pickers share location recents, support keyboard selection, and p
 	await page.route('**/v1/network/stops', async route => await route.fulfill({ json: response([{ _id: 'stop-test', agency_ids: [], latitude: 38.8, longitude: -9.09, municipality_name: 'Lisboa', name: 'Paragem recente' }]) }));
 	await page.route('**/v1/motis/geocode?**', async route => await route.fulfill({ json: response([{ lat: 38.9, lon: -9.05, name: 'Alverca de teste', type: 'PLACE' }]) }));
 	await page.route('**/v1/motis/plan?**', async route => await route.fulfill({ json: response({ itineraries: [{
-		duration: 2700, endTime: '2026-10-09T12:45:00Z', legs: [{ duration: 2700, endTime: '2026-10-09T12:45:00Z', from: { lat: 38.79, lon: -9.1, name: 'Sacavém' }, mode: 'BUS', routeShortName: '999', startTime: '2026-10-09T12:00:00Z', to: { lat: 38.9, lon: -9.05, name: 'Alverca' } }], startTime: '2026-10-09T12:00:00Z', transfers: 0,
+		duration: 2700,
+		endTime: '2026-10-09T12:45:00Z',
+		legs: [{ duration: 2700, endTime: '2026-10-09T12:45:00Z', from: { lat: 38.79, lon: -9.1, name: 'Sacavém' }, mode: 'BUS', routeShortName: '999', startTime: '2026-10-09T12:00:00Z', to: { lat: 38.9, lon: -9.05, name: 'Alverca' } }],
+		startTime: '2026-10-09T12:00:00Z',
+		transfers: 0,
 	}] }) }));
 	await page.addInitScript(() => window.localStorage.setItem('navegante:recent-searches:v1', JSON.stringify([
 		{ id: 'line-test', type: 'line' },

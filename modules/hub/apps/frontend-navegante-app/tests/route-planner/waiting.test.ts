@@ -89,7 +89,7 @@ describe('itinerary waiting', () => {
 	it('handles midnight crossings', () => {
 		const itinerary = createItinerary([
 			createLeg('BUS', '23:40', '23:58'),
-			{ ...createLeg('RAIL', '00:03', '00:20'), startTime: '2026-09-30T00:03:00Z', endTime: '2026-09-30T00:20:00Z' },
+			{ ...createLeg('RAIL', '00:03', '00:20'), endTime: '2026-09-30T00:20:00Z', startTime: '2026-09-30T00:03:00Z' },
 		]);
 		assert.equal(getItineraryWaitingMinutes(itinerary), 5);
 	});
@@ -114,7 +114,7 @@ function timestamp(time: string) {
 }
 
 function createItinerary(legs: MotisPlanLeg[]): MotisItinerary {
-	return { duration: 1_800, id: 'waiting-test', endTime: legs.at(-1)?.endTime ?? timestamp('09:30'), legs, startTime: legs[0]?.startTime ?? timestamp('09:00'), transfers: 1 };
+	return { duration: 1_800, endTime: legs.at(-1)?.endTime ?? timestamp('09:30'), id: 'waiting-test', legs, startTime: legs[0]?.startTime ?? timestamp('09:00'), transfers: 1 };
 }
 
 function createLeg(mode: MotisPlanLeg['mode'], start: string, end: string): MotisPlanLeg {
