@@ -14,8 +14,10 @@ interface LockButtonProps {
 	tooltip?: string
 }
 
-/* * */
-
+/**
+ * A button component that represents a lock state.
+ * It can be either locked or unlocked and triggers an action when clicked.
+ */
 export function LockButton({ isDisabled, isLoading, isLocked, onClick, tooltip }: LockButtonProps) {
 	//
 
