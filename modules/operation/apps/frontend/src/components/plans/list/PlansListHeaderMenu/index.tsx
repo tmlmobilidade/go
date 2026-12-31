@@ -2,8 +2,7 @@
 
 import { IconFileTypePdf } from '@tabler/icons-react';
 import { hasPermission } from '@tmlmobilidade/go-types-permissions';
-import { ToolbarActions, useMePermissions } from '@tmlmobilidade/ui';
-import { type ToolbarActionsItemType } from '@tmlmobilidade/ui';
+import { ToolbarActions, type ToolbarActionsItemType, useMePermissions } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
