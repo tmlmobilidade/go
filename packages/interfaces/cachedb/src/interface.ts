@@ -14,7 +14,7 @@ class CacheDbClass {
 
 	private static _instance: null | Promise<CacheDbClass> = null;
 
-	private client: RedisClientType;
+	private client: RedisClientType | undefined;
 
 	/**
 	 * Returns the singleton instance of the subclass.
@@ -45,9 +45,9 @@ class CacheDbClass {
 	 * @throws Will throw an error if the cleaning process fails.
 	 */
 	public async clean() {
-		const allKeys = await this.client.keys('*');
+		const allKeys = await this.client?.keys('*') ?? [];
 		const keysToDelete = allKeys.filter(key => key);
-		if (keysToDelete.length) await this.client.del(keysToDelete);
+		if (keysToDelete.length) await this.client?.del(keysToDelete);
 	}
 
 	/**
@@ -57,7 +57,7 @@ class CacheDbClass {
 	 * @throws Will throw an error if the deletion process fails.
 	 */
 	public async delete(key: CacheDbKey) {
-		await this.client.del(key as string);
+		await this.client?.del(key as string);
 	}
 
 	/**
@@ -66,7 +66,7 @@ class CacheDbClass {
 	 */
 	public async deleteMany(keys: string[]) {
 		if (!keys.length) return;
-		await this.client.del(keys);
+		await this.client?.del(keys);
 	}
 
 	/**
@@ -77,7 +77,7 @@ class CacheDbClass {
 	 * @throws Will throw an error if the retrieval process fails.
 	 */
 	public async get(key: CacheDbKey): Promise<null | string> {
-		const result = await this.client.get(key);
+		const result = await this.client?.get(key);
 		if (typeof result !== 'string') return null;
 		return result;
 	}
@@ -90,13 +90,14 @@ class CacheDbClass {
 	 * @returns The incremented counter value.
 	 */
 	public async incrementWithExpiry(key: CacheDbKey, ttl: number): Promise<number> {
-		const created = await this.client.set(key as string, '1', {
+		const created = await this.client?.set(key, '1', {
 			condition: 'NX',
 			expiration: { type: 'EX', value: ttl },
 		});
-
 		if (created === 'OK') return 1;
-		return this.client.incr(key as string);
+		const result = await this.client?.incr(key);
+		if (!result) throw new Error(`Failed to increment counter for key "${key}"`);
+		return result;
 	}
 
 	/**
@@ -107,7 +108,7 @@ class CacheDbClass {
 	 * @throws Will throw an error if the retrieval process fails.
 	 */
 	public async getNew<T>(key: CacheDbKey): Promise<CachedData<T> | undefined> {
-		const result = await this.client.get(key);
+		const result = await this.client?.get(key);
 		if (typeof result !== 'string') return;
 		return JSON.parse(result) as CachedData<T>;
 	}
@@ -119,7 +120,7 @@ class CacheDbClass {
 	 */
 	public async scan(pattern: string): Promise<string[]> {
 		const foundKeys = new Set<string>();
-		for await (const scanResult of this.client.scanIterator({ COUNT: 1000, MATCH: pattern, TYPE: 'string' })) {
+		for await (const scanResult of this.client?.scanIterator({ COUNT: 1000, MATCH: pattern, TYPE: 'string' }) ?? []) {
 			// Scan result is an array of keys because Redis just goes over all keys
 			// in the database without any specific order or pagination and returns
 			// only the ones that match the requested pattern.
@@ -138,8 +139,8 @@ class CacheDbClass {
 		// Validate value type before setting cache
 		if (typeof value !== 'string') throw new Error(`[cacheDb] Value must be a string. Got "${typeof value}" for key "${key}".`);
 		// Set cache with optional TTL
-		if (ttl) await this.client.set(key, value, { expiration: { type: 'EX', value: ttl } });
-		else await this.client.set(key, value);
+		if (ttl) await this.client?.set(key, value, { expiration: { type: 'EX', value: ttl } });
+		else await this.client?.set(key, value);
 	}
 
 	/**
@@ -155,8 +156,8 @@ class CacheDbClass {
 			timestamp: Dates.now('utc').unix_milliseconds,
 		};
 		// Set cache with optional TTL
-		if (ttl) await this.client.set(key, JSON.stringify(cachedData), { expiration: { type: 'EX', value: ttl } });
-		else await this.client.set(key, JSON.stringify(cachedData));
+		if (ttl) await this.client?.set(key, JSON.stringify(cachedData), { expiration: { type: 'EX', value: ttl } });
+		else await this.client?.set(key, JSON.stringify(cachedData));
 	}
 
 	protected connectToClient() {

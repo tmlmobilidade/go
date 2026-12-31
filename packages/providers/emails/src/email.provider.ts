@@ -22,7 +22,7 @@ export class EmailProvider {
 	private static _instance: EmailProvider;
 
 	private _refreshToken: RefreshToken = { expiresAt: undefined, token: undefined };
-	private _smtpTransporter: Transporter;
+	private _smtpTransporter: Transporter | undefined;
 
 	/**
 	 * Return the instance of the EmailProvider.
@@ -70,7 +70,7 @@ export class EmailProvider {
 			const accessToken = await this.getRefreshToken();
 			if (!accessToken) throw new Error('Failed to get refresh token');
 			if (accessToken !== currentAccessToken) this._smtpTransporter = this.createSmtpTransporter(accessToken);
-			await this._smtpTransporter.sendMail({
+			await this._smtpTransporter?.sendMail({
 				...this._smtpTransporter.options,
 				...sendMailOptions,
 			});

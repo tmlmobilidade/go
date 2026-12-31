@@ -4,7 +4,8 @@
 		"paths": {
 			"#/package.json": ["./package.json"],
 			"@/*": ["./src/*"]
-		}
+		},
+		"strictNullChecks": false
 	},
 	"include": [
 		"next-env.d.ts",

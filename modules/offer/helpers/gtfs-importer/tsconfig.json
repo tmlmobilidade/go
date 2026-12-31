@@ -1,6 +1,7 @@
 {
 	"extends": "@tmlmobilidade/go-utils-tsconfig/src/backend/apps.json",
 	"compilerOptions": {
-		"strictNullChecks": false
+		"strictNullChecks": false,
+		"strictPropertyInitialization": false
 	}
 }

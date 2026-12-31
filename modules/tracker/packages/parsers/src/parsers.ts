@@ -33,7 +33,11 @@ import { parseRawVehicleEventPtTmpUnirUt6V1 } from './pt/tmp/unir/ut6/v1.js';
 
 /* * */
 
-export const PARSER_MAP: Record<RawVehicleEvent['version'], (vehicleEvent: RawVehicleEvent) => Promise<null | SimplifiedVehicleEvent>> = {
+type ParserMapType = {
+	[Version in RawVehicleEvent['version']]: (vehicleEvent: Extract<RawVehicleEvent, { version: Version }>) => Promise<null | SimplifiedVehicleEvent>;
+};
+
+export const PARSER_MAP: ParserMapType = {
 	'es-crtm-aisa-v1': parseRawVehicleEventEsCrtmAisaV1,
 	'es-crtm-la-veloz-v1': parseRawVehicleEventEsCrtmLaVelozV1,
 	'pt-cimat-flaviamobil-v1': parseRawVehicleEventPtCimatFlaviamobilV1,
@@ -63,3 +67,12 @@ export const PARSER_MAP: Record<RawVehicleEvent['version'], (vehicleEvent: RawVe
 	'pt-tmp-unir-ut5-v1': parseRawVehicleEventPtTmpUnirUt5V1,
 	'pt-tmp-unir-ut6-v1': parseRawVehicleEventPtTmpUnirUt6V1,
 };
+
+/**
+ * Dispatch an event to the parser for its version.
+ */
+export async function parseRawVehicleEvent<Version extends RawVehicleEvent['version']>(vehicleEvent: Extract<RawVehicleEvent, { version: Version }>): Promise<null | SimplifiedVehicleEvent> {
+	const parser = PARSER_MAP[vehicleEvent.version];
+	if (!parser) throw new Error(`No parser found for version ${vehicleEvent.version}. Skipping document with _id "${vehicleEvent._id}"...`);
+	return await parser(vehicleEvent);
+}
