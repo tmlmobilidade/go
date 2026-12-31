@@ -108,7 +108,7 @@ export function AlertsCreateFormContextProvider({ children }: PropsWithChildren)
 	 * Unset "cause" when "agency_id" changes.
 	 */
 	useEffect(() => {
-		form.setValue('cause', undefined, { shouldDirty: false });
+		form.resetField('cause');
 		// eslint-disable-next-line no-console
 		console.log(`[Form] Unset "cause" because "agency_id" changed -> agency_id: "${agencyIdValue}"`);
 	}, [agencyIdValue, form]);
@@ -117,7 +117,7 @@ export function AlertsCreateFormContextProvider({ children }: PropsWithChildren)
 	 * Unset "effect" when "cause" changes.
 	 */
 	useEffect(() => {
-		form.setValue('effect', undefined, { shouldDirty: false });
+		form.resetField('effect');
 		// eslint-disable-next-line no-console
 		console.log(`[Form] Unset "effect" because "cause" changed -> cause: "${causeValue}"`);
 	}, [causeValue, form]);
@@ -139,7 +139,7 @@ export function AlertsCreateFormContextProvider({ children }: PropsWithChildren)
 	 * Unset "reference_type" when "effect" changes.
 	 */
 	useEffect(() => {
-		form.setValue('reference_type', undefined, { shouldDirty: false });
+		form.resetField('reference_type');
 		// eslint-disable-next-line no-console
 		console.log(`[Form] Unset "reference_type" because "effect" changed -> effect: "${effectValue}"`);
 	}, [effectValue, form]);
@@ -148,7 +148,7 @@ export function AlertsCreateFormContextProvider({ children }: PropsWithChildren)
 	 * Unset "references" when "reference_type" changes.
 	 */
 	useEffect(() => {
-		form.setValue('references', [], { shouldDirty: false });
+		form.resetField('references');
 		// eslint-disable-next-line no-console
 		console.log(`[Form] Unset "references" because "reference_type" changed -> reference_type: "${referenceTypeValue}"`);
 	}, [form, referenceTypeValue]);
@@ -159,8 +159,8 @@ export function AlertsCreateFormContextProvider({ children }: PropsWithChildren)
 	 */
 	useEffect(() => {
 		if (autoTextsValue !== true) return;
-		form.setValue('title', '', { shouldDirty: false });
-		form.setValue('description', '', { shouldDirty: false });
+		form.resetField('title');
+		form.resetField('description');
 		// eslint-disable-next-line no-console
 		console.log(`[Form] Unset "title" and "description" because "references" changed -> auto_texts: "${autoTextsValue}", references: "${referencesValue}"`);
 	}, [autoTextsValue, form, referencesValue]);
