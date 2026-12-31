@@ -29,7 +29,7 @@ export function AlertCreateHeader() {
 	return (
 		<Toolbar>
 			<Stepper
-				active={alertsCreateFormStepsProgress.current?.index ?? 0}
+				active={alertsCreateFormStepsProgress.current?.index}
 				data={preparedSteps}
 				onStepClick={alertsCreateFormStepsActions.goToIndex}
 			/>
