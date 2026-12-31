@@ -17,7 +17,7 @@ interface UsePlansDetailDataReturnType {
 	isLoading: boolean
 	isValidating: boolean
 	mutate: (response?: ApiResponse<Plan>) => void
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */
