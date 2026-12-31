@@ -16,7 +16,11 @@
 		"rootDir": "${configDir}/src",
 		"skipLibCheck": true,
 		"strict": false,
+		"strictBindCallApply": false,
+		"strictBuiltinIteratorReturn": false,
+		"strictFunctionTypes": false,
 		"strictNullChecks": true,
+		"strictPropertyInitialization": false,
 		"target": "ES2022",
 		"types": ["node"]
 	},
