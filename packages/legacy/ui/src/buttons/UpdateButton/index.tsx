@@ -35,7 +35,12 @@ export function UpdateButton({ isDisabled, isLoading, onClick }: UpdateButtonPro
 	};
 
 	useHotkeys([['mod+S', (event) => {
-		if (!onClick || event.defaultPrevented) return;
+		// Skip if onClick is not provided
+		if (!onClick) return;
+		// Skip if the event has already been handled
+		if (event.defaultPrevented) return;
+		// Prevent the default browser action
+		// for this hotkey combination
 		event.preventDefault();
 		if (!event.repeat) handleClick();
 	}, { preventDefault: false }]], [], true);
