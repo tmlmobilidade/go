@@ -33,12 +33,12 @@
 		"@mantine/core": "9.9.3",
 		"@mantine/dates": "9.9.3",
 		"@mantine/hooks": "9.9.3",
-		"@tabler/icons-react": "3.63.0",
+		"@tabler/icons-react": "3.65.0",
 		"@tmlmobilidade/go-consts-environment": "*",
 		"@tmlmobilidade/go-types-locations": "*",
 		"@tmlmobilidade/go-types-shared": "*",
 		"@tmlmobilidade/go-utils-dates": "*",
-		"i18next": "27.2.16",
+		"i18next": "27.2.17",
 		"next": "16.5.3",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
@@ -50,7 +50,8 @@
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
-		"tsx": "4.23.16",
-		"typescript": "6.0.3"
+		"@typescript/native": "npm:typescript@7.1.2",
+		"tsx": "4.23.18",
+		"typescript": "npm:@typescript/typescript6@6.0.2"
 	}
 }
