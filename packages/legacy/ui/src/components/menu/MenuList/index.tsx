@@ -1,8 +1,5 @@
 'use client';
 
-/* * */
-
-/* * */
 import { Label, Section } from '@tmlmobilidade/go-ui-components';
 import { createElement, type Key, useMemo, useState } from 'react';
 
@@ -28,12 +25,14 @@ export function MenuList<T>({ data, getItemKey, itemComponent, maxDisplayedItems
 	// A. Setup variables
 
 	const [showAll, setShowAll] = useState(false);
+
 	const displayData = useMemo(() => {
 		return showAll ? data : data.slice(0, maxDisplayedItems);
 	}, [data, showAll, maxDisplayedItems]);
 
 	//
-	// C. Render components
+	// B. Render components
+
 	if (data.length === 0) {
 		return null;
 	}
