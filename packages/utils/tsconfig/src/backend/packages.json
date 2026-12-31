@@ -20,7 +20,7 @@
 		"strictBuiltinIteratorReturn": false,
 		"strictFunctionTypes": true,
 		"strictNullChecks": true,
-		"strictPropertyInitialization": false,
+		"strictPropertyInitialization": true,
 		"target": "ES2022",
 		"types": ["node"]
 	},
