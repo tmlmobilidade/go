@@ -23,7 +23,6 @@
 		"safari >= 17.5"
 	],
 	"dependencies": {
-		"@fumadocs-editor/studio": "latest",
 		"@tabler/icons-react": "3.65.0",
 		"@tmlmobilidade/consts": "*",
 		"@tmlmobilidade/go-consts-registries": "*",
@@ -41,6 +40,7 @@
 		"shiki": "4.8.3"
 	},
 	"devDependencies": {
+		"@fumadocs-editor/studio": "latest",
 		"@tailwindcss/postcss": "4.3.5",
 		"@tmlmobilidade/go-utils-eslint": "*",
 		"@tmlmobilidade/go-utils-tsconfig": "*",
