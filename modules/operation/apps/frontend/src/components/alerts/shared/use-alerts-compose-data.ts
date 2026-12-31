@@ -1,7 +1,7 @@
 'use client';
 
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { AlertsComposeRequest, AlertsComposeResponse } from '@tmlmobilidade/go-operation-pckg-types';
+import { type AlertsComposeRequest, type AlertsComposeResponse } from '@tmlmobilidade/go-operation-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
