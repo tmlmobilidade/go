@@ -2,7 +2,7 @@
 
 import { type FastifyReply, type FastifyRequest, sendErrorApiResponse, sendSuccessApiResponse } from '@tmlmobilidade/go-clients-fastify';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
-import { type VehiclesListFilters, VehiclesListFiltersSchema, type VehiclesListItem, VehiclesListItemSchema } from '@tmlmobilidade/go-operation-pckg-types';
+import { type VehiclesListFilters, VehiclesListFiltersSchema, type VehiclesListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { filterPermissionResourceValues } from '@tmlmobilidade/go-types-permissions';
 
 /**
