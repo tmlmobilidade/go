@@ -1,3 +1,5 @@
+/* * */
+
 export const Translations = {
 	BOOLEANS: {
 		no: 'não',
@@ -36,10 +38,6 @@ export const Translations = {
 		not_applicable: 'Não Aplicável',
 	},
 };
-
-/* * */
-
-/* * */
 
 // Filter key translations
 export const FILTER_KEY_TRANSLATIONS: Record<string, string> = {

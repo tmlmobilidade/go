@@ -1,6 +1,5 @@
 /* * */
 
-/* * */
 import { Surface } from '@tmlmobilidade/go-ui-components';
 
 import styles from './styles.module.css';

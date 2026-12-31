@@ -1,6 +1,5 @@
 /* * */
 
-/* * */
 import { Label } from '@tmlmobilidade/go-ui-components';
 import { type PropsWithChildren } from 'react';
 
