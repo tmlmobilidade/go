@@ -19,7 +19,7 @@ interface UseAlertsComposeDataReturnType {
 
 /* * */
 
-export function useAlertsComposeData(requestBody: AlertsComposeRequest | undefined, enabled = true): UseAlertsComposeDataReturnType {
+export function useAlertsComposeData(requestBody: AlertsComposeRequest | null | undefined, enabled = true): UseAlertsComposeDataReturnType {
 	//
 
 	//
