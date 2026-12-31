@@ -12,8 +12,6 @@ interface ExtractionsListActionLockProps {
 
 /* * */
 
-/* * */
-
 export function ExtractionsListActionLock({ extractionItem }: ExtractionsListActionLockProps) {
 	//
 

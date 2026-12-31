@@ -1,8 +1,5 @@
 'use client';
 
-/* * */
-
-/* * */
 import { ActionIcon, Menu as MantineMenu, type MenuProps as MantineMenuProps } from '@mantine/core';
 import { Tooltip } from '@tmlmobilidade/go-ui-components';
 import { createElement, type PropsWithChildren } from 'react';

@@ -1,7 +1,5 @@
 'use client';
 
-/* * */
-
 import { Section } from '@tmlmobilidade/go-ui-components';
 import React from 'react';
 
