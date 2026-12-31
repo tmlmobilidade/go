@@ -1,7 +1,7 @@
 'use client';
 
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { AlertsComposeRequest, AlertsComposeResponse } from '@tmlmobilidade/go-operation-pckg-types';
+import { type AlertsComposeRequest, type AlertsComposeResponse } from '@tmlmobilidade/go-operation-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
@@ -10,22 +10,22 @@ import useSWR from 'swr';
 /* * */
 
 interface UseAlertsComposeDataReturnType {
-	data: AlertsComposeResponse
+	data: AlertsComposeResponse | null | undefined
 	error: null | string
 	isLoading: boolean
 	isValidating: boolean
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */
 
-export function useAlertsComposeData(requestBody: AlertsComposeRequest, enabled = true): UseAlertsComposeDataReturnType {
+export function useAlertsComposeData(requestBody: AlertsComposeRequest | undefined, enabled = true): UseAlertsComposeDataReturnType {
 	//
 
 	//
 	// A. Fetch data
 
-	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<AlertsComposeResponse>>([enabled && API_REGISTRY.operation.ALERTS_COMPOSE, requestBody], {
+	const { data, error, isLoading, isValidating } = useSWR<ApiResponse<AlertsComposeResponse>>([enabled && requestBody && API_REGISTRY.operation.ALERTS_COMPOSE, requestBody], {
 		fetcher: async ([url, requestBody]) => await fetchApiData<AlertsComposeResponse>({ body: requestBody, method: 'POST', url }),
 		refreshInterval: 0, // Disabled
 		revalidateIfStale: false,
