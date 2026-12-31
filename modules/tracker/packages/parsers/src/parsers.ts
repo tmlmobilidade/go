@@ -67,3 +67,12 @@ export const PARSER_MAP: ParserMapType = {
 	'pt-tmp-unir-ut5-v1': parseRawVehicleEventPtTmpUnirUt5V1,
 	'pt-tmp-unir-ut6-v1': parseRawVehicleEventPtTmpUnirUt6V1,
 };
+
+/**
+ * Dispatch an event to the parser for its version.
+ */
+export async function parseRawVehicleEvent<Version extends RawVehicleEvent['version']>(vehicleEvent: Extract<RawVehicleEvent, { version: Version }>): Promise<null | SimplifiedVehicleEvent> {
+	const parser = PARSER_MAP[vehicleEvent.version];
+	if (!parser) throw new Error(`No parser found for version ${vehicleEvent.version}. Skipping document with _id "${vehicleEvent._id}"...`);
+	return await parser(vehicleEvent);
+}

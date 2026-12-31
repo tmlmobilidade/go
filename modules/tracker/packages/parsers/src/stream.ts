@@ -5,7 +5,7 @@ import { type RawVehicleEvent, type SimplifiedVehicleEvent } from '@tmlmobilidad
 import { type BatchWriter } from '@tmlmobilidade/go-utils-exec';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
-import { PARSER_MAP } from './parsers.js';
+import { parseRawVehicleEvent } from './parsers.js';
 
 /* * */
 
@@ -39,24 +39,12 @@ interface HandleStreamRawVehicleEventIntoSimplifiedVehicleEventParams {
  */
 export async function handleStreamRawVehicleEventIntoSimplifiedVehicleEvent({ batchWriter, databaseOperation, flushCallback }: HandleStreamRawVehicleEventIntoSimplifiedVehicleEventParams) {
 	try {
-		//
-
-		//
 		// Extract the full document from the database operation and transform it
 		// into a simplified vehicle event document using the appropriate parser based on the version field.
-
-		const parser = PARSER_MAP[databaseOperation.fullDocument.version];
-		if (!parser) throw new Error(`No parser found for version ${databaseOperation.fullDocument.version}. Skipping document with _id "${databaseOperation.fullDocument._id}"...`);
-
-		const newSimplifiedVehicleEventDocument = await parser(databaseOperation.fullDocument);
+		const newSimplifiedVehicleEventDocument = await parseRawVehicleEvent(databaseOperation.fullDocument);
 		if (!newSimplifiedVehicleEventDocument) throw new Error(`Failed to parse document with _id "${databaseOperation.fullDocument._id}". Skipping...`);
-
-		//
 		// Write the new vehicle event document to the SimplifiedVehicleEvents collection
-
 		await batchWriter.write(newSimplifiedVehicleEventDocument, { flushCallback });
-
-		//
 	} catch (error) {
 		Logger.error({ error, message: `Parsing failed: _id="${databaseOperation.fullDocument._id}" version="${databaseOperation.fullDocument.version}"` });
 	}

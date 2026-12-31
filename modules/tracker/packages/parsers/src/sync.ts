@@ -9,7 +9,7 @@ import { BatchWriter, performInChunks, type PerformInTimeChunksItem, replicate }
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
 import { ZodError } from 'zod';
 
-import { PARSER_MAP } from './parsers.js';
+import { parseRawVehicleEvent } from './parsers.js';
 
 /**
  * Valid `agency_id` <-> `rawDb.collection` pairs for vehicle-events sync.
@@ -151,11 +151,8 @@ export async function handleSyncRawVehicleEventsIntoSimplifiedVehicleEvents({ ba
 
 		writeSourceDocumentToDestinationDbFn: async (sourceDbDocument) => {
 			try {
-				// Get the parser for the vehicle event version
-				const parser = PARSER_MAP[sourceDbDocument.version];
-				if (!parser) throw new Error(`No parser found for version ${sourceDbDocument.version}. Skipping document with _id "${sourceDbDocument._id}"...`);
 				// Parse the vehicle event into a simplified vehicle event
-				const newSimplifiedVehicleEventDocument = await parser(sourceDbDocument);
+				const newSimplifiedVehicleEventDocument = await parseRawVehicleEvent(sourceDbDocument);
 				if (!newSimplifiedVehicleEventDocument) throw new Error(`Failed to parse document with _id "${sourceDbDocument._id}". Skipping...`);
 				// Write the simplified vehicle event document to the destination database
 				await batchWriter.write(newSimplifiedVehicleEventDocument, { flushCallback });
