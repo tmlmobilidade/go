@@ -13,16 +13,18 @@ export interface StepperDataItem {
 	label?: string
 }
 
-export interface StepperProps extends Omit<MantineStepperProps, 'allowNextStepsSelect' | 'children'> {
+export interface StepperProps extends Omit<MantineStepperProps, 'active' | 'allowNextStepsSelect' | 'children'> {
+	active: number | undefined
 	data: StepperDataItem[]
 }
 
 /* * */
 
-export function Stepper({ data, ...props }: StepperProps) {
+export function Stepper({ active, data, ...props }: StepperProps) {
 	return (
 		<MantineStepper
 			{...props}
+			active={active ?? -1}
 			allowNextStepsSelect={false}
 			completedIcon={<IconCheck />}
 			iconPosition="right"
