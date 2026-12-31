@@ -27,7 +27,7 @@ interface DeleteButtonBaseProps {
 	/**
 	 * Callback function to execute when the delete action is confirmed.
 	 */
-	onDelete: () => void
+	onDelete: (() => void) | undefined
 
 	/**
 	 * Callback function to execute when the restore action is confirmed.
@@ -95,23 +95,28 @@ export function DeleteButton(props: DeleteButtonProps) {
 	// A. Handle actions
 
 	const handleDelete = () => {
-		if (props.showConfirmation) {
-			modals.openConfirmModal({
-				children: props.confirmMessage,
-				confirmProps: {
-					variant: 'danger',
-				},
-				labels: {
-					cancel: props.cancelLabel ?? 'Cancelar',
-					confirm: props.confirmLabel ?? 'Eliminar',
-				},
-				onCancel: props.onCancel,
-				onConfirm: props.onDelete,
-				title: <Label caps>{props.confirmTitle}</Label>,
-			});
-		} else {
+		// Skip if onDelete is not provided
+		if (!props.onDelete) return;
+		// Handle delete action immediately
+		// if no confirmation is required
+		if (!props.showConfirmation) {
 			props.onDelete();
+			return;
 		}
+		// Otherwise, show the modal before
+		modals.openConfirmModal({
+			children: props.confirmMessage,
+			confirmProps: {
+				variant: 'danger',
+			},
+			labels: {
+				cancel: props.cancelLabel ?? 'Cancelar',
+				confirm: props.confirmLabel ?? 'Eliminar',
+			},
+			onCancel: props.onCancel,
+			onConfirm: props.onDelete,
+			title: <Label caps>{props.confirmTitle}</Label>,
+		});
 	};
 
 	const handleRestore = () => {
