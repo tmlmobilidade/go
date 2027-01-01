@@ -32,7 +32,7 @@ export function LoadingActivity({ isLoading, isValidating, timestamp }: LoadingA
 	// B. Transform data
 
 	const effectiveTimestampValue = useMemo(() => {
-		if (timestamp === null) return;
+		if (!timestamp) return;
 		if (Array.isArray(timestamp)) {
 			return timestamp.reduce<null | UnixMilliseconds>((earliest, value) => {
 				if (value === null || value === undefined) return earliest;
