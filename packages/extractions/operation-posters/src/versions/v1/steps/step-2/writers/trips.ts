@@ -1,0 +1,40 @@
+/* * */
+
+import { type GtfsStrictV30SQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
+import { Logger } from '@tmlmobilidade/go-utils-telemetry';
+
+import { GtfsHitouchTripsSchema } from '../../../gtfs-types/trips/trips.js';
+import { type OperationPostersV1Context } from '../../context/type.js';
+import { normalizeRouteId } from '../utils/normalize-route-id.js';
+
+/* * */
+
+export async function exportTripsFile(stepsContext: OperationPostersV1Context, sqlTables: GtfsStrictV30SQLTables) {
+	//
+
+	//
+	// Export the trips
+
+	for (const tripData of sqlTables.trips.all(`ORDER BY trip_id ASC`, [])) {
+		//
+		// Validate and write the trip
+
+		const data = GtfsHitouchTripsSchema.parse({
+			direction_id: '0',
+			route_id: normalizeRouteId(tripData.route_id),
+			service_id: tripData.service_id,
+			shape_id: tripData.shape_id,
+			trip_headsign: tripData.trip_headsign ?? undefined,
+			trip_id: tripData.trip_id,
+			wheelchair_accessible: tripData.wheelchair_accessible ?? '0',
+		});
+		await stepsContext.step_2.writers.trips.write(data);
+	}
+
+	//
+	// Flush the trips file
+
+	await stepsContext.step_2.writers.trips.flush();
+
+	Logger.info({ message: 'Exported trips.txt file.' });
+}

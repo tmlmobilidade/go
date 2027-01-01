@@ -1,8 +1,8 @@
 /* * */
 
-import { getQualifiedServiceId } from '@tmlmobilidade/go-hub-pckg-utils';
 import { type HubV1GtfsCalendarDatesInput, HubV1GtfsCalendarDatesSchema } from '@tmlmobilidade/go-types-hub';
 import { type Plan } from '@tmlmobilidade/go-types-operation';
+import { getQualifiedServiceId } from '@tmlmobilidade/go-utils-gtfs-export';
 import { type GtfsSQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 

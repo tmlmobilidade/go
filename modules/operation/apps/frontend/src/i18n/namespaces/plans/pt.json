@@ -1,0 +1,58 @@
+{
+	"extract": {
+		"PostersExtract": {
+			"fields": {
+				"version": {
+					"label": "Versão"
+				}
+			}
+		},
+		"PostersExtractHeader": {
+			"title": "Exportar horários PDF"
+		},
+		"PostersExtractV1Footer": {
+			"button_label": "Gerar"
+		},
+		"PostersExtractV1PropertiesCanvasProfile": {
+			"automatic": "Automático",
+			"label": "Modelo do PDF",
+			"profiles": {
+				"a": "Modelo A",
+				"b": "Modelo B",
+				"c": "Modelo C",
+				"f": "Modelo F"
+			}
+		},
+		"PostersExtractV1PropertiesFilters": {
+			"content_all": "Tudo",
+			"content_label": "Conteúdo a exportar",
+			"content_lines": "Linhas",
+			"content_stops": "Paragens",
+			"line_filter_label": "Filtro de linhas",
+			"stop_filter_label": "Filtro de paragens"
+		},
+		"PostersExtractV1PropertiesPlanIds": {
+			"label": "Selecionar planos",
+			"placeholder": "Pesquisar e selecionar planos"
+		},
+		"PostersExtractV1PropertiesStartDate": {
+			"label": "Data de início de validade"
+		},
+		"PostersExtractV1PropertiesTemplateDates": {
+			"description": "Escolhe um conjunto de datas representativas para cada dia-tipo e período. As datas não precisam de ser consecutivas e foram automaticamente selecionadas umas que normalmente fazem sentido. Os campos que deixares em branco não serão incluídos no horário final.",
+			"inputs": {
+				"esc_dom": "Escolar - Domingo",
+				"esc_du": "Escolar - Dia Útil",
+				"esc_sab": "Escolar - Sábado",
+				"fer_dom": "Férias - Domingo",
+				"fer_du": "Férias - Dia Útil",
+				"fer_sab": "Férias - Sábado",
+				"title": "Datas Exemplo",
+				"ver_dom": "Verão - Domingo",
+				"ver_du": "Verão - Dia Útil",
+				"ver_sab": "Verão - Sábado"
+			},
+			"title": "Datas Representativas"
+		}
+	}
+}

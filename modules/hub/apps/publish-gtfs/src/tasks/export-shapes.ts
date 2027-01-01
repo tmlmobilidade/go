@@ -1,9 +1,9 @@
 /* * */
 
-import { getQualifiedShapeId } from '@tmlmobilidade/go-hub-pckg-utils';
 import { type GtfsShapes } from '@tmlmobilidade/go-types-gtfs';
 import { type HubV1GtfsShapesInput, HubV1GtfsShapesSchema } from '@tmlmobilidade/go-types-hub';
 import { type Plan } from '@tmlmobilidade/go-types-operation';
+import { getQualifiedShapeId } from '@tmlmobilidade/go-utils-gtfs-export';
 import { type GtfsSQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 

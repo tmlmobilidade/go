@@ -1,9 +1,9 @@
 /* * */
 
-import { getQualifiedPatternId, getQualifiedRouteId, getQualifiedServiceId, getQualifiedShapeId, getQualifiedTripId } from '@tmlmobilidade/go-hub-pckg-utils';
 import { type GtfsTrips } from '@tmlmobilidade/go-types-gtfs';
 import { type HubV1GtfsTripsInput, HubV1GtfsTripsSchema } from '@tmlmobilidade/go-types-hub';
 import { type Plan } from '@tmlmobilidade/go-types-operation';
+import { getQualifiedPatternId, getQualifiedRouteId, getQualifiedServiceId, getQualifiedShapeId, getQualifiedTripId } from '@tmlmobilidade/go-utils-gtfs-export';
 import { type GtfsSQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 
@@ -40,5 +40,5 @@ export async function exportTripsFile(context: ExportGtfsContext, planData: Plan
 
 	await context.writers.trips.flush();
 
-	Logger.info({ message: 'Exported trip.txt file.' });
+	Logger.info({ message: 'Exported trips.txt file.' });
 }

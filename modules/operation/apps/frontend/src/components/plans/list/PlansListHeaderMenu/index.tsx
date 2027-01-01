@@ -6,7 +6,7 @@ import { ToolbarActions, type ToolbarActionsItemType, useMePermissions } from '@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { openPlanPostersExtractModal } from '../../extract/posters/PlanPostersExtract.modal';
+import { openPostersExtractModal } from '../../extract/posters/PostersExtract.modal';
 
 /* * */
 
@@ -22,7 +22,7 @@ export function PlansListHeaderMenu() {
 			actions.push({
 				icon: <IconFileTypePdf />,
 				label: t('default:plans.list.PlansListHeaderMenu.extractPDFs'),
-				onClick: openPlanPostersExtractModal,
+				onClick: openPostersExtractModal,
 			});
 		}
 		return actions;

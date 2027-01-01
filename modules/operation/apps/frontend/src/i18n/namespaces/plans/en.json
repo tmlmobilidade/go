@@ -1,0 +1,57 @@
+{
+	"extract": {
+		"PostersExtract": {
+			"fields": {
+				"version": {
+					"label": "Version"
+				}
+			}
+		},
+		"PostersExtractHeader": {
+			"title": "Export PDF timetables"
+		},
+		"PostersExtractV1Footer": {
+			"button_label": "Generate"
+		},
+		"PostersExtractV1PropertiesCanvasProfile": {
+			"automatic": "Automatic",
+			"label": "PDF model",
+			"profiles": {
+				"a": "Model A",
+				"b": "Model B",
+				"c": "Model C",
+				"f": "Model F"
+			}
+		},
+		"PostersExtractV1PropertiesFilters": {
+			"content_all": "Everything",
+			"content_label": "Content to export",
+			"content_lines": "Lines",
+			"content_stops": "Stops",
+			"line_filter_label": "Line filter",
+			"stop_filter_label": "Stops filter"
+		},
+		"PostersExtractV1PropertiesPlanIds": {
+			"label": "Select plans",
+			"placeholder": "Search and select plans"
+		},
+		"PostersExtractV1PropertiesStartDate": {
+			"label": "Start of validity date"
+		},
+		"PostersExtractV1PropertiesTemplateDates": {
+			"description": "Choose an example date for each day type. Leave the field blank if it doesn’t apply.",
+			"inputs": {
+				"esc_dom": "School term - Sunday",
+				"esc_du": "School term - Weekday",
+				"esc_sab": "School term - Saturday",
+				"fer_dom": "School holidays - Sunday",
+				"fer_du": "School holidays - Weekday",
+				"fer_sab": "School holidays - Saturday",
+				"ver_dom": "Summer - Sunday",
+				"ver_du": "Summer - Weekday",
+				"ver_sab": "Summer - Saturday"
+			},
+			"title": "Example dates"
+		}
+	}
+}

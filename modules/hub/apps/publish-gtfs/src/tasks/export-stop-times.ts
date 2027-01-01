@@ -1,11 +1,11 @@
 /* * */
 
-import { getQualifiedTripId } from '@tmlmobilidade/go-hub-pckg-utils';
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { type GtfsStopTimes } from '@tmlmobilidade/go-types-gtfs';
 import { type HubV1GtfsStopTimesInput, HubV1GtfsStopTimesSchema } from '@tmlmobilidade/go-types-hub';
 import { type StopId } from '@tmlmobilidade/go-types-infrastructure';
 import { type Plan } from '@tmlmobilidade/go-types-operation';
+import { getQualifiedTripId } from '@tmlmobilidade/go-utils-gtfs-export';
 import { type GtfsSQLTables } from '@tmlmobilidade/go-utils-import-gtfs';
 import { Logger } from '@tmlmobilidade/go-utils-telemetry';
 

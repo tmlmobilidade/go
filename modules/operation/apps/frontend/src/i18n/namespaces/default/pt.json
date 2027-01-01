@@ -125,40 +125,6 @@
 			}
 		}
 	},
-	"posterExport": {
-		"PlanPostersExtractBody": {
-			"canvasProfileAutomatic": "Automático",
-			"canvasProfileDescription": "Escolha Automático para selecionar o modelo por paragem, ou aplique um modelo fixo aos PDFs exportados.",
-			"canvasProfileLabel": "Modelo do PDF",
-			"canvas_profiles": {
-				"a": "Modelo A",
-				"b": "Modelo B",
-				"c": "Modelo C",
-				"f": "Modelo F"
-			},
-			"contentModeAll": "Todos",
-			"contentModeLabel": "Conteúdo a exportar",
-			"contentModeLines": "Linhas",
-			"contentModeStops": "Paragens",
-			"filterModeExclude": "Todas exceto selecionadas",
-			"filterModeInclude": "Apenas as selecionadas",
-			"filterModeLabel": "Modo de filtragem",
-			"lineFilterLabel": "Filtro de linhas",
-			"startDateDescription": "Selecione a data a partir da qual os horários são válidos.",
-			"startDateLabel": "Data de início de validade",
-			"stop_filter_label": "Filtro de paragens",
-			"stops_empty": "Nenhuma paragem encontrada",
-			"stops_placeholder": "Pesquisar e selecionar paragens"
-		},
-		"PlanPostersExtractHeader": {
-			"exportButtonLabel": "Gerar",
-			"title": "Gerar horários"
-		},
-		"agenciesDescription": "Selecione os operadores e escolha um plano por operador.",
-		"agenciesLabel": "Selecionar operadores",
-		"planDescription": "Selecione um único plano para este operador.",
-		"planLabel": "Selecionar plano"
-	},
 	"rides": {
 		"acceptance": {
 			"RideAcceptance": {
