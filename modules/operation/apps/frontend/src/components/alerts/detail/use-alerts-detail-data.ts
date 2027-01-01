@@ -12,7 +12,7 @@ import { useAlertsDetailAlertId } from './use-alerts-detail-alert-id';
 /* * */
 
 interface UseAlertsDetailDataReturnType {
-	data: Alert
+	data: Alert | null | undefined
 	error: null | string
 	isLoading: boolean
 	isValidating: boolean
