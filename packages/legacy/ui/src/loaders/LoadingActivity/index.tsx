@@ -43,7 +43,7 @@ export function LoadingActivity({ isLoading, isValidating, timestamp }: LoadingA
 
 	useEffect(() => {
 		const updateTooltipValue = () => {
-			if (effectiveTimestampValue == null) return setTooltipValue('---');
+			if (!effectiveTimestampValue) return setTooltipValue('---');
 			const diff = Dates.now('local').unix_milliseconds - effectiveTimestampValue;
 			if (diff < 1000) return setTooltipValue(t('shared:components.loaders.LoadingActivity.just_now'));
 			if (diff < 60 * 1000) return setTooltipValue(t('shared:components.loaders.LoadingActivity.seconds_ago', '', { count: Math.floor(diff / 1000) }));
@@ -58,7 +58,7 @@ export function LoadingActivity({ isLoading, isValidating, timestamp }: LoadingA
 
 	useEffect(() => {
 		const updateIndicatorVariant = () => {
-			if (effectiveTimestampValue == null) return setIndicatorVariant('muted');
+			if (!effectiveTimestampValue) return setIndicatorVariant('muted');
 			const diff = Dates.now('local').unix_milliseconds - effectiveTimestampValue;
 			if (diff < 10_000) return setIndicatorVariant('primary');
 			return setIndicatorVariant('muted');
