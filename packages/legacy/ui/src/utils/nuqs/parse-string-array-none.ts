@@ -21,7 +21,7 @@ const parseFn = (queryValue: string) => {
 
 const serializeFn = (value: string[]) => {
 	// Skip if the value is not a valid array.
-	if (!Array.isArray(value)) return null;
+	if (!Array.isArray(value)) return '';
 	// Handle the special case where the value is empty.
 	if (value.length === 0) return 'none';
 	// Return a sorted unique string of values.
@@ -38,7 +38,7 @@ const serializeFn = (value: string[]) => {
 
 const eqFn = (a: string[], b: string[]) => {
 	// Skip if the values are not valid arrays.
-	if (!Array.isArray(a) || !Array.isArray(b)) return null;
+	if (!Array.isArray(a) || !Array.isArray(b)) return false;
 	// Check if the arrays are equal by quickly comparing their lengths
 	if (a.length !== b.length) return false;
 	// If the length is the same ensure they're equal by also
