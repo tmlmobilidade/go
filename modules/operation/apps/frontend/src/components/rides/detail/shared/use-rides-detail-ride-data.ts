@@ -12,7 +12,7 @@ import { useRidesDetailRideId } from './use-rides-detail-ride-id';
 /* * */
 
 interface UseRidesDetailRideDataReturnType {
-	data: ControllerRidesDetailRideItem
+	data: ControllerRidesDetailRideItem | null | undefined
 	error: null | string
 	isLoading: boolean
 	isValidating: boolean

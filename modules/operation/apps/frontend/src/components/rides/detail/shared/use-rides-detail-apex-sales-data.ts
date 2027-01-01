@@ -41,7 +41,7 @@ export function useRidesDetailApexSalesData(): UseRidesDetailApexSalesDataReturn
 	// C. Return data
 
 	return useMemo(() => ({
-		data: data?.data,
+		data: data?.data ?? [],
 		error: error?.error,
 		isLoading,
 		isValidating,

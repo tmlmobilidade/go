@@ -33,7 +33,7 @@ export function RidesExtractV1Properties() {
 				render={({ field, fieldState }) => (
 					<MultiSelect
 						data={agenciesOptions}
-						disabled={!capabilities.editEnabled}
+						disabled={!capabilities?.editEnabled}
 						error={fieldState.error?.message}
 						label={t('default:rides.extract.RidesExtractV1Properties.fields.agency_ids.label')}
 						onChange={field.onChange}
@@ -52,7 +52,7 @@ export function RidesExtractV1Properties() {
 					name="start_time_scheduled_start"
 					render={({ field, fieldState }) => (
 						<DateTimeInput
-							disabled={!capabilities.editEnabled}
+							disabled={!capabilities?.editEnabled}
 							error={fieldState.error?.message}
 							label={t('default:rides.extract.RidesExtractV1Properties.fields.start_time_scheduled_start.label')}
 							onChange={field.onChange}
@@ -66,7 +66,7 @@ export function RidesExtractV1Properties() {
 					name="start_time_scheduled_end"
 					render={({ field, fieldState }) => (
 						<DateTimeInput
-							disabled={!capabilities.editEnabled}
+							disabled={!capabilities?.editEnabled}
 							error={fieldState.error?.message}
 							label={t('default:rides.extract.RidesExtractV1Properties.fields.start_time_scheduled_end.label')}
 							onChange={field.onChange}
