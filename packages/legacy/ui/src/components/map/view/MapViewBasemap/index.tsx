@@ -35,7 +35,7 @@ export interface MapViewBasemapProps {
 	/** Camera applied before the map first renders. */
 	initialViewState?: MapProps['initialViewState']
 	interactiveLayerIds?: string[]
-	layers: MapViewBasemapLayers
+	layers?: MapViewBasemapLayers
 	onClick?: (e: MapLayerMouseEvent) => void
 	onContextMenu?: (e: MapLayerMouseEvent) => void
 	onDrag?: (e: ViewStateChangeEvent) => void
@@ -100,6 +100,7 @@ export function MapViewBasemap({ children, cursor, id, initialViewState, interac
 	}, [mapViewContext.actions, onMouseEnter]);
 
 	const handleOnContextMenu = useCallback((event: MapLayerMouseEvent) => {
+		// eslint-disable-next-line no-console
 		console.log('Map Right Click', event.lngLat);
 		if (onContextMenu) onContextMenu(event);
 	}, [onContextMenu]);
