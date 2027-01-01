@@ -12,8 +12,8 @@ import { useVehiclesDetailVehicleId } from './use-vehicles-detail-vehicle-id';
 /* * */
 
 interface UseVehiclesDetailDataReturnType {
-	data: Vehicle
-	error: null | string
+	data: null | undefined | Vehicle
+	error: null | string | undefined
 	isLoading: boolean
 	isValidating: boolean
 	mutate: (newData?: ApiResponse<Vehicle>) => void
