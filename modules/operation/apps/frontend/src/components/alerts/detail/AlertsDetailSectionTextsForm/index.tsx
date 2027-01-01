@@ -34,7 +34,7 @@ export function AlertsDetailSectionTextsForm() {
 					name="title"
 					render={({ field, fieldState }) => (
 						<TextInput
-							disabled={!capabilities.editEnabled}
+							disabled={!capabilities?.editEnabled}
 							error={fieldState.error?.message}
 							label={t('alerts:create.summary.title.label')}
 							onBlur={field.onBlur}
@@ -49,7 +49,7 @@ export function AlertsDetailSectionTextsForm() {
 					name="description"
 					render={({ field, fieldState }) => (
 						<Textarea
-							disabled={!capabilities.editEnabled}
+							disabled={!capabilities?.editEnabled}
 							error={fieldState.error?.message}
 							label={t('alerts:create.summary.description.label')}
 							minRows={4}
@@ -86,7 +86,7 @@ export function AlertsDetailSectionTextsForm() {
 							onBlur={field.onBlur}
 							onChange={e => field.onChange(e.currentTarget.value)}
 							placeholder="https://www.cm-setubal.com/..."
-							readOnly={!capabilities.editEnabled}
+							readOnly={!capabilities?.editEnabled}
 							value={field.value ?? ''}
 						/>
 					)}
@@ -96,7 +96,7 @@ export function AlertsDetailSectionTextsForm() {
 
 			<Grid columns="ab" gap="lg">
 				<UploadImage
-					isDisabled={!capabilities.editEnabled}
+					isDisabled={!capabilities?.editEnabled}
 					isLoading={isLoadingAlertImage || status.isUpdatingImage || status.isDeletingImage}
 					label={t('alerts:detail.SectionTextsForm.fields.image.label')}
 					onDelete={actions.deleteImage}
