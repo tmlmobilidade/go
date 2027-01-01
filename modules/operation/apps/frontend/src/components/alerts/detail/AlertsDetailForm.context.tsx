@@ -84,7 +84,7 @@ export function AlertsDetailFormContextProvider({ children }: PropsWithChildren)
 			unblock();
 			alertsDetailMutate(response);
 			alertsListMutate();
-			router.push(PAGE_REGISTRY.operation.ALERTS_DETAIL(response.data?._id));
+			router.push(PAGE_REGISTRY.operation.ALERTS_DETAIL(response.data._id));
 		},
 	});
 
