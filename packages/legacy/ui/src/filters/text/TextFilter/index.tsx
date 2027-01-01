@@ -12,7 +12,7 @@ interface TextFilterProps {
 	description?: string
 	disabled?: boolean
 	label: string
-	onChange?: (value: string) => void
+	onChange: (value: string) => void
 	placeholder?: string
 	value?: null | string
 }
