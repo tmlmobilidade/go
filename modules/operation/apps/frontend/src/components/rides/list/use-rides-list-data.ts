@@ -116,7 +116,7 @@ export function useRidesListData(): UseRidesListDataReturnType {
 	// E. Return data
 
 	return useMemo(() => ({
-		data: ridesData,
+		data: ridesData ?? [],
 		error: error?.error,
 		isLoading,
 		isValidating,

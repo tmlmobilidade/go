@@ -3,6 +3,7 @@
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
 import { type MeUser } from '@tmlmobilidade/go-types-core';
 import { type ApiResponse } from '@tmlmobilidade/go-types-shared';
+import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { fetchApiData, useMeUser } from '@tmlmobilidade/ui';
 import { useCallback, useMemo, useState } from 'react';
 import { mutate as globalMutate } from 'swr';
@@ -50,6 +51,9 @@ export function useRidesFavoritesData(): UseRidesFavoritesDataReturnType {
 		const nextMeResponse = {
 			data: { ...meData, preferences: { ...meData.preferences, controller: { ...meData.preferences?.controller, favorite_rides: nextFavorites } } },
 			error: null,
+			generated_at: null,
+			status_code: '200',
+			timestamp: Dates.now('utc').unix_milliseconds,
 		} as ApiResponse<MeUser>;
 
 		try {
