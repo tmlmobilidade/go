@@ -29,7 +29,7 @@ export function GtfsValidationsApprove() {
 	// B. Handle actions
 
 	const { action: handleApproveGtfsValidation, isLoading: isLoadingGtfsValidationApprove } = useHandleAction({
-		fetchFn: async () => await fetchApiData<Plan>({ method: 'GET', url: API_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL_APPROVE(gtfsValidationData._id) }),
+		fetchFn: async () => await fetchApiData<Plan>({ method: 'GET', url: API_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL_APPROVE(gtfsValidationData?._id) }),
 		onSuccess: ({ data }) => {
 			if (!data?._id) return;
 			closeGtfsValidationsApproveModal();
@@ -44,33 +44,33 @@ export function GtfsValidationsApprove() {
 		<>
 
 			<Section alignItems="center" flexDirection="row" gap="lg">
-				<ProcessingStatusDisplay value={gtfsValidationData.processing_status} />
-				<ValidityStatusDisplay value={gtfsValidationData.validity_status} />
+				<ProcessingStatusDisplay value={gtfsValidationData?.processing_status} />
+				<ValidityStatusDisplay value={gtfsValidationData?.validity_status} />
 				<AgencyTag
 					agencyId={gtfsValidationData?.agency_id}
 					data={agenciesData}
 					showShortName
 				/>
-				<Label size="md" caps>{gtfsValidationData._id}</Label>
+				<Label size="md" caps>{gtfsValidationData?._id}</Label>
 			</Section>
 
 			<Divider />
 
-			{gtfsValidationData.gtfs_agency && (
+			{gtfsValidationData?.gtfs_agency && (
 				<>
 					<Section gap="sm">
 						<Label size="lg">agency.txt</Label>
-						<AgencyDisplay data={gtfsValidationData.gtfs_agency} />
+						<AgencyDisplay data={gtfsValidationData?.gtfs_agency} />
 					</Section>
 					<Divider />
 				</>
 			)}
 
-			{gtfsValidationData.gtfs_feed_info && (
+			{gtfsValidationData?.gtfs_feed_info && (
 				<>
 					<Section gap="sm">
 						<Label size="lg">feed_info.txt</Label>
-						<FeedInfoDisplay data={gtfsValidationData.gtfs_feed_info} />
+						<FeedInfoDisplay data={gtfsValidationData?.gtfs_feed_info} />
 					</Section>
 					<Divider />
 				</>
