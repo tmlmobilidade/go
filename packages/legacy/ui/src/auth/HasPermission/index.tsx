@@ -13,7 +13,7 @@ interface HasPermissionProps {
 
 interface ResourceKeyAndValue {
 	resourceKey: string
-	value: string | string[]
+	value: null | string | string[] | undefined
 }
 
 interface NoResourceKeyOrValue {
@@ -35,6 +35,8 @@ export function HasPermission({ action, children, fallback, resourceKey, scope, 
 
 	//
 	// B. Render components
+
+	if (!resourceKey) return;
 
 	if (!resourceKey && !value && meContext.actions.hasPermission(scope, action)) {
 		return <>{children}</>;
