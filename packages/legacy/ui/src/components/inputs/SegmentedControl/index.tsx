@@ -15,7 +15,7 @@ export interface SegmentedControlDataItem {
 
 /* * */
 
-export interface SegmentedControlProps extends Omit<MantineSegmentedControlProps, 'data'> {
+export interface SegmentedControlProps extends Omit<MantineSegmentedControlProps, 'data' | 'value'> {
 
 	/**
 	 * The data items to be displayed in the SegmentedControl component.
@@ -39,11 +39,16 @@ export interface SegmentedControlProps extends Omit<MantineSegmentedControlProps
 	 */
 	label?: ReactNode
 
+	/**
+	 * The current value of the segmented control.
+	 */
+	value?: null | string | undefined
+
 }
 
 /* * */
 
-export function SegmentedControl({ data, description, fullWidth, label, style, ...props }: SegmentedControlProps) {
+export function SegmentedControl({ data, description, fullWidth, label, style, value, ...props }: SegmentedControlProps) {
 	const segmentedControlStyle: CSSProperties = {
 		...(style as CSSProperties | undefined),
 		...(fullWidth ? { width: '100%' } : {}),
@@ -54,8 +59,9 @@ export function SegmentedControl({ data, description, fullWidth, label, style, .
 			{label && <p className={styles.label}>{label}</p>}
 			{description && <p className={styles.description}>{description}</p>}
 			<MantineSegmentedControl
-				data={data}
+				data={data ?? []}
 				style={segmentedControlStyle}
+				value={value ?? undefined}
 				{...props}
 			/>
 		</div>
