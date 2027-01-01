@@ -4,8 +4,6 @@ import { Image, Text } from '@mantine/core';
 import { Dropzone, FileWithPath, IMAGE_MIME_TYPE } from '@mantine/dropzone';
 import { IconPhotoCheck, IconPhotoPlus, IconX } from '@tabler/icons-react';
 import { Section, Surface } from '@tmlmobilidade/go-ui-components';
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { DeleteButton } from '../../../buttons';
 import { Loader } from '../../../loaders';
