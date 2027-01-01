@@ -40,7 +40,7 @@ export function useRidesDetailHashedTripData(): UseRidesDetailHashedTripDataRetu
 	// C. Return data
 
 	return useMemo(() => ({
-		data: data?.data,
+		data: data?.data ?? [],
 		error: error?.error,
 		isLoading,
 		isValidating,
