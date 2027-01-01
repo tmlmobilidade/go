@@ -20,7 +20,7 @@ interface UseStopsLocationsDataReturnType {
 	isLoading: boolean
 	/** Per slot, the divisions as select options, labelled `[osm_id] name`. */
 	options: Record<Slot, SelectDataItem[]>
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 const SLOTS: Slot[] = ['neighbourhood', 'primary', 'secondary', 'tertiary'];

@@ -20,7 +20,7 @@ interface UseAgenciesDataReturnType {
 	isValidating: boolean
 	mutate: KeyedMutator<ApiResponse<AgencyReference[]>>
 	options: SelectDataItem[]
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

@@ -17,7 +17,7 @@ interface UseFaresDetailDataReturnType {
 	isLoading: boolean
 	isValidating: boolean
 	mutate: KeyedMutator<ApiResponse<Fare>>
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

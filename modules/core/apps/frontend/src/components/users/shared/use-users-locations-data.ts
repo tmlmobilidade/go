@@ -12,7 +12,7 @@ import useSWR from 'swr';
 interface UseUsersLocationsDataReturnType {
 	error: null | string
 	options: TreeSelectDataItem[]
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

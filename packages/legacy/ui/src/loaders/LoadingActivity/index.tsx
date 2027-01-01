@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 interface LoadingActivityProps {
 	isLoading: boolean
 	isValidating: boolean
-	timestamp: null | UnixMilliseconds | UnixMilliseconds[]
+	timestamp: null | undefined | UnixMilliseconds | UnixMilliseconds[]
 }
 
 /* * */

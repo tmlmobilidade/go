@@ -16,7 +16,7 @@ interface UseLinesDataReturnType {
 	isValidating: boolean
 	linesByShortName: Map<string, HubV1ApiLine>
 	mutate: () => void
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

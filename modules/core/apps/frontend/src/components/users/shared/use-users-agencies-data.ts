@@ -13,7 +13,7 @@ import useSWR from 'swr';
 interface UseUsersAgenciesDataReturnType {
 	error: null | string
 	options: SelectDataItem[]
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /**

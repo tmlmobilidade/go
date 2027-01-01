@@ -17,7 +17,7 @@ interface UseRideAcceptanceDataReturnType {
 	isLoading: boolean
 	isValidating: boolean
 	mutate: (data?: ApiResponse<RideAcceptance>) => void
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

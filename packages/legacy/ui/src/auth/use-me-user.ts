@@ -15,7 +15,7 @@ interface UseMeUserReturnType {
 	isLoading: boolean
 	isValidating: boolean
 	mutate: (data?: ApiResponse<MeUser>) => void
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */
