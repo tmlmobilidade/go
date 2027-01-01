@@ -12,7 +12,7 @@ import { useRidesDetailRideId } from '../shared/use-rides-detail-ride-id';
 /* * */
 
 interface UseRideAcceptanceDataReturnType {
-	data: RideAcceptance | undefined
+	data: null | RideAcceptance | undefined
 	error: null | string
 	isLoading: boolean
 	isValidating: boolean

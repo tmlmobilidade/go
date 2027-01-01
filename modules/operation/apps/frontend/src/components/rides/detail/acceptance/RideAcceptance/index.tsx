@@ -64,8 +64,8 @@ export function RideAcceptance() {
 					<h1 className={styles.title}>{t('default:rides.acceptance.RideAcceptance.title')}</h1>
 					<Text c="var(--color-system-text-200)">
 						{t('default:rides.acceptance.RideAcceptance.line')} {ride.route_short_name}
-						{' · '}{dateFormat.format(Dates.fromOperationalDateInt(ride.operational_date, ride.timezone).unix_milliseconds)}
-						{' · '}{timeFormat.format(ride.start_time_scheduled)}–{timeFormat.format(ride.end_time_scheduled)}
+						{' · '}{dateFormat?.format(Dates.fromOperationalDateInt(ride.operational_date, ride.timezone).unix_milliseconds)}
+						{' · '}{timeFormat?.format(ride.start_time_scheduled)}–{timeFormat?.format(ride.end_time_scheduled)}
 					</Text>
 				</Section>
 				<Section alignItems="center" flexDirection="row" gap="sm" padding="none" width="auto">

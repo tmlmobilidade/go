@@ -117,7 +117,11 @@ export function RideAnalysisMap() {
 					},
 					properties: {
 						arrival_time: Dates
-							.fromUnixMilliseconds(fromOperationalDateTimeToUnixMilliseconds({ operational_date: rideData?.operational_date, operational_time: waypoint.arrival_time, timezone: rideData?.timezone }))
+							.fromUnixMilliseconds(fromOperationalDateTimeToUnixMilliseconds({
+								operational_date: rideData?.operational_date,
+								operational_time: waypoint.arrival_time,
+								timezone: rideData?.timezone,
+							}))
 							.setZone('local', 'offset_only')
 							.toFormat('dd/MM/yyyy HH:mm:ss'),
 						id: waypoint.stop_id,

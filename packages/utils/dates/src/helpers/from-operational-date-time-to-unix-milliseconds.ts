@@ -12,19 +12,19 @@ interface FromOperationalDateTimeToUnixMillisecondsParams {
 	 * The operational date to convert.
 	 * @example '20260101' or '2026-01-01'
 	 */
-	operational_date: OperationalDateInt
+	operational_date: null | OperationalDateInt | undefined
 
 	/**
 	 * The operational time to convert.
 	 * @example '23:00:00' or '26:30:00'
 	 */
-	operational_time: OperationalTime
+	operational_time: null | OperationalTime | undefined
 
 	/**
 	 * The timezone to use for the conversion.
 	 * @example 'Europe/Lisbon' or 'Spain/Madrid'
 	 */
-	timezone: TimezoneIdentified
+	timezone: null | TimezoneIdentified | undefined
 
 }
 
