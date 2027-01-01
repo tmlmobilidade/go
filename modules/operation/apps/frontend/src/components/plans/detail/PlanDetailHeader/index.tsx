@@ -72,7 +72,7 @@ export function PlanDetailHeader() {
 				<IconButton
 					icon={<IconRefresh />}
 					isDisabled={!planDetailContext.flags.canChangePlan}
-					onClick={() => openPlanChangeModal(planDetailContext.data.plan?._id)}
+					onClick={() => planDetailContext.data.plan?._id && openPlanChangeModal(planDetailContext.data.plan._id)}
 					tooltip="Alterar Plano"
 				/>
 			</HasPermission>
