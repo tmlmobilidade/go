@@ -20,9 +20,9 @@ export function ReferencesEditorRides() {
 	const { data: alertsRidesData, isLoading: alertsRidesLoading } = useAlertsRidesData();
 
 	const [viewMode, setViewMode] = useState<'all' | 'selected'>('all');
-	const [searchFilterValue, setSearchFilterValue] = useState<string>();
-	const [lineIdsFilterValue, setLineIdsFilterValue] = useState<string[]>();
-	const [stopIdsFilterValue, setStopIdsFilterValue] = useState<string[]>();
+	const [searchFilterValue, setSearchFilterValue] = useState<string>('');
+	const [lineIdsFilterValue, setLineIdsFilterValue] = useState<string[]>([]);
+	const [stopIdsFilterValue, setStopIdsFilterValue] = useState<string[]>([]);
 
 	//
 	// B. Transform data
@@ -31,7 +31,7 @@ export function ReferencesEditorRides() {
 		if (viewMode === 'all') return alertsRidesData;
 		else if (viewMode === 'selected') return referencesEditorContext.data.selected_references
 			.map(reference => alertsRidesData?.find(ride => ride._id === reference.parent_id))
-			.filter(Boolean);
+			.filter(r => r !== undefined && r !== null);
 		else return [];
 	}, [alertsRidesData, referencesEditorContext.data.selected_references, viewMode]);
 
