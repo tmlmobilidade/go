@@ -24,7 +24,9 @@ export function ValidationsDetailSectionFeedInfo() {
 	const handleDownload = async () => {
 		try {
 			// Open file.url in a new window
-			window.open(API_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL_FILE_DOWNLOAD(validationsDetailContext.data.validation?._id), '_blank');
+			if (validationsDetailContext.data.validation?._id) {
+				window.open(API_REGISTRY.operation.GTFS_VALIDATIONS_DETAIL_FILE_DOWNLOAD(validationsDetailContext.data.validation._id), '_blank');
+			}
 		} catch (error) {
 			const errorTitle = t('gtfs_validations:detail.ValidationsDetailSectionFeedInfo.download_error');
 			useToast.error({
