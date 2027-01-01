@@ -16,7 +16,7 @@ interface UseRidesDetailApexRefundsDataReturnType {
 	error: null | string
 	isLoading: boolean
 	isValidating: boolean
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */
@@ -41,7 +41,7 @@ export function useRidesDetailApexRefundsData(): UseRidesDetailApexRefundsDataRe
 	// C. Return data
 
 	return useMemo(() => ({
-		data: data?.data,
+		data: data?.data ?? [],
 		error: error?.error,
 		isLoading,
 		isValidating,

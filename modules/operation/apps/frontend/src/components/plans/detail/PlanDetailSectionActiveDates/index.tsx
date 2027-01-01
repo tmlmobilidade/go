@@ -21,7 +21,7 @@ export function PlanDetailSectionActiveDates() {
 
 	const canEdit = hasPermissionResource(meContext.data?.permissions, {
 		requiredPermission: { action: 'update_feed_info_dates', scope: 'plans' },
-		requiredValue: planDetailContext.data.plan.agency_id ?? '',
+		requiredValue: planDetailContext.data.plan?.agency_id ?? '',
 		resourceKey: 'agency_ids',
 	});
 

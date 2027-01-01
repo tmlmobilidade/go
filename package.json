@@ -8,7 +8,7 @@
 	"type": "module",
 	"main": "./dist/index.js",
 	"scripts": {
-		"build": "turbo run build",
+		"build": "turbo run build --continue",
 		"build:apex": "turbo run build --filter=@tmlmobilidade/go-apex-*",
 		"build:apex:pcgi-stream": "turbo run build --filter=@tmlmobilidade/go-apex-pcgi-stream",
 		"build:apex:pcgi-sync": "turbo run build --filter=@tmlmobilidade/go-apex-pcgi-sync",
@@ -190,7 +190,7 @@
 		"prd:tracker:pt-tmp-unir": "npm run build:tracker:pckg && npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-tracker-pt-tmp-unir-*",
 		"prd:tracker:rawdb-sync": "npm run build:tracker:pckg && npm run repo:load-env-prd -- turbo run dev --filter=@tmlmobilidade/go-tracker-rawdb-sync",
 
-		"repo:build": "turbo build --filter=./packages/**/* --filter=./modules/**/packages/**/* --filter=./cli/**/*",
+		"repo:build": "turbo build --continue --filter=./packages/**/* --filter=./modules/**/packages/**/* --filter=./cli/**/*",
 		"repo:check": "npm run repo:check:skills && npm run repo:check:architecture && node --test .agents/scripts/*.test.mjs",
 		"repo:check:architecture": "node .agents/scripts/check-architecture.mjs",
 		"repo:check:skills": "node .agents/scripts/check-skills.mjs",
@@ -211,7 +211,7 @@
 		"@typescript/native": "npm:typescript@7.1.2",
 		"husky": "9.1.7",
 		"marked": "18.4.5",
-		"turbo": "2.11.18",
+		"turbo": "2.11.19",
 		"typescript": "npm:@typescript/typescript6@6.0.2",
 		"yaml": "2.9.1"
 	},

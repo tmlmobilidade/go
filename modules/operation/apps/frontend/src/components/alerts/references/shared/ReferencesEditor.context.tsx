@@ -9,15 +9,15 @@ import { createContext, type PropsWithChildren, useCallback, useContext, useMemo
 /* * */
 
 export interface ReferencesEditorContextProps {
-	activePeriodEndDate: undefined | UnixMilliseconds
-	activePeriodStartDate: undefined | UnixMilliseconds
+	activePeriodEndDate: null | undefined | UnixMilliseconds
+	activePeriodStartDate: null | undefined | UnixMilliseconds
 	enabledReferenceTypes: AlertReferenceType[]
 	onChangeReferences: (references: AlertReference[]) => void
 	onChangeReferenceType: (type: AlertReferenceType) => void
 	readonly?: boolean
-	selectedAgencyId: string
+	selectedAgencyId: null | string | undefined
 	selectedReferences: AlertReference[]
-	selectedReferenceType: AlertReferenceType
+	selectedReferenceType: AlertReferenceType | null | undefined
 };
 
 interface ReferencesEditorContextState {
@@ -30,11 +30,11 @@ interface ReferencesEditorContextState {
 		updateReference: (index: number, field: 'child_ids' | 'parent_id', value: string | string[]) => void
 	}
 	data: {
-		active_period_end_date: UnixMilliseconds
-		active_period_start_date: UnixMilliseconds
+		active_period_end_date: null | undefined | UnixMilliseconds
+		active_period_start_date: null | undefined | UnixMilliseconds
 		enabled_reference_types: AlertReferenceType[]
-		selected_agency_id: string
-		selected_reference_type: AlertReferenceType
+		selected_agency_id: null | string | undefined
+		selected_reference_type: AlertReferenceType | null | undefined
 		selected_references: AlertReference[]
 	}
 	flags: {

@@ -42,12 +42,12 @@ export function GtfsValidationsDetailHeader() {
 				action: PermissionCatalog.all.gtfs_validations.actions.update_processing_status,
 				resource_key: 'agency_ids',
 				scope: PermissionCatalog.all.gtfs_validations.scope,
-				value: validationsDetailContext.data.validation.agency_id,
+				value: validationsDetailContext.data.validation?.agency_id,
 			},
 		]);
 	}, [
 		meContext.data.permissions,
-		validationsDetailContext.data.validation.agency_id,
+		validationsDetailContext.data.validation?.agency_id,
 	]);
 
 	//
@@ -90,10 +90,10 @@ export function GtfsValidationsDetailHeader() {
 					action={PermissionCatalog.all.gtfs_validations.actions.request_approval}
 					resourceKey="agency_ids"
 					scope={PermissionCatalog.all.gtfs_validations.scope}
-					value={validationsDetailContext.data.validation.agency_id}
+					value={validationsDetailContext.data.validation?.agency_id}
 				>
 					<Button
-						disabled={validationsDetailContext.flags.loading || validationsDetailContext.data.validation.notification_sent}
+						disabled={validationsDetailContext.flags.loading || validationsDetailContext.data.validation?.notification_sent}
 						label="Pedir aprovação"
 						onClick={openGtfsValidationsRequestApprovalModal}
 						variant="secondary"
@@ -106,7 +106,7 @@ export function GtfsValidationsDetailHeader() {
 					action={PermissionCatalog.all.plans.actions.create}
 					resourceKey="agency_ids"
 					scope={PermissionCatalog.all.plans.scope}
-					value={validationsDetailContext.data.validation.agency_id}
+					value={validationsDetailContext.data.validation?.agency_id}
 				>
 					<Button
 						disabled={validationsDetailContext.flags.loading}

@@ -10,7 +10,7 @@ import useSWR from 'swr';
 
 import { useMePermissions, useMeUser } from '../../../auth';
 import { fetchApiData } from '../../../fetch';
-import { toAgencySelectItem } from '../../../filters/list/to-agency-select-item';
+import { toAgencySelectItem } from '../../../filters/list/utils/to-agency-select-item';
 import { useAgenciesData } from '../../../hooks/use-data/use-agencies-data';
 import { type CalendarScheduleEventType, type CalendarScheduleSources } from '../utils/calendar-schedule-events';
 
@@ -78,7 +78,7 @@ export function useCalendarScheduleData(selectedAgencyId: null | string): UseCal
 			scope: scopes.year_periods.scope,
 			values: selectedAgencyId ? [selectedAgencyId] : [],
 		}));
-		const filterRecords = <T extends { agency_ids?: string[] }>(records: T[] | undefined, scope: Permission['scope']): T[] => {
+		const filterRecords = <T extends { agency_ids?: string[] }>(records: null | T[] | undefined, scope: Permission['scope']): T[] => {
 			// Filtering must not depend on the optional agency-label lookup.
 			const allowed = new Set(filterPermissionResourceValues({
 				action: 'read',

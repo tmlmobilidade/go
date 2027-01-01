@@ -17,7 +17,7 @@ interface UsePeriodsDetailDataReturnType {
 	isLoading: boolean
 	isValidating: boolean
 	mutate: KeyedMutator<ApiResponse<YearPeriod>>
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

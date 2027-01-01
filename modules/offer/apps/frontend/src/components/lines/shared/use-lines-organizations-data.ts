@@ -18,7 +18,7 @@ interface UseLinesOrganizationsDataReturnType {
 	isValidating: boolean
 	mutate: KeyedMutator<ApiResponse<OrganizationFilter[]>>
 	options: SelectDataItem[]
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

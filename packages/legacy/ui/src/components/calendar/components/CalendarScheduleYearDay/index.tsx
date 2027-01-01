@@ -29,9 +29,9 @@ export function CalendarScheduleYearDay({ date, events, locale, onEventClick, pe
 	// A. Setup variables
 
 	const scheduleEvents = events.filter((event): event is ScheduleEventData<CalendarSchedulePayload> => isCalendarSchedulePayload(event.payload));
-	const summaryEvents = scheduleEvents.filter(event => event.payload.type !== 'rule-impact');
-	const periodEvents = summaryEvents.filter(event => event.payload.type === 'period');
-	const indicatorEvents = summaryEvents.filter(event => event.payload.type !== 'period');
+	const summaryEvents = scheduleEvents.filter(event => event.payload?.type !== 'rule-impact');
+	const periodEvents = summaryEvents.filter(event => event.payload?.type === 'period');
+	const indicatorEvents = summaryEvents.filter(event => event.payload?.type !== 'period');
 	const periodColors = [...new Set(periodEvents.map(event => event.color || '#3b82f6'))];
 	const periodBackground = periodColors.length > 1
 		? `linear-gradient(135deg, ${periodColors.map((color, index) => `color-mix(in srgb, ${color}, transparent var(--period-transparency)) ${index * 100 / periodColors.length}% ${(index + 1) * 100 / periodColors.length}%`).join(', ')})`
@@ -59,7 +59,7 @@ export function CalendarScheduleYearDay({ date, events, locale, onEventClick, pe
 						<span
 							key={event.id}
 							className={styles.indicator}
-							data-type={event.payload.type}
+							data-type={event.payload?.type}
 						/>
 					))}
 				</span>

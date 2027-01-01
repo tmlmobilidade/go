@@ -25,11 +25,11 @@ interface PlanDetailContextState extends DetailContextStateTemplate {
 		setApexFileUpload: (file: File | null) => void
 	}
 	data: {
-		apex_file: Attachment | null
+		apex_file: Attachment | null | undefined
 		form: UseFormReturnType<UpdatePlanDto>
 		id: string
-		operation_gtfs: Attachment | null
-		operation_gtfs_normalized: Attachment | null
+		operation_gtfs: Attachment | null | undefined
+		operation_gtfs_normalized: Attachment | null | undefined
 		plan: null | Plan
 		user: null | User
 	}
@@ -246,7 +246,7 @@ export const PlanDetailContextProvider = ({ children }: PropsWithChildren) => {
 			canDelete,
 			canLock,
 			canSave,
-			error: planError && new Error(planError || 'Failed to load plan'),
+			error: planError ? new Error(planError) : undefined,
 			isDeleting,
 			isLoading: planLoading || operationGtfsLoading || operationGtfsNormalizedLoading,
 			isLocking,

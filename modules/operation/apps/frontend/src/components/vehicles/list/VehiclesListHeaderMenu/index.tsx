@@ -4,7 +4,7 @@ import { openVehiclesCreateModal } from '@/components/vehicles/create/VehiclesCr
 import { openVehiclesImportModal } from '@/components/vehicles/import/VehiclesImport.modal';
 import { IconPlus, IconUpload } from '@tabler/icons-react';
 import { hasPermission, PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
-import { ToolbarActions, useMePermissions } from '@tmlmobilidade/ui';
+import { ToolbarActions, type ToolbarActionsItemType, useMePermissions } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -24,7 +24,7 @@ export function VehiclesListHeaderMenu() {
 	// B. Transform data
 
 	const menuActions = useMemo(() => {
-		const actions = [];
+		const actions: ToolbarActionsItemType[] = [];
 
 		if (hasPermission(mePermissions, {
 			action: PermissionCatalog.all.vehicles.actions.create,

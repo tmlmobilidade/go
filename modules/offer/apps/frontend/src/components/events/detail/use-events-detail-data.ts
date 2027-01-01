@@ -17,7 +17,7 @@ interface UseEventsDetailDataReturnType {
 	isLoading: boolean
 	isValidating: boolean
 	mutate: KeyedMutator<ApiResponse<Event>>
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

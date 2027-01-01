@@ -16,7 +16,7 @@ interface UseVehiclesPositionsDataReturnType {
 	geoJson: GeoJSON.FeatureCollection<GeoJSON.Point, GeoJSON.GeoJsonProperties> | undefined
 	isLoading: boolean
 	isValidating: boolean
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /**
@@ -51,7 +51,7 @@ export function useVehiclesPositionsData(): UseVehiclesPositionsDataReturnType {
 	// D. Return value
 
 	return useMemo(() => ({
-		data: data?.data,
+		data: data?.data ?? [],
 		error: error?.error,
 		geoJson,
 		isLoading,

@@ -69,6 +69,7 @@ export function AlertsDetailFormContextProvider({ children }: PropsWithChildren)
 	const { action: handleUpdate, isLoading: isUpdating } = useHandleAction({
 		fetchFn: async () => await fetchApiData<Alert>({ body: form.getValues(), method: 'PUT', url: API_REGISTRY.operation.ALERTS_DETAIL_UPDATE(alertId) }),
 		onSuccess: (response) => {
+			if (!response.data) return;
 			form.reset(response.data);
 			alertsDetailMutate(response);
 			alertsListMutate();
@@ -78,6 +79,7 @@ export function AlertsDetailFormContextProvider({ children }: PropsWithChildren)
 	const { action: handleDuplicate, isLoading: isDuplicating } = useHandleAction({
 		fetchFn: async () => await fetchApiData<Alert>({ body: form.getValues(), method: 'POST', url: API_REGISTRY.operation.ALERTS_DETAIL_DUPLICATE(alertId) }),
 		onSuccess: (response) => {
+			if (!response.data) return;
 			form.reset(response.data);
 			unblock();
 			alertsDetailMutate(response);

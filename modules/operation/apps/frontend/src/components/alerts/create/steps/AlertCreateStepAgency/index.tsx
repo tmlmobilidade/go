@@ -1,7 +1,6 @@
 'use client';
 
 import { useAlertsAgenciesData } from '@/components/alerts/shared/use-alerts-agencies-data';
-import { type Alert } from '@tmlmobilidade/go-types-operation';
 import { PermissionCatalog } from '@tmlmobilidade/go-types-permissions';
 import { Label, Section, Select } from '@tmlmobilidade/go-ui-components';
 import { Grid, openConfirmModal, StandardFormController } from '@tmlmobilidade/ui';
@@ -28,7 +27,8 @@ export function AlertCreateStepAgency() {
 	//
 	// B. Handle actions
 
-	const handleChangeAgencyId = (value: Alert['agency_id'], fieldOnChange: (v: Alert['agency_id']) => void) => {
+	const handleChangeAgencyId = (value: null | string, fieldOnChange: (v: string) => void) => {
+		if (!value) return;
 		if (alertsCreateForm.getValues('references')?.length > 0) {
 			openConfirmModal({
 				cancelProps: { variant: 'danger' },

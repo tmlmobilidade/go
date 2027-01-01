@@ -40,10 +40,10 @@ export function PlanDetailHeader() {
 
 			<CloseButton onClick={handleClose} type="close" />
 
-			<IdTag id={planDetailContext.data.plan._id} copyOnClick />
+			<IdTag id={planDetailContext.data.plan?._id} copyOnClick />
 
 			<AgencyTag
-				agencyId={planDetailContext.data.plan.agency_id}
+				agencyId={planDetailContext.data.plan?.agency_id}
 				data={agenciesData}
 				showShortName
 			/>
@@ -54,7 +54,7 @@ export function PlanDetailHeader() {
 				action={PermissionCatalog.all.plans.actions.update}
 				resourceKey="agency_ids"
 				scope={PermissionCatalog.all.plans.scope}
-				value={planDetailContext.data.plan.agency_id}
+				value={planDetailContext.data.plan?.agency_id}
 			>
 				<UpdateButton
 					isDisabled={!planDetailContext.flags.canSave}
@@ -67,12 +67,12 @@ export function PlanDetailHeader() {
 				action={PermissionCatalog.all.plans.actions.update_gtfs_plan}
 				resourceKey="agency_ids"
 				scope={PermissionCatalog.all.plans.scope}
-				value={planDetailContext.data.plan.agency_id}
+				value={planDetailContext.data.plan?.agency_id}
 			>
 				<IconButton
 					icon={<IconRefresh />}
 					isDisabled={!planDetailContext.flags.canChangePlan}
-					onClick={() => openPlanChangeModal(planDetailContext.data.plan._id)}
+					onClick={() => planDetailContext.data.plan?._id && openPlanChangeModal(planDetailContext.data.plan._id)}
 					tooltip="Alterar Plano"
 				/>
 			</HasPermission>
@@ -81,7 +81,7 @@ export function PlanDetailHeader() {
 				action={PermissionCatalog.all.plans.actions.lock}
 				resourceKey="agency_ids"
 				scope={PermissionCatalog.all.plans.scope}
-				value={planDetailContext.data.plan.agency_id}
+				value={planDetailContext.data.plan?.agency_id}
 			>
 				<LockButton
 					isDisabled={!planDetailContext.flags.canLock}
@@ -95,7 +95,7 @@ export function PlanDetailHeader() {
 				action={PermissionCatalog.all.plans.actions.delete}
 				resourceKey="agency_ids"
 				scope={PermissionCatalog.all.plans.scope}
-				value={planDetailContext.data.plan.agency_id}
+				value={planDetailContext.data.plan?.agency_id}
 			>
 				<DeleteButton
 					confirmMessage="Tem a certeza que pretende eliminar este plano? O plano ficará indisponível para utilização futura."

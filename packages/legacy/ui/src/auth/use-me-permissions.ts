@@ -15,7 +15,7 @@ interface UseMePermissionsReturnType {
 	isLoading: boolean
 	isValidating: boolean
 	mutate: (data?: ApiResponse<Permission[]>) => void
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

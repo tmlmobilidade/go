@@ -59,7 +59,7 @@ export function getPageMetadata(pageName: string = ''): Metadata {
 		applicationName: 'GO',
 		description: 'Gestão Inteligente da Mobilidade',
 		icons: iconUrl,
-		metadataBase: getModuleConfig(process.env.NEXT_PUBLIC_MODULE_TAG, 'frontend_url'),
+		metadataBase: getModuleConfig(process.env.NEXT_PUBLIC_MODULE_TAG ?? 'root', 'frontend_url'),
 		openGraph: {
 			alternateLocale: ['en', 'es'],
 			description: 'O GO é uma plataforma aberta para gerir redes de transporte público de forma ágil e disponibilizar aos passageiros informação atualizada e em tempo real.',

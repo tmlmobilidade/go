@@ -17,7 +17,7 @@ interface UseAgenciesDetailDataReturnType {
 	isLoading: boolean
 	isValidating: boolean
 	mutate: (newData?: ApiResponse<Agency>) => void
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

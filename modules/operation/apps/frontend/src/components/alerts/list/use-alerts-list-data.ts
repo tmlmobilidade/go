@@ -1,7 +1,7 @@
 'use client';
 
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { type AlertsListFilters, type AlertsListItem } from '@tmlmobilidade/go-operation-pckg-types';
+import { type AlertsListFilters, AlertsListFiltersSchema, type AlertsListItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData, useSearch } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
@@ -24,7 +24,7 @@ interface UseAlertsListDataReturnType {
 	isLoading: boolean
 	isValidating: boolean
 	mutate: () => void
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */
@@ -47,17 +47,19 @@ export function useAlertsListData(): UseAlertsListDataReturnType {
 	//
 	// B. Transform data
 
-	const query = useMemo<AlertsListFilters>(() => ({
-		active_period_filter_end: filterActivePeriod.value_end,
-		active_period_filter_start: filterActivePeriod.value_start,
-		agency_ids: filterAgency.value,
-		causes: filterCause.value,
-		effects: filterEffect.value,
-		publish_date_filter_end: filterPublishDate.value_end,
-		publish_date_filter_start: filterPublishDate.value_start,
-		publish_status: filterPublishStatus.value,
-		reference_type: filterReferenceType.value,
-	}), [filterAgency.value, filterPublishStatus.value, filterReferenceType.value, filterCause.value, filterEffect.value, filterActivePeriod.value_end, filterActivePeriod.value_start, filterPublishDate.value_end, filterPublishDate.value_start]);
+	const query = useMemo<AlertsListFilters>(() => {
+		return AlertsListFiltersSchema.parse({
+			active_period_filter_end: filterActivePeriod.value_end,
+			active_period_filter_start: filterActivePeriod.value_start,
+			agency_ids: filterAgency.value,
+			causes: filterCause.value,
+			effects: filterEffect.value,
+			publish_date_filter_end: filterPublishDate.value_end,
+			publish_date_filter_start: filterPublishDate.value_start,
+			publish_status: filterPublishStatus.value,
+			reference_type: filterReferenceType.value,
+		});
+	}, [filterAgency.value, filterPublishStatus.value, filterReferenceType.value, filterCause.value, filterEffect.value, filterActivePeriod.value_end, filterActivePeriod.value_start, filterPublishDate.value_end, filterPublishDate.value_start]);
 
 	//
 	// C. Fetch data

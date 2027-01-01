@@ -23,6 +23,8 @@ export function RidesListCellDurationObserved({ endTimeObserved, endTimeSchedule
 	// A. Transform data
 
 	const variantValue = useMemo(() => {
+		// Skip if dates are null
+		if (!endTimeObserved || !startTimeObserved || !endTimeScheduled || !startTimeScheduled) return 'muted';
 		// 5 minutes margin for duration difference
 		const margin = 300_000;
 		// Calculate the duration difference

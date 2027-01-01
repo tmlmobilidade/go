@@ -7,7 +7,7 @@ import { Indicator } from '@tmlmobilidade/go-ui-components';
 
 interface SeenStatusDisplayProps {
 	status?: null | SeenStatus
-	tooltip?: string
+	tooltip?: null | string
 }
 
 /* * */

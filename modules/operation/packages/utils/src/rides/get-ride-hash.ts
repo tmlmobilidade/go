@@ -1,6 +1,6 @@
 /* * */
 
-import { type HashableRide, HashableRideSchema, type Ride, type RideHash, RideHashSchema } from '@tmlmobilidade/go-types-operation';
+import { type HashableRide, HashableRideSchema, type Ride } from '@tmlmobilidade/go-types-operation';
 import { createHash } from 'node:crypto';
 
 /**
@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
  * @param rideData The hashable ride data to hash or the full ride object itself.
  * @returns The hash value of the ride.
  */
-export function getRideHash(rideData: HashableRide | Ride): RideHash {
+export function getRideHash(rideData: HashableRide | Ride): string {
 	//
 
 	//
@@ -23,5 +23,5 @@ export function getRideHash(rideData: HashableRide | Ride): RideHash {
 		.update(JSON.stringify(hashableRide))
 		.digest('hex');
 
-	return RideHashSchema.parse(hashValue);
+	return hashValue;
 }

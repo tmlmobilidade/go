@@ -9,13 +9,15 @@ import { Tooltip } from '@tmlmobilidade/go-ui-components';
 interface LockButtonProps {
 	isDisabled?: boolean
 	isLoading?: boolean
-	isLocked: boolean
-	onClick: () => void
+	isLocked: boolean | undefined
+	onClick: (() => void) | undefined
 	tooltip?: string
 }
 
-/* * */
-
+/**
+ * A button component that represents a lock state.
+ * It can be either locked or unlocked and triggers an action when clicked.
+ */
 export function LockButton({ isDisabled, isLoading, isLocked, onClick, tooltip }: LockButtonProps) {
 	//
 
@@ -23,9 +25,11 @@ export function LockButton({ isDisabled, isLoading, isLocked, onClick, tooltip }
 	// A. Handle actions
 
 	const handleClick = () => {
+		// Skip if onClick is not provided
+		if (!onClick) return;
 		// If the button is loading or in read-only mode,
 		// do not trigger the onClick action
-		if (isLoading || isDisabled) return;
+		if (isLoading || isDisabled || isLocked === undefined) return;
 		// Trigger the onClick action
 		onClick();
 	};
@@ -44,7 +48,7 @@ export function LockButton({ isDisabled, isLoading, isLocked, onClick, tooltip }
 					<ActionIcon
 						aria-label={tooltip ?? 'Desbloquear'}
 						color="var(--color-status-success-primary)"
-						disabled={isDisabled}
+						disabled={isDisabled || isLocked === undefined || !onClick}
 						loading={isLoading}
 						onClick={handleClick}
 						variant="subtle"
@@ -64,7 +68,7 @@ export function LockButton({ isDisabled, isLoading, isLocked, onClick, tooltip }
 		>
 			<ActionIcon
 				aria-label={tooltip ?? 'Bloquear'}
-				disabled={isDisabled}
+				disabled={isDisabled || isLocked === undefined || !onClick}
 				loading={isLoading}
 				onClick={handleClick}
 				variant="default"

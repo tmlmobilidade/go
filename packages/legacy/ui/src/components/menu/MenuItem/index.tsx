@@ -35,29 +35,26 @@ export function MenuItem({
 	target,
 	title,
 }: MenuItemProps) {
-	return (
-		<Menu.Item
-			color={color}
-			component={href ? Link : 'button'}
-			disabled={disabled}
-			href={href}
-			leftSection={leftSection}
-			onClick={onClick}
-			rel={rel}
-			rightSection={rightSection}
-			target={target}
-		>
-			<Stack gap={0}>
-				<Text c={color} fw={700} size="sm">
-					{title}
-				</Text>
+	const itemProps = { color, disabled, leftSection, onClick, rightSection };
+	const content = (
+		<Stack gap={0}>
+			<Text c={color} fw={700} size="sm">
+				{title}
+			</Text>
 
-				{description && (
-					<Text c={color} size="xs">
-						{description}
-					</Text>
-				)}
-			</Stack>
+			{description && (
+				<Text c={color} size="xs">
+					{description}
+				</Text>
+			)}
+		</Stack>
+	);
+
+	if (!href) return <Menu.Item {...itemProps}>{content}</Menu.Item>;
+
+	return (
+		<Menu.Item {...itemProps} component={Link} href={href} rel={rel} target={target}>
+			{content}
 		</Menu.Item>
 	);
 }

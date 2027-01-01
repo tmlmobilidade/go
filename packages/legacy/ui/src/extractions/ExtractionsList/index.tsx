@@ -29,7 +29,7 @@ export function ExtractionsList() {
 		{
 			accessor: 'lock',
 			render: item => <ExtractionsListActionLock extractionItem={item} />,
-			title: null,
+			title: '',
 			width: 60,
 		},
 		{
@@ -59,13 +59,13 @@ export function ExtractionsList() {
 		{
 			accessor: 'reload',
 			render: item => <ExtractionsListActionReload extractionItem={item} />,
-			title: null,
+			title: '',
 			width: 70,
 		},
 		{
 			accessor: 'remove',
 			render: item => <ExtractionsListActionDelete extractionItem={item} />,
-			title: null,
+			title: '',
 			width: 70,
 		},
 	];

@@ -14,7 +14,7 @@ interface UseUsersOrganizationsDataReturnType {
 	error: null | string
 	ids: string[]
 	options: SelectDataItem[]
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /**

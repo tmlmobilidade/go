@@ -14,7 +14,7 @@ import { useAlertsStopsData } from '../use-alerts-stops-data';
 interface ReferencesEditorStopsItemProps {
 	index: number
 	onRemoveReference: (index: number) => void
-	onUpdateReference: (index: number, field: 'child_ids' | 'parent_id', value: string | string[]) => void
+	onUpdateReference: (index: number, field: 'child_ids' | 'parent_id', value: null | string | string[] | undefined) => void
 	reference: Alert['references'][number]
 }
 

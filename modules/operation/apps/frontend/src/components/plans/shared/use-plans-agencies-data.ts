@@ -16,7 +16,7 @@ interface PlansAgenciesDataReturnType {
 	ids: string[]
 	isLoading: boolean
 	options: SelectDataItem[]
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /**
@@ -35,8 +35,14 @@ export function usePlansAgenciesData(): PlansAgenciesDataReturnType {
 		refreshInterval: 300_000, // 5 minutes
 	});
 
+	const plansAgenciesAsSelectOptions = useMemo(() => {
+		return [...data?.data ?? []]
+			.sort((a, b) => a.name.localeCompare(b.name))
+			.map(toAgencySelectItem);
+	}, [data?.data]);
+
 	//
-	// B. Return agency IDs and selector options
+	// B. Return data
 
 	return useMemo(() => {
 		const agencies = data?.data ?? [];
@@ -45,7 +51,7 @@ export function usePlansAgenciesData(): PlansAgenciesDataReturnType {
 			error: data?.error ?? error?.message ?? null,
 			ids: agencies.map(agency => agency._id),
 			isLoading,
-			options: agencies.map(toAgencySelectItem),
+			options: plansAgenciesAsSelectOptions,
 			timestamp: data?.timestamp ?? null,
 		};
 	}, [data, error, isLoading]);

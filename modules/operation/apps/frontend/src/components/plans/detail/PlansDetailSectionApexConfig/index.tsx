@@ -66,7 +66,7 @@ export function PlansDetailSectionApexConfig() {
 						<FileItem
 							fileName={planDetailContext.data.apex_file.name}
 							fileType={planDetailContext.data.apex_file.type}
-							onDelete={hasPermissionDeleteApexFile && planDetailContext.actions.deleteApexFile}
+							onDelete={hasPermissionDeleteApexFile ? planDetailContext.actions.deleteApexFile : undefined}
 							onDownload={handleDownload}
 						/>
 						<HasPermission

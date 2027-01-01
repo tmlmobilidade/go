@@ -23,7 +23,7 @@ export class SshTunnel {
 	private _server: Server | undefined;
 	private config: SshConfig;
 	private onDisconnect?: () => void;
-	private options: SshTunnelOptions;
+	private options?: SshTunnelOptions;
 	private retries = 0;
 
 	constructor(config: SshConfig, options?: SshTunnelOptions, onDisconnect?: () => void) {

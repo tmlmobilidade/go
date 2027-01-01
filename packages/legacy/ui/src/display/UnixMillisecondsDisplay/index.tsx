@@ -31,7 +31,7 @@ interface UnixMillisecondsDisplayProps {
 	 * The UnixMilliseconds to display, in milliseconds
 	 * @example 1718534400000
 	 */
-	value: UnixMilliseconds
+	value?: null | UnixMilliseconds
 }
 
 /* * */

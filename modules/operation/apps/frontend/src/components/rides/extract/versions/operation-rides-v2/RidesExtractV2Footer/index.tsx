@@ -25,7 +25,7 @@ export function RidesExtractV2Footer() {
 		<Toolbar>
 			<Spacer />
 			<Button
-				disabled={!capabilities.createEnabled}
+				disabled={!capabilities?.createEnabled}
 				icon={<IconFileDownload size={20} />}
 				label={t('default:rides.extract.RidesExtractV2Footer.button.label')}
 				loading={status.isCreating}

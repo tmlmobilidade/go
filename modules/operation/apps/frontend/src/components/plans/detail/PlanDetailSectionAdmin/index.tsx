@@ -30,7 +30,7 @@ export function PlanDetailSectionAdmin() {
 				<Surface variant="primary" elevated>
 					<Section gap="sm">
 						<Label caps>Plan Unique Hash</Label>
-						<IdTag id={planDetailContext.data.plan.hash || 'N/A'} copyOnClick />
+						<IdTag id={planDetailContext.data.plan?.hash || 'N/A'} copyOnClick />
 					</Section>
 				</Surface>
 

@@ -6,19 +6,16 @@ import { useEffect, useState } from 'react';
 
 /* * */
 
-export interface TextInputProps extends MantineTextInputProps {
-	/**
-	 * The `key` prop is required to ensure correct re-mounting behavior.
-	 * Use the `form.key('fieldName')` method to generate a unique key based on the form state.
-	 */
-	key?: string
+export interface TextInputProps extends Omit<MantineTextInputProps, 'maxLength' | 'value'> {
+	maxLength?: null | number
 	tooltip?: string
 	validation?: RegExp
+	value?: MantineTextInputProps['value'] | null
 }
 
 /* * */
 
-export function TextInput({ error, validation, value, ...props }: TextInputProps) {
+export function TextInput({ error, maxLength, validation, value, ...props }: TextInputProps) {
 	//
 
 	//
@@ -36,7 +33,7 @@ export function TextInput({ error, validation, value, ...props }: TextInputProps
 			const isValid = validation.test(value.toString());
 			setIsValid(isValid);
 		}
-	}, [value]);
+	}, [error, validation, value]);
 
 	//
 	// C. Render components
@@ -57,11 +54,10 @@ export function TextInput({ error, validation, value, ...props }: TextInputProps
 	return (
 		<MantineTextInput
 			error={error ? error : isValid ? '' : error}
+			maxLength={maxLength ?? undefined}
 			rightSection={props.tooltip && renderTooltip(props.tooltip)}
-			value={value}
+			value={value === null ? '' : value}
 			{...props}
 		/>
 	);
-
-	//
 }

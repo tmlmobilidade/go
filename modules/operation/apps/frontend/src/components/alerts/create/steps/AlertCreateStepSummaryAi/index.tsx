@@ -1,6 +1,6 @@
 /* * */
 
-import { type AlertsComposeRequest } from '@tmlmobilidade/go-operation-pckg-types';
+import { type AlertsComposeRequest, AlertsComposeRequestSchema } from '@tmlmobilidade/go-operation-pckg-types';
 import { hasPermissionResource } from '@tmlmobilidade/go-types-permissions';
 import { Inline, Label, Section, Surface } from '@tmlmobilidade/go-ui-components';
 import { Divider, LoadingThinking, StandardFormController, Switch, Text, TextInput, useDebouncedValue, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
@@ -41,16 +41,20 @@ export function AlertCreateStepSummaryAi() {
 	//
 	// B. Transform data
 
-	const requestBody = useMemo<AlertsComposeRequest>(() => ({
-		active_period_end_date: activePeriodEndDateValue,
-		active_period_start_date: activePeriodStartDateValue,
-		agency_id: agencyIdValue,
-		cause: causeValue,
-		effect: effectValue,
-		reference_type: referenceTypeValue,
-		references: referencesValue,
-		user_instructions: debouncedUserInstructions,
-	}), [agencyIdValue, activePeriodEndDateValue, activePeriodStartDateValue, causeValue, effectValue, referenceTypeValue, referencesValue, debouncedUserInstructions]);
+	const requestBody = useMemo<AlertsComposeRequest | null>(() => {
+		const parseResult = AlertsComposeRequestSchema.safeParse({
+			active_period_end_date: activePeriodEndDateValue,
+			active_period_start_date: activePeriodStartDateValue,
+			agency_id: agencyIdValue,
+			cause: causeValue,
+			effect: effectValue,
+			reference_type: referenceTypeValue,
+			references: referencesValue,
+			user_instructions: debouncedUserInstructions,
+		});
+		if (!parseResult.success) return null;
+		return parseResult.data;
+	}, [agencyIdValue, activePeriodEndDateValue, activePeriodStartDateValue, causeValue, effectValue, referenceTypeValue, referencesValue, debouncedUserInstructions]);
 
 	const { data: composeData, isLoading: isLoadingComposeData, isValidating: isValidatingComposeData } = useAlertsComposeData(requestBody);
 
@@ -95,6 +99,8 @@ export function AlertCreateStepSummaryAi() {
 	// C. Handle actions
 
 	const handleAcceptProposal = () => {
+		if (!composeData?.pt?.title) return;
+		if (!composeData?.pt?.description) return;
 		form.setValue('title', composeData?.pt?.title);
 		form.setValue('description', composeData?.pt?.description);
 	};
@@ -154,8 +160,8 @@ export function AlertCreateStepSummaryAi() {
 							{composeData && (
 								<Section gap="sm" padding="none">
 									<Label size="md" variant="muted" caps>{t('alerts:create.summary.generate_text.title')}</Label>
-									<Text weight="semibold">{composeData.pt.title}</Text>
-									<Text>{composeData.pt.description}</Text>
+									<Text weight="semibold">{composeData.pt?.title}</Text>
+									<Text>{composeData.pt?.description}</Text>
 									{!isProposalAccepted && <Inline onClick={handleAcceptProposal} dotted>{t('alerts:create.summary.generate_text.accept_proposal')}</Inline>}
 								</Section>
 							)}

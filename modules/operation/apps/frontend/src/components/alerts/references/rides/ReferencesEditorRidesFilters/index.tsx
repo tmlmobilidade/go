@@ -11,9 +11,9 @@ import { useReferencesEditorContext } from '../../shared/ReferencesEditor.contex
 interface ReferencesEditorRidesFiltersProps {
 	lineIdsFilterValue: string[]
 	searchFilterValue: string
-	setLineIdsFilterValue: (value: string[] | undefined) => void
-	setSearchFilterValue: (value: string | undefined) => void
-	setStopIdsFilterValue: (value: string[] | undefined) => void
+	setLineIdsFilterValue: (value: string[]) => void
+	setSearchFilterValue: (value: string) => void
+	setStopIdsFilterValue: (value: string[]) => void
 	setViewMode: (value: 'all' | 'selected') => void
 	stopIdsFilterValue: string[]
 	viewMode: 'all' | 'selected'

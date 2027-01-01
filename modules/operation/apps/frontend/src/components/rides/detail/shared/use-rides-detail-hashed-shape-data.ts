@@ -12,11 +12,11 @@ import { useRidesDetailRideId } from './use-rides-detail-ride-id';
 /* * */
 
 interface UseRidesDetailHashedShapeDataReturnType {
-	data: HashedShape
+	data: HashedShape | null | undefined
 	error: null | string
 	isLoading: boolean
 	isValidating: boolean
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

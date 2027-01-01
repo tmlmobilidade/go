@@ -14,7 +14,7 @@ import { useAlertsLinesData } from '../use-alerts-lines-data';
 interface ReferencesEditorLinesItemProps {
 	index: number
 	onRemoveReference: (index: number) => void
-	onUpdateReference: (index: number, field: 'child_ids' | 'parent_id', value: string | string[]) => void
+	onUpdateReference: (index: number, field: 'child_ids' | 'parent_id', value: null | string | string[] | undefined) => void
 	reference: AlertReference
 }
 

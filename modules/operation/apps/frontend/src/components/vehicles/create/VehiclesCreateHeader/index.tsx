@@ -28,7 +28,7 @@ export function VehiclesCreateHeader() {
 			<Tag label={t('default:vehicles.create.VehiclesCreateHeader.title')} variant="secondary" />
 			<Spacer />
 			<CreateButton
-				isDisabled={!capabilities.createEnabled}
+				isDisabled={!capabilities?.createEnabled}
 				isLoading={status.isCreating}
 				onClick={actions.create}
 			/>

@@ -8,7 +8,7 @@ import { createContext, type PropsWithChildren, useContext, useMemo } from 'reac
 import useSWR from 'swr';
 
 import { fetchApiData } from '../fetch/fetch-api-data';
-import { toAgencySelectItem } from '../filters/list/to-agency-select-item';
+import { toAgencySelectItem } from '../filters/list/utils/to-agency-select-item';
 
 /* * */
 

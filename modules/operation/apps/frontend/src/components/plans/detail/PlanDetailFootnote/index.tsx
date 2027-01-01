@@ -20,19 +20,19 @@ export function PlanDetailFootnote() {
 
 	const formattedDateString = useMemo(() => {
 		// Skip if no value
-		if (!planDetailContext.data.plan.created_at) return 'N/A';
+		if (!planDetailContext.data.plan?.created_at) return 'N/A';
 		// Convert the Unix timestamp to a Date object.
 		return Dates
-			.fromUnixMilliseconds(planDetailContext.data.plan.created_at)
+			.fromUnixMilliseconds(planDetailContext.data.plan?.created_at)
 			.toLocaleString({ day: '2-digit', hour: '2-digit', minute: '2-digit', month: 'long', year: 'numeric' }, 'pt-PT');
-	}, [planDetailContext.data.plan.created_at]);
+	}, [planDetailContext.data.plan?.created_at]);
 
 	//
 	// C. Render components
 
 	return (
 		<Section>
-			<Label size="sm">Plano criado por <UserTag userId={planDetailContext.data.plan.created_by} variant="inline" /> a {formattedDateString}</Label>
+			<Label size="sm">Plano criado por <UserTag userId={planDetailContext.data.plan?.created_by} variant="inline" /> a {formattedDateString}</Label>
 		</Section>
 	);
 

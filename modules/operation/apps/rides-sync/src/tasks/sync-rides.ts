@@ -2,7 +2,7 @@
 
 import { goDb } from '@tmlmobilidade/go-interfaces-godb';
 import { labDb } from '@tmlmobilidade/go-interfaces-labdb';
-import { type Ride, RideHash } from '@tmlmobilidade/go-types-operation';
+import { type Ride } from '@tmlmobilidade/go-types-operation';
 import { Dates } from '@tmlmobilidade/go-utils-dates';
 import { BatchWriter, performInChunks, type PerformInTimeChunksItem, replicate } from '@tmlmobilidade/go-utils-exec';
 import { Logger, Timer } from '@tmlmobilidade/go-utils-telemetry';
@@ -101,7 +101,7 @@ export async function syncRides(timeChunk: PerformInTimeChunksItem) {
 			return result;
 		},
 
-		missingDocumentsSourceDbAsyncIterator: (missingDocumentIds: RideHash[]) => {
+		missingDocumentsSourceDbAsyncIterator: (missingDocumentIds: string[]) => {
 			return ridesCollection
 				.find({ hash: { $in: missingDocumentIds } })
 				.stream();

@@ -25,7 +25,7 @@ interface UseAgenciesDataReturnType {
 	isValidating: boolean
 	mutate: () => void
 	options: SelectDataItem[]
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

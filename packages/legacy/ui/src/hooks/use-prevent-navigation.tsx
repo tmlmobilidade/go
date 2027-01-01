@@ -29,7 +29,7 @@ export function usePreventNavigation(shouldBlock: boolean) {
 
 	const proceedNavigation = () => {
 		// Skip if no destination URL
-		if (!destinationUrl.current) return;
+		if (!destinationUrl.current || !originalPushFunctionRef.current) return;
 		// Use the original push function to navigate
 		originalPushFunctionRef.current(destinationUrl.current);
 		// Clear destination URL
@@ -67,12 +67,13 @@ export function usePreventNavigation(shouldBlock: boolean) {
 			else openModal();
 		};
 		// Store original router.push function
-		if (!originalPushFunctionRef.current) originalPushFunctionRef.current = router.push;
+		const originalPush = router.push;
+		originalPushFunctionRef.current = originalPush;
 		// Override router.push to intercept navigation attempts
-		router.push = (url => handleNavigation(url)) as typeof router.push;
+		router.push = handleNavigation;
 		// Cleanup on unmount
 		return () => {
-			router.push = originalPushFunctionRef.current;
+			router.push = originalPush;
 			originalPushFunctionRef.current = null;
 		};
 	}, [openModal, router]);

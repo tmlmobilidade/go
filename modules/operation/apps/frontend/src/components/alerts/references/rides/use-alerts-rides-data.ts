@@ -1,7 +1,7 @@
 'use client';
 
 import { API_REGISTRY } from '@tmlmobilidade/go-consts-registries';
-import { type AlertsRidesFilters, type AlertsRidesItem } from '@tmlmobilidade/go-operation-pckg-types';
+import { type AlertsRidesFilters, AlertsRidesFiltersSchema, type AlertsRidesItem } from '@tmlmobilidade/go-operation-pckg-types';
 import { type ApiResponse, type UnixMilliseconds } from '@tmlmobilidade/go-types-shared';
 import { fetchApiData } from '@tmlmobilidade/ui';
 import { useMemo } from 'react';
@@ -16,7 +16,7 @@ interface UseAlertsRidesDataReturnType {
 	error: null | string
 	isLoading: boolean
 	isValidating: boolean
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */
@@ -32,11 +32,13 @@ export function useAlertsRidesData(): UseAlertsRidesDataReturnType {
 	//
 	// B. Transform data
 
-	const query = useMemo<AlertsRidesFilters>(() => ({
-		agency_id: referencesEditorContext.data.selected_agency_id,
-		start_time_scheduled_end: referencesEditorContext.data.active_period_end_date,
-		start_time_scheduled_start: referencesEditorContext.data.active_period_start_date,
-	}), [referencesEditorContext.data.active_period_end_date, referencesEditorContext.data.active_period_start_date, referencesEditorContext.data.selected_agency_id]);
+	const query = useMemo<AlertsRidesFilters>(() => {
+		return AlertsRidesFiltersSchema.parse({
+			agency_id: referencesEditorContext.data.selected_agency_id,
+			start_time_scheduled_end: referencesEditorContext.data.active_period_end_date,
+			start_time_scheduled_start: referencesEditorContext.data.active_period_start_date,
+		});
+	}, [referencesEditorContext.data.active_period_end_date, referencesEditorContext.data.active_period_start_date, referencesEditorContext.data.selected_agency_id]);
 
 	//
 	// C. Fetch data
@@ -50,7 +52,7 @@ export function useAlertsRidesData(): UseAlertsRidesDataReturnType {
 	// D. Return data
 
 	return useMemo(() => ({
-		data: data?.data,
+		data: data?.data ?? [],
 		error: error?.error,
 		isLoading,
 		isValidating,

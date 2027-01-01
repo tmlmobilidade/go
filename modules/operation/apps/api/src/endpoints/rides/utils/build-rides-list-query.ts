@@ -18,10 +18,7 @@ export interface BuiltRidesListQuery {
  * @param queryTemplate The raw SQL template from `modules/operation/sql/rides/list-rides.sql`.
  * @returns The assembled query, params, and exact-ride search term, or `null` when filters cannot match any ride.
  */
-export function buildRidesListQuery(
-	validatedFilters: ControllerRidesListFilters,
-	queryTemplate: string,
-): BuiltRidesListQuery | null {
+export function buildRidesListQuery(validatedFilters: ControllerRidesListFilters, queryTemplate: string): BuiltRidesListQuery | null {
 	//
 
 	//
@@ -52,6 +49,9 @@ export function buildRidesListQuery(
 
 	if (hasEmptyFilter && !exactRideSearch) return null;
 	if (hasEmptyFilter && !validatedFilters.agency_ids.length) return null;
+
+	if (!validatedFilters.start_time_scheduled_start) return null;
+	if (!validatedFilters.start_time_scheduled_end) return null;
 
 	//
 	// Build query parameters
