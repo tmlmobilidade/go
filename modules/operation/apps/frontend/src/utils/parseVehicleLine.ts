@@ -49,7 +49,7 @@ export const parseVehicleLine = (raw: Record<string, string>): CreateVehicleDto 
 		consumption_meter: parseBoolean(raw.consumption_meter),
 		contactless: parseBoolean(raw.new_seminew),
 		corridor: parseBoolean(raw.corridor),
-		created_by: null,
+		created_by: 'system',
 		emission: parseNullableMappedEnum(raw.emission, EMISSION_MAP, 'emission'),
 		external_sound: parseBoolean(raw.external_sound),
 		folding_system: parseBoolean(raw.folding_system),
