@@ -4,8 +4,6 @@ import { Image, Text } from '@mantine/core';
 import { Dropzone, FileWithPath, IMAGE_MIME_TYPE } from '@mantine/dropzone';
 import { IconPhotoCheck, IconPhotoPlus, IconX } from '@tabler/icons-react';
 import { Section, Surface } from '@tmlmobilidade/go-ui-components';
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { DeleteButton } from '../../../buttons';
 import { Loader } from '../../../loaders';
@@ -21,7 +19,7 @@ export interface UploadImageProps {
 	maxFileSize?: number
 	onDelete?: () => void
 	onUpload?: (file: File) => void
-	urlValue?: string
+	urlValue?: null | string
 }
 
 /**
@@ -33,25 +31,11 @@ export function UploadImage({ isDisabled, isLoading, label, maxFiles = 1, maxFil
 	//
 
 	//
-	// B. Setup variables
-
-	const { t } = useTranslation();
-
-	const [previewImageUrl, setPreviewImageUrl] = useState<string>(urlValue);
-
-	//
-	// B. Handle actions
-
-	useEffect(() => {
-		setPreviewImageUrl(urlValue ?? null);
-	}, [urlValue]);
+	// A. Handle actions
 
 	const handleDrop = (files: FileWithPath[]) => {
 		// Only allow one file to be uploaded
-		if (files.length > maxFiles) return;
-		// const reader = new FileReader();
-		// reader.onload = () => setPreviewImageUrl(reader.result as string);
-		// reader.readAsDataURL(files[0]);
+		if (!files.length || files.length > maxFiles) return;
 		if (onUpload) onUpload(files[0]);
 	};
 
@@ -60,7 +44,7 @@ export function UploadImage({ isDisabled, isLoading, label, maxFiles = 1, maxFil
 	};
 
 	//
-	// C. Render components
+	// B. Render components
 
 	if (isLoading) {
 		return (
@@ -72,7 +56,7 @@ export function UploadImage({ isDisabled, isLoading, label, maxFiles = 1, maxFil
 		);
 	}
 
-	if (!previewImageUrl) {
+	if (!urlValue) {
 		return (
 			<Surface>
 				<Dropzone
@@ -125,7 +109,7 @@ export function UploadImage({ isDisabled, isLoading, label, maxFiles = 1, maxFil
 				<Image
 					fit="contain"
 					h={150}
-					src={previewImageUrl}
+					src={urlValue}
 					w="auto"
 				/>
 				<Divider orientation="vertical" />
