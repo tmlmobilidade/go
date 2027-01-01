@@ -1,6 +1,6 @@
 /* * */
 
-import { AlertsComposeRequest } from '@tmlmobilidade/go-operation-pckg-types';
+import { type AlertsComposeRequest, AlertsComposeRequestSchema } from '@tmlmobilidade/go-operation-pckg-types';
 import { hasPermissionResource } from '@tmlmobilidade/go-types-permissions';
 import { Inline, Label, Section, Surface } from '@tmlmobilidade/go-ui-components';
 import { Divider, LoadingThinking, StandardFormController, Switch, Text, TextInput, useDebouncedValue, useMePermissions, useStandardFormWatch } from '@tmlmobilidade/ui';
@@ -41,16 +41,20 @@ export function AlertsDetailSectionTextsAi() {
 	//
 	// B. Transform data
 
-	const requestBody = useMemo<AlertsComposeRequest>(() => ({
-		active_period_end_date: activePeriodEndDateValue,
-		active_period_start_date: activePeriodStartDateValue,
-		agency_id: agencyIdValue,
-		cause: causeValue,
-		effect: effectValue,
-		reference_type: referenceTypeValue,
-		references: referencesValue,
-		user_instructions: debouncedUserInstructions,
-	}), [agencyIdValue, activePeriodEndDateValue, activePeriodStartDateValue, causeValue, effectValue, referenceTypeValue, referencesValue, debouncedUserInstructions]);
+	const requestBody = useMemo<AlertsComposeRequest | null>(() => {
+		const parseResult = AlertsComposeRequestSchema.safeParse({
+			active_period_end_date: activePeriodEndDateValue,
+			active_period_start_date: activePeriodStartDateValue,
+			agency_id: agencyIdValue,
+			cause: causeValue,
+			effect: effectValue,
+			reference_type: referenceTypeValue,
+			references: referencesValue,
+			user_instructions: debouncedUserInstructions,
+		});
+		if (!parseResult.success) return null;
+		return parseResult.data;
+	}, [agencyIdValue, activePeriodEndDateValue, activePeriodStartDateValue, causeValue, effectValue, referenceTypeValue, referencesValue, debouncedUserInstructions]);
 
 	const { data: composeData, isLoading: isLoadingComposeData, isValidating: isValidatingComposeData } = useAlertsComposeData(requestBody);
 
@@ -151,8 +155,8 @@ export function AlertsDetailSectionTextsAi() {
 							{composeData && (
 								<Section gap="sm" padding="none">
 									<Label size="md" variant="muted" caps>Proposta</Label>
-									<Text weight="semibold">{composeData.pt.title}</Text>
-									<Text>{composeData.pt.description}</Text>
+									<Text weight="semibold">{composeData.pt?.title}</Text>
+									<Text>{composeData.pt?.description}</Text>
 									{!isProposalAccepted && <Inline onClick={handleAcceptProposal} dotted>Aceitar proposta</Inline>}
 								</Section>
 							)}

@@ -41,6 +41,8 @@ export function AlertsDetailSectionReferences() {
 		// Find the agency data that matches the selected agency_id in the form.
 		const matchingAgencyData = agenciesData?.find(item => item._id === agencyIdValue);
 		if (!matchingAgencyData) return [];
+		// Skip if no cause or effect is selected
+		if (!causeValue || !effectValue) return [];
 		// Only show effects that have at least one reference_type enabled (cause > effect > reference_type = true).
 		// Map to the format needed for rendering the buttons
 		// and sort alphabetically by label.
@@ -88,7 +90,7 @@ export function AlertsDetailSectionReferences() {
 				onChangeReferences={handleChangeReferences}
 				onChangeReferenceType={handleChangeReferenceType}
 				selectedAgencyId={agencyIdValue}
-				selectedReferences={referencesValue}
+				selectedReferences={referencesValue ?? []}
 				selectedReferenceType={referenceTypeValue}
 			/>
 		</Collapsible>
