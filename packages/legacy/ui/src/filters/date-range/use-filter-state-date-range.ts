@@ -38,54 +38,53 @@ export interface UseFilterStateDateRangeReturnType {
 
 }
 
+function toSecondsPrecision(value?: null | UnixMilliseconds) {
+	if (value == null) return null;
+	return Dates.fromUnixMilliseconds(value).set({ millisecond: 0 }).unix_milliseconds;
+}
+
 export function useFilterStateDateRange(key: string, defaultStart?: null | UnixMilliseconds, defaultEnd?: null | UnixMilliseconds): UseFilterStateDateRangeReturnType {
 	//
 
 	//
 	// A. Setup variables
 
-	const defaultStartValueSecondsPrecision = useMemo(() => {
-		if (!defaultStart) return null;
-		return Dates.fromUnixMilliseconds(defaultStart).set({ millisecond: 0 }).unix_milliseconds;
-	}, [defaultStart]);
+	const defaultStartValue = useMemo(() => toSecondsPrecision(defaultStart), [defaultStart]);
+	const defaultEndValue = useMemo(() => toSecondsPrecision(defaultEnd), [defaultEnd]);
 
-	const defaultEndValueSecondsPrecision = useMemo(() => {
-		if (!defaultEnd) return null;
-		return Dates.fromUnixMilliseconds(defaultEnd).set({ millisecond: 0 }).unix_milliseconds;
-	}, [defaultEnd]);
-
-	const [urlValueStart, setUrlValueStart] = useQueryState(`${key}-start`, parseAsInteger.withDefault(defaultStartValueSecondsPrecision));
-	const [urlValueEnd, setUrlValueEnd] = useQueryState(`${key}-end`, parseAsInteger.withDefault(defaultEndValueSecondsPrecision));
+	const [urlValueStart, setUrlValueStart] = useQueryState(`${key}-start`, defaultStartValue === null ? parseAsInteger : parseAsInteger.withDefault(defaultStartValue));
+	const [urlValueEnd, setUrlValueEnd] = useQueryState(`${key}-end`, defaultEndValue === null ? parseAsInteger : parseAsInteger.withDefault(defaultEndValue));
 
 	//
 	// B. Transform data
 
 	const effectiveValueStart = useMemo(() => {
-		if (!urlValueStart) return defaultStart;
+		if (urlValueStart === null) return null;
 		return urlValueStart as UnixMilliseconds;
-	}, [urlValueStart, defaultStart]);
+	}, [urlValueStart]);
 
 	const effectiveValueEnd = useMemo(() => {
-		if (!urlValueEnd) return defaultEnd;
+		if (urlValueEnd === null) return null;
 		return urlValueEnd as UnixMilliseconds;
-	}, [urlValueEnd, defaultEnd]);
+	}, [urlValueEnd]);
 
 	const isActive = useMemo(() => {
 		// The filter is active only if the start or end values
 		// are set and are different from the default values.
-		const isActiveStart = !!urlValueStart && urlValueStart !== defaultStart;
-		const isActiveEnd = !!urlValueEnd && urlValueEnd !== defaultEnd;
+		const isActiveStart = urlValueStart !== null && urlValueStart !== defaultStartValue;
+		const isActiveEnd = urlValueEnd !== null && urlValueEnd !== defaultEndValue;
 		return isActiveStart || isActiveEnd;
-	}, [urlValueStart, defaultStart, urlValueEnd, defaultEnd]);
+	}, [urlValueStart, defaultStartValue, urlValueEnd, defaultEndValue]);
 
 	//
 	// C. Handle actions
 
 	useEffect(() => {
 		// Clear URL values if the filter is not active
-		if (!isActive) setUrlValueStart(null);
-		if (!isActive) setUrlValueEnd(null);
-	}, [isActive]);
+		if (isActive) return;
+		setUrlValueStart(null);
+		setUrlValueEnd(null);
+	}, [isActive, setUrlValueStart, setUrlValueEnd]);
 
 	//
 	// D. Return data
@@ -96,5 +95,5 @@ export function useFilterStateDateRange(key: string, defaultStart?: null | UnixM
 		setStart: setUrlValueStart,
 		value_end: effectiveValueEnd,
 		value_start: effectiveValueStart,
-	}), [isActive, setUrlValueEnd, setUrlValueStart, urlValueEnd, urlValueStart]);
+	}), [isActive, setUrlValueEnd, setUrlValueStart, effectiveValueEnd, effectiveValueStart]);
 }
