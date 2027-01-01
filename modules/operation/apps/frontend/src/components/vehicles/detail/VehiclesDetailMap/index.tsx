@@ -25,7 +25,7 @@ export function VehiclesDetailMap() {
 
 	const vehiclePositionGeoJson = useMemo(() => {
 		const collection = getBaseGeoJsonFeatureCollection<GeoJSON.Point, GeoJSON.GeoJsonProperties>();
-		if (positionData) {
+		if (positionData && vehicleData) {
 			collection.features.push(transformVehicleDataIntoGeoJsonFeature(positionData, vehicleData));
 		}
 		return collection;

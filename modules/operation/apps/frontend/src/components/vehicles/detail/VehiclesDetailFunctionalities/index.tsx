@@ -59,7 +59,7 @@ export function VehiclesDetailFunctionalities() {
 							render={({ field }) => (
 								<Checkbox
 									checked={!!field.value}
-									disabled={!capabilities.editEnabled}
+									disabled={!capabilities?.editEnabled}
 									label={t(`default:vehicles.detail.VehiclesDetailFunctionalities.fields.${fieldName}.label`)}
 									onChange={event => field.onChange(event.currentTarget.checked)}
 								/>

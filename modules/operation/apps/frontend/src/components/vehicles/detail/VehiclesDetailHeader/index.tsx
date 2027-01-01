@@ -54,7 +54,7 @@ export function VehiclesDetailHeader() {
 				value={agencyIdValue}
 			>
 				<LockButton
-					isDisabled={!capabilities.lockEnabled}
+					isDisabled={!capabilities?.lockEnabled}
 					isLoading={status.isLocking}
 					isLocked={status.isLocked}
 					onClick={actions.lock}
@@ -68,7 +68,7 @@ export function VehiclesDetailHeader() {
 				value={agencyIdValue}
 			>
 				<UpdateButton
-					isDisabled={!capabilities.updateEnabled}
+					isDisabled={!capabilities?.updateEnabled}
 					isLoading={status.isUpdating}
 					onClick={actions.update}
 				/>
@@ -83,7 +83,7 @@ export function VehiclesDetailHeader() {
 				<DeleteButton
 					confirmMessage={t('default:vehicles.detail.VehiclesDetailHeader.DeleteButton.confirm.message')}
 					confirmTitle={t('default:vehicles.detail.VehiclesDetailHeader.DeleteButton.confirm.title')}
-					isDisabled={!capabilities.deleteEnabled}
+					isDisabled={!capabilities?.deleteEnabled}
 					isLoading={status.isDeleting}
 					onDelete={actions.delete}
 					showConfirmation
