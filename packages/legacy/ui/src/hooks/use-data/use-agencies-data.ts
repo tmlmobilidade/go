@@ -8,7 +8,7 @@ import { useMemo } from 'react';
 import useSWR, { type KeyedMutator } from 'swr';
 
 import { fetchApiData } from '../../fetch/fetch-api-data';
-import { toAgencySelectItem } from '../../filters/list/to-agency-select-item';
+import { toAgencySelectItem } from '../../filters/list/utils/to-agency-select-item';
 
 /* * */
 
