@@ -15,7 +15,7 @@ interface UseLinesDetailDataReturnType {
 	isLoading: boolean
 	isValidating: boolean
 	mutate: KeyedMutator<ApiResponse<PopulatedLine>>
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

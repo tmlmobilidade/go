@@ -17,7 +17,7 @@ interface UseTypologiesDetailDataReturnType {
 	isLoading: boolean
 	isValidating: boolean
 	mutate: KeyedMutator<ApiResponse<Typology>>
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

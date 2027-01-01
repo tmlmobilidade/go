@@ -15,7 +15,7 @@ interface UseAnnotationsLocationsDataReturnType {
 	isValidating: boolean
 	locationsById: Map<string, LocationItem>
 	mutate: () => void
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 	tree: LocationTreeNode[]
 }
 

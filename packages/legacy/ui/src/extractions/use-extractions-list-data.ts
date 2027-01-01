@@ -19,7 +19,7 @@ interface UseExtractionsListDataReturnType {
 	isLoading: boolean
 	isValidating: boolean
 	mutate: (data?: ApiResponse<Extraction[]>) => void
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

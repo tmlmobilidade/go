@@ -17,7 +17,7 @@ interface UseUsersDetailDataReturnType {
 	isLoading: boolean
 	isValidating: boolean
 	mutate: (newData?: ApiResponse<UsersDetailItemResponse>) => void
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

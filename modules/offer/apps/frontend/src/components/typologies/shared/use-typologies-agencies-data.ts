@@ -24,7 +24,7 @@ interface UseTypologiesAgenciesDataReturnType {
 	isLoading: boolean
 	isValidating: boolean
 	options: SelectDataItem[]
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

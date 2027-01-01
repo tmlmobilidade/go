@@ -15,7 +15,7 @@ interface UseEventsLinesDataReturnType {
 	isLoading: boolean
 	isValidating: boolean
 	mutate: () => void
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /* * */

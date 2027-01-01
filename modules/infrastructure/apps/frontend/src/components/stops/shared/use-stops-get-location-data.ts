@@ -14,7 +14,7 @@ interface UseStopsGetLocationDataReturnType {
 	data: Location
 	error: null | string
 	isLoading: boolean
-	timestamp: null | UnixMilliseconds
+	timestamp: null | undefined | UnixMilliseconds
 }
 
 /**
