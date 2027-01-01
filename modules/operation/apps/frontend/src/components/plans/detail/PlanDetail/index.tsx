@@ -43,7 +43,7 @@ export function PlanDetail() {
 				action={PermissionCatalog.all.plans.actions.read_apex_file}
 				resourceKey="agency_ids"
 				scope={PermissionCatalog.all.plans.scope}
-				value={planDetailContext.data.plan.agency_id}
+				value={planDetailContext.data.plan?.agency_id}
 			>
 				<PlansDetailSectionApexConfig />
 			</HasPermission>
@@ -52,7 +52,7 @@ export function PlanDetail() {
 				action={PermissionCatalog.all.plans.actions.admin}
 				resourceKey="agency_ids"
 				scope={PermissionCatalog.all.plans.scope}
-				value={planDetailContext.data.plan.agency_id}
+				value={planDetailContext.data.plan?.agency_id}
 			>
 				<PlanDetailSectionAdmin />
 			</HasPermission>
